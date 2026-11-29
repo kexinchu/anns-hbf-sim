@@ -5,6 +5,7 @@ root=pathlib.Path(__file__).resolve().parents[1];overlay=build/'eventlab-overlay
 mutations=[('ignore_prior_sense','const bool result=indexed();','const bool result=false;'),('skip_ingress_index','set_stage(t,Stage::Ingress);','t.stage=Stage::Ingress;'),('leak_feedback_index','''        if(channels_[ch]->stages[static_cast<unsigned>(Stage::Feedback)].erase(id)!=1)
             throw std::logic_error("missing feedback stage entry");''','        // deliberately retain stale feedback directory')]
 mutations += [
+ ('memo_probe_terminal','const auto& p=probe_it->second;', 'auto p=probe_it->second;p.state=ProbeState::Terminal;'),
  ('wrong_stage_pointer','set_stage(t,Stage::Ingress);',
   'set_stage(t,Stage::Ingress); channels_[ch]->stages[static_cast<unsigned>(Stage::Ingress)].at(t.id.value)=nullptr;'),
  ('wrong_stage_identity','set_stage(t,Stage::Ingress);',

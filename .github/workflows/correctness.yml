@@ -177,3 +177,18 @@ jobs:
         with:
           name: faiss-closure-evidence
           path: build/haven-faiss
+
+  haven-matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bootstrap.py
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DANNS_FCFS_INDEX=ON -DANNS_DEVICE_INDEX=ON
+      - run: cmake --build build --target haven_online_probe -j 4
+      - run: python3 tests/haven_frames_matrix.py build/haven_online_probe build/haven-frames-matrix
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: haven-matrix-evidence
+          path: build/haven-frames-matrix

@@ -57,3 +57,30 @@ path.write_text(s[:begin]+replacement+s[end:])
 # Keep CHECK-only implementation out of the header: PUBLIC users need no macro.
 edit('src/runtime/device_driver.cpp','namespace hbf_eventlab {',
  'namespace hbf_eventlab {\nconst std::map<std::uint64_t,DeviceDriver::Transaction*>& DeviceDriver::stage_transactions(ChannelId ch,Stage stage) const {\n        const auto& indexed=channels_[ch]->stages[static_cast<unsigned>(stage)];\n#ifdef HBF_DEVICE_INDEX_ORACLE\n        // Original transaction-ID set and index are both strictly ordered.\n        // Check every matching source entry without allocating an expected map.\n        auto observed=indexed.begin();\n        for(auto id:channels_[ch]->transactions) {\n            const auto& t=transactions_.at(id);\n            if(t.stage!=stage)continue;\n            if(observed==indexed.end())throw std::logic_error("device stage scan mismatch");\n            if(observed->first!=id||observed->second!=&t)throw std::logic_error("device stage identity mismatch");\n            ++observed;\n        }\n        if(observed!=indexed.end())throw std::logic_error("device stage scan mismatch");\n#endif\n        return indexed;\n    }\n')
+
+# Memoize const ReadPath probes only within one candidate-collection pass.
+# Wait registration only queues callbacks; no callback executes during this pass.
+# Terminal settlement/cache service can mutate read state, so invalidate first.
+# Rebuild after each media commit. CHECK keeps fresh original probes as oracle.
+edit('include/hbf_eventlab/runtime/device_driver.hpp',
+ 'bool prior_sense(const Transaction&,BankKey) const;',
+ 'bool prior_sense(const Transaction&,BankKey,std::map<std::uint64_t,ReadProbe>&) const;')
+edit('src/runtime/device_driver.cpp',
+ 'bool DeviceDriver::prior_sense(const Transaction& t,BankKey bank) const {',
+ 'bool DeviceDriver::prior_sense(const Transaction& t,BankKey bank,std::map<std::uint64_t,ReadProbe>& probes) const {')
+p=dst/'src/runtime/device_driver.cpp';s=p.read_text()
+begin=s.index('bool DeviceDriver::prior_sense(');end=s.index('#ifdef HBF_DEVICE_INDEX_ORACLE',begin)
+part=s[begin:end];old='const auto p=reads_.probe(*older.read,false);';assert part.count(old)==1
+part=part.replace(old,'''auto probe_it=probes.find(identity);
+        if(probe_it==probes.end())probe_it=probes.emplace(identity,reads_.probe(*older.read,false)).first;
+        const auto& p=probe_it->second;''')
+p.write_text(s[:begin]+part+s[end:])
+edit('src/runtime/device_driver.cpp','        std::vector<Choice> choices;',
+ '        std::vector<Choice> choices;\n        std::map<std::uint64_t,ReadProbe> prior_probes;')
+edit('src/runtime/device_driver.cpp',
+ 'if(p.state==ProbeState::Terminal) { reads_.resolve_terminal(*t.read); continue; }',
+ 'if(p.state==ProbeState::Terminal) { prior_probes.clear(); reads_.resolve_terminal(*t.read); continue; }')
+edit('src/runtime/device_driver.cpp',
+ 'if(cache_.contains(*p.target)) { try_cache(t); continue; }',
+ 'if(cache_.contains(*p.target)) { prior_probes.clear(); try_cache(t); continue; }')
+edit('src/runtime/device_driver.cpp','if(prior_sense(t,bank))', 'if(prior_sense(t,bank,prior_probes))')
