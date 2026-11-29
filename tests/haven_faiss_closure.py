@@ -117,7 +117,52 @@ for nprobe in [1,4]:
   except AssertionError:negative+=1
   else:raise AssertionError('wrong-page candidate data accepted')
  cases.append(dict(nprobe=nprobe,candidates=32,recall_at_10=recalls,exact_within_candidates=True,bounded_stream_matches_batch=True,peak_frames_per_job=peak,stage_link_cases=link_cases))
+# Paper metric boundary: top-100 and actual multi-pass native candidate sets.
+# Probe all lists to guarantee candidate availability; this is not paper tuning.
+top100_cases=[]
+(out/'ground-truth-top100.json').write_text(json.dumps([sorted([score,i] for i,score in row.items())[:100] for row in all_scores])+'\n')
+for candidate_count in [128,512]:
+ restored.nprobe=16
+ distances,ids=restored.search(queries.astype('float32'),candidate_count)
+ jobs=ids.tolist();assert all(len(set(row))==candidate_count and min(row)>=0 for row in jobs)
+ refs=[{i:all_scores[j][i] for i in row} for j,row in enumerate(jobs)]
+ raw=''.join(' '.join(map(str,row))+'\n' for row in jobs)
+ stem=f'top100-candidates-{candidate_count}'
+ (out/(stem+'.input')).write_text(raw)
+ (out/(stem+'-pq.json')).write_text(json.dumps(dict(ids=jobs,approximate_distances=distances.tolist()))+'\n')
+ env={k:v for k,v in os.environ.items() if not k.startswith('HAVEN_')}
+ env.update(HAVEN_STAGE_LINK_MODEL='packed-v1',HAVEN_STAGE_LINK_GBPS='47')
+ args=[exe,'2','4','mac32-stream-frames2-v1','u8-128',str(data),str(query),'--per-job-queries']
+ r=subprocess.run(args,input=raw,text=True,capture_output=True,timeout=180,env=env)
+ (out/(stem+'.stdout')).write_text(r.stdout);(out/(stem+'.stderr')).write_text(r.stderr)
+ (out/(stem+'.status.json')).write_text(json.dumps(dict(exit_code=r.returncode))+'\n');assert r.returncode==0,r.stderr
+ rows=list(map(json.loads,r.stdout.splitlines()))
+ profile=dict(stage_link_model='packed-v1',stage_link_gbps=47)
+ audit_frames(rows,jobs,128,1,reference_scores=refs,**profile)
+ results={x['job']:x['topk'] for x in rows if x['event']=='result'}
+ recalls={10:[],100:[]}
+ for j in range(2):
+  assert len(results[j])==100
+  expected=sorted([all_scores[j][i],i] for i in jobs[j])[:100]
+  assert results[j]==expected
+  for k in [10,100]:
+   truth={i for score,i in sorted((score,i) for i,score in all_scores[j].items())[:k]}
+   value=len(truth & {i for score,i in results[j][:k]})/k
+   assert value==len(truth & set(jobs[j]))/k
+   recalls[k].append(value)
+ for change in ['truncate','score','query']:
+  bad=copy.deepcopy(rows);target=next(x for x in bad if x['event']=='result')
+  wrong=refs
+  if change=='truncate':target['topk']=target['topk'][:10]
+  elif change=='score':target['topk'][-1][0]+=1
+  else:wrong=[{i:all_scores[1-j][i] for i in row} for j,row in enumerate(jobs)]
+  try:audit_frames(bad,jobs,128,1,reference_scores=wrong,**profile)
+  except AssertionError:negative+=1
+  else:raise AssertionError('invalid native top100 accepted')
+ durations=[x['end']-x['start'] for x in rows if x['event']=='reserve' and x['stage']=='sort']
+ assert durations==([36000]*2 if candidate_count==128 else [108000]*2)
+ top100_cases.append(dict(nprobe=16,candidates=candidate_count,returned_k=100,recall_at_10=recalls[10],recall_at_100=recalls[100],sort_durations_ps=durations,full_pipeline_audit=True))
 manifest=dict(faiss=faiss.__version__,numpy=np.__version__,python=platform.python_version(),training_rows=16384,index_rows=1024,queries=2,dimension=128,nlist=16,pq_subquantizers=16,pq_bits=8,pq_bytes=16,threads=1,synthetic=True,training_query_streams_separate=True,equal_distance_pairs_possible=True,duplicate_distance_counts=[1024-len(set(row.values())) for row in all_scores])
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-report=dict(valid=True,cases=cases,negative_checks=negative,flat_ground_truth_verified=True,serialized_index_search_identical=True,gpu_execution=False,hardware_calibrated=False,paper_curve_reproduced=False,performance_ready=False)
+report=dict(valid=True,cases=cases,top100_cases=top100_cases,negative_checks=negative,flat_ground_truth_verified=True,serialized_index_search_identical=True,gpu_execution=False,hardware_calibrated=False,paper_curve_reproduced=False,performance_ready=False)
 (out/'verdict.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
