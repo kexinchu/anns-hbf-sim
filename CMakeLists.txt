@@ -314,3 +314,8 @@ target_link_libraries(cache_overlap_probe PRIVATE HBFEventLab::core)
 if(BUILD_TESTING)
  add_test(NAME cache_overlap_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/cache_overlap_contract.py $<TARGET_FILE:cache_overlap_probe>)
 endif()
+
+if(BUILD_TESTING)
+ add_test(NAME haven_functional COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_functional.py $<TARGET_FILE:turnover_probe> ${CMAKE_CURRENT_BINARY_DIR}/haven-functional)
+ set_tests_properties(haven_functional PROPERTIES TIMEOUT 180)
+endif()

@@ -106,3 +106,5 @@ Frozen paper-aligned topology, closed-loop QD/dependency sweeps, and calibration
 - [可选 payload-v3 链路模型及长工作集验收边界](docs/LINK_PAYLOAD_V3_ZH.md)：保留 v2，校准与性能门仍关闭。
 
 - [四条随机曲线的窗口诊断与机制验证](docs/RANDOM_WINDOW_DIAGNOSIS_ZH.md)：保留旧失败和 5% 判据，追加尾段仅作因果对照，校准门仍关闭。
+
+- [HAVEN packed-candidate functional adapter](calibration/haven-functional-v1/README.md): cross-page candidate gathering and independent exact rerank checks; no NSP or timing-calibration claim.
