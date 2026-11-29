@@ -99,13 +99,15 @@ struct HavenPayload {
   scores[job]=std::move(pending_scores);stage[job]=Stage::Computed;
  }
  unsigned passes(unsigned job)const{unsigned n=ids.at(job).size(),k=std::min(100u,n);return n<=256?1:1+(n-256+256-k-1)/(256-k);}
- void select(unsigned job){
+ struct SortWork {unsigned passes=0,layers=0,comparisons=0;};
+ void select(unsigned job,SortWork* observed=nullptr){
   require(job,Stage::Computed);
+  SortWork work_count;
   auto input=scores[job];std::vector<Score> kept;unsigned k=std::min<std::size_t>(100,input.size());std::size_t offset=0;
-  while(offset<input.size()){auto work=kept;while(work.size()<256&&offset<input.size())work.push_back(input[offset++]);work.resize(256,{std::numeric_limits<double>::infinity(),std::numeric_limits<unsigned>::max()});
-   for(unsigned block=2;block<=256;block*=2)for(unsigned stride=block/2;stride;stride/=2)for(unsigned i=0;i<256;++i){unsigned j=i^stride;if(j>i&&((work[i]>work[j])==((i&block)==0)))std::swap(work[i],work[j]);}
+  while(offset<input.size()){++work_count.passes;auto work=kept;while(work.size()<256&&offset<input.size())work.push_back(input[offset++]);work.resize(256,{std::numeric_limits<double>::infinity(),std::numeric_limits<unsigned>::max()});
+   for(unsigned block=2;block<=256;block*=2)for(unsigned stride=block/2;stride;stride/=2){++work_count.layers;for(unsigned i=0;i<256;++i){unsigned j=i^stride;if(j>i){++work_count.comparisons;if((work[i]>work[j])==((i&block)==0))std::swap(work[i],work[j]);}}}
    kept.assign(work.begin(),work.begin()+std::min<std::size_t>(k,offset));
-  }scores[job]=std::move(kept);stage[job]=Stage::Selected;
+  }scores[job]=std::move(kept);stage[job]=Stage::Selected;if(observed)*observed=work_count;
  }
  void release(unsigned job){require(job,Stage::Selected);fetched[job].clear();stage[job]=Stage::Released;}
  bool drained()const{for(auto s:stage)if(s!=Stage::Released)return false;for(auto&p:fetched)if(!p.empty())return false;return true;}
