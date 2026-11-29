@@ -2,6 +2,7 @@
 import argparse,copy,gzip,json,os,pathlib,subprocess,sys
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from haven_frames_reference import audit
+from haven_evidence_reference import audit_capture
 parser=argparse.ArgumentParser()
 parser.add_argument('exe');parser.add_argument('out');parser.add_argument('--full',action='store_true')
 parser.add_argument('--host-timeout-seconds',type=int,default=180)
@@ -41,7 +42,7 @@ for path in sorted(source.glob('*.stdout.gz')):
  run=capture(name)
  assert run.returncode==0,run.stderr
  rows=list(map(json.loads,run.stdout.splitlines()))
- assert json.dumps(json.loads(run.stderr)['model'],sort_keys=True)==json.dumps(dict(m,page_policy='eligible-fifo-v1'),sort_keys=True), 'policy changed frozen model parameters'
+ audit_capture(rows,json.loads(run.stderr),dict(exit=run.returncode,timed_out=False),dict(m,page_policy='eligible-fifo-v1'))
  assert audit(rows,jobs,m['dimension'],m['element_bytes'],page_policy='eligible-fifo-v1',**profile)<=2
  answers=lambda rr:sorted((r['job'],r['topk']) for r in rr if r['event']=='result')
  assert answers(old)==answers(rows)
