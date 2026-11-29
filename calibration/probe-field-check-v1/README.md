@@ -1,0 +1,9 @@
+# Probe memo validation boundary
+
+The per-pass memo affects host execution only. The map is created inside each execute_media collection loop, cleared before terminal resolution and cache service, and destroyed before the next collection after a media commit. Event/reset callbacks cannot execute inside the single-threaded pass. Wait registration only changes subscription/transaction wait state; prior_sense still checks live read presence, cache_pending and accepted_sequence on each visit. ReadPath::probe(false) depends on candidate validity, terminal observation, read-group head, erase preparation and capacity inspection; none is changed by wait registration.
+
+The old CHECK oracle compared only the final bank-order boolean. A same-bank byte-offset mutation and an extra wait key can leave that boolean unchanged. The new CHECK-only comparator checks state, optional target including channel/die/bank/block/page/offset, and ordered wait-key fields against a freshly recomputed probe. The original boolean scan is retained. These are execution-equivalence checks sharing ReadPath, not an independent NAND implementation. Independent Python cache/interval references remain necessary.
+
+This does not change ON/OFF scheduling, event timing, protocol, window criterion, parameters or cache lifetime. The additional recomputation intentionally costs CPU in CHECK; elapsed host time is not device latency. Existing long runs use their frozen earlier binaries and are not silently upgraded to this oracle.
+
+Validation: 72/72 CHECK CTests pass (77.54 host seconds); eight actual mutations rejected, including two old-boolean-oracle controls that exit successfully. Independent cache reference passes 524 phases, eight directed runs, five corrupt traces. Thirty raw input/trace/stderr files equal the pre-field-check run; verdict differs only in binary SHA. No hardware calibration or performance readiness claim.

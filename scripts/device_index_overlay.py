@@ -84,3 +84,19 @@ edit('src/runtime/device_driver.cpp',
  'if(cache_.contains(*p.target)) { try_cache(t); continue; }',
  'if(cache_.contains(*p.target)) { prior_probes.clear(); try_cache(t); continue; }')
 edit('src/runtime/device_driver.cpp','if(prior_sense(t,bank))', 'if(prior_sense(t,bank,prior_probes))')
+
+# A boolean ordering verdict can conceal a corrupt memo field in the same bank.
+# CHECK validates every reused value, independently of the ordering decision.
+edit('src/runtime/device_driver.cpp','        const auto& p=probe_it->second;', '''        const auto& p=probe_it->second;
+#ifdef HBF_DEVICE_INDEX_ORACLE
+        const auto fresh=reads_.probe(*older.read,false);
+        auto address_key=[](const PhysicalNandAddress& a) {
+            return std::tie(a.channel,a.die,a.bank,a.block,a.page,a.byte_offset);
+        };
+        bool same=p.state==fresh.state && p.target.has_value()==fresh.target.has_value()
+            && p.waits.size()==fresh.waits.size();
+        if(same && p.target) same=address_key(*p.target)==address_key(*fresh.target);
+        if(same) for(std::size_t i=0;i<p.waits.size();++i)
+            if(p.waits[i]<fresh.waits[i] || fresh.waits[i]<p.waits[i]) {same=false;break;}
+        if(!same)throw std::logic_error("prior-probe field differential mismatch");
+#endif''')
