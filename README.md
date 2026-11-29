@@ -124,3 +124,5 @@ Frozen paper-aligned topology, closed-loop QD/dependency sweeps, and calibration
 - [Explicit query/data and numeric policy](calibration/haven-numeric-v1/README.md): rational per-operation reference for noninteger binary32 vectors, with separate extreme-exponent and comparable-magnitude cases; not HAVEN arithmetic calibration.
 
 - [External files through online EventLab](calibration/haven-files-v1/README.md): explicit packed byte format, live page completion gating and independent numeric/resource checks; shared query per candidate group and uncalibrated timing remain explicit.
+
+- [Distinct concurrent queries](calibration/haven-batch-v1/README.md): explicit per-job query file mode, shared-candidate isolation and serialized/concurrent result equivalence; no performance acceptance.

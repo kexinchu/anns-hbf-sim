@@ -365,3 +365,8 @@ if(BUILD_TESTING)
  add_test(NAME haven_file_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_file_contract.py $<TARGET_FILE:haven_online_probe> ${CMAKE_CURRENT_BINARY_DIR}/haven-file)
  set_tests_properties(haven_file_contract PROPERTIES TIMEOUT 600)
 endif()
+
+if(BUILD_TESTING)
+ add_test(NAME haven_batch_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_batch_contract.py $<TARGET_FILE:haven_online_probe> ${CMAKE_CURRENT_BINARY_DIR}/haven-batch)
+ set_tests_properties(haven_batch_contract PROPERTIES TIMEOUT 900)
+endif()
