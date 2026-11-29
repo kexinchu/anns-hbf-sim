@@ -54,7 +54,12 @@ def page_ownership(rows,addresses,requests):
     hits.append({'request_index':i,'bank':bank,'page':page})
  return {'sense_free_parents':len(hits),'banks':sorted({h['bank'] for h in hits}),'hits':hits,'scope':'No same-page parent overlap; exact sense ownership; independent FIFO residency feasibility, not exact pin-release reconstruction'}
 
-def analyze(rows,addresses,size,qd=128):
+def analyze(rows,addresses,size,qd=128,window_count=4):
+ assert type(size) is int and size in (256,4096)
+ assert type(qd) is int and 1<=qd<=1024
+ assert type(window_count) is int and window_count>=4
+ assert len(addresses)>=window_count*3072
+ assert all(type(a) is int and a>=0 and a%size==0 for a in addresses)
  assert rows and rows[-1]['kind']=='summary'
  req=[];live={};intervals=[];finish=[];last=0;sense_ids=set()
  for row in rows[:-1]:
@@ -74,8 +79,12 @@ def analyze(rows,addresses,size,qd=128):
  for i in range(n):
   assert by[i]['submit_ps']==(0 if i<qd else req[i-qd]['complete_ps']),'closed loop'
   assert by[i]['complete_ps']>=by[i]['submit_ps']
- s=rows[-1];assert (s['requests'],s['senses'],s['useful_bytes'],s['elapsed_ps'])==(n,len(intervals),n*size,req[-1]['complete_ps'])
- bounds=[0]+[req[k*3072-1]['complete_ps'] for k in range(1,5)]
+ s=rows[-1]
+ assert s['bytes']==size and s['qd']==qd,'run protocol mismatch'
+ assert s['hot']==False and s['dependent']==(qd==1),'arrival/cache protocol mismatch'
+ assert s['peak']==min(qd,n),'reported peak mismatch'
+ assert (s['requests'],s['senses'],s['useful_bytes'],s['elapsed_ps'])==(n,len(intervals),n*size,req[-1]['complete_ps'])
+ bounds=[0]+[req[k*3072-1]['complete_ps'] for k in range(1,window_count+1)]
  bank_area=sweep(intervals,bounds,1024);parent_intervals=[(r['submit_ps'],r['complete_ps']) for r in req]
  parent_area=sweep(parent_intervals,[0,s['elapsed_ps']],qd)[0]
  assert parent_area==sum(b-a for a,b in parent_intervals),'request residence conservation'
@@ -87,9 +96,14 @@ def analyze(rows,addresses,size,qd=128):
   finished=sum(a<y<=b for y in finish)
   assert mass==finished*SENSE+age(b)-age(a),'sense work conservation'
   rr=req[i*3072:(i+1)*3072]
-  windows.append({'GBps':3072*size*1000/(b-a),'duration_ps':b-a,'average_busy_banks':mass/(b-a),'finished_senses':finished,'sense_work_page_equivalents':mass/SENSE,'unfinished_sense_work_start_ps':age(a),'unfinished_sense_work_end_ps':age(b),'completion_cohorts':dict(collections.Counter((r['id']-10000)//3072 for r in rr))})
+  windows.append({'GBps':3072*size*1000/(b-a),'duration_ps':b-a,'average_busy_banks':mass/(b-a),'average_outstanding_parents':clipped(parent_intervals,a,b)/(b-a),'sense_busy_ps_per_completed_request':mass/3072,'finished_senses':finished,'sense_work_page_equivalents':mass/SENSE,'unfinished_sense_work_start_ps':age(a),'unfinished_sense_work_end_ps':age(b),'completion_cohorts':dict(collections.Counter((r['id']-10000)//3072 for r in rr))})
  rates=[w['GBps'] for w in windows]
- return {'windows':windows,'first_four_pass_5pct':max(rates[1:])/min(rates[1:])<=1.05,'ratio_last_three':max(rates[1:])/min(rates[1:]),'terminal_drain_ps':s['elapsed_ps']-by[n-1]['submit_ps'],'requests':n,'sense_count':len(intervals),'parent_residence_ps':parent_area,'page_ownership':page_ownership(rows,addresses,req)}
+ # Equal completion count means the bandwidth ratio equals max/min duration.
+ # Use integers for the frozen 5% gate; floats are presentation only.
+ durations=[w['duration_ps'] for w in windows]
+ triples=[{'windows':[i+1,i+2,i+3], 'pass_5pct':max(durations[i:i+3])*100<=min(durations[i:i+3])*105,
+           'ratio':max(durations[i:i+3])/min(durations[i:i+3])} for i in range(1,len(windows)-2)]
+ return {'windows':windows,'first_four_pass_5pct':triples[0]['pass_5pct'],'ratio_last_three':max(rates[1:4])/min(rates[1:4]),'consecutive_triples':triples,'all_internal_triples_pass_5pct':all(t['pass_5pct'] for t in triples),'terminal_drain_ps':s['elapsed_ps']-by[n-1]['submit_ps'],'requests':n,'sense_count':len(intervals),'parent_residence_ps':parent_area,'page_ownership':page_ownership(rows,addresses,req)}
 
 def prefix_equal(baseline,extended,qd=128):
  a=[r for r in baseline if r['kind']=='request'];b=[r for r in extended if r['kind']=='request'];n=len(a)-qd

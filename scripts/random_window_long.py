@@ -1,0 +1,76 @@
+"""Replay frozen v2 experiment, or independently audit all archived windows."""
+import gzip,hashlib,json,pathlib,random,subprocess,sys,time
+from fractions import Fraction
+from random_window_audit import load,analyze
+
+def protocol(out):
+ p=json.loads((out/'protocol.json').read_text())
+ fixed={'version':'random-window-diagnostic-v2','seed':271828,'pages':3072,
+        'rounds':8,'tail_guard_requests':128,'qd':128,'sense_ps':2720000,
+        'modes':['service-v2','payload-v3'],'request_bytes':[256,4096],
+        'fit_data':[],'hardware_calibrated':False,'paper_curve_reproduced':False,'performance_ready':False}
+ assert all(p.get(k)==v for k,v in fixed.items()),'frozen protocol mismatch'
+ return p
+
+def audit(out):
+ p=protocol(out)
+ order=list(range(p['pages']));random.Random(p['seed']).shuffle(order)
+ expected=[i*4096 for i in order*p['rounds']+order[:p['tail_guard_requests']]]
+ addresses=list(map(int,gzip.open(out/'input.gz','rt').read().split()))
+ assert addresses==expected,'frozen input mismatch'
+ cases=[]
+ for mode in p['modes']:
+  for size in p['request_bytes']:
+   stem=f'{mode}-{size}'
+   assert json.loads((out/(stem+'.status.json')).read_text())['exit']==0
+   rows=load(out/(stem+'.jsonl.gz'))
+   observed=analyze(rows,addresses,size,p['qd'],p['rounds'])
+   # Independent order-statistic window oracle; no audit window helper or floats.
+   times=sorted(r['complete_ps'] for r in rows if r['kind']=='request')
+   cut=[0]+[times[i-1] for i in range(p['pages'],p['pages']*p['rounds']+1,p['pages'])]
+   bw=[Fraction(p['pages']*size*1000,b-a) for a,b in zip(cut,cut[1:])]
+   for i,t in enumerate(observed['consecutive_triples'],1):
+    ratio=max(bw[i:i+3])/min(bw[i:i+3])
+    assert t['pass_5pct']==(ratio<=Fraction(105,100))
+    assert t['windows']==[i+1,i+2,i+3]
+   assert [w['duration_ps'] for w in observed['windows']]==[b-a for a,b in zip(cut,cut[1:])]
+   cases.append({'mode':mode,'bytes':size,'audit':observed,'guard_duration_ps':times[-1]-cut[-1]})
+ return {'valid':True,'cases':cases,'fit_performed':False,'baseline_failures_reclassified':False,
+         'hardware_calibrated':False,'paper_curve_reproduced':False,'performance_ready':False}
+
+def run(out,exe):
+ (out/'diagnosis.json').write_text(json.dumps({'valid':False,'performance_ready':False}))
+ p=protocol(out);order=list(range(p['pages']));random.Random(p['seed']).shuffle(order)
+ raw=''.join(f'{i*4096}\n' for i in order*p['rounds']+order[:p['tail_guard_requests']]).encode()
+ if (out/'binary.json').exists():
+  assert json.loads((out/'binary.json').read_text())['sha256']==hashlib.sha256(exe.read_bytes()).hexdigest(),'resume binary changed'
+ if (out/'input.gz').exists():
+  assert gzip.decompress((out/'input.gz').read_bytes())==raw,'resume input changed'
+ (out/'input.gz').write_bytes(gzip.compress(raw,mtime=0))
+ (out/'binary.json').write_text(json.dumps({'path':str(exe),'sha256':hashlib.sha256(exe.read_bytes()).hexdigest()},indent=2))
+ for mode in p['modes']:
+  for size in p['request_bytes']:
+   stem=f'{mode}-{size}';t=time.monotonic()
+   if (out/(stem+'.status.json')).exists():
+    assert json.loads((out/(stem+'.status.json')).read_text())['exit']==0,'preserve failed attempt in separate directory before retry'
+    analyze(load(out/(stem+'.jsonl.gz')),list(map(int,raw.split())),size,p['qd'],p['rounds'])
+    continue
+   try:
+    r=subprocess.run([str(exe),str(size),str(p['qd']),str(p['pages']),mode],input=raw,capture_output=True,timeout=1800)
+   except subprocess.TimeoutExpired as error:
+    (out/(stem+'.jsonl.gz')).write_bytes(gzip.compress(error.stdout or b'',mtime=0))
+    (out/(stem+'.stderr')).write_bytes(error.stderr or b'')
+    (out/(stem+'.status.json')).write_text(json.dumps({'exit':None,'timed_out':True,'wall_limit_seconds':1800}))
+    raise
+   (out/(stem+'.jsonl.gz')).write_bytes(gzip.compress(r.stdout,mtime=0))
+   (out/(stem+'.stderr')).write_bytes(r.stderr)
+   (out/(stem+'.status.json')).write_text(json.dumps({'exit':r.returncode,'wall_seconds':time.monotonic()-t}))
+   assert r.returncode==0,r.stderr
+
+if __name__=='__main__':
+ out=pathlib.Path(sys.argv[1])
+ (out/'diagnosis.json').write_text(json.dumps({'valid':False,'performance_ready':False}))
+ if len(sys.argv)==3:run(out,pathlib.Path(sys.argv[2]).resolve())
+ result=audit(out);(out/'diagnosis.json').write_text(json.dumps(result,indent=2))
+ for c in result['cases']:
+  print(c['mode'],c['bytes'],[(t['windows'],round(t['ratio'],6),t['pass_5pct']) for t in c['audit']['consecutive_triples']])

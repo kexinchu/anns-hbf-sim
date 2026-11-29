@@ -1,0 +1,362 @@
+Analysis of sampling turnover_probe (pid 45965) every 1 millisecond
+Process:         turnover_probe [45965]
+Path:            /private/tmp/*/turnover_probe
+Load Address:    0x102e44000
+Identifier:      turnover_probe
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  Python [45934]
+Target Type:     live task
+
+Date/Time:       2026-11-29 03:39:40.338 -0500
+Launch Time:     2026-11-29 03:38:33.621 -0500
+OS Version:      macOS 26.4 (25E246)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         35.9M
+Physical footprint (peak):  89.8M
+Idle exit:                  untracked
+----
+
+Call graph:
+    629 Thread_27299339   DispatchQueue_1: com.apple.main-thread  (serial)
+      629 start  (in dyld) + 6992  [0x1808bbda4]
+        629 main  (in turnover_probe) + 3508  [0x102e45c74]  turnover_probe.cpp:34
+          629 hbf_eventlab::EventQueue::run()  (in turnover_probe) + 24  [0x102e9215c]  event_queue.cpp:80
+            623 hbf_eventlab::EventQueue::run_next()  (in turnover_probe) + 1464  [0x102e91e74]  event_queue.cpp:60
+            + 617 hbf_eventlab::EventQueue::invoke(hbf_eventlab::EventQueue::Event)  (in turnover_probe) + 264  [0x102e9187c]  event_queue.cpp:46
+            + ! 288 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in turnover_probe) + 472  [0x102e6a4c8]  device_driver.cpp:311
+            + ! : 259 hbf_eventlab::DeviceDriver::execute_media(unsigned int)  (in turnover_probe) + 2708  [0x102e6afb8]  device_driver.cpp:391
+            + ! : | 245 hbf_eventlab::DeviceDriver::prior_sense(hbf_eventlab::DeviceDriver::Transaction const&, hbf_eventlab::BankKey) const  (in turnover_probe) + 184  [0x102e6cd08]  device_driver.cpp:331
+            + ! : | + 94 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in turnover_probe) + 388  [0x102e8845c]  read_path.cpp:110
+            + ! : | + ! 36 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in turnover_probe) + 424  [0x102e87574]  read_path.cpp:61
+            + ! : | + ! : 32 hbf_eventlab::NandMediaState::unusable(hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>) const  (in turnover_probe) + 60  [0x102e81818]  nand_media_state.cpp:34
+            + ! : | + ! : | 28 std::__tree<std::__value_type<hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>, hbf_eventlab::NandMediaState::Block>, std::__map_value_compare<hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>, std::__value_type<hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>, hbf_eventlab::NandMediaState::Block>, true>>::find<hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>>(hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag> const&) const  (in turnover_probe) + 48,56,...  [0x102e819ac,0x102e819b4,...]  __tree:2098
+            + ! : | + ! : | 4 std::__tree<std::__value_type<hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>, hbf_eventlab::NandMediaState::Block>, std::__map_value_compare<hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>, std::__value_type<hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>, hbf_eventlab::NandMediaState::Block>, true>>::find<hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>>(hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag> const&) const  (in turnover_probe) + 132,152  [0x102e81a00,0x102e81a14]  __tree:2099
+            + ! : | + ! : 2 hbf_eventlab::NandMediaState::unusable(hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>) const  (in turnover_probe) + 8  [0x102e817e4]  nand_media_state.cpp:33
+            + ! : | + ! : 2 hbf_eventlab::NandMediaState::unusable(hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>) const  (in turnover_probe) + 48  [0x102e8180c]  nand_media_state.cpp:34
+            + ! : | + ! :   2 hbf_eventlab::NandMediaState::validate(hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>) const  (in turnover_probe) + 16  [0x102e8103c]  nand_media_state.cpp:5
+            + ! : | + ! 32 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in turnover_probe) + 176  [0x102e8747c]  read_path.cpp:46
+            + ! : | + ! : 29 hbf_eventlab::WritePath::read_view(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 72  [0x102e8225c]  write_path.cpp:35
+            + ! : | + ! : | 24 std::__tree<std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, std::__map_value_compare<hbf_eventlab::LogicalBlockKey, std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, true>>::find<hbf_eventlab::LogicalBlockKey>(hbf_eventlab::LogicalBlockKey const&) const  (in turnover_probe) + 56,48,...  [0x102e864b0,0x102e864a8,...]  __tree:2098
+            + ! : | + ! : | 5 std::__tree<std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, std::__map_value_compare<hbf_eventlab::LogicalBlockKey, std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, true>>::find<hbf_eventlab::LogicalBlockKey>(hbf_eventlab::LogicalBlockKey const&) const  (in turnover_probe) + 152,124,...  [0x102e86510,0x102e864f4,...]  __tree:2099
+            + ! : | + ! : 2 hbf_eventlab::WritePath::read_view(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 56  [0x102e8224c]  write_path.cpp:34
+            + ! : | + ! : | 2 hbf_eventlab::CapacityRetirementCoordinator::content_generation(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 24,40  [0x102e7b4b0,0x102e7b4c0]  capacity_retirement_coordinator.cpp:87
+            + ! : | + ! : 1 hbf_eventlab::WritePath::read_view(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 12  [0x102e82220]  write_path.cpp:33
+            + ! : | + ! 15 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in turnover_probe) + 388  [0x102e87550]  read_path.cpp:61
+            + ! : | + ! : 8 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 276  [0x102e7b7ac]  capacity_retirement_coordinator.cpp:99
+            + ! : | + ! : | 2 hbf_eventlab::CapacityRetirementCoordinator::resolve_unchecked(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 40  [0x102e7b608]  capacity_retirement_coordinator.cpp:92
+            + ! : | + ! : | + 1 hbf_eventlab::ZoneMapping::translate(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 4  [0x102e77464]  zone_mapping.cpp:42
+            + ! : | + ! : | + 1 hbf_eventlab::ZoneMapping::translate(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 36  [0x102e77484]  zone_mapping.cpp:43
+            + ! : | + ! : | 2 hbf_eventlab::CapacityRetirementCoordinator::resolve_unchecked(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 64  [0x102e7b620]  capacity_retirement_coordinator.cpp:92
+            + ! : | + ! : | + 1 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in turnover_probe) + 52  [0x102e76c84]  reference_address_layout.cpp:6
+            + ! : | + ! : | + ! 1 hbf_eventlab::Geometry::channel_dlus() const  (in turnover_probe) + 44  [0x102e76500]  device_description.cpp:11
+            + ! : | + ! : | + 1 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in turnover_probe) + 60  [0x102e76c8c]  reference_address_layout.cpp:6
+            + ! : | + ! : | 2 hbf_eventlab::CapacityRetirementCoordinator::resolve_unchecked(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 164  [0x102e7b684]  capacity_retirement_coordinator.cpp:94
+            + ! : | + ! : | + 2 hbf_eventlab::BlockReplacement::translate(hbf_eventlab::NandSlotAddress const&) const  (in turnover_probe) + 32,56  [0x102e78b68,0x102e78b80]  block_replacement.cpp:31
+            + ! : | + ! : | 1 hbf_eventlab::BlockReplacement::translate(hbf_eventlab::NandSlotAddress const&) const  (in turnover_probe) + 216  [0x102e78c20]  block_replacement.cpp:37
+            + ! : | + ! : | 1 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in turnover_probe) + 136  [0x102e76cd8]  reference_address_layout.cpp:15
+            + ! : | + ! : 3 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 64  [0x102e7b6d8]  capacity_retirement_coordinator.cpp:98
+            + ! : | + ! : | 2 hbf_eventlab::ReferenceAddressLayout::logical_view(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 52  [0x102e76d58]  reference_address_layout.cpp:17
+            + ! : | + ! : | + 2 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in turnover_probe) + 52  [0x102e76c84]  reference_address_layout.cpp:6
+            + ! : | + ! : | +   2 hbf_eventlab::Geometry::channel_dlus() const  (in turnover_probe) + 12  [0x102e764e0]  device_description.cpp:11
+            + ! : | + ! : | 1 hbf_eventlab::ReferenceAddressLayout::logical_view(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 84  [0x102e76d78]  reference_address_layout.cpp:20
+            + ! : | + ! : 3 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 100,96  [0x102e7b6fc,0x102e7b6f8]  capacity_retirement_coordinator.cpp:98
+            + ! : | + ! : 1 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 112  [0x102e7b708]  capacity_retirement_coordinator.cpp:98
+            + ! : | + ! :   1 hbf_eventlab::ReferenceAddressLayout::encode_logical(hbf_eventlab::LogicalNandAddress const&) const  (in turnover_probe) + 16  [0x102e76d98]  reference_address_layout.cpp:23
+            + ! : | + ! 4 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in turnover_probe) + 92  [0x102e87428]  read_path.cpp:45
+            + ! : | + ! : 2 hbf_eventlab::CapacityRetirementCoordinator::retired(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 72  [0x102e7b2e8]  capacity_retirement_coordinator.cpp:76
+            + ! : | + ! : | 1 hbf_eventlab::ReferenceAddressLayout::encode_logical(hbf_eventlab::LogicalNandAddress const&) const  (in turnover_probe) + 32  [0x102e76da8]  reference_address_layout.cpp:23
+            + ! : | + ! : | 1 hbf_eventlab::ReferenceAddressLayout::encode_logical(hbf_eventlab::LogicalNandAddress const&) const  (in turnover_probe) + 92  [0x102e76de4]  reference_address_layout.cpp:25
+            + ! : | + ! : 1 hbf_eventlab::CapacityRetirementCoordinator::retired(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 36  [0x102e7b2c4]  capacity_retirement_coordinator.cpp:76
+            + ! : | + ! : 1 hbf_eventlab::ReferenceAddressLayout::encode_logical(hbf_eventlab::LogicalNandAddress const&) const  (in turnover_probe) + 124  [0x102e76e04]  reference_address_layout.cpp:31
+            + ! : | + ! 3 hbf_eventlab::NandMediaState::unusable(hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>) const  (in turnover_probe) + 96  [0x102e8183c]  nand_media_state.cpp:34
+            + ! : | + ! 1 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in turnover_probe) + 424  [0x102e87574]  read_path.cpp:0
+            + ! : | + ! 1 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in turnover_probe) + 64  [0x102e8740c]  read_path.cpp:44
+            + ! : | + ! : 1 hbf_eventlab::ReferenceAddressLayout::logical_view(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 52  [0x102e76d58]  reference_address_layout.cpp:17
+            + ! : | + ! :   1 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in turnover_probe) + 128  [0x102e76cd0]  reference_address_layout.cpp:15
+            + ! : | + ! 1 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in turnover_probe) + 44  [0x102e873f8]  read_path.cpp:44
+            + ! : | + ! 1 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in turnover_probe) + 336  [0x102e8751c]  read_path.cpp:60
+            + ! : | + 44 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in turnover_probe) + 484  [0x102e884bc]  read_path.cpp:114
+            + ! : | + ! 37 hbf_eventlab::WritePath::read_view(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 72  [0x102e8225c]  write_path.cpp:35
+            + ! : | + ! : 30 std::__tree<std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, std::__map_value_compare<hbf_eventlab::LogicalBlockKey, std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, true>>::find<hbf_eventlab::LogicalBlockKey>(hbf_eventlab::LogicalBlockKey const&) const  (in turnover_probe) + 48,56,...  [0x102e864a8,0x102e864b0,...]  __tree:2098
+            + ! : | + ! : 6 std::__tree<std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, std::__map_value_compare<hbf_eventlab::LogicalBlockKey, std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, true>>::find<hbf_eventlab::LogicalBlockKey>(hbf_eventlab::LogicalBlockKey const&) const  (in turnover_probe) + 172,152,...  [0x102e86524,0x102e86510,...]  __tree:2099
+            + ! : | + ! : 1 std::__tree<std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, std::__map_value_compare<hbf_eventlab::LogicalBlockKey, std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, true>>::find<hbf_eventlab::LogicalBlockKey>(hbf_eventlab::LogicalBlockKey const&) const  (in turnover_probe) + 220  [0x102e86554]  __tree:2102
+            + ! : | + ! 3 hbf_eventlab::WritePath::read_view(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 56  [0x102e8224c]  write_path.cpp:34
+            + ! : | + ! : 1 hbf_eventlab::CapacityRetirementCoordinator::content_generation(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 72  [0x102e7b4e0]  capacity_retirement_coordinator.cpp:87
+            + ! : | + ! : | 1 hbf_eventlab::ReferenceAddressLayout::encode_logical(hbf_eventlab::LogicalNandAddress const&) const  (in turnover_probe) + 96  [0x102e76de8]  reference_address_layout.cpp:23
+            + ! : | + ! : 1 hbf_eventlab::CapacityRetirementCoordinator::content_generation(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 60  [0x102e7b4d4]  capacity_retirement_coordinator.cpp:87
+            + ! : | + ! : 1 hbf_eventlab::ReferenceAddressLayout::encode_logical(hbf_eventlab::LogicalNandAddress const&) const  (in turnover_probe) + 124  [0x102e76e04]  reference_address_layout.cpp:31
+            + ! : | + ! 2 hbf_eventlab::WritePath::read_view(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 0,12  [0x102e82214,0x102e82220]  write_path.cpp:33
+            + ! : | + ! 1 hbf_eventlab::CapacityRetirementCoordinator::content_generation(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 244  [0x102e7b58c]  capacity_retirement_coordinator.cpp:89
+            + ! : | + ! 1 hbf_eventlab::WritePath::read_view(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 92  [0x102e82270]  write_path.cpp:38
+            + ! : | + 39 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in turnover_probe) + 128,84,...  [0x102e88358,0x102e8832c,...]  read_path.cpp:108
+            + ! : | + 34 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in turnover_probe) + 320,352,...  [0x102e88418,0x102e88438,...]  read_path.cpp:109
+            + ! : | + 24 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in turnover_probe) + 696  [0x102e88590]  read_path.cpp:118
+            + ! : | + ! 16 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 276  [0x102e7b7ac]  capacity_retirement_coordinator.cpp:99
+            + ! : | + ! : 6 hbf_eventlab::CapacityRetirementCoordinator::resolve_unchecked(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 164  [0x102e7b684]  capacity_retirement_coordinator.cpp:94
+            + ! : | + ! : | 4 hbf_eventlab::BlockReplacement::translate(hbf_eventlab::NandSlotAddress const&) const  (in turnover_probe) + 56,76  [0x102e78b80,0x102e78b94]  block_replacement.cpp:31
+            + ! : | + ! : | 1 hbf_eventlab::BlockReplacement::translate(hbf_eventlab::NandSlotAddress const&) const  (in turnover_probe) + 108  [0x102e78bb4]  block_replacement.cpp:32
+            + ! : | + ! : | 1 hbf_eventlab::BlockReplacement::translate(hbf_eventlab::NandSlotAddress const&) const  (in turnover_probe) + 156  [0x102e78be4]  block_replacement.cpp:34
+            + ! : | + ! : |   1 std::__tree<std::__value_type<hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag>, unsigned long long>, std::__map_value_compare<hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag>, std::__value_type<hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag>, unsigned long long>, true>>::find<hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag>>(hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag> const&)  (in turnover_probe) + 0  [0x102e79b4c]  __tree:2088
+            + ! : | + ! : 5 hbf_eventlab::CapacityRetirementCoordinator::resolve_unchecked(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 64  [0x102e7b620]  capacity_retirement_coordinator.cpp:92
+            + ! : | + ! : | 2 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in turnover_probe) + 52  [0x102e76c84]  reference_address_layout.cpp:6
+            + ! : | + ! : | + 2 hbf_eventlab::Geometry::channel_dlus() const  (in turnover_probe) + 20  [0x102e764e8]  device_description.cpp:11
+            + ! : | + ! : | 2 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in turnover_probe) + 52,60  [0x102e76c84,0x102e76c8c]  reference_address_layout.cpp:6
+            + ! : | + ! : | 1 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in turnover_probe) + 124  [0x102e76ccc]  reference_address_layout.cpp:14
+            + ! : | + ! : 2 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in turnover_probe) + 136  [0x102e76cd8]  reference_address_layout.cpp:15
+            + ! : | + ! : 1 hbf_eventlab::BlockReplacement::translate(hbf_eventlab::NandSlotAddress const&) const  (in turnover_probe) + 216  [0x102e78c20]  block_replacement.cpp:37
+            + ! : | + ! : 1 hbf_eventlab::CapacityRetirementCoordinator::resolve_unchecked(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 40  [0x102e7b608]  capacity_retirement_coordinator.cpp:92
+            + ! : | + ! : | 1 hbf_eventlab::ZoneMapping::translate(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 20  [0x102e77474]  zone_mapping.cpp:43
+            + ! : | + ! : 1 hbf_eventlab::CapacityRetirementCoordinator::resolve_unchecked(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 100  [0x102e7b644]  capacity_retirement_coordinator.cpp:93
+            + ! : | + ! :   1 std::__tree<std::__value_type<hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag>, hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>>, std::__map_value_compare<hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag>, std::__value_type<hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag>, hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>>, true>>::find<hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag>>(hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag> const&) const  (in turnover_probe) + 216  [0x102e7f980]  __tree:0
+            + ! : | + ! 5 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 64  [0x102e7b6d8]  capacity_retirement_coordinator.cpp:98
+            + ! : | + ! : 3 hbf_eventlab::ReferenceAddressLayout::logical_view(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 52  [0x102e76d58]  reference_address_layout.cpp:17
+            + ! : | + ! : | 3 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in turnover_probe) + 60,28  [0x102e76c8c,0x102e76c6c]  reference_address_layout.cpp:6
+            + ! : | + ! : 1 hbf_eventlab::ReferenceAddressLayout::logical_view(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 4  [0x102e76d28]  reference_address_layout.cpp:16
+            + ! : | + ! : 1 hbf_eventlab::ReferenceAddressLayout::logical_view(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 84  [0x102e76d78]  reference_address_layout.cpp:20
+            + ! : | + ! 1 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 112  [0x102e7b708]  capacity_retirement_coordinator.cpp:98
+            + ! : | + ! : 1 hbf_eventlab::ReferenceAddressLayout::encode_logical(hbf_eventlab::LogicalNandAddress const&) const  (in turnover_probe) + 68  [0x102e76dcc]  reference_address_layout.cpp:24
+            + ! : | + ! 1 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 100  [0x102e7b6fc]  capacity_retirement_coordinator.cpp:98
+            + ! : | + ! 1 hbf_eventlab::ReferenceAddressLayout::encode_logical(hbf_eventlab::LogicalNandAddress const&) const  (in turnover_probe) + 124  [0x102e76e04]  reference_address_layout.cpp:31
+            + ! : | + 3 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in turnover_probe) + 456  [0x102e884a0]  read_path.cpp:113
+            + ! : | + ! 2 hbf_eventlab::ReferenceAddressLayout::logical_view(hbf_eventlab::ChannelAddress) const  (in turnover_probe) + 52  [0x102e76d58]  reference_address_layout.cpp:17
+            + ! : | + ! : 1 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in turnover_probe) + 124  [0x102e76ccc]  reference_address_layout.cpp:14
+            + ! : | + ! : 1 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in turnover_probe) + 52  [0x102e76c84]  reference_address_layout.cpp:6
+            + ! : | + ! 1 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in turnover_probe) + 140  [0x102e76cdc]  reference_address_layout.cpp:15
+            + ! : | + 2 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in turnover_probe) + 428  [0x102e88484]  read_path.cpp:111
+            + ! : | + ! 2 hbf_eventlab::ReadOrderTracker::head(std::pair<unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>>) const  (in turnover_probe) + 12  [0x102e88600]  read_order_tracker.hpp:19
+            + ! : | + 2 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in turnover_probe) + 468  [0x102e884ac]  read_path.cpp:114
+            + ! : | + 1 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in turnover_probe) + 132  [0x102e87450]  read_path.cpp:64
+            + ! : | + 1 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in turnover_probe) + 452  [0x102e8849c]  read_path.cpp:113
+            + ! : | + 1 hbf_eventlab::WritePath::read_view(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 168  [0x102e822bc]  write_path.cpp:41
+            + ! : | 13 hbf_eventlab::DeviceDriver::prior_sense(hbf_eventlab::DeviceDriver::Transaction const&, hbf_eventlab::BankKey) const  (in turnover_probe) + 432,396,...  [0x102e6ce00,0x102e6cddc,...]  device_driver.cpp:331
+            + ! : | 1 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in turnover_probe) + 264  [0x102e883e0]  read_path.cpp:119
+            + ! : 13 hbf_eventlab::DeviceDriver::execute_media(unsigned int)  (in turnover_probe) + 2356,2388,...  [0x102e6ae58,0x102e6ae78,...]  device_driver.cpp:381
+            + ! : 9 hbf_eventlab::DeviceDriver::execute_media(unsigned int)  (in turnover_probe) + 2420,2408,...  [0x102e6ae98,0x102e6ae8c,...]  device_driver.cpp:382
+            + ! : 3 hbf_eventlab::DeviceDriver::execute_media(unsigned int)  (in turnover_probe) + 2492  [0x102e6aee0]  device_driver.cpp:383
+            + ! : | 2 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in turnover_probe) + 128,132  [0x102e88358,0x102e8835c]  read_path.cpp:108
+            + ! : | 1 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in turnover_probe) + 468  [0x102e884ac]  read_path.cpp:114
+            + ! : 3 hbf_eventlab::DeviceDriver::execute_media(unsigned int)  (in turnover_probe) + 2784  [0x102e6b004]  device_driver.cpp:391
+            + ! : | 2 hbf_eventlab::DeviceDriver::wait(hbf_eventlab::DeviceDriver::Transaction&, std::vector<hbf_eventlab::WaitKey> const&)  (in turnover_probe) + 216  [0x102e68834]  device_driver.cpp:180
+            + ! : | + 2 hbf_eventlab::AdmissionWaitRegistry::observe(hbf_eventlab::WaitKey) const  (in turnover_probe) + 36  [0x102e8cfe8]  admission_wait_registry.cpp:11
+            + ! : | +   2 std::__tree<std::__value_type<hbf_eventlab::WaitKey, unsigned long long>, std::__map_value_compare<hbf_eventlab::WaitKey, std::__value_type<hbf_eventlab::WaitKey, unsigned long long>, true>>::find<hbf_eventlab::WaitKey>(hbf_eventlab::WaitKey const&) const  (in turnover_probe) + 52,76  [0x102e8dc90,0x102e8dca8]  __tree:2098
+            + ! : | 1 hbf_eventlab::DeviceDriver::wait(hbf_eventlab::DeviceDriver::Transaction&, std::vector<hbf_eventlab::WaitKey> const&)  (in turnover_probe) + 496  [0x102e6894c]  device_driver.cpp:182
+            + ! : |   1 hbf_eventlab::AdmissionWaitRegistry::subscribe(std::vector<hbf_eventlab::WaitObservation> const&, std::function<void ()>)  (in turnover_probe) + 424  [0x102e8d4e4]  admission_wait_registry.cpp:48
+            + ! : |     1 std::__tree_node_base<void*>*& std::__tree<std::__value_type<hbf_eventlab::WaitKey, std::set<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>>>, std::__map_value_compare<hbf_eventlab::WaitKey, std::__value_type<hbf_eventlab::WaitKey, std::set<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>>>, true>>::__find_equal<hbf_eventlab::WaitKey>(std::__tree_end_node<std::__tree_node_base<void*>*>*&, hbf_eventlab::WaitKey const&)  (in turnover_probe) + 180  [0x102e8e3c8]  __tree:1687
+            + ! : 1 hbf_eventlab::DeviceDriver::execute_media(unsigned int)  (in turnover_probe) + 2344  [0x102e6ae4c]  device_driver.cpp:380
+            + ! 157 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in turnover_probe) + 484  [0x102e6a4d4]  device_driver.cpp:312
+            + ! : 137 hbf_eventlab::DeviceDriver::queue_responses(unsigned int)  (in turnover_probe) + 272  [0x102e6c4f0]  device_driver.cpp:467
+            + ! : | 122 hbf_eventlab::ReadPath::response(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in turnover_probe) + 92,96,...  [0x102e89b88,0x102e89b8c,...]  read_path.cpp:230
+            + ! : | 10 hbf_eventlab::ReadPath::response(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in turnover_probe) + 196  [0x102e89bf0]  read_path.cpp:233
+            + ! : | + 8 hbf_eventlab::BankCache::load(hbf_eventlab::Quantity<hbf_eventlab::ReadResultTag>) const  (in turnover_probe) + 28,48,...  [0x102e64c84,0x102e64c98,...]  bank_cache.cpp:73
+            + ! : | + 2 hbf_eventlab::BankCache::load(hbf_eventlab::Quantity<hbf_eventlab::ReadResultTag>) const  (in turnover_probe) + 96  [0x102e64cc8]  bank_cache.cpp:73
+            + ! : | +   2 hbf_eventlab::BankCache::get(hbf_eventlab::CacheFill) const  (in turnover_probe) + 64,80  [0x102e6442c,0x102e6443c]  bank_cache.cpp:38
+            + ! : | 5 hbf_eventlab::ReadPath::response(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in turnover_probe) + 140  [0x102e89bb8]  read_path.cpp:231
+            + ! : 8 hbf_eventlab::DeviceDriver::queue_responses(unsigned int)  (in turnover_probe) + 100,116,...  [0x102e6c444,0x102e6c454,...]  device_driver.cpp:464
+            + ! : 4 hbf_eventlab::DeviceDriver::queue_responses(unsigned int)  (in turnover_probe) + 164,152  [0x102e6c484,0x102e6c478]  device_driver.cpp:465
+            + ! : 4 hbf_eventlab::ReadPath::response(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in turnover_probe) + 228,232  [0x102e89c10,0x102e89c14]  read_path.cpp:234
+            + ! : 3 hbf_eventlab::DeviceDriver::queue_responses(unsigned int)  (in turnover_probe) + 308  [0x102e6c514]  device_driver.cpp:469
+            + ! : | 3 hbf_eventlab::ReadPath::result_in(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>, hbf_eventlab::IReadResultStorage const&) const  (in turnover_probe) + 60,64  [0x102e898f4,0x102e898f8]  read_path.cpp:217
+            + ! : 1 hbf_eventlab::DeviceDriver::queue_responses(unsigned int)  (in turnover_probe) + 480  [0x102e6c5c0]  device_driver.cpp:485
+            + ! :   1 std::__function::__func<main::$_3, void (hbf_eventlab::DeviceTrace const&)>::operator()(hbf_eventlab::DeviceTrace const&)  (in turnover_probe) + 64  [0x102e47f20]  function.h:311
+            + ! 113 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in turnover_probe) + 340  [0x102e6a444]  device_driver.cpp:307
+            + ! : 104 hbf_eventlab::ReadPath::candidate(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in turnover_probe) + 56,76,...  [0x102e88274,0x102e88288,...]  read_path.cpp:103
+            + ! : 8 hbf_eventlab::ReadPath::candidate(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in turnover_probe) + 112,104,...  [0x102e882ac,0x102e882a4,...]  read_path.cpp:104
+            + ! : 1 hbf_eventlab::ReadPath::candidate(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in turnover_probe) + 148  [0x102e882d0]  read_path.cpp:0
+            + ! 11 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in turnover_probe) + 280,296,...  [0x102e6a408,0x102e6a418,...]  device_driver.cpp:305
+            + ! 11 std::__function::__func<hbf_eventlab::HostDriver::schedule(hbf_eventlab::Quantity<hbf_eventlab::TickTag>, std::function<void ()>)::$_4, void ()>::operator()()  (in turnover_probe) + 212  [0x102e56a00]  function.h:311
+            + ! : 3 hbf_eventlab::HostDriver::pump(unsigned int)  (in turnover_probe) + 140  [0x102e4fb04]  host_driver.cpp:120
+            + ! : | 2 hbf_eventlab::AdmissionWaitRegistry::cancel(hbf_eventlab::Quantity<hbf_eventlab::WaitTag>)  (in turnover_probe) + 64  [0x102e8d878]  admission_wait_registry.cpp:55
+            + ! : | 1 hbf_eventlab::AdmissionWaitRegistry::cancel(hbf_eventlab::Quantity<hbf_eventlab::WaitTag>)  (in turnover_probe) + 192  [0x102e8d8f8]  admission_wait_registry.cpp:57
+            + ! : |   1 hbf_eventlab::AdmissionWaitRegistry::disarm(hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, hbf_eventlab::AdmissionWaitRegistry::Wait&)  (in turnover_probe) + 128  [0x102e8d09c]  admission_wait_registry.cpp:16
+            + ! : |     1 std::__tree<std::__value_type<hbf_eventlab::WaitKey, std::set<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>>>, std::__map_value_compare<hbf_eventlab::WaitKey, std::__value_type<hbf_eventlab::WaitKey, std::set<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>>>, true>>::find<hbf_eventlab::WaitKey>(hbf_eventlab::WaitKey const&)  (in turnover_probe) + 60  [0x102e8dda4]  __tree:2088
+            + ! : 3 hbf_eventlab::HostDriver::pump(unsigned int)  (in turnover_probe) + 2304  [0x102e50378]  host_driver.cpp:182
+            + ! : | 1 hbf_eventlab::DeviceDriver::try_submit(hbf_eventlab::LocalTransaction const&, std::function<void (hbf_eventlab::DeliveredResponse const&)>, std::function<void (hbf_eventlab::AcceptedNotice const&)>)  (in turnover_probe) + 1768  [0x102e67c14]  device_driver.cpp:141
+            + ! : | + 1 std::__tree<std::__value_type<unsigned long long, hbf_eventlab::DeviceDriver::Transaction>, std::__map_value_compare<unsigned long long, std::__value_type<unsigned long long, hbf_eventlab::DeviceDriver::Transaction>, true>>::__emplace_unique_key_args<unsigned long long, unsigned long long const&, hbf_eventlab::DeviceDriver::Transaction>(unsigned long long const&, unsigned long long const&, hbf_eventlab::DeviceDriver::Transaction&&)  (in turnover_probe) + 96  [0x102e72cb4]  __tree:1782
+            + ! : | 1 hbf_eventlab::DeviceDriver::try_submit(hbf_eventlab::LocalTransaction const&, std::function<void (hbf_eventlab::DeliveredResponse const&)>, std::function<void (hbf_eventlab::AcceptedNotice const&)>)  (in turnover_probe) + 1952  [0x102e67ccc]  device_driver.cpp:142
+            + ! : | + 1 std::__tree_balance_after_insert[abi:ne180100]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in turnover_probe) + 92  [0x102e476a4]  __tree:0
+            + ! : | 1 hbf_eventlab::DeviceDriver::try_submit(hbf_eventlab::LocalTransaction const&, std::function<void (hbf_eventlab::DeliveredResponse const&)>, std::function<void (hbf_eventlab::AcceptedNotice const&)>)  (in turnover_probe) + 2044  [0x102e67d28]  device_driver.cpp:143
+            + ! : |   1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x180c2e7e8]
+            + ! : |     1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 820  [0x180a9a208]
+            + ! : 1 hbf_eventlab::HostDriver::pump(unsigned int)  (in turnover_probe) + 432  [0x102e4fc28]  host_driver.cpp:127
+            + ! : | 1 hbf_eventlab::DeviceDriver::channel_send_blockers(unsigned int) const  (in turnover_probe) + 96  [0x102e67408]  device_driver.cpp:108
+            + ! : |   1 hbf_eventlab::AdmissionWaitRegistry::observe(hbf_eventlab::WaitKey) const  (in turnover_probe) + 36  [0x102e8cfe8]  admission_wait_registry.cpp:11
+            + ! : |     1 std::__tree<std::__value_type<hbf_eventlab::WaitKey, unsigned long long>, std::__map_value_compare<hbf_eventlab::WaitKey, std::__value_type<hbf_eventlab::WaitKey, unsigned long long>, true>>::find<hbf_eventlab::WaitKey>(hbf_eventlab::WaitKey const&) const  (in turnover_probe) + 60  [0x102e8dc98]  __tree:2098
+            + ! : 1 hbf_eventlab::HostDriver::pump(unsigned int)  (in turnover_probe) + 4372  [0x102e50b8c]  host_driver.cpp:210
+            + ! : 1 hbf_eventlab::HostDriver::pump(unsigned int)  (in turnover_probe) + 4740  [0x102e50cfc]  host_driver.cpp:211
+            + ! : | 1 std::__tree_balance_after_insert[abi:ne180100]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in turnover_probe) + 24  [0x102e47660]  __tree:0
+            + ! : 1 hbf_eventlab::HostDriver::pump(unsigned int)  (in turnover_probe) + 5116  [0x102e50e74]  host_driver.cpp:217
+            + ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 232  [0x180a95154]
+            + ! : 1 hbf_eventlab::HostDriver::pump(unsigned int)  (in turnover_probe) + 5844  [0x102e5114c]  host_driver.cpp:221
+            + ! :   1 hbf_eventlab::RuntimeScope::~RuntimeScope()  (in turnover_probe) + 20  [0x102e488f8]  runtime_profile.cpp:38
+            + ! 9 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in turnover_probe) + 236  [0x102e6a3dc]  device_driver.cpp:309
+            + ! : 5 hbf_eventlab::DeviceDriver::try_cache(hbf_eventlab::DeviceDriver::Transaction&)  (in turnover_probe) + 772,760,...  [0x102e69c7c,0x102e69c70,...]  new:0
+            + ! : 3 hbf_eventlab::DeviceDriver::try_cache(hbf_eventlab::DeviceDriver::Transaction&)  (in turnover_probe) + 120  [0x102e699f0]  device_driver.cpp:275
+            + ! : | 2 hbf_eventlab::ReadPath::resolve_terminal(hbf_eventlab::ReadCandidate)  (in turnover_probe) + 52  [0x102e88908]  read_path.cpp:129
+            + ! : | + 1 hbf_eventlab::ReadPath::resolve_terminal_state(hbf_eventlab::ReadCandidate)  (in turnover_probe) + 280  [0x102e88b78]  read_path.cpp:143
+            + ! : | + 1 hbf_eventlab::ReadPath::resolve_terminal_state(hbf_eventlab::ReadCandidate)  (in turnover_probe) + 320  [0x102e88ba0]  read_path.cpp:144
+            + ! : | +   1 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in turnover_probe) + 424  [0x102e87574]  read_path.cpp:61
+            + ! : | +     1 hbf_eventlab::NandMediaState::unusable(hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>) const  (in turnover_probe) + 48  [0x102e8180c]  nand_media_state.cpp:34
+            + ! : | +       1 hbf_eventlab::NandMediaState::validate(hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>) const  (in turnover_probe) + 32  [0x102e8104c]  nand_media_state.cpp:5
+            + ! : | 1 hbf_eventlab::ReadPath::resolve_terminal(hbf_eventlab::ReadCandidate)  (in turnover_probe) + 284  [0x102e889f0]  read_path.cpp:131
+            + ! : 1 hbf_eventlab::DeviceDriver::try_cache(hbf_eventlab::DeviceDriver::Transaction&)  (in turnover_probe) + 64  [0x102e699b8]  device_driver.cpp:273
+            + ! 6 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in turnover_probe) + 180  [0x102e6a3a4]  device_driver.cpp:302
+            + ! : 4 hbf_eventlab::DeviceDriver::admit(hbf_eventlab::DeviceDriver::Transaction&)  (in turnover_probe) + 568  [0x102e68cd8]  device_driver.cpp:216
+            + ! : | 3 hbf_eventlab::ReadPath::submit(hbf_eventlab::HostCommand const&)  (in turnover_probe) + 532  [0x102e87a4c]  read_path.cpp:95
+            + ! : | + 2 hbf_eventlab::ReadPath::arm(hbf_eventlab::ReadCandidate)  (in turnover_probe) + 1104  [0x102e88064]  read_path.cpp:169
+            + ! : | + ! 1 hbf_eventlab::AdmissionWaitRegistry::subscribe(std::vector<hbf_eventlab::WaitObservation> const&, std::function<void ()>)  (in turnover_probe) + 364  [0x102e8d4a8]  admission_wait_registry.cpp:47
+            + ! : | + ! : 1 std::__tree<std::__value_type<hbf_eventlab::WaitKey, unsigned long long>, std::__map_value_compare<hbf_eventlab::WaitKey, std::__value_type<hbf_eventlab::WaitKey, unsigned long long>, true>>::find<hbf_eventlab::WaitKey>(hbf_eventlab::WaitKey const&) const  (in turnover_probe) + 92  [0x102e8dcb8]  __tree:2098
+            + ! : | + ! 1 hbf_eventlab::AdmissionWaitRegistry::subscribe(std::vector<hbf_eventlab::WaitObservation> const&, std::function<void ()>)  (in turnover_probe) + 664  [0x102e8d5d4]  admission_wait_registry.cpp:48
+            + ! : | + !   1 std::__tree_balance_after_insert[abi:ne180100]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in turnover_probe) + 84  [0x102e4769c]  __tree:310
+            + ! : | + 1 hbf_eventlab::ReadPath::arm(hbf_eventlab::ReadCandidate)  (in turnover_probe) + 1188  [0x102e880b8]  read_path.cpp:178
+            + ! : | +   1 _xzm_free  (in libsystem_malloc.dylib) + 304  [0x180a9519c]
+            + ! : | 1 hbf_eventlab::ReadPath::submit(hbf_eventlab::HostCommand const&)  (in turnover_probe) + 480  [0x102e87a18]  read_path.cpp:93
+            + ! : |   1 hbf_eventlab::ReadPath::accept_parent(hbf_eventlab::HostCommand const&)  (in turnover_probe) + 180  [0x102e87124]  read_path.cpp:39
+            + ! : |     1 std::__tree<std::__value_type<std::pair<unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>>, hbf_eventlab::ReadPath::Parent>, std::__map_value_compare<std::pair<unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>>, std::__value_type<std::pair<unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>>, hbf_eventlab::ReadPath::Parent>, true>>::__emplace_unique_key_args<std::pair<unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>>, std::pair<unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>>, hbf_eventlab::ReadPath::Parent>(std::pair<unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>> const&, std::pair<unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>>&&, hbf_eventlab::ReadPath::Parent&&)  (in turnover_probe) + 100  [0x102e8bc48]  __tree:1782
+            + ! : 2 hbf_eventlab::DeviceDriver::admit(hbf_eventlab::DeviceDriver::Transaction&)  (in turnover_probe) + 2340  [0x102e693c4]  device_driver.cpp:241
+            + ! :   2 hbf_eventlab::DeviceDriver::release_batches(unsigned int, std::vector<std::vector<hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>>> const&)  (in turnover_probe) + 176,184  [0x102e69df0,0x102e69df8]  device_driver.cpp:250
+            + ! 4 std::__function::__func<hbf_eventlab::DeviceDriver::try_cache(hbf_eventlab::DeviceDriver::Transaction&)::$_13, void ()>::operator()()  (in turnover_probe) + 152  [0x102e74230]  function.h:311
+            + ! : 2 hbf_eventlab::ReadPath::serve_cached(hbf_eventlab::ReadCandidate, hbf_eventlab::ReadResultLease)  (in turnover_probe) + 216  [0x102e896e4]  read_path.cpp:210
+            + ! : | 2 hbf_eventlab::ReadPath::resolve_terminal(hbf_eventlab::ReadCandidate)  (in turnover_probe) + 52  [0x102e88908]  read_path.cpp:129
+            + ! : |   2 hbf_eventlab::ReadPath::resolve_terminal_state(hbf_eventlab::ReadCandidate)  (in turnover_probe) + 320  [0x102e88ba0]  read_path.cpp:144
+            + ! : |     1 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in turnover_probe) + 176  [0x102e8747c]  read_path.cpp:46
+            + ! : |     + 1 hbf_eventlab::WritePath::read_view(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe) + 72  [0x102e8225c]  write_path.cpp:35
+            + ! : |     +   1 std::__tree<std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, std::__map_value_compare<hbf_eventlab::LogicalBlockKey, std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, true>>::find<hbf_eventlab::LogicalBlockKey>(hbf_eventlab::LogicalBlockKey const&) const  (in turnover_probe) + 88  [0x102e864d0]  __tree:2098
+            + ! : |     1 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in turnover_probe) + 272  [0x102e874dc]  read_path.cpp:56
+            + ! : 1 hbf_eventlab::ReadPath::serve_cached(hbf_eventlab::ReadCandidate, hbf_eventlab::ReadResultLease)  (in turnover_probe) + 108  [0x102e89678]  read_path.cpp:210
+            + ! : 1 hbf_eventlab::ReadPath::serve_cached(hbf_eventlab::ReadCandidate, hbf_eventlab::ReadResultLease)  (in turnover_probe) + 564  [0x102e89840]  read_path.cpp:213
+            + ! :   1 hbf_eventlab::ReadPath::complete(hbf_eventlab::ReadPath::Parent&, hbf_eventlab::ReadPath::Result, std::optional<hbf_eventlab::ReadResultLease>)  (in turnover_probe) + 88  [0x102e88764]  read_path.cpp:122
+            + ! :     1 hbf_eventlab::AdmissionWaitRegistry::cancel(hbf_eventlab::Quantity<hbf_eventlab::WaitTag>)  (in turnover_probe) + 204  [0x102e8d904]  admission_wait_registry.cpp:57
+            + ! :       1 std::__tree<std::__value_type<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, hbf_eventlab::AdmissionWaitRegistry::Wait>, std::__map_value_compare<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, std::__value_type<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, hbf_eventlab::AdmissionWaitRegistry::Wait>, true>>::erase(std::__tree_const_iterator<std::__value_type<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, hbf_eventlab::AdmissionWaitRegistry::Wait>, std::__tree_node<std::__value_type<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, hbf_eventlab::AdmissionWaitRegistry::Wait>, void*>*, long>)  (in turnover_probe) + 152  [0x102e8df0c]  __tree:2050
+            + ! :         1 _xzm_free  (in libsystem_malloc.dylib) + 780  [0x180a95378]
+            + ! 3 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in turnover_probe) + 496  [0x102e6a4e0]  device_driver.cpp:313
+            + ! : 1 hbf_eventlab::DeviceDriver::start_response(unsigned int)  (in turnover_probe) + 64  [0x102e6c6cc]  device_driver.cpp:0
+            + ! : 1 hbf_eventlab::DeviceDriver::start_response(unsigned int)  (in turnover_probe) + 244  [0x102e6c780]  device_driver.cpp:492
+            + ! : 1 hbf_eventlab::DeviceDriver::start_response(unsigned int)  (in turnover_probe) + 992  [0x102e6ca6c]  device_driver.cpp:505
+            + ! :   1 hbf_eventlab::DeviceDriver::schedule(hbf_eventlab::Quantity<hbf_eventlab::TickTag>, hbf_eventlab::EventPhase, std::function<void ()>)  (in turnover_probe) + 68  [0x102e66e30]  device_driver.cpp:90
+            + ! :     1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x180c2e7e8]
+            + ! :       1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 472  [0x180a9a0ac]
+            + ! 3 std::__function::__func<hbf_eventlab::DeviceDriver::deliver(unsigned long long)::$_20, void ()>::operator()()  (in turnover_probe) + 936  [0x102e75b30]  function.h:311
+            + ! : 3 hbf_eventlab::DeviceDriver::detach_external(hbf_eventlab::DeliveredResponse, std::function<void (hbf_eventlab::DeliveredResponse const&)>, hbf_eventlab::ChannelAddress, unsigned long long)  (in turnover_probe) + 420  [0x102e70190]  external_reset_control.inc:34
+            + ! :   3 hbf_eventlab::DeviceDriver::receive_external(hbf_eventlab::DeviceDriver::ExternalPacket const&)  (in turnover_probe) + 1044  [0x102e707fc]  external_reset_control.inc:50
+            + ! :     3 std::__function::__func<hbf_eventlab::HostDriver::pump(unsigned int)::$_1, void (hbf_eventlab::DeliveredResponse const&)>::operator()(hbf_eventlab::DeliveredResponse const&)  (in turnover_probe) + 80  [0x102e57014]  function.h:311
+            + ! :       3 hbf_eventlab::HostDriver::receive(hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>, hbf_eventlab::DeliveredResponse const&)  (in turnover_probe) + 3984  [0x102e53d58]  host_driver.cpp:360
+            + ! :         2 hbf_eventlab::HostDriver::schedule(hbf_eventlab::Quantity<hbf_eventlab::TickTag>, std::function<void ()>)  (in turnover_probe) + 568  [0x102e4f0e8]  host_driver.cpp:65
+            + ! :         | 2 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x180c2e7e8]
+            + ! :         |   1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 420  [0x180a9a078]
+            + ! :         |   1 malloc_type_malloc  (in libsystem_malloc.dylib) + 28  [0x180a88000]
+            + ! :         1 hbf_eventlab::HostDriver::schedule(hbf_eventlab::Quantity<hbf_eventlab::TickTag>, std::function<void ()>)  (in turnover_probe) + 340  [0x102e4f004]  host_driver.cpp:64
+            + ! :           1 hbf_eventlab::EventQueue::schedule_at(hbf_eventlab::Quantity<hbf_eventlab::TickTag>, hbf_eventlab::EventPhase, std::function<void ()>)  (in turnover_probe) + 224  [0x102e90f38]  event_queue.cpp:15
+            + ! 2 hbf_eventlab::DeviceDriver::deliver(unsigned long long)  (in turnover_probe) + 408  [0x102e6d488]  device_driver.cpp:512
+            + ! : 2 hbf_eventlab::ReadPath::response_delivered(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>)  (in turnover_probe) + 244  [0x102e8a390]  read_path.cpp:260
+            + ! :   2 hbf_eventlab::CommandAdmission::response_delivered(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>)  (in turnover_probe) + 148,160  [0x102e8cd04,0x102e8cd10]  command_admission.cpp:63
+            + ! 2 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in turnover_probe) + 340,344  [0x102e6a444,0x102e6a448]  device_driver.cpp:307
+            + ! 1 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in turnover_probe) + 236  [0x102e6a3dc]  device_driver.cpp:304
+            + ! 1 hbf_eventlab::DeviceDriver::try_cache(hbf_eventlab::DeviceDriver::Transaction&)  (in turnover_probe) + 808  [0x102e69ca0]  device_driver.cpp:295
+            + ! 1 std::__function::__func<hbf_eventlab::DeviceDriver::deliver(unsigned long long)::$_20, void ()>::operator()()  (in turnover_probe) + 412  [0x102e75924]  function.h:311
+            + ! 1 std::__function::__func<hbf_eventlab::DeviceDriver::schedule(hbf_eventlab::Quantity<hbf_eventlab::TickTag>, hbf_eventlab::EventPhase, std::function<void ()>)::$_5, void ()>::operator()()  (in turnover_probe) + 188  [0x102e72bd0]  function.h:311
+            + ! : 1 _xzm_free  (in libsystem_malloc.dylib) + 564  [0x180a952a0]
+            + ! 1 std::__function::__func<hbf_eventlab::DeviceDriver::schedule(hbf_eventlab::Quantity<hbf_eventlab::TickTag>, hbf_eventlab::EventPhase, std::function<void ()>)::$_5, void ()>::operator()()  (in turnover_probe) + 48  [0x102e72b44]  function.h:311
+            + ! 1 std::__function::__func<hbf_eventlab::DeviceDriver::start_response(unsigned int)::$_18, void ()>::operator()()  (in turnover_probe) + 104  [0x102e7553c]  function.h:311
+            + ! : 1 hbf_eventlab::DeviceDriver::schedule(hbf_eventlab::Quantity<hbf_eventlab::TickTag>, hbf_eventlab::EventPhase, std::function<void ()>)  (in turnover_probe) + 196  [0x102e66eb0]  device_driver.cpp:91
+            + ! :   1 std::__function::__func<hbf_eventlab::DeviceDriver::request_pump(unsigned int)::$_9, void ()>::__clone(std::__function::__base<void ()>*) const  (in turnover_probe) + 8  [0x102e73630]  function.h:292
+            + ! 1 std::__function::__func<hbf_eventlab::DeviceDriver::try_submit(hbf_eventlab::LocalTransaction const&, std::function<void (hbf_eventlab::DeliveredResponse const&)>, std::function<void (hbf_eventlab::AcceptedNotice const&)>)::$_6, void ()>::operator()()  (in turnover_probe) + 64  [0x102e7304c]  function.h:311
+            + ! : 1 hbf_eventlab::AdmissionWaitRegistry::notify(hbf_eventlab::WaitKey)  (in turnover_probe) + 396  [0x102e8da98]  admission_wait_registry.cpp:66
+            + ! :   1 hbf_eventlab::AdmissionWaitRegistry::queue(hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, hbf_eventlab::WaitReason)  (in turnover_probe) + 180  [0x102e8d270]  admission_wait_registry.cpp:26
+            + ! :     1 hbf_eventlab::EventQueue::schedule_at(hbf_eventlab::Quantity<hbf_eventlab::TickTag>, hbf_eventlab::EventPhase, std::function<void ()>)  (in turnover_probe) + 304  [0x102e90f88]  event_queue.cpp:15
+            + ! :       1 std::__tree_balance_after_insert[abi:ne180100]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in turnover_probe) + 84  [0x102e4769c]  __tree:310
+            + ! 1 std::__function::__func<hbf_eventlab::HostDriver::pump(unsigned int)::$_2, void (hbf_eventlab::AcceptedNotice const&)>::operator()(hbf_eventlab::AcceptedNotice const&)  (in turnover_probe) + 80  [0x102e57264]  function.h:311
+            + !   1 hbf_eventlab::HostDriver::accepted(hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>, hbf_eventlab::AcceptedNotice const&)  (in turnover_probe) + 244  [0x102e51dc8]  host_driver.cpp:227
+            + !     1 hbf_eventlab::HostDriver::update_read_indices(hbf_eventlab::HostDriver::Unit const&)  (in turnover_probe) + 160  [0x102e5f0c0]  host_indices.cpp:26
+            + !       1 hbf_eventlab::(anonymous namespace)::member<std::map<std::pair<unsigned int, hbf_eventlab::Quantity<hbf_eventlab::GlobalRequestTag>>, std::set<hbf_eventlab::Quantity<hbf_eventlab::SendUnitTag>>>, std::pair<unsigned int, hbf_eventlab::Quantity<hbf_eventlab::GlobalRequestTag>>>(std::map<std::pair<unsigned int, hbf_eventlab::Quantity<hbf_eventlab::GlobalRequestTag>>, std::set<hbf_eventlab::Quantity<hbf_eventlab::SendUnitTag>>>&, std::pair<unsigned int, hbf_eventlab::Quantity<hbf_eventlab::GlobalRequestTag>> const&, hbf_eventlab::Quantity<hbf_eventlab::SendUnitTag>, bool)  (in turnover_probe) + 324  [0x102e5f4b0]  host_indices.cpp:10
+            + 4 hbf_eventlab::EventQueue::invoke(hbf_eventlab::EventQueue::Event)  (in turnover_probe) + 48,68,...  [0x102e917a4,0x102e917b8,...]  event_queue.cpp:40
+            + 2 hbf_eventlab::EventQueue::invoke(hbf_eventlab::EventQueue::Event)  (in turnover_probe) + 180  [0x102e91828]  event_queue.cpp:40
+            +   1 std::__tree_remove[abi:ne180100]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in turnover_probe) + 24  [0x102e4ab18]  __tree:346
+            +   1 std::__tree_remove[abi:ne180100]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in turnover_probe) + 276  [0x102e4ac14]  __tree:410
+            2 hbf_eventlab::EventQueue::run_next()  (in turnover_probe) + 60  [0x102e918f8]  event_queue.cpp:52
+            + 2 hbf_eventlab::EventQueue::next_time()  (in turnover_probe) + 96,116  [0x102e914dc,0x102e914f0]  event_queue.cpp:27
+            1 hbf_eventlab::EventQueue::run_next()  (in turnover_probe) + 904  [0x102e91c44]  event_queue.cpp:58
+            1 hbf_eventlab::EventQueue::run_next()  (in turnover_probe) + 996  [0x102e91ca0]  event_queue.cpp:60
+            + 1 std::__function::__func<hbf_eventlab::DeviceDriver::schedule(hbf_eventlab::Quantity<hbf_eventlab::TickTag>, hbf_eventlab::EventPhase, std::function<void ()>)::$_5, void ()>::__clone() const  (in turnover_probe) + 24  [0x102e728cc]  function.h:285
+            +   1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x180c2e7e8]
+            +     1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 12  [0x180a99ee0]
+            1 hbf_eventlab::EventQueue::run_next()  (in turnover_probe) + 1308  [0x102e91dd8]  event_queue.cpp:60
+            + 1 std::__pop_heap[abi:ne180100]<std::_ClassicAlgPolicy, hbf_eventlab::EventQueue::Later, std::__wrap_iter<hbf_eventlab::EventQueue::Event*>>(std::__wrap_iter<hbf_eventlab::EventQueue::Event*>, std::__wrap_iter<hbf_eventlab::EventQueue::Event*>, hbf_eventlab::EventQueue::Later&, std::iterator_traits<std::__wrap_iter<hbf_eventlab::EventQueue::Event*>>::difference_type)  (in turnover_probe) + 172  [0x102e9284c]  pop_heap.h:47
+            +   1 std::__floyd_sift_down[abi:ne180100]<std::_ClassicAlgPolicy, hbf_eventlab::EventQueue::Later&, std::__wrap_iter<hbf_eventlab::EventQueue::Event*>>(std::__wrap_iter<hbf_eventlab::EventQueue::Event*>, hbf_eventlab::EventQueue::Later&, std::iterator_traits<std::__wrap_iter<hbf_eventlab::EventQueue::Event*>>::difference_type)  (in turnover_probe) + 260  [0x102e92b98]  sift_down.h:105
+            1 hbf_eventlab::EventQueue::run_next()  (in turnover_probe) + 1512  [0x102e91ea4]  event_queue.cpp:60
+              1 std::__function::__func<hbf_eventlab::DeviceDriver::schedule(hbf_eventlab::Quantity<hbf_eventlab::TickTag>, hbf_eventlab::EventPhase, std::function<void ()>)::$_5, void ()>::destroy_deallocate()  (in turnover_probe) + 64  [0x102e72ad4]  function.h:305
+                1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180a951cc]
+                  1 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8  [0x180aac7f4]
+
+Total number in stack (recursive counted multiple, when >=5):
+
+Sort by top of stack, same collapsed (when >= 5):
+        hbf_eventlab::ReadPath::response(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in turnover_probe)        131
+        hbf_eventlab::ReadPath::candidate(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in turnover_probe)        113
+        hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in turnover_probe)        80
+        std::__tree<std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, std::__map_value_compare<hbf_eventlab::LogicalBlockKey, std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, true>>::find<hbf_eventlab::LogicalBlockKey>(hbf_eventlab::LogicalBlockKey const&) const  (in turnover_probe)        67
+        std::__tree<std::__value_type<hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>, hbf_eventlab::NandMediaState::Block>, std::__map_value_compare<hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>, std::__value_type<hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>, hbf_eventlab::NandMediaState::Block>, true>>::find<hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>>(hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag> const&) const  (in turnover_probe)        32
+        hbf_eventlab::DeviceDriver::execute_media(unsigned int)  (in turnover_probe)        23
+        hbf_eventlab::DeviceDriver::pump(unsigned int)  (in turnover_probe)        14
+        hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in turnover_probe)        14
+        hbf_eventlab::DeviceDriver::prior_sense(hbf_eventlab::DeviceDriver::Transaction const&, hbf_eventlab::BankKey) const  (in turnover_probe)        13
+        hbf_eventlab::DeviceDriver::queue_responses(unsigned int)  (in turnover_probe)        12
+        hbf_eventlab::BlockReplacement::translate(hbf_eventlab::NandSlotAddress const&) const  (in turnover_probe)        9
+        hbf_eventlab::BankCache::load(hbf_eventlab::Quantity<hbf_eventlab::ReadResultTag>) const  (in turnover_probe)        8
+        hbf_eventlab::ReferenceAddressLayout::encode_logical(hbf_eventlab::LogicalNandAddress const&) const  (in turnover_probe)        8
+        hbf_eventlab::DeviceDriver::try_cache(hbf_eventlab::DeviceDriver::Transaction&)  (in turnover_probe)        7
+        hbf_eventlab::Geometry::channel_dlus() const  (in turnover_probe)        5
+        hbf_eventlab::NandMediaState::unusable(hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>) const  (in turnover_probe)        5
+        hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in turnover_probe)        5
+        hbf_eventlab::WritePath::read_view(hbf_eventlab::LogicalBlockKey) const  (in turnover_probe)        5
+
+Binary Images:
+       0x102e44000 -        0x102e9fff7 +turnover_probe (0) <DC7B14ED-672D-3193-87FD-55E8D7240F3D> /tmp/*/turnover_probe
+       0x180814000 -        0x180866b4b  libobjc.A.dylib (951.7) <2E858E25-1FF6-3DA6-84F6-911630620512> /usr/lib/libobjc.A.dylib
+       0x180867000 -        0x18089bb34  libdyld.dylib (1376.6) <2C3C5F75-3686-39A1-9202-BD4D2133379D> /usr/lib/system/libdyld.dylib
+       0x18089c000 -        0x180941ec7  dyld (1.0.0 - 1376.6) <9F682DCF-340C-3BFA-BCDD-DD702F30313E> /usr/lib/dyld
+       0x180942000 -        0x180945228  libsystem_blocks.dylib (96) <2EA73169-CF76-3DD1-9869-F23C8B338022> /usr/lib/system/libsystem_blocks.dylib
+       0x180946000 -        0x18099a51f  libxpc.dylib (3102.100.102) <618039C8-9965-3782-A7D2-90FD4C3DD66F> /usr/lib/system/libxpc.dylib
+       0x18099b000 -        0x1809bb9bf  libsystem_trace.dylib (1861.100.19) <08629650-54FC-3AA6-910E-EACA563804D0> /usr/lib/system/libsystem_trace.dylib
+       0x1809bc000 -        0x180a69daf  libcorecrypto.dylib (1922.101.2) <D1EC203E-9B2E-391B-8DE3-7C58F0589437> /usr/lib/system/libcorecrypto.dylib
+       0x180a6a000 -        0x180aba1d7  libsystem_malloc.dylib (812.100.31) <2AD21BE3-FFDB-31D5-A3D7-2F7F672D6E92> /usr/lib/system/libsystem_malloc.dylib
+       0x180abb000 -        0x180b0223f  libdispatch.dylib (1542.100.32) <E17AA23F-DB2A-3302-B14C-F6B08C540FCF> /usr/lib/system/libdispatch.dylib
+       0x180b03000 -        0x180b05ffb  libsystem_featureflags.dylib (103) <0DE01F76-4B36-35A2-98F9-43DD147EDD95> /usr/lib/system/libsystem_featureflags.dylib
+       0x180b06000 -        0x180b86ef7  libsystem_c.dylib (1752.100.10) <66EBD321-6899-3863-BA24-5CFC3076A0CB> /usr/lib/system/libsystem_c.dylib
+       0x180b87000 -        0x180c17ae7  libc++.1.dylib (2100.43) <1E9541EC-C564-38CB-BED6-46F708E8D863> /usr/lib/libc++.1.dylib
+       0x180c18000 -        0x180c3275f  libc++abi.dylib (2100.43) <E8D325ED-3B97-325E-B494-B1B0FF93D133> /usr/lib/libc++abi.dylib
+       0x180c33000 -        0x180c7028f  libsystem_kernel.dylib (12377.101.15) <51565B39-F595-3E96-A217-FEF29815057A> /usr/lib/system/libsystem_kernel.dylib
+       0x180c71000 -        0x180c7db3b  libsystem_pthread.dylib (539.100.4) <E7A73008-0C09-31E3-9DD9-0C61652F0E85> /usr/lib/system/libsystem_pthread.dylib
+       0x180c7e000 -        0x180c868f3  libsystem_platform.dylib (375.100.10) <D93EC420-F465-3A3A-916D-A04AF9B023EB> /usr/lib/system/libsystem_platform.dylib
+       0x180c87000 -        0x180cb66eb  libsystem_info.dylib (600) <201FD67C-3DF6-3788-B132-A69CAA2AA3D7> /usr/lib/system/libsystem_info.dylib
+       0x184c4c000 -        0x184c55e5f  libsystem_darwin.dylib (1752.100.10) <D5BA0CAB-F283-3620-AAA9-1EEB718E1BA8> /usr/lib/system/libsystem_darwin.dylib
+       0x1850b7000 -        0x1850c8f5b  libsystem_notify.dylib (348.100.7) <9F46F30B-B7C0-3DD7-AC38-57B78C7971FF> /usr/lib/system/libsystem_notify.dylib
+       0x187381000 -        0x18739bf5b  libsystem_networkextension.dylib (2226.101.1) <85169C7B-48DD-3542-AD38-F1B88EA2A95A> /usr/lib/system/libsystem_networkextension.dylib
+       0x18741e000 -        0x187435fdf  libsystem_asl.dylib (406) <6427D987-7938-3278-8C14-10FB9C06BBD5> /usr/lib/system/libsystem_asl.dylib
+       0x188fd9000 -        0x188fe1387  libsystem_symptoms.dylib (2169.100.30) <28B6E34E-9C7D-3437-A3F1-A3C979DE579A> /usr/lib/system/libsystem_symptoms.dylib
+       0x18d274000 -        0x18d2ac25f  libsystem_containermanager.dylib (725.100.37) <14750F95-BB3A-3654-8610-A05A454643A8> /usr/lib/system/libsystem_containermanager.dylib
+       0x18e684000 -        0x18e6885d7  libsystem_configuration.dylib (1405.100.8) <634F597D-F8BD-3C00-B967-86047FC15D14> /usr/lib/system/libsystem_configuration.dylib
+       0x18e689000 -        0x18e68f8cf  libsystem_sandbox.dylib (2680.100.174) <AF76231D-EADC-3399-9414-6AD90FB4EA89> /usr/lib/system/libsystem_sandbox.dylib
+       0x18fccf000 -        0x18fcd21fb  libquarantine.dylib (196.100.8) <268FEB6E-A237-3050-BFFF-AE3A66B7EAD4> /usr/lib/system/libquarantine.dylib
+       0x19046e000 -        0x190474d03  libsystem_coreservices.dylib (191.4.5) <7129349D-04F9-3C3C-BF37-3082C1468654> /usr/lib/system/libsystem_coreservices.dylib
+       0x1909f3000 -        0x190a30a77  libsystem_m.dylib (3312.100.1) <83B173CD-7F32-3901-8E67-C0B2676BE015> /usr/lib/system/libsystem_m.dylib
+       0x190a32000 -        0x190a35527  libmacho.dylib (1376.6) <9729ECEA-0A08-32E3-8BDB-B42FC15FF258> /usr/lib/system/libmacho.dylib
+       0x190a4f000 -        0x190a5c3a7  libcommonCrypto.dylib (600035) <710EC5FA-F77C-3646-A9E3-C037C42E1539> /usr/lib/system/libcommonCrypto.dylib
+       0x190a5d000 -        0x190a66ca3  libunwind.dylib (2100.2) <FB0518B9-DF0F-3A03-A74B-AF1B21C26F8B> /usr/lib/system/libunwind.dylib
+       0x190a6f000 -        0x190a797ff  libcopyfile.dylib (240) <0B7FF027-5579-3CBF-A12B-68A4FD36641C> /usr/lib/system/libcopyfile.dylib
+       0x190a7a000 -        0x190a7d987  libcompiler_rt.dylib (103.3) <65E29E6E-7042-3F73-A1D2-F2C4EBCD7524> /usr/lib/system/libcompiler_rt.dylib
+       0x190a7e000 -        0x190a8278b  libsystem_collections.dylib (1752.100.10) <B81193DE-3BEC-3340-86D0-DB7F3683D135> /usr/lib/system/libsystem_collections.dylib
+       0x190a83000 -        0x190a864cf  libsystem_secinit.dylib (168.100.7) <A6B77B36-195D-33F8-8058-FE0B5BFA9D37> /usr/lib/system/libsystem_secinit.dylib
+       0x190a87000 -        0x190a89bf7  libremovefile.dylib (85.100.6) <BD89B1A3-0D06-3881-B5E1-EFC6CFBDFCC1> /usr/lib/system/libremovefile.dylib
+       0x190a8a000 -        0x190a8af27  libkeymgr.dylib (31) <DE8F8219-0072-35C2-8932-C065491ED15D> /usr/lib/system/libkeymgr.dylib
+       0x190a8b000 -        0x190a93e3f  libsystem_dnssd.dylib (2881.100.56.0.1) <DEC8BDD2-366C-3BF9-A123-35744DB06354> /usr/lib/system/libsystem_dnssd.dylib
+       0x190a94000 -        0x190a9909b  libcache.dylib (95) <4D6833A3-C910-3A76-AA8A-303F698B36BF> /usr/lib/system/libcache.dylib
+       0x190a9a000 -        0x190a9bce3  libSystem.B.dylib (1356) <E05F5341-06B7-365E-8014-E9CD64C352FE> /usr/lib/libSystem.B.dylib
+       0x28337d000 -        0x283384349  libRosetta.dylib (367.5) <2FC1EF06-04C4-35FC-8DC3-BEA1E9FBD63F> /usr/lib/libRosetta.dylib
+       0x28505a000 -        0x28505da4b  libsystem_darwindirectory.dylib (122) <CCAA2170-32DD-34BD-A927-32DF30893969> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x28505e000 -        0x2850675a7  libsystem_eligibility.dylib (319.101.1) <2D19994A-87BB-34B8-A343-CB8DD47FF110> /usr/lib/system/libsystem_eligibility.dylib
+       0x285068000 -        0x28506f8db  libsystem_sanitizers.dylib (26) <FCB93D2F-4437-3089-A43F-A19BC23DD65B> /usr/lib/system/libsystem_sanitizers.dylib
+       0x285070000 -        0x285070bb7  libsystem_trial.dylib (474.2.18) <5BB81430-4E33-3160-94D2-1FFB2B614DB2> /usr/lib/system/libsystem_trial.dylib

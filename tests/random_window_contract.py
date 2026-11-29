@@ -19,6 +19,11 @@ for mode in ['service-v2','payload-v3']:
    try:analyze(bad,addresses,size)
    except (AssertionError,KeyError):rejected+=1
    else:raise AssertionError('corruption accepted')
+  for field,value in [('bytes',4096 if size==256 else 256),('qd',1),('hot',1),('dependent',1),('peak',1)]:
+   bad=copy.deepcopy(rows);bad[-1][field]=value
+   try:analyze(bad,addresses,size)
+   except AssertionError:rejected+=1
+   else:raise AssertionError('mismatched run metadata accepted: '+field)
   for bad in [rows[1:],list(reversed(rows[:-1]))+[rows[-1]]]:
    try:analyze(bad,addresses,size)
    except (AssertionError,KeyError):rejected+=1
@@ -27,8 +32,8 @@ for mode in ['service-v2','payload-v3']:
   try:prefix_equal(rows,bad)
   except AssertionError:rejected+=1
   else:raise AssertionError('changed prefix accepted')
-assert rejected==32
-print('PASS: four historical failures preserved; two independent area methods; 32 trace mutations and one overcapacity rejected')
+assert rejected==52
+print('PASS: four historical failures preserved; two independent area methods; 52 trace/metadata mutations and one overcapacity rejected')
 
 # Third oracle: explicit integer-tick occupancy, independent of interval clipping
 # and boundary sweep. Include tied endpoints, zero-length and cross-window work.
@@ -49,3 +54,7 @@ for case in range(300):
   except AssertionError:pass
   else:raise AssertionError('random overcapacity accepted')
 print('PASS: 300 independent tick-oracle and time-transform cases; peak-minus-one negatives')
+
+# Audit the separately frozen longer-stream archives in normal CI.
+import runpy
+runpy.run_path(str(ROOT/"tests/random_window_long_contract.py"),run_name="__main__")
