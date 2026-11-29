@@ -1,0 +1,76 @@
+"""Actual CPU IVF-PQ candidates -> online EventLab -> independent exact reranking."""
+import copy,gzip,hashlib,json,os,pathlib,platform,subprocess,sys
+import faiss
+import numpy as np
+from haven_payload_oracle import audit
+exe=str(pathlib.Path(sys.argv[1]).resolve());out=pathlib.Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
+(out/'verdict.json').write_text('{"valid":false,"performance_ready":false}\n')
+assert faiss.__version__=='1.16.0' and np.__version__=='2.4.6'
+faiss.omp_set_num_threads(1)
+# Separate RNG streams; queries are neither training points nor indexed rows.
+train=np.random.default_rng(81201).integers(0,256,(16384,128),dtype=np.uint8)
+base=np.random.default_rng(81202).integers(0,256,(1024,128),dtype=np.uint8)
+queries=np.random.default_rng(81203).integers(0,256,(2,128),dtype=np.uint8)
+for name,array in [('train',train),('base',base),('queries',queries)]:
+ (out/(name+'.u8.gz')).write_bytes(gzip.compress(array.tobytes(),mtime=0))
+data=out/'base.bin';query=out/'queries.bin';data.write_bytes(base.tobytes());query.write_bytes(queries.tobytes())
+index=faiss.IndexIVFPQ(faiss.IndexFlatL2(128),128,16,16,8)
+index.cp.seed=81204;index.pq.cp.seed=81205
+index.train(train.astype('float32'));assert index.is_trained
+index.add(base.astype('float32'));assert index.ntotal==1024 and index.code_size==16
+faiss.write_index(index,str(out/'index.faiss'))
+restored=faiss.read_index(str(out/'index.faiss'))
+# Independent scalar integer ground truth, not Faiss distance/reconstruction.
+ground=[];all_scores=[]
+for q in queries.tolist():
+ scores={i:sum((int(x)-int(y))**2 for x,y in zip(v,q)) for i,v in enumerate(base.tolist())}
+ all_scores.append(scores);ground.append(sorted((v,i) for i,v in scores.items())[:10])
+flat=faiss.IndexFlatL2(128);flat.add(base.astype('float32'));flat_d,flat_i=flat.search(queries.astype('float32'),10)
+for j in range(2):
+ assert list(map(float,flat_d[j]))==[float(d) for d,i in ground[j]]
+ assert all(all_scores[j][int(i)]==float(d) for i,d in zip(flat_i[j],flat_d[j]))
+(out/'ground-truth.json').write_text(json.dumps(ground)+'\n')
+cases=[];negative=0
+for nprobe in [1,4]:
+ index.nprobe=nprobe;restored.nprobe=nprobe
+ distances,ids=index.search(queries.astype('float32'),32)
+ d2,i2=restored.search(queries.astype('float32'),32)
+ assert np.array_equal(ids,i2) and np.array_equal(distances,d2)
+ jobs=ids.tolist();assert all(len(set(row))==32 and all(0<=i<1024 for i in row) for row in jobs)
+ refs=[{i:all_scores[j][i] for i in row} for j,row in enumerate(jobs)]
+ raw=''.join(' '.join(map(str,row))+'\n' for row in jobs)
+ (out/f'nprobe-{nprobe}.input').write_text(raw)
+ (out/f'nprobe-{nprobe}-pq.json').write_text(json.dumps(dict(ids=jobs,approximate_distances=distances.tolist()))+'\n')
+ env=dict(os.environ);env.pop('HAVEN_PAYLOAD_FAULT',None)
+ args=[exe,'2','4','10000','u8-128',str(data),str(query),'--per-job-queries']
+ r=subprocess.run(args,input=raw,text=True,capture_output=True,timeout=180,env=env)
+ (out/f'nprobe-{nprobe}.stdout').write_text(r.stdout);(out/f'nprobe-{nprobe}.stderr').write_text(r.stderr)
+ (out/f'nprobe-{nprobe}.status.json').write_text(json.dumps(dict(exit_code=r.returncode))+'\n');assert r.returncode==0,r.stderr
+ rows=[json.loads(l) for l in r.stdout.splitlines()];results=audit(rows,jobs,128,1,reference_scores=refs)
+ recalls=[]
+ for j in range(2):
+  expected=sorted((all_scores[j][i],i) for i in jobs[j])[:10]
+  assert results[j][:10]==[list(x) for x in expected]
+  truth={i for d,i in ground[j]};recall=len(truth & {i for d,i in results[j][:10]})/10
+  # Exact rerank can recover exactly the GT IDs present in the candidate set for this fixture.
+  # Canonical (distance, ID) order makes coverage equality valid even with ties.
+  assert recall==len(truth & set(jobs[j]))/10
+  recalls.append(recall)
+ # Validator must reject result corruption and assignment to the wrong query.
+ bad=copy.deepcopy(rows);next(x for x in bad if x['event']=='result')['topk'][0][0]+=1
+ for mutated,ref in [(bad,refs),(rows,[{i:all_scores[1-j][i] for i in row} for j,row in enumerate(jobs)])]:
+  try:audit(mutated,jobs,128,1,reference_scores=ref)
+  except AssertionError:negative+=1
+  else:raise AssertionError('invalid reranking accepted')
+ if nprobe==1:
+  faulty=subprocess.run(args,input=raw,text=True,capture_output=True,timeout=180,env=dict(env,HAVEN_PAYLOAD_FAULT='wrong_page'))
+  (out/'wrong-page.stdout').write_text(faulty.stdout);(out/'wrong-page.stderr').write_text(faulty.stderr)
+  assert faulty.returncode==0,faulty.stderr
+  try:audit([json.loads(l) for l in faulty.stdout.splitlines()],jobs,128,1,reference_scores=refs)
+  except AssertionError:negative+=1
+  else:raise AssertionError('wrong-page candidate data accepted')
+ cases.append(dict(nprobe=nprobe,candidates=32,recall_at_10=recalls,exact_within_candidates=True))
+manifest=dict(faiss=faiss.__version__,numpy=np.__version__,python=platform.python_version(),training_rows=16384,index_rows=1024,queries=2,dimension=128,nlist=16,pq_subquantizers=16,pq_bits=8,pq_bytes=16,threads=1,synthetic=True,training_query_streams_separate=True,equal_distance_pairs_possible=True,duplicate_distance_counts=[1024-len(set(row.values())) for row in all_scores])
+(out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+report=dict(valid=True,cases=cases,negative_checks=negative,flat_ground_truth_verified=True,serialized_index_search_identical=True,gpu_execution=False,hardware_calibrated=False,paper_curve_reproduced=False,performance_ready=False)
+(out/'verdict.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

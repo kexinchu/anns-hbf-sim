@@ -107,3 +107,22 @@ jobs:
             build/link-v3-validation/
             build/ucie-sanitized/
             build/external-alignment/
+  faiss-closure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 bootstrap.py
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DANNS_FCFS_INDEX=CHECK -DANNS_DEVICE_INDEX=CHECK
+      - run: cmake --build build --target haven_online_probe -j 4
+      - run: python3 -m venv build/faiss-env
+      - run: build/faiss-env/bin/python -m pip install -r requirements-faiss.txt
+      - run: build/faiss-env/bin/python tests/haven_faiss_closure.py build/haven_online_probe build/haven-faiss
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: faiss-closure-evidence
+          path: build/haven-faiss
