@@ -1,0 +1,23 @@
+{
+  "version": "random-window-diagnostic-v2",
+  "frozen_before_execution": true,
+  "purpose": "Independent-seed longer-stream diagnostic; no parameter fitting or hardware validation",
+  "seed": 271828,
+  "pages": 3072,
+  "rounds": 8,
+  "tail_guard_requests": 128,
+  "qd": 128,
+  "modes": ["service-v2", "payload-v3"],
+  "request_bytes": [256, 4096],
+  "arrival": "closed loop: initial QD at zero; one replacement on each completion",
+  "mapping": "same 4KiB stripe mapping and 16 channels x 4 dies x 16 banks as v1",
+  "sense_ps": 2720000,
+  "window": "3072 completions from measurement start; retain all eight windows and guard separately",
+  "criterion": "max/min <= 1.05 for EVERY consecutive triple among windows 2..8, including the protected final window; no retrospective window selection",
+  "fit_data": [],
+  "validation_seed_not_used_for_fitting": true,
+  "baseline_failures_reclassified": false,
+  "hardware_calibrated": false,
+  "paper_curve_reproduced": false,
+  "performance_ready": false
+}

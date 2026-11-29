@@ -105,3 +105,26 @@ for case, result in zip(protocol['cases'], report['cases']):
         observed.append((raw, (optimized/f'{stem}-{label}.stderr').read_bytes()))
     assert observed[0] == observed[1]
 print('PASS: four complete before/after CHECK pairs; bounded 4KiB scope retained')
+
+# All four FULL 24,704-parent CHECK runs are now available, including both 4KiB cases.
+long_checked=ROOT/'calibration/random-window-check-v3'
+full=compare(reference,long_checked)
+assert full==json.loads((long_checked/'full-build-diff.json').read_text())
+assert len(full['cases'])==4 and all(c['exact_match'] for c in full['cases'])
+assert not full['hardware_calibrated'] and not full['paper_curve_reproduced'] and not full['performance_ready']
+stem='payload-v3-4096'
+with tempfile.TemporaryDirectory() as tmp:
+    target=pathlib.Path(tmp)
+    for suffix in ('.status.json','.jsonl.gz','.stderr'):
+        (target/(stem+suffix)).write_bytes((long_checked/(stem+suffix)).read_bytes())
+    raw=gzip.decompress((target/(stem+'.jsonl.gz')).read_bytes())
+    lines=raw.splitlines(keepends=True)
+    late=next(i for i in range(len(lines)-2,-1,-1) if json.loads(lines[i])['kind']=='request')
+    original=lines[late]
+    lines[late]=re.sub(rb'("complete_ps":)([0-9]+)',lambda m:m[1]+str(int(m[2])+1).encode(),original)
+    assert original!=lines[late] and b''.join(lines[:late])==raw[:sum(map(len,lines[:late]))]
+    (target/(stem+'.jsonl.gz')).write_bytes(gzip.compress(b''.join(lines)))
+    try:compare_case(reference,target,stem)
+    except AssertionError:pass
+    else:raise AssertionError('late full 4KiB corruption accepted')
+print('PASS: all four full CHECK/index traces and device digests match; late 4KiB corruption rejected')
