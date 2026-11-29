@@ -108,3 +108,5 @@ Frozen paper-aligned topology, closed-loop QD/dependency sweeps, and calibration
 - [四条随机曲线的窗口诊断与机制验证](docs/RANDOM_WINDOW_DIAGNOSIS_ZH.md)：保留旧失败和 5% 判据，追加尾段仅作因果对照，校准门仍关闭。
 
 - [HAVEN packed-candidate functional adapter](calibration/haven-functional-v1/README.md): cross-page candidate gathering and independent exact rerank checks; no NSP or timing-calibration claim.
+
+- [Bounded HAVEN selection semantics](calibration/haven-selection-v1/README.md): explicit 256-entry multi-pass top-k policy, verified through 1024-candidate EventLab loops; not calibrated NSP timing.

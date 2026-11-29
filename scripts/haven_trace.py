@@ -17,9 +17,9 @@ def plan(ids, count, dim, dtype):
   spans[i]=parts
  return sorted(pages),spans
 
-def rerank(query, ids, count, dim, dtype, fetched, k):
+def score_candidates(query, ids, count, dim, dtype, fetched):
  if any(not math.isfinite(x) for x in query):raise ValueError('nonfinite query')
- if len(query)!=dim or type(k) is not int or not 1<=k<=len(ids):raise ValueError('invalid query/k')
+ if len(query)!=dim:raise ValueError('invalid query')
  pages,spans=plan(ids,count,dim,dtype)
  if set(fetched)!=set(pages) or any(len(v)!=PAGE for v in fetched.values()):raise ValueError('missing/extra/truncated page')
  scores=[]
@@ -29,4 +29,8 @@ def rerank(query, ids, count, dim, dtype, fetched, k):
   score=sum((a-b)**2 for a,b in zip(query,values))
   if not math.isfinite(score):raise ValueError('nonfinite distance')
   scores.append((score,i))
- return sorted(scores)[:k]
+ return scores
+
+def rerank(query, ids, count, dim, dtype, fetched, k):
+ if type(k) is not int or not 1<=k<=len(ids):raise ValueError('invalid k')
+ return sorted(score_candidates(query,ids,count,dim,dtype,fetched))[:k]
