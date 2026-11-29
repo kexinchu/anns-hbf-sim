@@ -57,3 +57,9 @@ pages to two per active job and releases them after their last candidate consume
 [frame evidence](../calibration/haven-frames-v1/README.md). This is a model budget,
 not measured SRAM or OCP bank-buffer capacity. Physical calibration and full
 reset/cancel coverage remain open.
+
+Fresh full CHECK and Linux full-library ASan/UBSan evidence for these HAVEN
+profiles is now [archived](../calibration/haven-fullcheck-v1/README.md): 8 local
+CTest passes and 123 Linux/native output/status byte comparisons. This closes
+the tested integration/sanitizer gap only; calibration and performance remain
+closed, and reset/cancellation of these compute profiles remains unvalidated.
