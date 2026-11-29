@@ -376,3 +376,8 @@ if(BUILD_TESTING AND ANNS_FAISS_CLOSURE)
  add_test(NAME haven_faiss_closure COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_faiss_closure.py $<TARGET_FILE:haven_online_probe> ${CMAKE_CURRENT_BINARY_DIR}/haven-faiss)
  set_tests_properties(haven_faiss_closure PROPERTIES TIMEOUT 600)
 endif()
+
+if(BUILD_TESTING)
+ add_test(NAME input_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/input_contract.py $<TARGET_FILE:turnover_probe> $<TARGET_FILE:haven_online_probe> ${CMAKE_CURRENT_BINARY_DIR}/input-contract)
+ set_tests_properties(input_contract PROPERTIES TIMEOUT 300)
+endif()

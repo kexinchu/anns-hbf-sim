@@ -8,18 +8,30 @@
 #include <map>
 #include <memory>
 #include <cstdlib>
+#include <cstdio>
 #include "haven_input.hpp"
+#include "strict_decimal.hpp"
 using namespace hbf_eventlab;
 using U=std::uint64_t;
 int main(int argc,char**argv){try{
  std::cout<<std::setprecision(std::numeric_limits<double>::max_digits10);
  if(argc!=4&&argc!=5&&argc!=7&&argc!=8)throw std::invalid_argument("slots page_qd compute_ps [layout [data.bin query.bin [--per-job-queries]]]");
- auto number=[](const char* text){std::string s(text);if(s.empty()||s.find_first_not_of("0123456789")!=std::string::npos)throw std::invalid_argument("invalid integer");return std::stoull(s);};
  if(argc==8&&std::string(argv[7])!="--per-job-queries")throw std::invalid_argument("unknown query mode");
- U slots=number(argv[1]),qd=number(argv[2]),compute=number(argv[3]);
+ U slots=strict_decimal(argv[1],32),qd=strict_decimal(argv[2],64),compute=strict_decimal(argv[3],1000000000);
  if(!slots||slots>32||!qd||qd>64||!compute||compute>1000000000)throw std::invalid_argument("invalid resources");
  std::vector<std::vector<unsigned>> jobs;std::string line;unsigned maxpage=0;
- while(std::getline(std::cin,line)){std::istringstream in(line);std::vector<unsigned> p;unsigned x;while(in>>x){if(x>=1024)throw std::invalid_argument("page outside fixture");p.push_back(x);maxpage=std::max(maxpage,x);}if(!in.eof()||p.empty()||p.size()>1024)throw std::invalid_argument("invalid pages");jobs.push_back(p);}
+ while(std::getline(std::cin,line)) {
+  if(jobs.size()==32)throw std::invalid_argument("too many jobs");
+  std::istringstream in(line);std::vector<unsigned> p;std::string token;
+  while(in>>token) {
+   if(p.size()==1024)throw std::invalid_argument("too many candidates");
+   const auto x=static_cast<unsigned>(strict_decimal(token,1023));
+   p.push_back(x);maxpage=std::max(maxpage,x);
+  }
+  if(!in.eof()||p.empty())throw std::invalid_argument("invalid pages");
+  jobs.push_back(std::move(p));
+ }
+ if(std::cin.bad()||std::ferror(stdin)||!std::cin.eof())throw std::invalid_argument("input stream failure");
  if(jobs.empty()||jobs.size()>32)throw std::invalid_argument("invalid jobs");
  std::unique_ptr<HavenPayload> payload;
  if(argc>=5){std::string layout=argv[4];unsigned dim=layout=="u8-128"?128:layout=="u8-100"?100:layout=="f32-768"?768:0;if(!dim)throw std::invalid_argument("unknown layout");unsigned element=dim==768?4:1;if(argc>=7){auto [query,data]=haven_load(dim,element,argv[5],argv[6],argc==8?jobs.size():1);payload=std::make_unique<HavenPayload>(dim,element,jobs,std::move(query),std::move(data));}else payload=std::make_unique<HavenPayload>(dim,element,jobs);jobs=payload->pages();maxpage=0;for(auto&row:jobs)for(auto p:row)maxpage=std::max(maxpage,p);}

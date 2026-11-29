@@ -7,12 +7,15 @@
 #include <map>
 #include <fstream>
 #include <cstdlib>
+#include <cstdio>
+#include "strict_decimal.hpp"
 using namespace hbf_eventlab;
 int main(int argc,char**argv){try{
  if(argc!=5)throw std::invalid_argument("usage: turnover bytes qd initialized_pages service-v2|payload-v3 < byte-addresses");
- const unsigned bytes=std::stoul(argv[1]),qd=std::stoul(argv[2]),init_pages=std::stoul(argv[3]);const std::string mode=argv[4];
+ const unsigned bytes=strict_decimal(argv[1],4096),qd=strict_decimal(argv[2],1024),init_pages=strict_decimal(argv[3],65536);const std::string mode=argv[4];
  if((bytes!=256&&bytes!=4096)||!qd||qd>1024||init_pages<1||init_pages>65536||(mode!="service-v2"&&mode!="payload-v3"))throw std::invalid_argument("outside turnover protocol");
- std::vector<unsigned> pages;unsigned p;while(std::cin>>p){if(p>=std::uint64_t(init_pages)*4096||p%bytes)throw std::invalid_argument("invalid address");pages.push_back(p);}
+ std::vector<unsigned> pages;std::string token;while(std::cin>>token){const auto p=static_cast<unsigned>(strict_decimal(token,std::uint64_t(init_pages)*4096-1));if(p%bytes)throw std::invalid_argument("invalid address");pages.push_back(p);}
+ if(std::cin.bad()||std::ferror(stdin)||!std::cin.eof())throw std::invalid_argument("input stream failure");
  if(pages.empty())throw std::invalid_argument("empty trace");
  const unsigned mocs=4096;const bool byte_addresses=true,hot=false,dependent=qd==1;
  Geometry g{16,4,16,256,512,0}; // block decomposition is an explicit assumption

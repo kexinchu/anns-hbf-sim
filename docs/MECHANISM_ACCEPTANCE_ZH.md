@@ -54,3 +54,5 @@
 QD1024 大窗口后续已完成原扫描/索引差分，程序超时已修复；新版地址/到达/窗口协议已冻结，论文与链路口径缺口见 [LARGE_WINDOW_FIX_ZH.md](LARGE_WINDOW_FIX_ZH.md)。不提升 calibration gate。
 
 2026-11-24：新增真实DeviceDriver链路服务计费与冻结v2曲线验证，详见 [LINK_BANDWIDTH_AUDIT_ZH.md](LINK_BANDWIDTH_AUDIT_ZH.md)。系统吞吐与service-equivalent成本仍有未校准边界，性能门禁保持关闭。
+
+2026-11-29：新增[实验输入完整性验证](../calibration/input-contract-v1/README.md)。发现并修复非法 token 截断、末尾溢出吞掉及 CLI 整数缩窄三个可导致“成功但负载已变”的反例。完整 ASCII 十进制解析、范围检查和 I/O 错误检测均在模拟初始化前执行。合法夹具的完整事件轨迹与修复前一致；这项修复支持负载来源可信度，不是 OCP wire 新要求，也不关闭上述校准阻断项。
