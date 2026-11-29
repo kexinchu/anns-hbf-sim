@@ -89,3 +89,56 @@ with tempfile.TemporaryDirectory() as tmp:
   else:raise AssertionError('failed attempt overwritten')
   launch.assert_not_called()
 print('PASS: three resume provenance/failure negatives rejected before execution')
+
+# CPU budget is distinct from simulated-time criteria and frozen before launch.
+with tempfile.TemporaryDirectory() as tmp:
+ target=pathlib.Path(tmp);(target/'protocol.json').write_bytes((out/'protocol.json').read_bytes())
+ exe=target/'fake-binary';exe.write_bytes(b'not executed')
+ for value in (True,0,-1,7200.0,86401):
+  with patch('random_window_long.subprocess.run') as launch:
+   try:run(target,exe,value)
+   except AssertionError:pass
+   else:raise AssertionError('invalid execution budget accepted')
+   launch.assert_not_called()
+ def timeout(*args,**kwargs):
+  assert kwargs['timeout']==7200
+  assert json.loads((target/'execution.json').read_text())['cpu_wall_limit_seconds']==7200
+  assert (target/'protocol.json').read_bytes()==(out/'protocol.json').read_bytes()
+  raise subprocess.TimeoutExpired(args[0],7200,output=b'late prefix',stderr=b'diagnostic')
+ with patch('random_window_long.subprocess.run',side_effect=timeout):
+  try:run(target,exe,7200)
+  except subprocess.TimeoutExpired:pass
+  else:raise AssertionError('timeout accepted')
+ assert json.loads((target/'service-v2-256.status.json').read_text())['wall_limit_seconds']==7200
+ assert gzip.decompress((target/'service-v2-256.jsonl.gz').read_bytes())==b'late prefix'
+ for value in (1800,7201):
+  with patch('random_window_long.subprocess.run') as launch:
+   try:run(target,exe,value)
+   except AssertionError as e:assert 'budget changed' in str(e)
+   else:raise AssertionError('resume budget changed')
+   launch.assert_not_called()
+ manifest=json.loads((target/'execution.json').read_text());manifest['cpu_wall_limit_seconds']=7200.0
+ (target/'execution.json').write_text(json.dumps(manifest))
+ with patch('random_window_long.subprocess.run') as launch:
+  try:run(target,exe,7200)
+  except AssertionError:pass
+  else:raise AssertionError('typed budget mutation accepted')
+  launch.assert_not_called()
+print('PASS: frozen CPU budget, five invalid budgets, three resume mutations and timeout evidence')
+
+# Never accept bool/float zero or a timeout with a stale exit=0 at either entry.
+with tempfile.TemporaryDirectory() as tmp:
+ target=pathlib.Path(tmp)
+ for name in ('protocol.json','input.gz'):(target/name).write_bytes((out/name).read_bytes())
+ exe=target/'fake-binary';exe.write_bytes(b'not executed')
+ for status in ({'exit':False},{'exit':0.0},{'exit':0,'timed_out':True}):
+  (target/'service-v2-256.status.json').write_text(json.dumps(status))
+  try:audit(target)
+  except AssertionError:pass
+  else:raise AssertionError('invalid completion accepted by audit')
+  with patch('random_window_long.subprocess.run') as launch:
+   try:run(target,exe)
+   except AssertionError:pass
+   else:raise AssertionError('invalid completion accepted by resume')
+   launch.assert_not_called()
+print('PASS: three invalid completion statuses rejected by both audit and resume')

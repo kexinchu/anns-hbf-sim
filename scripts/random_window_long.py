@@ -20,6 +20,12 @@ def protocol(out):
  assert json.dumps(p,sort_keys=True)==json.dumps(fixed,sort_keys=True),'frozen protocol mismatch'
  return p
 
+def completed_status(path):
+ status=json.loads(path.read_text())
+ assert type(status.get('exit')) is int and status['exit']==0,'incomplete execution'
+ assert status.get('timed_out',False) is False,'timed out execution'
+ return status
+
 def audit(out):
  p=protocol(out)
  order=list(range(p['pages']));random.Random(p['seed']).shuffle(order)
@@ -30,7 +36,7 @@ def audit(out):
  for mode in p['modes']:
   for size in p['request_bytes']:
    stem=f'{mode}-{size}'
-   assert json.loads((out/(stem+'.status.json')).read_text())['exit']==0
+   completed_status(out/(stem+'.status.json'))
    rows=load(out/(stem+'.jsonl.gz'))
    observed=analyze(rows,addresses,size,p['qd'],p['rounds'])
    # Independent order-statistic window oracle; no audit window helper or floats.
@@ -46,8 +52,14 @@ def audit(out):
  return {'valid':True,'cases':cases,'fit_performed':False,'baseline_failures_reclassified':False,
          'hardware_calibrated':False,'paper_curve_reproduced':False,'performance_ready':False}
 
-def run(out,exe):
+def run(out,exe,wall_limit_seconds=1800):
  (out/'diagnosis.json').write_text(json.dumps({'valid':False,'performance_ready':False}))
+ assert type(wall_limit_seconds) is int and 1<=wall_limit_seconds<=86400,'invalid CPU wall budget'
+ execution={'version':1,'cpu_wall_limit_seconds':wall_limit_seconds,'simulation_protocol_unchanged':True}
+ execution_path=out/'execution.json'
+ if execution_path.exists():
+  assert json.dumps(json.loads(execution_path.read_text()),sort_keys=True)==json.dumps(execution,sort_keys=True),'resume execution budget changed'
+ else:execution_path.write_text(json.dumps(execution,indent=2)+'\n')
  p=protocol(out);order=list(range(p['pages']));random.Random(p['seed']).shuffle(order)
  raw=''.join(f'{i*4096}\n' for i in order*p['rounds']+order[:p['tail_guard_requests']]).encode()
  if (out/'binary.json').exists():
@@ -60,15 +72,15 @@ def run(out,exe):
   for size in p['request_bytes']:
    stem=f'{mode}-{size}';t=time.monotonic()
    if (out/(stem+'.status.json')).exists():
-    assert json.loads((out/(stem+'.status.json')).read_text())['exit']==0,'preserve failed attempt in separate directory before retry'
+    completed_status(out/(stem+'.status.json'))
     analyze(load(out/(stem+'.jsonl.gz')),list(map(int,raw.split())),size,p['qd'],p['rounds'])
     continue
    try:
-    r=subprocess.run([str(exe),str(size),str(p['qd']),str(p['pages']),mode],input=raw,capture_output=True,timeout=1800)
+    r=subprocess.run([str(exe),str(size),str(p['qd']),str(p['pages']),mode],input=raw,capture_output=True,timeout=wall_limit_seconds)
    except subprocess.TimeoutExpired as error:
     (out/(stem+'.jsonl.gz')).write_bytes(gzip.compress(error.stdout or b'',mtime=0))
     (out/(stem+'.stderr')).write_bytes(error.stderr or b'')
-    (out/(stem+'.status.json')).write_text(json.dumps({'exit':None,'timed_out':True,'wall_limit_seconds':1800}))
+    (out/(stem+'.status.json')).write_text(json.dumps({'exit':None,'timed_out':True,'wall_limit_seconds':wall_limit_seconds}))
     raise
    (out/(stem+'.jsonl.gz')).write_bytes(gzip.compress(r.stdout,mtime=0))
    (out/(stem+'.stderr')).write_bytes(r.stderr)
@@ -78,7 +90,8 @@ def run(out,exe):
 if __name__=='__main__':
  out=pathlib.Path(sys.argv[1])
  (out/'diagnosis.json').write_text(json.dumps({'valid':False,'performance_ready':False}))
- if len(sys.argv)==3:run(out,pathlib.Path(sys.argv[2]).resolve())
+ if len(sys.argv) in (3,4):run(out,pathlib.Path(sys.argv[2]).resolve(),int(sys.argv[3]) if len(sys.argv)==4 else 1800)
+ else:assert len(sys.argv)==2,'usage: output [binary [cpu_wall_seconds]]'
  result=audit(out);(out/'diagnosis.json').write_text(json.dumps(result,indent=2))
  for c in result['cases']:
   print(c['mode'],c['bytes'],[(t['windows'],round(t['ratio'],6),t['pass_5pct']) for t in c['audit']['consecutive_triples']])

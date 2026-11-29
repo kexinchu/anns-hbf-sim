@@ -143,3 +143,29 @@ CI 的全库 sanitizer 暴露了另一类墙钟成本：旧提交在线 payload 
 超过原 300 秒限制，另一次 per-job batch 超过原 90 秒限制。改为全库 `-O1`
 ASan/UBSan，保留所有输入、断言、Device CHECK 与时间限制；Linux 原脚本复验通过。
 它证明上述执行路径可完成，不证明设备时间正确；新 GitHub CI 结果另行检查。
+
+## 长流续跑与状态入口加固
+
+完整 4KiB CHECK 在单独的 `random-window-check-v3` 目录重跑；CPU 墙钟预算
+单独冻结为每例7200秒，不改输入、QD、模拟时序、窗口或5%判据。运行未结束前
+不作通过声明。两个256B案例复用同一二进制已完成的完整输出，两个4KiB案例全量执行。
+运行器默认1800秒仍保留，改变续跑预算须用新目录，超时保留部分输出。
+
+另发现审计/续跑入口直接比较 `exit == 0` 会接受 JSON false、0.0，以及带超时标记
+的旧成功状态；现要求整数0且未超时。五种非法预算、三种续跑元数据变化、三种退出
+状态（在两个入口分别验证）及模拟超时保存均通过负向测试。证据见
+`calibration/execution-status-v1/`。未重写历史失败。
+
+### 页面释放的代码事实与尚未校准的假设
+
+沿完整 DeviceDriver 路径确认：`queue_responses` 只有取得 egress 槽后才调用
+`ReadPath::transfer_result`，后者先复制 DataToken，再以 move assignment 替换结果租约；
+`ReadResultLease::operator=` 先释放旧租约，因此 BankCache 引用在该传输点释放，
+不是等 response delivered 才释放。无 egress 空间时结果仍占用缓存引用。
+缓存填充期间或引用非零的槽不能被 `begin_fill` 选作 victim。
+
+这是当前实现的源码审计事实，不是物理 HBF 行为证明。复制单个符号 token 在同一
+事件内完成，没有单独建模每64B从page buffer到egress的拷贝时延/共享端口；
+cache_access 与 sense 后 Core transfer 不能自动证明这项零时延假设正确。
+现有 quiescent FIFO 和 cache-overlap 测试不覆盖完整 pin 计数及所有 egress 竞争。
+精确 pin-release 独立参考与受限 egress 的跨事件测试仍是未关闭项，不为贴合曲线改参。
