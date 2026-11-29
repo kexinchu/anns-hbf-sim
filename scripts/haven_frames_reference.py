@@ -5,6 +5,7 @@ from collections import defaultdict, deque
 
 def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None):
  assert rows and rows[-1]==dict(event='summary',completed=len(jobs),performance_ready=False)
+ assert rows[0]['t']==0, 'all jobs available at measurement origin'
  required={(j,c):{a//4096 for a in range(c*dim*element,(c+1)*dim*element)} for j,job in enumerate(jobs) for c in job}
  wanted_pages={j:set().union(*(required[j,c] for c in job)) for j,job in enumerate(jobs)}
  live=defaultdict(set);ready=defaultdict(set);arrived=defaultdict(set);waiting=deque()
@@ -18,12 +19,14 @@ def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None):
  for r in rows[:-1]:
   ev=r['event'];j=r['job'];t=r['t'];assert type(j) is int and 0<=j<len(jobs)
   assert type(t) is int and t>=last
+  if last>=0 and t>last:
+   assert len(admitted)==len(jobs) or len(active)==slots, 'idle admission slot with queued jobs'
   if t>last and waiting:
    assert len(pending)>=qd or len(live[waiting[0][0]])>=2, 'idle request pump with eligible FIFO head'
   last=t
   st=state[j]
   if ev=='admit':
-   assert j not in admitted;admitted.add(j);active.add(j);assert len(active)<=slots
+   assert j==len(admitted), 'admission FIFO order';admitted.add(j);active.add(j);assert len(active)<=slots
    st['admit']=t;continue
   assert j in active, 'event outside admitted lifetime'
   if ev=='reserve':

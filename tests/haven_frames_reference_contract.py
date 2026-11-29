@@ -39,3 +39,19 @@ for layout,dim,element,n in [('u8-100',100,1,130),('u8-128',128,1,97),('f32-768'
  except AssertionError:fifo_negatives+=1
  else:raise AssertionError('same-time FIFO reorder accepted')
 print(f'PASS: {fifo_negatives} same-time page submission FIFO negatives')
+
+# Preserve the all-ready-at-origin arrival protocol and input-order admission.
+rows=list(map(json.loads,(ROOT/'calibration/haven-frames-v1/u8-128-2-4-mac32-stream-frames2-v1.jsonl').read_text().splitlines()))
+jobs=[list(range(97)),list(range(97))[::-1]]
+shifted=copy.deepcopy(rows)
+for row in shifted:
+ for key in ('t','start','end'):
+  if key in row:row[key]+=1
+swapped=copy.deepcopy(rows)
+for row in swapped:
+ if 'job' in row:row['job']=1-row['job']
+for bad,inputs in [(shifted,jobs),(swapped,jobs[::-1])]:
+ try:audit(bad,inputs,128,1)
+ except AssertionError:pass
+ else:raise AssertionError('arrival origin or admission FIFO violated')
+print('PASS: shifted arrival origin and reversed admission rejected')
