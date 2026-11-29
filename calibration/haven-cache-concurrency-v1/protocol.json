@@ -1,0 +1,32 @@
+{
+  "seed": 20261130,
+  "layouts": [
+    "u8-100",
+    "u8-128",
+    "f32-768"
+  ],
+  "resources": [
+    {
+      "jobs": 8,
+      "slots": 4,
+      "page_qd": 8
+    },
+    {
+      "jobs": 32,
+      "slots": 32,
+      "page_qd": 64
+    }
+  ],
+  "arrival": "all-ready-fifo",
+  "stage_link_model": "packed-v1",
+  "stage_link_GBps": 47,
+  "cache_preparations": [
+    "none",
+    "read-pages-v1"
+  ],
+  "max_frames_per_job": 2,
+  "scenario": "shared single page or seeded sparse page turnover",
+  "hardware_calibrated": false,
+  "performance_ready": false,
+  "binary_sha256": "276275fd1f0ade97ec0e75517e188b8776f644a9bc5cad2d2c8d8c3b12fd2aea"
+}

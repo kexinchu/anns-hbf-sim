@@ -31,6 +31,7 @@ jobs:
       - run: cd calibration/haven-faiss-top100-v1 && sha256sum -c SHA256SUMS
       - run: cd calibration/haven-top100-sanitized-v1 && sha256sum -c SHA256SUMS
       - run: cd calibration/haven-cache-prep-v1 && sha256sum -c SHA256SUMS
+      - run: cd calibration/haven-cache-concurrency-v1 && sha256sum -c SHA256SUMS
       - run: python3 tests/fcfs_mutations.py build build/fcfs-mutants
       - run: python3 tests/cache_lease_mutations.py build build/cache-lease-mutants
       - run: python3 tests/cache_egress_mutations.py build build/cache-egress-mutants
@@ -205,8 +206,11 @@ jobs:
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DANNS_FCFS_INDEX=ON -DANNS_DEVICE_INDEX=ON
       - run: cmake --build build --target haven_online_probe -j 4
       - run: python3 tests/haven_frames_matrix.py build/haven_online_probe build/haven-frames-matrix
+      - run: python3 tests/haven_cache_concurrency.py build/haven_online_probe build/haven-cache-concurrency
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: haven-matrix-evidence
-          path: build/haven-frames-matrix
+          path: |
+            build/haven-frames-matrix
+            build/haven-cache-concurrency
