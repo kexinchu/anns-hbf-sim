@@ -497,3 +497,7 @@ if(BUILD_TESTING)
  add_test(NAME haven_precision_accumulator_mutation COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_precision_accumulator_mutation.py ${CMAKE_CURRENT_BINARY_DIR}/haven-precision-boundary)
  set_tests_properties(haven_precision_accumulator_mutation PROPERTIES FIXTURES_REQUIRED haven_precision_boundary)
 endif()
+
+if(BUILD_TESTING)
+ add_test(NAME link_profile_comparison_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/link_profile_comparison_contract.py)
+endif()

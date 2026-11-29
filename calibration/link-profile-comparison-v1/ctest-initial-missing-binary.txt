@@ -1,0 +1,38 @@
+Test project /tmp/haven-policy-indexed
+    Start 37: link_accounting_contract
+1/5 Test #37: link_accounting_contract ............***Failed    0.08 sec
+Traceback (most recent call last):
+  File "/Users/kexin.chu/Github/paper-manager/Ongoing-Idea/anns-hbf-sim/tests/link_accounting_contract.py", line 4, in <module>
+    r=subprocess.run([exe],capture_output=True,text=True,timeout=30);(out/'trace.jsonl').write_text(r.stdout);(out/'stderr.txt').write_text(r.stderr);assert r.returncode==0,r.stderr
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/haven-policy-indexed/link_accounting_probe'
+
+    Start 47: random_phase_contract
+2/5 Test #47: random_phase_contract ...............   Passed    1.04 sec
+    Start 49: random_window_contract
+3/5 Test #49: random_window_contract ..............   Passed    6.31 sec
+    Start 50: random_window_build_diff_contract
+4/5 Test #50: random_window_build_diff_contract ...   Passed    6.99 sec
+    Start 92: link_profile_comparison_contract
+5/5 Test #92: link_profile_comparison_contract ....   Passed    0.05 sec
+
+80% tests passed, 1 tests failed out of 5
+
+Total Test time (real) =  14.50 sec
+
+The following tests FAILED:
+	 37 - link_accounting_contract (Failed)

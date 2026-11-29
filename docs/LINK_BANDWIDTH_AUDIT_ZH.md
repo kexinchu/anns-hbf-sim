@@ -94,3 +94,16 @@ p4 §IV/Table II，原始数字未改变：94GB/s 是每模块 system read/write
 §5.1.2.2的每模块system94GB/s、最多16模块仍未给出一致换算说明。RETRIEVE
 §IV-C明确将nominal sense按满bank吞吐与SG2匹配，TableII列2.72us。因此这些
 数值可作为模型输入/一致性约束，不能作为独立校准标签。本轮未改v2/v3参数、未拟合。
+
+## 固定源码版本的可执行口径对照
+
+新增 [link-profile-comparison-v1](../calibration/link-profile-comparison-v1/README.md)
+实际编译执行 HBFSim 固定版本 `8ab183cc` 的 `speed_grade()` 和本地 EventLab
+`ucie_speed_profile()`。SG1 一致；SG2/3 分别为本地 94/188 与对方 96/192 GB/s。
+对方源码明确选择 Table 2/4，并在注释中保留正文冲突；不能把这项差异直接判作实现 bug。
+SG2 的单条 64B 分析服务量为 681 vs 667 ps，而总有效载荷上限为1504 vs1536 GB/s。
+此处分析计算不是模拟器执行时延，也不包含真实 PHY/重试开销。
+
+三组真实函数调用和六个非法 grade 检查通过；九组整数时长通过独立有理数边界检查，
+十八个配置/覆盖破坏被拒绝。拟合集为空，原模型与冻结曲线不变。HBFSim 的拓扑、
+媒体时序与突发到达不同，不能拿其曲线直接作为本项目的外部验证集。
