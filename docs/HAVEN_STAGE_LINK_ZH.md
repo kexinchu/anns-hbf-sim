@@ -15,3 +15,9 @@ HAVEN_STAGE_LINK_MODEL=packed-v1 HAVEN_STAGE_LINK_GBPS=47 HAVEN_DIAGNOSTICS=1 ha
 独立 Python 账本用 bits、SI 秒和 Fraction 推导时间，并重建共享资源预留；三种布局、batch/有限双 frame 路径、三种带宽共 18 个端到端案例对比旧模型 top-k。负例检查 1 ps 错时、单位/编码不符、非法配置；高带宽时向上取整可能掩盖小字节差异，因此不虚报该负例可检出。媒体 ready 时刻仍来自轨迹，账本不证明 NAND/HBM 物理正确性。
 
 诊断输出记录版本、显式带宽、共享半双工模式，旧 `stage_link_ps` 在新版本为 null。所有 calibration/performance 门禁保持 false；没有拟合参数或进行设计性能实验。
+
+## 与完整生命周期参考机联验
+
+`haven_frames_reference.audit` 现在接受冻结的显式 `stage_link_model` / `stage_link_gbps` 参数。默认仍为旧固定延迟；新模型参数不能从输出轨迹反推，也不共享生产实现的计费函数。完整参考同时检查任务准入、共享链路与 MAC/排序预留、有限 frame、页面提交、消费完成和结果释放。
+
+`tests/haven_stage_pipeline_contract.py` 重审上述九个 bounded-streaming 归档（不是新的独立硬件数据或拟合留出集）。每个场景的 frame 回收、vector_compute、media_done 时间损坏，以及未预留候选的计算，都能通过链路局部账本但被完整参考拒绝；另检查错误旧 profile 与非法显式配置。媒体完成时刻仍以观察值作为输入，不代表预测了 NAND 或真实设备时序。证据在 `calibration/haven-stage-pipeline-v1/`。

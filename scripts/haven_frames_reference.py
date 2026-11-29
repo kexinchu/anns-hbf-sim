@@ -2,8 +2,14 @@
 Checks causal scheduling and lifecycle; does not predict media readiness or hardware.
 """
 from collections import defaultdict, deque
+from fractions import Fraction
 
-def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None):
+def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None,*,stage_link_model=None,stage_link_gbps=None):
+ if stage_link_model is None:
+  assert stage_link_gbps is None, "bandwidth without link model"
+ else:
+  assert stage_link_model=="packed-v1", "unknown stage link model"
+  assert type(stage_link_gbps) is int and 1<=stage_link_gbps<=1000000, "invalid stage bandwidth"
  assert rows and rows[-1]==dict(event='summary',completed=len(jobs),performance_ready=False)
  assert rows[0]['t']==0, 'all jobs available at measurement origin'
  required={(j,c):{a//4096 for a in range(c*dim*element,(c+1)*dim*element)} for j,job in enumerate(jobs) for c in job}
@@ -34,6 +40,11 @@ def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None):
    predecessor={'ingress':'admit','sort':'compute','egress':'sort_done'}[stage]
    assert t==st[predecessor]
    resource='sort' if stage=='sort' else 'link';duration=sort_cost(len(jobs[j])) if stage=='sort' else 1000
+   if stage!='sort' and stage_link_model=='packed-v1':
+    # Independently specified logical encoding; never infer rates from trace times.
+    bits=dim*64+len(jobs[j])*32 if stage=='ingress' else min(100,len(jobs[j]))*96
+    exact=Fraction(bits*10**12,8*stage_link_gbps*10**9)
+    duration=-(-exact.numerator//exact.denominator)
    start=max(t,free[resource]);end=start+duration
    assert (r['start'],r['end'])==(start,end);free[resource]=end;st[stage]=end
   elif ev in ('ingress','sort','egress'):
