@@ -30,6 +30,7 @@ jobs:
       - run: python3 tests/egress_capacity_mutations.py build build/egress-capacity-mutants
       - run: python3 tests/haven_frame_idle_mutation.py build build/haven-frame-idle-mutant
       - run: python3 tests/haven_frame_retirement_mutation.py build build/haven-frame-retirement-mutant
+      - run: python3 tests/haven_page_pump_mutation.py build build/haven-page-pump-mutant
       - run: python3 tests/mechanism_mutations.py build build/mechanism-mutants
       - run: python3 tests/device_index_mutations.py build build/device-index-mutants
       - run: cmake -S . -B build-device-reference -DCMAKE_BUILD_TYPE=Release -DANNS_DEVICE_INDEX=OFF -DANNS_FCFS_INDEX=OFF
@@ -85,6 +86,10 @@ jobs:
             build/haven-frame-retirement-mutant/*.jsonl
             build/haven-frame-retirement-mutant/*.txt
             build/haven-frame-retirement-mutant/*.cpp
+            build/haven-page-pump-mutant/*.json
+            build/haven-page-pump-mutant/*.jsonl
+            build/haven-page-pump-mutant/*.txt
+            build/haven-page-pump-mutant/*.cpp
             build/haven-frames/
             build-driver-sanitized/haven-frames/
             build/haven-stream/

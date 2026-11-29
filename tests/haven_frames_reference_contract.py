@@ -27,3 +27,15 @@ try:audit(rows,[list(range(97)),list(range(97))[::-1]],128,1)
 except AssertionError:pass
 else:raise AssertionError('overwritten first release deadline accepted')
 print('PASS: delayed page retirement rejected at first eligibility deadline')
+
+# Reordering same-time submissions changes FIFO behavior without exceeding QD.
+fifo_negatives=0
+for layout,dim,element,n in [('u8-100',100,1,130),('u8-128',128,1,97),('f32-768',768,4,16)]:
+ rows=list(map(json.loads,(ROOT/f'calibration/haven-frames-v1/{layout}-2-4-mac32-stream-frames2-v1.jsonl').read_text().splitlines()))
+ positions=[i for i,r in enumerate(rows) if r['event']=='submit']
+ a,b=positions[:2];assert rows[a]['t']==rows[b]['t']
+ rows[a],rows[b]=rows[b],rows[a]
+ try:audit(rows,[list(range(n)),list(range(n))[::-1]],dim,element)
+ except AssertionError:fifo_negatives+=1
+ else:raise AssertionError('same-time FIFO reorder accepted')
+print(f'PASS: {fifo_negatives} same-time page submission FIFO negatives')

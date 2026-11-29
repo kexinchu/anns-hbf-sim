@@ -7,7 +7,7 @@ def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None):
  assert rows and rows[-1]==dict(event='summary',completed=len(jobs),performance_ready=False)
  required={(j,c):{a//4096 for a in range(c*dim*element,(c+1)*dim*element)} for j,job in enumerate(jobs) for c in job}
  wanted_pages={j:set().union(*(required[j,c] for c in job)) for j,job in enumerate(jobs)}
- live=defaultdict(set);ready=defaultdict(set);arrived=defaultdict(set)
+ live=defaultdict(set);ready=defaultdict(set);arrived=defaultdict(set);waiting=deque()
  submitted=set();request_ids=set();pending={};computed=set();planned={};reserved=set()
  expected_releases={};peak=0;macfree=0;free={'link':0,'sort':0};active=set();admitted=set();released=set();state=defaultdict(dict);expected_order=deque();last=-1
  def sort_cost(n):
@@ -17,7 +17,10 @@ def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None):
   return passes*36000
  for r in rows[:-1]:
   ev=r['event'];j=r['job'];t=r['t'];assert type(j) is int and 0<=j<len(jobs)
-  assert type(t) is int and t>=last;last=t
+  assert type(t) is int and t>=last
+  if t>last and waiting:
+   assert len(pending)>=qd or len(live[waiting[0][0]])>=2, 'idle request pump with eligible FIFO head'
+  last=t
   st=state[j]
   if ev=='admit':
    assert j not in admitted;admitted.add(j);active.add(j);assert len(active)<=slots
@@ -32,8 +35,9 @@ def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None):
    assert (r['start'],r['end'])==(start,end);free[resource]=end;st[stage]=end
   elif ev in ('ingress','sort','egress'):
    assert ev+'_done' not in st and t==st[ev];st[ev+'_done']=t
+   if ev=='ingress':waiting.extend((j,page) for page in sorted(wanted_pages[j]))
   elif ev=='submit':
-   assert t>=st['ingress_done'];key=j,r['page'];assert key not in submitted and r['page'] in wanted_pages[j];submitted.add(key)
+   assert t>=st['ingress_done'];key=j,r['page'];assert waiting and waiting.popleft()==key, 'request FIFO order';assert key not in submitted and r['page'] in wanted_pages[j];submitted.add(key)
    assert r['id'] not in request_ids;request_ids.add(r['id']);pending[r['id']]=key;assert len(pending)<=qd
    live[j].add(r['page']);assert len(live[j])<=2, 'frame capacity';peak=max(peak,len(live[j]))
   elif ev=='page_done':
@@ -71,6 +75,6 @@ def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None):
    assert t==st['result'] and not live[j] and not ready[j];active.remove(j);released.add(j)
   else:raise AssertionError('unknown event')
  assert computed==reserved==set(planned)==set(required) and not pending and not expected_releases and not expected_order
- assert not active and released==admitted==set(range(len(jobs)))
+ assert not waiting and not active and released==admitted==set(range(len(jobs)))
  assert all(not x for x in live.values())
  return peak
