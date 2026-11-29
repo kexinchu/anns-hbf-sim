@@ -8,12 +8,12 @@
 #include <map>
 #include <memory>
 #include <cstdlib>
-#include "haven_payload.hpp"
+#include "haven_input.hpp"
 using namespace hbf_eventlab;
 using U=std::uint64_t;
 int main(int argc,char**argv){try{
  std::cout<<std::setprecision(std::numeric_limits<double>::max_digits10);
- if(argc!=4&&argc!=5)throw std::invalid_argument("slots page_qd compute_ps");
+ if(argc!=4&&argc!=5&&argc!=7)throw std::invalid_argument("slots page_qd compute_ps [layout [data.bin query.bin]]");
  auto number=[](const char* text){std::string s(text);if(s.empty()||s.find_first_not_of("0123456789")!=std::string::npos)throw std::invalid_argument("invalid integer");return std::stoull(s);};
  U slots=number(argv[1]),qd=number(argv[2]),compute=number(argv[3]);
  if(!slots||slots>32||!qd||qd>64||!compute||compute>1000000000)throw std::invalid_argument("invalid resources");
@@ -21,7 +21,7 @@ int main(int argc,char**argv){try{
  while(std::getline(std::cin,line)){std::istringstream in(line);std::vector<unsigned> p;unsigned x;while(in>>x){if(x>=1024)throw std::invalid_argument("page outside fixture");p.push_back(x);maxpage=std::max(maxpage,x);}if(!in.eof()||p.empty()||p.size()>1024)throw std::invalid_argument("invalid pages");jobs.push_back(p);}
  if(jobs.empty()||jobs.size()>32)throw std::invalid_argument("invalid jobs");
  std::unique_ptr<HavenPayload> payload;
- if(argc==5){std::string layout=argv[4];unsigned dim=layout=="u8-128"?128:layout=="u8-100"?100:layout=="f32-768"?768:0;if(!dim)throw std::invalid_argument("unknown layout");payload=std::make_unique<HavenPayload>(dim,dim==768?4:1,jobs);jobs=payload->pages();maxpage=0;for(auto&row:jobs)for(auto p:row)maxpage=std::max(maxpage,p);}
+ if(argc>=5){std::string layout=argv[4];unsigned dim=layout=="u8-128"?128:layout=="u8-100"?100:layout=="f32-768"?768:0;if(!dim)throw std::invalid_argument("unknown layout");unsigned element=dim==768?4:1;if(argc==7){auto [query,data]=haven_load(dim,element,argv[5],argv[6]);payload=std::make_unique<HavenPayload>(dim,element,jobs,std::move(query),std::move(data));}else payload=std::make_unique<HavenPayload>(dim,element,jobs);jobs=payload->pages();maxpage=0;for(auto&row:jobs)for(auto p:row)maxpage=std::max(maxpage,p);}
  const char* fault=std::getenv("HAVEN_PAYLOAD_FAULT");
  Geometry g{1,1,2,256,8,0};StaticDeviceDescription desc(g,{4096,8,false,true},{4096,Tick{100000000},g.block_group_dlus()});
  EventQueue e;ExecutionConfiguration cfg;cfg.media_timing.sense=Tick{2720000};cfg.read_dispatch.wait=Tick{0};cfg.ucie.accounting=LinkAccounting::PayloadV3;

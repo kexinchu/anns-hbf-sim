@@ -122,3 +122,5 @@ Frozen paper-aligned topology, closed-loop QD/dependency sweeps, and calibration
 - [Strict online payload oracle](calibration/haven-oracle-v1/README.md): rejects missing terminal evidence and invalid lifecycle/resource traces; invalidates stale success before reruns.
 
 - [Explicit query/data and numeric policy](calibration/haven-numeric-v1/README.md): rational per-operation reference for noninteger binary32 vectors, with separate extreme-exponent and comparable-magnitude cases; not HAVEN arithmetic calibration.
+
+- [External files through online EventLab](calibration/haven-files-v1/README.md): explicit packed byte format, live page completion gating and independent numeric/resource checks; shared query per candidate group and uncalibrated timing remain explicit.

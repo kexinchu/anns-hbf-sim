@@ -1,7 +1,7 @@
 """Independent lifecycle, byte coverage and scalar top-k oracle for online traces."""
 import collections
 
-def audit(rows, jobs, dim, size, slots=2, qd=4, compute=10000):
+def audit(rows, jobs, dim, size, slots=2, qd=4, compute=10000, reference_scores=None):
  assert rows and rows[-1]==dict(event='summary',completed=len(jobs),performance_ready=False)
  expected_pages=[{b//4096 for i in job for b in range(i*dim*size,(i+1)*dim*size)} for job in jobs]
  active=set();admitted=set();pending={};used_ids=set();submitted=collections.defaultdict(set)
@@ -36,6 +36,9 @@ def audit(rows, jobs, dim, size, slots=2, qd=4, compute=10000):
   elif event=='result':
    assert j not in results and t==stages[j]['egress']
    expected=sorted((sum((((i*7+x*3)%31)-((17*7+x*3)%31))**2 for x in range(dim)),i) for i in jobs[j])[:min(100,len(jobs[j]))]
+   if reference_scores is not None:
+    assert set(reference_scores[j])==set(jobs[j])
+    expected=sorted((v,i) for i,v in reference_scores[j].items())[:min(100,len(jobs[j]))]
    assert r['topk']==[list(v) for v in expected];results[j]=r['topk']
   elif event=='release':
    assert j in results and t==stages[j]['egress'];active.remove(j)
