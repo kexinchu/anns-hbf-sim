@@ -1,0 +1,3 @@
+# Old CHECK matrix: 23 complete matches and one retained timeout
+
+This is the pre-memo CHECK executable /tmp/haven-bounded-check/haven_online_probe, not current HEAD. The frozen expanded matrix has 24 executions. Twenty-three complete outputs and stderr match the successful ON matrix in calibration/haven-probe-memo-v1 byte for byte. The last f32-768, 32-job, 32-slot, QD64 batch run times out at 600 host seconds. Its captured stdout prefix matches the complete ON output; comparison.json reports byte counts. This does NOT prove completion, deadlock freedom, or full CHECK-matrix acceptance. verdict.json remains false. The execution budget and simulated inputs were not relaxed. No device performance or calibration claim.
