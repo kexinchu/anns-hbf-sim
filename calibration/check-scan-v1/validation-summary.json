@@ -1,0 +1,38 @@
+{
+  "scope": "CHECK execution equivalence; not calibration",
+  "production_mutants": {
+    "device_source_only": 5,
+    "host": 5,
+    "all_rejected": true,
+    "initial_header_mutants_counted": false
+  },
+  "mechanism": {
+    "cache_reference_phases": 524,
+    "directed_runs": 8,
+    "corrupt_traces_rejected": 5
+  },
+  "small_differential": {
+    "cases": 6,
+    "corruptions_rejected": 12,
+    "both_binaries_check": true
+  },
+  "ctest": {
+    "fcfs_passed": 6,
+    "window_audits_passed": 2
+  },
+  "linux_full_library_sanitizer": {
+    "optimization": "-O1",
+    "asan": true,
+    "ubsan": true,
+    "device_check": true,
+    "payload_layouts": 3,
+    "payload_negatives": 8,
+    "batch_resource_layout_cases": 9,
+    "batch_negatives": 21,
+    "batch_previous_stdout_stderr_pairs_equal": 30,
+    "original_deadlines_unchanged": true
+  },
+  "hardware_calibrated": false,
+  "paper_curve_reproduced": false,
+  "performance_ready": false
+}

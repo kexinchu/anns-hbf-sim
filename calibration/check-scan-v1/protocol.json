@@ -1,0 +1,44 @@
+{
+  "purpose": "CHECK implementation equivalence and CPU execution cost, not steady-state or hardware validation",
+  "source_baseline": "191422c",
+  "build": "Debug -O2 -g; FCFS=CHECK DEVICE=CHECK",
+  "cases": [
+    {
+      "mode": "service-v2",
+      "bytes": 256,
+      "qd": 128,
+      "initialized_pages": 3072,
+      "requests": 24704
+    },
+    {
+      "mode": "service-v2",
+      "bytes": 4096,
+      "qd": 128,
+      "initialized_pages": 3072,
+      "requests": 2048
+    },
+    {
+      "mode": "payload-v3",
+      "bytes": 256,
+      "qd": 128,
+      "initialized_pages": 3072,
+      "requests": 24704
+    },
+    {
+      "mode": "payload-v3",
+      "bytes": 4096,
+      "qd": 128,
+      "initialized_pages": 3072,
+      "requests": 2048
+    }
+  ],
+  "arrival": "unchanged closed-loop",
+  "criterion": "exact stdout and stderr equality; no simulated-time tolerance",
+  "partial_4096_does_not_close_full_long_run": true,
+  "fit_data": [],
+  "performance_ready": false,
+  "binaries": {
+    "before": "0766584e627b890ab86758ec76bd2f17967974952a630449623c614a668d99c8",
+    "after": "07cb81e03325f590bf5b67905e17880ee62e0be14fb9236e58dda1b0ba1ddb0a"
+  }
+}

@@ -26,7 +26,7 @@ for signature,stage in [('void DeviceDriver::pump(ChannelId ch) {','Ingress'),('
  # First stage-filtered loop in each function, including pointer lookup.
  import re
  pattern=re.escape(old)+r'(const auto&|auto&) t=transactions_\.at\(identity\);'
- replacement='for(auto it=stage_transactions(ch,Stage::'+stage+').begin(), end=stage_transactions(ch,Stage::'+stage+').end();it!=end;) {\n        auto& t=*it++->second;'
+ replacement='const auto& '+stage.lower()+'_directory=stage_transactions(ch,Stage::'+stage+');\n    for(auto it='+stage.lower()+'_directory.begin(), end='+stage.lower()+'_directory.end();it!=end;) {\n        auto& t=*it++->second;'
  revised,n=re.subn(pattern,replacement,tail,count=1);assert n==1
  block=block[:marker]+revised;s=s[:begin]+block+s[end:];path.write_text(s)
 # Accepted read candidates retain live eligibility/probe checks, including sleepers
@@ -34,10 +34,10 @@ for signature,stage in [('void DeviceDriver::pump(ChannelId ch) {','Ingress'),('
 path=dst/'src/runtime/device_driver.cpp';s=path.read_text()
 old='for(const auto identity:channels_[ch]->transactions) {\n        auto& t=transactions_.at(identity);'
 assert s.count(old)==1
-s=s.replace(old,'for(auto it=stage_transactions(ch,Stage::Accepted).begin(), end=stage_transactions(ch,Stage::Accepted).end();it!=end;) {\n        auto& t=*it++->second;')
+s=s.replace(old,'const auto& accepted_directory=stage_transactions(ch,Stage::Accepted);\n    for(auto it=accepted_directory.begin(), end=accepted_directory.end();it!=end;) {\n        auto& t=*it++->second;')
 old='for(const auto identity:channels_[ch]->transactions) {\n            auto& t=transactions_.at(identity);'
 assert s.count(old)==1
-s=s.replace(old,'for(auto it=stage_transactions(ch,Stage::Accepted).begin(), end=stage_transactions(ch,Stage::Accepted).end();it!=end;) {\n            auto& t=*it++->second;')
+s=s.replace(old,'const auto& accepted_directory=stage_transactions(ch,Stage::Accepted);\n        for(auto it=accepted_directory.begin(), end=accepted_directory.end();it!=end;) {\n            auto& t=*it++->second;')
 path.write_text(s)
 edit('src/runtime/device_driver.cpp','DeviceActivity DeviceDriver::activity() const {', '''DeviceActivity DeviceDriver::activity() const {
 #ifdef HBF_DEVICE_INDEX_ORACLE
@@ -56,4 +56,4 @@ path.write_text(s[:begin]+replacement+s[end:])
 
 # Keep CHECK-only implementation out of the header: PUBLIC users need no macro.
 edit('src/runtime/device_driver.cpp','namespace hbf_eventlab {',
- 'namespace hbf_eventlab {\nconst std::map<std::uint64_t,DeviceDriver::Transaction*>& DeviceDriver::stage_transactions(ChannelId ch,Stage stage) const {\n        const auto& indexed=channels_[ch]->stages[static_cast<unsigned>(stage)];\n#ifdef HBF_DEVICE_INDEX_ORACLE\n        std::map<std::uint64_t,const Transaction*> expected;\n        for(auto id:channels_[ch]->transactions) {\n            const auto& t=transactions_.at(id);\n            if(t.stage==stage)expected.emplace(id,&t);\n        }\n        if(expected.size()!=indexed.size())throw std::logic_error("device stage scan mismatch");\n        for(const auto& [id,p]:indexed) {\n            auto it=expected.find(id);\n            if(it==expected.end()||it->second!=p)throw std::logic_error("device stage identity mismatch");\n        }\n#endif\n        return indexed;\n    }\n')
+ 'namespace hbf_eventlab {\nconst std::map<std::uint64_t,DeviceDriver::Transaction*>& DeviceDriver::stage_transactions(ChannelId ch,Stage stage) const {\n        const auto& indexed=channels_[ch]->stages[static_cast<unsigned>(stage)];\n#ifdef HBF_DEVICE_INDEX_ORACLE\n        // Original transaction-ID set and index are both strictly ordered.\n        // Check every matching source entry without allocating an expected map.\n        auto observed=indexed.begin();\n        for(auto id:channels_[ch]->transactions) {\n            const auto& t=transactions_.at(id);\n            if(t.stage!=stage)continue;\n            if(observed==indexed.end())throw std::logic_error("device stage scan mismatch");\n            if(observed->first!=id||observed->second!=&t)throw std::logic_error("device stage identity mismatch");\n            ++observed;\n        }\n        if(observed!=indexed.end())throw std::logic_error("device stage scan mismatch");\n#endif\n        return indexed;\n    }\n')

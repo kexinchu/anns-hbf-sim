@@ -4,6 +4,11 @@ build=pathlib.Path(sys.argv[1]).resolve();out=pathlib.Path(sys.argv[2]).resolve(
 root=pathlib.Path(__file__).resolve().parents[1];overlay=build/'eventlab-overlay';source=(overlay/'src/runtime/device_driver.cpp').read_text();results=[]
 mutations=[('ignore_prior_sense','const bool result=indexed();','const bool result=false;'),('skip_ingress_index','set_stage(t,Stage::Ingress);','t.stage=Stage::Ingress;'),('leak_feedback_index','''        if(channels_[ch]->stages[static_cast<unsigned>(Stage::Feedback)].erase(id)!=1)
             throw std::logic_error("missing feedback stage entry");''','        // deliberately retain stale feedback directory')]
+mutations += [
+ ('wrong_stage_pointer','set_stage(t,Stage::Ingress);',
+  'set_stage(t,Stage::Ingress); channels_[ch]->stages[static_cast<unsigned>(Stage::Ingress)].at(t.id.value)=nullptr;'),
+ ('wrong_stage_identity','set_stage(t,Stage::Ingress);',
+  'set_stage(t,Stage::Ingress); auto& bad=channels_[ch]->stages[static_cast<unsigned>(Stage::Ingress)]; auto node=bad.extract(t.id.value); node.key()+=100000; bad.insert(std::move(node));')]
 for name,old,new in mutations:
  assert source.count(old)==1
  d=out/name;d.mkdir();(d/'device_driver.cpp').write_text(source.replace(old,new));shutil.copyfile(build/'eventlab/libhbf_eventlab.a',d/'lib.a')

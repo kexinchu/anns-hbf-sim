@@ -89,10 +89,15 @@ edit('src/host/write_retry.cpp','    u.stage=UnitStage::Queued;',
 edit('src/host/host_storage.cpp',
      '    for(auto it=units_.begin();it!=units_.end();) {',
      '''#ifdef HBF_FCFS_SCAN_ORACLE
-    std::set<SendUnitId> expected_terminal;
-    for(const auto& [id,u]:units_)
-        if(u.stage==UnitStage::Done||u.stage==UnitStage::Cancelled)expected_terminal.insert(id);
-    if(expected_terminal!=terminal_units_)throw std::logic_error("terminal index membership mismatch");
+    // units_ and terminal_units_ are ordered by the same ID. Full scan retained.
+    auto observed_terminal=terminal_units_.begin();
+    for(const auto& [id,u]:units_) {
+        if(u.stage!=UnitStage::Done&&u.stage!=UnitStage::Cancelled)continue;
+        if(observed_terminal==terminal_units_.end()||*observed_terminal!=id)
+            throw std::logic_error("terminal index membership mismatch");
+        ++observed_terminal;
+    }
+    if(observed_terminal!=terminal_units_.end())throw std::logic_error("terminal index membership mismatch");
 #endif
     for(auto terminal=terminal_units_.begin();terminal!=terminal_units_.end();) {
         auto it=units_.find(*terminal++);

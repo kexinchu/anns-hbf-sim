@@ -79,3 +79,29 @@ assert not json.loads((attempt/'diagnosis.json').read_text())['valid']
 print('PASS: actual timeout rejected as full validation; exact prefix retained; corrupt prefix rejected')
 assert compare_case(reference, ROOT/'calibration/random-window-build-v1/check-payload256', 'payload-v3-256')['exact_match']
 print('PASS: newly completed payload-v3/256 long CHECK/index match')
+
+# CHECK implementation optimization: bounded 4KiB pairs are not full long runs.
+optimized = ROOT/'calibration/check-scan-v1'
+protocol = json.loads((optimized/'protocol.json').read_text())
+assert protocol['binaries']['before'] != protocol['binaries']['after']
+assert protocol['partial_4096_does_not_close_full_long_run'] is True
+report = json.loads((optimized/'comparison.json').read_text())
+assert report['full_4096_long_run_completed'] is False
+assert report['hardware_calibrated'] is False and report['performance_ready'] is False
+assert len(report['cases']) == len(protocol['cases']) == 4
+for case, result in zip(protocol['cases'], report['cases']):
+    assert result['case'] == case and result['exact_stdout_stderr'] is True
+    stem = f"{case['mode']}-{case['bytes']}"
+    observed = []
+    for label in ('before', 'after'):
+        status = json.loads((optimized/f'{stem}-{label}.status.json').read_text())
+        assert type(status['exit']) is int and status['exit'] == 0
+        assert not status.get('timed_out', False)
+        raw = gzip.decompress((optimized/f'{stem}-{label}.jsonl.gz').read_bytes())
+        rows = [json.loads(line) for line in raw.splitlines()]
+        assert rows[-1]['kind'] == 'summary'
+        assert rows[-1]['requests'] == case['requests']
+        assert sum(r['kind'] == 'request' for r in rows) == case['requests']
+        observed.append((raw, (optimized/f'{stem}-{label}.stderr').read_bytes()))
+    assert observed[0] == observed[1]
+print('PASS: four complete before/after CHECK pairs; bounded 4KiB scope retained')
