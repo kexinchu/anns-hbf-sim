@@ -2,8 +2,11 @@
 import configparser,hashlib,json,pathlib,subprocess,sys
 PIN='bd17a3a3c7a6a2ef98beb7a5379e2110f94df706'
 root=pathlib.Path(sys.argv[1]).resolve();out=pathlib.Path(sys.argv[2])
+# Invalidate any earlier receipt before touching an untrusted source tree.
+out.unlink(missing_ok=True)
 revision=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()
-assert revision==PIN,'unexpected upstream revision'
+if revision != PIN:
+ raise ValueError('unexpected upstream revision')
 subprocess.run(['git','-C',str(root),'diff','--exit-code','HEAD','--','3DFPIM-NVSim'],check=True,capture_output=True)
 base=root/'3DFPIM-NVSim';template=base/'tech_params/example.cfg'
 parser=configparser.ConfigParser(interpolation=None);parser.optionxform=str

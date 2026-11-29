@@ -463,3 +463,7 @@ endif()
 if(BUILD_TESTING)
  add_test(NAME haven_page_policy_complete_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_page_policy_complete_contract.py)
 endif()
+
+if(BUILD_TESTING)
+ add_test(NAME 3dfpim_inventory_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/3dfpim_inventory_contract.py)
+endif()
