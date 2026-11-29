@@ -18,6 +18,9 @@ int main(int argc,char**argv){try{
  std::cout<<std::setprecision(std::numeric_limits<double>::max_digits10);
  if(argc!=4&&argc!=5&&argc!=7&&argc!=8)throw std::invalid_argument("slots page_qd compute_ps|mac32-v1|mac32-stream-v1|mac32-stream-frames2-v1 [layout [data.bin query.bin [--per-job-queries]]]");
  if(argc==8&&std::string(argv[7])!="--per-job-queries")throw std::invalid_argument("unknown query mode");
+ const char* diagnostic_env=std::getenv("HAVEN_DIAGNOSTICS");
+ if(diagnostic_env&&std::string(diagnostic_env)!="1")throw std::invalid_argument("HAVEN_DIAGNOSTICS must be 1 when set");
+ const bool diagnostic=diagnostic_env!=nullptr;
  const bool bounded=std::string(argv[3])=="mac32-stream-frames2-v1";
  const bool streaming=bounded||std::string(argv[3])=="mac32-stream-v1";
  const bool mac32=streaming||std::string(argv[3])=="mac32-v1";
@@ -44,6 +47,9 @@ int main(int argc,char**argv){try{
  Geometry g{1,1,2,256,8,0};StaticDeviceDescription desc(g,{4096,8,false,true},{4096,Tick{100000000},g.block_group_dlus()});
  EventQueue e;ExecutionConfiguration cfg;cfg.media_timing.sense=Tick{2720000};cfg.read_dispatch.wait=Tick{0};cfg.ucie.accounting=LinkAccounting::PayloadV3;
  DeviceDriver d(desc,cfg,e);RoundRobinInterleaver map(GlobalByteAddress{0},1,g.channel_bytes(),4096);HostConfiguration hc;hc.writes=WriteCommandMode::Burst4096;HostDriver h(d,e,map,hc);
+ std::map<std::string,U> diagnostic_actions;
+ U diagnostic_start_events=0;
+ if(diagnostic)d.set_trace([&](const DeviceTrace& trace){++diagnostic_actions[trace.action];});
  bool measuring=false;U origin=0,id=10000,linkfree=0,macfree=0,sortfree=0;unsigned active=0,nextjob=0,done=0,inflight=0;
  std::vector<unsigned> remaining;for(auto&p:jobs)remaining.push_back(p.size());
  std::deque<std::pair<unsigned,unsigned>> waiting;std::map<U,std::pair<unsigned,unsigned>> pending;
@@ -80,7 +86,12 @@ int main(int argc,char**argv){try{
  if(--remaining[j]==0){log("media_done",j);if(!streaming)reserve(j,"compute",macfree,mac32?haven_mac32_v1(payload->ids.at(j).size(),payload->dim):compute,[&,j]{if(payload)payload->compute(j);finish_compute(j);});}
  if(streaming)stream_ready(j);
  pump();});
- h.start_incremental();h.submit({GlobalRequest{GlobalRequestId{1},Op::Write,GlobalByteAddress{0},(maxpage+1)*4096,7}});e.run();if(!h.workload_success())throw std::runtime_error("initialization failed");origin=e.now().value;linkfree=macfree=sortfree=origin;measuring=true;admit();e.run();
+ h.start_incremental();h.submit({GlobalRequest{GlobalRequestId{1},Op::Write,GlobalByteAddress{0},(maxpage+1)*4096,7}});e.run();if(!h.workload_success())throw std::runtime_error("initialization failed");origin=e.now().value;linkfree=macfree=sortfree=origin;diagnostic_actions.clear();diagnostic_start_events=e.executed();measuring=true;admit();e.run();
  if((bounded&&std::any_of(frames.begin(),frames.end(),[](unsigned n){return n!=0;}))||(payload&&!payload->drained())||done!=jobs.size()||active||inflight||!pending.empty()||!waiting.empty()||!h.activity().drained()||!d.activity().drained())throw std::runtime_error("resource leak");
+ if(diagnostic){
+  std::cerr<<"{\"kind\":\"haven_diagnostic_v1\",\"executed_events\":"<<e.executed()-diagnostic_start_events<<",\"elapsed_ps\":"<<e.now().value-origin<<",\"actions\":{";
+  bool first=true;for(const auto& [action,count]:diagnostic_actions){if(!first)std::cerr<<",";first=false;std::cerr<<"\""<<action<<"\":"<<count;}
+  std::cerr<<"},\"performance_ready\":false}\n";
+ }
  std::cout<<"{\"event\":\"summary\",\"completed\":"<<done<<",\"performance_ready\":false}\n";
 }catch(const std::exception&ex){std::cerr<<ex.what()<<'\n';return 1;}}
