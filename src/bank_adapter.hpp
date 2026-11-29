@@ -38,7 +38,7 @@ class BankAdapter {
 public:
  BankAdapter(hbfsim::physical::hbm::HbmConfig config,U capacity,
   std::function<void(U,std::function<void()>)> s,std::function<void(U,U,U,U)> o)
-  :address_capacity(config.capacity_bytes),limit(capacity),schedule(std::move(s)),observe(std::move(o)){if(!limit||!address_capacity)throw std::invalid_argument("zero capacity");}
+  :address_capacity(config.capacity_bytes),limit(capacity),schedule(std::move(s)),observe(std::move(o)){if(!limit||!address_capacity)throw std::invalid_argument("zero capacity");if(config.refresh_enabled)throw std::invalid_argument("synthetic BankAdapter does not implement HBM refresh");}
  bool submit(U now,bool write,U address,U bytes,Done done){
   if(now<last||!bytes||address>=address_capacity||bytes>address_capacity-address)throw std::invalid_argument("invalid bank parent");
   U count=(bytes-1)/64+1+(address%64+(bytes-1)%64>=64);

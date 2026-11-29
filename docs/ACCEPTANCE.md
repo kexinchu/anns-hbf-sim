@@ -76,3 +76,9 @@ without changing its simulated clock grid or absolute timing gates. 1600 differe
 transitions, 3400 negative checks, old/new adapter replay, and the CPU ANNS bank path pass.
 This relies on the current model having no autonomous refresh/power events; it is not an
 HBM refresh implementation or hardware calibration. Those acceptance gaps remain open.
+
+[Refresh boundary audit](../calibration/hbm-refresh-boundary-v1/README.md) distinguishes
+HBXim's optional access-resolved refresh from the synthetic BankAdapter. The latter now
+rejects refresh_enabled=true instead of silently ignoring it. Six closed-bank boundary
+cases pass through HBXim and OnlineHbm against an analytical reference; open-row recovery,
+same-bank refresh, autonomous idle events and full refresh-enabled ANNS remain unverified.

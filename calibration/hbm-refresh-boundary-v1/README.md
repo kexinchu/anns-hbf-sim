@@ -1,0 +1,13 @@
+# Refresh backend boundary and silent configuration rejection
+
+Baseline 14c13bd. The synthetic BankAdapter previously accepted HbmConfig.refresh_enabled=true but ignored it, silently running without refresh. red.cpp and the retained baseline executable's red.txt reproduce this. It now throws invalid_argument at construction. Both same_bank_refresh selections are tested with refresh enabled. No production configuration currently enables refresh for this backend; default ANNS behavior is unchanged.
+
+This must be distinguished from the vendored HBXim HbmDevice, which DOES implement optional refresh. Its default remains disabled. The new test executes six fresh-device closed-bank reads at 0,3899.375,3900,4200,4250,7800 ns through both direct HbmDevice::issue and the actual OnlineHbm asynchronous adapter.
+
+Independent formula for this restricted all-bank case: first nominal refresh at 3900ns, 350ns duration, recurrence every 3900ns; finish=max(arrival, latest nominal refresh+350)+30ns for a due refresh, otherwise arrival+30ns. The 30ns derives from separately rounded ACT-to-RD, CL and burst timing. No scheduler implementation functions are called to compute refresh windows. Refresh counts 0/0/1/1/1/2 and exact callback times agree. Six refresh-disabled controls agree with arrival+30; three interior-window cases discriminate enabling refresh. Two unsupported synthetic-backend configurations are rejected. Four CTests pass including CPU ANNS bank closure and idle differential regression.
+
+The request just before a nominal refresh crosses that nominal time without interruption. This reflects HBXim's explicit rule: resolve due refreshes before the first command of an access; do not insert refresh before a later command of that access. It is NOT an assertion that every HBM controller must use this policy. Refreshes are resolved lazily on access; this is not autonomous refresh/power-event simulation. Open rows, write recovery, same-bank refresh, inter-PC concurrency and integration into a full refresh-enabled ANNS workload still need independent validation. This does not close the overall HBM refresh gate.
+
+The public [Ramulator implementation](https://github.com/CMU-SAFARI/ramulator2) is a candidate independent comparator with HBM-specific controllers and refresh managers. Its existence does not validate the above policy or numerical defaults; no Ramulator comparison was executed in this increment. No JEDEC/OCP timing claim is made for these defaults.
+
+No fitting data used. hardware_calibrated=false, paper_curve_reproduced=false, performance_ready=false. Performance experiments remain closed.
