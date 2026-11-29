@@ -64,3 +64,7 @@ QD1024 大窗口后续已完成原扫描/索引差分，程序超时已修复；
 ## 原生候选的 top-100 覆盖
 
 [真实 FAISS top-100 闭环](../calibration/haven-faiss-top100-v1/README.md)补上了论文 §4.1 的 k=100 指标与实际原生候选多轮排序覆盖。此前 32 候选/Recall@10 的测试不能代替它。128/512 候选使用相同合成数据库、索引和两条独立查询，完整 bounded 路径通过，输出 100 个精确重排结果，并分别报告 Recall@10/100。512 候选在这个 1024-row fixture 达到 1.0 不代表十亿库门禁通过。拓扑、地址映射、HBM 并发、功耗约束及实测校准仍未闭合，性能门禁不变。
+
+## top-100 新链路组合的 Linux 全库 sanitizer
+
+[跨构建重放证据](../calibration/haven-top100-sanitized-v1/README.md)：以当前 CHECK DeviceDriver 全库和探针分别进行 ASan/UBSan 编译，128/512 原生候选的完整轨迹与原生归档逐字节一致；完整参考机通过、没有 sanitizer 诊断。输入字节、GT、候选身份被篡改时，新的 stdlib 重放器在启动运行时前拒绝。CI 已加入独立 sanitizer 重放。此项覆盖 CPU 功能和内存安全，不提供 HBF/HBM 物理时序或性能校准。
