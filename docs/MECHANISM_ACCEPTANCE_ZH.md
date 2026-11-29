@@ -56,3 +56,7 @@ QD1024 大窗口后续已完成原扫描/索引差分，程序超时已修复；
 2026-11-24：新增真实DeviceDriver链路服务计费与冻结v2曲线验证，详见 [LINK_BANDWIDTH_AUDIT_ZH.md](LINK_BANDWIDTH_AUDIT_ZH.md)。系统吞吐与service-equivalent成本仍有未校准边界，性能门禁保持关闭。
 
 2026-11-29：新增[实验输入完整性验证](../calibration/input-contract-v1/README.md)。发现并修复非法 token 截断、末尾溢出吞掉及 CLI 整数缩窄三个可导致“成功但负载已变”的反例。完整 ASCII 十进制解析、范围检查和 I/O 错误检测均在模拟初始化前执行。合法夹具的完整事件轨迹与修复前一致；这项修复支持负载来源可信度，不是 OCP wire 新要求，也不关闭上述校准阻断项。
+
+## HAVEN Figure 8 全配置口径复核
+
+[15 个配置的区间转录与独立单位核算](../calibration/haven-figure8-v1/README.md)区分功耗约束下的内部带宽与 460 GB/s 的接口上限。4 KiB/64-block 的图示读延迟约为 550–620 ns，与功能夹具的 2720 ns 不同；不得混用 profile，也不得将估读范围称为原始数据。未拟合参数、未更改时序、未完成论文曲线复现或硬件校准。

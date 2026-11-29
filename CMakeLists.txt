@@ -426,3 +426,7 @@ target_link_libraries(cache_reset_probe PRIVATE HBFEventLab::core)
 if(BUILD_TESTING)
  add_test(NAME cache_reset_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/cache_reset_contract.py $<TARGET_FILE:cache_reset_probe>)
 endif()
+
+if(BUILD_TESTING)
+ add_test(NAME haven_power_envelope_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_power_envelope_contract.py)
+endif()
