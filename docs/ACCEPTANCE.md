@@ -68,3 +68,5 @@ The finite-frame reference now checks the entire admitted-job stage chain and
 causal compute scheduling, in addition to page ownership. [Audit evidence](../calibration/haven-frame-audit-v1/README.md)
 includes previously accepted missing-stage traces and a real one-ps callback-delay
 mutant. These checks constrain the frozen model policy, not physical readiness.
+
+The online HAVEN functional fixture now emits its [actual runtime model identity](../calibration/haven-model-report-v1/README.md) with diagnostics: **one channel / one die / two banks, SG1 48 GB/s, ideal Core link**. This is NOT the SG2 random-window topology or a matched HAVEN HBM2E profile. Fixed stage-link costs, compute costs and page frames remain explicit model assumptions. Primary traces are unchanged; matched external calibration is still required.
