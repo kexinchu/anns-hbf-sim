@@ -1,0 +1,18 @@
+# 页面提交策略的显式模型边界
+
+旧随机流的排空效应见 RANDOM_WINDOW_LONG_ZH.md；该实验的命令窗口、到达方式、计时、service-v2/payload-v3 和 5% 判据未改变。本文是另一层的 ANNS 页面提交机制检查，不能用它改写旧随机流的失败或解释全部漂移。
+
+当前严格 FIFO 在队首任务持有两个 frame 时停止提交，即使后续任务有空 frame。这个行为是本模拟夹具的调度选择，并非已证实的 HAVEN 或 OCP 要求。已有独立区间积分表明这种状态确实发生，但尚不足以判定真实硬件调度。
+
+新增可选 `HAVEN_PAGE_POLICY=eligible-fifo-v1`，仅适用于 `mac32-stream-frames2-v1`。按等待队列顺序选择首个仍有空 frame 的任务页面。每任务页序不变，frame 仍是 2，QD、MAC、sorter、链路资源及归还时点不变；没有额外预取或额外 frame。未设置环境变量时完全保留原默认 FIFO。
+
+独立参考机从已观察的媒体完成、候选所需页和资源生命周期重建合法提交与计算顺序。它显式接收策略，不能从被测输出猜测。eligible 策略不允许在 QD 有余量且任一等待任务可提交时出现正时长空闲。它仍不是独立媒体时延预测器。
+
+验证输入直接复用冻结 cache-concurrency-v1 的 24 个案例，含三种布局、冷热、驻留/周转及两种资源设置。原策略 stdout/stderr 必须逐字节匹配归档；新策略须通过独立完整链路 oracle，全部结果匹配原策略。旧实现作为真实错误策略对照，必须被 eligible oracle 在确有绕过机会的案例上拒绝。另检查跨任务完成/归还篡改、未知策略和不兼容模式。
+
+## 原始来源复核
+
+- [OCP v0.7 §5.1.2.2，印刷页32](https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf/) 明确 SG2 raw 为128 GB/s/module，system 为94 GB/s/module，最多16模块。不能将二者当成同一口径；94×16=1504 与表4的1536差异仍未解决，也没有据此为额外16B重复计费背书。
+- [HAVEN v1 §3.2](https://arxiv.org/html/2603.01175v1) 使用8-Hi、30W/stack和460GB/s/stack接口上限假设。功耗受限的阵列带宽与接口上限不是同一个量。本文调度变体不是论文已证实实现。
+
+验证数据全部仅用于验证，没有拟合或改变模型时序。没有报告反事实策略的性能收益；这项功能差分不等于外部曲线校准，更不等于真实 HBF/OCP 合规认证。`hardware_calibrated=false`、`paper_curve_reproduced=false`、`performance_ready=false`。

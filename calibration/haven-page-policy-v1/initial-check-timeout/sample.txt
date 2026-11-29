@@ -1,0 +1,209 @@
+Analysis of sampling haven_online_probe (pid 25028) every 1 millisecond
+Process:         haven_online_probe [25028]
+Path:            /private/tmp/*/haven_online_probe
+Load Address:    0x1022d4000
+Identifier:      haven_online_probe
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  Python [24805]
+Target Type:     live task
+
+Date/Time:       2026-11-29 08:22:45.260 -0500
+Launch Time:     2026-11-29 08:20:55.857 -0500
+OS Version:      macOS 26.4 (25E246)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         16.1M
+Physical footprint (peak):  17.2M
+Idle exit:                  untracked
+----
+
+Call graph:
+    765 Thread_27691644   DispatchQueue_1: com.apple.main-thread  (serial)
+      765 start  (in dyld) + 6992  [0x1808bbda4]
+        765 main  (in haven_online_probe) + 8344  [0x1022dac00]
+          765 hbf_eventlab::EventQueue::run()  (in haven_online_probe) + 24  [0x1023307e0]
+            764 hbf_eventlab::EventQueue::run_next()  (in haven_online_probe) + 1464  [0x1023304f8]
+            + 762 hbf_eventlab::EventQueue::invoke(hbf_eventlab::EventQueue::Event)  (in haven_online_probe) + 264  [0x10232ff00]
+            + ! 618 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in haven_online_probe) + 472  [0x102308740]
+            + ! : 588 hbf_eventlab::DeviceDriver::execute_media(unsigned int)  (in haven_online_probe) + 1704  [0x102308e48]
+            + ! : | 543 hbf_eventlab::DeviceDriver::prior_sense(hbf_eventlab::DeviceDriver::Transaction const&, hbf_eventlab::BankKey, std::map<unsigned long long, hbf_eventlab::ReadProbe>&) const  (in haven_online_probe) + 64  [0x10230ae48]
+            + ! : | + 543 hbf_eventlab::DeviceDriver::stage_transactions(unsigned int, hbf_eventlab::DeviceDriver::Stage) const  (in haven_online_probe) + 92,112,...  [0x102303698,0x1023036ac,...]
+            + ! : | 23 hbf_eventlab::DeviceDriver::prior_sense(hbf_eventlab::DeviceDriver::Transaction const&, hbf_eventlab::BankKey, std::map<unsigned long long, hbf_eventlab::ReadProbe>&) const  (in haven_online_probe) + 1264,1284,...  [0x10230b2f8,0x10230b30c,...]
+            + ! : | 8 hbf_eventlab::DeviceDriver::prior_sense(hbf_eventlab::DeviceDriver::Transaction const&, hbf_eventlab::BankKey, std::map<unsigned long long, hbf_eventlab::ReadProbe>&) const  (in haven_online_probe) + 584  [0x10230b050]
+            + ! : | + 3 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in haven_online_probe) + 388  [0x102326c08]
+            + ! : | + ! 2 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in haven_online_probe) + 176  [0x102325c28]
+            + ! : | + ! : 2 hbf_eventlab::WritePath::read_view(hbf_eventlab::LogicalBlockKey) const  (in haven_online_probe) + 56  [0x102320a38]
+            + ! : | + ! :   2 hbf_eventlab::CapacityRetirementCoordinator::content_generation(hbf_eventlab::LogicalBlockKey) const  (in haven_online_probe) + 60,76  [0x102319cc0,0x102319cd0]
+            + ! : | + ! 1 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in haven_online_probe) + 288  [0x102319fa4]
+            + ! : | + 3 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in haven_online_probe) + 128,276  [0x102326b04,0x102326b98]
+            + ! : | + 1 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in haven_online_probe) + 456  [0x102326c4c]
+            + ! : | + ! 1 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in haven_online_probe) + 136  [0x1023154c4]
+            + ! : | + 1 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in haven_online_probe) + 696  [0x102326d3c]
+            + ! : | +   1 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in haven_online_probe) + 64  [0x102319ec4]
+            + ! : | +     1 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in haven_online_probe) + 136  [0x1023154c4]
+            + ! : | 8 hbf_eventlab::DeviceDriver::prior_sense(hbf_eventlab::DeviceDriver::Transaction const&, hbf_eventlab::BankKey, std::map<unsigned long long, hbf_eventlab::ReadProbe>&) const  (in haven_online_probe) + 1384  [0x10230b370]
+            + ! : | + 6 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in haven_online_probe) + 388  [0x102326c08]
+            + ! : | + ! 4 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in haven_online_probe) + 388  [0x102325cfc]
+            + ! : | + ! : 2 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in haven_online_probe) + 276  [0x102319f98]
+            + ! : | + ! : | 2 hbf_eventlab::CapacityRetirementCoordinator::resolve_unchecked(hbf_eventlab::ChannelAddress) const  (in haven_online_probe) + 164  [0x102319e70]
+            + ! : | + ! : |   2 hbf_eventlab::BlockReplacement::translate(hbf_eventlab::NandSlotAddress const&) const  (in haven_online_probe) + 52,204  [0x102317368,0x102317400]
+            + ! : | + ! : 1 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in haven_online_probe) + 64  [0x102319ec4]
+            + ! : | + ! : | 1 hbf_eventlab::ReferenceAddressLayout::logical_view(hbf_eventlab::ChannelAddress) const  (in haven_online_probe) + 52  [0x102315544]
+            + ! : | + ! : |   1 hbf_eventlab::Geometry::channel_dlus() const  (in haven_online_probe) + 72  [0x102314d08]
+            + ! : | + ! : 1 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in haven_online_probe) + 68  [0x102319ec8]
+            + ! : | + ! 1 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in haven_online_probe) + 292  [0x102319fa8]
+            + ! : | + ! 1 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in haven_online_probe) + 424  [0x102325d20]
+            + ! : | + !   1 hbf_eventlab::NandMediaState::unusable(hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>) const  (in haven_online_probe) + 48  [0x10231fff8]
+            + ! : | + !     1 hbf_eventlab::NandMediaState::validate(hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>) const  (in haven_online_probe) + 16  [0x10231f828]
+            + ! : | + 2 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in haven_online_probe) + 312  [0x102326bbc]
+            + ! : | 4 hbf_eventlab::DeviceDriver::prior_sense(hbf_eventlab::DeviceDriver::Transaction const&, hbf_eventlab::BankKey, std::map<unsigned long long, hbf_eventlab::ReadProbe>&) const  (in haven_online_probe) + 296  [0x10230af30]
+            + ! : | + 3 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in haven_online_probe) + 388  [0x102326c08]
+            + ! : | + ! 1 hbf_eventlab::NandMediaState::unusable(hbf_eventlab::BlockCoordinates<hbf_eventlab::PhysicalTag>) const  (in haven_online_probe) + 96  [0x102320028]
+            + ! : | + ! 1 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in haven_online_probe) + 64  [0x102325bb8]
+            + ! : | + ! : 1 hbf_eventlab::ReferenceAddressLayout::logical_view(hbf_eventlab::ChannelAddress) const  (in haven_online_probe) + 52  [0x102315544]
+            + ! : | + ! :   1 hbf_eventlab::ReferenceAddressLayout::decode(hbf_eventlab::MediaAddress) const  (in haven_online_probe) + 64  [0x10231547c]
+            + ! : | + ! 1 hbf_eventlab::ReadPath::observe(hbf_eventlab::HostCommand const&) const  (in haven_online_probe) + 176  [0x102325c28]
+            + ! : | + !   1 hbf_eventlab::WritePath::read_view(hbf_eventlab::LogicalBlockKey) const  (in haven_online_probe) + 72  [0x102320a48]
+            + ! : | + !     1 std::__tree<std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, std::__map_value_compare<hbf_eventlab::LogicalBlockKey, std::__value_type<hbf_eventlab::LogicalBlockKey, hbf_eventlab::WritePath::Block>, true>>::find<hbf_eventlab::LogicalBlockKey>(hbf_eventlab::LogicalBlockKey const&) const  (in haven_online_probe) + 124  [0x102324ca0]
+            + ! : | + 1 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in haven_online_probe) + 312  [0x102326bbc]
+            + ! : | 2 hbf_eventlab::DeviceDriver::prior_sense(hbf_eventlab::DeviceDriver::Transaction const&, hbf_eventlab::BankKey, std::map<unsigned long long, hbf_eventlab::ReadProbe>&) const  (in haven_online_probe) + 1420  [0x10230b394]
+            + ! : |   1 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in haven_online_probe) + 64  [0x102319ec4]
+            + ! : |   ! 1 hbf_eventlab::ReferenceAddressLayout::logical_view(hbf_eventlab::ChannelAddress) const  (in haven_online_probe) + 84  [0x102315564]
+            + ! : |   1 hbf_eventlab::CapacityRetirementCoordinator::inspect(hbf_eventlab::ChannelAddress) const  (in haven_online_probe) + 276  [0x102319f98]
+            + ! : |     1 hbf_eventlab::CapacityRetirementCoordinator::resolve_unchecked(hbf_eventlab::ChannelAddress) const  (in haven_online_probe) + 164  [0x102319e70]
+            + ! : |       1 hbf_eventlab::BlockReplacement::translate(hbf_eventlab::NandSlotAddress const&) const  (in haven_online_probe) + 156  [0x1023173d0]
+            + ! : |         1 std::__tree<std::__value_type<hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag>, unsigned long long>, std::__map_value_compare<hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag>, std::__value_type<hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag>, unsigned long long>, true>>::find<hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag>>(hbf_eventlab::BlockCoordinates<hbf_eventlab::SlotTag> const&)  (in haven_online_probe) + 0  [0x102318338]
+            + ! : 22 hbf_eventlab::DeviceDriver::execute_media(unsigned int)  (in haven_online_probe) + 1284  [0x102308ca4]
+            + ! : | 22 hbf_eventlab::DeviceDriver::stage_transactions(unsigned int, hbf_eventlab::DeviceDriver::Stage) const  (in haven_online_probe) + 112,92,...  [0x1023036ac,0x102303698,...]
+            + ! : 3 hbf_eventlab::DeviceDriver::execute_media(unsigned int)  (in haven_online_probe) + 1776  [0x102308e90]
+            + ! : | 2 hbf_eventlab::DeviceDriver::wait(hbf_eventlab::DeviceDriver::Transaction&, std::vector<hbf_eventlab::WaitKey> const&)  (in haven_online_probe) + 496  [0x102306bc4]
+            + ! : | + 2 hbf_eventlab::AdmissionWaitRegistry::subscribe(std::vector<hbf_eventlab::WaitObservation> const&, std::function<void ()>)  (in haven_online_probe) + 188  [0x10232bba4]
+            + ! : | +   1 std::__tree<std::__value_type<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, hbf_eventlab::AdmissionWaitRegistry::Wait>, std::__map_value_compare<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, std::__value_type<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, hbf_eventlab::AdmissionWaitRegistry::Wait>, true>>::__emplace_unique_key_args<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, hbf_eventlab::Quantity<hbf_eventlab::WaitTag> const&, hbf_eventlab::AdmissionWaitRegistry::Wait>(hbf_eventlab::Quantity<hbf_eventlab::WaitTag> const&, hbf_eventlab::Quantity<hbf_eventlab::WaitTag> const&, hbf_eventlab::AdmissionWaitRegistry::Wait&&)  (in haven_online_probe) + 288  [0x10232ca94]
+            + ! : | +   ! 1 std::__tree_balance_after_insert[abi:ne180100]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in haven_online_probe) + 24  [0x1022dddac]
+            + ! : | +   1 std::__tree<std::__value_type<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, hbf_eventlab::AdmissionWaitRegistry::Wait>, std::__map_value_compare<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, std::__value_type<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, hbf_eventlab::AdmissionWaitRegistry::Wait>, true>>::__emplace_unique_key_args<hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, hbf_eventlab::Quantity<hbf_eventlab::WaitTag> const&, hbf_eventlab::AdmissionWaitRegistry::Wait>(hbf_eventlab::Quantity<hbf_eventlab::WaitTag> const&, hbf_eventlab::Quantity<hbf_eventlab::WaitTag> const&, hbf_eventlab::AdmissionWaitRegistry::Wait&&)  (in haven_online_probe) + 68  [0x10232c9b8]
+            + ! : | 1 hbf_eventlab::DeviceDriver::wait(hbf_eventlab::DeviceDriver::Transaction&, std::vector<hbf_eventlab::WaitKey> const&)  (in haven_online_probe) + 312  [0x102306b0c]
+            + ! : |   1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x180c2e7e8]
+            + ! : |     1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 536  [0x180a9a0ec]
+            + ! : 3 hbf_eventlab::DeviceDriver::execute_media(unsigned int)  (in haven_online_probe) + 1320,1336,...  [0x102308cc8,0x102308cd8,...]
+            + ! : 1 hbf_eventlab::DeviceDriver::execute_media(unsigned int)  (in haven_online_probe) + 1440  [0x102308d40]
+            + ! : | 1 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in haven_online_probe) + 128  [0x102326b04]
+            + ! : 1 hbf_eventlab::DeviceDriver::execute_media(unsigned int)  (in haven_online_probe) + 6372  [0x10230a084]
+            + ! :   1 std::__tree<std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, std::__map_value_compare<unsigned long long, std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, true>>::destroy(std::__tree_node<std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, void*>*)  (in haven_online_probe) + 32  [0x102312c18]
+            + ! :     1 std::__tree<std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, std::__map_value_compare<unsigned long long, std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, true>>::destroy(std::__tree_node<std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, void*>*)  (in haven_online_probe) + 32  [0x102312c18]
+            + ! :       1 std::__tree<std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, std::__map_value_compare<unsigned long long, std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, true>>::destroy(std::__tree_node<std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, void*>*)  (in haven_online_probe) + 44  [0x102312c24]
+            + ! :         1 std::__tree<std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, std::__map_value_compare<unsigned long long, std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, true>>::destroy(std::__tree_node<std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, void*>*)  (in haven_online_probe) + 44  [0x102312c24]
+            + ! :           1 std::__tree<std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, std::__map_value_compare<unsigned long long, std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, true>>::destroy(std::__tree_node<std::__value_type<unsigned long long, hbf_eventlab::ReadProbe>, void*>*)  (in haven_online_probe) + 44  [0x102312c24]
+            + ! :             1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180a951cc]
+            + ! :               1 __bzero  (in libsystem_platform.dylib) + 0  [0x180c81090]
+            + ! 44 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in haven_online_probe) + 484  [0x10230874c]
+            + ! : 24 hbf_eventlab::DeviceDriver::queue_responses(unsigned int)  (in haven_online_probe) + 272  [0x10230a6ac]
+            + ! : | 23 hbf_eventlab::ReadPath::response(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in haven_online_probe) + 92,140,...  [0x102328334,0x102328364,...]
+            + ! : | 1 hbf_eventlab::ReadPath::response(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in haven_online_probe) + 196  [0x10232839c]
+            + ! : |   1 hbf_eventlab::BankCache::load(hbf_eventlab::Quantity<hbf_eventlab::ReadResultTag>) const  (in haven_online_probe) + 48  [0x102302d6c]
+            + ! : 18 hbf_eventlab::DeviceDriver::queue_responses(unsigned int)  (in haven_online_probe) + 48  [0x10230a5cc]
+            + ! : | 18 hbf_eventlab::DeviceDriver::stage_transactions(unsigned int, hbf_eventlab::DeviceDriver::Stage) const  (in haven_online_probe) + 92,112,...  [0x102303698,0x1023036ac,...]
+            + ! : 2 hbf_eventlab::ReadPath::response(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in haven_online_probe) + 228  [0x1023283bc]
+            + ! 25 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in haven_online_probe) + 72  [0x1023085b0]
+            + ! : 25 hbf_eventlab::DeviceDriver::stage_transactions(unsigned int, hbf_eventlab::DeviceDriver::Stage) const  (in haven_online_probe) + 92,112,...  [0x102303698,0x1023036ac,...]
+            + ! 24 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in haven_online_probe) + 192  [0x102308628]
+            + ! : 24 hbf_eventlab::DeviceDriver::stage_transactions(unsigned int, hbf_eventlab::DeviceDriver::Stage) const  (in haven_online_probe) + 92,132,...  [0x102303698,0x1023036c0,...]
+            + ! 21 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in haven_online_probe) + 340  [0x1023086bc]
+            + ! : 21 hbf_eventlab::ReadPath::candidate(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in haven_online_probe) + 56,60  [0x102326a20,0x102326a24]
+            + ! 7 std::__function::__func<hbf_eventlab::DeviceDriver::deliver(unsigned long long)::$_21, void ()>::operator()()  (in haven_online_probe) + 936  [0x10231431c]
+            + ! : 7 hbf_eventlab::DeviceDriver::detach_external(hbf_eventlab::DeliveredResponse, std::function<void (hbf_eventlab::DeliveredResponse const&)>, hbf_eventlab::ChannelAddress, unsigned long long)  (in haven_online_probe) + 420  [0x10230e92c]
+            + ! :   7 hbf_eventlab::DeviceDriver::receive_external(hbf_eventlab::DeviceDriver::ExternalPacket const&)  (in haven_online_probe) + 1044  [0x10230ef98]
+            + ! :     7 std::__function::__func<hbf_eventlab::HostDriver::pump(unsigned int)::$_1, void (hbf_eventlab::DeliveredResponse const&)>::operator()(hbf_eventlab::DeliveredResponse const&)  (in haven_online_probe) + 80  [0x1022f4fc8]
+            + ! :       4 hbf_eventlab::HostDriver::receive(hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>, hbf_eventlab::DeliveredResponse const&)  (in haven_online_probe) + 3836  [0x1022f1c78]
+            + ! :       | 4 hbf_eventlab::HostDriver::advance()  (in haven_online_probe) + 696,512,...  [0x1022ef7d4,0x1022ef71c,...]
+            + ! :       3 hbf_eventlab::HostDriver::receive(hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>, hbf_eventlab::DeliveredResponse const&)  (in haven_online_probe) + 4044  [0x1022f1d48]
+            + ! :         3 hbf_eventlab::HostDriver::reclaim()  (in haven_online_probe) + 276,260  [0x1022fe5d8,0x1022fe5c8]
+            + ! 7 std::__function::__func<hbf_eventlab::HostDriver::schedule(hbf_eventlab::Quantity<hbf_eventlab::TickTag>, std::function<void ()>)::$_4, void ()>::operator()()  (in haven_online_probe) + 212  [0x1022f49b4]
+            + ! : 6 hbf_eventlab::HostDriver::pump(unsigned int)  (in haven_online_probe) + 168  [0x1022ed5a0]
+            + ! : | 6 hbf_eventlab::HostDriver::advance()  (in haven_online_probe) + 496,512,...  [0x1022ef70c,0x1022ef71c,...]
+            + ! : 1 hbf_eventlab::HostDriver::pump(unsigned int)  (in haven_online_probe) + 2272  [0x1022eddd8]
+            + ! 6 hbf_eventlab::HostDriver::reclaim()  (in haven_online_probe) + 248,160,...  [0x1022fe5bc,0x1022fe564,...]
+            + ! 5 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in haven_online_probe) + 496  [0x102308758]
+            + ! : 5 hbf_eventlab::DeviceDriver::start_response(unsigned int)  (in haven_online_probe) + 92  [0x10230a8a4]
+            + ! :   5 hbf_eventlab::DeviceDriver::stage_transactions(unsigned int, hbf_eventlab::DeviceDriver::Stage) const  (in haven_online_probe) + 100,112,...  [0x1023036a0,0x1023036ac,...]
+            + ! 3 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in haven_online_probe) + 236  [0x102308654]
+            + ! : 1 hbf_eventlab::DeviceDriver::try_cache(hbf_eventlab::DeviceDriver::Transaction&)  (in haven_online_probe) + 120  [0x102307c68]
+            + ! : | 1 hbf_eventlab::ReadPath::resolve_terminal(hbf_eventlab::ReadCandidate)  (in haven_online_probe) + 52  [0x1023270b4]
+            + ! : |   1 hbf_eventlab::ReadPath::resolve_terminal_state(hbf_eventlab::ReadCandidate)  (in haven_online_probe) + 100  [0x102327270]
+            + ! : 1 hbf_eventlab::DeviceDriver::try_cache(hbf_eventlab::DeviceDriver::Transaction&)  (in haven_online_probe) + 184  [0x102307ca8]
+            + ! : | 1 hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in haven_online_probe) + 320  [0x102326bc4]
+            + ! : 1 hbf_eventlab::DeviceDriver::try_cache(hbf_eventlab::DeviceDriver::Transaction&)  (in haven_online_probe) + 404  [0x102307d84]
+            + ! :   1 hbf_eventlab::DeviceDriver::notify_sense_order(hbf_eventlab::DeviceDriver::Transaction const&)  (in haven_online_probe) + 60  [0x1023084b4]
+            + ! :     1 hbf_eventlab::AdmissionWaitRegistry::notify(hbf_eventlab::WaitKey)  (in haven_online_probe) + 396  [0x10232c244]
+            + ! :       1 hbf_eventlab::AdmissionWaitRegistry::queue(hbf_eventlab::Quantity<hbf_eventlab::WaitTag>, hbf_eventlab::WaitReason)  (in haven_online_probe) + 100  [0x10232b9cc]
+            + ! 2 hbf_eventlab::DeviceDriver::pump(unsigned int)  (in haven_online_probe) + 340  [0x1023086bc]
+            + 1 hbf_eventlab::EventQueue::invoke(hbf_eventlab::EventQueue::Event)  (in haven_online_probe) + 188  [0x10232feb4]
+            + ! 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x180a951cc]
+            + !   1 __bzero  (in libsystem_platform.dylib) + 0  [0x180c81090]
+            + 1 hbf_eventlab::EventQueue::invoke(hbf_eventlab::EventQueue::Event)  (in haven_online_probe) + 48  [0x10232fe28]
+            1 hbf_eventlab::EventQueue::run_next()  (in haven_online_probe) + 1308  [0x10233045c]
+              1 std::__pop_heap[abi:ne180100]<std::_ClassicAlgPolicy, hbf_eventlab::EventQueue::Later, std::__wrap_iter<hbf_eventlab::EventQueue::Event*>>(std::__wrap_iter<hbf_eventlab::EventQueue::Event*>, std::__wrap_iter<hbf_eventlab::EventQueue::Event*>, hbf_eventlab::EventQueue::Later&, std::iterator_traits<std::__wrap_iter<hbf_eventlab::EventQueue::Event*>>::difference_type)  (in haven_online_probe) + 172  [0x102330ed0]
+                1 std::__floyd_sift_down[abi:ne180100]<std::_ClassicAlgPolicy, hbf_eventlab::EventQueue::Later&, std::__wrap_iter<hbf_eventlab::EventQueue::Event*>>(std::__wrap_iter<hbf_eventlab::EventQueue::Event*>, hbf_eventlab::EventQueue::Later&, std::iterator_traits<std::__wrap_iter<hbf_eventlab::EventQueue::Event*>>::difference_type)  (in haven_online_probe) + 260  [0x10233121c]
+
+Total number in stack (recursive counted multiple, when >=5):
+        6       hbf_eventlab::DeviceDriver::stage_transactions(unsigned int, hbf_eventlab::DeviceDriver::Stage) const  (in haven_online_probe) + 0  [0x10230363c]
+        5       hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in haven_online_probe) + 0  [0x102326a84]
+
+Sort by top of stack, same collapsed (when >= 5):
+        hbf_eventlab::DeviceDriver::stage_transactions(unsigned int, hbf_eventlab::DeviceDriver::Stage) const  (in haven_online_probe)        637
+        hbf_eventlab::ReadPath::response(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in haven_online_probe)        25
+        hbf_eventlab::DeviceDriver::prior_sense(hbf_eventlab::DeviceDriver::Transaction const&, hbf_eventlab::BankKey, std::map<unsigned long long, hbf_eventlab::ReadProbe>&) const  (in haven_online_probe)        23
+        hbf_eventlab::ReadPath::candidate(unsigned int, hbf_eventlab::Quantity<hbf_eventlab::CommandIdTag>) const  (in haven_online_probe)        21
+        hbf_eventlab::HostDriver::advance()  (in haven_online_probe)        10
+        hbf_eventlab::HostDriver::reclaim()  (in haven_online_probe)        9
+        hbf_eventlab::ReadPath::probe(hbf_eventlab::ReadCandidate, bool) const  (in haven_online_probe)        8
+
+Binary Images:
+       0x1022d4000 -        0x10233fffb +haven_online_probe (0) <66FAB53C-1B32-35C7-9385-9031E6000D0A> /tmp/*/haven_online_probe
+       0x180814000 -        0x180866b4b  libobjc.A.dylib (951.7) <2E858E25-1FF6-3DA6-84F6-911630620512> /usr/lib/libobjc.A.dylib
+       0x180867000 -        0x18089bb34  libdyld.dylib (1376.6) <2C3C5F75-3686-39A1-9202-BD4D2133379D> /usr/lib/system/libdyld.dylib
+       0x18089c000 -        0x180941ec7  dyld (1.0.0 - 1376.6) <9F682DCF-340C-3BFA-BCDD-DD702F30313E> /usr/lib/dyld
+       0x180942000 -        0x180945228  libsystem_blocks.dylib (96) <2EA73169-CF76-3DD1-9869-F23C8B338022> /usr/lib/system/libsystem_blocks.dylib
+       0x180946000 -        0x18099a51f  libxpc.dylib (3102.100.102) <618039C8-9965-3782-A7D2-90FD4C3DD66F> /usr/lib/system/libxpc.dylib
+       0x18099b000 -        0x1809bb9bf  libsystem_trace.dylib (1861.100.19) <08629650-54FC-3AA6-910E-EACA563804D0> /usr/lib/system/libsystem_trace.dylib
+       0x1809bc000 -        0x180a69daf  libcorecrypto.dylib (1922.101.2) <D1EC203E-9B2E-391B-8DE3-7C58F0589437> /usr/lib/system/libcorecrypto.dylib
+       0x180a6a000 -        0x180aba1d7  libsystem_malloc.dylib (812.100.31) <2AD21BE3-FFDB-31D5-A3D7-2F7F672D6E92> /usr/lib/system/libsystem_malloc.dylib
+       0x180abb000 -        0x180b0223f  libdispatch.dylib (1542.100.32) <E17AA23F-DB2A-3302-B14C-F6B08C540FCF> /usr/lib/system/libdispatch.dylib
+       0x180b03000 -        0x180b05ffb  libsystem_featureflags.dylib (103) <0DE01F76-4B36-35A2-98F9-43DD147EDD95> /usr/lib/system/libsystem_featureflags.dylib
+       0x180b06000 -        0x180b86ef7  libsystem_c.dylib (1752.100.10) <66EBD321-6899-3863-BA24-5CFC3076A0CB> /usr/lib/system/libsystem_c.dylib
+       0x180b87000 -        0x180c17ae7  libc++.1.dylib (2100.43) <1E9541EC-C564-38CB-BED6-46F708E8D863> /usr/lib/libc++.1.dylib
+       0x180c18000 -        0x180c3275f  libc++abi.dylib (2100.43) <E8D325ED-3B97-325E-B494-B1B0FF93D133> /usr/lib/libc++abi.dylib
+       0x180c33000 -        0x180c7028f  libsystem_kernel.dylib (12377.101.15) <51565B39-F595-3E96-A217-FEF29815057A> /usr/lib/system/libsystem_kernel.dylib
+       0x180c71000 -        0x180c7db3b  libsystem_pthread.dylib (539.100.4) <E7A73008-0C09-31E3-9DD9-0C61652F0E85> /usr/lib/system/libsystem_pthread.dylib
+       0x180c7e000 -        0x180c868f3  libsystem_platform.dylib (375.100.10) <D93EC420-F465-3A3A-916D-A04AF9B023EB> /usr/lib/system/libsystem_platform.dylib
+       0x180c87000 -        0x180cb66eb  libsystem_info.dylib (600) <201FD67C-3DF6-3788-B132-A69CAA2AA3D7> /usr/lib/system/libsystem_info.dylib
+       0x184c4c000 -        0x184c55e5f  libsystem_darwin.dylib (1752.100.10) <D5BA0CAB-F283-3620-AAA9-1EEB718E1BA8> /usr/lib/system/libsystem_darwin.dylib
+       0x1850b7000 -        0x1850c8f5b  libsystem_notify.dylib (348.100.7) <9F46F30B-B7C0-3DD7-AC38-57B78C7971FF> /usr/lib/system/libsystem_notify.dylib
+       0x187381000 -        0x18739bf5b  libsystem_networkextension.dylib (2226.101.1) <85169C7B-48DD-3542-AD38-F1B88EA2A95A> /usr/lib/system/libsystem_networkextension.dylib
+       0x18741e000 -        0x187435fdf  libsystem_asl.dylib (406) <6427D987-7938-3278-8C14-10FB9C06BBD5> /usr/lib/system/libsystem_asl.dylib
+       0x188fd9000 -        0x188fe1387  libsystem_symptoms.dylib (2169.100.30) <28B6E34E-9C7D-3437-A3F1-A3C979DE579A> /usr/lib/system/libsystem_symptoms.dylib
+       0x18d274000 -        0x18d2ac25f  libsystem_containermanager.dylib (725.100.37) <14750F95-BB3A-3654-8610-A05A454643A8> /usr/lib/system/libsystem_containermanager.dylib
+       0x18e684000 -        0x18e6885d7  libsystem_configuration.dylib (1405.100.8) <634F597D-F8BD-3C00-B967-86047FC15D14> /usr/lib/system/libsystem_configuration.dylib
+       0x18e689000 -        0x18e68f8cf  libsystem_sandbox.dylib (2680.100.174) <AF76231D-EADC-3399-9414-6AD90FB4EA89> /usr/lib/system/libsystem_sandbox.dylib
+       0x18fccf000 -        0x18fcd21fb  libquarantine.dylib (196.100.8) <268FEB6E-A237-3050-BFFF-AE3A66B7EAD4> /usr/lib/system/libquarantine.dylib
+       0x19046e000 -        0x190474d03  libsystem_coreservices.dylib (191.4.5) <7129349D-04F9-3C3C-BF37-3082C1468654> /usr/lib/system/libsystem_coreservices.dylib
+       0x1909f3000 -        0x190a30a77  libsystem_m.dylib (3312.100.1) <83B173CD-7F32-3901-8E67-C0B2676BE015> /usr/lib/system/libsystem_m.dylib
+       0x190a32000 -        0x190a35527  libmacho.dylib (1376.6) <9729ECEA-0A08-32E3-8BDB-B42FC15FF258> /usr/lib/system/libmacho.dylib
+       0x190a4f000 -        0x190a5c3a7  libcommonCrypto.dylib (600035) <710EC5FA-F77C-3646-A9E3-C037C42E1539> /usr/lib/system/libcommonCrypto.dylib
+       0x190a5d000 -        0x190a66ca3  libunwind.dylib (2100.2) <FB0518B9-DF0F-3A03-A74B-AF1B21C26F8B> /usr/lib/system/libunwind.dylib
+       0x190a6f000 -        0x190a797ff  libcopyfile.dylib (240) <0B7FF027-5579-3CBF-A12B-68A4FD36641C> /usr/lib/system/libcopyfile.dylib
+       0x190a7a000 -        0x190a7d987  libcompiler_rt.dylib (103.3) <65E29E6E-7042-3F73-A1D2-F2C4EBCD7524> /usr/lib/system/libcompiler_rt.dylib
+       0x190a7e000 -        0x190a8278b  libsystem_collections.dylib (1752.100.10) <B81193DE-3BEC-3340-86D0-DB7F3683D135> /usr/lib/system/libsystem_collections.dylib
+       0x190a83000 -        0x190a864cf  libsystem_secinit.dylib (168.100.7) <A6B77B36-195D-33F8-8058-FE0B5BFA9D37> /usr/lib/system/libsystem_secinit.dylib
+       0x190a87000 -        0x190a89bf7  libremovefile.dylib (85.100.6) <BD89B1A3-0D06-3881-B5E1-EFC6CFBDFCC1> /usr/lib/system/libremovefile.dylib
+       0x190a8a000 -        0x190a8af27  libkeymgr.dylib (31) <DE8F8219-0072-35C2-8932-C065491ED15D> /usr/lib/system/libkeymgr.dylib
+       0x190a8b000 -        0x190a93e3f  libsystem_dnssd.dylib (2881.100.56.0.1) <DEC8BDD2-366C-3BF9-A123-35744DB06354> /usr/lib/system/libsystem_dnssd.dylib
+       0x190a94000 -        0x190a9909b  libcache.dylib (95) <4D6833A3-C910-3A76-AA8A-303F698B36BF> /usr/lib/system/libcache.dylib
+       0x190a9a000 -        0x190a9bce3  libSystem.B.dylib (1356) <E05F5341-06B7-365E-8014-E9CD64C352FE> /usr/lib/libSystem.B.dylib
+       0x28337d000 -        0x283384349  libRosetta.dylib (367.5) <2FC1EF06-04C4-35FC-8DC3-BEA1E9FBD63F> /usr/lib/libRosetta.dylib
+       0x28505a000 -        0x28505da4b  libsystem_darwindirectory.dylib (122) <CCAA2170-32DD-34BD-A927-32DF30893969> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x28505e000 -        0x2850675a7  libsystem_eligibility.dylib (319.101.1) <2D19994A-87BB-34B8-A343-CB8DD47FF110> /usr/lib/system/libsystem_eligibility.dylib
+       0x285068000 -        0x28506f8db  libsystem_sanitizers.dylib (26) <FCB93D2F-4437-3089-A43F-A19BC23DD65B> /usr/lib/system/libsystem_sanitizers.dylib
+       0x285070000 -        0x285070bb7  libsystem_trial.dylib (474.2.18) <5BB81430-4E33-3160-94D2-1FFB2B614DB2> /usr/lib/system/libsystem_trial.dylib

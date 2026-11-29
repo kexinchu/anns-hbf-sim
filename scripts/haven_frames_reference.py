@@ -4,7 +4,8 @@ Checks causal scheduling and lifecycle; does not predict media readiness or hard
 from collections import defaultdict, deque
 from fractions import Fraction
 
-def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None,*,stage_link_model=None,stage_link_gbps=None):
+def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None,*,stage_link_model=None,stage_link_gbps=None,page_policy="strict-fifo-v1"):
+ assert page_policy in ("strict-fifo-v1","eligible-fifo-v1"), "unknown page policy"
  if stage_link_model is None:
   assert stage_link_gbps is None, "bandwidth without link model"
  else:
@@ -28,7 +29,8 @@ def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None,*,stage_link_
   if last>=0 and t>last:
    assert len(admitted)==len(jobs) or len(active)==slots, 'idle admission slot with queued jobs'
   if t>last and waiting:
-   assert len(pending)>=qd or len(live[waiting[0][0]])>=2, 'idle request pump with eligible FIFO head'
+   blocked=(len(live[waiting[0][0]])>=2 if page_policy=='strict-fifo-v1' else all(len(live[j])>=2 for j,p in waiting))
+   assert len(pending)>=qd or blocked, 'idle request pump with eligible work'
   last=t
   st=state[j]
   if ev=='admit':
@@ -51,7 +53,11 @@ def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None,*,stage_link_
    assert ev+'_done' not in st and t==st[ev];st[ev+'_done']=t
    if ev=='ingress':waiting.extend((j,page) for page in sorted(wanted_pages[j]))
   elif ev=='submit':
-   assert t>=st['ingress_done'];key=j,r['page'];assert waiting and waiting.popleft()==key, 'request FIFO order';assert key not in submitted and r['page'] in wanted_pages[j];submitted.add(key)
+   assert t>=st['ingress_done'];key=j,r['page']
+   eligible=[item for item in waiting if len(live[item[0]])<2]
+   expected=waiting[0] if page_policy=='strict-fifo-v1' else eligible[0]
+   assert key==expected, 'request policy order';waiting.remove(key)
+   assert key not in submitted and r['page'] in wanted_pages[j];submitted.add(key)
    assert r['id'] not in request_ids;request_ids.add(r['id']);pending[r['id']]=key;assert len(pending)<=qd
    live[j].add(r['page']);assert len(live[j])<=2, 'frame capacity';peak=max(peak,len(live[j]))
   elif ev=='page_done':

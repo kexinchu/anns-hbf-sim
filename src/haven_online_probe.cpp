@@ -32,6 +32,9 @@ int main(int argc,char**argv){try{
  const U stage_gbps=stage_rate?strict_decimal(stage_rate,1000000):0;
  if(stage_rate&&!stage_gbps)throw std::invalid_argument("stage link bandwidth must be positive");
  const bool bounded=std::string(argv[3])=="mac32-stream-frames2-v1";
+ const char* page_policy=std::getenv("HAVEN_PAGE_POLICY");
+ if(page_policy&&(!bounded||std::string(page_policy)!="eligible-fifo-v1"))
+  throw std::invalid_argument("page policy requires eligible-fifo-v1 and bounded frames");
  const bool streaming=bounded||std::string(argv[3])=="mac32-stream-v1";
  const bool mac32=streaming||std::string(argv[3])=="mac32-v1";
  if(mac32&&argc<5)throw std::invalid_argument("mac32-v1 requires vector payload layout");
@@ -100,7 +103,15 @@ int main(int argc,char**argv){try{
    });
   }
  };
- pump=[&]{while(inflight<qd&&!waiting.empty()){auto [j,p]=waiting.front();if(bounded&&frames[j]==2)break;waiting.pop_front();if(bounded)++frames[j];U key=id++;pending[key]={j,p};++inflight;std::cout<<"{\"event\":\"submit\",\"job\":"<<j<<",\"id\":"<<key<<",\"page\":"<<p<<",\"t\":"<<e.now().value-origin<<"}\n";GlobalRequest r{GlobalRequestId{key},Op::Read,GlobalByteAddress{U(p)*4096},4096,0};r.expected_content=7;r.not_before=e.now();h.submit(r);}};
+ pump=[&]{while(inflight<qd&&!waiting.empty()){
+   auto next=waiting.begin();
+   if(page_policy){
+    // Explicit alternative policy: preserve each job's page order and frame budget.
+    while(next!=waiting.end()&&frames[next->first]==2)++next;
+    if(next==waiting.end())break;
+   }
+   auto [j,p]=*next;if(bounded&&frames[j]==2)break;
+   waiting.erase(next);if(bounded)++frames[j];U key=id++;pending[key]={j,p};++inflight;std::cout<<"{\"event\":\"submit\",\"job\":"<<j<<",\"id\":"<<key<<",\"page\":"<<p<<",\"t\":"<<e.now().value-origin<<"}\n";GlobalRequest r{GlobalRequestId{key},Op::Read,GlobalByteAddress{U(p)*4096},4096,0};r.expected_content=7;r.not_before=e.now();h.submit(r);}};
  admit=[&]{while(active<slots&&nextjob<jobs.size()){unsigned j=nextjob++;++active;log("admit",j);reserve(j,"ingress",linkfree,stage_duration(j,false),[&,j]{for(auto p:jobs[j])waiting.push_back({j,p});pump();});}};
  h.set_completion_handler([&](const GlobalCompletion&c){if(!measuring)return;if(c.result.state!=LogicalResult::Success)throw std::runtime_error("media failure");auto it=pending.find(c.result.id.value);if(it==pending.end())throw std::runtime_error("unknown completion");auto [j,p]=it->second;pending.erase(it);--inflight;std::cout<<"{\"event\":\"page_done\",\"job\":"<<j<<",\"id\":"<<c.result.id.value<<",\"page\":"<<p<<",\"t\":"<<e.now().value-origin<<"}\n";
  if(payload&&(!fault||std::string(fault)!="drop"))payload->deliver(j,p,fault&&std::string(fault)=="wrong_page");
@@ -130,6 +141,7 @@ int main(int argc,char**argv){try{
    <<",\"ingress_capacity\":["<<cfg.buffers.ingress.entries<<","<<cfg.buffers.ingress.payload_bytes<<"],\"egress_capacity\":["<<cfg.buffers.egress.entries<<","<<cfg.buffers.egress.payload_bytes<<"]"
    <<",\"dimension\":"<<(payload?payload->dim:0)<<",\"element_bytes\":"<<(payload?payload->element:0)
    <<",\"stage_link_ps\":"<<(stage_model?"null":"1000")<<",\"sort_pass_ps\":"<<sort_pass_ps
+   <<(page_policy?",\"page_policy\":\"eligible-fifo-v1\"":"")
    <<(stage_model?",\"stage_link_model\":\"packed-v1\",\"stage_link_duplex\":\"shared-half-duplex\",\"stage_link_GBps\":"+std::to_string(stage_gbps):"")
    <<(cache_prep?",\"cache_preparation\":\"read-pages-v1\",\"preread_pages\":"+std::to_string(preread_pages):"")
    <<",\"arrival\":\"all-ready-fifo\",\"timing_origin\":\""<<(cache_prep?"after-page-preread":"after-initialization")<<"\",\"cache_policy\":\""<<(cfg.cache_hit_recency?"lru":"fifo")<<"\""

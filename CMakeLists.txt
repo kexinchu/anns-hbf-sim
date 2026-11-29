@@ -447,3 +447,7 @@ if(BUILD_TESTING)
  add_test(NAME haven_page_pump_diagnostic_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_page_pump_diagnostic_contract.py)
  add_test(NAME haven_page_pump_archived_audit COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/scripts/haven_page_pump_diagnostic.py ${CMAKE_CURRENT_SOURCE_DIR}/calibration/haven-cache-concurrency-v1 ${CMAKE_CURRENT_BINARY_DIR}/haven-pump-diagnostic)
 endif()
+
+if(BUILD_TESTING)
+ add_test(NAME haven_page_policy_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_page_policy_contract.py $<TARGET_FILE:haven_online_probe> ${CMAKE_CURRENT_BINARY_DIR}/haven-page-policy)
+endif()
