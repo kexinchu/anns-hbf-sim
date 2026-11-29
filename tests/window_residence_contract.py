@@ -47,3 +47,25 @@ if len(sys.argv)>1:
  pathlib.Path(sys.argv[1]).write_text(json.dumps({'cases':reports,'fit_performed':False,
  'causal_mechanism_identified':False,'hardware_calibrated':False,'performance_ready':False},indent=2)+'\n')
 print('PASS: hand-derived boundary example, 8 negatives, 32 clipped/sweep window differentials')
+
+# Independent integer-time occupancy oracle, including idle gaps that hide bursts.
+import random
+rng=random.Random(20261129)
+for trial in range(200):
+    sample=[]
+    for identity in range(rng.randrange(2,12)):
+        start=rng.randrange(0,30)
+        sample.append(dict(id=identity,submit_ps=start,complete_ps=start+rng.randrange(1,12)))
+    peak=max(sum(r['submit_ps']<=t<r['complete_ps'] for r in sample) for t in range(42))
+    windows(sample,len(sample),1,peak)
+    if peak>1:
+        try: windows(sample,len(sample),1,peak-1)
+        except AssertionError as e: assert str(e)=='instantaneous QD bound'
+        else: raise AssertionError('transient overflow accepted')
+red=json.loads((ROOT/'calibration/window-peak-v1/red.json').read_text())
+try: windows(red['invalid_requests'],2,1,1)
+except AssertionError as e: assert str(e)=='instantaneous QD bound'
+else: raise AssertionError('idle-hidden QD overflow accepted')
+# Same-time completion and resubmission are legal under half-open lifetimes.
+windows([dict(id=1,submit_ps=0,complete_ps=1),dict(id=2,submit_ps=1,complete_ps=2)],2,1,1)
+print('PASS: 200 independent time-grid peak differentials, hidden-burst rejection, same-time reuse')

@@ -12,6 +12,17 @@ def windows(requests, count=3072, rounds=8, qd=128):
         ids.add(r['id'])
         assert type(r['submit_ps']) is int and type(r['complete_ps']) is int
         assert 0 <= r['submit_ps'] < r['complete_ps']
+    # An average-QD bound alone hides brief over-capacity bursts behind idle time.
+    # Half-open lifetimes: completions at t release capacity for submissions at t.
+    deltas = {}
+    for r in requests:
+        for t, delta in ((r['submit_ps'], 1), (r['complete_ps'], -1)):
+            deltas[t] = deltas.get(t, 0) + delta
+    live = 0
+    for t in sorted(deltas):
+        live += deltas[t]
+        assert 0 <= live <= qd, 'instantaneous QD bound'
+    assert live == 0
     ordered = sorted(requests, key=lambda r: (r['complete_ps'], r['id']))
     assert len(ordered) >= count * rounds
     cuts = [0] + [ordered[i * count - 1]['complete_ps'] for i in range(1, rounds + 1)]
