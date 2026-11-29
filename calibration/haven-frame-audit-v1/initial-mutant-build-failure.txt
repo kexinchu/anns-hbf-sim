@@ -1,0 +1,32 @@
+In file included from /private/tmp/haven-frame-idle-mutant/mutant.cpp:2:
+In file included from /private/tmp/haven-bounded-check/eventlab-overlay/include/hbf_eventlab/runtime/simulation_runner.hpp:3:
+/private/tmp/haven-bounded-check/eventlab-overlay/include/hbf_eventlab/runtime/device_driver.hpp:51:28: warning: 'notifications' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+    AdmissionWaitRegistry& notifications() { return signals_; }
+                           ^
+/private/tmp/haven-bounded-check/eventlab-overlay/include/hbf_eventlab/interfaces/host_port.hpp:39:36: note: overridden virtual function is here
+    virtual AdmissionWaitRegistry& notifications()=0;
+                                   ^
+In file included from /private/tmp/haven-frame-idle-mutant/mutant.cpp:2:
+In file included from /private/tmp/haven-bounded-check/eventlab-overlay/include/hbf_eventlab/runtime/simulation_runner.hpp:3:
+/private/tmp/haven-bounded-check/eventlab-overlay/include/hbf_eventlab/runtime/device_driver.hpp:56:36: warning: 'description' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+    const StaticDeviceDescription& description() const { return description_; }
+                                   ^
+/private/tmp/haven-bounded-check/eventlab-overlay/include/hbf_eventlab/interfaces/host_port.hpp:40:44: note: overridden virtual function is here
+    virtual const StaticDeviceDescription& description() const=0;
+                                           ^
+In file included from /private/tmp/haven-frame-idle-mutant/mutant.cpp:2:
+In file included from /private/tmp/haven-bounded-check/eventlab-overlay/include/hbf_eventlab/runtime/simulation_runner.hpp:3:
+/private/tmp/haven-bounded-check/eventlab-overlay/include/hbf_eventlab/runtime/device_driver.hpp:59:35: warning: 'layout' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+    const ReferenceAddressLayout& layout() const { return layout_; }
+                                  ^
+/private/tmp/haven-bounded-check/eventlab-overlay/include/hbf_eventlab/interfaces/host_port.hpp:41:35: note: overridden virtual function is here
+    virtual const IAddressLayout& layout() const=0;
+                                  ^
+/private/tmp/haven-frame-idle-mutant/mutant.cpp:81:17: error: no member named 'schedule_after' in 'hbf_eventlab::EventQueue'; did you mean 'schedule_at'?
+ if(streaming)e.schedule_after(Tick{1},EventPhase::Arrival,[&,j]{stream_ready(j);});
+                ^~~~~~~~~~~~~~
+                schedule_at
+/private/tmp/haven-bounded-check/eventlab-overlay/include/hbf_eventlab/infrastructure/event_queue.hpp:23:13: note: 'schedule_at' declared here
+    EventId schedule_at(Tick, EventPhase, std::function<void()>);
+            ^
+3 warnings and 1 error generated.

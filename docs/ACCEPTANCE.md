@@ -63,3 +63,8 @@ profiles is now [archived](../calibration/haven-fullcheck-v1/README.md): 8 local
 CTest passes and 123 Linux/native output/status byte comparisons. This closes
 the tested integration/sanitizer gap only; calibration and performance remain
 closed, and reset/cancellation of these compute profiles remains unvalidated.
+
+The finite-frame reference now checks the entire admitted-job stage chain and
+causal compute scheduling, in addition to page ownership. [Audit evidence](../calibration/haven-frame-audit-v1/README.md)
+includes previously accepted missing-stage traces and a real one-ps callback-delay
+mutant. These checks constrain the frozen model policy, not physical readiness.
