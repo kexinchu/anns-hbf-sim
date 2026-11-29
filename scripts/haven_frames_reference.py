@@ -45,7 +45,7 @@ def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None):
    live[j].add(r['page']);assert len(live[j])<=2, 'frame capacity';peak=max(peak,len(live[j]))
   elif ev=='page_done':
    assert pending.pop(r['id'])==(j,r['page']);assert r['page'] in live[j] and r['page'] not in arrived[j]
-   ready[j].add(r['page']);arrived[j].add(r['page'])
+   ready[j].add(r['page']);arrived[j].add(r['page']);st['last_page_done']=t
    # Discover work from required bytes, before inspecting actual reservations.
    for c in jobs[j]:
     key=j,c
@@ -53,7 +53,8 @@ def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None):
      start=max(t,macfree);end=start+sum(1000 for _ in range(0,dim,32));macfree=end
      planned[key]=(t,start,end);expected_order.append(key)
   elif ev=='media_done':
-   assert 'media_done' not in st and arrived[j]==wanted_pages[j];st['media_done']=t
+   assert 'media_done' not in st and arrived[j]==wanted_pages[j]
+   assert t==st['last_page_done'], 'media completion deadline';st['media_done']=t
   elif ev=='vector_reserve':
    key=j,r['candidate'];assert expected_order.popleft()==key and key not in reserved;reserved.add(key)
    assert (t,r['start'],r['end'])==planned[key]

@@ -33,6 +33,7 @@ jobs:
       - run: python3 tests/haven_frame_retirement_mutation.py build build/haven-frame-retirement-mutant
       - run: python3 tests/haven_page_pump_mutation.py build build/haven-page-pump-mutant
       - run: python3 tests/haven_admission_mutations.py build build/haven-admission-mutants
+      - run: python3 tests/haven_media_deadline_mutation.py build build/haven-media-deadline-mutants
       - run: python3 tests/haven_diagnostic_contract.py build/haven_online_probe build/haven-diagnostic
       - run: python3 tests/mechanism_mutations.py build build/mechanism-mutants
       - run: python3 tests/device_index_mutations.py build build/device-index-mutants
@@ -97,6 +98,7 @@ jobs:
             build/haven-admission-mutants/**/*.jsonl
             build/haven-admission-mutants/**/*.txt
             build/haven-admission-mutants/**/*.cpp
+            build/haven-media-deadline-mutants/*
             build/haven-frames/
             build/haven-diagnostic/
             build/haven-frames-matrix/
