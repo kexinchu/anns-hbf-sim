@@ -218,3 +218,16 @@ payload-v3/4096第3、4个时间区间实际完成3073、3071个请求，原因�
 固定sense本身没有变快。这将后续定位指向sense完成后的读拆分/返回/完成聚合路径；
 尚不能区分这些阶段、识别具体因果或宣布机制无误。pre/post包含多个阶段，不能
 直接命名为bank队列等待或egress等待。此分析不改参数、不拟合、不覆盖旧结果。
+
+### 旁路事件日志与计时边界
+
+`turnover_probe` 的可选 `TURNOVER_EVENTS` 保存已有 DeviceTrace，原stdout与stderr
+不变。4组256/4096B、v2/v3有界对照中，开关日志以及旧/新二进制输出（含全部事件
+指纹）完全一致。独立检查4352条64B命令六阶段、每通道序列化与整数服务时间；
+16种事件破坏及5种证据路径负例被拒绝，见 `calibration/turnover-events-v1/`。
+它未修改模拟时序，不能代替完整长流或硬件标定。
+
+源码中 `sense-media-finish` 在NAND计时结束触发；`sense-finish` 在Core transfer
+完成、缓存ready与bank释放后触发。两者仅在此处冻结的ideal Core下相等；有限Core
+模型不能把后者当纯NAND时延。旁路目前按设备命令身份记录，尚未与parent身份关联，
+因此accepted→egress仍含多个阶段，不能命名为某个单独队列的等待时间。

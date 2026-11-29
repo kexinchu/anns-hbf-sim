@@ -8,6 +8,7 @@
 #include <fstream>
 #include <cstdlib>
 #include <cstdio>
+#include <filesystem>
 #include "strict_decimal.hpp"
 using namespace hbf_eventlab;
 int main(int argc,char**argv){try{
@@ -17,6 +18,12 @@ int main(int argc,char**argv){try{
  std::vector<unsigned> pages;std::string token;while(std::cin>>token){const auto p=static_cast<unsigned>(strict_decimal(token,std::uint64_t(init_pages)*4096-1));if(p%bytes)throw std::invalid_argument("invalid address");pages.push_back(p);}
  if(std::cin.bad()||std::ferror(stdin)||!std::cin.eof())throw std::invalid_argument("input stream failure");
  if(pages.empty())throw std::invalid_argument("empty trace");
+ // Optional observation only: never overwrite an existing evidence file.
+ std::ofstream event_log;
+ if(const char* path=std::getenv("TURNOVER_EVENTS")){
+  if(!*path||std::filesystem::exists(path))throw std::invalid_argument("event log path empty or exists");
+  event_log.open(path);if(!event_log)throw std::runtime_error("event log open failed");
+ }
  const unsigned mocs=4096;const bool byte_addresses=true,hot=false,dependent=qd==1;
  Geometry g{16,4,16,256,512,0}; // block decomposition is an explicit assumption
  StaticDeviceDescription desc(g,{mocs,8,false,true},{mocs,Tick{100000000},g.block_group_dlus()});
@@ -31,10 +38,14 @@ int main(int argc,char**argv){try{
  std::cerr<<"initialization-start\n";h.start_incremental();h.submit({GlobalRequest{GlobalRequestId{1},Op::Write,GlobalByteAddress{0},init_pages*4096,7}});events.run();
  if(!h.workload_success())throw std::logic_error("initialization failed");std::cerr<<"initialization-complete\n";
  if(hot){for(unsigned i=0;i<1024;i++){GlobalRequest r{GlobalRequestId{2000+i},Op::Read,GlobalByteAddress{std::uint64_t(i)*4096},4096,0};r.not_before=events.now();r.expected_content=7;h.submit(r);events.run();}if(!h.workload_success())throw std::logic_error("warmup failed");}
- std::uint64_t digest=14695981039346656037ull,trace_count=0; auto mix=[&](std::uint64_t v){for(int i=0;i<8;++i){digest^=(v>>(i*8))&255;digest*=1099511628211ull;}}; unsigned busy=0,peak_busy=0; d.set_trace([&](const DeviceTrace&t){++trace_count;for(const char* p=t.action;*p;++p){digest^=static_cast<unsigned char>(*p);digest*=1099511628211ull;}mix(t.at.value);mix(t.channel);mix(t.identity);mix(t.target.has_value());if(t.target){mix(t.target->channel);mix(t.target->die);mix(t.target->bank);mix(t.target->block);mix(t.target->page);mix(t.target->byte_offset);}if(std::string(t.action)=="sense-issue"||std::string(t.action)=="sense-finish"){
+ std::uint64_t digest=14695981039346656037ull,trace_count=0; auto mix=[&](std::uint64_t v){for(int i=0;i<8;++i){digest^=(v>>(i*8))&255;digest*=1099511628211ull;}}; unsigned busy=0,peak_busy=0; d.set_trace([&](const DeviceTrace&t){if(event_log.is_open()){
+ event_log<<"{\"action\":\""<<t.action<<"\",\"ps\":"<<t.at.value-start<<",\"channel\":"<<t.channel<<",\"id\":"<<t.identity<<"}\n";
+ if(!event_log)throw std::runtime_error("event log write failed");
+ }++trace_count;for(const char* p=t.action;*p;++p){digest^=static_cast<unsigned char>(*p);digest*=1099511628211ull;}mix(t.at.value);mix(t.channel);mix(t.identity);mix(t.target.has_value());if(t.target){mix(t.target->channel);mix(t.target->die);mix(t.target->bank);mix(t.target->block);mix(t.target->page);mix(t.target->byte_offset);}if(std::string(t.action)=="sense-issue"||std::string(t.action)=="sense-finish"){
  std::cout<<"{\"kind\":\"sense\",\"action\":\""<<t.action<<"\",\"id\":"<<t.identity<<",\"ps\":"<<t.at.value-start<<",\"bank\":"<<(t.target->channel*64+t.target->die*16+t.target->bank)<<",\"page\":"<<(t.target->block*256+t.target->page)<<"}\n";
  }if(std::string(t.action)=="sense-issue"){++senses;++busy;peak_busy=std::max(peak_busy,busy);}if(std::string(t.action)=="sense-finish"){if(!busy)throw std::logic_error("unbalanced sense");--busy;}});
  start=events.now().value;measuring=true;for(unsigned i=0;i<std::min<std::size_t>(qd,pages.size());i++)issue();events.run();
+ if(event_log.is_open()){event_log.flush();if(!event_log)throw std::runtime_error("event log flush failed");}
  std::cerr<<"peak_busy_banks="<<peak_busy<<" remaining="<<busy<<" mocs="<<mocs<<"\n";
  if(const char* path=std::getenv("PROFILE")){std::ofstream f(path);profile.write_json(f);}
  std::cerr<<"trace_count="<<trace_count<<" trace_digest="<<digest<<"\n";
