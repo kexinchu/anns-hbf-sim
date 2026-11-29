@@ -60,5 +60,12 @@ public:
    b.pre=std::max(b.pre,r.write?end+t.wr:now+t.rtp);pending.push_back({end,r});b.q.pop_front();result.push_back({now,r.id,r.bank,r.row,r.write?"WR":"RD"});}
   return result;
  }
+ // Advance only through cycles with no queued or in-flight request. Absolute
+ // timing gates stay intact; the next ordinary step expires activation history.
+ void advance_idle(U next){
+  if(!stepped||used||clock==UINT64_MAX||next<clock+1)
+   throw std::invalid_argument("cannot advance active or backward bank clock");
+  clock=next-1;
+ }
  U resident()const{return used;}
 };

@@ -70,3 +70,9 @@ includes previously accepted missing-stage traces and a real one-ps callback-del
 mutant. These checks constrain the frozen model policy, not physical readiness.
 
 The online HAVEN functional fixture now emits its [actual runtime model identity](../calibration/haven-model-report-v1/README.md) with diagnostics: **one channel / one die / two banks, SG1 48 GB/s, ideal Core link**. This is NOT the SG2 random-window topology or a matched HAVEN HBM2E profile. Fixed stage-link costs, compute costs and page frames remain explicit model assumptions. Primary traces are unchanged; matched external calibration is still required.
+
+The synthetic bank adapter now [skips provably empty cycles](../calibration/bank-idle-v1/README.md)
+without changing its simulated clock grid or absolute timing gates. 1600 differential idle
+transitions, 3400 negative checks, old/new adapter replay, and the CPU ANNS bank path pass.
+This relies on the current model having no autonomous refresh/power events; it is not an
+HBM refresh implementation or hardware calibration. Those acceptance gaps remain open.

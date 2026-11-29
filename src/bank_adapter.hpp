@@ -47,7 +47,15 @@ public:
   for(U pos=address,left=bytes;left;){U n=std::min(left,64-pos%64);waiting.push_back({++id,pos,write,p});pos+=n;left-=n;}
   if(!running){
    U start=now+1000;
-   if(cycle){while(next_ps<start){controller.step(cycle++);next_ps+=1000;}start=next_ps;}
+   if(cycle){
+    if(next_ps<start){
+     const U delta=start-next_ps,skip=delta/1000+(delta%1000!=0);
+     if(skip>(UINT64_MAX-next_ps)/1000||skip>UINT64_MAX-cycle)
+      throw std::overflow_error("bank idle clock overflow");
+     controller.advance_idle(cycle+skip);cycle+=skip;next_ps+=skip*1000;
+    }
+    start=next_ps;
+   }
    running=true;schedule(start,[this,start]{tick(start);});
   }
   return true;
