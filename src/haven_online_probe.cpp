@@ -5,16 +5,22 @@
 #include <sstream>
 #include <deque>
 #include <map>
+#include <memory>
+#include <cstdlib>
+#include "haven_payload.hpp"
 using namespace hbf_eventlab;
 using U=std::uint64_t;
 int main(int argc,char**argv){try{
- if(argc!=4)throw std::invalid_argument("slots page_qd compute_ps");
+ if(argc!=4&&argc!=5)throw std::invalid_argument("slots page_qd compute_ps");
  auto number=[](const char* text){std::string s(text);if(s.empty()||s.find_first_not_of("0123456789")!=std::string::npos)throw std::invalid_argument("invalid integer");return std::stoull(s);};
  U slots=number(argv[1]),qd=number(argv[2]),compute=number(argv[3]);
  if(!slots||slots>32||!qd||qd>64||!compute||compute>1000000000)throw std::invalid_argument("invalid resources");
  std::vector<std::vector<unsigned>> jobs;std::string line;unsigned maxpage=0;
  while(std::getline(std::cin,line)){std::istringstream in(line);std::vector<unsigned> p;unsigned x;while(in>>x){if(x>=1024)throw std::invalid_argument("page outside fixture");p.push_back(x);maxpage=std::max(maxpage,x);}if(!in.eof()||p.empty()||p.size()>1024)throw std::invalid_argument("invalid pages");jobs.push_back(p);}
  if(jobs.empty()||jobs.size()>32)throw std::invalid_argument("invalid jobs");
+ std::unique_ptr<HavenPayload> payload;
+ if(argc==5){std::string layout=argv[4];unsigned dim=layout=="u8-128"?128:layout=="u8-100"?100:layout=="f32-768"?768:0;if(!dim)throw std::invalid_argument("unknown layout");payload=std::make_unique<HavenPayload>(dim,dim==768?4:1,jobs);jobs=payload->pages();maxpage=0;for(auto&row:jobs)for(auto p:row)maxpage=std::max(maxpage,p);}
+ const char* fault=std::getenv("HAVEN_PAYLOAD_FAULT");
  Geometry g{1,1,2,256,8,0};StaticDeviceDescription desc(g,{4096,8,false,true},{4096,Tick{100000000},g.block_group_dlus()});
  EventQueue e;ExecutionConfiguration cfg;cfg.media_timing.sense=Tick{2720000};cfg.read_dispatch.wait=Tick{0};cfg.ucie.accounting=LinkAccounting::PayloadV3;
  DeviceDriver d(desc,cfg,e);RoundRobinInterleaver map(GlobalByteAddress{0},1,g.channel_bytes(),4096);HostConfiguration hc;hc.writes=WriteCommandMode::Burst4096;HostDriver h(d,e,map,hc);
@@ -27,8 +33,9 @@ int main(int argc,char**argv){try{
  pump=[&]{while(inflight<qd&&!waiting.empty()){auto [j,p]=waiting.front();waiting.pop_front();U key=id++;pending[key]={j,p};++inflight;std::cout<<"{\"event\":\"submit\",\"job\":"<<j<<",\"id\":"<<key<<",\"page\":"<<p<<",\"t\":"<<e.now().value-origin<<"}\n";GlobalRequest r{GlobalRequestId{key},Op::Read,GlobalByteAddress{U(p)*4096},4096,0};r.expected_content=7;r.not_before=e.now();h.submit(r);}};
  admit=[&]{while(active<slots&&nextjob<jobs.size()){unsigned j=nextjob++;++active;log("admit",j);reserve(j,"ingress",linkfree,1000,[&,j]{for(auto p:jobs[j])waiting.push_back({j,p});pump();});}};
  h.set_completion_handler([&](const GlobalCompletion&c){if(!measuring)return;if(c.result.state!=LogicalResult::Success)throw std::runtime_error("media failure");auto it=pending.find(c.result.id.value);if(it==pending.end())throw std::runtime_error("unknown completion");auto [j,p]=it->second;pending.erase(it);--inflight;std::cout<<"{\"event\":\"page_done\",\"job\":"<<j<<",\"id\":"<<c.result.id.value<<",\"page\":"<<p<<",\"t\":"<<e.now().value-origin<<"}\n";
- if(--remaining[j]==0){log("media_done",j);reserve(j,"compute",macfree,compute,[&,j]{reserve(j,"sort",sortfree,36000,[&,j]{reserve(j,"egress",linkfree,1000,[&,j]{--active;++done;log("release",j);admit();});});});}pump();});
+ if(payload&&(!fault||std::string(fault)!="drop"))payload->deliver(j,p,fault&&std::string(fault)=="wrong_page");
+ if(--remaining[j]==0){log("media_done",j);reserve(j,"compute",macfree,compute,[&,j]{if(payload)payload->compute(j);reserve(j,"sort",sortfree,36000*(payload?payload->passes(j):1),[&,j]{if(payload)payload->select(j);reserve(j,"egress",linkfree,1000,[&,j]{if(payload){std::cout<<"{\"event\":\"result\",\"job\":"<<j<<",\"t\":"<<e.now().value-origin<<",\"topk\":[";bool first=true;for(auto [score,key]:payload->scores[j]){if(!first)std::cout<<",";first=false;std::cout<<"["<<score<<","<<key<<"]";}std::cout<<"]}\n";payload->release(j);}--active;++done;log("release",j);admit();});});});}pump();});
  h.start_incremental();h.submit({GlobalRequest{GlobalRequestId{1},Op::Write,GlobalByteAddress{0},(maxpage+1)*4096,7}});e.run();if(!h.workload_success())throw std::runtime_error("initialization failed");origin=e.now().value;linkfree=macfree=sortfree=origin;measuring=true;admit();e.run();
- if(done!=jobs.size()||active||inflight||!pending.empty()||!waiting.empty()||!h.activity().drained()||!d.activity().drained())throw std::runtime_error("resource leak");
+ if((payload&&!payload->drained())||done!=jobs.size()||active||inflight||!pending.empty()||!waiting.empty()||!h.activity().drained()||!d.activity().drained())throw std::runtime_error("resource leak");
  std::cout<<"{\"event\":\"summary\",\"completed\":"<<done<<",\"performance_ready\":false}\n";
 }catch(const std::exception&ex){std::cerr<<ex.what()<<'\n';return 1;}}

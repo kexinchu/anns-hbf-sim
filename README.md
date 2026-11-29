@@ -114,3 +114,5 @@ Frozen paper-aligned topology, closed-loop QD/dependency sweeps, and calibration
 - [Finite HAVEN stage resources](calibration/haven-pipeline-v1/README.md): explicit queue retention and shared-stage replay scheduling, independently checked against integer-tick execution; online media feedback remains incomplete.
 
 - [Online EventLab media feedback](calibration/haven-online-v1/README.md): finite slot and page-QD admission now delays real media requests under downstream compute pressure; payload arithmetic and reset integration remain open.
+
+- [Online real-byte candidate reranking](calibration/haven-online-payload-v1/README.md): live page completion gates byte reconstruction, distance computation, bounded selection and result egress; wrong-page payload faults are independently detected.
