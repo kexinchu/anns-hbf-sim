@@ -11,7 +11,10 @@
 // Real-byte sidecar: protocol carries symbolic tokens, not these bytes.
 struct HavenPayload {
  using Score=std::pair<double,unsigned>;
- unsigned dim,element;std::vector<std::vector<unsigned>> ids;
+ const unsigned dim,element;const std::vector<std::vector<unsigned>> ids;
+ private:
+ std::vector<std::vector<unsigned>> requested_pages_;
+ public:
  std::vector<unsigned char> backing;
  std::vector<double> query;
  std::vector<std::map<unsigned,std::array<unsigned char,4096>>> fetched;
@@ -23,6 +26,13 @@ struct HavenPayload {
  HavenPayload(unsigned d,unsigned e,std::vector<std::vector<unsigned>> input, std::vector<double> q={}, std::vector<unsigned char> data={}):dim(d),element(e),ids(std::move(input)),fetched(ids.size()),scores(ids.size()),delivered(ids.size()),stage(ids.size(),Stage::Receiving){
   if(!((dim==128&&element==1)||(dim==100&&element==1)||(dim==768&&element==4))||ids.empty()||ids.size()>32)throw std::invalid_argument("unsupported payload layout/jobs");
   for(auto& row:ids){if(row.empty()||row.size()>1024||std::set<unsigned>(row.begin(),row.end()).size()!=row.size())throw std::invalid_argument("invalid candidates");for(auto i:row)if(i>=1024)throw std::invalid_argument("candidate range");}
+  // Immutable candidate descriptors: compute page coverage once, before any delivery.
+  for(const auto& row:ids){std::set<unsigned> pages;
+   for(unsigned i:row){const unsigned a=i*dim*element,b=a+dim*element;
+    for(unsigned page=a/4096;page<=(b-1)/4096;++page)pages.insert(page);
+   }
+   requested_pages_.emplace_back(pages.begin(),pages.end());
+  }
   if(q.empty()){for(unsigned x=0;x<dim;++x)q.push_back((17*7+x*3)%31);}
   if((q.size()!=dim&&q.size()!=ids.size()*dim)||!std::all_of(q.begin(),q.end(),[](double v){return std::isfinite(v);}))throw std::invalid_argument("invalid query");
   query=std::move(q);
@@ -31,16 +41,10 @@ struct HavenPayload {
   if(!data.empty()){std::copy(data.begin(),data.end(),backing.begin());return;}
   for(unsigned i=0;i<1024;++i)for(unsigned x=0;x<dim;++x){unsigned value=(i*7+x*3)%31;auto offset=(i*dim+x)*element;if(element==1)backing[offset]=value;else{float f=value;std::memcpy(backing.data()+offset,&f,4);}}
  }
- std::vector<std::vector<unsigned>> pages()const{
-  std::vector<std::vector<unsigned>> all;
-  for(auto& row:ids){if(std::set<unsigned>(row.begin(),row.end()).size()!=row.size())throw std::invalid_argument("duplicate candidate");std::set<unsigned> p;
-   for(auto i:row){if(i>=1024)throw std::invalid_argument("candidate range");auto a=i*dim*element,b=a+dim*element;for(unsigned page=a/4096;page<=(b-1)/4096;++page)p.insert(page);}
-   all.emplace_back(p.begin(),p.end());
-  }return all;
- }
+ std::vector<std::vector<unsigned>> pages()const{return requested_pages_;}
  void deliver(unsigned job,unsigned page,bool corrupt=false){
   require(job,Stage::Receiving);
-  auto expected=pages().at(job);if(std::find(expected.begin(),expected.end(),page)==expected.end())throw std::logic_error("unrequested payload page");
+  const auto& expected=requested_pages_.at(job);if(!std::binary_search(expected.begin(),expected.end(),page))throw std::logic_error("unrequested payload page");
   if(delivered[job].count(page))throw std::logic_error("duplicate payload");
   std::array<unsigned char,4096> data{};unsigned source=corrupt?(page+1)%(backing.size()/4096):page;
   if((source+1)*4096>backing.size())throw std::logic_error("payload range");
