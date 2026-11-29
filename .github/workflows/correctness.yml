@@ -23,6 +23,7 @@ jobs:
       - run: cd calibration/cache-egress-v1 && sha256sum -c SHA256SUMS
       - run: cd calibration/cache-reset-v1 && sha256sum -c SHA256SUMS
       - run: cd calibration/input-contract-v1 && sha256sum -c SHA256SUMS
+      - run: cd calibration/probe-field-check-v1 && sha256sum -c SHA256SUMS
       - run: python3 tests/fcfs_mutations.py build build/fcfs-mutants
       - run: python3 tests/cache_lease_mutations.py build build/cache-lease-mutants
       - run: python3 tests/cache_egress_mutations.py build build/cache-egress-mutants
