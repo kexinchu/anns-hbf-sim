@@ -1,0 +1,22 @@
+{
+  "matrix_complete": false,
+  "case": "u8-100-32-32-64",
+  "jobs": 32,
+  "peak_frames": 2,
+  "batch_indexed_exit": 0,
+  "batch_answers_equal": true,
+  "timeouts": [
+    {
+      "build": "local CHECK",
+      "wall_limit_seconds": 120
+    },
+    {
+      "build": "Linux ASan UBSan device CHECK",
+      "wall_limit_seconds": 120
+    }
+  ],
+  "diagnostic_event_cap": 10000,
+  "diagnostic_terminal": "event cap, not full completion",
+  "indexed_binary_sha256": "93f666950f7c4296127f4d2fe453b8dab0b1a5be60f4512790a7d1443a98e3f3",
+  "performance_ready": false
+}
