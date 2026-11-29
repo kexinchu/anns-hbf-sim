@@ -27,6 +27,7 @@ jobs:
       - run: cd calibration/probe-field-check-v1 && sha256sum -c SHA256SUMS
       - run: cd calibration/haven-stage-link-v1 && sha256sum -c SHA256SUMS
       - run: cd calibration/haven-stage-pipeline-v1 && sha256sum -c SHA256SUMS
+      - run: cd calibration/haven-faiss-packed-v1 && sha256sum -c SHA256SUMS
       - run: python3 tests/fcfs_mutations.py build build/fcfs-mutants
       - run: python3 tests/cache_lease_mutations.py build build/cache-lease-mutants
       - run: python3 tests/cache_egress_mutations.py build build/cache-egress-mutants

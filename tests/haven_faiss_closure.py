@@ -43,7 +43,7 @@ for nprobe in [1,4]:
  raw=''.join(' '.join(map(str,row))+'\n' for row in jobs)
  (out/f'nprobe-{nprobe}.input').write_text(raw)
  (out/f'nprobe-{nprobe}-pq.json').write_text(json.dumps(dict(ids=jobs,approximate_distances=distances.tolist()))+'\n')
- env=dict(os.environ);env.pop('HAVEN_PAYLOAD_FAULT',None)
+ env={k:v for k,v in os.environ.items() if not k.startswith('HAVEN_')}
  args=[exe,'2','4','10000','u8-128',str(data),str(query),'--per-job-queries']
  r=subprocess.run(args,input=raw,text=True,capture_output=True,timeout=180,env=env)
  (out/f'nprobe-{nprobe}.stdout').write_text(r.stdout);(out/f'nprobe-{nprobe}.stderr').write_text(r.stderr)
@@ -70,6 +70,30 @@ for nprobe in [1,4]:
   try:audit_frames([json.loads(l) for l in wrong.stdout.splitlines()],jobs,128,1,reference_scores=refs)
   except AssertionError:negative+=1
   else:raise AssertionError('bounded wrong-page data accepted')
+ # Explicit stage transport model through the real IVF-PQ candidate closure.
+ link_cases=[]
+ for rate in [1,47]:
+  link_env=dict(env,HAVEN_STAGE_LINK_MODEL='packed-v1',HAVEN_STAGE_LINK_GBPS=str(rate))
+  link=subprocess.run(bounded_args,input=raw,text=True,capture_output=True,timeout=180,env=link_env)
+  stem=f'nprobe-{nprobe}-packed-{rate}'
+  (out/(stem+'.stdout')).write_text(link.stdout);(out/(stem+'.stderr')).write_text(link.stderr)
+  (out/(stem+'.status.json')).write_text(json.dumps(dict(exit_code=link.returncode))+'\n');assert link.returncode==0,link.stderr
+  link_rows=[json.loads(line) for line in link.stdout.splitlines()]
+  profile=dict(stage_link_model='packed-v1',stage_link_gbps=rate)
+  assert audit_frames(link_rows,jobs,128,1,reference_scores=refs,**profile)==2
+  assert {x['job']:x['topk'] for x in link_rows if x['event']=='result'}==results
+  wrong_query=[{i:all_scores[1-j][i] for i in row} for j,row in enumerate(jobs)]
+  try:audit_frames(link_rows,jobs,128,1,reference_scores=wrong_query,**profile)
+  except AssertionError:negative+=1
+  else:raise AssertionError('packed link wrong query accepted')
+  link_cases.append(dict(model='packed-v1',GBps=rate,exact_answers=True,full_pipeline_audit=True))
+  if nprobe==1 and rate==47:
+   wrong=subprocess.run(bounded_args,input=raw,text=True,capture_output=True,timeout=180,env=dict(link_env,HAVEN_PAYLOAD_FAULT='wrong_page'))
+   (out/'packed-wrong-page.stdout').write_text(wrong.stdout);(out/'packed-wrong-page.stderr').write_text(wrong.stderr)
+   (out/'packed-wrong-page.status.json').write_text(json.dumps(dict(exit_code=wrong.returncode))+'\n');assert wrong.returncode==0,wrong.stderr
+   try:audit_frames(list(map(json.loads,wrong.stdout.splitlines())),jobs,128,1,reference_scores=refs,**profile)
+   except AssertionError:negative+=1
+   else:raise AssertionError('packed link wrong-page data accepted')
  recalls=[]
  for j in range(2):
   expected=sorted((all_scores[j][i],i) for i in jobs[j])[:10]
@@ -92,7 +116,7 @@ for nprobe in [1,4]:
   try:audit([json.loads(l) for l in faulty.stdout.splitlines()],jobs,128,1,reference_scores=refs)
   except AssertionError:negative+=1
   else:raise AssertionError('wrong-page candidate data accepted')
- cases.append(dict(nprobe=nprobe,candidates=32,recall_at_10=recalls,exact_within_candidates=True,bounded_stream_matches_batch=True,peak_frames_per_job=peak))
+ cases.append(dict(nprobe=nprobe,candidates=32,recall_at_10=recalls,exact_within_candidates=True,bounded_stream_matches_batch=True,peak_frames_per_job=peak,stage_link_cases=link_cases))
 manifest=dict(faiss=faiss.__version__,numpy=np.__version__,python=platform.python_version(),training_rows=16384,index_rows=1024,queries=2,dimension=128,nlist=16,pq_subquantizers=16,pq_bits=8,pq_bytes=16,threads=1,synthetic=True,training_query_streams_separate=True,equal_distance_pairs_possible=True,duplicate_distance_counts=[1024-len(set(row.values())) for row in all_scores])
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 report=dict(valid=True,cases=cases,negative_checks=negative,flat_ground_truth_verified=True,serialized_index_search_identical=True,gpu_execution=False,hardware_calibrated=False,paper_curve_reproduced=False,performance_ready=False)

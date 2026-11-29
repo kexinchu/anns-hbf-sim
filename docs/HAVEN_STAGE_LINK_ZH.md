@@ -21,3 +21,9 @@ HAVEN_STAGE_LINK_MODEL=packed-v1 HAVEN_STAGE_LINK_GBPS=47 HAVEN_DIAGNOSTICS=1 ha
 `haven_frames_reference.audit` 现在接受冻结的显式 `stage_link_model` / `stage_link_gbps` 参数。默认仍为旧固定延迟；新模型参数不能从输出轨迹反推，也不共享生产实现的计费函数。完整参考同时检查任务准入、共享链路与 MAC/排序预留、有限 frame、页面提交、消费完成和结果释放。
 
 `tests/haven_stage_pipeline_contract.py` 重审上述九个 bounded-streaming 归档（不是新的独立硬件数据或拟合留出集）。每个场景的 frame 回收、vector_compute、media_done 时间损坏，以及未预留候选的计算，都能通过链路局部账本但被完整参考拒绝；另检查错误旧 profile 与非法显式配置。媒体完成时刻仍以观察值作为输入，不代表预测了 NAND 或真实设备时序。证据在 `calibration/haven-stage-pipeline-v1/`。
+
+## 真实 CPU FAISS 最小闭环
+
+`haven_faiss_closure.py` 现用同一原生 IVF-PQ 索引、独立查询与真实数据库字节，在 nprobe=1/4、显式 1/47 GB/s 下执行四组 packed-v1 bounded 路径。完整参考机按查询对应的独立标量整数距离检查结果和生命周期。另增加四个错误查询参考及一次实际 wrong-page 注入，均拒绝；训练、索引和候选字节与原闭环一致，旧模式八份 stdout/stderr 逐字节不变。证据 `calibration/haven-faiss-packed-v1/`，现有 FAISS CI 自动运行扩展后的测试。
+
+这是使用真实库的合成数据功能闭环，未运行 GPU；原 Recall@10 的低值没有隐藏或优化。没有将测试带宽视为 HAVEN 参数，也没有用这些轨迹做拟合/论文验证。
