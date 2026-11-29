@@ -1,0 +1,60 @@
+{
+  "valid": true,
+  "cases": [
+    {
+      "case": "rounding_boundary",
+      "exact_boundary": [
+        16777216,
+        100
+      ],
+      "sequential_binary32_boundary": [
+        16777216,
+        0
+      ],
+      "different_membership": true
+    },
+    {
+      "case": "exact_tie",
+      "exact_boundary": [
+        16777216,
+        0
+      ],
+      "sequential_binary32_boundary": [
+        16777216,
+        0
+      ],
+      "different_membership": false
+    },
+    {
+      "case": "lost_unit_terms",
+      "exact_boundary": [
+        16777216,
+        100
+      ],
+      "sequential_binary32_boundary": [
+        16777216,
+        0
+      ],
+      "different_membership": true
+    },
+    {
+      "case": "representable_gap",
+      "exact_boundary": [
+        16777216,
+        100
+      ],
+      "sequential_binary32_boundary": [
+        16777216,
+        100
+      ],
+      "different_membership": false
+    }
+  ],
+  "negative_checks": 6,
+  "full_path_executions": 8,
+  "reference": "integer exact distances; analytical binary32 round-to-nearest-even per-add sensitivity, not a production fp32 mode",
+  "fit_performed": false,
+  "hardware_calibrated": false,
+  "paper_curve_reproduced": false,
+  "performance_ready": false
+}

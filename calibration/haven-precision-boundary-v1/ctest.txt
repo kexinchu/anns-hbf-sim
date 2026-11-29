@@ -1,0 +1,35 @@
+Start testing: Nov 29 09:22 EST
+----------------------------------------------------------
+90/91 Testing: haven_precision_boundary_contract
+90/91 Test: haven_precision_boundary_contract
+Command: "/opt/homebrew/Frameworks/Python.framework/Versions/3.14/bin/python3.14" "/Users/kexin.chu/Github/paper-manager/Ongoing-Idea/anns-hbf-sim/tests/haven_precision_boundary_contract.py" "/tmp/haven-policy-indexed/haven_online_probe" "/tmp/haven-policy-indexed/haven-precision-boundary"
+Directory: /tmp/haven-policy-indexed
+"haven_precision_boundary_contract" start time: Nov 29 09:22 EST
+Output:
+----------------------------------------------------------
+{"valid": true, "cases": [{"case": "rounding_boundary", "exact_boundary": [16777216, 100], "sequential_binary32_boundary": [16777216, 0], "different_membership": true}, {"case": "exact_tie", "exact_boundary": [16777216, 0], "sequential_binary32_boundary": [16777216, 0], "different_membership": false}, {"case": "lost_unit_terms", "exact_boundary": [16777216, 100], "sequential_binary32_boundary": [16777216, 0], "different_membership": true}, {"case": "representable_gap", "exact_boundary": [16777216, 100], "sequential_binary32_boundary": [16777216, 100], "different_membership": false}], "negative_checks": 6, "full_path_executions": 8, "reference": "integer exact distances; analytical binary32 round-to-nearest-even per-add sensitivity, not a production fp32 mode", "fit_performed": false, "hardware_calibrated": false, "paper_curve_reproduced": false, "performance_ready": false}
+<end of output>
+Test time =   1.95 sec
+----------------------------------------------------------
+Test Passed.
+"haven_precision_boundary_contract" end time: Nov 29 09:22 EST
+"haven_precision_boundary_contract" time elapsed: 00:00:01
+----------------------------------------------------------
+
+91/91 Testing: haven_precision_accumulator_mutation
+91/91 Test: haven_precision_accumulator_mutation
+Command: "/opt/homebrew/Frameworks/Python.framework/Versions/3.14/bin/python3.14" "/Users/kexin.chu/Github/paper-manager/Ongoing-Idea/anns-hbf-sim/tests/haven_precision_accumulator_mutation.py" "/tmp/haven-policy-indexed/haven-precision-boundary"
+Directory: /tmp/haven-policy-indexed
+"haven_precision_accumulator_mutation" start time: Nov 29 09:22 EST
+Output:
+----------------------------------------------------------
+PASS: actual accumulator mutation matches all four analytical cases; two changed top100 memberships, two controls unchanged
+<end of output>
+Test time =   1.49 sec
+----------------------------------------------------------
+Test Passed.
+"haven_precision_accumulator_mutation" end time: Nov 29 09:22 EST
+"haven_precision_accumulator_mutation" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Nov 29 09:22 EST
