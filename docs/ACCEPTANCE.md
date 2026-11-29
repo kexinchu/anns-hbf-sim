@@ -46,3 +46,8 @@ It connects candidate count/dimension to online compute reservations. This close
 one fixed-service limitation, not the HAVEN timing gate: per-coordinate throughput,
 reduction/SRAM/fill costs, HBM/PQ concurrency and power-limited media still need
 independent evidence. Legacy numeric service mode and performance closure remain.
+
+The explicit `mac32-stream-v1` path now starts candidate work after its pages
+arrive and waits for every candidate before sorting: [stream evidence](../calibration/haven-stream-v1/README.md).
+Its arbitration and service costs remain model assumptions. Page sidecar storage
+is not the paper's ID/distance SRAM; streaming does not close that capacity gap.

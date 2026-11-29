@@ -45,16 +45,36 @@ struct HavenPayload {
   if((source+1)*4096>backing.size())throw std::logic_error("payload range");
   std::copy_n(backing.begin()+source*4096,4096,data.begin());fetched[job][page]=data;
  }
+ bool candidate_ready(unsigned job,unsigned candidate)const{
+  require(job,Stage::Receiving);
+  const auto& row=ids.at(job);
+  if(std::find(row.begin(),row.end(),candidate)==row.end())throw std::logic_error("unknown candidate");
+  unsigned a=candidate*dim*element,b=a+dim*element;
+  for(unsigned page=a/4096;page<=(b-1)/4096;++page)if(!fetched.at(job).count(page))return false;
+  return true;
+ }
+ double distance(unsigned job,unsigned i)const{
+  double score=0;
+  for(unsigned x=0;x<dim;++x){unsigned address=(i*dim+x)*element;unsigned char raw[4]{};
+   for(unsigned b=0;b<element;++b)raw[b]=fetched.at(job).at((address+b)/4096).at((address+b)%4096);
+   double value;if(element==1)value=raw[0];else{float f;std::memcpy(&f,raw,4);value=f;}
+   double delta=value-query.at((query.size()==dim?0:job*dim)+x);double squared=delta*delta;score+=squared;
+  }
+  if(!std::isfinite(score))throw std::logic_error("nonfinite score");
+  return score;
+ }
+ void compute_candidate(unsigned job,unsigned candidate){
+  if(!candidate_ready(job,candidate))throw std::logic_error("candidate pages incomplete");
+  for(auto [score,id]:scores.at(job))if(id==candidate)throw std::logic_error("duplicate candidate compute");
+  const double score=distance(job,candidate); // Commit this candidate only after success.
+  scores[job].push_back({score,candidate});
+  if(scores[job].size()==ids[job].size())stage[job]=Stage::Computed;
+ }
  void compute(unsigned job){
   require(job,Stage::Receiving);
+  if(!scores.at(job).empty())throw std::logic_error("mixed batch/stream compute");
   std::vector<Score> pending_scores;
-  for(auto i:ids[job]){double score=0;
-   for(unsigned x=0;x<dim;++x){unsigned address=(i*dim+x)*element;unsigned char raw[4]{};
-    for(unsigned b=0;b<element;++b)raw[b]=fetched[job].at((address+b)/4096).at((address+b)%4096);
-    double value;if(element==1)value=raw[0];else{float f;std::memcpy(&f,raw,4);value=f;}
-    double delta=value-query[(query.size()==dim?0:job*dim)+x];double squared=delta*delta;score+=squared;
-   }if(!std::isfinite(score))throw std::logic_error("nonfinite score");pending_scores.push_back({score,i});
-  }
+  for(auto i:ids[job])pending_scores.push_back({distance(job,i),i});
   scores[job]=std::move(pending_scores);stage[job]=Stage::Computed;
  }
  unsigned passes(unsigned job)const{unsigned n=ids.at(job).size(),k=std::min(100u,n);return n<=256?1:1+(n-256+256-k-1)/(256-k);}

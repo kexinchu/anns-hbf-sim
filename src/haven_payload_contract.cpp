@@ -17,6 +17,16 @@ int main(){try{
  // Scalar independent integer reference, no reconstructed pages.
  for(auto [score,id]:p.scores[0]){unsigned expected=0;for(unsigned x=0;x<100;++x){int d=int((id*7+x*3)%31)-int((17*7+x*3)%31);expected+=d*d;}check(score==expected);}
  reject([&]{p.compute(0);});reject([&]{p.deliver(0,1);});p.select(0);reject([&]{p.select(0);});p.release(0);check(p.drained());reject([&]{p.release(0);});reject([&]{p.compute(0);});
- HavenPayload f(768,4,{{0}});float nan=std::numeric_limits<float>::quiet_NaN();std::memcpy(f.backing.data(),&nan,4);f.deliver(0,0);reject([&]{f.compute(0);});check(f.scores[0].empty());
+ HavenPayload f(768,4,{{0}});float nan=std::numeric_limits<float>::quiet_NaN();std::memcpy(f.backing.data(),&nan,4);f.deliver(0,0);reject([&]{f.compute(0);});check(f.scores[0].empty());reject([&]{f.compute_candidate(0,0);});check(f.scores[0].empty());
+ HavenPayload stream(100,1,{{0,40,41}});
+ stream.deliver(0,0);check(stream.candidate_ready(0,0));check(!stream.candidate_ready(0,40));
+ reject([&]{stream.compute_candidate(0,40);});check(stream.scores[0].empty());
+ stream.compute_candidate(0,0);check(stream.scores[0].size()==1);
+ reject([&]{stream.compute_candidate(0,0);});reject([&]{stream.compute_candidate(0,2);});
+ reject([&]{stream.compute(0);});reject([&]{stream.select(0);});reject([&]{stream.release(0);});
+ stream.deliver(0,1);stream.compute_candidate(0,41);stream.compute_candidate(0,40);
+ check(stream.stage[0]==HavenPayload::Stage::Computed);
+ for(auto [score,id]:stream.scores[0]){unsigned expected=0;for(unsigned x=0;x<100;++x){int d=int((id*7+x*3)%31)-int((17*7+x*3)%31);expected+=d*d;}check(score==expected);}
+ stream.select(0);stream.release(0);check(stream.drained());reject([&]{stream.compute_candidate(0,0);});
  std::cout<<"{\"negative_checks\":"<<rejected<<",\"transactional_retry\":true,\"performance_ready\":false}\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
