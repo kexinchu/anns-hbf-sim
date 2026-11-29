@@ -264,3 +264,13 @@ response-issue身份与时间，不以实际issue时刻驱动参考。四个有�
 `calibration/response-mutations-v1/`；CI已加入该步骤，但尚不声明Linux CI通过。
 正式调度与长流二进制未更改。这验证了两类实际实现缺陷的检测能力，不是硬件标定
 或覆盖全部恢复/重试策略的证明。
+
+### 有限返回资源的守恒核算
+
+`response_resources.py` 以egress-ready→delivered计算lease占用，以ready→issue
+计算排队占用；事件积分与独立逐命令区间求和在32通道、262144命令上一致。
+两份QD128前缀均达到8槽，7槽反例均拒绝；手算、泄漏、重复完成负例通过。
+每64B命令平均egress排队为5.658ns（v2）/4.505ns（v3），不是parent延迟；跨通道
+满载时间求和也不是墙钟。证据 `calibration/response-resources-v1/`。
+8槽与100ps固定延迟仍是冻结模型假设，未提升为OCP要求或实测值；这些守恒结果
+不能单独解释完整随机流漂移，校准和性能门禁不变。
