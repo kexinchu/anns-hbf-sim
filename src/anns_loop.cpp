@@ -68,8 +68,8 @@ class Run {
   static ph::hbm::HbmConfig hbm_config(){ph::hbm::HbmConfig c;c.capacity_bytes=1<<20;
     if(const char* value=std::getenv("ANNS_HBM_REFRESH")){
       const std::string mode(value);
-      if(mode!="off"&&mode!="all-bank")throw std::invalid_argument("ANNS_HBM_REFRESH expects off or all-bank");
-      c.refresh_enabled=mode=="all-bank";
+      if(mode!="off"&&mode!="all-bank"&&mode!="same-bank")throw std::invalid_argument("ANNS_HBM_REFRESH expects off, all-bank or same-bank");
+      c.refresh_enabled=mode!="off";c.same_bank_refresh=mode=="same-bank";
     }
     return c;
   }
@@ -251,7 +251,11 @@ public:
 #else
       const auto refreshes=hbm.stats().refresh_count;
 #endif
-      std::cout<<"{\"hbm_refresh\":\"all-bank\",\"refresh_count\":"<<refreshes<<",\"hardware_calibrated\":false,\"performance_ready\":false}\n";
+      const auto profile=hbm_config();
+      std::cout<<"{\"hbm_refresh\":\""<<(profile.same_bank_refresh?"same-bank":"all-bank")
+        <<"\",\"refresh_count\":"<<refreshes<<",\"trefi_ns\":"<<profile.tREFI_ns
+        <<",\"trfc_ns\":"<<profile.tRFC_ns<<",\"trfcsb_ns\":"<<profile.tRFCsb_ns
+        <<",\"hardware_calibrated\":false,\"performance_ready\":false}\n";
     }
 #endif
 

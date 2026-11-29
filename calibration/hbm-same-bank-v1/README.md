@@ -1,0 +1,11 @@
+# Same-bank refresh scope and opt-in ANNS closure
+
+Baseline 568651b. No vendor timing or scheduler changed. ANNS_HBM_REFRESH now accepts off/all-bank/same-bank; default remains off. The synthetic bank adapter rejects both enabled modes. Enabled runs report actual mode, refresh count and vendor timing parameters (3900ns tREFI, 350ns tRFC, 160ns tRFCsb) rather than merely a generic enabled flag.
+
+Independent closed-bank matrix: four scheduled refresh phases, four bank indices, two bank groups (0 and 3), fresh HbmDevice per case. For the pinned defaults, refresh phase k occurs at 3900+975*k ns and targets bank k in every group. A cold read at that instant must finish arrival+30ns, plus 160ns only when its bank index is k. All 32 cases match: eight targeted, 24 unaffected, with disabled-refresh controls for every case. Refresh counts are k+1. The 30ns cold-read derivation is separately checked by hbm_refresh_contract. This is the donor's configured schedule, not a JEDEC or OCP conformance statement.
+
+A compiled mutation changes the actual donor refresh target to (k+1)%4 in every group. The same independent matrix rejects the resulting real execution, not merely a modified result file. Build and failure outputs are retained. Production donor source is unchanged; the mutation lives in a temporary directory.
+
+Three ANNS configurations (default, one slot with long producer delay, wire_writeback), each run with off/all-bank/same-bank: all nine runs pass independent lifecycle/top-k/byte checks and drainage. Enabled modes report nonzero refresh counts. All three modes preserve top-k and final accounting. Unknown mode and both enabled modes on the unsupported synthetic backend are rejected. Raw outputs are compressed without alteration. Four CTests and the separately executed compiled mutation pass locally. New scope test is included in sanitizer CI, mutation in normal CTest; CI completion is not claimed.
+
+Remaining boundaries: scope matrix starts with closed banks and one access; it does not validate same-bank refresh against open-row/write-recovery across all groups, arbitrary concurrency, autonomous idle refresh or physical memory timing. ANNS remains a CPU toy fixture; no A6000/GPU memory timing or HAVEN HBM2E equivalence is implied. No fitting; hardware_calibrated=false, paper_curve_reproduced=false, performance_ready=false.

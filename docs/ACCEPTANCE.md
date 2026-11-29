@@ -91,3 +91,9 @@ observed refresh counts. Six open-row/read-write recovery boundary cases pass a
 separate analytical formula. This closes the toy CPU integration gap for this
 policy, not same-bank refresh, autonomous idle events, full timing compliance,
 GPU integration or HAVEN/HBM2E calibration.
+
+[Same-bank refresh scope](../calibration/hbm-same-bank-v1/README.md): 32 closed-bank
+phase/bank/group cases agree with an independent formula, and a compiled donor
+wrong-bank mutation is rejected. The optional same-bank mode now passes three CPU
+ANNS scenarios alongside off/all-bank, with explicit timing provenance. This does
+not close open-row same-bank races, autonomous idle refresh or physical calibration.
