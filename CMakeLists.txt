@@ -345,3 +345,7 @@ add_executable(haven_payload_contract src/haven_payload_contract.cpp)
 if(BUILD_TESTING)
  add_test(NAME haven_payload_contract COMMAND haven_payload_contract)
 endif()
+
+if(BUILD_TESTING)
+ add_test(NAME haven_payload_oracle_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_payload_oracle_contract.py)
+endif()

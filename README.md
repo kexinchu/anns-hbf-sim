@@ -118,3 +118,5 @@ Frozen paper-aligned topology, closed-loop QD/dependency sweeps, and calibration
 - [Online real-byte candidate reranking](calibration/haven-online-payload-v1/README.md): live page completion gates byte reconstruction, distance computation, bounded selection and result egress; wrong-page payload faults are independently detected.
 
 - [Transactional payload recovery and window accounting](calibration/haven-payload-state-v1/README.md): missing-page retry preserves uncommitted scores; explicit lifecycle and independent tick-oracle regressions. Calibration remains blocked.
+
+- [Strict online payload oracle](calibration/haven-oracle-v1/README.md): rejects missing terminal evidence and invalid lifecycle/resource traces; invalidates stale success before reruns.
