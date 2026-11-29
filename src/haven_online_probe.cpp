@@ -10,14 +10,17 @@
 #include <cstdlib>
 #include <cstdio>
 #include "haven_input.hpp"
+#include "haven_compute.hpp"
 #include "strict_decimal.hpp"
 using namespace hbf_eventlab;
 using U=std::uint64_t;
 int main(int argc,char**argv){try{
  std::cout<<std::setprecision(std::numeric_limits<double>::max_digits10);
- if(argc!=4&&argc!=5&&argc!=7&&argc!=8)throw std::invalid_argument("slots page_qd compute_ps [layout [data.bin query.bin [--per-job-queries]]]");
+ if(argc!=4&&argc!=5&&argc!=7&&argc!=8)throw std::invalid_argument("slots page_qd compute_ps|mac32-v1 [layout [data.bin query.bin [--per-job-queries]]]");
  if(argc==8&&std::string(argv[7])!="--per-job-queries")throw std::invalid_argument("unknown query mode");
- U slots=strict_decimal(argv[1],32),qd=strict_decimal(argv[2],64),compute=strict_decimal(argv[3],1000000000);
+ const bool mac32=std::string(argv[3])=="mac32-v1";
+ if(mac32&&argc<5)throw std::invalid_argument("mac32-v1 requires vector payload layout");
+ U slots=strict_decimal(argv[1],32),qd=strict_decimal(argv[2],64),compute=mac32?1:strict_decimal(argv[3],1000000000);
  if(!slots||slots>32||!qd||qd>64||!compute||compute>1000000000)throw std::invalid_argument("invalid resources");
  std::vector<std::vector<unsigned>> jobs;std::string line;unsigned maxpage=0;
  while(std::getline(std::cin,line)) {
@@ -49,7 +52,7 @@ int main(int argc,char**argv){try{
  admit=[&]{while(active<slots&&nextjob<jobs.size()){unsigned j=nextjob++;++active;log("admit",j);reserve(j,"ingress",linkfree,1000,[&,j]{for(auto p:jobs[j])waiting.push_back({j,p});pump();});}};
  h.set_completion_handler([&](const GlobalCompletion&c){if(!measuring)return;if(c.result.state!=LogicalResult::Success)throw std::runtime_error("media failure");auto it=pending.find(c.result.id.value);if(it==pending.end())throw std::runtime_error("unknown completion");auto [j,p]=it->second;pending.erase(it);--inflight;std::cout<<"{\"event\":\"page_done\",\"job\":"<<j<<",\"id\":"<<c.result.id.value<<",\"page\":"<<p<<",\"t\":"<<e.now().value-origin<<"}\n";
  if(payload&&(!fault||std::string(fault)!="drop"))payload->deliver(j,p,fault&&std::string(fault)=="wrong_page");
- if(--remaining[j]==0){log("media_done",j);reserve(j,"compute",macfree,compute,[&,j]{if(payload)payload->compute(j);reserve(j,"sort",sortfree,36000*(payload?payload->passes(j):1),[&,j]{if(payload)payload->select(j);reserve(j,"egress",linkfree,1000,[&,j]{if(payload){std::cout<<"{\"event\":\"result\",\"job\":"<<j<<",\"t\":"<<e.now().value-origin<<",\"topk\":[";bool first=true;for(auto [score,key]:payload->scores[j]){if(!first)std::cout<<",";first=false;std::cout<<"["<<score<<","<<key<<"]";}std::cout<<"]}\n";payload->release(j);}--active;++done;log("release",j);admit();});});});}pump();});
+ if(--remaining[j]==0){log("media_done",j);reserve(j,"compute",macfree,mac32?haven_mac32_v1(payload->ids.at(j).size(),payload->dim):compute,[&,j]{if(payload)payload->compute(j);reserve(j,"sort",sortfree,36000*(payload?payload->passes(j):1),[&,j]{if(payload)payload->select(j);reserve(j,"egress",linkfree,1000,[&,j]{if(payload){std::cout<<"{\"event\":\"result\",\"job\":"<<j<<",\"t\":"<<e.now().value-origin<<",\"topk\":[";bool first=true;for(auto [score,key]:payload->scores[j]){if(!first)std::cout<<",";first=false;std::cout<<"["<<score<<","<<key<<"]";}std::cout<<"]}\n";payload->release(j);}--active;++done;log("release",j);admit();});});});}pump();});
  h.start_incremental();h.submit({GlobalRequest{GlobalRequestId{1},Op::Write,GlobalByteAddress{0},(maxpage+1)*4096,7}});e.run();if(!h.workload_success())throw std::runtime_error("initialization failed");origin=e.now().value;linkfree=macfree=sortfree=origin;measuring=true;admit();e.run();
  if((payload&&!payload->drained())||done!=jobs.size()||active||inflight||!pending.empty()||!waiting.empty()||!h.activity().drained()||!d.activity().drained())throw std::runtime_error("resource leak");
  std::cout<<"{\"event\":\"summary\",\"completed\":"<<done<<",\"performance_ready\":false}\n";

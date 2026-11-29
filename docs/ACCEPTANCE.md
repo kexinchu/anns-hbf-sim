@@ -39,3 +39,10 @@ Reset/cancel and permanent-failure functional scope: [review](RESET_CANCEL_REVIE
 The [device reset review](DEVICE_RESET_REVIEW.md) documents the new physical-media/CSR endpoint, uncertainty assumptions and remaining full-transport integration gap. Performance remains disabled.
 
 See [external-source and mechanism acceptance audit](MECHANISM_ACCEPTANCE_ZH.md) for the current design-use boundary, independent mechanism tests, and unresolved throughput/cache interpretation gaps.
+
+HAVEN workload-sensitive compute is now available as the explicit `mac32-v1`
+parameter model: [evidence and uncalibrated assumptions](../calibration/haven-compute-v1/README.md).
+It connects candidate count/dimension to online compute reservations. This closes
+one fixed-service limitation, not the HAVEN timing gate: per-coordinate throughput,
+reduction/SRAM/fill costs, HBM/PQ concurrency and power-limited media still need
+independent evidence. Legacy numeric service mode and performance closure remain.
