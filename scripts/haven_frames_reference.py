@@ -3,7 +3,7 @@ Checks causal scheduling and lifecycle; does not predict media readiness or hard
 """
 from collections import defaultdict, deque
 
-def audit(rows,jobs,dim,element,slots=2,qd=4):
+def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None):
  assert rows and rows[-1]==dict(event='summary',completed=len(jobs),performance_ready=False)
  required={(j,c):{a//4096 for a in range(c*dim*element,(c+1)*dim*element)} for j,job in enumerate(jobs) for c in job}
  wanted_pages={j:set().union(*(required[j,c] for c in job)) for j,job in enumerate(jobs)}
@@ -63,6 +63,9 @@ def audit(rows,jobs,dim,element,slots=2,qd=4):
   elif ev=='result':
    assert 'result' not in st and t==st['egress_done'];st['result']=t
    expected=sorted([sum(((c*7+x*3)%31-(17*7+x*3)%31)**2 for x in range(dim)),c] for c in jobs[j])[:100]
+   if reference_scores is not None:
+    assert set(reference_scores[j])==set(jobs[j])
+    expected=sorted([score,c] for c,score in reference_scores[j].items())[:100]
    assert r['topk']==expected
   elif ev=='release':
    assert t==st['result'] and not live[j] and not ready[j];active.remove(j);released.add(j)

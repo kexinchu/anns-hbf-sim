@@ -3,6 +3,8 @@ import copy,gzip,hashlib,json,os,pathlib,platform,subprocess,sys
 import faiss
 import numpy as np
 from haven_payload_oracle import audit
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/"scripts"))
+from haven_frames_reference import audit as audit_frames
 exe=str(pathlib.Path(sys.argv[1]).resolve());out=pathlib.Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
 (out/'verdict.json').write_text('{"valid":false,"performance_ready":false}\n')
 assert faiss.__version__=='1.16.0' and np.__version__=='2.4.6'
@@ -47,6 +49,27 @@ for nprobe in [1,4]:
  (out/f'nprobe-{nprobe}.stdout').write_text(r.stdout);(out/f'nprobe-{nprobe}.stderr').write_text(r.stderr)
  (out/f'nprobe-{nprobe}.status.json').write_text(json.dumps(dict(exit_code=r.returncode))+'\n');assert r.returncode==0,r.stderr
  rows=[json.loads(l) for l in r.stdout.splitlines()];results=audit(rows,jobs,128,1,reference_scores=refs)
+ # Same native candidate IDs and real query/base bytes, new bounded online path.
+ bounded_args=args.copy();bounded_args[3]='mac32-stream-frames2-v1'
+ bounded=subprocess.run(bounded_args,input=raw,text=True,capture_output=True,timeout=180,env=env)
+ (out/f'nprobe-{nprobe}-frames.stdout').write_text(bounded.stdout);(out/f'nprobe-{nprobe}-frames.stderr').write_text(bounded.stderr)
+ (out/f'nprobe-{nprobe}-frames.status.json').write_text(json.dumps(dict(exit_code=bounded.returncode))+'\n');assert bounded.returncode==0,bounded.stderr
+ bounded_rows=[json.loads(line) for line in bounded.stdout.splitlines()]
+ peak=audit_frames(bounded_rows,jobs,128,1,slots=2,qd=4,reference_scores=refs);assert peak==2
+ bounded_results={r['job']:r['topk'] for r in bounded_rows if r['event']=='result'}
+ assert bounded_results==results
+ for incorrect in [copy.deepcopy(refs),[{i:all_scores[1-j][i] for i in row} for j,row in enumerate(jobs)]]:
+  if incorrect==refs:incorrect[0][jobs[0][0]]+=1
+  try:audit_frames(bounded_rows,jobs,128,1,reference_scores=incorrect)
+  except AssertionError:negative+=1
+  else:raise AssertionError('bounded wrong-query/score oracle accepted')
+ if nprobe==1:
+  wrong=subprocess.run(bounded_args,input=raw,text=True,capture_output=True,timeout=180,env=dict(env,HAVEN_PAYLOAD_FAULT='wrong_page'))
+  (out/'frames-wrong-page.stdout').write_text(wrong.stdout);(out/'frames-wrong-page.stderr').write_text(wrong.stderr)
+  (out/'frames-wrong-page.status.json').write_text(json.dumps(dict(exit_code=wrong.returncode))+'\n');assert wrong.returncode==0,wrong.stderr
+  try:audit_frames([json.loads(l) for l in wrong.stdout.splitlines()],jobs,128,1,reference_scores=refs)
+  except AssertionError:negative+=1
+  else:raise AssertionError('bounded wrong-page data accepted')
  recalls=[]
  for j in range(2):
   expected=sorted((all_scores[j][i],i) for i in jobs[j])[:10]
@@ -69,7 +92,7 @@ for nprobe in [1,4]:
   try:audit([json.loads(l) for l in faulty.stdout.splitlines()],jobs,128,1,reference_scores=refs)
   except AssertionError:negative+=1
   else:raise AssertionError('wrong-page candidate data accepted')
- cases.append(dict(nprobe=nprobe,candidates=32,recall_at_10=recalls,exact_within_candidates=True))
+ cases.append(dict(nprobe=nprobe,candidates=32,recall_at_10=recalls,exact_within_candidates=True,bounded_stream_matches_batch=True,peak_frames_per_job=peak))
 manifest=dict(faiss=faiss.__version__,numpy=np.__version__,python=platform.python_version(),training_rows=16384,index_rows=1024,queries=2,dimension=128,nlist=16,pq_subquantizers=16,pq_bits=8,pq_bytes=16,threads=1,synthetic=True,training_query_streams_separate=True,equal_distance_pairs_possible=True,duplicate_distance_counts=[1024-len(set(row.values())) for row in all_scores])
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 report=dict(valid=True,cases=cases,negative_checks=negative,flat_ground_truth_verified=True,serialized_index_search_identical=True,gpu_execution=False,hardware_calibrated=False,paper_curve_reproduced=False,performance_ready=False)
