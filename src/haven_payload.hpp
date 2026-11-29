@@ -16,10 +16,11 @@ struct HavenPayload {
  std::vector<double> query;
  std::vector<std::map<unsigned,std::array<unsigned char,4096>>> fetched;
  std::vector<std::vector<Score>> scores;
+ std::vector<std::set<unsigned>> delivered;
  enum class Stage { Receiving, Computed, Selected, Released };
  std::vector<Stage> stage;
  void require(unsigned job,Stage expected)const{if(stage.at(job)!=expected)throw std::logic_error("invalid payload stage");}
- HavenPayload(unsigned d,unsigned e,std::vector<std::vector<unsigned>> input, std::vector<double> q={}, std::vector<unsigned char> data={}):dim(d),element(e),ids(std::move(input)),fetched(ids.size()),scores(ids.size()),stage(ids.size(),Stage::Receiving){
+ HavenPayload(unsigned d,unsigned e,std::vector<std::vector<unsigned>> input, std::vector<double> q={}, std::vector<unsigned char> data={}):dim(d),element(e),ids(std::move(input)),fetched(ids.size()),scores(ids.size()),delivered(ids.size()),stage(ids.size(),Stage::Receiving){
   if(!((dim==128&&element==1)||(dim==100&&element==1)||(dim==768&&element==4))||ids.empty()||ids.size()>32)throw std::invalid_argument("unsupported payload layout/jobs");
   for(auto& row:ids){if(row.empty()||row.size()>1024||std::set<unsigned>(row.begin(),row.end()).size()!=row.size())throw std::invalid_argument("invalid candidates");for(auto i:row)if(i>=1024)throw std::invalid_argument("candidate range");}
   if(q.empty()){for(unsigned x=0;x<dim;++x)q.push_back((17*7+x*3)%31);}
@@ -40,10 +41,10 @@ struct HavenPayload {
  void deliver(unsigned job,unsigned page,bool corrupt=false){
   require(job,Stage::Receiving);
   auto expected=pages().at(job);if(std::find(expected.begin(),expected.end(),page)==expected.end())throw std::logic_error("unrequested payload page");
-  if(fetched[job].count(page))throw std::logic_error("duplicate payload");
+  if(delivered[job].count(page))throw std::logic_error("duplicate payload");
   std::array<unsigned char,4096> data{};unsigned source=corrupt?(page+1)%(backing.size()/4096):page;
   if((source+1)*4096>backing.size())throw std::logic_error("payload range");
-  std::copy_n(backing.begin()+source*4096,4096,data.begin());fetched[job][page]=data;
+  std::copy_n(backing.begin()+source*4096,4096,data.begin());fetched[job][page]=data;delivered[job].insert(page);
  }
  bool candidate_ready(unsigned job,unsigned candidate)const{
   require(job,Stage::Receiving);
@@ -69,6 +70,22 @@ struct HavenPayload {
   const double score=distance(job,candidate); // Commit this candidate only after success.
   scores[job].push_back({score,candidate});
   if(scores[job].size()==ids[job].size())stage[job]=Stage::Computed;
+ }
+ std::vector<unsigned> retire_consumed_pages(unsigned job){
+  const auto state=stage.at(job);
+  if(state!=Stage::Receiving&&state!=Stage::Computed)throw std::logic_error("invalid page retirement stage");
+  std::set<unsigned> completed;for(auto [score,id]:scores.at(job))completed.insert(id);
+  std::vector<unsigned> retired;
+  for(const auto& [page,data]:fetched.at(job)){
+   bool needed=false;
+   for(unsigned id:ids.at(job))if(!completed.count(id)){
+    const unsigned a=id*dim*element,b=a+dim*element;
+    if(a/4096<=page&&page<=(b-1)/4096){needed=true;break;}
+   }
+   if(!needed)retired.push_back(page);
+  }
+  for(unsigned page:retired)fetched[job].erase(page);
+  return retired;
  }
  void compute(unsigned job){
   require(job,Stage::Receiving);

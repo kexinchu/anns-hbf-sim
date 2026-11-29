@@ -51,3 +51,9 @@ The explicit `mac32-stream-v1` path now starts candidate work after its pages
 arrive and waits for every candidate before sorting: [stream evidence](../calibration/haven-stream-v1/README.md).
 Its arbitration and service costs remain model assumptions. Page sidecar storage
 is not the paper's ID/distance SRAM; streaming does not close that capacity gap.
+
+The opt-in `mac32-stream-frames2-v1` path now bounds in-flight plus resident raw
+pages to two per active job and releases them after their last candidate consumer:
+[frame evidence](../calibration/haven-frames-v1/README.md). This is a model budget,
+not measured SRAM or OCP bank-buffer capacity. Physical calibration and full
+reset/cancel coverage remain open.

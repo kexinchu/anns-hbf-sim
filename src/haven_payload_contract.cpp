@@ -28,5 +28,15 @@ int main(){try{
  check(stream.stage[0]==HavenPayload::Stage::Computed);
  for(auto [score,id]:stream.scores[0]){unsigned expected=0;for(unsigned x=0;x<100;++x){int d=int((id*7+x*3)%31)-int((17*7+x*3)%31);expected+=d*d;}check(score==expected);}
  stream.select(0);stream.release(0);check(stream.drained());reject([&]{stream.compute_candidate(0,0);});
+ HavenPayload frames(100,1,{{0,40,41}});
+ frames.deliver(0,0);check(frames.retire_consumed_pages(0).empty());
+ frames.compute_candidate(0,0);check(frames.retire_consumed_pages(0).empty()); // candidate 40 still needs page 0.
+ frames.deliver(0,1);frames.compute_candidate(0,40);
+ check(frames.retire_consumed_pages(0)==std::vector<unsigned>{0});
+ check(frames.retire_consumed_pages(0).empty());
+ reject([&]{frames.deliver(0,0);}); // History survives physical page reclamation.
+ frames.compute_candidate(0,41);check(frames.retire_consumed_pages(0)==std::vector<unsigned>{1});
+ check(frames.fetched[0].empty());frames.select(0);reject([&]{frames.retire_consumed_pages(0);});
+ frames.release(0);check(frames.drained());reject([&]{frames.retire_consumed_pages(0);});
  std::cout<<"{\"negative_checks\":"<<rejected<<",\"transactional_retry\":true,\"performance_ready\":false}\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
