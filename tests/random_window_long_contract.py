@@ -28,12 +28,17 @@ print('PASS: 32 windows, 20 rational triple differentials; 16 late/summary corru
 import tempfile,json
 with tempfile.TemporaryDirectory() as tmp:
  target=pathlib.Path(tmp);p=json.loads((out/'protocol.json').read_text())
- for field,value in [('rounds',4),('tail_guard_requests',0),('qd',64),('modes',[]),('request_bytes',[256]),('seed',314159),('fit_data',['validation']),('performance_ready',True)]:
+ for field,value in [('rounds',4),('tail_guard_requests',0),('qd',64),('modes',[]),('request_bytes',[256]),('seed',314159),('fit_data',['validation']),('performance_ready',True),
+                     ('criterion','max/min <= 1.5'),('arrival','open loop'),
+                     ('mapping','one bank'),('window','best three windows'),
+                     ('validation_seed_not_used_for_fitting',False),
+                     ('frozen_before_execution',False),('baseline_failures_reclassified',True),
+                     ('qd',128.0),('hardware_calibrated',0),('extra_gate_override',True)]:
   bad=copy.deepcopy(p);bad[field]=value;(target/'protocol.json').write_text(json.dumps(bad))
   try:protocol(target)
   except AssertionError:pass
   else:raise AssertionError('changed frozen protocol accepted')
-print('PASS: eight frozen-protocol negatives rejected')
+print('PASS: 18 frozen-protocol negatives rejected')
 
 # Timeout preservation: do not wait 1800s and do not launch a real process.
 from unittest.mock import patch

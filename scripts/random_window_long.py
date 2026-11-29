@@ -8,8 +8,16 @@ def protocol(out):
  fixed={'version':'random-window-diagnostic-v2','seed':271828,'pages':3072,
         'rounds':8,'tail_guard_requests':128,'qd':128,'sense_ps':2720000,
         'modes':['service-v2','payload-v3'],'request_bytes':[256,4096],
-        'fit_data':[],'hardware_calibrated':False,'paper_curve_reproduced':False,'performance_ready':False}
- assert all(p.get(k)==v for k,v in fixed.items()),'frozen protocol mismatch'
+        'fit_data':[],'hardware_calibrated':False,'paper_curve_reproduced':False,'performance_ready':False,
+        'frozen_before_execution':True,
+        'purpose':'Independent-seed longer-stream diagnostic; no parameter fitting or hardware validation',
+        'arrival':'closed loop: initial QD at zero; one replacement on each completion',
+        'mapping':'same 4KiB stripe mapping and 16 channels x 4 dies x 16 banks as v1',
+        'window':'3072 completions from measurement start; retain all eight windows and guard separately',
+        'criterion':'max/min <= 1.05 for EVERY consecutive triple among windows 2..8, including the protected final window; no retrospective window selection',
+        'validation_seed_not_used_for_fitting':True,'baseline_failures_reclassified':False}
+ # Canonical JSON also rejects bool/int and int/float substitution, unlike ==.
+ assert json.dumps(p,sort_keys=True)==json.dumps(fixed,sort_keys=True),'frozen protocol mismatch'
  return p
 
 def audit(out):
