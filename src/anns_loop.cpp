@@ -65,7 +65,14 @@ class Run {
 #endif
     c.device.geometry.host_channels=1;c.execution.media_timing.sense=el::Tick{sense};
     c.execution.read_dispatch.wait=el::Tick{0};c.host.max_resident_fragments=512;return c;}
-  static ph::hbm::HbmConfig hbm_config(){ph::hbm::HbmConfig c;c.capacity_bytes=1<<20;return c;}
+  static ph::hbm::HbmConfig hbm_config(){ph::hbm::HbmConfig c;c.capacity_bytes=1<<20;
+    if(const char* value=std::getenv("ANNS_HBM_REFRESH")){
+      const std::string mode(value);
+      if(mode!="off"&&mode!="all-bank")throw std::invalid_argument("ANNS_HBM_REFRESH expects off or all-bank");
+      c.refresh_enabled=mode=="all-bank";
+    }
+    return c;
+  }
   void log(const char* type,int q=-1,int slot=-1,int page=-1,U start=0,U end=0,U bytes=0){
     std::cout<<"{\"event\":\""<<type<<"\",\"t_ps\":"<<now<<",\"q\":"<<q<<",\"slot\":"<<slot
       <<",\"page\":"<<page<<",\"start_ps\":"<<start<<",\"end_ps\":"<<end<<",\"bytes\":"<<bytes<<"}\n";
@@ -237,6 +244,17 @@ public:
 #endif
     hbf.close_input();auto r=hbf.run_to_completion();check(r.run.status==el::RunStatus::Completed&&r.run.workload_success,"drain failed");
     check(reads==8*PS&&writes==reads+256&&hbm_reads==reads+1024,"byte accounting");
+#ifndef ANNS_BANK
+    if(hbm_config().refresh_enabled){
+#ifdef ANNS_CONCURRENT
+      const auto refreshes=hbm.refresh_count();
+#else
+      const auto refreshes=hbm.stats().refresh_count;
+#endif
+      std::cout<<"{\"hbm_refresh\":\"all-bank\",\"refresh_count\":"<<refreshes<<",\"hardware_calibrated\":false,\"performance_ready\":false}\n";
+    }
+#endif
+
     std::cout<<"{\"status\":\"PASS\",\"scope\":\"EVENTLAB_PAGE_FUNCTIONAL_UNCALIBRATED\",\"peak_slots\":"<<peak
       <<",\"blocked_admissions\":"<<blocked<<",\"hbf_bytes\":"<<reads<<",\"hbm_write_bytes\":"<<writes<<",\"hbm_read_bytes\":"<<hbm_reads<<"}\n";
   }

@@ -82,3 +82,12 @@ HBXim's optional access-resolved refresh from the synthetic BankAdapter. The lat
 rejects refresh_enabled=true instead of silently ignoring it. Six closed-bank boundary
 cases pass through HBXim and OnlineHbm against an analytical reference; open-row recovery,
 same-bank refresh, autonomous idle events and full refresh-enabled ANNS remain unverified.
+
+[CPU ANNS opt-in refresh closure](../calibration/anns-refresh-v1/README.md):
+`ANNS_HBM_REFRESH=all-bank` enables the donor's existing all-bank refresh in the
+online per-PC backend; default remains off and synthetic bank mode rejects it.
+Three on/off pairs pass independent lifecycle/top-k/byte checks with nonzero
+observed refresh counts. Six open-row/read-write recovery boundary cases pass a
+separate analytical formula. This closes the toy CPU integration gap for this
+policy, not same-bank refresh, autonomous idle events, full timing compliance,
+GPU integration or HAVEN/HBM2E calibration.

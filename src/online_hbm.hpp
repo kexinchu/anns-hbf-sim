@@ -51,4 +51,5 @@ public:
   return true;
  }
  U resident_bursts()const{return used;}
+ U refresh_count()const{return device.stats().refresh_count;}
 };

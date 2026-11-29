@@ -30,6 +30,21 @@ int main(){try{
   while(!q.empty()){auto e=q.top();q.pop();now=e.t;e.f();}check(done==1&&!online.resident_bursts());
   std::cout<<arrival<<" "<<expected<<" "<<result.finish_ns<<" "<<no.finish_ns<<" "<<periods<<"\n";++cases;
  }
+ unsigned open_cases=0;
+ for(bool write:{false,true})for(double first:{0.,3850.,3890.}){
+  HbmDevice d(c);
+  auto initial=d.issue(PhysicalRequest{.id="open",.tier=Tier::HBM,.op=write?Op::Write:Op::Read,.arrival_ns=first,.addr=0,.bytes=c.burst_bytes()});
+  const double column=first+round(write?c.tRCDWR_ns:c.tRCDRD_ns);
+  const double end=column+round(write?c.tCWL_ns:c.tCL_ns)+round(c.burst_duration_ns());
+  check(std::abs(initial.finish_ns-end)<1e-8);
+  const double pre=std::max(first+round(c.tRAS_ns),write?end+round(c.tWR_ns):column+round(c.tRTP_ns));
+  const double expected=std::max(3900.,pre)+round(c.tRP_ns)+round(c.tRFC_ns)+cold;
+  auto result=d.issue(PhysicalRequest{.id="after",.tier=Tier::HBM,.op=Op::Read,.arrival_ns=3900.,.addr=0,.bytes=c.burst_bytes()});
+  check(std::abs(result.finish_ns-expected)<1e-8);check(d.stats().refresh_count==1);
+  check(result.finish_ns>3900.+350.+cold); // Closed-bank oracle must fail here.
+  std::cout<<"open "<<write<<" "<<first<<" "<<pre<<" "<<expected<<" "<<result.finish_ns<<"\n";++open_cases;
+ }
+ check(open_cases==6);
  unsigned rejected=0;for(bool same:{false,true}){c.same_bank_refresh=same;try{BankAdapter b(c,8,[](U,std::function<void()>){},[](U,U,U,U){});}catch(const std::invalid_argument&){++rejected;}}
- check(cases==6&&rejected==2);std::cout<<"PASS six closed-bank boundary cases through donor and online adapter; two unsupported synthetic configurations rejected\n";
+ check(cases==6&&rejected==2);std::cout<<"PASS six open-row/write-recovery and six closed-bank boundary cases through donor and online adapter; two unsupported synthetic configurations rejected\n";
  }catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}

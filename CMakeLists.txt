@@ -526,3 +526,8 @@ target_link_libraries(hbm_refresh_contract PRIVATE anns_hbm)
 if(BUILD_TESTING)
  add_test(NAME hbm_refresh_contract COMMAND hbm_refresh_contract)
 endif()
+
+if(BUILD_TESTING)
+ add_test(NAME anns_refresh_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/anns_refresh_contract.py $<TARGET_FILE:anns_loop_concurrent> $<TARGET_FILE:anns_loop_bank> ${CMAKE_CURRENT_BINARY_DIR}/anns-refresh)
+ set_tests_properties(anns_refresh_contract PROPERTIES TIMEOUT 180)
+endif()

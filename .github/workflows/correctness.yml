@@ -50,6 +50,7 @@ jobs:
       - run: cd calibration/link-capacity-boundary-v1 && sha256sum -c SHA256SUMS
       - run: cd calibration/bank-idle-v1 && sha256sum -c SHA256SUMS
       - run: cd calibration/hbm-refresh-boundary-v1 && sha256sum -c SHA256SUMS
+      - run: cd calibration/anns-refresh-v1 && sha256sum -c SHA256SUMS
       - run: python3 tests/haven_page_policy_build_diff.py calibration/haven-page-coverage-full-v1/policy calibration/haven-page-policy-v1
       - run: python3 tests/haven_page_policy_build_diff.py calibration/haven-page-check-complete-v1/original-check calibration/haven-page-policy-v1
       - run: python3 tests/haven_page_policy_build_diff.py calibration/haven-page-check-v2/merge-check calibration/haven-page-policy-v1
