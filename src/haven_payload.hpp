@@ -13,15 +13,21 @@ struct HavenPayload {
  using Score=std::pair<double,unsigned>;
  unsigned dim,element;std::vector<std::vector<unsigned>> ids;
  std::vector<unsigned char> backing;
+ std::vector<double> query;
  std::vector<std::map<unsigned,std::array<unsigned char,4096>>> fetched;
  std::vector<std::vector<Score>> scores;
  enum class Stage { Receiving, Computed, Selected, Released };
  std::vector<Stage> stage;
  void require(unsigned job,Stage expected)const{if(stage.at(job)!=expected)throw std::logic_error("invalid payload stage");}
- HavenPayload(unsigned d,unsigned e,std::vector<std::vector<unsigned>> input):dim(d),element(e),ids(std::move(input)),fetched(ids.size()),scores(ids.size()),stage(ids.size(),Stage::Receiving){
+ HavenPayload(unsigned d,unsigned e,std::vector<std::vector<unsigned>> input, std::vector<double> q={}, std::vector<unsigned char> data={}):dim(d),element(e),ids(std::move(input)),fetched(ids.size()),scores(ids.size()),stage(ids.size(),Stage::Receiving){
   if(!((dim==128&&element==1)||(dim==100&&element==1)||(dim==768&&element==4))||ids.empty()||ids.size()>32)throw std::invalid_argument("unsupported payload layout/jobs");
   for(auto& row:ids){if(row.empty()||row.size()>1024||std::set<unsigned>(row.begin(),row.end()).size()!=row.size())throw std::invalid_argument("invalid candidates");for(auto i:row)if(i>=1024)throw std::invalid_argument("candidate range");}
+  if(q.empty()){for(unsigned x=0;x<dim;++x)q.push_back((17*7+x*3)%31);}
+  if(q.size()!=dim||!std::all_of(q.begin(),q.end(),[](double v){return std::isfinite(v);}))throw std::invalid_argument("invalid query");
+  query=std::move(q);
+  if(!data.empty()&&data.size()!=1024*dim*element)throw std::invalid_argument("invalid backing length");
   backing.resize(((1024*dim*element+4095)/4096)*4096);
+  if(!data.empty()){std::copy(data.begin(),data.end(),backing.begin());return;}
   for(unsigned i=0;i<1024;++i)for(unsigned x=0;x<dim;++x){unsigned value=(i*7+x*3)%31;auto offset=(i*dim+x)*element;if(element==1)backing[offset]=value;else{float f=value;std::memcpy(backing.data()+offset,&f,4);}}
  }
  std::vector<std::vector<unsigned>> pages()const{
@@ -46,7 +52,7 @@ struct HavenPayload {
    for(unsigned x=0;x<dim;++x){unsigned address=(i*dim+x)*element;unsigned char raw[4]{};
     for(unsigned b=0;b<element;++b)raw[b]=fetched[job].at((address+b)/4096).at((address+b)%4096);
     double value;if(element==1)value=raw[0];else{float f;std::memcpy(&f,raw,4);value=f;}
-    double delta=value-((17*7+x*3)%31);score+=delta*delta;
+    double delta=value-query[x];double squared=delta*delta;score+=squared;
    }if(!std::isfinite(score))throw std::logic_error("nonfinite score");pending_scores.push_back({score,i});
   }
   scores[job]=std::move(pending_scores);stage[job]=Stage::Computed;

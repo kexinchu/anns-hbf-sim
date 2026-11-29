@@ -6,6 +6,9 @@ int main(){try{
  unsigned rejected=0;auto reject=[&](auto fn){try{fn();}catch(const std::exception&){++rejected;return;}throw std::runtime_error("invalid operation accepted");};
  for(auto [d,e]:std::vector<std::pair<unsigned,unsigned>>{{0,1},{100,8},{~0u,4},{768,1}})reject([&]{HavenPayload p(d,e,{{0}});});
  for(auto ids:std::vector<std::vector<std::vector<unsigned>>>{{},{{}},{{0,0}},{{1024}}})reject([&]{HavenPayload p(100,1,ids);});
+ reject([&]{HavenPayload p(100,1,{{0}},std::vector<double>(99));});
+ reject([&]{HavenPayload p(100,1,{{0}},std::vector<double>(100,std::numeric_limits<double>::infinity()));});
+ reject([&]{HavenPayload p(100,1,{{0}},{},std::vector<unsigned char>(3));});
  HavenPayload p(100,1,{{0,41}});check(!p.drained()); // second vector is on another page.
  reject([&]{p.select(0);});reject([&]{p.release(0);});reject([&]{p.deliver(1,0);});reject([&]{p.deliver(0,2);});
  p.deliver(0,0);reject([&]{p.deliver(0,0);});reject([&]{p.compute(0);});

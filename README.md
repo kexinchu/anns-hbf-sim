@@ -120,3 +120,5 @@ Frozen paper-aligned topology, closed-loop QD/dependency sweeps, and calibration
 - [Transactional payload recovery and window accounting](calibration/haven-payload-state-v1/README.md): missing-page retry preserves uncommitted scores; explicit lifecycle and independent tick-oracle regressions. Calibration remains blocked.
 
 - [Strict online payload oracle](calibration/haven-oracle-v1/README.md): rejects missing terminal evidence and invalid lifecycle/resource traces; invalidates stale success before reruns.
+
+- [Explicit query/data and numeric policy](calibration/haven-numeric-v1/README.md): rational per-operation reference for noninteger binary32 vectors, with separate extreme-exponent and comparable-magnitude cases; not HAVEN arithmetic calibration.
