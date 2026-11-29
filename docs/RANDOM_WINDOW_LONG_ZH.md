@@ -231,3 +231,15 @@ payload-v3/4096第3、4个时间区间实际完成3073、3071个请求，原因�
 完成、缓存ready与bank释放后触发。两者仅在此处冻结的ideal Core下相等；有限Core
 模型不能把后者当纯NAND时延。旁路目前按设备命令身份记录，尚未与parent身份关联，
 因此accepted→egress仍含多个阶段，不能命名为某个单独队列的等待时间。
+
+### 返回仲裁的独立参考
+
+新增离线每通道单服务队列，以egress-ready时间和accepted顺序为输入，独立预测
+response-issue身份与时间，不以实际issue时刻驱动参考。四个有界fixture的4352条
+命令精确一致。四种1ps人为idle bubble保持传输时长、阶段顺序和不重叠，旧区间
+检查仍通过，新参考全部拒绝；另用手算例区分accepted优先级和ready FIFO。
+证据为 `calibration/response-queue-v1/`，实时旁路测试也已接入该参考。
+
+这只排除了上述有界fixture中无解释的egress-ready后空转，不能证明完整长流无误。
+参考采用同刻ready全部先入队再仲裁的约定；此处与实现一致，不泛化到所有事件阶段
+竞争、reset/retry或不同策略，也未解释accepted→egress的内部等待。

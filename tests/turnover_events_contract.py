@@ -1,5 +1,7 @@
 """Observability equivalence plus independent per-command link-stage oracle."""
 import copy,json,os,pathlib,subprocess,sys,tempfile
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
+from response_queue_reference import predict
 
 
 def check(rows, size, mode, parents):
@@ -53,7 +55,9 @@ if __name__=='__main__':
                 old=subprocess.run([sys.argv[3],*args[1:]],input=raw,text=True,capture_output=True,env=env,timeout=90)
                 assert old.returncode==0 and (old.stdout,old.stderr)==(traced.stdout,traced.stderr),'old/new execution changed'
             rows=[json.loads(l) for l in path.read_text().splitlines()]
-            stats=check(rows,size,mode,32);reports.append({'mode':mode,'bytes':size,**stats,'exact_observation_equivalence':True})
+            stats=check(rows,size,mode,32)
+            predict(rows,((64 if mode=='payload-v3' else 80)*1000+93)//94)
+            reports.append({'mode':mode,'bytes':size,**stats,'exact_observation_equivalence':True})
             for action,field in [('delivered','ps'),('response-issue','id'),('accepted','action'),('sense-media-finish','ps')]:
                 bad=copy.deepcopy(rows);r=next(r for r in bad if r['action']==action)
                 r[field]='egress-ready' if field=='action' else r[field]+1
