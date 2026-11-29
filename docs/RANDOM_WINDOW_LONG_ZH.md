@@ -176,3 +176,10 @@ cache_access 与 sense 后 Core transfer 不能自动证明这项零时延假设
 generation由生产不变量检测。两类检测明确区分。Linux全库ASan/UBSan与原生输出一致。
 这关闭了该定向组件所有权序列的验证缺口，未关闭完整DeviceDriver中egress满载、
 reset和取消交叉时序的独立差分缺口，也没有标定数据复制延迟。
+
+完整 HostDriver→DeviceDriver→Host 完成路径的 egress 竞争测试现已补上正常读场景：
+v2/v3各比较1/2个egress槽，以独立事件账本核对引用页、egress条目与有效载荷字节。
+四组通过、28种事件破坏被拒绝；两项实际DeviceDriver错误仍能正常排空，但被独立
+时序/资源账本拒绝。Linux全库ASan/UBSan输出与原生一致。证据为
+`calibration/cache-egress-v1/`。测试响应固定延迟10us仅用于制造压力，非硬件校准；
+reset/取消与该压力场景交叉的覆盖仍缺，零时延复制模型的真实性仍未证明。
