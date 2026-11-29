@@ -3,6 +3,7 @@ import gzip,hashlib,json,os,pathlib,shutil,subprocess,sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'));sys.path.insert(0,str(ROOT/'tests'))
 from response_queue_reference import predict
+from evidence_process import capture
 from turnover_events_contract import check
 build=pathlib.Path(sys.argv[1]).resolve();out=pathlib.Path(sys.argv[2]).resolve();out.mkdir(parents=True,exist_ok=False)
 overlay=build/'eventlab-overlay';original=(overlay/'src/runtime/device_driver.cpp').read_text()
@@ -21,7 +22,7 @@ for name,old,new in mutations:
   r=subprocess.run(cmd,capture_output=True,text=True,timeout=120);(p/f'build-{i}.txt').write_text(r.stdout+r.stderr);assert r.returncode==0,r.stderr
  for mode in ('service-v2','payload-v3'):
   path=p/(mode+'.events.jsonl');env=dict(os.environ);env.pop('PROFILE',None);env['TURNOVER_EVENTS']=str(path)
-  r=subprocess.run([str(p/'probe'),'4096','4','16',mode],input=raw,text=True,capture_output=True,env=env,timeout=90)
+  r=capture([str(p/'probe'),'4096','4','16',mode],p/mode,input=raw,text=True,env=env,timeout=90)
   (p/(mode+'.stdout.gz')).write_bytes(gzip.compress(r.stdout.encode(),mtime=0));(p/(mode+'.stderr.txt')).write_text(r.stderr)
   assert r.returncode==0,r.stderr
   summary=json.loads(r.stdout.splitlines()[-1]);assert summary['requests']==32
