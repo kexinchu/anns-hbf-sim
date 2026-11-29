@@ -21,6 +21,9 @@ int main(int argc,char**argv){try{
  const char* diagnostic_env=std::getenv("HAVEN_DIAGNOSTICS");
  if(diagnostic_env&&std::string(diagnostic_env)!="1")throw std::invalid_argument("HAVEN_DIAGNOSTICS must be 1 when set");
  const bool diagnostic=diagnostic_env!=nullptr;
+ const char* cache_prep=std::getenv("HAVEN_CACHE_PREP");
+ if(cache_prep&&std::string(cache_prep)!="read-pages-v1")throw std::invalid_argument("unknown cache preparation");
+ U preread_pages=0;
  const char* stage_model=std::getenv("HAVEN_STAGE_LINK_MODEL");
  const char* stage_rate=std::getenv("HAVEN_STAGE_LINK_GBPS");
  if(bool(stage_model)!=bool(stage_rate)||
@@ -104,7 +107,13 @@ int main(int argc,char**argv){try{
  if(--remaining[j]==0){log("media_done",j);if(!streaming)reserve(j,"compute",macfree,mac32?haven_mac32_v1(payload->ids.at(j).size(),payload->dim):compute,[&,j]{if(payload)payload->compute(j);finish_compute(j);});}
  if(streaming)stream_ready(j);
  pump();});
- h.start_incremental();h.submit({GlobalRequest{GlobalRequestId{1},Op::Write,GlobalByteAddress{0},(maxpage+1)*4096,7}});e.run();if(!h.workload_success())throw std::runtime_error("initialization failed");origin=e.now().value;linkfree=macfree=sortfree=origin;diagnostic_actions.clear();diagnostic_start_events=e.executed();measuring=true;admit();e.run();
+ h.start_incremental();h.submit({GlobalRequest{GlobalRequestId{1},Op::Write,GlobalByteAddress{0},(maxpage+1)*4096,7}});e.run();if(!h.workload_success())throw std::runtime_error("initialization failed");if(cache_prep){
+  // Preparation is explicit serial ascending-page reads, not a guarantee of residency.
+  std::set<unsigned> pages;for(const auto& job:jobs)pages.insert(job.begin(),job.end());
+  for(unsigned page:pages){GlobalRequest r{GlobalRequestId{2+preread_pages},Op::Read,GlobalByteAddress{U(page)*4096},4096,0};r.expected_content=7;r.not_before=e.now();h.submit(r);e.run();++preread_pages;}
+  if(!h.workload_success()||!h.activity().drained()||!d.activity().drained())throw std::runtime_error("cache preparation failed");
+ }
+ origin=e.now().value;linkfree=macfree=sortfree=origin;diagnostic_actions.clear();diagnostic_start_events=e.executed();measuring=true;admit();e.run();
  if((bounded&&std::any_of(frames.begin(),frames.end(),[](unsigned n){return n!=0;}))||(payload&&!payload->drained())||done!=jobs.size()||active||inflight||!pending.empty()||!waiting.empty()||!h.activity().drained()||!d.activity().drained())throw std::runtime_error("resource leak");
  if(diagnostic){
   std::cerr<<"{\"kind\":\"haven_diagnostic_v1\",\"executed_events\":"<<e.executed()-diagnostic_start_events<<",\"elapsed_ps\":"<<e.now().value-origin<<",\"actions\":{";
@@ -122,7 +131,8 @@ int main(int argc,char**argv){try{
    <<",\"dimension\":"<<(payload?payload->dim:0)<<",\"element_bytes\":"<<(payload?payload->element:0)
    <<",\"stage_link_ps\":"<<(stage_model?"null":"1000")<<",\"sort_pass_ps\":"<<sort_pass_ps
    <<(stage_model?",\"stage_link_model\":\"packed-v1\",\"stage_link_duplex\":\"shared-half-duplex\",\"stage_link_GBps\":"+std::to_string(stage_gbps):"")
-   <<",\"arrival\":\"all-ready-fifo\",\"timing_origin\":\"after-initialization\",\"cache_policy\":\""<<(cfg.cache_hit_recency?"lru":"fifo")<<"\""
+   <<(cache_prep?",\"cache_preparation\":\"read-pages-v1\",\"preread_pages\":"+std::to_string(preread_pages):"")
+   <<",\"arrival\":\"all-ready-fifo\",\"timing_origin\":\""<<(cache_prep?"after-page-preread":"after-initialization")<<"\",\"cache_policy\":\""<<(cfg.cache_hit_recency?"lru":"fifo")<<"\""
    <<",\"paper_topology_matched\":false,\"hardware_calibrated\":false},\"performance_ready\":false}\n";
  }
  std::cout<<"{\"event\":\"summary\",\"completed\":"<<done<<",\"performance_ready\":false}\n";

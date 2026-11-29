@@ -1,0 +1,1 @@
+Initial test incorrectly assumed consecutive logical pages 0/1/2 shared a bank. Actual DLU mapping stripes two banks, so all three pages remain resident. The simulator was not changed; the corrected test selects pages 0/2/4. This directory retains the failed test and partial execution evidence, not a passed verdict.
