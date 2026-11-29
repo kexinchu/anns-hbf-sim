@@ -16,3 +16,9 @@
 - [HAVEN v1 §3.2](https://arxiv.org/html/2603.01175v1) 使用8-Hi、30W/stack和460GB/s/stack接口上限假设。功耗受限的阵列带宽与接口上限不是同一个量。本文调度变体不是论文已证实实现。
 
 验证数据全部仅用于验证，没有拟合或改变模型时序。没有报告反事实策略的性能收益；这项功能差分不等于外部曲线校准，更不等于真实 HBF/OCP 合规认证。`hardware_calibrated=false`、`paper_curve_reproduced=false`、`performance_ready=false`。
+
+## 后续 CHECK 执行成本与完整验证
+
+`calibration/haven-page-check-v2` 中，当前顺序比对 CHECK 已完成全部 24 组，完整 stdout/stderr 与索引构建一致，51 项负向检查、12 组错误策略拒绝通过。CHECK 的 stage 校验改用有序合并，仍在每次调用检查全部来源 ID、stage、身份及指针；没有跳过验证或改变设备执行顺序。九项真实代码变异、多通道、reset/迟到包及两个 top-100 重放也通过。
+
+主机预算显式为每进程 1800 秒，模拟判据与参数不变。旧 CHECK 正在执行完整对照，归档仅含标为 partial 的已完成部分，不能声称完整旧/新对照已经结束。初始 180 秒超时保留在 v1。没有报告普遍主机加速比、硬件性能收益或外部校准成功。

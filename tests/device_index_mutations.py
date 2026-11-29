@@ -6,6 +6,7 @@ root=pathlib.Path(__file__).resolve().parents[1];overlay=build/'eventlab-overlay
 mutations=[('ignore_prior_sense','const bool result=indexed();','const bool result=false;'),('skip_ingress_index','set_stage(t,Stage::Ingress);','t.stage=Stage::Ingress;'),('leak_feedback_index','''        if(channels_[ch]->stages[static_cast<unsigned>(Stage::Feedback)].erase(id)!=1)
             throw std::logic_error("missing feedback stage entry");''','        // deliberately retain stale feedback directory')]
 mutations += [
+ ('missing_source_identity','set_stage(t,Stage::Ingress);', 'set_stage(t,Stage::Ingress); channels_[ch]->transactions.insert(t.id.value+100000);'),
  ('memo_probe_offset','const auto& p=probe_it->second;', 'auto p=probe_it->second;if(p.target)p.target->byte_offset^=64;'),
  ('memo_probe_waits','const auto& p=probe_it->second;', 'auto p=probe_it->second;p.waits.push_back(WaitKey::channel_key(WaitReason::ResponseReady,0));'),
  ('memo_probe_terminal','const auto& p=probe_it->second;', 'auto p=probe_it->second;p.state=ProbeState::Terminal;'),
@@ -20,7 +21,7 @@ for name,old,new in mutations:
  for i,cmd in enumerate(cmds):
   r=subprocess.run(cmd,text=True,capture_output=True,timeout=120);(d/f'build-{i}.log').write_text(r.stdout+r.stderr);assert r.returncode==0,r.stderr
  r=subprocess.run([str(d/'probe'),'100000','0'],input='2 0 2\n',text=True,capture_output=True,timeout=30);(d/'rejection.txt').write_text(r.stdout+r.stderr)
- assert r.returncode!=0 and ('device stage scan mismatch' in r.stderr or 'device stage identity mismatch' in r.stderr or 'prior-sense differential mismatch' in r.stderr or 'prior-probe field differential mismatch' in r.stderr),r.stderr
+ assert r.returncode!=0 and ('device source identity mismatch' in r.stderr or 'device stage scan mismatch' in r.stderr or 'device stage identity mismatch' in r.stderr or 'prior-sense differential mismatch' in r.stderr or 'prior-probe field differential mismatch' in r.stderr),r.stderr
  result={'mutation':name,'rejected_by_independent_scan':True}
  if name in ('memo_probe_offset','memo_probe_waits'):
   # Keep the original boolean scan, removing ONLY the new field comparator.

@@ -100,3 +100,16 @@ edit('src/runtime/device_driver.cpp','        const auto& p=probe_it->second;', 
             if(p.waits[i]<fresh.waits[i] || fresh.waits[i]<p.waits[i]) {same=false;break;}
         if(!same)throw std::logic_error("prior-probe field differential mismatch");
 #endif''')
+
+# CHECK still validates every source ID on every call. A monotone merge avoids
+# a logarithmic global-map lookup for each already-sorted channel ID.
+edit('src/runtime/device_driver.cpp', '''        auto observed=indexed.begin();
+        for(auto id:channels_[ch]->transactions) {
+            const auto& t=transactions_.at(id);''', '''        auto observed=indexed.begin();
+        const auto& ids=channels_[ch]->transactions;
+        auto source=ids.empty()?transactions_.end():transactions_.lower_bound(*ids.begin());
+        for(auto id:ids) {
+            while(source!=transactions_.end() && source->first<id)++source;
+            if(source==transactions_.end() || source->first!=id)
+                throw std::logic_error("device source identity mismatch");
+            const auto& t=source->second;''')

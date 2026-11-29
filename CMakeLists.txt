@@ -451,3 +451,11 @@ endif()
 if(BUILD_TESTING)
  add_test(NAME haven_page_policy_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_page_policy_contract.py $<TARGET_FILE:haven_online_probe> ${CMAKE_CURRENT_BINARY_DIR}/haven-page-policy)
 endif()
+
+if(BUILD_TESTING)
+ add_test(NAME haven_page_policy_runner_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_page_policy_runner_contract.py)
+endif()
+
+if(BUILD_TESTING)
+ add_test(NAME haven_page_policy_evidence_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_page_policy_evidence_contract.py)
+endif()

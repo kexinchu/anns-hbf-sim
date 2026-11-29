@@ -1,11 +1,16 @@
 """Frozen inputs; independent policy/resource oracle and deliberately wrong policies."""
-import copy,gzip,json,os,pathlib,subprocess,sys
+import argparse,copy,gzip,json,os,pathlib,subprocess,sys
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from haven_frames_reference import audit
-exe=str(pathlib.Path(sys.argv[1]).resolve());out=pathlib.Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
+parser=argparse.ArgumentParser()
+parser.add_argument('exe');parser.add_argument('out');parser.add_argument('--full',action='store_true')
+parser.add_argument('--host-timeout-seconds',type=int,default=180)
+args_config=parser.parse_args()
+assert 1<=args_config.host_timeout_seconds<=7200
+exe=str(pathlib.Path(args_config.exe).resolve());out=pathlib.Path(args_config.out);out.mkdir(parents=True,exist_ok=True)
+(out/'execution.json').write_text(json.dumps(dict(host_timeout_seconds=args_config.host_timeout_seconds,full=args_config.full,simulated_protocol_changed=False))+'\n')
 (out/'verdict.json').write_text('{"valid":false,"performance_ready":false}\n')
-full=len(sys.argv)==4 and sys.argv[3]=='--full'
-assert len(sys.argv)==3 or full
+full=args_config.full
 source=ROOT/'calibration/haven-cache-concurrency-v1';cases=[];negative=0;distinguishing=0
 for path in sorted(source.glob('*.stdout.gz')):
  name=path.name.removesuffix('.stdout.gz');base=name.rsplit('-',1)[0]
@@ -18,7 +23,7 @@ for path in sorted(source.glob('*.stdout.gz')):
  if name.endswith('-preread'):env['HAVEN_CACHE_PREP']='read-pages-v1'
  args=[exe,str(m['slots']),str(m['page_qd']),'mac32-stream-frames2-v1',base.split('-resident')[0].split('-turnover')[0]]
  def capture(label):
-  try:r=subprocess.run(args,input=raw,text=True,capture_output=True,env=env,timeout=180)
+  try:r=subprocess.run(args,input=raw,text=True,capture_output=True,env=env,timeout=args_config.host_timeout_seconds)
   except subprocess.TimeoutExpired as err:
    def data(v):return v.encode() if isinstance(v,str) else (v or b'')
    (out/(label+'.stdout.gz')).write_bytes(gzip.compress(data(err.stdout),mtime=0))
@@ -36,7 +41,7 @@ for path in sorted(source.glob('*.stdout.gz')):
  run=capture(name)
  assert run.returncode==0,run.stderr
  rows=list(map(json.loads,run.stdout.splitlines()))
- assert json.loads(run.stderr)['model']['page_policy']=='eligible-fifo-v1'
+ assert json.dumps(json.loads(run.stderr)['model'],sort_keys=True)==json.dumps(dict(m,page_policy='eligible-fifo-v1'),sort_keys=True), 'policy changed frozen model parameters'
  assert audit(rows,jobs,m['dimension'],m['element_bytes'],page_policy='eligible-fifo-v1',**profile)<=2
  answers=lambda rr:sorted((r['job'],r['topk']) for r in rr if r['event']=='result')
  assert answers(old)==answers(rows)
