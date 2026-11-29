@@ -9,6 +9,7 @@ for i in range(3):rows.append({'action':'accepted','channel':0,'id':i,'ps':0})
 rows += [{'action':'egress-ready','channel':0,'id':i,'ps':t} for i,t in ((2,0),(1,1),(0,2))]
 rows += [{'action':'response-issue','channel':0,'id':i,'ps':t} for i,t in ((2,0),(0,10),(1,20))]
 rows += [{'action':a,'channel':1,'id':0,'ps':0} for a in ('accepted','egress-ready','response-issue')]
+rows.sort(key=lambda r:r['ps'])
 assert predict(rows,10)=={0:[(0,2),(10,0),(20,1)],1:[(0,0)]}
 bad=copy.deepcopy(rows);issued=[r for r in bad if r['action']=='response-issue' and r['channel']==0];issued[1]['id'],issued[2]['id']=issued[2]['id'],issued[1]['id']
 try:predict(bad,10)
@@ -32,3 +33,17 @@ for mode in ('service-v2','payload-v3'):
     except AssertionError:pass
     else:raise AssertionError('idle bubble accepted')
 print(f'PASS: accepted-order hand oracle; {count} command predictions; 4 idle bubbles missed by old oracle rejected; priority mutation rejected')
+
+# Later same-time readiness is causally after arbitration, not a candidate yet.
+# Identity 0 has higher priority but becomes ready AFTER identity 1 issues.
+tie=[{'action':'accepted','channel':0,'id':i,'ps':0} for i in (0,1)]
+tie += [{'action':'egress-ready','channel':0,'id':1,'ps':0},
+        {'action':'response-issue','channel':0,'id':1,'ps':0},
+        {'action':'egress-ready','channel':0,'id':0,'ps':0},
+        {'action':'response-issue','channel':0,'id':0,'ps':10}]
+assert predict(tie,10)=={0:[(0,1),(10,0)]}
+bad=copy.deepcopy(tie);bad[3],bad[4]=bad[4],bad[3]
+try:predict(bad,10)
+except AssertionError:pass
+else:raise AssertionError('same-tick priority inversion accepted')
+print('PASS: causal same-time arrival; reordered readiness/issue negative rejected')

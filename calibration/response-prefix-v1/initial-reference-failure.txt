@@ -1,0 +1,8 @@
+{'mode': 'service-v2', 'exact_archived_output': True, 'commands': 131072, 'same_tick_ready_after_issue': 32, 'queue_reference_match': True}
+Traceback (most recent call last):
+  File "/Users/kexin.chu/Github/paper-manager/Ongoing-Idea/anns-hbf-sim/calibration/response-prefix-v1/run.py", line 28, in <module>
+    predicted=predict(rows,((64 if mode=='payload-v3' else 80)*1000+93)//94)
+  File "/Users/kexin.chu/Github/paper-manager/Ongoing-Idea/anns-hbf-sim/scripts/response_queue_reference.py", line 32, in predict
+    while j<len(arrivals) and arrivals[j][0]<=t:
+       ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: response selection or idle bubble differs from reference
