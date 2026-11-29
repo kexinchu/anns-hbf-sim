@@ -169,3 +169,10 @@ ASan/UBSan，保留所有输入、断言、Device CHECK 与时间限制；Linux 
 cache_access 与 sense 后 Core transfer 不能自动证明这项零时延假设正确。
 现有 quiescent FIFO 和 cache-overlap 测试不覆盖完整 pin 计数及所有 egress 竞争。
 精确 pin-release 独立参考与受限 egress 的跨事件测试仍是未关闭项，不为贴合曲线改参。
+
+页面租约组件检查已补充在 `calibration/cache-lease-v1/`：8个声明式阶段覆盖重复引用、
+标签失效但数据仍有效、替换、旧fill身份、不同bank及最终清空；43种数值破坏被拒绝。
+三项真实代码变异中，提前减少保护计数由独立期望状态检测，替换受保护槽和忽略
+generation由生产不变量检测。两类检测明确区分。Linux全库ASan/UBSan与原生输出一致。
+这关闭了该定向组件所有权序列的验证缺口，未关闭完整DeviceDriver中egress满载、
+reset和取消交叉时序的独立差分缺口，也没有标定数据复制延迟。
