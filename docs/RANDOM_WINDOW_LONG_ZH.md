@@ -255,3 +255,12 @@ response-issue身份与时间，不以实际issue时刻驱动参考。四个有�
 发出时刻，按accepted顺序决定身份。262144条命令一致；手算同刻例和逆序负例锁定
 这个区别。它是因果trace一致性检查，不能独立证明ready时机或物理硬件正确。
 原有小场景通过不能泛化的限制已由真实大窗口反例证实。此项仍非完整长流验收。
+
+### 对真实调度实现注入错误
+
+`response_queue_mutations.py` 在隔离DeviceDriver副本中分别把返回busy释放延后1ps、
+把accepted-order选择改为最后候选。v2/v3共4次真实Host→Device→Host执行全部正常
+完成并排空，旧阶段/时长/不重叠检查仍通过，因果队列参考全部拒绝。证据保存于
+`calibration/response-mutations-v1/`；CI已加入该步骤，但尚不声明Linux CI通过。
+正式调度与长流二进制未更改。这验证了两类实际实现缺陷的检测能力，不是硬件标定
+或覆盖全部恢复/重试策略的证明。

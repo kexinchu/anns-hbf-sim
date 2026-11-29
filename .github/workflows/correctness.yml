@@ -26,6 +26,7 @@ jobs:
       - run: python3 tests/fcfs_mutations.py build build/fcfs-mutants
       - run: python3 tests/cache_lease_mutations.py build build/cache-lease-mutants
       - run: python3 tests/cache_egress_mutations.py build build/cache-egress-mutants
+      - run: python3 tests/response_queue_mutations.py build build/response-queue-mutants
       - run: python3 tests/mechanism_mutations.py build build/mechanism-mutants
       - run: python3 tests/device_index_mutations.py build build/device-index-mutants
       - run: cmake -S . -B build-device-reference -DCMAKE_BUILD_TYPE=Release -DANNS_DEVICE_INDEX=OFF -DANNS_FCFS_INDEX=OFF
@@ -73,6 +74,9 @@ jobs:
             build-driver-sanitized/Testing/Temporary/
             build-upstream/Testing/Temporary/
             build/validation/
+            build/response-queue-mutants/**/*.txt
+            build/response-queue-mutants/**/*.json
+            build/response-queue-mutants/**/*.gz
             build/protocol-validation/
             build/concurrent-validation/
             build/recovery-validation/
