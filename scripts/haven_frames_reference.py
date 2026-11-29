@@ -54,7 +54,7 @@ def audit(rows,jobs,dim,element,slots=2,qd=4,reference_scores=None):
    key=j,r['candidate'];assert key in reserved and key not in computed and t==planned[key][2] and required[key]<=ready[j];computed.add(key)
    for page in ready[j]:
     users={key for key,pages in required.items() if key[0]==j and page in pages}
-    if users<=computed:expected_releases[j,page]=t
+    if users<=computed:expected_releases.setdefault((j,page),t)
   elif ev=='frame_release':
    page=r['page'];assert expected_releases.pop((j,page))==t;ready[j].remove(page);live[j].remove(page)
   elif ev=='compute':

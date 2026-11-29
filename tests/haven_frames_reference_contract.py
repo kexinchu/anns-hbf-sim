@@ -19,3 +19,11 @@ for layout,dim,element,ids in [('u8-100',100,1,list(range(130))),('u8-128',128,1
    except (AssertionError,KeyError,IndexError):negative+=1
    else:raise AssertionError('incomplete pipeline accepted')
 print(f'PASS: 6 complete pipeline traces; {negative} missing-stage/unknown/terminal negatives')
+
+# The first eligibility timestamp is immutable across later vector completions.
+# Recorded production trace with one release delayed until the next vector ends.
+rows=list(map(json.loads,(ROOT/'calibration/haven-release-deadline-v1/delayed-release.jsonl').read_text().splitlines()))
+try:audit(rows,[list(range(97)),list(range(97))[::-1]],128,1)
+except AssertionError:pass
+else:raise AssertionError('overwritten first release deadline accepted')
+print('PASS: delayed page retirement rejected at first eligibility deadline')
