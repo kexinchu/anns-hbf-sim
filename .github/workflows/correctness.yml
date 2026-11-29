@@ -39,6 +39,7 @@ jobs:
       - run: cd calibration/haven-page-check-complete-v1 && sha256sum -c SHA256SUMS
       - run: cd calibration/3dfpim-source-audit-v1 && sha256sum -c SHA256SUMS
       - run: cd calibration/3dfpim-receipt-v1 && sha256sum -c SHA256SUMS
+      - run: cd calibration/3dfpim-sensitivity-v1 && sha256sum -c SHA256SUMS
       - run: python3 tests/haven_page_policy_build_diff.py calibration/haven-page-check-complete-v1/original-check calibration/haven-page-policy-v1
       - run: python3 tests/haven_page_policy_build_diff.py calibration/haven-page-check-v2/merge-check calibration/haven-page-policy-v1
       - run: python3 tests/fcfs_mutations.py build build/fcfs-mutants
