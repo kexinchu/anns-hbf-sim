@@ -325,3 +325,7 @@ if(BUILD_TESTING)
  add_test(NAME haven_large_candidates COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_functional.py $<TARGET_FILE:turnover_probe> ${CMAKE_CURRENT_BINARY_DIR}/haven-large large)
  set_tests_properties(haven_large_candidates PROPERTIES TIMEOUT 180)
 endif()
+
+if(BUILD_TESTING)
+ add_test(NAME haven_pipeline_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_pipeline_contract.py)
+endif()

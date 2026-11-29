@@ -3,6 +3,7 @@ import pathlib,sys,json,subprocess,struct,hashlib,random
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from haven_trace import plan,rerank,score_candidates
 from haven_selection import select
+from haven_pipeline import Resources,schedule
 exe=str(pathlib.Path(sys.argv[1]).resolve());out=pathlib.Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
 results=[];negative=0
 rng=random.Random(20261129)
@@ -62,7 +63,16 @@ for name,dim,dtype in [('BIGANN',128,'u8'),('SPACEV',100,'u8'),('Wiki',768,'f32'
   try:plan(bad,count,dim,dtype)
   except ValueError:negative+=1
   else:raise AssertionError('invalid IDs accepted')
- results.append(dict(dataset_shape=name,vector_bytes=width,candidates=len(ids),pages=len(pages),cross_page_vectors=sum(len(v)>1 for v in spans.values()),topk=answer,selection=network,exact=True))
+ results.append(dict(dataset_shape=name,vector_bytes=width,candidates=len(ids),pages=len(pages),cross_page_vectors=sum(len(v)>1 for v in spans.values()),topk=answer,selection=network,media_elapsed_ps=summary['elapsed_ps'],dim=dim,k=k,exact=True))
 assert results[1]['cross_page_vectors']>0 and results[2]['cross_page_vectors']>0
+# Replay boundary: external media completion is not fed back into EventLab.
+jobs=[dict(id=i,arrival=0,media_ready=(c['media_elapsed_ps']+999)//1000,candidates=c['candidates'],dim=c['dim'],k=c['k'],passes=c['selection']['passes']) for i,c in enumerate(results)]
+config=Resources(2,1024,128,32,1,36) # Synthetic fixture only; ticks are ns here.
+pipe=schedule(jobs,config)
+assert set(pipe['completed'])==set(range(3))
+for i,j in enumerate(jobs):assert pipe['completed'][i]>=j['media_ready']
+pipe.update(jobs=jobs,resources=vars(config),tick_ps=1000,media_feedback=False,
+            returned_topk={str(i):c['topk'] for i,c in enumerate(results)})
+(out/'pipeline.json').write_text(json.dumps(pipe,indent=2)+'\n')
 (out/'verdict.json').write_text(json.dumps(dict(cases=results,negative_checks=negative,randomized_byte_oracles=500,binary_sha256=hashlib.sha256(pathlib.Path(exe).read_bytes()).hexdigest(),physical_payload_in_eventlab=False,haven_nsp_implemented=False,calibrated=False,performance_ready=False),indent=2)+'\n')
 print('PASS: three packed-layout EventLab loops; independent exact top-k; '+str(negative)+' negative checks')

@@ -110,3 +110,5 @@ Frozen paper-aligned topology, closed-loop QD/dependency sweeps, and calibration
 - [HAVEN packed-candidate functional adapter](calibration/haven-functional-v1/README.md): cross-page candidate gathering and independent exact rerank checks; no NSP or timing-calibration claim.
 
 - [Bounded HAVEN selection semantics](calibration/haven-selection-v1/README.md): explicit 256-entry multi-pass top-k policy, verified through 1024-candidate EventLab loops; not calibrated NSP timing.
+
+- [Finite HAVEN stage resources](calibration/haven-pipeline-v1/README.md): explicit queue retention and shared-stage replay scheduling, independently checked against integer-tick execution; online media feedback remains incomplete.

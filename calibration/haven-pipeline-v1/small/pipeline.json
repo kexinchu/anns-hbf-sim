@@ -1,0 +1,328 @@
+{
+  "completed": {
+    "0": 2837,
+    "1": 2873,
+    "2": 8546
+  },
+  "trace": [
+    {
+      "t": 0,
+      "event": "admit",
+      "id": 0
+    },
+    {
+      "t": 0,
+      "event": "admit",
+      "id": 1
+    },
+    {
+      "t": 0,
+      "event": "start",
+      "id": 0,
+      "stage": "ingress",
+      "resource": "link",
+      "end": 5
+    },
+    {
+      "t": 5,
+      "event": "finish",
+      "id": 0,
+      "stage": "ingress",
+      "resource": "link"
+    },
+    {
+      "t": 5,
+      "event": "start",
+      "id": 1,
+      "stage": "ingress",
+      "resource": "link",
+      "end": 9
+    },
+    {
+      "t": 9,
+      "event": "finish",
+      "id": 1,
+      "stage": "ingress",
+      "resource": "link"
+    },
+    {
+      "t": 2764,
+      "event": "start",
+      "id": 0,
+      "stage": "compute",
+      "resource": "mac",
+      "end": 2800
+    },
+    {
+      "t": 2800,
+      "event": "finish",
+      "id": 0,
+      "stage": "compute",
+      "resource": "mac"
+    },
+    {
+      "t": 2800,
+      "event": "start",
+      "id": 1,
+      "stage": "compute",
+      "resource": "mac",
+      "end": 2836
+    },
+    {
+      "t": 2800,
+      "event": "start",
+      "id": 0,
+      "stage": "sort",
+      "resource": "sorter",
+      "end": 2836
+    },
+    {
+      "t": 2836,
+      "event": "finish",
+      "id": 1,
+      "stage": "compute",
+      "resource": "mac"
+    },
+    {
+      "t": 2836,
+      "event": "finish",
+      "id": 0,
+      "stage": "sort",
+      "resource": "sorter"
+    },
+    {
+      "t": 2836,
+      "event": "start",
+      "id": 0,
+      "stage": "egress",
+      "resource": "link",
+      "end": 2837
+    },
+    {
+      "t": 2836,
+      "event": "start",
+      "id": 1,
+      "stage": "sort",
+      "resource": "sorter",
+      "end": 2872
+    },
+    {
+      "t": 2837,
+      "event": "finish",
+      "id": 0,
+      "stage": "egress",
+      "resource": "link"
+    },
+    {
+      "t": 2837,
+      "event": "release",
+      "id": 0
+    },
+    {
+      "t": 2837,
+      "event": "admit",
+      "id": 2
+    },
+    {
+      "t": 2837,
+      "event": "start",
+      "id": 2,
+      "stage": "ingress",
+      "resource": "link",
+      "end": 2862
+    },
+    {
+      "t": 2862,
+      "event": "finish",
+      "id": 2,
+      "stage": "ingress",
+      "resource": "link"
+    },
+    {
+      "t": 2872,
+      "event": "finish",
+      "id": 1,
+      "stage": "sort",
+      "resource": "sorter"
+    },
+    {
+      "t": 2872,
+      "event": "start",
+      "id": 1,
+      "stage": "egress",
+      "resource": "link",
+      "end": 2873
+    },
+    {
+      "t": 2873,
+      "event": "finish",
+      "id": 1,
+      "stage": "egress",
+      "resource": "link"
+    },
+    {
+      "t": 2873,
+      "event": "release",
+      "id": 1
+    },
+    {
+      "t": 8293,
+      "event": "start",
+      "id": 2,
+      "stage": "compute",
+      "resource": "mac",
+      "end": 8509
+    },
+    {
+      "t": 8509,
+      "event": "finish",
+      "id": 2,
+      "stage": "compute",
+      "resource": "mac"
+    },
+    {
+      "t": 8509,
+      "event": "start",
+      "id": 2,
+      "stage": "sort",
+      "resource": "sorter",
+      "end": 8545
+    },
+    {
+      "t": 8545,
+      "event": "finish",
+      "id": 2,
+      "stage": "sort",
+      "resource": "sorter"
+    },
+    {
+      "t": 8545,
+      "event": "start",
+      "id": 2,
+      "stage": "egress",
+      "resource": "link",
+      "end": 8546
+    },
+    {
+      "t": 8546,
+      "event": "finish",
+      "id": 2,
+      "stage": "egress",
+      "resource": "link"
+    },
+    {
+      "t": 8546,
+      "event": "release",
+      "id": 2
+    }
+  ],
+  "calibrated": false,
+  "performance_ready": false,
+  "jobs": [
+    {
+      "id": 0,
+      "arrival": 0,
+      "media_ready": 2764,
+      "candidates": 9,
+      "dim": 128,
+      "k": 5,
+      "passes": 1
+    },
+    {
+      "id": 1,
+      "arrival": 0,
+      "media_ready": 2764,
+      "candidates": 9,
+      "dim": 100,
+      "k": 5,
+      "passes": 1
+    },
+    {
+      "id": 2,
+      "arrival": 0,
+      "media_ready": 8293,
+      "candidates": 9,
+      "dim": 768,
+      "k": 5,
+      "passes": 1
+    }
+  ],
+  "resources": {
+    "slots": 2,
+    "entries": 1024,
+    "link_bytes_per_tick": 128,
+    "lanes": 32,
+    "dimension_group_ticks": 1,
+    "sort_pass_ticks": 36
+  },
+  "tick_ps": 1000,
+  "media_feedback": false,
+  "returned_topk": {
+    "0": [
+      [
+        0,
+        17
+      ],
+      [
+        17522,
+        0
+      ],
+      [
+        19922,
+        40
+      ],
+      [
+        28322,
+        42
+      ],
+      [
+        29282,
+        1
+      ]
+    ],
+    "1": [
+      [
+        0,
+        17
+      ],
+      [
+        13567,
+        0
+      ],
+      [
+        15380,
+        40
+      ],
+      [
+        22423,
+        42
+      ],
+      [
+        22646,
+        1
+      ]
+    ],
+    "2": [
+      [
+        0.0,
+        17
+      ],
+      [
+        100575.0,
+        0
+      ],
+      [
+        115998.0,
+        40
+      ],
+      [
+        169095.0,
+        42
+      ],
+      [
+        175041.0,
+        95
+      ]
+    ]
+  }
+}
