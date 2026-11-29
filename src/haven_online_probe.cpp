@@ -2,6 +2,7 @@
 #include "hbf_eventlab/runtime/simulation_runner.hpp"
 #include "hbf_eventlab/policies/round_robin_interleaver.hpp"
 #include <iostream>
+#include <iomanip>
 #include <sstream>
 #include <deque>
 #include <map>
@@ -11,6 +12,7 @@
 using namespace hbf_eventlab;
 using U=std::uint64_t;
 int main(int argc,char**argv){try{
+ std::cout<<std::setprecision(std::numeric_limits<double>::max_digits10);
  if(argc!=4&&argc!=5)throw std::invalid_argument("slots page_qd compute_ps");
  auto number=[](const char* text){std::string s(text);if(s.empty()||s.find_first_not_of("0123456789")!=std::string::npos)throw std::invalid_argument("invalid integer");return std::stoull(s);};
  U slots=number(argv[1]),qd=number(argv[2]),compute=number(argv[3]);

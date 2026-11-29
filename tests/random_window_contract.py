@@ -29,3 +29,23 @@ for mode in ['service-v2','payload-v3']:
   else:raise AssertionError('changed prefix accepted')
 assert rejected==32
 print('PASS: four historical failures preserved; two independent area methods; 32 trace mutations and one overcapacity rejected')
+
+# Third oracle: explicit integer-tick occupancy, independent of interval clipping
+# and boundary sweep. Include tied endpoints, zero-length and cross-window work.
+import random
+rng=random.Random(20261129)
+for case in range(300):
+ intervals=[tuple(sorted((rng.randrange(41),rng.randrange(41)))) for _ in range(rng.randrange(1,25))]
+ bounds=sorted({0,40,*[rng.randrange(41) for _ in range(8)]})
+ occupancy=[sum(a<=t<b for a,b in intervals) for t in range(40)]
+ expected=[sum(occupancy[a:b]) for a,b in zip(bounds,bounds[1:])]
+ assert sweep(intervals,bounds,len(intervals))==expected
+ assert [clipped(intervals,a,b) for a,b in zip(bounds,bounds[1:])]==expected
+ # Exact unit and origin changes must preserve the same accounting.
+ assert sweep([(a*7+11,b*7+11) for a,b in intervals],[t*7+11 for t in bounds],len(intervals))==[v*7 for v in expected]
+ peak=max(occupancy)
+ if peak:
+  try:sweep(intervals,bounds,peak-1)
+  except AssertionError:pass
+  else:raise AssertionError('random overcapacity accepted')
+print('PASS: 300 independent tick-oracle and time-transform cases; peak-minus-one negatives')

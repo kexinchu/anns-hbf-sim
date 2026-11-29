@@ -15,7 +15,12 @@ struct HavenPayload {
  std::vector<unsigned char> backing;
  std::vector<std::map<unsigned,std::array<unsigned char,4096>>> fetched;
  std::vector<std::vector<Score>> scores;
- HavenPayload(unsigned d,unsigned e,std::vector<std::vector<unsigned>> input):dim(d),element(e),ids(std::move(input)),fetched(ids.size()),scores(ids.size()){
+ enum class Stage { Receiving, Computed, Selected, Released };
+ std::vector<Stage> stage;
+ void require(unsigned job,Stage expected)const{if(stage.at(job)!=expected)throw std::logic_error("invalid payload stage");}
+ HavenPayload(unsigned d,unsigned e,std::vector<std::vector<unsigned>> input):dim(d),element(e),ids(std::move(input)),fetched(ids.size()),scores(ids.size()),stage(ids.size(),Stage::Receiving){
+  if(!((dim==128&&element==1)||(dim==100&&element==1)||(dim==768&&element==4))||ids.empty()||ids.size()>32)throw std::invalid_argument("unsupported payload layout/jobs");
+  for(auto& row:ids){if(row.empty()||row.size()>1024||std::set<unsigned>(row.begin(),row.end()).size()!=row.size())throw std::invalid_argument("invalid candidates");for(auto i:row)if(i>=1024)throw std::invalid_argument("candidate range");}
   backing.resize(((1024*dim*element+4095)/4096)*4096);
   for(unsigned i=0;i<1024;++i)for(unsigned x=0;x<dim;++x){unsigned value=(i*7+x*3)%31;auto offset=(i*dim+x)*element;if(element==1)backing[offset]=value;else{float f=value;std::memcpy(backing.data()+offset,&f,4);}}
  }
@@ -27,29 +32,34 @@ struct HavenPayload {
   }return all;
  }
  void deliver(unsigned job,unsigned page,bool corrupt=false){
+  require(job,Stage::Receiving);
+  auto expected=pages().at(job);if(std::find(expected.begin(),expected.end(),page)==expected.end())throw std::logic_error("unrequested payload page");
   if(fetched[job].count(page))throw std::logic_error("duplicate payload");
   std::array<unsigned char,4096> data{};unsigned source=corrupt?(page+1)%(backing.size()/4096):page;
   if((source+1)*4096>backing.size())throw std::logic_error("payload range");
   std::copy_n(backing.begin()+source*4096,4096,data.begin());fetched[job][page]=data;
  }
  void compute(unsigned job){
-  if(!scores[job].empty())throw std::logic_error("double compute");
+  require(job,Stage::Receiving);
+  std::vector<Score> pending_scores;
   for(auto i:ids[job]){double score=0;
    for(unsigned x=0;x<dim;++x){unsigned address=(i*dim+x)*element;unsigned char raw[4]{};
     for(unsigned b=0;b<element;++b)raw[b]=fetched[job].at((address+b)/4096).at((address+b)%4096);
     double value;if(element==1)value=raw[0];else{float f;std::memcpy(&f,raw,4);value=f;}
     double delta=value-((17*7+x*3)%31);score+=delta*delta;
-   }if(!std::isfinite(score))throw std::logic_error("nonfinite score");scores[job].push_back({score,i});
+   }if(!std::isfinite(score))throw std::logic_error("nonfinite score");pending_scores.push_back({score,i});
   }
+  scores[job]=std::move(pending_scores);stage[job]=Stage::Computed;
  }
  unsigned passes(unsigned job)const{unsigned n=ids.at(job).size(),k=std::min(100u,n);return n<=256?1:1+(n-256+256-k-1)/(256-k);}
  void select(unsigned job){
-  auto input=std::move(scores[job]);std::vector<Score> kept;unsigned k=std::min<std::size_t>(100,input.size());std::size_t offset=0;
+  require(job,Stage::Computed);
+  auto input=scores[job];std::vector<Score> kept;unsigned k=std::min<std::size_t>(100,input.size());std::size_t offset=0;
   while(offset<input.size()){auto work=kept;while(work.size()<256&&offset<input.size())work.push_back(input[offset++]);work.resize(256,{std::numeric_limits<double>::infinity(),std::numeric_limits<unsigned>::max()});
    for(unsigned block=2;block<=256;block*=2)for(unsigned stride=block/2;stride;stride/=2)for(unsigned i=0;i<256;++i){unsigned j=i^stride;if(j>i&&((work[i]>work[j])==((i&block)==0)))std::swap(work[i],work[j]);}
    kept.assign(work.begin(),work.begin()+std::min<std::size_t>(k,offset));
-  }scores[job]=std::move(kept);
+  }scores[job]=std::move(kept);stage[job]=Stage::Selected;
  }
- void release(unsigned job){fetched[job].clear();}
- bool drained()const{for(auto&p:fetched)if(!p.empty())return false;return true;}
+ void release(unsigned job){require(job,Stage::Selected);fetched[job].clear();stage[job]=Stage::Released;}
+ bool drained()const{for(auto s:stage)if(s!=Stage::Released)return false;for(auto&p:fetched)if(!p.empty())return false;return true;}
 };

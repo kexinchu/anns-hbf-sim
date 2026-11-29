@@ -340,3 +340,8 @@ if(BUILD_TESTING)
  add_test(NAME haven_online_payload COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_online_payload.py $<TARGET_FILE:haven_online_probe> ${CMAKE_CURRENT_BINARY_DIR}/haven-online-payload)
  set_tests_properties(haven_online_payload PROPERTIES TIMEOUT 1800)
 endif()
+
+add_executable(haven_payload_contract src/haven_payload_contract.cpp)
+if(BUILD_TESTING)
+ add_test(NAME haven_payload_contract COMMAND haven_payload_contract)
+endif()
