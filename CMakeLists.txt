@@ -430,3 +430,7 @@ endif()
 if(BUILD_TESTING)
  add_test(NAME haven_power_envelope_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_power_envelope_contract.py)
 endif()
+
+if(BUILD_TESTING)
+ add_test(NAME haven_stage_link_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/haven_stage_link_contract.py $<TARGET_FILE:haven_online_probe> ${CMAKE_CURRENT_BINARY_DIR}/haven-stage-link)
+endif()

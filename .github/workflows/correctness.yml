@@ -25,6 +25,7 @@ jobs:
       - run: cd calibration/cache-reset-v1 && sha256sum -c SHA256SUMS
       - run: cd calibration/input-contract-v1 && sha256sum -c SHA256SUMS
       - run: cd calibration/probe-field-check-v1 && sha256sum -c SHA256SUMS
+      - run: cd calibration/haven-stage-link-v1 && sha256sum -c SHA256SUMS
       - run: python3 tests/fcfs_mutations.py build build/fcfs-mutants
       - run: python3 tests/cache_lease_mutations.py build build/cache-lease-mutants
       - run: python3 tests/cache_egress_mutations.py build build/cache-egress-mutants
@@ -35,6 +36,7 @@ jobs:
       - run: python3 tests/haven_page_pump_mutation.py build build/haven-page-pump-mutant
       - run: python3 tests/haven_admission_mutations.py build build/haven-admission-mutants
       - run: python3 tests/haven_media_deadline_mutation.py build build/haven-media-deadline-mutants
+      - run: python3 tests/haven_stage_link_mutations.py build build/haven-stage-link-mutants
       - run: python3 tests/haven_diagnostic_contract.py build/haven_online_probe build/haven-diagnostic
       - run: python3 tests/mechanism_mutations.py build build/mechanism-mutants
       - run: python3 tests/device_index_mutations.py build build/device-index-mutants
