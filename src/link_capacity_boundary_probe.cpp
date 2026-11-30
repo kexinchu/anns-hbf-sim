@@ -2,9 +2,14 @@
 #include "hbf_eventlab/runtime/simulation_runner.hpp"
 #include "hbf_eventlab/policies/round_robin_interleaver.hpp"
 #include <iostream>
+#include "strict_decimal.hpp"
 using namespace hbf_eventlab;
-int main(){try{
+int main(int argc,char**argv){try{
+ if(argc!=1&&argc!=2)throw std::invalid_argument("expected optional case index 0..11");
+ const int selected=argc==2?static_cast<int>(strict_decimal(argv[1],11)):-1;
+ int case_index=0;
  for(bool v3:{false,true})for(unsigned fixed:{10000u,100000u})for(int offset:{-1,0,1}){
+ if(selected>=0&&case_index++!=selected)continue;
  const unsigned serial=v3?681:852;
  const unsigned threshold=(serial+fixed+serial-1)/serial;
  const unsigned slots=threshold+offset;

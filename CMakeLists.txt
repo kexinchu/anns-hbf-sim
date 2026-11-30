@@ -512,6 +512,8 @@ add_executable(link_capacity_boundary_probe src/link_capacity_boundary_probe.cpp
 target_link_libraries(link_capacity_boundary_probe PRIVATE HBFEventLab::core)
 if(BUILD_TESTING)
  add_test(NAME link_capacity_boundary_contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/link_capacity_boundary_contract.py $<TARGET_FILE:link_capacity_boundary_probe> ${CMAKE_CURRENT_BINARY_DIR}/link-capacity-boundary)
+ # Twelve independent fixtures, 90 host seconds each; no simulated deadline change.
+ set_tests_properties(link_capacity_boundary_contract PROPERTIES TIMEOUT 1140)
 endif()
 
 add_executable(bank_idle_contract src/bank_idle_contract.cpp)

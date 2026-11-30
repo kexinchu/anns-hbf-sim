@@ -1,13 +1,27 @@
 """Freeze a priori capacity threshold, then test both sides on actual device path."""
-import copy,json,pathlib,subprocess,sys
+import copy,json,pathlib,subprocess,sys,time
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
 from link_backpressure_reference import check
 out=pathlib.Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
-r=subprocess.run([sys.argv[1]],capture_output=True,text=True,timeout=90)
-(out/'trace.jsonl').write_text(r.stdout);(out/'stderr.txt').write_text(r.stderr)
-assert r.returncode==0,r.stderr
+statuses=[]
+# Each fixture constructs fresh drivers/queues. Isolate its HOST execution budget;
+# never change simulated time, offered load, or the independent acceptance rule.
+with (out/'trace.jsonl').open('w') as combined,(out/'stderr.txt').open('w') as errors:
+ for case_id in range(12):
+  started=time.monotonic()
+  with (out/f'case-{case_id}.jsonl').open('w') as stdout,(out/f'case-{case_id}.stderr').open('w') as stderr:
+   try:
+    r=subprocess.run([sys.argv[1],str(case_id)],stdout=stdout,stderr=stderr,timeout=90)
+    status={'case':case_id,'returncode':r.returncode,'timed_out':False}
+   except subprocess.TimeoutExpired:
+    status={'case':case_id,'returncode':None,'timed_out':True}
+  status['host_seconds']=time.monotonic()-started;statuses.append(status)
+  (out/'execution.json').write_text(json.dumps(statuses,indent=2)+'\n')
+  combined.write((out/f'case-{case_id}.jsonl').read_text());combined.flush()
+  errors.write((out/f'case-{case_id}.stderr').read_text());errors.flush()
+  assert not status['timed_out'] and status['returncode']==0,status
 cases=[];current=None
-for line in r.stdout.splitlines():
+for line in (out/'trace.jsonl').read_text().splitlines():
  x=json.loads(line)
  if x['kind']=='case':
   assert current is None;current=[x,[]]

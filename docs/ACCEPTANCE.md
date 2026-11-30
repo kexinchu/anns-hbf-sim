@@ -1,6 +1,13 @@
 # Acceptance gates
 
 `performance_ready = false` until all applicable gates are reviewed with evidence.
+
+Current normal-read scope and unresolved resource boundaries are frozen in
+[NORMAL_READ_FREEZE_ZH.md](NORMAL_READ_FREEZE_ZH.md). This is an architectural
+contract, not an implemented or calibrated HAVEN profile. Fault coverage is not
+being expanded. The 91ba633 CI capacity-test timeout is addressed by per-fixture
+host execution budgets; see `calibration/ci-capacity-budget-v1/` for byte-identical
+traces and local validation. Remote CI success must be checked separately.
 Passing software tests does not change this flag automatically.
 
 | Gate | Current scope | Remaining evidence |
