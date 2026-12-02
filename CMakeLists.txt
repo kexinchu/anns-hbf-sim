@@ -544,3 +544,14 @@ if(BUILD_TESTING)
  add_test(NAME hbm_refresh_scope_mutation COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/hbm_refresh_scope_mutation.py ${CMAKE_CURRENT_BINARY_DIR}/hbm-refresh-scope-mutant)
  set_tests_properties(hbm_refresh_scope_mutation PROPERTIES TIMEOUT 240)
 endif()
+
+# Small page-candidate semantics fixture; no performance qualification.
+add_executable(page_candidate_bridge page-candidate-small/eventlab_bridge.cpp)
+target_link_libraries(page_candidate_bridge PRIVATE HBFEventLab::core)
+if(BUILD_TESTING)
+  add_test(NAME page_candidate_small COMMAND ${Python3_EXECUTABLE}
+    ${CMAKE_CURRENT_SOURCE_DIR}/page-candidate-small/suite.py
+    --bridge $<TARGET_FILE:page_candidate_bridge>
+    --out ${CMAKE_CURRENT_SOURCE_DIR}/page-candidate-small/evidence)
+  set_tests_properties(page_candidate_small PROPERTIES TIMEOUT 1200)
+endif()
