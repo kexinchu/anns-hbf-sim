@@ -1,0 +1,10 @@
+from pathlib import Path
+p=Path(__file__).resolve().parent;s=(p.parent/'engine.cpp').read_text().replace('#include <cmath>','#include <cmath>\n#include <unordered_map>')
+s=s.replace('extern "C" void search(', 'extern "C" void profile(')
+s=s.replace('std::unordered_set<U> seen,expanded,loaded;','std::unordered_map<U,U> extra_step; U step=0; uint64_t ea=0,ee=0,lag=0,ef=0,el=0;\n  std::unordered_set<U> seen,expanded,loaded;')
+s=s.replace('Pair p{-ip,v};++scored;extras+=isextra;','Pair p{-ip,v};++scored;extras+=isextra;if(isextra)extra_step[v]=step;')
+s=s.replace('if(best.size()<L||p<best.top()){best.push(p);','if(best.size()<L||p<best.top()){ea+=isextra;best.push(p);')
+s=s.replace('while(!frontier.empty()){\n   std::vector<U> parents;','while(!frontier.empty()){\n   ++step;\n   std::vector<U> parents;')
+s=s.replace('parents.push_back(p.second);','parents.push_back(p.second);if(extra_step.count(p.second)){++ee;lag+=step-extra_step[p.second];}')
+s=s.replace('double* s=stats+uint64_t(qi)*6;','for(auto z:sorted)el+=extra_step.count(z.second);for(U k=0;k<std::min(U(10),U(sorted.size()));k++)ef+=extra_step.count(sorted[k].second);\n  double* s=stats+uint64_t(qi)*11;s[6]=ea;s[7]=ee;s[8]=lag;s[9]=ef;s[10]=el;')
+(p/'engine_profile.cpp').write_text(s)

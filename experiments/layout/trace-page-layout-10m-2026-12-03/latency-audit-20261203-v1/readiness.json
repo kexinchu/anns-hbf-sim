@@ -1,0 +1,57 @@
+{
+  "schema": "trace-layout-latency-readiness-v1",
+  "phase": "capability audit only",
+  "variants": {
+    "A": "graph_bnp; page-mate scoring off",
+    "B": "graph_bnp; page-mate scoring on",
+    "C": "train_paths; page-mate scoring on"
+  },
+  "ready_for_10M_ABC_latency": false,
+  "hardware_accepted": false,
+  "conditional_model_ready": false,
+  "HBF_event_backend_present": true,
+  "GPU_address_model_present": true,
+  "unified_target_workload_bridge_present": false,
+  "source_sha256": {
+    "src/graph_page_server.cpp": "4d32d8288c19b39e3a606d34f5d824f5f31bde10538b88f896c2793d6fc92e4c",
+    "page-candidate-small/eventlab_bridge.cpp": "0230cffc1d45f47ac3a98a7c0b084ff196c9e3014c14756874e64ca4c0202a61",
+    "page-candidate-small/runner.py": "7eb7e4457af6572822f3262fe666042216a840a09c52a4be158238d440900e4c",
+    "gpu/anns_live.py": "8a469ea711bc0bf37e5531f41f1a9b85c0bae078a22bb9128e12a028d58c7508",
+    "gpu/anns_costs.py": "7e6e88efc0c53d9b032811e456e868ed55e80fe3584f523cd21f86c0421601ac",
+    "gpu/payload_model.py": "b9b56ee87529a8aa7bc34235e02e092a2dbd27619a47cc6f9da27988738bb56e",
+    "calibration/live-v1/protocol.json": "1bfb45adde8b6f30b574a8964e1f4849a875dd171626a363e637bdafb69d7824",
+    "gpu/evidence/live-v1-20261203/status.json": "d27da8087071daa3cf6919cac4c72c70a0aff2d50f867654a65a1746c8eb62d1"
+  },
+  "local_remote_sha_match": [
+    "gpu/anns_live.py",
+    "src/graph_page_server.cpp"
+  ],
+  "checks": [
+    {
+      "command": [
+        "/Users/kexin.chu/miniconda3/bin/python",
+        "/Users/kexin.chu/Github/paper-manager/Ongoing-Idea/anns-hbf-sim/tests/anns_live_contract.py"
+      ],
+      "exit_code": 0,
+      "output": "{\"issue_oracles\": 200, \"cache_oracles\": 200, \"cross_CTA_eviction_changes_query_time\": true, \"shared_L2_merge_and_SM_isolation\": true, \"negatives\": 7, \"hardware_accepted\": false}"
+    },
+    {
+      "command": [
+        "/Users/kexin.chu/miniconda3/bin/python",
+        "/Users/kexin.chu/Github/paper-manager/Ongoing-Idea/anns-hbf-sim/tests/unified_trace_contract.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS max-plus oracle and five timing mutations"
+    }
+  ],
+  "blockers": [
+    "10M adapter does not emit page/score/decision dependency events",
+    "GPU adapter fixes N1M D128 degree32 and uses other-kernel cost tables; target is N10M D200 degree64 IP",
+    "graph_page_server page cap262144 vs3333334 required, frames<=8",
+    "FETCH/CONSUME drains each batch; does not pipeline HBF read and GPU compute across batches",
+    "small asynchronous bridge is <=64pages, fixed synthetic scoring, different ABC semantics",
+    "GPU timing independent reload and multiCTA gates remain failed; physical request capacity and shared L2 throughput unknown",
+    "full HBM metadata, resident search state, frames/cache and concurrent-query budgets not integrated for target"
+  ],
+  "numeric_latency_results_generated": false
+}
