@@ -1,0 +1,52 @@
+{
+  "overall_accepted": false,
+  "groups": [
+    {
+      "beam": 16,
+      "median_error": 0.04030410575970167,
+      "p95_error": 0.054184120206842684,
+      "numerical_gate_pass": true,
+      "payload_median_error": 0.05796082826161487
+    },
+    {
+      "beam": 32,
+      "median_error": 0.020801943090396968,
+      "p95_error": 0.03290513989881373,
+      "numerical_gate_pass": true,
+      "payload_median_error": 0.058673754488151174
+    },
+    {
+      "beam": 64,
+      "median_error": 0.025068336528780443,
+      "p95_error": 0.03294253132875346,
+      "numerical_gate_pass": true,
+      "payload_median_error": 0.05464652486506884
+    },
+    {
+      "beam": 128,
+      "median_error": 0.018838045158477937,
+      "p95_error": 0.022588650213155856,
+      "numerical_gate_pass": true,
+      "payload_median_error": 0.057007089576785734
+    },
+    {
+      "beam": 256,
+      "median_error": 0.012095554181722614,
+      "p95_error": 0.0303687323968293,
+      "numerical_gate_pass": true,
+      "payload_median_error": 0.039588932281174535
+    }
+  ],
+  "model_sha256": "b3c9b4d4a7c5e4d2c89cc80883ac3eed29cc59eb1009b25e9d111b90dbdba376",
+  "micro_validation_median_error": 0.12350190945175285,
+  "blockers": [
+    "cache treatments do not prove L1/L2/DRAM hits without counters",
+    "32B sectors; fully associative LRU; 28KiB L1 hypothesis; queried L2 capacity",
+    "four outstanding warp loads; one dependent instruction per warp; fixed issue spacing from nominal clock",
+    "payload-only cache trace excludes visited/query/control interference",
+    "same-query three warmup payload replays; SM placement unknown",
+    "effective load service is micro load/store slope minus store-only slope, not isolated raw DRAM latency"
+  ],
+  "simulator_wall_seconds": 212.74311810266227,
+  "wall_is_hardware_latency": false
+}

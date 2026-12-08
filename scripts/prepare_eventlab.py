@@ -67,3 +67,8 @@ if len(sys.argv)<5 or sys.argv[4] != 'OFF':
               str(pathlib.Path(__file__).parent/'device_index_overlay.py'),'exec'))
 exec(compile((pathlib.Path(__file__).parent/'link_v3_overlay.py').read_text(),
              str(pathlib.Path(__file__).parent/'link_v3_overlay.py'),'exec'))
+exec(compile((pathlib.Path(__file__).parent/'page_profile_overlay.py').read_text(),
+             str(pathlib.Path(__file__).parent/'page_profile_overlay.py'),'exec'))
+if len(sys.argv)>5 and sys.argv[5]!='OFF' and sys.argv[4]!='OFF':
+ exec(compile((pathlib.Path(__file__).parent/'page_read_index_overlay.py').read_text(),
+              str(pathlib.Path(__file__).parent/'page_read_index_overlay.py'),'exec'))

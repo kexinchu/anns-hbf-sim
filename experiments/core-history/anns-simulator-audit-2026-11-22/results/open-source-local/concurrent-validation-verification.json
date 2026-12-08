@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "scope": "CPU_FUNCTIONAL_AND_CAUSAL_ONLY",
+  "performance_ready": false,
+  "checks": [
+    {
+      "case": "default",
+      "events": 2159,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "case": "one_slot",
+      "events": 2159,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "case": "slow_media",
+      "events": 2159,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "case": "slow_consumer",
+      "events": 2159,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "case": "late_producer",
+      "events": 2159,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "mutation": "early_consume",
+      "rejected": true,
+      "error": "FAIL backend cannot make progress: consume before HBM visibility"
+    },
+    {
+      "mutation": "corrupt_payload",
+      "rejected": true,
+      "error": "FAIL payload mismatch"
+    },
+    {
+      "mutation": "wrong_address",
+      "rejected": true,
+      "error": "FAIL payload mismatch"
+    }
+  ],
+  "deterministic_replay": true,
+  "trace_mutations_rejected": 4,
+  "comparisons": {
+    "default": {
+      "completion_ps": 8804375,
+      "relative_to_default": 1.0
+    },
+    "one_slot": {
+      "completion_ps": 10844375,
+      "relative_to_default": 1.231702988571023
+    },
+    "slow_media": {
+      "completion_ps": 15647500,
+      "relative_to_default": 1.7772414282671967
+    },
+    "slow_consumer": {
+      "completion_ps": 16838750,
+      "relative_to_default": 1.9125434798040746
+    },
+    "late_producer": {
+      "completion_ps": 10212500,
+      "relative_to_default": 1.159934691559594
+    }
+  },
+  "binary_sha256": "4371dcff30eecae46aa63794ccad4c589478b60fbca7554284bdb4a0f16c68b8"
+}

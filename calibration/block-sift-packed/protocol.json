@@ -1,0 +1,36 @@
+{
+  "schema": "block-sift-packed",
+  "query_ids": "floor(arange(128)*10000/128)",
+  "development": "first32",
+  "validation": "remaining96",
+  "beams": [
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "variants": [
+    "natural-node",
+    "reordered-node",
+    "natural-fullblock",
+    "reordered-fullblock"
+  ],
+  "layout": "6 complete nodes per 4KiB page: 512B FP32 vector plus 128B adjacency, 256B padding",
+  "graph_edges": "unchanged original logical IDs; exact per-row equality required",
+  "block_expansion": "all unexpanded nodes in packed page",
+  "round": "one full adjacency-row expansion",
+  "max_rounds": 4096,
+  "cache": "cold per query, unified fully associative LRU 8 pages, vector and adjacency distinct namespaces",
+  "targets": [
+    0.9,
+    0.95,
+    0.99
+  ],
+  "selection": "on development choose feasible beam minimizing rounds; tie beam; evaluate heldout without reselection",
+  "recall_matching": "report both heldout recalls; only call matched if both meet target and absolute gap<=0.005; no interpolation",
+  "timing": false,
+  "hardware_claim": false,
+  "layout_uses_queries": false,
+  "note": "separate format ablation, launched after partial adjacency-only results; never pooled with v2"
+}

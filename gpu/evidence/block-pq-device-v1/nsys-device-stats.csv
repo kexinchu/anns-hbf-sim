@@ -1,0 +1,23 @@
+Generating SQLite file block-pq-device-v1/nsys-device.sqlite from block-pq-device-v1/nsys-device.nsys-rep
+Processing [block-pq-device-v1/nsys-device.sqlite] with [/opt/nvidia/nsight-systems/2023.4.4/host-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+75.0,25842951,490,52740.7,53137.5,935,86435,18422.3,cudaStreamSynchronize
+14.5,4995270,971,5144.5,4622.0,3987,16366,1094.7,cudaMemcpyAsync
+9.0,3105403,494,6286.2,5383.0,4168,44098,2185.3,cuLaunchKernel
+1.3,447094,971,460.4,408.0,311,1623,118.2,cudaStreamIsCapturing_v10000
+0.1,45893,6,7648.8,6140.0,3890,16404,4672.2,cudaMemsetAsync
+0.0,5531,2,2765.5,2765.5,2281,3250,685.2,cudaDeviceSynchronize
+0.0,4864,1,4864.0,4864.0,4864,4864,0.0,cuProfilerStart
+
+Processing [block-pq-device-v1/nsys-device.sqlite] with [/opt/nvidia/nsight-systems/2023.4.4/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+99.8,29618750,486,60943.9,61184.0,21535,89216,15705.3,step
+0.1,36834,6,6139.0,6688.0,1153,10817,4224.8,cupy_fill
+0.0,10944,2,5472.0,5472.0,5472,5472,0.0,init
+
+Processing [block-pq-device-v1/nsys-device.sqlite] with [/opt/nvidia/nsight-systems/2023.4.4/host-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+Time (%),Total Time (ns),Count,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Operation
+58.9,475988,490,971.4,960.0,927,1312,53.3,[CUDA memcpy Device-to-Host]
+38.8,313789,481,652.4,640.0,480,2752,135.7,[CUDA memcpy Host-to-Device]
+2.3,18752,6,3125.3,2224.0,448,6721,2869.9,[CUDA memset]
+

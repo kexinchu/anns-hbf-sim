@@ -1,0 +1,27 @@
+Generating SQLite file block-pq-device-v1/nsys-old.sqlite from block-pq-device-v1/nsys-old.nsys-rep
+Processing [block-pq-device-v1/nsys-old.sqlite] with [/opt/nvidia/nsight-systems/2023.4.4/host-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+41.1,39492440,3074,12847.2,12162.5,6818,68235,4652.7,cudaMemcpyAsync
+22.8,21917335,1407,15577.4,13708.0,9277,78052,5398.8,cuLaunchKernel
+9.5,9136722,1892,4829.1,4516.0,3539,17391,1082.4,cudaEventRecord
+6.2,5982872,3289,1819.1,1455.0,835,30928,1192.4,cudaEventQuery
+6.2,5916393,469,12614.9,12186.0,10663,41818,2485.8,cudaLaunchKernel
+4.5,4347181,1892,2297.7,1912.0,1291,22224,1026.2,cudaEventCreateWithFlags
+3.5,3317327,1892,1753.3,1554.0,657,14824,847.4,cudaEventDestroy
+3.2,3063352,3074,996.5,907.0,506,6494,365.6,cudaStreamIsCapturing_v10000
+3.0,2930776,1182,2479.5,1886.5,1379,9047,932.0,cudaStreamSynchronize
+0.0,21829,2,10914.5,10914.5,10175,11654,1045.8,cudaDeviceSynchronize
+0.0,10069,1,10069.0,10069.0,10069,10069,0.0,cuProfilerStart
+
+Processing [block-pq-device-v1/nsys-old.sqlite] with [/opt/nvidia/nsight-systems/2023.4.4/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+29.4,848098,469,1808.3,1793.0,1791,1952,18.1,cupy_take
+24.2,697367,469,1486.9,1472.0,1471,1505,16.0,cupy_power__float32_float_float32
+24.0,691807,469,1475.1,1472.0,1440,1505,10.7,"void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::DeviceSegmentedReduceKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::policy_hub<float, int, cuda::std::__4::plus<void>>::Policy1000, float *, float *, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::transform_iterator<_arange, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::counting_iterator<int, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::use_default, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::use_default, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::use_default, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::compile_time_value<(int)1>>, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::use_default, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::use_default>, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::transform_iterator<_arange, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::counting_iterator<int, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::use_default, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::use_default, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::use_default, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::compile_time_value<(int)1>>, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::use_default, thrust::THRUST_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200_NS::use_default>, int, cuda::std::__4::plus<void>, float, float>(T2, T3, T4, T5, T7, T8)"
+22.4,646431,469,1378.3,1312.0,1279,1664,80.9,cupy_subtract__float32_float32_float32
+
+Processing [block-pq-device-v1/nsys-old.sqlite] with [/opt/nvidia/nsight-systems/2023.4.4/host-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+Time (%),Total Time (ns),Count,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Operation
+57.0,1261807,1182,1067.5,1056.0,576,1472,56.3,[CUDA memcpy Device-to-Host]
+43.0,953718,1892,504.1,480.0,416,703,58.3,[CUDA memcpy Host-to-Device]
+

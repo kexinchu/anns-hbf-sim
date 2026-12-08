@@ -1,0 +1,56 @@
+{
+  "overall_accepted": false,
+  "functional_causal_byte_checks": true,
+  "device_curve_numerical_gate_pass": false,
+  "groups": [
+    {
+      "beam": 16,
+      "validation_queries": 48,
+      "median_relative_error": 0.11333064055308478,
+      "p95_relative_error": 0.13128530796962312,
+      "numerical_gate_pass": false,
+      "memory_exposed_fraction": 0.0
+    },
+    {
+      "beam": 32,
+      "validation_queries": 48,
+      "median_relative_error": 0.12497543430985528,
+      "p95_relative_error": 0.14497670803112558,
+      "numerical_gate_pass": false,
+      "memory_exposed_fraction": 0.0
+    },
+    {
+      "beam": 64,
+      "validation_queries": 48,
+      "median_relative_error": 0.011144861849053205,
+      "p95_relative_error": 0.028511682478551115,
+      "numerical_gate_pass": true,
+      "memory_exposed_fraction": 0.0
+    },
+    {
+      "beam": 128,
+      "validation_queries": 48,
+      "median_relative_error": 0.006457531550598156,
+      "p95_relative_error": 0.020091911338422096,
+      "numerical_gate_pass": true,
+      "memory_exposed_fraction": 0.0
+    },
+    {
+      "beam": 256,
+      "validation_queries": 48,
+      "median_relative_error": 0.006963153034318024,
+      "p95_relative_error": 0.03247348656306227,
+      "numerical_gate_pass": true,
+      "memory_exposed_fraction": 0.0
+    }
+  ],
+  "blockers": [
+    "HBM model is not the A6000 GDDR6 memory system",
+    "CPU graph control and metadata/result transfers are absent from C",
+    "GPU fitted envelope already includes GDDR6 memory and event overhead; max overlap can mask memory model error",
+    "logical row accesses do not reconstruct warp issue/dependency or GPU cache behavior"
+  ],
+  "model_sha256": "ee31f9b2c8dd1f3b0f6485c781250e8c8f68140ea6fe5d7e277c342dbc6f9e1a",
+  "simulator_wall_seconds": 27.318926690146327,
+  "wall_is_hardware_latency": false
+}

@@ -1,0 +1,56 @@
+{
+  "overall_accepted": false,
+  "groups": [
+    {
+      "beam": 16,
+      "median_error": 0.3792021929672935,
+      "p95_error": 0.3924002530370225,
+      "numerical_gate_pass": false,
+      "memory_fraction": 0.13938625901178187,
+      "plain_median_error": 0.352186883332272
+    },
+    {
+      "beam": 32,
+      "median_error": 0.39057387701481827,
+      "p95_error": 0.40324070900297865,
+      "numerical_gate_pass": false,
+      "memory_fraction": 0.13934252676120357,
+      "plain_median_error": 0.3642166875961257
+    },
+    {
+      "beam": 64,
+      "median_error": 0.36756527176944737,
+      "p95_error": 0.3773622256296812,
+      "numerical_gate_pass": false,
+      "memory_fraction": 0.12932173985149525,
+      "plain_median_error": 0.3348723443660787
+    },
+    {
+      "beam": 128,
+      "median_error": 0.35175822909158927,
+      "p95_error": 0.37091511270182287,
+      "numerical_gate_pass": false,
+      "memory_fraction": 0.12013578916669775,
+      "plain_median_error": 0.3048779961296676
+    },
+    {
+      "beam": 256,
+      "median_error": 0.2924035126091804,
+      "p95_error": 0.32806970180833983,
+      "numerical_gate_pass": false,
+      "memory_fraction": 0.0921840205122499,
+      "plain_median_error": 0.2178773804258205
+    }
+  ],
+  "model_sha256": "f0615725051aa225a46ac692f0ae19c62959162518c226442b77f40584878092",
+  "nonmasked_memory_checks_pass": true,
+  "simulator_wall_seconds": 26.722124884836376,
+  "wall_is_hardware_latency": false,
+  "blockers": [
+    "OnlineHbm is not calibrated to A6000 GDDR6; no real HBM evidence",
+    "CTA phase barriers define serial B2 implementation, not native CAGRA overlap",
+    "nonpayload phases include shared-memory and flags/query GDDR6 access; only graph/vector payload belongs to memory model",
+    "instrumented globaltimer and stage barriers overhead; device timing diagnostic is not CPU-visible E2E",
+    "logical rows omit caches, warp issue and memory-level parallelism"
+  ]
+}

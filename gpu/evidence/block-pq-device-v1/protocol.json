@@ -1,0 +1,12 @@
+{
+ "schema":"block-pq-device-v1", "frozen_before_measurement":true,
+ "source_protocol":"block-pq-v1", "beam":256, "k":[0,1],
+ "queries":"(arange(128)*10000//128)[32:]", "repeats":3,"interleave_seed":481,
+ "recall_gate":"both >=0.99 and absolute difference <=0.005; no holdout reselection",
+ "differential":"all per-query answers and counters; complete frontier/pool/ADC trace on first 8 heldout queries plus synthetic ties, permutations, duplicates and partial pages",
+ "placement":"graph and vectors in host backing pages; exactly eight 4096B GPU frames; resident PQ, mapping, candidate and visited state",
+ "timing":"synchronized query E2E; separate instrumented GPU step CUDA events and exclusive host-call wall intervals, overlapping categories not summed",
+ "cache":"cold eight-frame software LRU per query; GPU physical cache state not asserted cold",
+ "domain":"SIFT integer coordinates in [0,255], degree32, dim128, beam10..256",
+ "claim_boundary":"software controller comparison on A6000 GDDR6, not calibrated HBM/HBF timing; no EventLab wall time used as hardware time"
+}
