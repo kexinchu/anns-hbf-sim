@@ -1,0 +1,85 @@
+{
+  "metadata": [
+    {
+      "type": "metadata",
+      "compile_cupti_api": 22,
+      "runtime_cupti_api": 22,
+      "kernel_layout": "CUpti_ActivityKernel9",
+      "memcpy_layout": "CUpti_ActivityMemcpy5",
+      "scope": "CUPTI activity timestamps/launch metadata only; no performance counters, DRAM traffic or achieved utilization"
+    }
+  ],
+  "summary": {
+    "type": "summary",
+    "kernel_records": 1,
+    "memcpy_records": 1,
+    "dropped_records": 0,
+    "invalid_timestamps": 0,
+    "errors": 0,
+    "complete": true
+  },
+  "kernels": {
+    "count": 1,
+    "duration_sum_ns": 1376,
+    "active_union_ns": 1376
+  },
+  "first_to_last_kernel_envelope_ns": 1376,
+  "within_envelope_no_kernel_active_ns": 0,
+  "by_name": {
+    "cupy_multiply__float32_float_float32": {
+      "count": 1,
+      "duration_sum_ns": 1376,
+      "active_union_ns": 1376,
+      "grid_block_register_variants": [
+        [
+          [
+            8,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          18
+        ]
+      ]
+    }
+  },
+  "heuristic_categories": {
+    "route_group_setup_or_unclassified": {
+      "count": 1,
+      "duration_sum_ns": 1376,
+      "active_union_ns": 1376
+    }
+  },
+  "memcpy_records": [
+    {
+      "type": "memcpy",
+      "bytes": 4096,
+      "copy_kind": 2,
+      "source_kind": 3,
+      "destination_kind": 1,
+      "start_ns": 1795141167727918688,
+      "end_ns": 1795141167727920096,
+      "device": 0,
+      "context": 1,
+      "stream": 7,
+      "correlation": 2
+    }
+  ],
+  "host_markers": [
+    {
+      "type": "host_marker",
+      "label": "smoke_begin",
+      "timestamp_ns": 1795141167722044671
+    },
+    {
+      "type": "host_marker",
+      "label": "smoke_end",
+      "timestamp_ns": 1795141167727953168
+    }
+  ],
+  "scope": "Actual CUPTI kernel activities, instrumentation overhead applies. Sums can overlap; union separately reported. Name categories are heuristic, not Tensor Core/FMA instruction counters. No DRAM/SM utilization counters and no CPU API trace."
+}

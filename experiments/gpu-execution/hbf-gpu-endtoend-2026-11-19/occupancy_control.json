@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "wall_ms": 104.803101,
+      "stages_ms": {
+        "input_transfer": 0.2608959972858429,
+        "coarse_route": 0.7629759907722473,
+        "gpu_group_prepare": 1.7473920583724976,
+        "gemm_local_top10": 91.87020874023438,
+        "global_merge": 10.059776306152344,
+        "result_transfer": 0.08204799890518188
+      },
+      "useful_flops": 475681488800,
+      "padded_flops": 766405836800,
+      "score_bytes": 7664058368,
+      "live_pool_bytes": 17564173824,
+      "device_free_bytes": 32636862464,
+      "grouping": "GPU atomics and prefix sums; scalar/bucket counts copied for launch/allocation, charged",
+      "scope": "CPU queries to CPU top10 IDs, GPU-resident index",
+      "method": "cublas",
+      "repeat": 0
+    },
+    {
+      "wall_ms": 138.798616,
+      "stages_ms": {
+        "input_transfer": 0.24774399399757385,
+        "coarse_route": 0.7895680069923401,
+        "gpu_group_prepare": 0.468639999628067,
+        "gemm_local_top10": 127.26863861083984,
+        "global_merge": 9.969663619995117,
+        "result_transfer": 0.03916800022125244
+      },
+      "useful_flops": 475681488800,
+      "padded_flops": 554550886400,
+      "score_bytes": 0,
+      "live_pool_bytes": 9291611136,
+      "device_free_bytes": 32636862464,
+      "grouping": "GPU atomics and prefix sums; scalar/bucket counts copied for launch/allocation, charged",
+      "scope": "CPU queries to CPU top10 IDs, GPU-resident index",
+      "method": "fused32",
+      "repeat": 0
+    },
+    {
+      "wall_ms": 138.198171,
+      "stages_ms": {
+        "input_transfer": 0.22681599855422974,
+        "coarse_route": 0.746399998664856,
+        "gpu_group_prepare": 0.443807989358902,
+        "gemm_local_top10": 126.74972534179688,
+        "global_merge": 9.971967697143555,
+        "result_transfer": 0.04444799944758415
+      },
+      "useful_flops": 475681488800,
+      "padded_flops": 554550886400,
+      "score_bytes": 0,
+      "live_pool_bytes": 9291611136,
+      "device_free_bytes": 32636862464,
+      "grouping": "GPU atomics and prefix sums; scalar/bucket counts copied for launch/allocation, charged",
+      "scope": "CPU queries to CPU top10 IDs, GPU-resident index",
+      "method": "fused32",
+      "repeat": 1
+    },
+    {
+      "wall_ms": 104.627359,
+      "stages_ms": {
+        "input_transfer": 0.22809599339962006,
+        "coarse_route": 0.7592639923095703,
+        "gpu_group_prepare": 1.7811839580535889,
+        "gemm_local_top10": 91.60908508300781,
+        "global_merge": 10.063872337341309,
+        "result_transfer": 0.14921599626541138
+      },
+      "useful_flops": 475681488800,
+      "padded_flops": 766405836800,
+      "score_bytes": 7664058368,
+      "live_pool_bytes": 17564173824,
+      "device_free_bytes": 32636862464,
+      "grouping": "GPU atomics and prefix sums; scalar/bucket counts copied for launch/allocation, charged",
+      "scope": "CPU queries to CPU top10 IDs, GPU-resident index",
+      "method": "cublas",
+      "repeat": 1
+    },
+    {
+      "wall_ms": 105.409046,
+      "stages_ms": {
+        "input_transfer": 0.5714240074157715,
+        "coarse_route": 0.841759979724884,
+        "gpu_group_prepare": 1.8057600259780884,
+        "gemm_local_top10": 92.042236328125,
+        "global_merge": 10.059776306152344,
+        "result_transfer": 0.07276800274848938
+      },
+      "useful_flops": 475681488800,
+      "padded_flops": 766405836800,
+      "score_bytes": 7664058368,
+      "live_pool_bytes": 17564173824,
+      "device_free_bytes": 32636862464,
+      "grouping": "GPU atomics and prefix sums; scalar/bucket counts copied for launch/allocation, charged",
+      "scope": "CPU queries to CPU top10 IDs, GPU-resident index",
+      "method": "cublas",
+      "repeat": 2
+    },
+    {
+      "wall_ms": 137.936789,
+      "stages_ms": {
+        "input_transfer": 0.22700800001621246,
+        "coarse_route": 0.7611200213432312,
+        "gpu_group_prepare": 0.4678399860858917,
+        "gemm_local_top10": 126.42668914794922,
+        "global_merge": 9.970687866210938,
+        "result_transfer": 0.06844799965620041
+      },
+      "useful_flops": 475681488800,
+      "padded_flops": 554550886400,
+      "score_bytes": 0,
+      "live_pool_bytes": 9291611136,
+      "device_free_bytes": 32636862464,
+      "grouping": "GPU atomics and prefix sums; scalar/bucket counts copied for launch/allocation, charged",
+      "scope": "CPU queries to CPU top10 IDs, GPU-resident index",
+      "method": "fused32",
+      "repeat": 2
+    }
+  ],
+  "attributes": {
+    "max_threads_per_block": 256,
+    "shared_size_bytes": 26624,
+    "const_size_bytes": 0,
+    "local_size_bytes": 32,
+    "num_regs": 80,
+    "ptx_version": 86,
+    "binary_version": 86,
+    "cache_mode_ca": 0,
+    "max_dynamic_shared_size_bytes": 22528,
+    "preferred_shared_memory_carveout": 100
+  },
+  "scope": "B2048 FP32; launch_bounds min3blocks and shared carveout100; paired full query endpoint"
+}

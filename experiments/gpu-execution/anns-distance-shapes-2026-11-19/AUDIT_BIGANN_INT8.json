@@ -1,0 +1,711 @@
+{
+  "pass_status": true,
+  "cpu_only": true,
+  "audit_utc": "2026-11-20T02:43:14.883574+00:00",
+  "audit_script_sha256": "ac655327a064cd69192344cd3abd15ebb5925df2908de4c115431a7a68273913",
+  "reference_sha256": "3988dcfbb2802b854159a6e382a1c36ffbef3d1a2a97c72037a4bcc35e0efdbd",
+  "suites": [
+    {
+      "name": "int8-main-v1",
+      "results_sha256": "d2b56bdce2fecc2cd3d57b3b68f8598e94a045d2fb63967e1456d558627a3e70",
+      "sources": [
+        {
+          "file": "/dev/shm/kec23008-anns-distance-shapes-20261119/int8-main-v1/source/bigann_int8.py",
+          "sha256": "0d2e4259d5034295c79a24225ef691df84c5621fd2b106bd3caa2f15b26131d4",
+          "bound_to_result": true
+        },
+        {
+          "file": "/dev/shm/kec23008-anns-distance-shapes-20261119/int8-main-v1/source/bigann_int8_kernels.cu",
+          "sha256": "c0a632f1d1ce769100e40db4ec850162f632c84b09108270563705f1cdc8d6a9",
+          "bound_to_result": true
+        },
+        {
+          "file": "/dev/shm/kec23008-anns-distance-shapes-20261119/int8-main-v1/source/bigann_kernels.cu",
+          "sha256": "aefb44de4b5baab7667f9dc42651d7c939ab6a70435ee3575a86ab5c0d3a7499",
+          "bound_to_result": true
+        },
+        {
+          "file": "/dev/shm/kec23008-anns-distance-shapes-20261119/int8-main-v1/source/grouped_blas.py",
+          "sha256": "a2baf726fac63e27f328d55710bf6702e03bbd83df55aac908ad2e20cd0ab95d",
+          "bound_to_result": true
+        }
+      ],
+      "rows": [
+        {
+          "batch": 1,
+          "columns": 1,
+          "api_pair_multiplier": 1,
+          "archived_answer_file": "answers_b1_n1.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "host_u8_payload_to_returned_exact_top10_keys",
+          "timing_samples": 2688,
+          "mean_batch_ms": 0.5286215100446429,
+          "mean_per_query_us": 528.6215100446428,
+          "per_repeat_mean_batch_ms": [
+            0.6622783861607143,
+            0.4660567689732143,
+            0.457529375
+          ]
+        },
+        {
+          "batch": 1,
+          "columns": 4,
+          "api_pair_multiplier": 4,
+          "archived_answer_file": "answers_b1_n4.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "host_u8_payload_to_returned_exact_top10_keys",
+          "timing_samples": 2688,
+          "mean_batch_ms": 0.4196935863095238,
+          "mean_per_query_us": 419.6935863095238,
+          "per_repeat_mean_batch_ms": [
+            0.4201944508928572,
+            0.41913400892857144,
+            0.4197522991071429
+          ]
+        },
+        {
+          "batch": 8,
+          "columns": 1,
+          "api_pair_multiplier": 1,
+          "archived_answer_file": "answers_b8_n1.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "host_u8_payload_to_returned_exact_top10_keys",
+          "timing_samples": 336,
+          "mean_batch_ms": 2.7172793184523805,
+          "mean_per_query_us": 339.65991480654753,
+          "per_repeat_mean_batch_ms": [
+            2.7209888303571423,
+            2.719725205357143,
+            2.711123919642857
+          ]
+        },
+        {
+          "batch": 8,
+          "columns": 4,
+          "api_pair_multiplier": 4,
+          "archived_answer_file": "answers_b8_n4.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "host_u8_payload_to_returned_exact_top10_keys",
+          "timing_samples": 336,
+          "mean_batch_ms": 2.773581767857143,
+          "mean_per_query_us": 346.69772098214287,
+          "per_repeat_mean_batch_ms": [
+            2.7395089910714283,
+            2.823042535714286,
+            2.758193776785714
+          ]
+        },
+        {
+          "batch": 32,
+          "columns": 1,
+          "api_pair_multiplier": 1,
+          "archived_answer_file": "answers_b32_n1.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "host_u8_payload_to_returned_exact_top10_keys",
+          "timing_samples": 84,
+          "mean_batch_ms": 11.295247464285714,
+          "mean_per_query_us": 352.97648325892857,
+          "per_repeat_mean_batch_ms": [
+            11.591420892857144,
+            11.529723035714287,
+            10.764598464285715
+          ]
+        },
+        {
+          "batch": 32,
+          "columns": 4,
+          "api_pair_multiplier": 4,
+          "archived_answer_file": "answers_b32_n4.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "host_u8_payload_to_returned_exact_top10_keys",
+          "timing_samples": 84,
+          "mean_batch_ms": 11.793739166666667,
+          "mean_per_query_us": 368.5543489583333,
+          "per_repeat_mean_batch_ms": [
+            11.806701357142856,
+            11.779898892857144,
+            11.794617250000002
+          ]
+        },
+        {
+          "batch": 128,
+          "columns": 1,
+          "api_pair_multiplier": 1,
+          "archived_answer_file": "answers_b128_n1.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "host_u8_payload_to_returned_exact_top10_keys",
+          "timing_samples": 21,
+          "mean_batch_ms": 43.91051495238095,
+          "mean_per_query_us": 343.0508980654762,
+          "per_repeat_mean_batch_ms": [
+            43.910183714285715,
+            43.914333,
+            43.90702814285714
+          ]
+        },
+        {
+          "batch": 128,
+          "columns": 4,
+          "api_pair_multiplier": 4,
+          "archived_answer_file": "answers_b128_n4.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "host_u8_payload_to_returned_exact_top10_keys",
+          "timing_samples": 21,
+          "mean_batch_ms": 44.2142519047619,
+          "mean_per_query_us": 345.42384300595234,
+          "per_repeat_mean_batch_ms": [
+            44.22516257142856,
+            44.20551214285714,
+            44.212081000000005
+          ]
+        }
+      ],
+      "archived_answers_repeat": 0,
+      "remaining_repeats_evidence": "Completed hash-bound source executes np.array_equal against old REF for all batches/repetitions; output arrays archived only for repeat0.",
+      "fixed_graphs": [
+        {
+          "batch": 1,
+          "columns": 1,
+          "query_range": [
+            128,
+            129
+          ],
+          "replays": 5,
+          "api_padding": 1,
+          "full_graph_mean_ms": 0.04807040095329285,
+          "touched_full_graph_mean_ms": 0.053247999399900436,
+          "gemm_only_mean_ms": 0.01308799982070923
+        },
+        {
+          "batch": 1,
+          "columns": 4,
+          "query_range": [
+            128,
+            129
+          ],
+          "replays": 5,
+          "api_padding": 4,
+          "full_graph_mean_ms": 0.050137598812580106,
+          "touched_full_graph_mean_ms": 0.055910400301218036,
+          "gemm_only_mean_ms": 0.016473599895834922
+        },
+        {
+          "batch": 8,
+          "columns": 1,
+          "query_range": [
+            128,
+            136
+          ],
+          "replays": 5,
+          "api_padding": 1,
+          "full_graph_mean_ms": 0.2278911978006363,
+          "touched_full_graph_mean_ms": 0.2285567969083786,
+          "gemm_only_mean_ms": 0.08516479879617692
+        },
+        {
+          "batch": 8,
+          "columns": 4,
+          "query_range": [
+            128,
+            136
+          ],
+          "replays": 5,
+          "api_padding": 4,
+          "full_graph_mean_ms": 0.2483711987733841,
+          "touched_full_graph_mean_ms": 0.24924159944057464,
+          "gemm_only_mean_ms": 0.10969599932432175
+        },
+        {
+          "batch": 32,
+          "columns": 1,
+          "query_range": [
+            128,
+            160
+          ],
+          "replays": 5,
+          "api_padding": 1,
+          "full_graph_mean_ms": 0.8326592206954956,
+          "touched_full_graph_mean_ms": 0.8329216241836548,
+          "gemm_only_mean_ms": 0.3293183982372284
+        },
+        {
+          "batch": 32,
+          "columns": 4,
+          "query_range": [
+            128,
+            160
+          ],
+          "replays": 5,
+          "api_padding": 4,
+          "full_graph_mean_ms": 0.9084671974182129,
+          "touched_full_graph_mean_ms": 0.9089024066925049,
+          "gemm_only_mean_ms": 0.4235199987888336
+        },
+        {
+          "batch": 128,
+          "columns": 1,
+          "query_range": [
+            128,
+            256
+          ],
+          "replays": 5,
+          "api_padding": 1,
+          "full_graph_mean_ms": 3.2627776145935057,
+          "touched_full_graph_mean_ms": 3.263692855834961,
+          "gemm_only_mean_ms": 1.305779218673706
+        },
+        {
+          "batch": 128,
+          "columns": 4,
+          "query_range": [
+            128,
+            256
+          ],
+          "replays": 5,
+          "api_padding": 4,
+          "full_graph_mean_ms": 3.5835328578948973,
+          "touched_full_graph_mean_ms": 3.5854336738586428,
+          "gemm_only_mean_ms": 1.6923968076705933
+        }
+      ],
+      "full_cohort_cache_control": "Host wall; no explicit cache eviction"
+    },
+    {
+      "name": "int8-tracegraph-v1",
+      "results_sha256": "946ac65d1a34f6c02b53f3fbf603e03fe992e2ede430f9205ed74e1e2303d44c",
+      "sources": [
+        {
+          "file": "/dev/shm/kec23008-anns-distance-shapes-20261119/int8-tracegraph-v1/source/bigann_int8.py",
+          "sha256": "0d2e4259d5034295c79a24225ef691df84c5621fd2b106bd3caa2f15b26131d4",
+          "bound_to_result": true
+        },
+        {
+          "file": "/dev/shm/kec23008-anns-distance-shapes-20261119/int8-tracegraph-v1/source/bigann_int8_kernels.cu",
+          "sha256": "c0a632f1d1ce769100e40db4ec850162f632c84b09108270563705f1cdc8d6a9",
+          "bound_to_result": true
+        },
+        {
+          "file": "/dev/shm/kec23008-anns-distance-shapes-20261119/int8-tracegraph-v1/source/bigann_kernels.cu",
+          "sha256": "aefb44de4b5baab7667f9dc42651d7c939ab6a70435ee3575a86ab5c0d3a7499",
+          "bound_to_result": true
+        },
+        {
+          "file": "/dev/shm/kec23008-anns-distance-shapes-20261119/int8-tracegraph-v1/source/grouped_blas.py",
+          "sha256": "a2baf726fac63e27f328d55710bf6702e03bbd83df55aac908ad2e20cd0ab95d",
+          "bound_to_result": true
+        },
+        {
+          "file": "/dev/shm/kec23008-anns-distance-shapes-20261119/int8-tracegraph-v1/source/bigann_int8_tracegraph.py",
+          "sha256": "a752dc3b823717f8aca0d09c0598f7eddb7c4045d63e842cb80c4bc1d91344ab",
+          "bound_to_result": true
+        }
+      ],
+      "rows": [
+        {
+          "batch": 1,
+          "columns": 1,
+          "api_pair_multiplier": 1,
+          "archived_answer_file": "answers_b1_n1.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "resident_trace_gpu_graph_span",
+          "timing_samples": 2688,
+          "mean_batch_ms": 0.049723833795204495,
+          "mean_per_query_us": 49.72383379520449,
+          "per_repeat_mean_batch_ms": [
+            0.050037392581413896,
+            0.04976921474112065,
+            0.04936489406307893
+          ]
+        },
+        {
+          "batch": 1,
+          "columns": 4,
+          "api_pair_multiplier": 4,
+          "archived_answer_file": "answers_b1_n4.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "resident_trace_gpu_graph_span",
+          "timing_samples": 2688,
+          "mean_batch_ms": 0.05223739250296993,
+          "mean_per_query_us": 52.23739250296993,
+          "per_repeat_mean_batch_ms": [
+            0.05258767816953228,
+            0.052080642573335875,
+            0.05204385676604163
+          ]
+        },
+        {
+          "batch": 8,
+          "columns": 1,
+          "api_pair_multiplier": 1,
+          "archived_answer_file": "answers_b8_n1.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "resident_trace_gpu_graph_span",
+          "timing_samples": 336,
+          "mean_batch_ms": 0.22921914221452816,
+          "mean_per_query_us": 28.65239277681602,
+          "per_repeat_mean_batch_ms": [
+            0.22965142969042063,
+            0.22909714228340558,
+            0.22890885466975824
+          ]
+        },
+        {
+          "batch": 8,
+          "columns": 4,
+          "api_pair_multiplier": 4,
+          "archived_answer_file": "answers_b8_n4.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "resident_trace_gpu_graph_span",
+          "timing_samples": 336,
+          "mean_batch_ms": 0.24947504606097937,
+          "mean_per_query_us": 31.18438075762242,
+          "per_repeat_mean_batch_ms": [
+            0.24953571321176632,
+            0.24945256965500967,
+            0.2494368553161621
+          ]
+        },
+        {
+          "batch": 32,
+          "columns": 1,
+          "api_pair_multiplier": 1,
+          "archived_answer_file": "answers_b32_n1.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "resident_trace_gpu_graph_span",
+          "timing_samples": 84,
+          "mean_batch_ms": 0.8152487646965754,
+          "mean_per_query_us": 25.47652389676798,
+          "per_repeat_mean_batch_ms": [
+            0.8234788605145046,
+            0.8110948609454292,
+            0.8111725726297924
+          ]
+        },
+        {
+          "batch": 32,
+          "columns": 4,
+          "api_pair_multiplier": 4,
+          "archived_answer_file": "answers_b32_n4.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "resident_trace_gpu_graph_span",
+          "timing_samples": 84,
+          "mean_batch_ms": 0.8943641923722767,
+          "mean_per_query_us": 27.94888101163365,
+          "per_repeat_mean_batch_ms": [
+            0.9090582856110164,
+            0.8883268577711922,
+            0.8857074337346214
+          ]
+        },
+        {
+          "batch": 128,
+          "columns": 1,
+          "api_pair_multiplier": 1,
+          "archived_answer_file": "answers_b128_n1.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "resident_trace_gpu_graph_span",
+          "timing_samples": 21,
+          "mean_batch_ms": 3.1558643863314675,
+          "mean_per_query_us": 24.65519051821459,
+          "per_repeat_mean_batch_ms": [
+            3.193613733564104,
+            3.1371794087546214,
+            3.1368000166756764
+          ]
+        },
+        {
+          "batch": 128,
+          "columns": 4,
+          "api_pair_multiplier": 4,
+          "archived_answer_file": "answers_b128_n4.npy",
+          "archived_answer_sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "archived_answer_repeat": 0,
+          "archived_query_count": 896,
+          "archived_exact_equal": true,
+          "runtime_asserted_repeats": [
+            0,
+            1,
+            2
+          ],
+          "runtime_asserted_query_instances": 2688,
+          "timing_scope": "resident_trace_gpu_graph_span",
+          "timing_samples": 21,
+          "mean_batch_ms": 3.4519862788064137,
+          "mean_per_query_us": 26.968642803175108,
+          "per_repeat_mean_batch_ms": [
+            3.467876604625157,
+            3.444050277982439,
+            3.4440319538116455
+          ]
+        }
+      ],
+      "archived_answers_repeat": 0,
+      "remaining_repeats_evidence": "Completed hash-bound source executes np.array_equal against old REF for all batches/repetitions; output arrays archived only for repeat0.",
+      "fixed_graphs": [
+        {
+          "batch": 1,
+          "columns": 1,
+          "query_range": [
+            128,
+            129
+          ],
+          "replays": 5,
+          "api_padding": 1,
+          "full_graph_mean_ms": 0.047891201078891756,
+          "touched_full_graph_mean_ms": 0.053043199330568315,
+          "gemm_only_mean_ms": 0.01300479993224144
+        },
+        {
+          "batch": 1,
+          "columns": 4,
+          "query_range": [
+            128,
+            129
+          ],
+          "replays": 5,
+          "api_padding": 4,
+          "full_graph_mean_ms": 0.050380798429250716,
+          "touched_full_graph_mean_ms": 0.055910400301218036,
+          "gemm_only_mean_ms": 0.016326399892568587
+        },
+        {
+          "batch": 8,
+          "columns": 1,
+          "query_range": [
+            128,
+            136
+          ],
+          "replays": 5,
+          "api_padding": 1,
+          "full_graph_mean_ms": 0.22773759961128234,
+          "touched_full_graph_mean_ms": 0.22876159846782684,
+          "gemm_only_mean_ms": 0.0851967990398407
+        },
+        {
+          "batch": 8,
+          "columns": 4,
+          "query_range": [
+            128,
+            136
+          ],
+          "replays": 5,
+          "api_padding": 4,
+          "full_graph_mean_ms": 0.2482047975063324,
+          "touched_full_graph_mean_ms": 0.24944639801979065,
+          "gemm_only_mean_ms": 0.10986239910125732
+        },
+        {
+          "batch": 32,
+          "columns": 1,
+          "query_range": [
+            128,
+            160
+          ],
+          "replays": 5,
+          "api_padding": 1,
+          "full_graph_mean_ms": 0.8324544191360473,
+          "touched_full_graph_mean_ms": 0.8335360288619995,
+          "gemm_only_mean_ms": 0.3294976055622101
+        },
+        {
+          "batch": 32,
+          "columns": 4,
+          "query_range": [
+            128,
+            160
+          ],
+          "replays": 5,
+          "api_padding": 4,
+          "full_graph_mean_ms": 0.9133375883102417,
+          "touched_full_graph_mean_ms": 0.9134079813957214,
+          "gemm_only_mean_ms": 0.42621439695358276
+        },
+        {
+          "batch": 128,
+          "columns": 1,
+          "query_range": [
+            128,
+            256
+          ],
+          "replays": 5,
+          "api_padding": 1,
+          "full_graph_mean_ms": 3.262393617630005,
+          "touched_full_graph_mean_ms": 3.2641024589538574,
+          "gemm_only_mean_ms": 1.305939245223999
+        },
+        {
+          "batch": 128,
+          "columns": 4,
+          "query_range": [
+            128,
+            256
+          ],
+          "replays": 5,
+          "api_padding": 4,
+          "full_graph_mean_ms": 3.5839680671691894,
+          "touched_full_graph_mean_ms": 3.5856383800506593,
+          "gemm_only_mean_ms": 1.6924992084503174
+        }
+      ],
+      "full_cohort_cache_control": "No extra32MiB touch between stage and timed graph"
+    }
+  ],
+  "limitations": [
+    "Each suite independently archives8 rep0 arrays=7168 query outputs. Reps1/2 have completed source assertions and metadata, not archived output arrays. Across both suites16 arrays=14336 independently checked outputs; runtime assertions cover43008 query instances.",
+    "Full896 tracegraph has no extra32MiB touch. Root resident confirmation touches32MiB before each replay. They share query cohort and semantics but not cache perturbation; do not describe as strictly paired or cold-cache comparison. Fixed-first-batch INT8 rows separately include touched and untouched5-replay values.",
+    "Main ordinary wall starts before host pinned copies/H2D and stops after blocking cp.asnumpy returns; it includes conversion, GEMM, keys/top10 and GPU wait, excludes allocation/setup/reference validation. No timing CUDAevents in ordinary path.",
+    "Tracegraph external CUDAevent nodes are inside captured conversion+GEMM+keys+top10 graph. Each real batch is staged and synchronized before graph; D2H and validation occur after service_end. GPU graph scheduling span is not CUPTI kernel-active sum or host wall, and includes no storage/candidate generation/arrival batching.",
+    "Graph wrapper dynamically replaces exact strings in hash-bound base and records wrapper hash; preserved base+wrapper reproducibly specify executed source. No direct expanded-source hash was saved in original result.",
+    "N1 has1x API pairs; N4 has4x API pairs and4x score columns but only column0 is eligible. Candidate signed bytes stay1x. This is API-level arithmetic geometry, not hardware Tensor Core utilization or internal kernel tile occupancy.",
+    "cuBLAS success and integer semantics do not establish Tensor Core execution. Activity/profile evidence is reviewed separately; this audit does not upgrade execution-unit claims.",
+    "Fixed realR20000,D128 candidate consumption only; these results do not cover ANN candidate generation, SSD/HBF supply, group arrival delays or overall endpoint throughput."
+  ],
+  "precision_cpu_proof": {
+    "exhaustive_scalar_pairs": 65536,
+    "signed_range": [
+      -128,
+      127
+    ],
+    "max_norm": 2097152,
+    "max_abs_dot": 2097152,
+    "conservative_intermediate_abs_bound": 8388608,
+    "max_l2": 8323200,
+    "int32_safe": true,
+    "description": "Lossless signed shift preserves exact differences. CUDA conversion accumulates signed squared norms and computes INT32 GEMM dot; column0 only reconstructs key. Dummy columns are zero in shifted space, cannot enter top10. No quantization/TF32."
+  }
+}

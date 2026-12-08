@@ -1,0 +1,72 @@
+{
+  "complete": true,
+  "public_benchmark_page": "https://big-ann-benchmarks.com/neurips21.html",
+  "public_query": {
+    "url": "https://dl.fbaipublicfiles.com/billion-scale-ann-benchmarks/bigann/query.public.10K.u8bin",
+    "status": 200,
+    "bytes": 1280008,
+    "sha256": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552",
+    "local_sha256": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552"
+  },
+  "base_url": "https://dl.fbaipublicfiles.com/billion-scale-ann-benchmarks/bigann/base.1B.u8bin",
+  "public_base_spotchecks": [
+    {
+      "public_row": 0,
+      "range": [
+        8,
+        135
+      ],
+      "status": 206,
+      "content_range": "bytes 8-135/128000000008",
+      "local_equal": true
+    },
+    {
+      "public_row": 100000000,
+      "range": [
+        12800000008,
+        12800000135
+      ],
+      "status": 206,
+      "content_range": "bytes 12800000008-12800000135/128000000008",
+      "local_equal": true
+    },
+    {
+      "public_row": 500000000,
+      "range": [
+        64000000008,
+        64000000135
+      ],
+      "status": 206,
+      "content_range": "bytes 64000000008-64000000135/128000000008",
+      "local_equal": true
+    },
+    {
+      "public_row": 999999999,
+      "range": [
+        127999999880,
+        128000000007
+      ],
+      "status": 206,
+      "content_range": "bytes 127999999880-128000000007/128000000008",
+      "local_equal": true
+    }
+  ],
+  "source_evidence": [
+    {
+      "path": "/data/bigann1b-gate/run.py",
+      "sha256": "ec2f9f636df0d80f856dd144e3987e099f1eaaa1758febd118a58a0a4a142c7a",
+      "content": "\"\"\"Build a resumable official 1B image, then test optimistic quality bounds for resident OPQ/PQ.\"\"\"\nfrom pathlib import Path\nimport os,struct,json,time,hashlib,subprocess,concurrent.futures,traceback\nimport numpy as np\nR=Path('/data/bigann1b-gate');R.mkdir(exist_ok=True);os.chdir(R)\nbase='https://dl.fbaipublicfiles.com/billion-scale-ann-benchmarks/'\nN=10**9;size=8+128*N;chunk=256*1024**2\ndef fetch(url,out):\n subprocess.run(['curl','-fsSL','--retry','6',url,'-o',str(out)],check=True)\ndef run():\n fetch(base+'GT_1B/bigann-1B','gt.tmp');os.replace('gt.tmp','gt.bin')\n fetch(base+'bigann/query.public.10K.u8bin','query.tmp');os.replace('query.tmp','query.bin')\n assert Path('gt.bin').stat().st_size==8000008 and struct.unpack('<II',open('gt.bin','rb').read(8))==(10000,100)\n gt=np.memmap('gt.bin','<u4','r',offset=8,shape=(10000,100));ds=np.memmap('gt.bin','<f4','r',offset=4000008,shape=(10000,100))\n q=np.memmap('query.bin','u1','r',offset=8,shape=(10000,128))\n assert gt.max()<N and gt.max()>=100000000 and np.all(ds[:,1:]>=ds[:,:-1])\n print('official GT',gt.shape,'max id',gt.max(),flush=True)\n prefix=Path('/data/bigann100m-gate/base.prefix');start=prefix.stat().st_size\n assert start==12800000008\n fd=os.open('base.bin',os.O_RDWR|os.O_CREAT,0o644);os.ftruncate(fd,size)\n if not Path('prefix.done').exists():\n  with prefix.open('rb') as f:\n   off=0\n   while b:=f.read(8<<20):assert os.pwrite(fd,b,off)==len(b);off+=len(b)\n  os.fsync(fd);Path('prefix.done').touch()\n def part(i):\n  lo=start+i*chunk;hi=min(size,lo+chunk)-1;done=Path(f'part-{i}.done')\n  if done.exists():return\n  tmp=Path(f'part-{i}.tmp');hdr=Path(f'part-{i}.headers')\n  subprocess.run(['curl','-fsSL','--http1.1','--retry-all-errors','--retry','8','--max-time','900','-D',str(hdr),'-r',f'{lo}-{hi}',base+'bigann/base.1B.u8bin','-o',str(tmp)],check=True)\n  assert f'content-range: bytes {lo}-{hi}/{size}' in hdr.read_text().lower() and tmp.stat().st_size==hi-lo+1\n  with tmp.open('rb') as f:\n   off=lo\n   while b:=f.read(8<<20):assert os.pwrite(fd,b,off)==len(b);off+=len(b)\n  os.fdatasync(fd);done.touch();tmp.unlink()\n with concurrent.futures.ThreadPoolExecutor(16) as pool:list(pool.map(part,range((size-start+chunk-1)//chunk)))\n os.close(fd);x=np.memmap('base.bin','u1','r',offset=8,shape=(N,128))\n for lo in range(0,len(q),64):\n  z=slice(lo,lo+64);assert np.array_equal(((x[gt[z]].astype('i4')-q[z,None])**2).sum(2),ds[z])\n print('all 1M GT distances verified',flush=True)\n import faiss\n faiss.omp_set_num_threads(6)\n train=x[np.random.default_rng(6321).integers(N,size=100000)].astype('f4')\n rows=[]\n for name in ('PQ8','OPQ8,PQ8','OPQ16,PQ16x4','OPQ32,PQ32x2'):\n  idx=faiss.index_factory(128,name);idx.train(train);hits=[]\n  for lo in range(0,len(q),64):\n   z=slice(lo,lo+64);v=x[gt[z]].reshape(-1,128).astype('f4');codes=idx.sa_encode(v);rec=idx.sa_decode(codes).reshape(-1,100,128)\n   d=((rec-q[z,None])**2).sum(2)\n   # Optimistic tie breaking gives true top10 preference, other 999,999,900 competitors removed.\n   hits.extend((np.argsort(d,axis=1,kind='stable')[:,:10]<10).sum(1).tolist())\n  rows.append(dict(codec=name,bytes_per_code=idx.sa_code_size(),mean_recall_upper_bound=np.mean(hits)/10))\n  Path('screen.json').write_text(json.dumps(rows,indent=2));print(rows[-1],flush=True)\n print('codec-family screen complete; other families and service frontiers require independent validation',flush=True)\nif __name__=='__main__':\n try:run()\n except BaseException:Path('failure.log').write_text(traceback.format_exc());raise\n"
+    },
+    {
+      "path": "/data/bigann1b-gate/build_imi.py",
+      "sha256": "89d14292e557ac7f8c2e8da399601bad10653c67467d09e5557b1f12c5c35331",
+      "content": "\"\"\"Create sorted, resumable runs for a shared two-device inverted multi-index.\"\"\"\nfrom pathlib import Path\nimport json, os\nimport numpy as np\nimport cupy as cp\nimport faiss\n\nroot = Path('/data/bigann1b-gate')\nshards = [root/'imi-runs', Path.home()/'bigann1b-imi-runs']\nfor shard in shards:\n    shard.mkdir(exist_ok=True)\nbase = np.memmap(root/'base.bin', 'u1', 'r', offset=8, shape=(10**9,128))\nfaiss.omp_set_num_threads(6)\nmodel = root/'imi-centers.npz'\nif not model.exists():\n    sample_ids = np.sort(np.random.default_rng(883).choice(len(base), 262144, replace=False))\n    train = base[sample_ids].astype('f4')\n    centers = []\n    for start in (0,64):\n        clustering = faiss.Kmeans(64,1024,niter=20,seed=196)\n        clustering.train(np.ascontiguousarray(train[:,start:start+64]))\n        centers.append(clustering.centroids.copy())\n    np.savez(root/'imi-centers.tmp.npz', centers=centers)\n    os.replace(root/'imi-centers.tmp.npz', model)\ncenters = cp.asarray(np.load(model)['centers'])\nnorm = cp.sum(centers**2,axis=2)\nrun_size = 4000000\nfor run,lo in enumerate(range(0,len(base),run_size)):\n    shard = shards[run%2]\n    target = shard/f'run-{run:03d}'\n    if target.with_suffix('.done').exists():\n        continue\n    data = np.array(base[lo:lo+run_size])\n    cells = np.empty(len(data),'u4')\n    for offset in range(0,len(data),8192):\n        v = cp.asarray(data[offset:offset+8192],dtype='f4')\n        labels = [cp.argmin(norm[j]-2*v[:,j*64:j*64+64]@centers[j].T,axis=1) for j in (0,1)]\n        cells[offset:offset+len(v)] = (labels[0]*1024+labels[1]).get()\n    order = np.argsort(cells,kind='stable')\n    counts = np.bincount(cells,minlength=1024**2)\n    np.cumsum(counts,dtype='u4').tofile(target.with_suffix('.ends'))\n    (lo+order).astype('u4').tofile(target.with_suffix('.ids'))\n    data[order].tofile(target.with_suffix('.vectors'))\n    target.with_suffix('.done').touch()\n    print(run,lo+len(data),flush=True)\n"
+    },
+    {
+      "path": "/data/bigann1b-gate/merge_imi.py",
+      "sha256": "3348d24a2599654448062ea54249c16f83b3513a1bbfcf4a33751a6dc49fdcf3",
+      "content": "\"\"\"Pack each IMI cell into a page-aligned extent, striping cells across two NVMe drives.\"\"\"\nfrom pathlib import Path\nimport json, os, time\nimport numpy as np\n\nroot = Path('/data/bigann1b-gate')\ndirectories = [root/'imi-runs', Path.home()/'bigann1b-imi-runs']\nwhile not (root/'imi.exit').exists():\n    time.sleep(10)\nassert (root/'imi.exit').read_text().strip() == '0'\nruns = [directories[i%2]/f'run-{i:03d}' for i in range(250)]\nassert all(p.with_suffix('.done').exists() for p in runs)\ndef mapped(p, suffix, dtype, shape):\n    return np.memmap(p.with_suffix(suffix),dtype=dtype,mode='r',shape=shape)\nends = np.stack([mapped(p,'.ends','<u4',(1024**2,)) for p in runs])\nassert np.all(ends[:,-1] == 4_000_000)\nvectors = [mapped(p,'.vectors','u1',(4000000,128)) for p in runs]\nids = [mapped(p,'.ids','<u4',(4000000,)) for p in runs]\nrecord = np.dtype([('id','<u4'),('v','u1',128)])\ncounts = np.diff(ends.sum(axis=0,dtype=np.int64),prepend=0)\nassert counts.sum() == 10**9 and counts.min() >= 0\npages = (counts*record.itemsize+4095)//4096\noffsets = np.zeros(len(counts),dtype=np.int64)\nfor disk in range(2):\n    offsets[disk::2] = np.cumsum(pages[disk::2])-pages[disk::2]\nfiles = [open(d/'cells.tmp','wb') for d in directories]\nfor lo in range(0,len(counts),1024):\n    hi = lo+1024\n    sizes = np.diff(ends[:,lo:hi],axis=1,prepend=ends[:,lo-1:lo] if lo else np.zeros((250,1),dtype='u4'))\n    batch = np.empty(counts[lo:hi].sum(),dtype=record)\n    starts = np.cumsum(counts[lo:hi])-counts[lo:hi]\n    for i in range(250):\n        first = int(ends[i,lo-1]) if lo else 0\n        last = int(ends[i,hi-1])\n        n = sizes[i].astype('i8')\n        pos = np.repeat(starts-(np.cumsum(n)-n),n)+np.arange(last-first)\n        batch['id'][pos] = ids[i][first:last]\n        batch['v'][pos] = vectors[i][first:last]\n        starts += n\n    start = 0\n    for c in range(lo,hi):\n        n = counts[c]\n        batch[start:start+n].tofile(files[c%2])\n        files[c%2].write(bytes(int(pages[c]*4096-n*record.itemsize)))\n        start += n\n    if lo%65536 == 0: print(lo,flush=True)\nfor disk,f in enumerate(files):\n    f.flush(); os.fsync(f.fileno()); f.close()\n    assert (directories[disk]/'cells.tmp').stat().st_size == pages[disk::2].sum()*4096\n    os.replace(directories[disk]/'cells.tmp',directories[disk]/'cells.bin')\nnp.savez(root/'imi-layout.tmp.npz',counts=counts,offsets=offsets)\nos.replace(root/'imi-layout.tmp.npz',root/'imi-layout.npz')\n"
+    }
+  ],
+  "scope": "Public URL payload read only into memory on source host, compared with local benchmark. Full query exact SHA; four fixed base rows checked, not a full 128GB public hash. No candidate payload exported to another machine."
+}

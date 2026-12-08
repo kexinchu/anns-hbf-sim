@@ -1,0 +1,138 @@
+{
+  "requests": 3,
+  "scope": "Outer NVTX covers three complete calls plus post-timing FLOP accounting; GPU gaps are a generous removable-overhead ceiling, not launch attribution.",
+  "range_ms": 171.470034,
+  "gpu_busy_union_ms": 163.988126,
+  "all_gpu_idle_ms": 7.481908,
+  "kernels": 165,
+  "kernels_per_request": 55.0,
+  "top_kernels": [
+    {
+      "name": "void cutlass_grouped<(int)64, (int)128, (int)32, (int)64, (bool)0>(Args)",
+      "count": 3,
+      "total_ms": 105.46695199999999,
+      "mean_ms": 35.155650666666666
+    },
+    {
+      "name": "void select_global<(int)1024>(Args)",
+      "count": 3,
+      "total_ms": 47.703637,
+      "mean_ms": 15.901212333333334
+    },
+    {
+      "name": "merge",
+      "count": 6,
+      "total_ms": 5.256914,
+      "mean_ms": 0.8761523333333333
+    },
+    {
+      "name": "void faiss::gpu::blockSelect<float, long, (bool)1, (int)256, (int)4, (int)128>(faiss::gpu::Tensor<T1, (int)2, (bool)1, long, faiss::gpu::traits::DefaultPtrTraits>, faiss::gpu::Tensor<T1, (int)2, (bool)1, long, faiss::gpu::traits::DefaultPtrTraits>, faiss::gpu::Tensor<T2, (int)2, (bool)1, long, faiss::gpu::traits::DefaultPtrTraits>, T1, T2, int)",
+      "count": 12,
+      "total_ms": 2.589831,
+      "mean_ms": 0.21581925000000002
+    },
+    {
+      "name": "pack_queries",
+      "count": 3,
+      "total_ms": 2.499944,
+      "mean_ms": 0.8333146666666666
+    },
+    {
+      "name": "ampere_sgemm_128x64_tn",
+      "count": 12,
+      "total_ms": 0.976132,
+      "mean_ms": 0.08134433333333334
+    },
+    {
+      "name": "group",
+      "count": 3,
+      "total_ms": 0.14400000000000002,
+      "mean_ms": 0.048
+    },
+    {
+      "name": "cupy_take",
+      "count": 6,
+      "total_ms": 0.078464,
+      "mean_ms": 0.013077333333333333
+    },
+    {
+      "name": "void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::scan::DeviceScanKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::scan::policy_hub<long, long, long, unsigned int, cuda::std::__4::plus<void>>::Policy1000, long *, long *, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::ScanTileState<long, (bool)1>, cuda::std::__4::plus<void>, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::NullType, unsigned int, long, (bool)0, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::NullType>(T2, T3, T4, int, T5, T6, T7)",
+      "count": 15,
+      "total_ms": 0.062271,
+      "mean_ms": 0.0041514
+    },
+    {
+      "name": "cupy_copy__int64_int64",
+      "count": 12,
+      "total_ms": 0.038626,
+      "mean_ms": 0.0032188333333333335
+    }
+  ],
+  "runtime_api": [
+    {
+      "name": "cudaEventCreateWithFlags_v3020",
+      "count": 36,
+      "total_us": 96.824
+    },
+    {
+      "name": "cudaEventRecord_v3020",
+      "count": 36,
+      "total_us": 140.997
+    },
+    {
+      "name": "cudaEventQuery_v3020",
+      "count": 6,
+      "total_us": 19.954
+    },
+    {
+      "name": "cudaEventDestroy_v3020",
+      "count": 36,
+      "total_us": 31.422
+    },
+    {
+      "name": "cudaStreamIsCapturing_v10000",
+      "count": 27,
+      "total_us": 29.838
+    },
+    {
+      "name": "cudaMemcpyAsync_v3020",
+      "count": 27,
+      "total_us": 161056.419
+    },
+    {
+      "name": "cudaStreamWaitEvent_v3020",
+      "count": 12,
+      "total_us": 27.409
+    },
+    {
+      "name": "cudaLaunchKernel_v7000",
+      "count": 72,
+      "total_us": 674.888
+    },
+    {
+      "name": "cudaMemsetAsync_v3020",
+      "count": 18,
+      "total_us": 173.38
+    },
+    {
+      "name": "cuLaunchKernel",
+      "count": 93,
+      "total_us": 870.392
+    },
+    {
+      "name": "cudaStreamSynchronize_v3020",
+      "count": 24,
+      "total_us": 61.167
+    },
+    {
+      "name": "cudaDeviceSynchronize_v3020",
+      "count": 3,
+      "total_us": 9.622
+    },
+    {
+      "name": "cudaMemGetInfo_v3020",
+      "count": 3,
+      "total_us": 81.123
+    }
+  ]
+}

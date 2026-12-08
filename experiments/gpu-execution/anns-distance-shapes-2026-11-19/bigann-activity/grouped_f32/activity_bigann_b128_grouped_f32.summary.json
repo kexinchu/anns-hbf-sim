@@ -1,0 +1,185 @@
+{
+  "metadata": [
+    {
+      "type": "metadata",
+      "compile_cupti_api": 22,
+      "runtime_cupti_api": 22,
+      "kernel_layout": "CUpti_ActivityKernel9",
+      "memcpy_layout": "CUpti_ActivityMemcpy5",
+      "scope": "CUPTI activity timestamps/launch metadata only; no performance counters, DRAM traffic or achieved utilization"
+    }
+  ],
+  "summary": {
+    "type": "summary",
+    "kernel_records": 5,
+    "memcpy_records": 1,
+    "dropped_records": 0,
+    "invalid_timestamps": 0,
+    "errors": 0,
+    "complete": true
+  },
+  "kernels": {
+    "count": 5,
+    "duration_sum_ns": 6892780,
+    "active_union_ns": 6892780
+  },
+  "first_to_last_kernel_envelope_ns": 9147409,
+  "within_envelope_no_kernel_active_ns": 2254629,
+  "by_name": {
+    "convert_f32": {
+      "count": 1,
+      "duration_sum_ns": 2465700,
+      "active_union_ns": 2465700,
+      "grid_block_register_variants": [
+        [
+          [
+            2500,
+            128,
+            1
+          ],
+          [
+            256,
+            1,
+            1
+          ],
+          26
+        ]
+      ]
+    },
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_grouped_128x128_8x4_align1>(cutlass_80_simt_sgemm_grouped_128x128_8x4_align1::Params)": {
+      "count": 1,
+      "duration_sum_ns": 3879719,
+      "active_union_ns": 3879719,
+      "grid_block_register_variants": [
+        [
+          [
+            168,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          255
+        ]
+      ]
+    },
+    "make_keys": {
+      "count": 1,
+      "duration_sum_ns": 87424,
+      "active_union_ns": 87424,
+      "grid_block_register_variants": [
+        [
+          [
+            79,
+            128,
+            1
+          ],
+          [
+            256,
+            1,
+            1
+          ],
+          39
+        ]
+      ]
+    },
+    "select256": {
+      "count": 1,
+      "duration_sum_ns": 435168,
+      "active_union_ns": 435168,
+      "grid_block_register_variants": [
+        [
+          [
+            79,
+            128,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          39
+        ]
+      ]
+    },
+    "merge1024": {
+      "count": 1,
+      "duration_sum_ns": 24769,
+      "active_union_ns": 24769,
+      "grid_block_register_variants": [
+        [
+          [
+            1,
+            128,
+            1
+          ],
+          [
+            256,
+            1,
+            1
+          ],
+          47
+        ]
+      ]
+    }
+  },
+  "heuristic_categories": {
+    "route_group_setup_or_unclassified": {
+      "count": 3,
+      "duration_sum_ns": 2988292,
+      "active_union_ns": 2988292
+    },
+    "matrix_name_match_including_possible_coarse_route": {
+      "count": 1,
+      "duration_sum_ns": 3879719,
+      "active_union_ns": 3879719
+    },
+    "global_merge": {
+      "count": 1,
+      "duration_sum_ns": 24769,
+      "active_union_ns": 24769
+    }
+  },
+  "memcpy_records": [
+    {
+      "type": "memcpy",
+      "bytes": 112,
+      "copy_kind": 1,
+      "source_kind": 1,
+      "destination_kind": 3,
+      "start_ns": 1795141595261073796,
+      "end_ns": 1795141595261074244,
+      "device": 0,
+      "context": 1,
+      "stream": 13,
+      "correlation": 2
+    }
+  ],
+  "host_markers": [
+    {
+      "type": "host_marker",
+      "label": "layout_begin",
+      "timestamp_ns": 1795141595256297578
+    },
+    {
+      "type": "host_marker",
+      "label": "distance_begin",
+      "timestamp_ns": 1795141595260998563
+    },
+    {
+      "type": "host_marker",
+      "label": "selection_begin",
+      "timestamp_ns": 1795141595261114422
+    },
+    {
+      "type": "host_marker",
+      "label": "selected_path_complete",
+      "timestamp_ns": 1795141595265533518
+    }
+  ],
+  "scope": "Actual CUPTI kernel activities, instrumentation overhead applies. Sums can overlap; union separately reported. Name categories are heuristic, not Tensor Core/FMA instruction counters. No DRAM/SM utilization counters and no CPU API trace."
+}

@@ -1,0 +1,849 @@
+{
+  "pass_status": true,
+  "audit_script_sha256": "7672c69e215e78d681f563a24c2c2594512edd7cb7a005fcde5b5566603cd68d",
+  "audit_utc": "2026-11-20T02:27:47.107960+00:00",
+  "results_sha256": "860ae65e9436246558e98508894b865ae37b71cddd5516a5f98b7c43b84e19fe",
+  "sources": [
+    {
+      "file": "/dev/shm/kec23008-anns-distance-shapes-20261119/bigann-resident-confirm/source/bigann_resident_confirmation.py",
+      "sha256": "f3245c73508433b0d44034f9b781609d4a74652752149d0c7c13edd372003715",
+      "binding": "resident results hash"
+    },
+    {
+      "file": "/dev/shm/kec23008-anns-distance-shapes-20261119/bigann-resident-confirm/source/bigann_kernels.cu",
+      "sha256": "aefb44de4b5baab7667f9dc42651d7c939ab6a70435ee3575a86ab5c0d3a7499",
+      "binding": "resident results hash"
+    },
+    {
+      "file": "/dev/shm/kec23008-anns-distance-shapes-20261119/bigann-resident-confirm/source/grouped_blas.py",
+      "sha256": "a2baf726fac63e27f328d55710bf6702e03bbd83df55aac908ad2e20cd0ab95d",
+      "binding": "contemporaneous deployed helper; no helper hash in resident results"
+    }
+  ],
+  "rows": [
+    {
+      "batch": 1,
+      "variant": "batched_f16",
+      "tuning_chosen": false,
+      "tuning_query_range": [
+        0,
+        1
+      ],
+      "tuning_median_ms": null,
+      "archived_outputs": [
+        {
+          "file": "answers_b1_batched_f16_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b1_batched_f16_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b1_batched_f16_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 2688,
+      "mean_batch_gpu_ms": 0.05246933246962726,
+      "mean_per_query_gpu_ms": 0.05246933246962726,
+      "per_repeat_batch_means_ms": [
+        0.05301142789124112,
+        0.05221028476288276,
+        0.0521862847547579
+      ]
+    },
+    {
+      "batch": 1,
+      "variant": "batched_f32",
+      "tuning_chosen": false,
+      "tuning_query_range": [
+        0,
+        1
+      ],
+      "tuning_median_ms": null,
+      "archived_outputs": [
+        {
+          "file": "answers_b1_batched_f32_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b1_batched_f32_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b1_batched_f32_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 2688,
+      "mean_batch_gpu_ms": 0.06299009421075295,
+      "mean_per_query_gpu_ms": 0.06299009421075295,
+      "per_repeat_batch_means_ms": [
+        0.06345257055779387,
+        0.06277714175770857,
+        0.06274057031675641
+      ]
+    },
+    {
+      "batch": 1,
+      "variant": "grouped_f32",
+      "tuning_chosen": false,
+      "tuning_query_range": [
+        0,
+        1
+      ],
+      "tuning_median_ms": null,
+      "archived_outputs": [
+        {
+          "file": "answers_b1_grouped_f32_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b1_grouped_f32_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b1_grouped_f32_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 2688,
+      "mean_batch_gpu_ms": 0.09459771650532882,
+      "mean_per_query_gpu_ms": 0.09459771650532882,
+      "per_repeat_batch_means_ms": [
+        0.09538514533778653,
+        0.09419314494256728,
+        0.09421485923563264
+      ]
+    },
+    {
+      "batch": 1,
+      "variant": "warpdp",
+      "tuning_chosen": true,
+      "tuning_query_range": [
+        0,
+        1
+      ],
+      "tuning_median_ms": 0.03379200026392937,
+      "archived_outputs": [
+        {
+          "file": "answers_b1_warpdp_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b1_warpdp_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b1_warpdp_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 2688,
+      "mean_batch_gpu_ms": 0.03269447608285451,
+      "mean_per_query_gpu_ms": 0.03269447608285451,
+      "per_repeat_batch_means_ms": [
+        0.0331005714584275,
+        0.032500571255306046,
+        0.032482285534829965
+      ]
+    },
+    {
+      "batch": 8,
+      "variant": "batched_f16",
+      "tuning_chosen": false,
+      "tuning_query_range": [
+        0,
+        8
+      ],
+      "tuning_median_ms": null,
+      "archived_outputs": [
+        {
+          "file": "answers_b8_batched_f16_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b8_batched_f16_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b8_batched_f16_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 336,
+      "mean_batch_gpu_ms": 0.2220586614151086,
+      "mean_per_query_gpu_ms": 0.027757332676888576,
+      "per_repeat_batch_means_ms": [
+        0.22207999455609492,
+        0.22209828014352492,
+        0.221997709545706
+      ]
+    },
+    {
+      "batch": 8,
+      "variant": "batched_f32",
+      "tuning_chosen": false,
+      "tuning_query_range": [
+        0,
+        8
+      ],
+      "tuning_median_ms": null,
+      "archived_outputs": [
+        {
+          "file": "answers_b8_batched_f32_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b8_batched_f32_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b8_batched_f32_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 336,
+      "mean_batch_gpu_ms": 0.3322361870890572,
+      "mean_per_query_gpu_ms": 0.04152952338613215,
+      "per_repeat_batch_means_ms": [
+        0.33225142530032564,
+        0.3321325672524316,
+        0.33232456871441435
+      ]
+    },
+    {
+      "batch": 8,
+      "variant": "fuseddp256",
+      "tuning_chosen": true,
+      "tuning_query_range": [
+        0,
+        8
+      ],
+      "tuning_median_ms": 0.09011200070381165,
+      "archived_outputs": [
+        {
+          "file": "answers_b8_fuseddp256_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b8_fuseddp256_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b8_fuseddp256_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 336,
+      "mean_batch_gpu_ms": 0.0907306675799191,
+      "mean_per_query_gpu_ms": 0.011341333447489887,
+      "per_repeat_batch_means_ms": [
+        0.09073371519999844,
+        0.09077028664095062,
+        0.09068800089880824
+      ]
+    },
+    {
+      "batch": 8,
+      "variant": "grouped_f32",
+      "tuning_chosen": false,
+      "tuning_query_range": [
+        0,
+        8
+      ],
+      "tuning_median_ms": null,
+      "archived_outputs": [
+        {
+          "file": "answers_b8_grouped_f32_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b8_grouped_f32_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b8_grouped_f32_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 336,
+      "mean_batch_gpu_ms": 0.4640944694124517,
+      "mean_per_query_gpu_ms": 0.05801180867655646,
+      "per_repeat_batch_means_ms": [
+        0.4641188502843891,
+        0.46405484926487717,
+        0.4641097086880888
+      ]
+    },
+    {
+      "batch": 32,
+      "variant": "batched_f16",
+      "tuning_chosen": false,
+      "tuning_query_range": [
+        0,
+        32
+      ],
+      "tuning_median_ms": null,
+      "archived_outputs": [
+        {
+          "file": "answers_b32_batched_f16_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b32_batched_f16_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b32_batched_f16_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 84,
+      "mean_batch_gpu_ms": 0.793344014457294,
+      "mean_per_query_gpu_ms": 0.024792000451790436,
+      "per_repeat_batch_means_ms": [
+        0.7933074406215123,
+        0.7933805861643383,
+        0.7933440165860313
+      ]
+    },
+    {
+      "batch": 32,
+      "variant": "batched_f32",
+      "tuning_chosen": false,
+      "tuning_query_range": [
+        0,
+        32
+      ],
+      "tuning_median_ms": null,
+      "archived_outputs": [
+        {
+          "file": "answers_b32_batched_f32_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b32_batched_f32_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b32_batched_f32_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 84,
+      "mean_batch_gpu_ms": 1.235321893578484,
+      "mean_per_query_gpu_ms": 0.038603809174327625,
+      "per_repeat_batch_means_ms": [
+        1.2353462747165136,
+        1.235382846423558,
+        1.2352365595953805
+      ]
+    },
+    {
+      "batch": 32,
+      "variant": "fuseddp256",
+      "tuning_chosen": true,
+      "tuning_query_range": [
+        0,
+        32
+      ],
+      "tuning_median_ms": 0.24371199309825897,
+      "archived_outputs": [
+        {
+          "file": "answers_b32_fuseddp256_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b32_fuseddp256_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b32_fuseddp256_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 84,
+      "mean_batch_gpu_ms": 0.24495542670289674,
+      "mean_per_query_gpu_ms": 0.007654857084465523,
+      "per_repeat_batch_means_ms": [
+        0.24495542581592286,
+        0.2448091416486672,
+        0.2451017126441002
+      ]
+    },
+    {
+      "batch": 32,
+      "variant": "grouped_f32",
+      "tuning_chosen": false,
+      "tuning_query_range": [
+        0,
+        32
+      ],
+      "tuning_median_ms": null,
+      "archived_outputs": [
+        {
+          "file": "answers_b32_grouped_f32_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b32_grouped_f32_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b32_grouped_f32_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 84,
+      "mean_batch_gpu_ms": 1.7151999956085568,
+      "mean_per_query_gpu_ms": 0.0535999998627674,
+      "per_repeat_batch_means_ms": [
+        1.7155291310378484,
+        1.715053711618696,
+        1.7150171441691262
+      ]
+    },
+    {
+      "batch": 128,
+      "variant": "batched_f16",
+      "tuning_chosen": false,
+      "tuning_query_range": [
+        0,
+        128
+      ],
+      "tuning_median_ms": null,
+      "archived_outputs": [
+        {
+          "file": "answers_b128_batched_f16_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b128_batched_f16_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b128_batched_f16_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 21,
+      "mean_batch_gpu_ms": 3.0955032053447904,
+      "mean_per_query_gpu_ms": 0.024183618791756175,
+      "per_repeat_batch_means_ms": [
+        3.095698254449027,
+        3.0958445412772044,
+        3.0949668203081404
+      ]
+    },
+    {
+      "batch": 128,
+      "variant": "batched_f32",
+      "tuning_chosen": false,
+      "tuning_query_range": [
+        0,
+        128
+      ],
+      "tuning_median_ms": null,
+      "archived_outputs": [
+        {
+          "file": "answers_b128_batched_f32_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b128_batched_f32_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b128_batched_f32_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 21,
+      "mean_batch_gpu_ms": 4.8627809797014505,
+      "mean_per_query_gpu_ms": 0.03799047640391758,
+      "per_repeat_batch_means_ms": [
+        4.8632685116359164,
+        4.862683500562396,
+        4.86239092690604
+      ]
+    },
+    {
+      "batch": 128,
+      "variant": "fuseddp256",
+      "tuning_chosen": true,
+      "tuning_query_range": [
+        0,
+        128
+      ],
+      "tuning_median_ms": 0.8151040077209473,
+      "archived_outputs": [
+        {
+          "file": "answers_b128_fuseddp256_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b128_fuseddp256_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b128_fuseddp256_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 21,
+      "mean_batch_gpu_ms": 0.8151527643203735,
+      "mean_per_query_gpu_ms": 0.006368380971252918,
+      "per_repeat_batch_means_ms": [
+        0.81612799848829,
+        0.8151040077209473,
+        0.8142262867518834
+      ]
+    },
+    {
+      "batch": 128,
+      "variant": "grouped_f32",
+      "tuning_chosen": false,
+      "tuning_query_range": [
+        0,
+        128
+      ],
+      "tuning_median_ms": null,
+      "archived_outputs": [
+        {
+          "file": "answers_b128_grouped_f32_r0.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 0,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b128_grouped_f32_r1.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 1,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        },
+        {
+          "file": "answers_b128_grouped_f32_r2.npy",
+          "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+          "repeat": 2,
+          "query_range": [
+            128,
+            1024
+          ],
+          "exact_equal": true
+        }
+      ],
+      "confirmed_query_instances": 2688,
+      "timing_samples": 21,
+      "mean_batch_gpu_ms": 6.741235801151821,
+      "mean_per_query_gpu_ms": 0.0526659046964986,
+      "per_repeat_batch_means_ms": [
+        6.743917737688337,
+        6.740406921931675,
+        6.739382743835449
+      ]
+    }
+  ],
+  "limitations": [
+    "Resident selection uses the first B queries at row0 (B=1/8/32/128), five repeated graph samples per dedicated variant and minimum median. These are within first128; it does not tune on all128 at B<128. All896 confirmation queries are disjoint.",
+    "All48 answer files (43008 query outputs) match original exact keys; each variant/B has 3 complete896-query repetitions. Per-batch timing index maps to row128 + index*B by hash-bound source loop; results rows do not explicitly store per-batch query IDs.",
+    "Graph includes layout/conversion, distance and complete top10 selection. H2D, D2H, host copying, graph construction and fixed-shape metadata are outside. Timed graph event nodes are inside graph; this is GPU service span, not profiler kernel-sum or endpoint wall.",
+    "32MiB touch precedes every replay on same stream and outside event interval; this is a cache perturbation, not proof of cold hardware cache. No NVMe/HBF supply, candidate generation or batching-arrival latency included.",
+    "Fixed variant order rotates by repeat; measurements are sequential and share GPU clock/thermal history. Strongest measured dedicated choice is restricted to implemented9 variants, not universal optimality.",
+    "Resident benchmark/kernel SHA match saved source; grouped helper is contemporaneous snapshot and not hash-bound in resident result."
+  ]
+}

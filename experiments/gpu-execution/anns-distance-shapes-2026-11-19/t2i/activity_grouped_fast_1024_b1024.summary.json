@@ -1,0 +1,642 @@
+{
+  "metadata": [
+    {
+      "type": "metadata",
+      "compile_cupti_api": 22,
+      "runtime_cupti_api": 22,
+      "kernel_layout": "CUpti_ActivityKernel9",
+      "memcpy_layout": "CUpti_ActivityMemcpy5",
+      "scope": "CUPTI activity timestamps/launch metadata only; no performance counters, DRAM traffic or achieved utilization"
+    }
+  ],
+  "summary": {
+    "type": "summary",
+    "kernel_records": 26,
+    "memcpy_records": 11,
+    "dropped_records": 0,
+    "invalid_timestamps": 0,
+    "errors": 0,
+    "complete": true
+  },
+  "kernels": {
+    "count": 26,
+    "duration_sum_ns": 51288674,
+    "active_union_ns": 51104673
+  },
+  "first_to_last_kernel_envelope_ns": 52015590,
+  "within_envelope_no_kernel_active_ns": 910917,
+  "by_name": {
+    "ampere_sgemm_128x64_tn": {
+      "count": 2,
+      "duration_sum_ns": 165696,
+      "active_union_ns": 112128,
+      "grid_block_register_variants": [
+        [
+          [
+            32,
+            8,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          122
+        ]
+      ]
+    },
+    "void faiss::gpu::blockSelect<float, long, true, 256, 4, 128>(faiss::gpu::Tensor<float, 2, true, long, faiss::gpu::traits::DefaultPtrTraits>, faiss::gpu::Tensor<float, 2, true, long, faiss::gpu::traits::DefaultPtrTraits>, faiss::gpu::Tensor<long, 2, true, long, faiss::gpu::traits::DefaultPtrTraits>, float, long, int)": {
+      "count": 2,
+      "duration_sum_ns": 419778,
+      "active_union_ns": 324641,
+      "grid_block_register_variants": [
+        [
+          [
+            512,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          124
+        ]
+      ]
+    },
+    "group": {
+      "count": 1,
+      "duration_sum_ns": 26976,
+      "active_union_ns": 26976,
+      "grid_block_register_variants": [
+        [
+          [
+            1024,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            1
+          ],
+          16
+        ]
+      ]
+    },
+    "cupy_add__int64_int_int64": {
+      "count": 1,
+      "duration_sum_ns": 1856,
+      "active_union_ns": 1856,
+      "grid_block_register_variants": [
+        [
+          [
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          20
+        ]
+      ]
+    },
+    "cupy_subtract__int64_int_int64": {
+      "count": 1,
+      "duration_sum_ns": 1472,
+      "active_union_ns": 1472,
+      "grid_block_register_variants": [
+        [
+          [
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          20
+        ]
+      ]
+    },
+    "cupy_floor_divide__int64_int_int64": {
+      "count": 1,
+      "duration_sum_ns": 1632,
+      "active_union_ns": 1632,
+      "grid_block_register_variants": [
+        [
+          [
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          26
+        ]
+      ]
+    },
+    "cupy_take": {
+      "count": 1,
+      "duration_sum_ns": 5792,
+      "active_union_ns": 5792,
+      "grid_block_register_variants": [
+        [
+          [
+            2048,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          31
+        ]
+      ]
+    },
+    "cupy_copy__int64_int64": {
+      "count": 2,
+      "duration_sum_ns": 4607,
+      "active_union_ns": 4607,
+      "grid_block_register_variants": [
+        [
+          [
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          18
+        ],
+        [
+          [
+            2048,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          18
+        ]
+      ]
+    },
+    "void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::scan::DeviceScanInitKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::ScanTileState<long, true> >(cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::ScanTileState<long, true>, int)": {
+      "count": 2,
+      "duration_sum_ns": 2432,
+      "active_union_ns": 2432,
+      "grid_block_register_variants": [
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          16
+        ],
+        [
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          16
+        ]
+      ]
+    },
+    "void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::scan::DeviceScanKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::scan::policy_hub<long, long, long, unsigned int, cuda::std::__4::plus<void> >::Policy1000, long*, long*, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::ScanTileState<long, true>, cuda::std::__4::plus<void>, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::NullType, unsigned int, long, false, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::NullType>(long*, long*, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::ScanTileState<long, true>, int, cuda::std::__4::plus<void>, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::NullType, unsigned int)": {
+      "count": 2,
+      "duration_sum_ns": 10048,
+      "active_union_ns": 10048,
+      "grid_block_register_variants": [
+        [
+          [
+            5,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          40
+        ],
+        [
+          [
+            293,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          40
+        ]
+      ]
+    },
+    "cupy_multiply__int64_int_int64": {
+      "count": 2,
+      "duration_sum_ns": 3104,
+      "active_union_ns": 3104,
+      "grid_block_register_variants": [
+        [
+          [
+            9,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          22
+        ]
+      ]
+    },
+    "cupy_subtract__int64_int64_int64": {
+      "count": 1,
+      "duration_sum_ns": 1536,
+      "active_union_ns": 1536,
+      "grid_block_register_variants": [
+        [
+          [
+            8,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          24
+        ]
+      ]
+    },
+    "void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::DeviceReduceSingleTileKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::policy_hub<long, unsigned int, cuda::__4::maximum<void> >::Policy1000, long*, long*, unsigned int, cuda::__4::maximum<void>, long, long, cuda::std::__4::identity>(long*, long*, unsigned int, cuda::__4::maximum<void>, long, cuda::std::__4::identity)": {
+      "count": 1,
+      "duration_sum_ns": 2720,
+      "active_union_ns": 2720,
+      "grid_block_register_variants": [
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            1
+          ],
+          46
+        ]
+      ]
+    },
+    "cupy_arange__int_int_int64": {
+      "count": 1,
+      "duration_sum_ns": 1312,
+      "active_union_ns": 1312,
+      "grid_block_register_variants": [
+        [
+          [
+            9,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          22
+        ]
+      ]
+    },
+    "cupy_multiply__int32_int64_int64": {
+      "count": 1,
+      "duration_sum_ns": 1536,
+      "active_union_ns": 1536,
+      "grid_block_register_variants": [
+        [
+          [
+            32,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          26
+        ]
+      ]
+    },
+    "pack_exact": {
+      "count": 1,
+      "duration_sum_ns": 396641,
+      "active_union_ns": 396641,
+      "grid_block_register_variants": [
+        [
+          [
+            4096,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            1
+          ],
+          19
+        ]
+      ]
+    },
+    "void cutlass::Kernel2<cutlass_80_simt_sgemm_grouped_128x128_8x4_align1>(cutlass_80_simt_sgemm_grouped_128x128_8x4_align1::Params)": {
+      "count": 1,
+      "duration_sum_ns": 30135232,
+      "active_union_ns": 30135232,
+      "grid_block_register_variants": [
+        [
+          [
+            168,
+            1,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          255
+        ]
+      ]
+    },
+    "select_exact1024": {
+      "count": 1,
+      "duration_sum_ns": 19253757,
+      "active_union_ns": 19253757,
+      "grid_block_register_variants": [
+        [
+          [
+            711098,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            1
+          ],
+          40
+        ]
+      ]
+    },
+    "merge": {
+      "count": 2,
+      "duration_sum_ns": 852547,
+      "active_union_ns": 852547,
+      "grid_block_register_variants": [
+        [
+          [
+            1024,
+            1,
+            1
+          ],
+          [
+            256,
+            1,
+            1
+          ],
+          48
+        ],
+        [
+          [
+            1024,
+            11,
+            1
+          ],
+          [
+            256,
+            1,
+            1
+          ],
+          48
+        ]
+      ]
+    }
+  },
+  "heuristic_categories": {
+    "matrix_name_match_including_possible_coarse_route": {
+      "count": 3,
+      "duration_sum_ns": 30300928,
+      "active_union_ns": 30247360
+    },
+    "route_group_setup_or_unclassified": {
+      "count": 20,
+      "duration_sum_ns": 881442,
+      "active_union_ns": 786305
+    },
+    "local_selection": {
+      "count": 1,
+      "duration_sum_ns": 19253757,
+      "active_union_ns": 19253757
+    },
+    "global_merge": {
+      "count": 2,
+      "duration_sum_ns": 852547,
+      "active_union_ns": 852547
+    }
+  },
+  "memcpy_records": [
+    {
+      "type": "memcpy",
+      "bytes": 819200,
+      "copy_kind": 1,
+      "source_kind": 2,
+      "destination_kind": 3,
+      "start_ns": 1795141294168457612,
+      "end_ns": 1795141294168491596,
+      "device": 0,
+      "context": 1,
+      "stream": 7,
+      "correlation": 1
+    },
+    {
+      "type": "memcpy",
+      "bytes": 8,
+      "copy_kind": 2,
+      "source_kind": 3,
+      "destination_kind": 1,
+      "start_ns": 1795141294171969303,
+      "end_ns": 1795141294171970712,
+      "device": 0,
+      "context": 1,
+      "stream": 7,
+      "correlation": 16
+    },
+    {
+      "type": "memcpy",
+      "bytes": 8,
+      "copy_kind": 2,
+      "source_kind": 3,
+      "destination_kind": 1,
+      "start_ns": 1795141294172070999,
+      "end_ns": 1795141294172072216,
+      "device": 0,
+      "context": 1,
+      "stream": 7,
+      "correlation": 19
+    },
+    {
+      "type": "memcpy",
+      "bytes": 16384,
+      "copy_kind": 2,
+      "source_kind": 3,
+      "destination_kind": 1,
+      "start_ns": 1795141294172186040,
+      "end_ns": 1795141294172188120,
+      "device": 0,
+      "context": 1,
+      "stream": 7,
+      "correlation": 22
+    },
+    {
+      "type": "memcpy",
+      "bytes": 32776,
+      "copy_kind": 1,
+      "source_kind": 2,
+      "destination_kind": 3,
+      "start_ns": 1795141294172341560,
+      "end_ns": 1795141294172345145,
+      "device": 0,
+      "context": 1,
+      "stream": 7,
+      "correlation": 23
+    },
+    {
+      "type": "memcpy",
+      "bytes": 32776,
+      "copy_kind": 1,
+      "source_kind": 2,
+      "destination_kind": 3,
+      "start_ns": 1795141294172381177,
+      "end_ns": 1795141294172384185,
+      "device": 0,
+      "context": 1,
+      "stream": 7,
+      "correlation": 24
+    },
+    {
+      "type": "memcpy",
+      "bytes": 8,
+      "copy_kind": 2,
+      "source_kind": 3,
+      "destination_kind": 1,
+      "start_ns": 1795141294172514201,
+      "end_ns": 1795141294172515257,
+      "device": 0,
+      "context": 1,
+      "stream": 7,
+      "correlation": 29
+    },
+    {
+      "type": "memcpy",
+      "bytes": 98304,
+      "copy_kind": 1,
+      "source_kind": 2,
+      "destination_kind": 3,
+      "start_ns": 1795141294172779770,
+      "end_ns": 1795141294172785946,
+      "device": 0,
+      "context": 1,
+      "stream": 7,
+      "correlation": 30
+    },
+    {
+      "type": "memcpy",
+      "bytes": 229376,
+      "copy_kind": 1,
+      "source_kind": 1,
+      "destination_kind": 3,
+      "start_ns": 1795141294173242492,
+      "end_ns": 1795141294173253627,
+      "device": 0,
+      "context": 1,
+      "stream": 7,
+      "correlation": 32
+    },
+    {
+      "type": "memcpy",
+      "bytes": 81920,
+      "copy_kind": 2,
+      "source_kind": 3,
+      "destination_kind": 1,
+      "start_ns": 1795141294223516924,
+      "end_ns": 1795141294223521564,
+      "device": 0,
+      "context": 1,
+      "stream": 7,
+      "correlation": 37
+    },
+    {
+      "type": "memcpy",
+      "bytes": 2097152,
+      "copy_kind": 2,
+      "source_kind": 3,
+      "destination_kind": 1,
+      "start_ns": 1795141294223606141,
+      "end_ns": 1795141294223695421,
+      "device": 0,
+      "context": 1,
+      "stream": 7,
+      "correlation": 38
+    }
+  ],
+  "host_markers": [
+    {
+      "type": "host_marker",
+      "label": "CPU_query_begin",
+      "timestamp_ns": 1795141294168260136
+    },
+    {
+      "type": "host_marker",
+      "label": "CPU_top10_complete",
+      "timestamp_ns": 1795141294228195055
+    }
+  ],
+  "scope": "Actual CUPTI kernel activities, instrumentation overhead applies. Sums can overlap; union separately reported. Name categories are heuristic, not Tensor Core/FMA instruction counters. No DRAM/SM utilization counters and no CPU API trace."
+}

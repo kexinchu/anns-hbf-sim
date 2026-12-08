@@ -1,0 +1,222 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "scope": "smoke_correctness",
+      "batch": 1,
+      "columns": 1,
+      "useful_pairs": 20000,
+      "api_pairs": 20000,
+      "api_pair_padding": 1,
+      "signed_candidate_payload_bytes": 2560000,
+      "signed_candidate_byte_ratio_to_raw": 1,
+      "padded_query_bytes": 128,
+      "score_bytes": 80000,
+      "eligible_score_columns": 1,
+      "scratch_arrays_bytes": {
+        "dx": 2560000,
+        "di": 80000,
+        "dq": 128,
+        "sx": 2560000,
+        "sq": 128,
+        "nx": 80000,
+        "nq": 4,
+        "dot": 80000,
+        "keys": 160000,
+        "part": 6320,
+        "out": 80,
+        "eviction": 33554432
+      },
+      "explicit_device_array_bytes": 39081092,
+      "pinned_payload_bytes": 2640128,
+      "allocation_ms": 0.544182,
+      "metadata": "Fixed scalar ctypes descriptors and strides, no pointer-array upload; allocation outside ordinary samples.",
+      "pool_live_bytes": 39084544
+    },
+    {
+      "scope": "smoke_correctness",
+      "batch": 1,
+      "columns": 4,
+      "useful_pairs": 20000,
+      "api_pairs": 80000,
+      "api_pair_padding": 4,
+      "signed_candidate_payload_bytes": 2560000,
+      "signed_candidate_byte_ratio_to_raw": 1,
+      "padded_query_bytes": 512,
+      "score_bytes": 320000,
+      "eligible_score_columns": 1,
+      "scratch_arrays_bytes": {
+        "dx": 2560000,
+        "di": 80000,
+        "dq": 128,
+        "sx": 2560000,
+        "sq": 512,
+        "nx": 80000,
+        "nq": 4,
+        "dot": 320000,
+        "keys": 160000,
+        "part": 6320,
+        "out": 80,
+        "eviction": 33554432
+      },
+      "explicit_device_array_bytes": 39321476,
+      "pinned_payload_bytes": 2640128,
+      "allocation_ms": 1.008513,
+      "metadata": "Fixed scalar ctypes descriptors and strides, no pointer-array upload; allocation outside ordinary samples.",
+      "pool_live_bytes": 39324160
+    },
+    {
+      "scope": "smoke_correctness",
+      "batch": 8,
+      "columns": 1,
+      "useful_pairs": 160000,
+      "api_pairs": 160000,
+      "api_pair_padding": 1,
+      "signed_candidate_payload_bytes": 20480000,
+      "signed_candidate_byte_ratio_to_raw": 1,
+      "padded_query_bytes": 1024,
+      "score_bytes": 640000,
+      "eligible_score_columns": 1,
+      "scratch_arrays_bytes": {
+        "dx": 20480000,
+        "di": 640000,
+        "dq": 1024,
+        "sx": 20480000,
+        "sq": 1024,
+        "nx": 640000,
+        "nq": 32,
+        "dot": 640000,
+        "keys": 1280000,
+        "part": 50560,
+        "out": 640,
+        "eviction": 33554432
+      },
+      "explicit_device_array_bytes": 77767712,
+      "pinned_payload_bytes": 21121024,
+      "allocation_ms": 0.558806,
+      "metadata": "Fixed scalar ctypes descriptors and strides, no pointer-array upload; allocation outside ordinary samples.",
+      "pool_live_bytes": 77768704
+    },
+    {
+      "scope": "smoke_correctness",
+      "batch": 8,
+      "columns": 4,
+      "useful_pairs": 160000,
+      "api_pairs": 640000,
+      "api_pair_padding": 4,
+      "signed_candidate_payload_bytes": 20480000,
+      "signed_candidate_byte_ratio_to_raw": 1,
+      "padded_query_bytes": 4096,
+      "score_bytes": 2560000,
+      "eligible_score_columns": 1,
+      "scratch_arrays_bytes": {
+        "dx": 20480000,
+        "di": 640000,
+        "dq": 1024,
+        "sx": 20480000,
+        "sq": 4096,
+        "nx": 640000,
+        "nq": 32,
+        "dot": 2560000,
+        "keys": 1280000,
+        "part": 50560,
+        "out": 640,
+        "eviction": 33554432
+      },
+      "explicit_device_array_bytes": 79690784,
+      "pinned_payload_bytes": 21121024,
+      "allocation_ms": 1.822579,
+      "metadata": "Fixed scalar ctypes descriptors and strides, no pointer-array upload; allocation outside ordinary samples.",
+      "pool_live_bytes": 79691776
+    }
+  ],
+  "warmup": [],
+  "support": [
+    {
+      "batch": 1,
+      "columns": 1,
+      "status": 0,
+      "scope": "Actual first dispatch status; no silent dtype/layout fallback",
+      "all_candidate_checks": [
+        0,
+        128,
+        129
+      ],
+      "correct": true
+    },
+    {
+      "batch": 1,
+      "columns": 4,
+      "status": 0,
+      "scope": "Actual first dispatch status; no silent dtype/layout fallback",
+      "all_candidate_checks": [
+        0,
+        128,
+        129
+      ],
+      "correct": true
+    },
+    {
+      "batch": 8,
+      "columns": 1,
+      "status": 0,
+      "scope": "Actual first dispatch status; no silent dtype/layout fallback",
+      "all_candidate_checks": [
+        0,
+        128,
+        129
+      ],
+      "correct": true
+    },
+    {
+      "batch": 8,
+      "columns": 4,
+      "status": 0,
+      "scope": "Actual first dispatch status; no silent dtype/layout fallback",
+      "all_candidate_checks": [
+        0,
+        128,
+        129
+      ],
+      "correct": true
+    }
+  ],
+  "answers": [],
+  "sources": {
+    "bigann_int8.py": "0d2e4259d5034295c79a24225ef691df84c5621fd2b106bd3caa2f15b26131d4",
+    "bigann_int8_kernels.cu": "c0a632f1d1ce769100e40db4ec850162f632c84b09108270563705f1cdc8d6a9",
+    "bigann_kernels.cu": "aefb44de4b5baab7667f9dc42651d7c939ab6a70435ee3575a86ab5c0d3a7499",
+    "grouped_blas.py": "a2baf726fac63e27f328d55710bf6702e03bbd83df55aac908ad2e20cd0ab95d"
+  },
+  "blas": {
+    "library": "/home/kec23008/miniconda3/envs/gpu-anns/lib/python3.12/site-packages/nvidia/cublas/lib/libcublas.so.12",
+    "cublas_property_version": [
+      12,
+      9,
+      2
+    ],
+    "symbols": {
+      "cublasSgemmGroupedBatched": true,
+      "cublasSgemmGroupedBatched_v2": false,
+      "cublasSgemmBatched": true,
+      "cublasSgemm_v2": true,
+      "cublasGetMathMode": true,
+      "cublasGemmGroupedBatchedEx": true,
+      "cublasGemmBatchedEx": true,
+      "cublasGemmEx": true
+    },
+    "tf32_override": "0",
+    "scope": "Host-only property/symbol inspection; no handle, CUDA context or GEMM created."
+  },
+  "math_mode": 0,
+  "compute_type": 72,
+  "input_type": 3,
+  "output_type": 10,
+  "tensor_core_execution": "Unverified: API success alone is not Tensor Core evidence",
+  "precision": "u8 shifted losslessly to s8; INT32 dot/norm/L2; exact uint64 distance+ID keys",
+  "scope": "Frozen real candidates; no candidate generation/storage/arrival batching delay. Ordinary host wall has no timing-event instrumentation.",
+  "graph_scope": "Explicit external event nodes inside graph; GPU scheduling span, not profiler kernel activity sum. Conversion+GEMM+keys+top10 included in full graph; fixed metadata/setup and H2D/D2H excluded.",
+  "pool_cap_bytes": 34359738368,
+  "successful_shapes": 4,
+  "status": "pass"
+}
