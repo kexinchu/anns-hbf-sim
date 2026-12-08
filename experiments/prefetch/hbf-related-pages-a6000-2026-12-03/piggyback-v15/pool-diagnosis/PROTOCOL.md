@@ -1,0 +1,13 @@
+# Frozen offline pool/ranking diagnosis
+
+Use B8 repeat0 mode3 snapshots q144..175 (one trajectory per query; no repeated-query pseudo replication). No GPU search, new policy rollout or parameter sweep.
+
+Primary pool: union of all32 directory entries from exactly the anchors used by current top-parent1 policy, with the exact current seen/demand/prior-attempt filters. Existing chosen proposal set must reconstruct exactly. Per-wave budget K is the original deduplicated number of proposals, not a newly swept k. This examines proposal ranking, not physical admission, which also depends on outstanding requests.
+
+Features are frozen before labeling: directory edge sum/max, anchor support count, reciprocal directory rank; anchor support from other currently chosen parents with known ranks/scores; direct links from already scored, unexpanded frontier nodes not chosen this wave, whose full records are already cached. No candidate/anchor vector score, future state, final answer, page ID feature, current-wave demand score, next frontier threshold, or timing label may enter features. Original parent1 score is common across anchors and cannot by itself rank destinations.
+
+Labels only: candidate exact FP32 scores against the frozen next-merge reference (old frontier + current mandatory pages), optimistic individual top128/next64 eligibility; later expansion/answer ancestry on observed no-prefetch path as incomplete secondary witnesses. Also evaluate selected sets jointly at this one merge boundary. No simulated claim of fewer rounds or lower latency from these labels.
+
+Fixed rules: original first entry per anchor; descending edge-sum baseline (known v12 mechanism); two fixed logistic probes with standardized features, C=1, balanced classes, max_iter=1000, random_state=0: static-only vs static+known-node features. Train queries144..159, evaluate160..175; no hyperparameter selection, no train/test mixing. This is exploratory query-held-out diagnosis within a historically examined query pool, not external generalization evidence. Oracle upper bound min(K, individual-positive count) and true-score ranking are explicitly offline references, not deployable policies.
+
+Pool adequacy is evaluated before choosing a ranking rule. Compare equal K and report pool-positive counts, original precision, attainable single-boundary upper bounds, joint next64 entrants, and per-query paired changes. A failure of the fixed probes does not prove graph-only prediction impossible. New signals requiring scanning frontier edges have explicit unmeasured selection cost; directory entries/counts already exist.

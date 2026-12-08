@@ -1,0 +1,129 @@
+--- hbf-related-pages-a6000-2026-12-03/fused-notify-v18/cosim_hbxim.cpp	2026-12-06 23:00:12
++++ hbf-related-pages-a6000-2026-12-03/pressure-normal-first-v20/cosim_hbxim.cpp	2026-12-07 10:58:18
+@@ -57,6 +57,7 @@
+ 
+ 
+  bool fused=(mode==8||mode==10),fair=(mode==9||mode==10);
++ bool normal_first=getenv("PRESSURE_NORMAL_FIRST")&&std::string(getenv("PRESSURE_NORMAL_FIRST"))=="1";
+  gpu_mode(mode);int policy=(mode==0||mode>=6)?0:(mode==4?10:(mode==5?11:8));
+  std::vector<Query>qs(qids.size());for(int i=0;i<(int)qids.size();i++)qs[i].qi=qids[i];int B=qs.size();
+  std::ofstream log;if(ledger)log.open(trace_prefix+"-ledger-b"+std::to_string(B)+"-q"+std::to_string(qids[0])+"-m"+std::to_string(mode)+".jsonl");
+@@ -133,8 +134,12 @@
+    e.schedule_at(Tick{e.now().value+dt},EventPhase::Completion,[&,cs,waves]{account();busy=false;for(int j=0;j<(int)cs.size();j++){int slot=cs[j];record("control_done",slot,qs[slot].rounds,0);accept(slot,waves[j]);}record("control_batch_done",-1,0,controlbatches);schedule();});return;
+   }
+   bool pressure=freeframes.empty()&&!credit&&!hbmpending;
+-  auto demand_ready=[&](Query&q){clean(q.readyD,3,true);return q.phase==2&&!q.readyD.empty()&&(q.readyD.size()>=U(batch)||q.readyD.size()==q.remaining||pressure);};
++  auto normal_ready=[&](Query&q){clean(q.readyD,3,true);return q.phase==2&&!q.readyD.empty()&&(q.readyD.size()>=U(batch)||q.readyD.size()==q.remaining);};
++  int normal_count=0,partial_count=0;for(auto&q:qs){if(normal_ready(q))++normal_count;else if(q.phase==2&&!q.readyD.empty())++partial_count;}
++  bool defer_partial=normal_first&&pressure&&normal_count>0;
++  auto demand_ready=[&](Query&q){return normal_ready(q)||(pressure&&!defer_partial&&q.phase==2&&!q.readyD.empty());};
+   int kind=2;for(auto&q:qs)if(demand_ready(q))kind=0;for(auto&q:qs)if(q.phase==3)kind=1;
++  if(kind==0&&pressure)record("pressure_choice",-1,normal_count,partial_count,defer_partial);
+   std::vector<int>slots,sizes,mandatory_sizes;std::vector<std::vector<R>>jobs,joined;std::vector<std::vector<I>>pages;
+   for(int j=0;j<B;j++){int slot=(gpu_cursor+j)%B;auto&q=qs[slot];bool eligible=false;
+    if(kind==1)eligible=q.phase==3;else if(kind==0)eligible=demand_ready(q);else{std::erase_if(q.readyP,[](const R&r){return r->state!=3||r->required;});eligible=mode>=2&&mode<6&&q.phase==2&&!q.readyP.empty()&&(q.readyP.size()>=32||pressure);}
+@@ -188,15 +193,15 @@
+  };
+  schedule();while(e.run_next())++events;account();need(done==B&&!busy&&!credit&&!hbmpending&&!pref_frames&&freeframes.size()==U(frames),"unfinished burst/drain");need(hbf.stats().page_reads==reads&&hbmbytes==reads*4096,"physical byte conservation");
+  U makespan=0;double avg=0;for(auto&q:qs){makespan=std::max(makespan,q.finish);avg+=double(q.finish)/B;for(auto&kv:q.requests)need(kv.second->state==6||kv.second->state==7,"request not retired");}
+- for(auto&q:qs){out<<std::setprecision(15)<<"{\"B\":"<<B<<",\"burst\":"<<burst<<",\"query\":"<<q.qi<<",\"mode\":"<<mode<<",\"arrival_ps\":0,\"latency_ps\":"<<q.finish<<",\"batch_end_ps\":"<<makespan<<",\"device_drain_ps\":"<<e.now().value<<",\"pages\":"<<q.reads<<",\"demand_pages\":"<<q.demanded<<",\"rounds\":"<<q.rounds<<",\"recall\":"<<q.hits/10.<<",\"score_ps\":"<<q.score<<",\"merge_ps\":"<<q.merge<<",\"control_ps\":"<<q.control<<",\"notifications\":"<<q.notifications<<",\"fair_grants\":"<<q.fair_grants<<",\"signals\":"<<q.signals<<",\"signal_cost_ps\":"<<q.signal_cost<<",\"ready_hits\":"<<q.ready_hits<<",\"inflight_hits\":"<<q.inflight_hits<<",\"rereads\":"<<q.rereads<<",\"proposed\":"<<q.proposed<<",\"pref_reads\":"<<q.pref_reads<<",\"promoted\":"<<q.promoted<<",\"cancelled\":"<<q.cancelled<<",\"discarded\":"<<q.discarded<<",\"rejected\":"<<q.rejected<<",\"spec_scored\":"<<q.spec_scored<<",\"spec_committed\":"<<q.spec_committed<<",\"mandatory_scored\":"<<q.mandatory_scored<<",\"read_after_return\":"<<q.read_after_return<<",\"opportunistic_jobs\":"<<q.opportunistic_jobs<<",\"piggyback_jobs\":"<<q.piggyback_jobs<<",\"piggyback_pages\":"<<q.piggyback_pages<<",\"peak_speculative\":"<<q.peakPref<<",\"ids\":[";for(int j=0;j<10;j++)out<<(j?",":"")<<q.ids[j];out<<"],\"wave_hashes\":[";for(int j=0;j<(int)q.hashes.size();j++)out<<(j?",":"")<<q.hashes[j];out<<"]}\n";}
+- out.flush();summary<<std::setprecision(15)<<"{\"B\":"<<B<<",\"burst\":"<<burst<<",\"mode\":"<<mode<<",\"mean_response_ps\":"<<avg<<",\"batch_end_ps\":"<<makespan<<",\"device_drain_ps\":"<<e.now().value<<",\"reads\":"<<reads<<",\"GPU_busy_ps\":"<<gputime<<",\"HBF_outstanding_ps\":"<<readtime<<",\"overlap_ps\":"<<overlap<<",\"global_frames\":"<<frames<<",\"peak_frames\":"<<peakframes<<",\"peak_inflight_pages\":"<<peakreads<<",\"gpu_batches\":"<<gpubatches<<",\"gpu_jobs\":"<<gpujobs<<",\"max_gpu_batch_queries\":"<<peakgpu<<",\"control_batches\":"<<controlbatches<<",\"max_control_batch_queries\":"<<maxcontrolbatch<<",\"pressure_flushes\":"<<pressureflushes<<",\"events\":"<<events<<",\"simulator_wall_s\":"<<std::chrono::duration<double>(std::chrono::steady_clock::now()-startwall).count()<<"}\n";summary.flush();std::cerr<<"DONE B="<<B<<" burst="<<burst<<" mode="<<mode<<" mean_ms="<<avg/1e9<<" batch_ms="<<makespan/1e9<<" drain_ms="<<e.now().value/1e9<<"\n";
++ for(auto&q:qs){out<<std::setprecision(15)<<"{\"pressure_normal_first\":"<<normal_first<<",\"B\":"<<B<<",\"burst\":"<<burst<<",\"query\":"<<q.qi<<",\"mode\":"<<mode<<",\"arrival_ps\":0,\"latency_ps\":"<<q.finish<<",\"batch_end_ps\":"<<makespan<<",\"device_drain_ps\":"<<e.now().value<<",\"pages\":"<<q.reads<<",\"demand_pages\":"<<q.demanded<<",\"rounds\":"<<q.rounds<<",\"recall\":"<<q.hits/10.<<",\"score_ps\":"<<q.score<<",\"merge_ps\":"<<q.merge<<",\"control_ps\":"<<q.control<<",\"notifications\":"<<q.notifications<<",\"fair_grants\":"<<q.fair_grants<<",\"signals\":"<<q.signals<<",\"signal_cost_ps\":"<<q.signal_cost<<",\"ready_hits\":"<<q.ready_hits<<",\"inflight_hits\":"<<q.inflight_hits<<",\"rereads\":"<<q.rereads<<",\"proposed\":"<<q.proposed<<",\"pref_reads\":"<<q.pref_reads<<",\"promoted\":"<<q.promoted<<",\"cancelled\":"<<q.cancelled<<",\"discarded\":"<<q.discarded<<",\"rejected\":"<<q.rejected<<",\"spec_scored\":"<<q.spec_scored<<",\"spec_committed\":"<<q.spec_committed<<",\"mandatory_scored\":"<<q.mandatory_scored<<",\"read_after_return\":"<<q.read_after_return<<",\"opportunistic_jobs\":"<<q.opportunistic_jobs<<",\"piggyback_jobs\":"<<q.piggyback_jobs<<",\"piggyback_pages\":"<<q.piggyback_pages<<",\"peak_speculative\":"<<q.peakPref<<",\"ids\":[";for(int j=0;j<10;j++)out<<(j?",":"")<<q.ids[j];out<<"],\"wave_hashes\":[";for(int j=0;j<(int)q.hashes.size();j++)out<<(j?",":"")<<q.hashes[j];out<<"]}\n";}
++ out.flush();summary<<std::setprecision(15)<<"{\"pressure_normal_first\":"<<normal_first<<",\"B\":"<<B<<",\"burst\":"<<burst<<",\"mode\":"<<mode<<",\"mean_response_ps\":"<<avg<<",\"batch_end_ps\":"<<makespan<<",\"device_drain_ps\":"<<e.now().value<<",\"reads\":"<<reads<<",\"GPU_busy_ps\":"<<gputime<<",\"HBF_outstanding_ps\":"<<readtime<<",\"overlap_ps\":"<<overlap<<",\"global_frames\":"<<frames<<",\"peak_frames\":"<<peakframes<<",\"peak_inflight_pages\":"<<peakreads<<",\"gpu_batches\":"<<gpubatches<<",\"gpu_jobs\":"<<gpujobs<<",\"max_gpu_batch_queries\":"<<peakgpu<<",\"control_batches\":"<<controlbatches<<",\"max_control_batch_queries\":"<<maxcontrolbatch<<",\"pressure_flushes\":"<<pressureflushes<<",\"events\":"<<events<<",\"simulator_wall_s\":"<<std::chrono::duration<double>(std::chrono::steady_clock::now()-startwall).count()<<"}\n";summary.flush();std::cerr<<"DONE B="<<B<<" burst="<<burst<<" mode="<<mode<<" mean_ms="<<avg/1e9<<" batch_ms="<<makespan/1e9<<" drain_ms="<<e.now().value/1e9<<"\n";
+ }
+ int main(int argc,char**argv){try{
+  need(argc==7,"cosim B q0 q1 mode0 mode1 outputprefix");int B=atoi(argv[1]),q0=atoi(argv[2]),q1=atoi(argv[3]),m0=atoi(argv[4]),m1=atoi(argv[5]);need(B==1||B==8,"B1/B8 only");need(m0>=0&&m1<=10&&m1>=m0,"bad modes");gpu_create_slots(B);gpu_mode(0);
+  for(int slot=0;slot<B;slot++)for(int k:{0,8}){gpu_use(slot);auto w=gpu_begin(48+slot,k);while(!w.done){if(w.n){gpu_take(nullptr,w.n);gpu_finalize();}w=gpu_next();}}
+  std::string prefix=argv[6];trace_prefix=prefix;std::ofstream out(prefix+".jsonl"),summary(prefix+"-bursts.jsonl"),audit(prefix+"-waves.jsonl");
+  int frames=getenv("TEST_FRAMES")?atoi(getenv("TEST_FRAMES")):8192;int batch=getenv("TEST_BATCH")?atoi(getenv("TEST_BATCH")):1024;
+- if(getenv("FULL_WARM")){std::ofstream wo(prefix+"-warm.jsonl"),wb(prefix+"-warm-bursts.jsonl"),wa;std::vector<int>ids;for(int j=0;j<B;j++)ids.push_back(48+j);for(int m=m0;m<=m1;m++)if(m==0||m==6||m==8||m==9||m==10)run(ids,m,frames,batch,-1,wo,wb,wa,false);}
++ if(getenv("FULL_WARM")){std::ofstream wo(prefix+"-warm.jsonl"),wb(prefix+"-warm-bursts.jsonl"),wa;std::vector<int>ids;for(int j=0;j<B;j++)ids.push_back(48+j);for(int m=m0;m<=m1;m++)if(m==0||m==8||m==10)run(ids,m,frames,batch,-1,wo,wb,wa,false);}
+  need((q1-q0)%B==0,"partial burst");int order=getenv("ORDER_SEED")?atoi(getenv("ORDER_SEED")):0;
+- for(int start=q0;start<q1;start+=B){std::vector<int>ids;for(int j=0;j<B;j++)ids.push_back(start+j);std::vector<int>modes;for(int m=m0;m<=m1;m++)if(m==0||m==6||m==8||m==9||m==10)modes.push_back(m);int burst=(start-q0)/B;std::rotate(modes.begin(),modes.begin()+((burst+order)%modes.size()),modes.end());if(order%2)std::reverse(modes.begin(),modes.end());for(int m:modes)run(ids,m,frames,batch,burst,out,summary,audit,start==q0);}
++ for(int start=q0;start<q1;start+=B){std::vector<int>ids;for(int j=0;j<B;j++)ids.push_back(start+j);std::vector<int>modes;for(int m=m0;m<=m1;m++)if(m==0||m==8||m==10)modes.push_back(m);int burst=(start-q0)/B;std::rotate(modes.begin(),modes.begin()+((burst+order)%modes.size()),modes.end());if(order%2)std::reverse(modes.begin(),modes.end());for(int m:modes)run(ids,m,frames,batch,burst,out,summary,audit,start==q0||getenv("TRACE_ALL"));}
+ }catch(const std::exception&e){std::cerr<<"FAIL "<<e.what()<<"\n";return 2;}}
+
+--- hbf-related-pages-a6000-2026-12-03/fused-notify-v18/audit_events.py	2026-12-06 23:02:17
++++ hbf-related-pages-a6000-2026-12-03/pressure-normal-first-v20/audit_events.py	2026-12-07 11:04:03
+@@ -2,16 +2,42 @@
+ from pathlib import Path
+ p=Path(__file__).resolve().parent
+ names=sys.argv[1:] or ['smoke','stress-late','stress-frames','smoke-b8','full-b8-r0','full-b8-r1','full-b1-r0','full-b1-r1'];results=[]
++if len(names)>1:
++ import concurrent.futures,subprocess
++ def verify_one(name):
++  with (p/(name+'-events-replay.log')).open('w') as f:subprocess.run([sys.executable,__file__,name],stdout=f,stderr=subprocess.STDOUT,check=True)
++  z=json.loads((p/('events-'+name+'.json')).read_text());print('PASS_FILE',name,len(z),flush=True);return z
++ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
++  for z in ex.map(verify_one,names):results.extend(z)
++ (p/('events-'+'-'.join(names)+'.json')).write_text(json.dumps(results,indent=2))
++ raise SystemExit(0)
+ for name in names:
+  rows=[json.loads(x) for x in (p/(name+'.jsonl')).open()];bursts=[json.loads(x) for x in (p/(name+'-bursts.jsonl')).open()]
+  for file in sorted(p.glob(name+'-ledger-*.jsonl')):
+   B,q0,mode=map(int,re.search(r'-b(\d+)-q(\d+)-m(\d+)\.jsonl$',file.name).groups())
+-  proposal_time={};merge_time={};qd=collections.Counter();fair_count=0;cfg=next(b for b in bursts if b["mode"]==mode and b["burst"]==0);req={};by_page={};queued_promoted=set();remaining={};spec=collections.Counter();done={};merged={};gpu_busy=False;kind=None;credit=0;frames=0;peak=0;last=0;gputime=0;readtime=0;overlap=0;stages=collections.Counter();promotions=0;promotion_states=collections.Counter();early_merges=0;returns_inflight=0;discards=0;mixed_snapshots=0;mixed_pages=0
++  proposal_time={};merge_time={};qd=collections.Counter();fair_count=0;burst=next(r["burst"] for r in rows if r["mode"]==mode and r["query"]==q0);cfg=next(b for b in bursts if b["mode"]==mode and b["burst"]==burst);phase={};choices=0;pressure_allowed=None;req={};by_page={};queued_promoted=set();remaining={};spec=collections.Counter();done={};merged={};gpu_busy=False;kind=None;credit=0;frames=0;peak=0;last=0;gputime=0;readtime=0;overlap=0;stages=collections.Counter();promotions=0;promotion_states=collections.Counter();early_merges=0;returns_inflight=0;discards=0;mixed_snapshots=0;mixed_pages=0
+   for l in file.open():
+    x=json.loads(l);t=x['t_ps'];ev=x['event'];s=x['slot'];i=x['id'];page=x['page'];assert t>=last
+    dt=t-last;gputime+=dt*gpu_busy;readtime+=dt*(credit>0);overlap+=dt*(gpu_busy and credit>0)
+    if gpu_busy:stages[kind]+=dt
+    last=t
++   if ev=='pressure_choice':
++    assert frames==cfg['global_frames'] and credit==0 and not any(r['state']==2 for r in req.values())
++    normal=partial=0;normal_slots=set();partial_slots=set()
++    for slot in range(B):
++     ready=sum(r['slot']==slot and r['state']==3 and r['required'] for r in req.values())
++     if phase.get(slot)==2 and ready:
++      if ready>=int(__import__('os').environ.get('TEST_BATCH',1024)) or ready==remaining[slot]:normal+=1;normal_slots.add(slot)
++      else:partial+=1;partial_slots.add(slot)
++    assert (page,i)==(normal,partial),('pressure snapshot',page,i,normal,partial)
++    assert x['value']==bool(cfg['pressure_normal_first'] and normal)
++    pressure_allowed=normal_slots if x['value'] else normal_slots|partial_slots
++    choices+=1
++   if ev=='wave_known':phase[s]=2
++   elif ev in ('control_start','score_start','merge_start'):phase[s]=4
++   elif ev=='score_done':phase[s]=2 if remaining[s]>1 else 3
++   elif ev=='merge_done':phase[s]=1
++   elif ev=='query_done':phase[s]=5
+    if ev=='fair_grant':
+     assert mode in (9,10) and qd[s]==0 and sum(qd.values())>0 and frames<cfg['global_frames']
+     resident=sum(r['state'] in (1,2,3) and not r['required'] for r in req.values())
+@@ -24,7 +50,7 @@
+     mixed_snapshots+=1;mixed_pages+=x['value']
+    elif ev in ('gpu_batch_start','control_batch_start'):
+     assert not gpu_busy;gpu_busy=True;kind='control' if ev=='control_batch_start' else ('merge' if page==1 else ('spec_score' if page==2 else ('mixed_score' if page==3 else 'demand_score')))
+-   elif ev in ('gpu_batch_done','control_batch_done'):assert gpu_busy;gpu_busy=False
++   elif ev in ('gpu_batch_done','control_batch_done'):assert gpu_busy;gpu_busy=False;pressure_allowed=None
+    elif ev=='wave_known':assert remaining.get(s,0)==0;remaining[s]=x['value'];merged[s]=False;qd[s]+=x['value']
+    elif ev=='read_issue':
+     assert s not in done and i not in req
+@@ -46,6 +72,7 @@
+    elif ev=='read_done':assert req[i]['state']==1;req[i]['state']=2;credit-=1
+    elif ev=='frame_ready':assert req[i]['state']==2;req[i]['state']=3
+    elif ev in ('score_start','spec_score_start'):
++    assert pressure_allowed is None or s in pressure_allowed,'ineligible pressure job'
+     r=req[i];assert gpu_busy and s not in done and r['state']==3 and r['required']==(ev=='score_start');r['state']=4
+    elif ev in ('score_done','spec_score_done'):
+     r=req[i];assert r['state']==4 and r['required']==(ev=='score_done');r['state']=5;frames-=1
+@@ -69,15 +96,15 @@
+     assert all(not r['required'] or r['state']==6 for r in req.values() if r['slot']==s)
+     if any(r['slot']==s and r['state'] in (1,2) for r in req.values()):returns_inflight+=1
+   assert sum(qd.values())==0
+-  assert fair_count==sum(r.get("fair_grants",0) for r in rows if r["mode"]==mode and r["burst"]==0)
++  assert fair_count==sum(r.get("fair_grants",0) for r in rows if r["mode"]==mode and r["burst"]==burst)
+   assert len(done)==B and not gpu_busy and credit==frames==0 and all(r['state'] in (6,7) for r in req.values())
+-  b=next(r for r in bursts if r['mode']==mode and r['burst']==0)
++  b=next(r for r in bursts if r['mode']==mode and r['burst']==burst)
+   assert (gputime,readtime,overlap,peak,len(req))==(b['GPU_busy_ps'],b['HBF_outstanding_ps'],b['overlap_ps'],b['peak_frames'],b['reads'])
+-  for r in [r for r in rows if r['mode']==mode and r['burst']==0]:assert done[r['query']-q0]==r['latency_ps']
+-  if name=='stress-late':
++  for r in [r for r in rows if r['mode']==mode and r['burst']==burst]:assert done[r['query']-q0]==r['latency_ps']
++  if name=='stress-late' and mode>=6:
+    assert promotion_states['1']+promotion_states['2']>0 or returns_inflight>0
+    if returns_inflight:assert b['device_drain_ps']>b['batch_end_ps']
+   if name=='stress-frames':assert b['pressure_flushes']>0
+-  results.append(dict(name=name,B=B,mode=mode,reads=len(req),peak_frames=peak,promotions=promotions,promotion_states=dict(promotion_states),merges_with_unscored_prefetch=early_merges,returns_with_inflight_prefetch=returns_inflight,discarded_reads=discards,resource_service_ps=dict(stages),mixed_snapshots=mixed_snapshots,mixed_pages=mixed_pages,causality_and_conservation_pass=True))
++  results.append(dict(name=name,B=B,mode=mode,burst=burst,pressure_choices=choices,reads=len(req),peak_frames=peak,promotions=promotions,promotion_states=dict(promotion_states),merges_with_unscored_prefetch=early_merges,returns_with_inflight_prefetch=returns_inflight,discarded_reads=discards,resource_service_ps=dict(stages),mixed_snapshots=mixed_snapshots,mixed_pages=mixed_pages,causality_and_conservation_pass=True))
+   print('PASS',name,mode,'promotions',promotions,'early_merges',early_merges,'return_inflight',returns_inflight,flush=True)
+ (p/('events-'+ '-'.join(names)+'.json')).write_text(json.dumps(results,indent=2))

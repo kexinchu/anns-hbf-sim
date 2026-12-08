@@ -1,0 +1,91 @@
+{
+  "main_cases": 200,
+  "controls": 48,
+  "all_paths_and_answers_equal_v9": true,
+  "ledger": {
+    "file": "hbxim-ledger-q80-k0-r0.jsonl",
+    "pages": 9712,
+    "rounds": 8,
+    "peak_inflight_pages": 3395,
+    "peak_frames": 3395,
+    "overlap_ps": 55072004,
+    "latency_ps": 1150202002,
+    "merge_calls": 8,
+    "score_batches": 14
+  },
+  "negative_checks_rejected": [
+    "duplicate_read",
+    "score_before_visibility",
+    "merge_before_scores"
+  ],
+  "GPU_guard_samples": 2597,
+  "foreign_GPU_processes": false,
+  "control_results": [
+    {
+      "mode": "matched-window",
+      "k": 0,
+      "queries": 8,
+      "latency_ms": 1.3201733775,
+      "merge_ms": 0.202776006625,
+      "score_ms": 0.098184009375,
+      "primary_subset_ms": 1.279325127375,
+      "old_subset_ms": 1.387867126625,
+      "old_subset_merge_ms": 0.509632009875
+    },
+    {
+      "mode": "matched-window",
+      "k": 4,
+      "queries": 8,
+      "latency_ms": 2.47818587675,
+      "merge_ms": 0.2339320035,
+      "score_ms": 0.265264027,
+      "primary_subset_ms": 1.934366627375,
+      "old_subset_ms": 3.244029627,
+      "old_subset_merge_ms": 1.497096032375
+    },
+    {
+      "mode": "no-overlap",
+      "k": 0,
+      "queries": 8,
+      "latency_ms": 1.382937502625,
+      "merge_ms": 0.20138800575,
+      "score_ms": 0.0964320095,
+      "primary_subset_ms": 1.279325127375,
+      "old_subset_ms": 1.387867126625,
+      "old_subset_merge_ms": 0.509632009875
+    },
+    {
+      "mode": "no-overlap",
+      "k": 4,
+      "queries": 8,
+      "latency_ms": 3.126672629,
+      "merge_ms": 0.232020003,
+      "score_ms": 0.260072026375,
+      "primary_subset_ms": 1.934366627375,
+      "old_subset_ms": 3.244029627,
+      "old_subset_merge_ms": 1.497096032375
+    },
+    {
+      "mode": "deferred-single",
+      "k": 0,
+      "queries": 8,
+      "latency_ms": 1.3443203775,
+      "merge_ms": 0.236776005125,
+      "score_ms": 0.09390800825,
+      "primary_subset_ms": 1.279325127375,
+      "old_subset_ms": 1.387867126625,
+      "old_subset_merge_ms": 0.509632009875
+    },
+    {
+      "mode": "deferred-single",
+      "k": 4,
+      "queries": 8,
+      "latency_ms": 2.733416690375,
+      "merge_ms": 0.507660004625,
+      "score_ms": 0.263756028875,
+      "primary_subset_ms": 1.934366627375,
+      "old_subset_ms": 3.244029627,
+      "old_subset_merge_ms": 1.497096032375
+    }
+  ]
+}

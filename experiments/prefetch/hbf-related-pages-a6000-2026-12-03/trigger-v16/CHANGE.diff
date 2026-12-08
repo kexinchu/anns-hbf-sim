@@ -1,0 +1,175 @@
+--- v15/policy.cuh
++++ v16/policy.cuh
+@@ -57,6 +57,7 @@
+  // A single256-thread block covers all64/256 sources. No thread-local return
+  // before the barrier: all choices observe the identical demand/cache snapshot.
+  if(a.s->round==0||a.s->done)return;
++ if(a.s->extra==10){bool useful=false;for(int j=0;j<10;j++)if(a.front[j]&&a.s->nchosen&&ident(a.front[j])==a.chosen[0])useful=true;if(!useful)return;}
+  int i=threadIdx.x;
+  if(i<min(parents,a.s->nchosen)*64){
+   U id=a.chosen[i/64],p=a.inv[id]/3,r=a.inv[id]%3;
+@@ -74,10 +75,30 @@
+  __syncthreads();
+  int at=a.s->ndemand+i;if(!a.s->nonblocking&&at<a.s->npage&&at<MAXP)a.seen[a.pages[at]]=a.s->epoch;
+ }
++// v16: cheap query-progress gate and deferred-frontier lookahead.
++// All inputs are committed frontier scores and already cached neighbor lists.
++__global__ void deferred_prefetch(Dev a,U*pref){
++ if(a.s->round==0||a.s->done)return;
++ __shared__ int best;
++ int i=threadIdx.x;if(i==0)best=512;
++ __syncthreads();
++ if(i<a.s->beam){K k=a.front[i];if(k&&a.expanded[ident(k)]!=(U)a.s->epoch)atomicMin(&best,i);}
++ __syncthreads();
++ if(best==512||i>=64)return;
++ U parent=ident(a.front[best]);
++ U p=a.inv[parent]/3,r=a.inv[parent]%3;
++ U v=((U*)(a.cache+(size_t)a.slot[p]*4096+r*1056+800))[i];U dest=a.inv[v]/3;
++ if(a.seen[dest]==(U)a.s->epoch)return;
++ U ver=(U(a.s->epoch)<<12)|U(a.s->round),history=atomicAdd(a.prefetch_round+dest,0u);
++ if((history>>12)==(U)a.s->epoch&&history!=ver)return;
++ if(atomicExch(a.prefetch_round+dest,ver)!=ver){pref[dest]=a.s->epoch;int at=atomicAdd(&a.s->npage,1);if(at<MAXP)a.pages[at]=dest;else atomicExch(&a.s->error,11);}
++}
++
+ // Shared vote buffers are query-private; only immutable graph metadata is shared.
+ static void enqueue_policy(Dev a,U*pref,int policy,cudaStream_t st){
+  if(!policy)return;
+- if(policy>=8){top_parent_prefetch<<<1,256,0,st>>>(a,pref,policy==8?1:4);return;}
++ if(policy==11){deferred_prefetch<<<1,256,0,st>>>(a,pref);return;}
++ if(policy>=8){top_parent_prefetch<<<1,256,0,st>>>(a,pref,policy==9?4:1);return;}
+  if(policy==1){related_per_anchor<<<32,128,0,st>>>(a,pref);mark_extras<<<256,128,0,st>>>(a);return;}
+  reset_policy<<<256,128,0,st>>>(a);
+  if(policy>=4)rank_anchor_weight<<<32,128,0,st>>>(a);
+--- v15/backend.cu
++++ v16/backend.cu
+@@ -52,7 +52,7 @@
+  for(int i=threadIdx.x;i<512;i+=256)a.front[i]=0;
+ }
+ __global__ void pack_states(State**source,State*dest,int n){int i=threadIdx.x;if(i<n)dest[i]=*source[i];}
+-struct Context{Dev a;State*initial_state;Graph*initial[10];U*pref,*prefpages;K*prefkeys;int*prefn,*prefoff,*mixed_nd,*mixed_po;int prefcount=0;vector<U>prefids;int*offset,*actual;K*s1,*s2;cudaStream_t st;State*h;Graph*meta[10];map<int,Scoring*>payload;map<int,Merge*>merges;vector<U>gt;int epoch=0,qi=0,k=0,wave_total=0,wave_seen=0;bool finalized=true,radix=true;};
++struct Context{Dev a;State*initial_state;Graph*initial[12];U*pref,*prefpages;K*prefkeys;int*prefn,*prefoff,*mixed_nd,*mixed_po;int prefcount=0;vector<U>prefids;int*offset,*actual;K*s1,*s2;cudaStream_t st;State*h;Graph*meta[12];map<int,Scoring*>payload;map<int,Merge*>merges;vector<U>gt;int epoch=0,qi=0,k=0,wave_total=0,wave_seen=0;bool finalized=true,radix=true;};
+ static Context*c;static bool nonblocking_mode=false;
+ static vector<Context*> contexts;
+ static State**state_table;static State*state_pack,*state_host;
+@@ -63,8 +63,8 @@
+  CK(cudaMemset(a.seen,0,NP*4));CK(cudaMemset(a.expanded,0,N*4));}
+ c->pref=alloc<U>(NP);CK(cudaMemset(c->pref,0,NP*4));c->a.prefetch_tag=c->pref;c->a.prefetch_ref=alloc<U>(NP);c->a.prefetch_round=alloc<U>(NP);CK(cudaMemset(c->a.prefetch_round,0,NP*4));c->prefkeys=alloc<K>(MAXP*3);c->prefpages=alloc<U>(MAXP);c->prefn=alloc<int>(1);c->prefoff=alloc<int>(1);c->mixed_nd=alloc<int>(1);c->mixed_po=alloc<int>(1);c->a.anchor_weight=alloc<U>(NP);CK(cudaMemset(c->a.anchor_weight,0,NP*4));CK(cudaMemset(c->a.prefetch_ref,0,NP*4));CK(cudaStreamCreate(&c->st));CK(cudaMallocHost(&c->h,sizeof(State)));c->gt=load<U>("gt.u32",1760);
+  c->initial_state=alloc<State>(1);c->offset=alloc<int>(1);c->actual=alloc<int>(1);c->s1=alloc<K>(16384);c->s2=alloc<K>(16384);c->radix=!(getenv("MERGE_IMPL")&&string(getenv("MERGE_IMPL"))=="faiss");
+- for(int k=0;k<=9;k++)c->meta[k]=new Graph([=]{prepare<<<1,256,0,c->st>>>(c->a);demand<<<32,128,0,c->st>>>(c->a);set_demand<<<1,1,0,c->st>>>(c->a);enqueue_policy(c->a,c->pref,k,c->st);},c->st);
+- for(int k=0;k<=9;k++)c->initial[k]=new Graph([=]{init_buffered<<<1,256,0,c->st>>>(c->a,c->initial_state);enqueue_policy(c->a,c->pref,k,c->st);},c->st);
++ for(int k=0;k<=11;k++)c->meta[k]=new Graph([=]{prepare<<<1,256,0,c->st>>>(c->a);demand<<<32,128,0,c->st>>>(c->a);set_demand<<<1,1,0,c->st>>>(c->a);enqueue_policy(c->a,c->pref,k,c->st);},c->st);
++ for(int k=0;k<=11;k++)c->initial[k]=new Graph([=]{init_buffered<<<1,256,0,c->st>>>(c->a,c->initial_state);enqueue_policy(c->a,c->pref,k,c->st);},c->st);
+  for(int cap=4;cap<=MAXP;cap*=2)c->payload[cap]=new Scoring(c->a,cap,c->st,c->offset,c->prefkeys,c->mixed_nd,c->mixed_po);
+  map<int,int>policy;ifstream config("merge_policy.cfg");int pc,pm;while(config>>pc>>pm)policy[pc]=pm;
+  for(int cap=256;cap<=131072;cap*=2){int mode=policy.count(cap)?policy[cap]:2;
+--- v15/cosim_hbxim.cpp
++++ v16/cosim_hbxim.cpp
+@@ -56,7 +56,7 @@
+  };
+ 
+ 
+- gpu_mode(mode);int policy=mode==0?0:8;
++ gpu_mode(mode);int policy=mode==0?0:(mode==4?10:(mode==5?11:8));
+  std::vector<Query>qs(qids.size());for(int i=0;i<(int)qids.size();i++)qs[i].qi=qids[i];int B=qs.size();
+  std::ofstream log;if(ledger)log.open(trace_prefix+"-ledger-b"+std::to_string(B)+"-q"+std::to_string(qids[0])+"-m"+std::to_string(mode)+".jsonl");
+  auto record=[&](const char*event,int slot,U page,U id,U value=0){if(ledger)log<<"{\"event\":\""<<event<<"\",\"t_ps\":"<<e.now().value<<",\"slot\":"<<slot<<",\"page\":"<<page<<",\"id\":"<<id<<",\"value\":"<<value<<"}\n";};
+@@ -132,7 +132,7 @@
+     need(!pages.back().empty(),"empty score job");if(kind==2)++q.opportunistic_jobs;if(kind==0&&pressure)++pressureflushes;
+    }
+    mandatory_sizes.push_back(pages.back().size());
+-   if(mode==3&&kind==0){
++   if(mode>=3&&kind==0){
+     // Snapshot ready pages without waiting, reducing neither the demand prefix nor its admission priority.
+     std::erase_if(q.readyP,[](const R&r){return r->state!=3||r->required;});int appended=0;
+     while(!q.readyP.empty()&&appended<64){R r=q.readyP.front();q.readyP.pop_front();need(r->state==3&&!r->required,"invalid piggyback");r->state=4;jobs.back().push_back(r);pages.back().push_back(r->page);++appended;}
+@@ -142,7 +142,7 @@
+   }
+   if(slots.empty())return;gpu_cursor=(slots.back()+1)%B;
+   std::vector<const I*>ptrs;for(auto&ps:pages)ptrs.push_back(ps.data());std::vector<Timing>timing(slots.size());std::vector<double>completion(slots.size());
+-  int gpu_kind=(mode==3&&kind==0)?3:kind;double span=gpu_batch(gpu_kind,slots.size(),slots.data(),ptrs.data(),sizes.data(),timing.data(),completion.data(),mandatory_sizes.data());U duration=ticks(span);
++  int gpu_kind=(mode>=3&&kind==0)?3:kind;double span=gpu_batch(gpu_kind,slots.size(),slots.data(),ptrs.data(),sizes.data(),timing.data(),completion.data(),mandatory_sizes.data());U duration=ticks(span);
+   account();busy=true;++gpubatches;gpujobs+=slots.size();peakgpu=std::max(peakgpu,U(slots.size()));record("gpu_batch_start",-1,gpu_kind,gpubatches,slots.size());
+   for(int j=0;j<(int)slots.size();j++){int slot=slots[j];auto&q=qs[slot];U dt=ticks(completion[j]);need(dt<=duration+10000,"GPU child beyond batch");dt=std::min(dt,duration);
+    if(kind!=1){q.score+=ticks(timing[j].score_us);for(auto&r:jobs[j])record(!r->required?"spec_score_start":"score_start",slot,r->page,r->id,dt);}
+@@ -168,11 +168,11 @@
+  out.flush();summary<<std::setprecision(15)<<"{\"B\":"<<B<<",\"burst\":"<<burst<<",\"mode\":"<<mode<<",\"mean_response_ps\":"<<avg<<",\"batch_end_ps\":"<<makespan<<",\"device_drain_ps\":"<<e.now().value<<",\"reads\":"<<reads<<",\"GPU_busy_ps\":"<<gputime<<",\"HBF_outstanding_ps\":"<<readtime<<",\"overlap_ps\":"<<overlap<<",\"global_frames\":"<<frames<<",\"peak_frames\":"<<peakframes<<",\"peak_inflight_pages\":"<<peakreads<<",\"gpu_batches\":"<<gpubatches<<",\"gpu_jobs\":"<<gpujobs<<",\"max_gpu_batch_queries\":"<<peakgpu<<",\"control_batches\":"<<controlbatches<<",\"max_control_batch_queries\":"<<maxcontrolbatch<<",\"pressure_flushes\":"<<pressureflushes<<",\"events\":"<<events<<",\"simulator_wall_s\":"<<std::chrono::duration<double>(std::chrono::steady_clock::now()-startwall).count()<<"}\n";summary.flush();std::cerr<<"DONE B="<<B<<" burst="<<burst<<" mode="<<mode<<" mean_ms="<<avg/1e9<<" batch_ms="<<makespan/1e9<<" drain_ms="<<e.now().value/1e9<<"\n";
+ }
+ int main(int argc,char**argv){try{
+- need(argc==7,"cosim B q0 q1 mode0 mode1 outputprefix");int B=atoi(argv[1]),q0=atoi(argv[2]),q1=atoi(argv[3]),m0=atoi(argv[4]),m1=atoi(argv[5]);need(B==1||B==8,"B1/B8 only");need(m0>=0&&m1<=3&&m1>=m0,"bad modes");gpu_create_slots(B);gpu_mode(0);
++ need(argc==7,"cosim B q0 q1 mode0 mode1 outputprefix");int B=atoi(argv[1]),q0=atoi(argv[2]),q1=atoi(argv[3]),m0=atoi(argv[4]),m1=atoi(argv[5]);need(B==1||B==8,"B1/B8 only");need(m0>=0&&m1<=5&&m1>=m0,"bad modes");gpu_create_slots(B);gpu_mode(0);
+  for(int slot=0;slot<B;slot++)for(int k:{0,8}){gpu_use(slot);auto w=gpu_begin(48+slot,k);while(!w.done){if(w.n){gpu_take(nullptr,w.n);gpu_finalize();}w=gpu_next();}}
+  std::string prefix=argv[6];trace_prefix=prefix;std::ofstream out(prefix+".jsonl"),summary(prefix+"-bursts.jsonl"),audit(prefix+"-waves.jsonl");
+  int frames=getenv("TEST_FRAMES")?atoi(getenv("TEST_FRAMES")):8192;int batch=getenv("TEST_BATCH")?atoi(getenv("TEST_BATCH")):1024;
+- if(getenv("FULL_WARM")){std::ofstream wo(prefix+"-warm.jsonl"),wb(prefix+"-warm-bursts.jsonl"),wa;std::vector<int>ids;for(int j=0;j<B;j++)ids.push_back(48+j);for(int m=m0;m<=m1;m++)run(ids,m,frames,batch,-1,wo,wb,wa,false);}
++ if(getenv("FULL_WARM")){std::ofstream wo(prefix+"-warm.jsonl"),wb(prefix+"-warm-bursts.jsonl"),wa;std::vector<int>ids;for(int j=0;j<B;j++)ids.push_back(48+j);for(int m=m0;m<=m1;m++)if(m!=1&&m!=2)run(ids,m,frames,batch,-1,wo,wb,wa,false);}
+  need((q1-q0)%B==0,"partial burst");int order=getenv("ORDER_SEED")?atoi(getenv("ORDER_SEED")):0;
+- for(int start=q0;start<q1;start+=B){std::vector<int>ids;for(int j=0;j<B;j++)ids.push_back(start+j);std::vector<int>modes;for(int m=m0;m<=m1;m++)modes.push_back(m);int burst=(start-q0)/B;std::rotate(modes.begin(),modes.begin()+((burst+order)%modes.size()),modes.end());if(order%2)std::reverse(modes.begin(),modes.end());for(int m:modes)run(ids,m,frames,batch,burst,out,summary,audit,start==q0);}
++ for(int start=q0;start<q1;start+=B){std::vector<int>ids;for(int j=0;j<B;j++)ids.push_back(start+j);std::vector<int>modes;for(int m=m0;m<=m1;m++)if(m!=1&&m!=2)modes.push_back(m);int burst=(start-q0)/B;std::rotate(modes.begin(),modes.begin()+((burst+order)%modes.size()),modes.end());if(order%2)std::reverse(modes.begin(),modes.end());for(int m:modes)run(ids,m,frames,batch,burst,out,summary,audit,start==q0);}
+ }catch(const std::exception&e){std::cerr<<"FAIL "<<e.what()<<"\n";return 2;}}
+--- v15/audit_search.py
++++ v16/audit_search.py
+@@ -16,6 +16,7 @@
+   dest=inv[np.asarray(graph[ids_on([page])]).ravel()]//3;dest=dest[dest!=page];u,c=np.unique(dest,return_counts=True);ix=np.lexsort((u,-c))[:32];dirs[page]=u[ix].tolist()
+  return dirs[page]
+ def replay(r,ws):
++ deferred_ranks=[];proposal_waves=0;proposals_total=0
+  visible=set();expanded=set();attempted=set();front=[];chosen=[];required=set();roundno=-1;commits=0;demandcount=0;committed_count=0;spec_pages=set();used_spec_pages=set();used_spec_nodes=0
+  for w in ws:
+   assert w['query']==r['query'] and w['mode']==r['mode']
+@@ -32,14 +33,20 @@
+    if w['event']=='terminal':assert not chosen and roundno>0;continue
+    assert w['nd']==len(demand) and set(w['pages'][:w['nd']])==demand,'wrong demand set'
+    proposed=set()
+-   if r['mode'] and roundno>0 and chosen:
++   if r['mode'] and roundno>0 and chosen and r['mode']!=5 and (r['mode']!=4 or chosen[0] in [i for _,i in front[:10]]):
+     anchors=set(map(int,(inv[np.asarray(graph[chosen[:1]]).ravel()]//3).tolist()))&demand
+     for a in anchors:
+      for v in directory(a):
+       if v in visible or v in demand or (r['mode']>=2 and v in attempted):continue
+       proposed.add(v);break
++   if r['mode']==5 and roundno>0 and chosen:
++    deferred=[i for _,i in front if i not in expanded][:1]
++    if deferred:
++     deferred_ranks.append(next(j+1 for j,(_,i) in enumerate(front) if i==deferred[0]))
++     proposed=set(map(int,(inv[np.asarray(graph[deferred]).ravel()]//3).tolist()))-visible-demand-attempted
+    assert set(w['pages'][w['nd']:])==proposed,('wrong prefetch proposals',r['query'],r['mode'],roundno,sorted(set(w['pages'][w['nd']:])-proposed)[:10],sorted(proposed-set(w['pages'][w['nd']:]))[:10])
+    assert len(w['pages'])==len(demand|proposed)
++   proposal_waves+=bool(proposed);proposals_total+=len(proposed)
+    attempted.update(proposed);demandcount+=len(demand)
+    required=demand|proposed if r['mode']==1 else demand
+   elif w['event']=='commit':
+@@ -52,17 +59,32 @@
+   else:raise AssertionError('unknown event')
+  assert ws[-1]['event']=='terminal' and not required
+  assert [i for _,i in front[:10]]==r['ids'],'wrong top10'
++ assert proposals_total==r['proposed']
+  assert commits==r['rounds'] and demandcount==r['demand_pages']
+  assert committed_count==r['mandatory_scored']+r['spec_committed']
+- return dict(query=r['query'],mode=r['mode'],B=r['B'],commits=commits,committed_pages=committed_count,CPU_exact_top10_equal=True,speculative_committed_pages=len(spec_pages),speculative_pages_later_expanded=len(used_spec_pages),speculative_nodes_later_expanded=used_spec_nodes,top10_nodes_from_speculative_pages=sum(int(inv[i]//3) in spec_pages for _,i in front[:10]))
++ return dict(proposal_waves=proposal_waves,proposals_total=proposals_total,deferred_parent_front_ranks=deferred_ranks,query=r['query'],mode=r['mode'],B=r['B'],commits=commits,committed_pages=committed_count,CPU_exact_top10_equal=True,speculative_committed_pages=len(spec_pages),speculative_pages_later_expanded=len(used_spec_pages),speculative_nodes_later_expanded=used_spec_nodes,top10_nodes_from_speculative_pages=sum(int(inv[i]//3) in spec_pages for _,i in front[:10]))
+ names=sys.argv[1:] or ['smoke'];result=[]
++# Independent completed run files can be replayed concurrently after GPU timing.
++# Each subprocess executes the identical single-file verifier above.
++if len(names)>1:
++ import concurrent.futures,subprocess
++ def verify_one(name):
++  with (p/(name+'-cpu-replay.log')).open('w') as log:
++   subprocess.run([sys.executable,__file__,name],stdout=log,stderr=subprocess.STDOUT,check=True)
++  obj=json.loads((p/('audit-'+name+'.json')).read_text());assert obj['CPU_replay_pass']
++  print('PASS_FILE',name,len(obj['cases']),flush=True);return obj['cases']
++ with concurrent.futures.ThreadPoolExecutor(max_workers=min(4,len(names))) as pool:
++  for cases in pool.map(verify_one,names):result.extend(cases)
++ (p/('audit-'+ '-'.join(names)+'.json')).write_text(json.dumps(dict(cases=result,CPU_replay_pass=True),indent=2))
++ raise SystemExit(0)
++
+ for name in names:
+  rows=[json.loads(s) for s in (p/(name+'.jsonl')).open()];events=collections.defaultdict(list)
+  for l in (p/(name+'-waves.jsonl')).open():
+   w=json.loads(l);events[w['query'],w['mode']].append(w)
+  for r in rows:
+   # Every nonblocking execution is replayed, including timing-dependent paths.
+-  if r['mode']>=2 or name.startswith('smoke') or name.startswith('stress'):
++  if r['mode']>=0 or name.startswith('smoke') or name.startswith('stress'):
+    result.append(replay(r,events[r['query'],r['mode']]));print('PASS',name,r['query'],r['mode'],flush=True)
+  if name.startswith('smoke'):
+   for m in sorted({r['mode'] for r in rows if r['mode']>=2}):
