@@ -1,0 +1,32 @@
+[
+  {
+    "command": "python3 -B tests/payload_model_contract.py",
+    "exit_code": 0,
+    "stdout": "PASS: 150 independent scheduler cases, cache fill/merge/eviction, byte conservation, slot sensitivity, 11 negatives\nPASS monotonic-issue regression and 200 independent cache-transition cases\n",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B tests/payload_launch_contract.py",
+    "exit_code": 0,
+    "stdout": "PASS: launch/cache-policy oracles, 100 independent residency schedules, >4 in-flight witness, 7 negatives\n",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B tests/payload_resources_contract.py",
+    "exit_code": 0,
+    "stdout": "{\"independent_schedules\": 200, \"operations\": 20000, \"negatives\": 10, \"resource_conservation\": true, \"hardware_accepted\": false}\n",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B tests/resource_probe_contract.py",
+    "exit_code": 0,
+    "stdout": "{\"protocol_hash_verified\": true, \"cases_per_seed\": 118, \"overlap_oracles\": 3, \"negative_tests\": 5, \"contract_reads_blind_results\": false}\n",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B tests/anns_live_contract.py",
+    "exit_code": 0,
+    "stdout": "{\"issue_oracles\": 200, \"cache_oracles\": 200, \"cross_CTA_eviction_changes_query_time\": true, \"shared_L2_merge_and_SM_isolation\": true, \"negatives\": 7, \"hardware_accepted\": false}\n",
+    "stderr": ""
+  }
+]

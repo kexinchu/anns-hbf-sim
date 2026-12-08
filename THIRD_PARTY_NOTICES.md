@@ -2,7 +2,9 @@
 
 Project-authored source and the EventLab overlay are offered under Apache-2.0.
 Dependencies are fetched at immutable revisions in `pins.json`; their original
-licenses remain in each checkout. They are not relicensed or bundled here.
+licenses remain in each checkout. Complete dependency checkouts are not bundled or relicensed here. Historical
+HBXim source excerpts in the research archive retain MIT terms; see
+[archived dependency licenses](licenses/README.md).
 
 - HBF-EventLab, sjtu-epcc: Apache-2.0. The build overlay modifies execution configuration,
   device driver and configuration serialization. `protocol_probe.cpp` also uses its
