@@ -7,7 +7,7 @@
 - Git候选：8,909份，原始逻辑大小170,713,705 bytes，含仓库已有文件，不等于新增文件数。
 - 本地外部工件：36,623份，30,257,030,261 bytes。优先使用APFS写时复制，保留原来源；原始日志、数据、二进制、profile和归档不新加入普通Git。尚未发布外部下载资源。
 - 统一清单：`manifests/research-assets.jsonl`；保留每条source、target、SHA256、状态、原因、依赖和owner。所有源/目标复制哈希在迁入时校验，Git候选另由verify_assets.py复核8,909/8,909，无错误。
-- README、.gitignore、第三方notice的原版本保存于本地artifacts/curation-originals；清单同时记录原hash与整合后的hash。其他冻结代码/报告不改写。
+- README、.gitignore、第三方notice及CI workflow的原版本保存于本地artifacts/curation-originals；清单同时记录原hash与整合后的hash。其他冻结代码/报告不改写。
 - HBXim历史源码片段附MIT许可证和来源说明。4条待审查文件作为本地工件保留，未作为新Git源码发布；不更改原有第三方权利。
 
 ## 本次实际执行
@@ -34,3 +34,7 @@
 冻结实验源码、历史表格和研究笔记保持原字节，包括原有尾随空白；全量diff --check因此仍报告历史空白问题，不对它宣称通过。新增整理工具、目录索引及本次实际修改文件的定向diff --check通过。禁止为使格式检查变绿而改写冻结证据及其SHA。
 
 提交集隔离目录中的8,909份候选文件另行验证，0缺失/0哈希不一致（PACKAGED_INTEGRITY.json）。目录索引22个相对文件链接全部存在。原第三方checkout HEAD与pins全部匹配且无tracked修改。
+
+## 已补齐的CPU依赖声明
+
+新增requirements-cpu.txt（NumPy 2.4.3），README复现命令与GitHub CI显式安装，CI选用Python 3.13。原NumPy只出现在可选Faiss环境中，新CPU契约原先会依赖本机已有包。独立venv仅安装该CPU依赖后，隔离提交集的13项新增契约再次全部通过（CPU_ENV_CONTRACTS.json）。这不改变CUDA代码或历史实验结果。

@@ -42,6 +42,7 @@ hardware performance predictions, even where its fitted device intervals agree.
 Requires Python 3, Git, CMake >=3.20 and a C++20 compiler. No GPU required.
 
 ```sh
+python3 -m pip install -r requirements-cpu.txt
 python3 bootstrap.py
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON
 cmake --build build -j 4
