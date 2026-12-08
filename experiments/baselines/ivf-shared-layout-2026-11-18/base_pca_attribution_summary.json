@@ -1,0 +1,123 @@
+{
+  "scope": "1024 primary validation only; no test read; base-only page grouping plus same training-query bank mapping",
+  "base_only_striped": {
+    "uncoalesced_pages": 760.3984375,
+    "service_us": 21.745124999999994,
+    "p50_completion_us": 21.745124999999994,
+    "p99_completion_us": 21.745124999999994,
+    "lb_us": 21.5475,
+    "pages": 760.3984375,
+    "bytes": 3114592.0,
+    "max_bank": 7.921875,
+    "imbalance": 2.6671952025057237,
+    "senses": 760.3984375
+  },
+  "base_only_trainedbank": {
+    "uncoalesced_pages": 760.3984375,
+    "service_us": 20.890781249999996,
+    "p50_completion_us": 20.890781249999996,
+    "p99_completion_us": 20.890781249999996,
+    "lb_us": 20.6921875,
+    "pages": 760.3984375,
+    "bytes": 3114592.0,
+    "max_bank": 7.607421875,
+    "imbalance": 2.5592659496320986,
+    "senses": 760.3984375
+  },
+  "builder": {
+    "method": "unscaled per-IVF-cell PCA fitted solely to base vectors in that cell",
+    "query_files_read": [],
+    "centering": "covariance uses base cell mean; rotated packing features subtract existing cell centroid",
+    "packing": "identical recursive largest-variance median splits, capacity5; global concatenation preserves identical cross-cell tail rule",
+    "base": {
+      "path": "/home/kec23008/docker-sys/OOD-ANNS/data/Text2Image10M/base.10M.fbin",
+      "bytes": 8000000008,
+      "mtime_ns": 1761346180589855361
+    },
+    "labels_sha256": "b8f2851156b473299916df70e99be56af59a38c2110b2d72ce2df7676af70c8d",
+    "centers_sha256": "7571f23add0f80863403c2820fcc3756958fbcd9088ea02b595a4cf656ad851b",
+    "source_sha256": "3f6ce9b05e076558dddf9b5d92b548e100e6de1f04e066681ae13c7ae50a4056",
+    "output_sha256": "f518ced28bf31c4d6365e7737566e09750dc22cf52f0a918378786923a6d8e23",
+    "pages_sha256": "8d27f29fd88b5ecf87b6d383712f06e4ed0ea401eb7f28f6dc10c095821e27c6",
+    "vectors": 10000000,
+    "pages": 2000000,
+    "occupancy_min": 5,
+    "occupancy_max": 5,
+    "max_orth_error": 5.773159728050814e-15,
+    "max_trace_error": 6.106226635438361e-16,
+    "elapsed_s": 142.41040002834052,
+    "threads": 4
+  },
+  "bank_fit": {
+    "host": "cloudsys01.engr.uconn.edu",
+    "train": "t2i/gpu_t2i_train_p256_r1024.npz",
+    "train_sha256": "e92f6ee15265f26b6422b2b202ffbbd782ada9fa12d08e8dbc65cd10f5c9f033",
+    "layout": "t2i/base_pca_control/base_local_pca.npy",
+    "layout_sha256": "f518ced28bf31c4d6365e7737566e09750dc22cf52f0a918378786923a6d8e23",
+    "output_sha256": "813babd98779d10050940980b9748c5629dd2147af7be2be08a9dc832358c966",
+    "train_queries": 32768,
+    "touched_pages": 1947670,
+    "pages": 2000000,
+    "seconds": 74.92090559005737,
+    "semantics": "same training-only greedy bank placement as geometric/metric controls; untouched slots fixed; exact bank quotas; no validation selection"
+  },
+  "comparisons": {
+    "recursive_geometry": {
+      "reference_means": {
+        "uncoalesced_pages": 791.45703125,
+        "service_us": 21.327489583333332,
+        "p50_completion_us": 21.327489583333332,
+        "p99_completion_us": 21.327489583333332,
+        "lb_us": 21.127812499999997,
+        "pages": 791.45703125,
+        "bytes": 3241808.0,
+        "max_bank": 7.767578125,
+        "imbalance": 2.509432285234578,
+        "senses": 791.45703125
+      },
+      "base_pca_savings_us": 0.4367083333333331,
+      "paired_normal_ci95": [
+        0.251008562546709,
+        0.6224081041199572
+      ]
+    },
+    "query_eigenbasis": {
+      "reference_means": {
+        "uncoalesced_pages": 775.37109375,
+        "service_us": 21.145885416666662,
+        "p50_completion_us": 21.145885416666662,
+        "p99_completion_us": 21.145885416666662,
+        "lb_us": 20.9471875,
+        "pages": 775.37109375,
+        "bytes": 3175920.0,
+        "max_bank": 7.701171875,
+        "imbalance": 2.539477110045098,
+        "senses": 775.37109375
+      },
+      "base_pca_savings_us": 0.2551041666666665,
+      "paired_normal_ci95": [
+        0.07065136415052176,
+        0.4395569691828113
+      ]
+    },
+    "query_metric": {
+      "reference_means": {
+        "uncoalesced_pages": 776.544921875,
+        "service_us": 20.99222916666666,
+        "p50_completion_us": 20.99222916666666,
+        "p99_completion_us": 20.99222916666666,
+        "lb_us": 20.795781249999997,
+        "pages": 776.544921875,
+        "bytes": 3180728.0,
+        "max_bank": 7.6455078125,
+        "imbalance": 2.517110835002452,
+        "senses": 776.544921875
+      },
+      "base_pca_savings_us": 0.10144791666666658,
+      "paired_normal_ci95": [
+        -0.08355476955727725,
+        0.2864506028906104
+      ]
+    }
+  }
+}

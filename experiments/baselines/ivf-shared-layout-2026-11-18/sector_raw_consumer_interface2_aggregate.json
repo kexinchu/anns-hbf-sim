@@ -1,0 +1,114 @@
+{
+  "complete": true,
+  "source_hashes": {
+    "sector_raw_consumer.py": "55293fdb8ab1fbf41836ac5e528641e78b1fbbc23d67ffe6144fb8095fec7eb0",
+    "adaptive_native_producer.py": "e5a90ac2843341ff3198cf0e66f8a27c71f01e924a0b5b759dbcdf8c63b84988",
+    "ordinary_serving.py": "a4546babd30b57d86813bc448ea48aff7bfa8ed70c8fea033c9effba0f25a086",
+    "bounded_select.py": "9c69e161526769ac3d8400c12c3e7d67cbe8440ac19defccc937a397af75b073",
+    "tiled_select.py": "a752ee11b9a1b1939af65f0070aea1c8bbf838be59ec0dc4f61a2095b28449c5",
+    "radix_select.py": "80a1574bc380e03af66ee74136b5138e05cb13de27f8a3f87353f8dc605d253c",
+    "device_descriptor_frontend.py": "dcb366fed2e5311a2f92502d8dafbcb36c45572b772de6ce9003b26896448dd5",
+    "test_sector_raw_consumer.py": "18cca35b9aabb0daf2870fc0832d4ce443f0f82ed226410da9abf7fd7999c03f"
+  },
+  "tiny_frontend_guards": [
+    "empty_less",
+    "empty_ties",
+    "interleaved",
+    "tiled"
+  ],
+  "tiny_consumer_guards": [
+    "equal_distance_reverse_ids",
+    "max_uint8_distance",
+    "mixed_distance_and_id"
+  ],
+  "frontend_memory": {
+    "persistent_device_bytes": 1621296,
+    "pinned_host_bytes": 1268,
+    "aliased_dead_score_scratch_bytes": 1040628,
+    "selected_positions_protected": true,
+    "max_page_descriptors": 40000,
+    "max_sector_descriptors": 60000,
+    "namespace": "raw byte key=(file_id<<50)+file_byte_offset; pagekey=bytekey>>12; NOT hardware wire mapping",
+    "scope": "originalIMI or code/raw co-reordered within disjoint page-aligned cells; no arbitrary cross-cell map"
+  },
+  "consumer_memory": {
+    "sector_payload_bytes": 3840000,
+    "compound_key_bytes": 160000,
+    "retained_index_bytes": 80000,
+    "consumer_output_bytes": 96,
+    "actual_raw_staging_bytes": 4080000,
+    "additional_payload_vs_compact_bytes": 1200000,
+    "compact_buffer_replaced": true,
+    "scope": "Preloaded sector fixture only; no HBF receiver, AXI issuer, asynchronous arrival or end-to-end timing"
+  },
+  "producer_memory": {
+    "capacity": 8873984,
+    "full_capacity": 8893984,
+    "tile": 8388608,
+    "workspace_bytes": 36174920,
+    "driver_reserve_bytes": 8388608,
+    "rmm_limit_bytes": 0,
+    "raw_staging_bytes": 4080000,
+    "raw_staging_format": "192R sector payload +8R compound keys +4R retained indices"
+  },
+  "queries": [
+    {
+      "qid": 1793,
+      "kind": "full",
+      "all_exact_guards_pass": true,
+      "median": {
+        "wall_ms": 2.2658990346826613,
+        "producer_interval_ms": 2.214816093444824,
+        "frontend_interval_ms": 0.043007999658584595,
+        "consumer_wall_ms": 0.10192801710218191,
+        "consumer_cuda_interval_ms": 0.0942080020904541,
+        "fixture_seconds_excluded": 0.0022378480061888695
+      },
+      "min": {
+        "wall_ms": 2.265874994918704,
+        "producer_interval_ms": 2.2147200107574463,
+        "frontend_interval_ms": 0.043007999658584595,
+        "consumer_wall_ms": 0.10009499965235591,
+        "consumer_cuda_interval_ms": 0.09244800359010696,
+        "fixture_seconds_excluded": 0.0021320439991541207
+      },
+      "max": {
+        "wall_ms": 2.2875300492160022,
+        "producer_interval_ms": 2.2268800735473633,
+        "frontend_interval_ms": 0.05119999870657921,
+        "consumer_wall_ms": 0.1347250072285533,
+        "consumer_cuda_interval_ms": 0.12563200294971466,
+        "fixture_seconds_excluded": 0.0025898900348693132
+      }
+    },
+    {
+      "qid": 111,
+      "kind": "tiled",
+      "all_exact_guards_pass": true,
+      "median": {
+        "wall_ms": 4.225714015774429,
+        "producer_interval_ms": 4.168863773345947,
+        "frontend_interval_ms": 0.03993599861860275,
+        "consumer_wall_ms": 0.10082998778671026,
+        "consumer_cuda_interval_ms": 0.09228800237178802,
+        "fixture_seconds_excluded": 0.0021767259459011257
+      },
+      "min": {
+        "wall_ms": 4.2161919991485775,
+        "producer_interval_ms": 4.168735980987549,
+        "frontend_interval_ms": 0.0390079990029335,
+        "consumer_wall_ms": 0.09721802780404687,
+        "consumer_cuda_interval_ms": 0.0907519981265068,
+        "fixture_seconds_excluded": 0.0021572390105575323
+      },
+      "max": {
+        "wall_ms": 4.312464036047459,
+        "producer_interval_ms": 4.251520156860352,
+        "frontend_interval_ms": 0.048128001391887665,
+        "consumer_wall_ms": 0.14066597213968635,
+        "consumer_cuda_interval_ms": 0.1313920021057129,
+        "fixture_seconds_excluded": 0.002392918977420777
+      }
+    }
+  ]
+}

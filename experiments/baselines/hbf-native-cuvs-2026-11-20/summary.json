@@ -1,0 +1,118 @@
+{
+  "native": {
+    "wall_ms": 1349.2169820833333,
+    "search_ms": 1348.5689290364583,
+    "recall": [
+      0.9937988281250001
+    ],
+    "agreement": [
+      1.0
+    ],
+    "rmm_peak": 8177513216,
+    "cupy_reserved": 5160960
+  },
+  "cached_custom": {
+    "wall_ms": 48.09863,
+    "stages_ms": {
+      "input_transfer": 0.23766666650772095,
+      "coarse_route": 0.8558133294185003,
+      "group_pack_prepare": 1.5784639815489452,
+      "gemm": 33.1315491994222,
+      "local_top10": 10.39462399482727,
+      "global_merge": 1.8268159925937653,
+      "result_transfer": 0.0536426662777861
+    },
+    "live_bytes": [
+      13476601856
+    ],
+    "recall": [
+      0.9937988281250001
+    ],
+    "agreement": [
+      1.0
+    ]
+  },
+  "cuvs_whole_list": {
+    "wall_ms": 46.72876541666667,
+    "stages_ms": {
+      "input_transfer": 0.2951359997193019,
+      "coarse_route": 0.8662613332271576,
+      "group_pack_prepare": 1.5852639973163605,
+      "gemm": 32.840271949768066,
+      "local_top10": 10.398805459340414,
+      "global_merge": 0.6642346531152725,
+      "result_transfer": 0.058397333758572735
+    },
+    "live_bytes": [
+      13366530560
+    ],
+    "recall": [
+      0.9937988281250001
+    ],
+    "agreement": [
+      1.0
+    ]
+  },
+  "paired_selector_saving": {
+    "mean_ms": 1.369864583333334,
+    "ci95_ms": [
+      0.6007061188404098,
+      2.1390230478262584
+    ]
+  },
+  "native_profile": [
+    {
+      "kernel": "ampere_sgemm_128x64_tn",
+      "gpu__time_duration.sum": 0.000208,
+      "dram__bytes_read.sum": 0.005709,
+      "dram__bytes_write.sum": 32.504576,
+      "smsp__sass_thread_inst_executed_op_ffma_pred_on.sum": 1677721600.0,
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": 67.781619,
+      "dram__throughput.avg.pct_of_peak_sustained_elapsed": 25.249154
+    },
+    {
+      "kernel": "void raft::matrix::detail::select::warpsort::block_kernel<raft::matrix::detail::select::warpsort::warp_sort_distributed_ext, (int)256, (bool)0, float, unsigned int>(const T4 *, const T5 *, const T5 *, unsigned long, T5, int, T4 *, T5 *)",
+      "gpu__time_duration.sum": 0.000307,
+      "dram__bytes_read.sum": 0.03362,
+      "dram__bytes_write.sum": 3.182976,
+      "smsp__sass_thread_inst_executed_op_ffma_pred_on.sum": 0.0,
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": 58.299772,
+      "dram__throughput.avg.pct_of_peak_sustained_elapsed": 16.472679
+    },
+    {
+      "kernel": "void cuvs::neighbors::ivf::detail::calc_chunk_indices_kernel<(int)256>(unsigned int, const unsigned int *, const unsigned int *, unsigned int *, unsigned int *)",
+      "gpu__time_duration.sum": 1.1e-05,
+      "dram__bytes_read.sum": 0.002119,
+      "dram__bytes_write.sum": 0.975232,
+      "smsp__sass_thread_inst_executed_op_ffma_pred_on.sum": 0.0,
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": 30.475881,
+      "dram__throughput.avg.pct_of_peak_sustained_elapsed": 39.259031
+    },
+    {
+      "kernel": "void cuvs::neighbors::ivf_flat::detail::interleaved_scan_kernel<(int)16, (int)4, (bool)0, (bool)0, float, float, long, cuvs::neighbors::filtering::ivf_to_sample_filter<long, cuvs::neighbors::filtering::none_sample_filter>, cuvs::neighbors::ivf_flat::detail::inner_prod_dist<(int)4, float, float>, raft::identity_op>(T9, T10, unsigned int, const T5 *, const unsigned int *, const T5 *const *, const unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, T8, unsigned int *, float *)",
+      "gpu__time_duration.sum": 1.349756,
+      "dram__bytes_read.sum": 948.715229,
+      "dram__bytes_write.sum": 6.085632,
+      "smsp__sass_thread_inst_executed_op_ffma_pred_on.sum": 237840744400.0,
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": 4.868893,
+      "dram__throughput.avg.pct_of_peak_sustained_elapsed": 96.421949
+    },
+    {
+      "kernel": "void cuvs::neighbors::ivf::detail::postprocess_neighbors_kernel<(int)256, long, long>(T2 *, const unsigned int *, const T3 *const *, const unsigned int *, const unsigned int *, unsigned int, unsigned int, unsigned int)",
+      "gpu__time_duration.sum": 1.9e-05,
+      "dram__bytes_read.sum": 0.001527,
+      "dram__bytes_write.sum": 0.350848,
+      "smsp__sass_thread_inst_executed_op_ffma_pred_on.sum": 0.0,
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": 2.86913,
+      "dram__throughput.avg.pct_of_peak_sustained_elapsed": 13.482537
+    }
+  ],
+  "native_profile_units": {
+    "gpu__time_duration.sum": "second",
+    "dram__bytes_read.sum": "Gbyte",
+    "dram__bytes_write.sum": "Mbyte",
+    "smsp__sass_thread_inst_executed_op_ffma_pred_on.sum": "inst",
+    "sm__throughput.avg.pct_of_peak_sustained_elapsed": "%",
+    "dram__throughput.avg.pct_of_peak_sustained_elapsed": "%"
+  }
+}

@@ -1,0 +1,919 @@
+{
+  "complete": true,
+  "cases": [
+    {
+      "tag": "privileged_repro_v1_rate35_seed20261123",
+      "start_utc": "2026-11-18T23:17:44.150791+00:00",
+      "elapsed_s": 303.489726406,
+      "process_cpu": {
+        "user_s": 184.011037,
+        "system_s": 123.752239,
+        "voluntary_context_switches": 43674247,
+        "involuntary_context_switches": 7614,
+        "scope": "process CPU over full cohort/drain before serialization; not kernel-wide CPU"
+      },
+      "bins": [
+        {
+          "start_s": 0,
+          "end_s": 10.0,
+          "completed": 266,
+          "io_max_ms": 2513.998436,
+          "cpu_busy_mean_pct": 6.9055985271114135,
+          "cpu_iowait_mean_pct": 6.862862112753668,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1058.7663071823556,
+              "read_await_ms_interval_mean": 1.0755349491424884,
+              "aqu_sz_mean": 20.16484472483779,
+              "profiled_extents": 11219,
+              "profiled_completion_proxy_ms_mean": 1.0408747033603707,
+              "profiled_completion_proxy_ms_max": 5.940053
+            },
+            "1": {
+              "read_MiBs_mean": 940.8743258609425,
+              "read_await_ms_interval_mean": 0.6916639888053013,
+              "aqu_sz_mean": 11.501130146164876,
+              "profiled_extents": 12501,
+              "profiled_completion_proxy_ms_mean": 0.8364080419966403,
+              "profiled_completion_proxy_ms_max": 10.052613
+            }
+          }
+        },
+        {
+          "start_s": 10,
+          "end_s": 20.0,
+          "completed": 283,
+          "io_max_ms": 874.092135,
+          "cpu_busy_mean_pct": 6.156451901280341,
+          "cpu_iowait_mean_pct": 7.229123042744618,
+          "device_samples": 7,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1129.1869947489154,
+              "read_await_ms_interval_mean": 1.054059083881657,
+              "aqu_sz_mean": 20.504576423016513,
+              "profiled_extents": 5196,
+              "profiled_completion_proxy_ms_mean": 0.9753963025404156,
+              "profiled_completion_proxy_ms_max": 3.329141
+            },
+            "1": {
+              "read_MiBs_mean": 1003.201042953544,
+              "read_await_ms_interval_mean": 0.6940982534467592,
+              "aqu_sz_mean": 12.214427965879622,
+              "profiled_extents": 3844,
+              "profiled_completion_proxy_ms_mean": 0.6886293309053071,
+              "profiled_completion_proxy_ms_max": 2.866093
+            }
+          }
+        },
+        {
+          "start_s": 20,
+          "end_s": 30.0,
+          "completed": 267,
+          "io_max_ms": 2635.102056,
+          "cpu_busy_mean_pct": 6.002585866928447,
+          "cpu_iowait_mean_pct": 6.717696748376834,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1114.081285149362,
+              "read_await_ms_interval_mean": 1.0492885568619021,
+              "aqu_sz_mean": 20.361542918537424,
+              "profiled_extents": 4821,
+              "profiled_completion_proxy_ms_mean": 1.1686675102675792,
+              "profiled_completion_proxy_ms_max": 2.989957
+            },
+            "1": {
+              "read_MiBs_mean": 950.3235915111532,
+              "read_await_ms_interval_mean": 0.7098425496646822,
+              "aqu_sz_mean": 11.513492234723792,
+              "profiled_extents": 3459,
+              "profiled_completion_proxy_ms_mean": 0.6937199158716393,
+              "profiled_completion_proxy_ms_max": 4.039262
+            }
+          }
+        },
+        {
+          "start_s": 30,
+          "end_s": 40.0,
+          "completed": 298,
+          "io_max_ms": 1829.534175,
+          "cpu_busy_mean_pct": 6.726921862888452,
+          "cpu_iowait_mean_pct": 7.377047427903786,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1068.7075760989935,
+              "read_await_ms_interval_mean": 1.0375205175481375,
+              "aqu_sz_mean": 19.690169053905866,
+              "profiled_extents": 4130,
+              "profiled_completion_proxy_ms_mean": 0.9388722351089589,
+              "profiled_completion_proxy_ms_max": 2.885536
+            },
+            "1": {
+              "read_MiBs_mean": 1152.8861626845328,
+              "read_await_ms_interval_mean": 0.7400579832148245,
+              "aqu_sz_mean": 14.712927659599764,
+              "profiled_extents": 4707,
+              "profiled_completion_proxy_ms_mean": 0.7343157376248141,
+              "profiled_completion_proxy_ms_max": 3.060301
+            }
+          }
+        },
+        {
+          "start_s": 40,
+          "end_s": 50.0,
+          "completed": 271,
+          "io_max_ms": 1391.91855,
+          "cpu_busy_mean_pct": 6.131640491111665,
+          "cpu_iowait_mean_pct": 6.881723743756268,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1085.1459969961481,
+              "read_await_ms_interval_mean": 1.023344175843318,
+              "aqu_sz_mean": 20.023843335565633,
+              "profiled_extents": 5778,
+              "profiled_completion_proxy_ms_mean": 0.9268907826237451,
+              "profiled_completion_proxy_ms_max": 3.346927
+            },
+            "1": {
+              "read_MiBs_mean": 937.2020440587714,
+              "read_await_ms_interval_mean": 0.7141744121057811,
+              "aqu_sz_mean": 11.894796441501681,
+              "profiled_extents": 4315,
+              "profiled_completion_proxy_ms_mean": 0.7008512505214368,
+              "profiled_completion_proxy_ms_max": 2.909892
+            }
+          }
+        },
+        {
+          "start_s": 50,
+          "end_s": 60.0,
+          "completed": 281,
+          "io_max_ms": 2790.210514,
+          "cpu_busy_mean_pct": 7.2921372161945515,
+          "cpu_iowait_mean_pct": 7.126243036548532,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1143.9928061830176,
+              "read_await_ms_interval_mean": 1.051588077931366,
+              "aqu_sz_mean": 20.543469374428696,
+              "profiled_extents": 3589,
+              "profiled_completion_proxy_ms_mean": 1.0417578470325997,
+              "profiled_completion_proxy_ms_max": 3.402938
+            },
+            "1": {
+              "read_MiBs_mean": 995.4386420879722,
+              "read_await_ms_interval_mean": 0.692734359070671,
+              "aqu_sz_mean": 12.298988715257794,
+              "profiled_extents": 3097,
+              "profiled_completion_proxy_ms_mean": 0.8974242641265741,
+              "profiled_completion_proxy_ms_max": 15.601789
+            }
+          }
+        },
+        {
+          "start_s": 60,
+          "end_s": 70.0,
+          "completed": 268,
+          "io_max_ms": 1331.201121,
+          "cpu_busy_mean_pct": 6.2882760018494785,
+          "cpu_iowait_mean_pct": 6.856417849519271,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1097.6101528660233,
+              "read_await_ms_interval_mean": 1.040641218313704,
+              "aqu_sz_mean": 20.120543121679386,
+              "profiled_extents": 5777,
+              "profiled_completion_proxy_ms_mean": 1.0296664959321447,
+              "profiled_completion_proxy_ms_max": 3.170766
+            },
+            "1": {
+              "read_MiBs_mean": 1019.3618214367473,
+              "read_await_ms_interval_mean": 0.7006786323967513,
+              "aqu_sz_mean": 12.363059586238087,
+              "profiled_extents": 4462,
+              "profiled_completion_proxy_ms_mean": 0.638852108919767,
+              "profiled_completion_proxy_ms_max": 5.011904
+            }
+          }
+        },
+        {
+          "start_s": 70,
+          "end_s": 80.0,
+          "completed": 298,
+          "io_max_ms": 1852.149245,
+          "cpu_busy_mean_pct": 6.21740141148803,
+          "cpu_iowait_mean_pct": 7.098061557188348,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1088.3070122139725,
+              "read_await_ms_interval_mean": 1.0418528715617341,
+              "aqu_sz_mean": 20.078961976266832,
+              "profiled_extents": 3348,
+              "profiled_completion_proxy_ms_mean": 1.0267280940860215,
+              "profiled_completion_proxy_ms_max": 3.677513
+            },
+            "1": {
+              "read_MiBs_mean": 1118.7182595622553,
+              "read_await_ms_interval_mean": 0.7177562085158538,
+              "aqu_sz_mean": 13.559266968382572,
+              "profiled_extents": 4279,
+              "profiled_completion_proxy_ms_mean": 0.7183181413881747,
+              "profiled_completion_proxy_ms_max": 2.450203
+            }
+          }
+        },
+        {
+          "start_s": 80,
+          "end_s": 90.0,
+          "completed": 276,
+          "io_max_ms": 2931.693884,
+          "cpu_busy_mean_pct": 6.595107852615423,
+          "cpu_iowait_mean_pct": 6.94089440323733,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1090.8963520898692,
+              "read_await_ms_interval_mean": 1.0222898612920308,
+              "aqu_sz_mean": 20.167821480449835,
+              "profiled_extents": 6073,
+              "profiled_completion_proxy_ms_mean": 0.9409376339535649,
+              "profiled_completion_proxy_ms_max": 3.543668
+            },
+            "1": {
+              "read_MiBs_mean": 996.4193344041277,
+              "read_await_ms_interval_mean": 0.685323101640641,
+              "aqu_sz_mean": 12.177662136996672,
+              "profiled_extents": 4445,
+              "profiled_completion_proxy_ms_mean": 0.6539765646794151,
+              "profiled_completion_proxy_ms_max": 3.454315
+            }
+          }
+        },
+        {
+          "start_s": 90,
+          "end_s": 100.0,
+          "completed": 269,
+          "io_max_ms": 1674.88053,
+          "cpu_busy_mean_pct": 6.234962015703285,
+          "cpu_iowait_mean_pct": 6.909273156784242,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1138.7719044587905,
+              "read_await_ms_interval_mean": 1.0595184341958805,
+              "aqu_sz_mean": 20.415106406741543,
+              "profiled_extents": 896,
+              "profiled_completion_proxy_ms_mean": 1.2682160926339285,
+              "profiled_completion_proxy_ms_max": 2.651303
+            },
+            "1": {
+              "read_MiBs_mean": 976.9633911869419,
+              "read_await_ms_interval_mean": 0.7132107550406604,
+              "aqu_sz_mean": 12.153099762658163,
+              "profiled_extents": 596,
+              "profiled_completion_proxy_ms_mean": 0.8738340721476509,
+              "profiled_completion_proxy_ms_max": 2.131515
+            }
+          }
+        },
+        {
+          "start_s": 100,
+          "end_s": 110.0,
+          "completed": 288,
+          "io_max_ms": 1450.594572,
+          "cpu_busy_mean_pct": 5.991228672737339,
+          "cpu_iowait_mean_pct": 7.124952229460329,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1103.8948108424747,
+              "read_await_ms_interval_mean": 1.0528346102309611,
+              "aqu_sz_mean": 20.219650026058623,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 1060.4798704440052,
+              "read_await_ms_interval_mean": 0.7380115700949474,
+              "aqu_sz_mean": 13.5247782858817,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 110,
+          "end_s": 120.0,
+          "completed": 282,
+          "io_max_ms": 1920.004608,
+          "cpu_busy_mean_pct": 6.304820561686765,
+          "cpu_iowait_mean_pct": 6.715002627784972,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1084.0096208146376,
+              "read_await_ms_interval_mean": 1.0226893790868279,
+              "aqu_sz_mean": 20.030389672452586,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 953.4381564282331,
+              "read_await_ms_interval_mean": 0.6901496780795132,
+              "aqu_sz_mean": 11.668675855817812,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 120,
+          "end_s": 130.0,
+          "completed": 280,
+          "io_max_ms": 961.042271,
+          "cpu_busy_mean_pct": 7.9558095903309045,
+          "cpu_iowait_mean_pct": 7.665425040447964,
+          "device_samples": 8,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1125.2309457748347,
+              "read_await_ms_interval_mean": 1.0412068456172265,
+              "aqu_sz_mean": 20.401631025513723,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 1031.2598177381024,
+              "read_await_ms_interval_mean": 0.6814082944008936,
+              "aqu_sz_mean": 12.50417442982442,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 130,
+          "end_s": 140.0,
+          "completed": 269,
+          "io_max_ms": 1271.978553,
+          "cpu_busy_mean_pct": 5.983969603423476,
+          "cpu_iowait_mean_pct": 6.572484164270244,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1118.434748537298,
+              "read_await_ms_interval_mean": 1.0438704066448543,
+              "aqu_sz_mean": 20.349729226038598,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 948.190303537648,
+              "read_await_ms_interval_mean": 0.7030274330339065,
+              "aqu_sz_mean": 11.400077719482189,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 140,
+          "end_s": 150.0,
+          "completed": 308,
+          "io_max_ms": 1115.225106,
+          "cpu_busy_mean_pct": 6.69479787671737,
+          "cpu_iowait_mean_pct": 7.103060207980239,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1095.660266502865,
+              "read_await_ms_interval_mean": 1.0328325877546365,
+              "aqu_sz_mean": 20.06306626483299,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 1200.595783538691,
+              "read_await_ms_interval_mean": 0.7041782673002028,
+              "aqu_sz_mean": 14.471747568090583,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 150,
+          "end_s": 160.0,
+          "completed": 269,
+          "io_max_ms": 3796.754364,
+          "cpu_busy_mean_pct": 7.411981019365104,
+          "cpu_iowait_mean_pct": 6.624948850478216,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1093.3208752039293,
+              "read_await_ms_interval_mean": 1.0148525518217713,
+              "aqu_sz_mean": 20.10147428731055,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 959.0545536132977,
+              "read_await_ms_interval_mean": 0.6925156902722427,
+              "aqu_sz_mean": 11.779657671959747,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 160,
+          "end_s": 170.0,
+          "completed": 280,
+          "io_max_ms": 1938.534346,
+          "cpu_busy_mean_pct": 7.050283742051475,
+          "cpu_iowait_mean_pct": 7.396915061367529,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1152.7853626070448,
+              "read_await_ms_interval_mean": 1.0472116462065701,
+              "aqu_sz_mean": 20.58266964975298,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 977.1305987878774,
+              "read_await_ms_interval_mean": 0.7065608827511588,
+              "aqu_sz_mean": 12.595393973845896,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 170,
+          "end_s": 180.0,
+          "completed": 269,
+          "io_max_ms": 1792.788924,
+          "cpu_busy_mean_pct": 7.326813569128461,
+          "cpu_iowait_mean_pct": 7.367468583647228,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1105.498875334276,
+              "read_await_ms_interval_mean": 1.0392571749743738,
+              "aqu_sz_mean": 20.282072046096587,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 1004.4011517887868,
+              "read_await_ms_interval_mean": 0.7226652650032666,
+              "aqu_sz_mean": 12.795672486878727,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 180,
+          "end_s": 190.0,
+          "completed": 300,
+          "io_max_ms": 1106.062158,
+          "cpu_busy_mean_pct": 6.720341799977986,
+          "cpu_iowait_mean_pct": 7.003348577312328,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1092.979166012829,
+              "read_await_ms_interval_mean": 1.0410077610830297,
+              "aqu_sz_mean": 20.15185873351902,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 1079.5038647420945,
+              "read_await_ms_interval_mean": 0.7148947445823585,
+              "aqu_sz_mean": 13.14851070959204,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 190,
+          "end_s": 200.0,
+          "completed": 280,
+          "io_max_ms": 1283.950604,
+          "cpu_busy_mean_pct": 6.278872579447436,
+          "cpu_iowait_mean_pct": 6.984001237208301,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1107.058325958116,
+              "read_await_ms_interval_mean": 1.0075763772861464,
+              "aqu_sz_mean": 20.16768656580703,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 1026.0704159862553,
+              "read_await_ms_interval_mean": 0.6910807132282624,
+              "aqu_sz_mean": 12.681863715561867,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 200,
+          "end_s": 210.0,
+          "completed": 273,
+          "io_max_ms": 1234.772829,
+          "cpu_busy_mean_pct": 6.1570883160433105,
+          "cpu_iowait_mean_pct": 6.617521088260307,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1135.7167063431061,
+              "read_await_ms_interval_mean": 1.0419716746892602,
+              "aqu_sz_mean": 20.42764328187822,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 989.2218448501693,
+              "read_await_ms_interval_mean": 0.6858340213506495,
+              "aqu_sz_mean": 11.838820427272816,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 210,
+          "end_s": 220.0,
+          "completed": 297,
+          "io_max_ms": 1623.348198,
+          "cpu_busy_mean_pct": 6.397296609898415,
+          "cpu_iowait_mean_pct": 6.963956942568532,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1104.3824468704559,
+              "read_await_ms_interval_mean": 1.0484071720451047,
+              "aqu_sz_mean": 20.246831945687692,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 1150.4383060590303,
+              "read_await_ms_interval_mean": 0.7063822629655737,
+              "aqu_sz_mean": 13.81684675686503,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 220,
+          "end_s": 230.0,
+          "completed": 270,
+          "io_max_ms": 1120.457649,
+          "cpu_busy_mean_pct": 6.43594814217547,
+          "cpu_iowait_mean_pct": 6.775471536736236,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1088.5828246631586,
+              "read_await_ms_interval_mean": 1.0243860639060287,
+              "aqu_sz_mean": 20.063327086041518,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 950.6453805706728,
+              "read_await_ms_interval_mean": 0.7245909559229442,
+              "aqu_sz_mean": 12.104719109535843,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 230,
+          "end_s": 240.0,
+          "completed": 283,
+          "io_max_ms": 861.44969,
+          "cpu_busy_mean_pct": 12.768630753178345,
+          "cpu_iowait_mean_pct": 6.808282493092228,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1148.4572806162855,
+              "read_await_ms_interval_mean": 1.0533306854381936,
+              "aqu_sz_mean": 20.59645905514357,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 1002.8453119220077,
+              "read_await_ms_interval_mean": 0.7115789186091831,
+              "aqu_sz_mean": 12.731410438561621,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 240,
+          "end_s": 250.0,
+          "completed": 272,
+          "io_max_ms": 1241.658468,
+          "cpu_busy_mean_pct": 12.634463257921489,
+          "cpu_iowait_mean_pct": 6.707739618831123,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1118.4862286110722,
+              "read_await_ms_interval_mean": 1.0455181737239052,
+              "aqu_sz_mean": 20.398762554714256,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 957.9157969966083,
+              "read_await_ms_interval_mean": 0.7336885804997567,
+              "aqu_sz_mean": 12.24280584764594,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 250,
+          "end_s": 260.0,
+          "completed": 307,
+          "io_max_ms": 1342.137914,
+          "cpu_busy_mean_pct": 13.69221655768281,
+          "cpu_iowait_mean_pct": 6.848811295649203,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1097.0788676485956,
+              "read_await_ms_interval_mean": 1.0243616393278163,
+              "aqu_sz_mean": 20.09854750765253,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 1160.020222173622,
+              "read_await_ms_interval_mean": 0.7084117449860896,
+              "aqu_sz_mean": 14.021493421371401,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 260,
+          "end_s": 270.0,
+          "completed": 272,
+          "io_max_ms": 989.137309,
+          "cpu_busy_mean_pct": 10.61702009220723,
+          "cpu_iowait_mean_pct": 6.580880764471939,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1095.887481000116,
+              "read_await_ms_interval_mean": 1.0150231734302586,
+              "aqu_sz_mean": 20.135943396954243,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 955.9200833683026,
+              "read_await_ms_interval_mean": 0.6779104967024091,
+              "aqu_sz_mean": 11.630706149592303,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 270,
+          "end_s": 280.0,
+          "completed": 279,
+          "io_max_ms": 1066.14534,
+          "cpu_busy_mean_pct": 6.018663931720068,
+          "cpu_iowait_mean_pct": 6.627197322874675,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1153.8598691985374,
+              "read_await_ms_interval_mean": 1.0616151340377487,
+              "aqu_sz_mean": 20.578777463108832,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 971.2505180108795,
+              "read_await_ms_interval_mean": 0.6837618574321963,
+              "aqu_sz_mean": 11.74299620317856,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 280,
+          "end_s": 290.0,
+          "completed": 272,
+          "io_max_ms": 1237.162375,
+          "cpu_busy_mean_pct": 6.342687276746015,
+          "cpu_iowait_mean_pct": 6.845152899762883,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1099.8764806441588,
+              "read_await_ms_interval_mean": 1.0402658046037658,
+              "aqu_sz_mean": 20.16378745300688,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 1026.1444533249644,
+              "read_await_ms_interval_mean": 0.7108062407225647,
+              "aqu_sz_mean": 12.778863989342922,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 290,
+          "end_s": 300.0,
+          "completed": 293,
+          "io_max_ms": 1705.749216,
+          "cpu_busy_mean_pct": 6.139433101920954,
+          "cpu_iowait_mean_pct": 7.078559599322223,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1086.300368146652,
+              "read_await_ms_interval_mean": 1.0392507838261706,
+              "aqu_sz_mean": 20.072461791975357,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 1039.398825455047,
+              "read_await_ms_interval_mean": 0.7478834797245373,
+              "aqu_sz_mean": 13.433639900840156,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        },
+        {
+          "start_s": 300,
+          "end_s": 303.489726406,
+          "completed": 96,
+          "io_max_ms": 1375.019425,
+          "cpu_busy_mean_pct": 6.015173410404625,
+          "cpu_iowait_mean_pct": 6.681883867577509,
+          "device_samples": 2,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1108.4614594597738,
+              "read_await_ms_interval_mean": 0.9657032700204375,
+              "aqu_sz_mean": 19.935420551186567,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            },
+            "1": {
+              "read_MiBs_mean": 957.1574789006712,
+              "read_await_ms_interval_mean": 0.694034602824292,
+              "aqu_sz_mean": 11.884237706375739,
+              "profiled_extents": 0,
+              "profiled_completion_proxy_ms_mean": null,
+              "profiled_completion_proxy_ms_max": null
+            }
+          }
+        }
+      ],
+      "slowest_queries": [
+        {
+          "rid": 4234,
+          "qid": 2882,
+          "io_start_s": 151.102991996,
+          "io_ms": 3796.754364
+        },
+        {
+          "rid": 2186,
+          "qid": 2882,
+          "io_start_s": 78.112948658,
+          "io_ms": 2931.693884
+        },
+        {
+          "rid": 1356,
+          "qid": 2753,
+          "io_start_s": 48.910162654,
+          "io_ms": 2790.210514
+        },
+        {
+          "rid": 635,
+          "qid": 2636,
+          "io_start_s": 22.902110059,
+          "io_ms": 2635.102056
+        },
+        {
+          "rid": 165,
+          "qid": 2797,
+          "io_start_s": 5.603536699,
+          "io_ms": 2513.998436
+        },
+        {
+          "rid": 705,
+          "qid": 2973,
+          "io_start_s": 25.545450781,
+          "io_ms": 1979.06185
+        },
+        {
+          "rid": 519,
+          "qid": 2116,
+          "io_start_s": 18.854102332,
+          "io_ms": 1942.760198
+        },
+        {
+          "rid": 4428,
+          "qid": 2753,
+          "io_start_s": 158.305804034,
+          "io_ms": 1938.534346
+        },
+        {
+          "rid": 3210,
+          "qid": 2882,
+          "io_start_s": 114.661128756,
+          "io_ms": 1920.004608
+        },
+        {
+          "rid": 2098,
+          "qid": 2898,
+          "io_start_s": 75.180495712,
+          "io_ms": 1852.149245
+        }
+      ]
+    }
+  ],
+  "scope": "Only fully contained device intervals in each clipped ten-second bin. Detailed extent population is bounded profiling subset and assigned by read_begin. completion_proxy includes OS/device/scheduler, not NAND-only. Block queue depth may exceed native logical extent cap due to block splitting. No thermal/firmware causal conclusion."
+}

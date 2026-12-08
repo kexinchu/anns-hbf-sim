@@ -1,0 +1,105 @@
+{
+  "complete": true,
+  "source_sha256": "1ccf4eea4dbee567539aaabeeeaee3bd88333a9381f353682f7fbba0d4fccf9e",
+  "manifest_sha256": "192e127519d17acaf0544d04e92a21985123f9ea1095072cbabee55265337839",
+  "map_sha256": "2e3df4cee4b2a2a90152409f709591907f67b1457f8b106353fd46af100e7d67",
+  "checks": {
+    "exact_membership": true,
+    "query_id_disjoint": true,
+    "query_free_initial": true,
+    "whole_page_permutation": true,
+    "all_groupings_preserved": true,
+    "untouched_slots_fixed": true,
+    "touched_bank_quotas": true,
+    "cohort_page_counts_identical": true
+  },
+  "means": {
+    "heldout": {
+      "stripe": {
+        "pages": 755.6787109375,
+        "service_us": 21.420999999999996,
+        "max_bank": 7.8037109375,
+        "lb_us": 21.226093750000004
+      },
+      "trained": {
+        "pages": 755.6787109375,
+        "service_us": 20.592656249999997,
+        "max_bank": 7.4970703125,
+        "lb_us": 20.392031250000002
+      }
+    },
+    "fit_reference": {
+      "stripe": {
+        "pages": 759.193359375,
+        "service_us": 21.55876041666666,
+        "max_bank": 7.8544921875,
+        "lb_us": 21.36421875
+      },
+      "trained": {
+        "pages": 759.193359375,
+        "service_us": 11.831843750000008,
+        "max_bank": 3.9462890625,
+        "lb_us": 10.734677083333331
+      }
+    },
+    "old_public": {
+      "stripe": {
+        "pages": 749.1513671875,
+        "service_us": 21.38520833333333,
+        "max_bank": 7.791015625,
+        "lb_us": 21.191562500000003
+      },
+      "trained": {
+        "pages": 749.1513671875,
+        "service_us": 20.449697916666665,
+        "max_bank": 7.443359375,
+        "lb_us": 20.2459375
+      }
+    }
+  },
+  "comparisons": {
+    "heldout": {
+      "meaning": "stripe minus trained, positive favors training",
+      "mean_saving_us": 0.8283437499999997,
+      "relative_saving_percent": 3.8669704962420046,
+      "descriptive_normal95": [
+        0.6200300212769179,
+        1.0366574787230816
+      ]
+    },
+    "fit_reference": {
+      "meaning": "stripe minus trained, positive favors training",
+      "mean_saving_us": 9.726916666666655,
+      "relative_saving_percent": 45.11816300508152,
+      "descriptive_normal95": [
+        9.50772107982684,
+        9.94611225350647
+      ]
+    },
+    "old_public": {
+      "meaning": "stripe minus trained, positive favors training",
+      "mean_saving_us": 0.9355104166666663,
+      "relative_saving_percent": 4.374567701585012,
+      "descriptive_normal95": [
+        0.7375285012623722,
+        1.1334923320709605
+      ]
+    }
+  },
+  "ordered_request_sha256": {
+    "heldout": {
+      "stripe": "8109e44b9cc938fe1f0fd8046f5a78e713c032c95ed1a3dd1fc39e4fc35af329",
+      "trained": "d7d1d07da36c9149afdf528661d34429290d89e4d056bbdae2c45e4877833f53"
+    },
+    "fit_reference": {
+      "stripe": "748cd089d7ab942e3a1bd20e85ef13ceba18f26c1f22e268c27bb968132b9bcc",
+      "trained": "5116d371dfb1f272d5dfad6befc111ad467e6299678847f75675fae0256e1008"
+    },
+    "old_public": {
+      "stripe": "c63bbc4e4df1ccedaa93026ec6145bdab8f681643a2349dfa6e40dd5eaa08468",
+      "trained": "8953f75dc9530b6b144877da9bf69576178a61c619e0226633dd9037fd41b82e"
+    }
+  },
+  "elapsed_seconds": 46.474569104611874,
+  "scope": "One predeclared bank fit. Heldout excluded from fitting; fit_reference is training data; public cohort was previously exposed. Compare stripe-to-trained within each cohort, not cohort cost levels as causal evidence. Cold all-ready HBF model, not hardware/E2E; no7952."
+}

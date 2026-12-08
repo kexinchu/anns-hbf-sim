@@ -1,0 +1,536 @@
+{
+  "status": "FROZEN_REMOTE_GPU_VALIDATION",
+  "scope": "remote NVIDIA RTX A6000 GPU1 only, GDDR6 not HBM; sequential single-query actual validation traces, full1M code arrays resident",
+  "implementation": "Single warp actual frontier top1/top2 stable input tie, queue0 compare; one CTA fused query LUT/projection charged using device span. Trace preloaded timing fixture, conditional integration, not measured HNSW E2E.",
+  "timing_boundary": "prep uses faster measured fused CTA device span or standalone parallel kernel CUDAevent incl dispatch, paid once per active query. Scorer is conditional persistent integration device span; independent frontier launch measured separately. Not deployed HNSW end-to-end.",
+  "models": {
+    "pca16": {
+      "prep_us": 3.940000169406251,
+      "score_select_us_perwave": 2.2447012438394744,
+      "cold_prep_us": 3.988000177281252,
+      "cold_score_select_us_perwave": 2.2583994367519353,
+      "launch_event_us_perwave": 7.904735697498594,
+      "launch_host_wall_us_perwave": 13.201030018761726,
+      "prep_event_p95_us": 6.600000024,
+      "inline_stage_p95_us": 3.072000027,
+      "score_select_us_perwave_by_k": {
+        "1": 1.9980736916216852,
+        "2": 2.2447012438394744
+      },
+      "cold_score_select_us_perwave_by_k": {
+        "1": 2.012613001642807,
+        "2": 2.2583994367519353
+      },
+      "launch_event_us_perwave_by_k": {
+        "1": 6.723557304293152,
+        "2": 7.0591070730834895
+      },
+      "fused_prep_us": 3.940000169406251,
+      "standalone_prep_us": 6.091000014937499,
+      "cold_fused_prep_us": 3.988000177281252,
+      "cold_standalone_prep_us": 5.636500012160156
+    },
+    "pca4": {
+      "prep_us": 2.808000045046876,
+      "score_select_us_perwave": 1.6784491903309084,
+      "cold_prep_us": 2.9040000384843756,
+      "cold_score_select_us_perwave": 1.8503975592583901,
+      "launch_event_us_perwave": 7.512615571183395,
+      "launch_host_wall_us_perwave": 12.801958255159475,
+      "prep_event_p95_us": 6.399999619,
+      "inline_stage_p95_us": 3.072000027,
+      "score_select_us_perwave_by_k": {
+        "1": 1.4310406007979348,
+        "2": 1.6784491903309084
+      },
+      "cold_score_select_us_perwave_by_k": {
+        "1": 1.6035897676601738,
+        "2": 1.8503975592583901
+      },
+      "launch_event_us_perwave_by_k": {
+        "1": 7.347557379496247,
+        "2": 7.612052715829268
+      },
+      "fused_prep_us": 2.808000045046876,
+      "standalone_prep_us": 5.9421250224140625,
+      "cold_fused_prep_us": 2.9040000384843756,
+      "cold_standalone_prep_us": 5.589875018277343
+    },
+    "pca8": {
+      "prep_us": 3.0600000278203137,
+      "score_select_us_perwave": 1.9650298052100446,
+      "cold_prep_us": 3.180000044718751,
+      "cold_score_select_us_perwave": 1.982993663459282,
+      "launch_event_us_perwave": 7.610146543863509,
+      "launch_host_wall_us_perwave": 12.896884146341463,
+      "prep_event_p95_us": 6.592000008,
+      "inline_stage_p95_us": 3.072000027,
+      "score_select_us_perwave_by_k": {
+        "1": 1.7187627317531098,
+        "2": 1.9650298052100446
+      },
+      "cold_score_select_us_perwave_by_k": {
+        "1": 1.7374475475240556,
+        "2": 1.982993663459282
+      },
+      "launch_event_us_perwave_by_k": {
+        "1": 7.442626797309567,
+        "2": 6.667752417820355
+      },
+      "fused_prep_us": 3.0600000278203137,
+      "standalone_prep_us": 6.038624988859375,
+      "cold_fused_prep_us": 3.180000044718751,
+      "cold_standalone_prep_us": 5.724125023917969
+    },
+    "pq16": {
+      "prep_us": 6.23600006809375,
+      "score_select_us_perwave": 2.2878385355550335,
+      "cold_prep_us": 6.466125055917969,
+      "cold_score_select_us_perwave": 2.2995540952827973,
+      "launch_event_us_perwave": 8.203992750081143,
+      "launch_host_wall_us_perwave": 13.505819887429643,
+      "prep_event_p95_us": 7.432000159999999,
+      "inline_stage_p95_us": 3.072000027,
+      "score_select_us_perwave_by_k": {
+        "1": 2.041210983337245,
+        "2": 2.2878385355550335
+      },
+      "cold_score_select_us_perwave_by_k": {
+        "1": 2.0511842290542126,
+        "2": 2.2995540952827973
+      },
+      "launch_event_us_perwave_by_k": {
+        "1": 8.168675686959663,
+        "2": 8.44806031100985
+      },
+      "fused_prep_us": 6.23600006809375,
+      "standalone_prep_us": 6.834499977582031,
+      "cold_fused_prep_us": 6.5400001179687495,
+      "cold_standalone_prep_us": 6.466125055917969
+    },
+    "pq16c": {
+      "prep_us": 5.698624994589844,
+      "score_select_us_perwave": 1.8159718375968081,
+      "cold_prep_us": 5.549249975152344,
+      "cold_score_select_us_perwave": 1.8281079558789015,
+      "launch_event_us_perwave": 7.216900700430113,
+      "launch_host_wall_us_perwave": 12.002733583489682,
+      "prep_event_p95_us": 6.25600016125,
+      "inline_stage_p95_us": 4.096000195,
+      "score_select_us_perwave_by_k": {
+        "1": 1.5688035672377378,
+        "2": 1.8159718375968081
+      },
+      "cold_score_select_us_perwave_by_k": {
+        "1": 1.579317531095987,
+        "2": 1.8281079558789015
+      },
+      "launch_event_us_perwave_by_k": {
+        "1": 6.368750513383207,
+        "2": 6.635137028376641
+      },
+      "fused_prep_us": 8.17200038571875,
+      "standalone_prep_us": 5.698624994589844,
+      "cold_fused_prep_us": 8.2960004060625,
+      "cold_standalone_prep_us": 5.549249975152344
+    },
+    "pq16t": {
+      "prep_us": 5.727000001839843,
+      "score_select_us_perwave": 1.8153710396620513,
+      "cold_prep_us": 5.478374954496094,
+      "cold_score_select_us_perwave": 1.828228115465853,
+      "launch_event_us_perwave": 7.254544229112571,
+      "launch_host_wall_us_perwave": 12.029478424015009,
+      "prep_event_p95_us": 6.248000145000001,
+      "inline_stage_p95_us": 4.096000195,
+      "score_select_us_perwave_by_k": {
+        "1": 1.568503168270359,
+        "2": 1.8153710396620513
+      },
+      "cold_score_select_us_perwave_by_k": {
+        "1": 1.5806392865524528,
+        "2": 1.828228115465853
+      },
+      "launch_event_us_perwave_by_k": {
+        "1": 6.329996295530488,
+        "2": 6.639804950369136
+      },
+      "fused_prep_us": 8.2000003903125,
+      "standalone_prep_us": 5.727000001839843,
+      "cold_fused_prep_us": 8.4080004244375,
+      "cold_standalone_prep_us": 5.478374954496094
+    },
+    "pq4": {
+      "prep_us": 6.692624984359375,
+      "score_select_us_perwave": 1.850457726418153,
+      "cold_prep_us": 6.03462502721875,
+      "cold_score_select_us_perwave": 1.982933583665806,
+      "launch_event_us_perwave": 7.690957051159007,
+      "launch_host_wall_us_perwave": 12.965325984990619,
+      "prep_event_p95_us": 7.232000351,
+      "inline_stage_p95_us": 3.072000027,
+      "score_select_us_perwave_by_k": {
+        "1": 1.6836161324596923,
+        "2": 1.850457726418153
+      },
+      "cold_score_select_us_perwave_by_k": {
+        "1": 1.7732551044355784,
+        "2": 1.982933583665806
+      },
+      "launch_event_us_perwave_by_k": {
+        "1": 7.612908256293621,
+        "2": 7.857591216048312
+      },
+      "fused_prep_us": 18.576001137625,
+      "standalone_prep_us": 6.692624984359375,
+      "cold_fused_prep_us": 18.79600117371875,
+      "cold_standalone_prep_us": 6.03462502721875
+    },
+    "pq4c": {
+      "prep_us": 6.574749991347656,
+      "score_select_us_perwave": 1.529811781272002,
+      "cold_prep_us": 6.135375043164062,
+      "cold_score_select_us_perwave": 1.6114602206054918,
+      "launch_event_us_perwave": 7.857185965752345,
+      "launch_host_wall_us_perwave": 13.155200281425891,
+      "prep_event_p95_us": 7.104000092,
+      "inline_stage_p95_us": 3.072000027,
+      "score_select_us_perwave_by_k": {
+        "1": 1.2882910114996478,
+        "2": 1.529811781272002
+      },
+      "cold_score_select_us_perwave_by_k": {
+        "1": 1.3695188922788077,
+        "2": 1.6114602206054918
+      },
+      "launch_event_us_perwave_by_k": {
+        "1": 5.963016912689493,
+        "2": 6.268878090002345
+      },
+      "fused_prep_us": 18.848001182249998,
+      "standalone_prep_us": 6.574749991347656,
+      "cold_fused_prep_us": 19.040001213749996,
+      "cold_standalone_prep_us": 6.135375043164062
+    },
+    "pq4t": {
+      "prep_us": 5.108999980625,
+      "score_select_us_perwave": 1.530232339826332,
+      "cold_prep_us": 4.819124983941407,
+      "cold_score_select_us_perwave": 1.6127819760619573,
+      "launch_event_us_perwave": 6.715497265416509,
+      "launch_host_wall_us_perwave": 11.505488273921202,
+      "prep_event_p95_us": 5.599999905,
+      "inline_stage_p95_us": 3.072000027,
+      "score_select_us_perwave_by_k": {
+        "1": 1.2885313306735509,
+        "2": 1.530232339826332
+      },
+      "cold_score_select_us_perwave_by_k": {
+        "1": 1.3710208871157006,
+        "2": 1.6127819760619573
+      },
+      "launch_event_us_perwave_by_k": {
+        "1": 5.972818039464352,
+        "2": 6.275046947742495
+      },
+      "fused_prep_us": 19.300001256406247,
+      "standalone_prep_us": 5.108999980625,
+      "cold_fused_prep_us": 19.396001272156248,
+      "cold_standalone_prep_us": 4.819124983941407
+    },
+    "pq8": {
+      "prep_us": 6.416999995777344,
+      "score_select_us_perwave": 2.029014785261676,
+      "cold_prep_us": 6.133125042367188,
+      "cold_score_select_us_perwave": 2.045416568880545,
+      "launch_event_us_perwave": 7.855685023953565,
+      "launch_host_wall_us_perwave": 13.13710975609756,
+      "prep_event_p95_us": 7.01599991325,
+      "inline_stage_p95_us": 3.072000027,
+      "score_select_us_perwave_by_k": {
+        "1": 1.7826275522177895,
+        "2": 2.029014785261676
+      },
+      "cold_score_select_us_perwave_by_k": {
+        "1": 1.8014325275756866,
+        "2": 2.045416568880545
+      },
+      "launch_event_us_perwave_by_k": {
+        "1": 7.685388565822701,
+        "2": 7.961501178452158
+      },
+      "fused_prep_us": 10.216000721062498,
+      "standalone_prep_us": 6.416999995777344,
+      "cold_fused_prep_us": 10.3760007473125,
+      "cold_standalone_prep_us": 6.133125042367188
+    },
+    "pq8c": {
+      "prep_us": 6.6226250008320315,
+      "score_select_us_perwave": 1.6583224595165456,
+      "cold_prep_us": 5.4854999837695315,
+      "cold_score_select_us_perwave": 1.6749044825158417,
+      "launch_event_us_perwave": 6.885223372728893,
+      "launch_host_wall_us_perwave": 11.679698405253282,
+      "prep_event_p95_us": 7.14399981525,
+      "inline_stage_p95_us": 3.072000027,
+      "score_select_us_perwave_by_k": {
+        "1": 1.4038244543534382,
+        "2": 1.6583224595165456
+      },
+      "cold_score_select_us_perwave_by_k": {
+        "1": 1.4209471954940154,
+        "2": 1.6749044825158417
+      },
+      "launch_event_us_perwave_by_k": {
+        "1": 6.01985744649015,
+        "2": 6.30506570366182
+      },
+      "fused_prep_us": 10.452000759781248,
+      "standalone_prep_us": 6.6226250008320315,
+      "cold_fused_prep_us": 10.752000808999998,
+      "cold_standalone_prep_us": 5.4854999837695315
+    },
+    "pq8t": {
+      "prep_us": 5.482124997328125,
+      "score_select_us_perwave": 1.658082140342643,
+      "cold_prep_us": 5.121749948992188,
+      "cold_score_select_us_perwave": 1.6753250410701717,
+      "launch_event_us_perwave": 6.880600479080676,
+      "launch_host_wall_us_perwave": 11.665030956848028,
+      "prep_event_p95_us": 6.016000271,
+      "inline_stage_p95_us": 3.072000027,
+      "score_select_us_perwave_by_k": {
+        "1": 1.4040046937338653,
+        "2": 1.658082140342643
+      },
+      "cold_score_select_us_perwave_by_k": {
+        "1": 1.421908472189627,
+        "2": 1.6753250410701717
+      },
+      "launch_event_us_perwave_by_k": {
+        "1": 5.974514098243433,
+        "2": 6.339887470061444
+      },
+      "fused_prep_us": 11.0640008601875,
+      "standalone_prep_us": 5.482124997328125,
+      "cold_fused_prep_us": 11.048000838929688,
+      "cold_standalone_prep_us": 5.121749948992188
+    }
+  },
+  "graph_us_by_parent_count": {
+    "1": 1.6327886246561252,
+    "2": 1.6280423205397794,
+    "4": 1.6138034085150197,
+    "8": 1.6250984087998708
+  },
+  "cold_graph_us_by_parent_count": {
+    "1": 1.644263864141457,
+    "2": 1.6600047699467262,
+    "4": 1.663429317255515,
+    "8": 1.6883023498745011
+  },
+  "measured_source_hashes": {
+    "gpu_native_score.cu": "ab75cc2ef02543ce3008acdd3434d0b644c2e61facc54625f80e979699c6d9aa",
+    "gpu_prepare_inputs_remote.py": "140a9e40e184f9c3410b1fb14461e0ab9248b2bf8c8746cbe658149781fb88e6",
+    "manifest.json": "44a2e81a7a796bc115d312af939e68f69ca2b92843c7ad19c8411ba157ea9989",
+    "gpu_native_score_warp.cu": "b2282cd322f9ac8921f14075690b01db3fd11bc9a7cebb160734420bd80dfff5",
+    "gpu_common_exact.cu": "25e91027c426aab3050da3e0737f69c897c7dde53418fd103a97c7043c241d70",
+    "gpu_compact_warp.cu": "67205909a23b83df9f2665fbc2f7d427a9c2f171f28e555294495f76177e52b2"
+  },
+  "test_inputs_used": false,
+  "exact_cache": {
+    "warm_intercept_us": 3.003600638380305,
+    "warm_per_vector_us": 0.11820945411615892,
+    "cold_intercept_us": 3.286343657229224,
+    "cold_per_vector_us": 0.13153537029077486,
+    "warm_by_count_us": {
+      "0": 2.343835789893117,
+      "2": 3.232954747898087,
+      "3": 3.4780022822600007,
+      "1": 2.8990764467445915,
+      "4": 3.6250614120419273,
+      "5": 3.787733486229167,
+      "9": 4.1963923623046755,
+      "6": 3.8787098424924404,
+      "7": 4.00004933548464,
+      "14": 4.60800025522561,
+      "8": 4.1018249958168385,
+      "18": 5.074489158844445,
+      "10": 4.261557102816368,
+      "13": 4.500348962928205,
+      "11": 4.31733355561198,
+      "17": 4.898133603616666,
+      "12": 4.520494795767273,
+      "15": 4.824178059788888,
+      "16": 5.02810283176923,
+      "19": 5.238154099269232,
+      "20": 5.37600028475,
+      "22": 5.7344001765999995,
+      "24": 5.5296002384,
+      "21": 5.37600028475
+    },
+    "cold_by_count_us": {
+      "0": 2.5106849338333963,
+      "2": 3.52237295813192,
+      "3": 3.81785962323446,
+      "1": 3.137649934762996,
+      "4": 3.990980184803913,
+      "5": 4.166044642872918,
+      "9": 4.639662384084464,
+      "6": 4.2766453690882065,
+      "7": 4.406660741445469,
+      "14": 5.082536828036585,
+      "8": 4.48859180476223,
+      "18": 5.666133551777778,
+      "10": 4.686690847295409,
+      "13": 4.999220758676923,
+      "11": 4.784000237716146,
+      "17": 5.461333536833333,
+      "12": 4.985949342745455,
+      "15": 5.336178011077777,
+      "16": 5.382564330435898,
+      "19": 5.671384792730771,
+      "20": 6.0160001811249995,
+      "22": 6.4512001034,
+      "24": 5.9392001148,
+      "21": 5.888000130375
+    },
+    "scope": "Optimized warp-per-vector exact128D compact residentcache gather with charged rank/upper/cache lookup, then stable frontier warp top1 and knownqueue0 compare. Common upper + 0/8/16/32MiB pinned arrays."
+  },
+  "common_exact": {
+    "warm_by_count_us": {
+      "0": 0.0,
+      "1": 0.5498039933213589,
+      "2": 0.5661896309314065,
+      "3": 0.5627053409359902,
+      "4": 0.5880118823381655,
+      "5": 0.6187503564055554,
+      "6": 0.6212939541962232,
+      "7": 0.6339847297907102,
+      "8": 0.6400571413379115,
+      "9": 1.0205051682551194,
+      "10": 1.0368831664579272,
+      "11": 1.0556049887334105,
+      "12": 1.0589897927928333,
+      "13": 1.0744022648377747,
+      "14": 1.0711839007976574,
+      "15": 1.0845926444285299,
+      "16": 1.0935916727156807,
+      "17": 1.485555626190972,
+      "18": 1.4765253227373738,
+      "19": 1.49949383242959,
+      "20": 1.5200069186345742,
+      "21": 1.5306594831804987,
+      "22": 1.5299651835139083,
+      "23": 1.5476034729773374,
+      "24": 1.565800397279038,
+      "25": 1.9305911062316783,
+      "26": 1.9244138825471262,
+      "27": 1.951039350699769,
+      "28": 1.958263808254709,
+      "29": 1.9914955877207203,
+      "30": 1.9840975034322677,
+      "31": 2.026832133692506,
+      "32": 2.0552625045035455
+    },
+    "scope": "actual contiguous arrived frontier raw128D, warp-per-vector distance only, no cachelookup/topk. Conditional persistent device stage. No work at count0."
+  },
+  "warp_parity": {
+    "pca16_k1": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pca4_k1": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pca8_k1": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq16_k1": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq16c_k1": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq16t_k1": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq4_k1": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq4c_k1": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq4t_k1": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq8_k1": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq8c_k1": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq8t_k1": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pca16_k2": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pca4_k2": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pca8_k2": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq16_k2": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq16c_k2": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq16t_k2": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq4_k2": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq4c_k2": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq4t_k2": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq8_k2": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq8c_k2": {
+      "mismatch": 0,
+      "indices": []
+    },
+    "pq8t_k2": {
+      "mismatch": 0,
+      "indices": []
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "scope": "Frozen conventional base-only per-cell PCA page grouping plus fixed32768 training-only bank mapping; existing primary1024 test only, no retuning; HBF full-page service model, not measured end-to-end",
+  "frozen_manifest": {
+    "frozen_before_test": true,
+    "test_evaluated": false,
+    "scope": "fixed base-only full200D local PCA, unchanged capacity5 recursive packing, existing32768 bank training; both striped and trainedbank maps fixed",
+    "validation_sha256": "6441eb0c2e32f17c1ea44af312dbdc416e1862a1ee7796b23b6c8f3ad5f07ad8",
+    "maps": {
+      "base_local_pca.npy": "f518ced28bf31c4d6365e7737566e09750dc22cf52f0a918378786923a6d8e23",
+      "base_local_pca_trainedbank.npy": "813babd98779d10050940980b9748c5629dd2147af7be2be08a9dc832358c966"
+    }
+  },
+  "results": {
+    "cpu": {
+      "means": {
+        "uncoalesced_pages": 749.1513671875,
+        "service_us": 20.375354166666664,
+        "p50_completion_us": 20.375354166666664,
+        "p99_completion_us": 20.375354166666664,
+        "lb_us": 20.171562499999997,
+        "pages": 749.1513671875,
+        "bytes": 3068524.0,
+        "max_bank": 7.416015625,
+        "imbalance": 2.531984632956224,
+        "senses": 749.1513671875
+      },
+      "candidate_sha256": "e3537da6511b9e90b89dfef8ef250ea2ae22472343170e722a2c24dea1b4710b",
+      "comparisons": {
+        "metric": {
+          "reference_means": {
+            "uncoalesced_pages": 763.5166015625,
+            "service_us": 20.60639583333333,
+            "p50_completion_us": 20.60639583333333,
+            "p99_completion_us": 20.60639583333333,
+            "lb_us": 20.4053125,
+            "pages": 763.5166015625,
+            "bytes": 3127364.0,
+            "max_bank": 7.501953125,
+            "imbalance": 2.509844760673867,
+            "senses": 763.5166015625
+          },
+          "base_pca_savings_us": 0.2310416666666666,
+          "paired_normal_ci95": [
+            0.03603350924516499,
+            0.42604982408816816
+          ],
+          "mean_senses_saved": 14.365234375
+        },
+        "SET": {
+          "reference_means": {
+            "uncoalesced_pages": 759.21875,
+            "service_us": 20.846270833333328,
+            "p50_completion_us": 20.846270833333328,
+            "p99_completion_us": 20.846270833333328,
+            "lb_us": 20.6496875,
+            "pages": 759.21875,
+            "bytes": 3109760.0,
+            "max_bank": 7.591796875,
+            "imbalance": 2.557620618976386,
+            "senses": 759.21875
+          },
+          "base_pca_savings_us": 0.47091666666666643,
+          "paired_normal_ci95": [
+            0.263623391922567,
+            0.6782099414107658
+          ],
+          "mean_senses_saved": 10.0673828125
+        }
+      }
+    },
+    "gpu": {
+      "means": {
+        "uncoalesced_pages": 749.1513671875,
+        "service_us": 20.375354166666664,
+        "p50_completion_us": 20.375354166666664,
+        "p99_completion_us": 20.375354166666664,
+        "lb_us": 20.171562499999997,
+        "pages": 749.1513671875,
+        "bytes": 3068524.0,
+        "max_bank": 7.416015625,
+        "imbalance": 2.531984632956224,
+        "senses": 749.1513671875
+      },
+      "candidate_sha256": "b08cb00655147c08611498ece297ec121a8bec2db57dcd5475f43430cb45a7fe",
+      "comparisons": {
+        "metric": {
+          "reference_means": {
+            "uncoalesced_pages": 763.5166015625,
+            "service_us": 20.60639583333333,
+            "p50_completion_us": 20.60639583333333,
+            "p99_completion_us": 20.60639583333333,
+            "lb_us": 20.4053125,
+            "pages": 763.5166015625,
+            "bytes": 3127364.0,
+            "max_bank": 7.501953125,
+            "imbalance": 2.509844760673867,
+            "senses": 763.5166015625
+          },
+          "base_pca_savings_us": 0.2310416666666666,
+          "paired_normal_ci95": [
+            0.03603350924516499,
+            0.42604982408816816
+          ],
+          "mean_senses_saved": 14.365234375
+        },
+        "SET": {
+          "reference_means": {
+            "uncoalesced_pages": 759.2177734375,
+            "service_us": 20.846270833333328,
+            "p50_completion_us": 20.846270833333328,
+            "p99_completion_us": 20.846270833333328,
+            "lb_us": 20.6496875,
+            "pages": 759.2177734375,
+            "bytes": 3109756.0,
+            "max_bank": 7.591796875,
+            "imbalance": 2.5576243689463865,
+            "senses": 759.2177734375
+          },
+          "base_pca_savings_us": 0.47091666666666643,
+          "paired_normal_ci95": [
+            0.263623391922567,
+            0.6782099414107658
+          ],
+          "mean_senses_saved": 10.06640625
+        }
+      }
+    }
+  }
+}

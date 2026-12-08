@@ -1,0 +1,182 @@
+{
+  "rows": [
+    {
+      "name": "original_100",
+      "n": 12,
+      "endpoint_ms": 50.08357108333333,
+      "endpoint_sd_ms": 1.0873170547078008,
+      "paired_saved_ms": 0.0,
+      "paired_saving_95pct_t_interval": [
+        0.0,
+        0.0
+      ],
+      "stage_ms": {
+        "input_transfer": 0.2592400051653385,
+        "coarse_route": 0.8431946684916815,
+        "group_pack_prepare": 1.5541040102640789,
+        "gemm": 35.07993348439535,
+        "local_top10": 10.475178559621176,
+        "global_merge": 1.8138453563054402,
+        "result_transfer": 0.042290666761497654
+      },
+      "effective_TFLOPs": 9.49775502247075,
+      "gemm_useful_TFLOPs": 13.55993132118104,
+      "issued_flops": 617398272000,
+      "live_bytes": 13476601856,
+      "recall": 0.9937988281250001,
+      "set_agreement": 1.0
+    },
+    {
+      "name": "original_50",
+      "n": 12,
+      "endpoint_ms": 48.086836,
+      "endpoint_sd_ms": 0.8949299603791252,
+      "paired_saved_ms": 1.9967350833333342,
+      "paired_saving_95pct_t_interval": [
+        0.89895916492747,
+        3.0945110017391984
+      ],
+      "stage_ms": {
+        "input_transfer": 0.28998399898409843,
+        "coarse_route": 0.8828719953695933,
+        "group_pack_prepare": 1.5687680045763652,
+        "gemm": 32.91306718190511,
+        "local_top10": 10.513762633005777,
+        "global_merge": 1.8506959875424702,
+        "result_transfer": 0.044109332685669266
+      },
+      "effective_TFLOPs": 9.89213531952903,
+      "gemm_useful_TFLOPs": 14.452663623568919,
+      "issued_flops": 617398272000,
+      "live_bytes": 13476601856,
+      "recall": 0.9937988281250001,
+      "set_agreement": 1.0
+    },
+    {
+      "name": "transpose_100",
+      "n": 12,
+      "endpoint_ms": 48.70197433333333,
+      "endpoint_sd_ms": 0.5630902036167477,
+      "paired_saved_ms": 1.381596750000001,
+      "paired_saving_95pct_t_interval": [
+        0.5108015157772725,
+        2.2523919842227293
+      ],
+      "stage_ms": {
+        "input_transfer": 0.26318933442234993,
+        "coarse_route": 0.8319680045048395,
+        "group_pack_prepare": 2.003101338942846,
+        "gemm": 33.71053886413574,
+        "local_top10": 10.071978648503622,
+        "global_merge": 1.7594879766305287,
+        "result_transfer": 0.043559999826053776
+      },
+      "effective_TFLOPs": 9.767191070002001,
+      "gemm_useful_TFLOPs": 14.110764906996847,
+      "issued_flops": 633942835200,
+      "live_bytes": 13476601856,
+      "recall": 0.9937988281250001,
+      "set_agreement": 1.0
+    },
+    {
+      "name": "transpose_50",
+      "n": 12,
+      "endpoint_ms": 48.6732005,
+      "endpoint_sd_ms": 0.9969592462968668,
+      "paired_saved_ms": 1.4103705833333333,
+      "paired_saving_95pct_t_interval": [
+        0.4322427090182437,
+        2.388498457648423
+      ],
+      "stage_ms": {
+        "input_transfer": 0.23425066843628883,
+        "coarse_route": 0.826594665646553,
+        "group_pack_prepare": 1.9915946821371715,
+        "gemm": 33.716583569844566,
+        "local_top10": 10.062597433725992,
+        "global_merge": 1.759146640698115,
+        "result_transfer": 0.0624720004076759
+      },
+      "effective_TFLOPs": 9.772965079623232,
+      "gemm_useful_TFLOPs": 14.108235130484571,
+      "issued_flops": 633942835200,
+      "live_bytes": 13476601856,
+      "recall": 0.9937988281250001,
+      "set_agreement": 1.0
+    }
+  ],
+  "repack": [
+    {
+      "transposed": true,
+      "offline_seconds": 2.628453740850091,
+      "max_host_scratch_bytes": 15719200,
+      "index_bytes": 8000409600
+    },
+    {
+      "transposed": false,
+      "offline_seconds": 3.9745583487674594,
+      "max_host_scratch_bytes": 15719200,
+      "index_bytes": 8000409600
+    },
+    {
+      "transposed": true,
+      "offline_seconds": 2.618645059876144,
+      "max_host_scratch_bytes": 15719200,
+      "index_bytes": 8000409600
+    },
+    {
+      "transposed": false,
+      "offline_seconds": 3.9754318930208683,
+      "max_host_scratch_bytes": 15719200,
+      "index_bytes": 8000409600
+    },
+    {
+      "transposed": true,
+      "offline_seconds": 2.6475485004484653,
+      "max_host_scratch_bytes": 15719200,
+      "index_bytes": 8000409600
+    },
+    {
+      "transposed": false,
+      "offline_seconds": 3.971544113010168,
+      "max_host_scratch_bytes": 15719200,
+      "index_bytes": 8000409600
+    },
+    {
+      "transposed": true,
+      "offline_seconds": 2.6191593846306205,
+      "max_host_scratch_bytes": 15719200,
+      "index_bytes": 8000409600
+    },
+    {
+      "transposed": false,
+      "offline_seconds": 3.987412115558982,
+      "max_host_scratch_bytes": 15719200,
+      "index_bytes": 8000409600
+    },
+    {
+      "transposed": true,
+      "offline_seconds": 2.619064511731267,
+      "max_host_scratch_bytes": 15719200,
+      "index_bytes": 8000409600
+    },
+    {
+      "transposed": false,
+      "offline_seconds": 3.973444708622992,
+      "max_host_scratch_bytes": 15719200,
+      "index_bytes": 8000409600
+    },
+    {
+      "transposed": true,
+      "offline_seconds": 2.6186236329376698,
+      "max_host_scratch_bytes": 15719200,
+      "index_bytes": 8000409600
+    },
+    {
+      "transposed": false,
+      "offline_seconds": 4.515385980717838,
+      "max_host_scratch_bytes": 15719200,
+      "index_bytes": 8000409600
+    }
+  ]
+}

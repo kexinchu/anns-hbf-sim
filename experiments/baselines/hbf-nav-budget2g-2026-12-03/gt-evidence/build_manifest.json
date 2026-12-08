@@ -1,0 +1,322 @@
+{
+  "complete": true,
+  "identity": {
+    "base": "/dev/shm/hbf-nav-budget2g-kec23008-20261203/laion32m.fbin",
+    "query": "/home/kec23008/docker-sys/OOD-ANNS/data/LAION10M/query.10k.fbin",
+    "base_sha256": "a2a7136cd2995ea58d3ee18c1e8dbf379e7300e373f2ea4731bab297803d7b4b",
+    "query_sha256": "03f309697b65be79f8bfd11433691ad5339d18f425ab3b06835101c98e70d16b",
+    "dataset_manifest": "/dev/shm/hbf-nav-budget2g-kec23008-20261203/dataset32m_manifest.json",
+    "dataset_manifest_sha256": "a6b1d47869dfd5a1f28862865f8a2db0c887efb336294a7133fab459f983ebce",
+    "N": 32000000,
+    "D": 512,
+    "split": {
+      "training": [
+        0,
+        4096
+      ],
+      "calibration": [
+        4096,
+        4608
+      ],
+      "test": [
+        4608,
+        8704
+      ]
+    },
+    "query_rows": [
+      0,
+      8704
+    ],
+    "metric": "raw squared L2, no normalization"
+  },
+  "method": "Exhaustive FP32 official cuVS brute_force top100 with FP64 candidate-only rerank; NOT full-corpus FP64 exact",
+  "canonical_tie_rule": "distance then global vector ID within available candidate set; FP32 top100 truncation may omit ties",
+  "strict_gt_ready": false,
+  "flagged_queries": 3,
+  "boundary_tolerance": 1e-05,
+  "offline_build": true,
+  "serve_budget_bytes": 2147483648,
+  "build_memory_exempt_from_serve_budget": true,
+  "offline_gpu_memory": {
+    "before_context_device_used_bytes": 5242880,
+    "samples": 319,
+    "sampling_errors": [],
+    "measurement": "nvidia-smi device-used samples every250ms; sampled peak is a lower bound, not allocator-exact",
+    "scope": "Offline GT build only; NOT serving footprint or2GiB-compliance evidence",
+    "after_context_device_used_bytes": 285212672,
+    "context_delta_bytes": 279969792,
+    "sampled_total_device_peak_bytes": 1577058304
+  },
+  "NVIDIA_TF32_OVERRIDE": "0",
+  "cuvs_version": "26.10.00",
+  "gpu": 0,
+  "base_block": 500000,
+  "query_block": 128,
+  "seconds": 100.301185131073,
+  "blocks": [
+    {
+      "end": 500000,
+      "seconds": 2.402238368988037
+    },
+    {
+      "end": 1000000,
+      "seconds": 3.680168390274048
+    },
+    {
+      "end": 1500000,
+      "seconds": 5.26173734664917
+    },
+    {
+      "end": 2000000,
+      "seconds": 6.821897029876709
+    },
+    {
+      "end": 2500000,
+      "seconds": 8.236940622329712
+    },
+    {
+      "end": 3000000,
+      "seconds": 9.774731159210205
+    },
+    {
+      "end": 3500000,
+      "seconds": 10.844322204589844
+    },
+    {
+      "end": 4000000,
+      "seconds": 12.42286205291748
+    },
+    {
+      "end": 4500000,
+      "seconds": 13.797903060913086
+    },
+    {
+      "end": 5000000,
+      "seconds": 15.308339357376099
+    },
+    {
+      "end": 5500000,
+      "seconds": 16.932920455932617
+    },
+    {
+      "end": 6000000,
+      "seconds": 18.5509033203125
+    },
+    {
+      "end": 6500000,
+      "seconds": 20.134687662124634
+    },
+    {
+      "end": 7000000,
+      "seconds": 21.304574489593506
+    },
+    {
+      "end": 7500000,
+      "seconds": 22.234750509262085
+    },
+    {
+      "end": 8000000,
+      "seconds": 23.78672170639038
+    },
+    {
+      "end": 8500000,
+      "seconds": 25.34114098548889
+    },
+    {
+      "end": 9000000,
+      "seconds": 27.050093412399292
+    },
+    {
+      "end": 9500000,
+      "seconds": 28.759480953216553
+    },
+    {
+      "end": 10000000,
+      "seconds": 30.338860273361206
+    },
+    {
+      "end": 10500000,
+      "seconds": 31.49986696243286
+    },
+    {
+      "end": 11000000,
+      "seconds": 33.099916219711304
+    },
+    {
+      "end": 11500000,
+      "seconds": 34.56011986732483
+    },
+    {
+      "end": 12000000,
+      "seconds": 35.97383975982666
+    },
+    {
+      "end": 12500000,
+      "seconds": 37.45561957359314
+    },
+    {
+      "end": 13000000,
+      "seconds": 38.61676812171936
+    },
+    {
+      "end": 13500000,
+      "seconds": 40.13498568534851
+    },
+    {
+      "end": 14000000,
+      "seconds": 41.19446587562561
+    },
+    {
+      "end": 14500000,
+      "seconds": 42.565964698791504
+    },
+    {
+      "end": 15000000,
+      "seconds": 43.56391406059265
+    },
+    {
+      "end": 15500000,
+      "seconds": 45.4293897151947
+    },
+    {
+      "end": 16000000,
+      "seconds": 47.17377066612244
+    },
+    {
+      "end": 16500000,
+      "seconds": 48.7093870639801
+    },
+    {
+      "end": 17000000,
+      "seconds": 50.26714086532593
+    },
+    {
+      "end": 17500000,
+      "seconds": 51.845351219177246
+    },
+    {
+      "end": 18000000,
+      "seconds": 53.47187280654907
+    },
+    {
+      "end": 18500000,
+      "seconds": 55.07415056228638
+    },
+    {
+      "end": 19000000,
+      "seconds": 56.65505862236023
+    },
+    {
+      "end": 19500000,
+      "seconds": 58.12488603591919
+    },
+    {
+      "end": 20000000,
+      "seconds": 59.84088706970215
+    },
+    {
+      "end": 20500000,
+      "seconds": 61.45556640625
+    },
+    {
+      "end": 21000000,
+      "seconds": 62.898825883865356
+    },
+    {
+      "end": 21500000,
+      "seconds": 64.47611045837402
+    },
+    {
+      "end": 22000000,
+      "seconds": 66.08233213424683
+    },
+    {
+      "end": 22500000,
+      "seconds": 67.6697084903717
+    },
+    {
+      "end": 23000000,
+      "seconds": 69.28233003616333
+    },
+    {
+      "end": 23500000,
+      "seconds": 70.92886781692505
+    },
+    {
+      "end": 24000000,
+      "seconds": 72.6453537940979
+    },
+    {
+      "end": 24500000,
+      "seconds": 74.3727753162384
+    },
+    {
+      "end": 25000000,
+      "seconds": 75.44193363189697
+    },
+    {
+      "end": 25500000,
+      "seconds": 76.86598658561707
+    },
+    {
+      "end": 26000000,
+      "seconds": 78.47278213500977
+    },
+    {
+      "end": 26500000,
+      "seconds": 80.07301688194275
+    },
+    {
+      "end": 27000000,
+      "seconds": 81.6991355419159
+    },
+    {
+      "end": 27500000,
+      "seconds": 83.30588436126709
+    },
+    {
+      "end": 28000000,
+      "seconds": 84.3304808139801
+    },
+    {
+      "end": 28500000,
+      "seconds": 85.783207654953
+    },
+    {
+      "end": 29000000,
+      "seconds": 87.02219557762146
+    },
+    {
+      "end": 29500000,
+      "seconds": 88.40220475196838
+    },
+    {
+      "end": 30000000,
+      "seconds": 89.74746513366699
+    },
+    {
+      "end": 30500000,
+      "seconds": 91.17043399810791
+    },
+    {
+      "end": 31000000,
+      "seconds": 92.78324151039124
+    },
+    {
+      "end": 31500000,
+      "seconds": 94.394770860672
+    },
+    {
+      "end": 32000000,
+      "seconds": 95.97903895378113
+    }
+  ],
+  "files": {
+    "candidate_margin.npy": "067a23a6725795f8f4e7891be8f53158d12d2ee4831b2018a6dd0a4a6df22a0e",
+    "tie_audit_query_rows.npy": "ad9064843d350e1fa21a6d397dd6071caeeb4c4b3cebeecc6f5d34aacf0755ce",
+    "candidate_fp64_top10_distances.npy": "326fd886c51979676fed60b9eddfa6f238e09d1816ba364b9a0c5a21cf8e3447",
+    "candidate_fp64_top10_ids.npy": "06c07a418828042c98906f2fcb21234e505c16ced271ee2fef2077dff6b71599",
+    "fp32_exhaustive_top100.npz": "1a66f22ad87cc78887a9c2f9869dc27c78433fab5e49325e9a17b7bede4263f8"
+  },
+  "script_sha256": "299e11c12420db4a717b5c657be58e766aae8a5b117cdc412a7ad909f9b67ad8"
+}

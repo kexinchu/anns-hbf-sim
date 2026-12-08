@@ -1,0 +1,13 @@
+{
+  "latency_slo_ms": 100,
+  "recall_at_10_min": 0.95,
+  "arrivals": "open-loop Poisson from scheduled arrival to completion, including queueing, no dropped arrivals, drain every run",
+  "rng_seeds": [41231,41232,41233],
+  "target_qps": [1,2,4,8,16,32,64,128,256,512,1024],
+  "timing": "60s warmup followed by at least 120s and 1000 arrivals per repeat, stop increasing rate after two overloads; mark overload separately",
+  "queries": "tune on first 2000, throughput on shuffled remaining 8000, verify final recall on all 10000 public queries and report both subsets",
+  "p99": "nearest-rank, each repeat must pass; report achieved completions per wall second including drain",
+  "cache": "log GPU/host index and explicit cache sizes, use direct IO for SSD payload, reset explicit caches before warmup, measure device counters",
+  "power": "whole-node power pending",
+  "hbf": "model only; compare same policy and retuned policy using the measured retrieval candidates, recompute service and queuing"
+}

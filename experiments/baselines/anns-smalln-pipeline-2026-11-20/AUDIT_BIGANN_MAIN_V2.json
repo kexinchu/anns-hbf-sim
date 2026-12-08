@@ -1,0 +1,2522 @@
+{
+  "pass_status": true,
+  "cpu_only": true,
+  "audit_utc": "2026-11-20T19:16:39.930729+00:00",
+  "audit_script_sha256": "3f8cbfa0463889f0fee23fc5e6a0efb92514dbb27a137ec317b6a3319e39fc6e",
+  "results_sha256": "10e5281e02551a0aa8e5c188c9ee8f65b6e86e4df0db5bfa19d9e3be2574672c",
+  "reference_sha256": "3988dcfbb2802b854159a6e382a1c36ffbef3d1a2a97c72037a4bcc35e0efdbd",
+  "sources": [
+    {
+      "file": "/dev/shm/kec23008-anns-smalln-pipeline-20261120/bigann/main-v2/source/bench.py",
+      "sha256": "7aec5a5143cc69a62fc43e0ad57614e049435d7aa3d9203245ef7eb0bf75d16e"
+    },
+    {
+      "file": "/dev/shm/kec23008-anns-smalln-pipeline-20261120/bigann/main-v2/source/smalln.cu",
+      "sha256": "cdcac04f57bb1af756313f7336c579f335649ca699735fc34080cc6024bd1b87"
+    },
+    {
+      "file": "/dev/shm/kec23008-anns-smalln-pipeline-20261120/bigann/main-v2/source/libsmalln.so",
+      "sha256": "3c37213361c0bd108225f655efe7137395b45737db7964ca7881f1c1b82b7199"
+    },
+    {
+      "file": "/dev/shm/kec23008-anns-smalln-pipeline-20261120/bigann/main-v2/source/reference_kernels.cu",
+      "sha256": "aefb44de4b5baab7667f9dc42651d7c939ab6a70435ee3575a86ab5c0d3a7499"
+    },
+    {
+      "file": "/dev/shm/kec23008-anns-smalln-pipeline-20261120/bigann/main-v2/source/convert.cu",
+      "sha256": "7babc8fb55df0ba4c348049db0ab8b1140567ac24299b5a2f6ce3bac68c9798f"
+    }
+  ],
+  "answers": [
+    {
+      "file": "resident_b1_dp_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "dp",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b1_matrix_unfused_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "matrix_unfused",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b1_matrix_fused_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "matrix_fused",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b1_same_mainloop_unfused_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "same_mainloop_unfused",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "stream_b1_dp_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "dp",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b1_dp_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "dp",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b1_matrix_unfused_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_unfused",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b1_matrix_unfused_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_unfused",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b1_matrix_fused_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_fused",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b1_matrix_fused_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_fused",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b1_same_mainloop_unfused_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "same_mainloop_unfused",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b1_same_mainloop_unfused_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "same_mainloop_unfused",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "resident_b1_matrix_unfused_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "matrix_unfused",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b1_matrix_fused_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "matrix_fused",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b1_same_mainloop_unfused_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "same_mainloop_unfused",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b1_dp_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "dp",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "stream_b1_dp_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "dp",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b1_matrix_unfused_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_unfused",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b1_matrix_unfused_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_unfused",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b1_matrix_fused_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_fused",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b1_matrix_fused_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_fused",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b1_same_mainloop_unfused_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "same_mainloop_unfused",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b1_same_mainloop_unfused_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "same_mainloop_unfused",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b1_dp_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "dp",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "resident_b1_matrix_fused_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "matrix_fused",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b1_same_mainloop_unfused_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "same_mainloop_unfused",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b1_dp_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "dp",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b1_matrix_unfused_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "matrix_unfused",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "stream_b1_matrix_unfused_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_unfused",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b1_matrix_unfused_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_unfused",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b1_matrix_fused_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_fused",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b1_matrix_fused_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_fused",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b1_same_mainloop_unfused_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "same_mainloop_unfused",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b1_same_mainloop_unfused_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "same_mainloop_unfused",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b1_dp_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "dp",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b1_dp_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "dp",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "resident_b8_dp_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "dp",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b8_matrix_unfused_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "matrix_unfused",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b8_matrix_fused_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "matrix_fused",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b8_same_mainloop_unfused_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "same_mainloop_unfused",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "stream_b8_dp_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "dp",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b8_dp_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "dp",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b8_matrix_unfused_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_unfused",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b8_matrix_unfused_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_unfused",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b8_matrix_fused_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_fused",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b8_matrix_fused_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_fused",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b8_same_mainloop_unfused_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "same_mainloop_unfused",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b8_same_mainloop_unfused_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "same_mainloop_unfused",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "resident_b8_matrix_unfused_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "matrix_unfused",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b8_matrix_fused_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "matrix_fused",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b8_same_mainloop_unfused_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "same_mainloop_unfused",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b8_dp_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "dp",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "stream_b8_dp_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "dp",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b8_matrix_unfused_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_unfused",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b8_matrix_unfused_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_unfused",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b8_matrix_fused_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_fused",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b8_matrix_fused_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_fused",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b8_same_mainloop_unfused_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "same_mainloop_unfused",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b8_same_mainloop_unfused_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "same_mainloop_unfused",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b8_dp_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "dp",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "resident_b8_matrix_fused_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "matrix_fused",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b8_same_mainloop_unfused_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "same_mainloop_unfused",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b8_dp_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "dp",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b8_matrix_unfused_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "matrix_unfused",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "stream_b8_matrix_unfused_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_unfused",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b8_matrix_unfused_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_unfused",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b8_matrix_fused_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_fused",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b8_matrix_fused_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_fused",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b8_same_mainloop_unfused_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "same_mainloop_unfused",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b8_same_mainloop_unfused_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "same_mainloop_unfused",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b8_dp_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "dp",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b8_dp_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "dp",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "resident_b32_dp_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "dp",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b32_matrix_unfused_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "matrix_unfused",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b32_matrix_fused_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "matrix_fused",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b32_same_mainloop_unfused_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "same_mainloop_unfused",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "stream_b32_dp_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "dp",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b32_dp_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "dp",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b32_matrix_unfused_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_unfused",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b32_matrix_unfused_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_unfused",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b32_matrix_fused_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_fused",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b32_matrix_fused_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_fused",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b32_same_mainloop_unfused_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "same_mainloop_unfused",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b32_same_mainloop_unfused_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "same_mainloop_unfused",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "resident_b32_matrix_unfused_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "matrix_unfused",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b32_matrix_fused_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "matrix_fused",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b32_same_mainloop_unfused_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "same_mainloop_unfused",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b32_dp_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "dp",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "stream_b32_dp_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "dp",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b32_matrix_unfused_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_unfused",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b32_matrix_unfused_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_unfused",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b32_matrix_fused_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_fused",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b32_matrix_fused_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_fused",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b32_same_mainloop_unfused_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "same_mainloop_unfused",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b32_same_mainloop_unfused_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "same_mainloop_unfused",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b32_dp_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "dp",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "resident_b32_matrix_fused_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "matrix_fused",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b32_same_mainloop_unfused_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "same_mainloop_unfused",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b32_dp_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "dp",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b32_matrix_unfused_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "matrix_unfused",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "stream_b32_matrix_unfused_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_unfused",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b32_matrix_unfused_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_unfused",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b32_matrix_fused_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_fused",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b32_matrix_fused_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_fused",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b32_same_mainloop_unfused_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "same_mainloop_unfused",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b32_same_mainloop_unfused_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "same_mainloop_unfused",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b32_dp_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "dp",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b32_dp_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "dp",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "resident_b128_dp_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b128_matrix_unfused_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "matrix_unfused",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b128_matrix_fused_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "matrix_fused",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b128_same_mainloop_unfused_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "same_mainloop_unfused",
+      "repeat": 0,
+      "mode": "resident"
+    },
+    {
+      "file": "stream_b128_dp_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b128_dp_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b128_matrix_unfused_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_unfused",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b128_matrix_unfused_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_unfused",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b128_matrix_fused_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_fused",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b128_matrix_fused_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_fused",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b128_same_mainloop_unfused_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "same_mainloop_unfused",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b128_same_mainloop_unfused_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "same_mainloop_unfused",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "resident_b128_matrix_unfused_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "matrix_unfused",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b128_matrix_fused_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "matrix_fused",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b128_same_mainloop_unfused_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "same_mainloop_unfused",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b128_dp_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 1,
+      "mode": "resident"
+    },
+    {
+      "file": "stream_b128_dp_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b128_matrix_unfused_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_unfused",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b128_matrix_unfused_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_unfused",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b128_matrix_fused_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_fused",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b128_matrix_fused_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_fused",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b128_same_mainloop_unfused_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "same_mainloop_unfused",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b128_same_mainloop_unfused_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "same_mainloop_unfused",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b128_dp_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "resident_b128_matrix_fused_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "matrix_fused",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b128_same_mainloop_unfused_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "same_mainloop_unfused",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b128_dp_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "resident_b128_matrix_unfused_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "matrix_unfused",
+      "repeat": 2,
+      "mode": "resident"
+    },
+    {
+      "file": "stream_b128_matrix_unfused_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_unfused",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b128_matrix_unfused_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_unfused",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b128_matrix_fused_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_fused",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b128_matrix_fused_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_fused",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b128_same_mainloop_unfused_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "same_mainloop_unfused",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b128_same_mainloop_unfused_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "same_mainloop_unfused",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "stream_b128_dp_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "stream_b128_dp_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "ready_b128_dp_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "ready_b128_dp_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "ready_b128_matrix_serial_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "matrix",
+      "repeat": 0,
+      "mode": "serial"
+    },
+    {
+      "file": "ready_b128_matrix_async_r0.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "matrix",
+      "repeat": 0,
+      "mode": "async"
+    },
+    {
+      "file": "ready_b128_dp_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "ready_b128_matrix_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "matrix",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "ready_b128_matrix_async_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "matrix",
+      "repeat": 1,
+      "mode": "async"
+    },
+    {
+      "file": "ready_b128_dp_serial_r1.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 1,
+      "mode": "serial"
+    },
+    {
+      "file": "ready_b128_matrix_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "matrix",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "ready_b128_matrix_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "matrix",
+      "repeat": 2,
+      "mode": "async"
+    },
+    {
+      "file": "ready_b128_dp_serial_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 2,
+      "mode": "serial"
+    },
+    {
+      "file": "ready_b128_dp_async_r2.npy",
+      "sha256": "68e6e7d116304b41e0f053c7931cdaeaf5ee2093b985f8a027f3df129eca9642",
+      "query_outputs": 896,
+      "reference_exact_equal": true,
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "repeat": 2,
+      "mode": "async"
+    }
+  ],
+  "summary": [
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "dp",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 254.7898713333333,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.2843636956845238,
+      "per_repeat_stream_ms": [
+        251.290744,
+        276.502312,
+        236.576558
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "dp",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 356.3454903333333,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.3977070204613095,
+      "per_repeat_stream_ms": [
+        364.899715,
+        351.786547,
+        352.350209
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_fused",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 243.49565700000002,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.2717585457589286,
+      "per_repeat_stream_ms": [
+        251.330775,
+        238.013635,
+        241.142561
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_fused",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 369.7837213333334,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.41270504613095244,
+      "per_repeat_stream_ms": [
+        376.96756,
+        365.544351,
+        366.839253
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_unfused",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 241.66638933333334,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.2697169523809524,
+      "per_repeat_stream_ms": [
+        250.339842,
+        237.224815,
+        237.434511
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "matrix_unfused",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 375.1019423333333,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.4186405606398809,
+      "per_repeat_stream_ms": [
+        376.966953,
+        384.500134,
+        363.83874
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "same_mainloop_unfused",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 244.18637633333333,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.2725294378720238,
+      "per_repeat_stream_ms": [
+        250.280469,
+        245.467208,
+        236.811452
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 1,
+      "label": "same_mainloop_unfused",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 371.914604,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.4150832633928571,
+      "per_repeat_stream_ms": [
+        380.227051,
+        368.285935,
+        367.230826
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "dp",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 183.76778266666668,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.2050979717261905,
+      "per_repeat_stream_ms": [
+        188.276515,
+        183.593253,
+        179.43358
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "dp",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 280.83469666666673,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.31343158110119057,
+      "per_repeat_stream_ms": [
+        287.388345,
+        277.754144,
+        277.361601
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_fused",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 181.6380816666667,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.20272107328869052,
+      "per_repeat_stream_ms": [
+        188.081326,
+        178.432625,
+        178.400294
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_fused",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 297.3785893333333,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.3318957470238095,
+      "per_repeat_stream_ms": [
+        303.801388,
+        294.039561,
+        294.294819
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_unfused",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 182.70486766666667,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.20391168266369047,
+      "per_repeat_stream_ms": [
+        189.411449,
+        178.64657,
+        180.056584
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "matrix_unfused",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 295.0070806666667,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.32924897395833336,
+      "per_repeat_stream_ms": [
+        301.516607,
+        291.797045,
+        291.70759
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "same_mainloop_unfused",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 189.24891766666667,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.21121530989583334,
+      "per_repeat_stream_ms": [
+        210.44482,
+        178.775673,
+        178.52626
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 8,
+      "label": "same_mainloop_unfused",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 301.83992766666665,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.3368749192708333,
+      "per_repeat_stream_ms": [
+        321.772346,
+        291.975886,
+        291.771551
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "dp",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 176.380408,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.19685313392857143,
+      "per_repeat_stream_ms": [
+        174.96591,
+        174.528899,
+        179.646415
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "dp",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 271.52642399999996,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.30304288392857137,
+      "per_repeat_stream_ms": [
+        267.603425,
+        273.406609,
+        273.569238
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_fused",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 188.16738766666666,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.21000824516369046,
+      "per_repeat_stream_ms": [
+        177.37604,
+        207.21114,
+        179.914983
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_fused",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 296.02923400000003,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.3303897700892858,
+      "per_repeat_stream_ms": [
+        283.104658,
+        316.595869,
+        288.387175
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_unfused",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 186.916532,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.20861220089285712,
+      "per_repeat_stream_ms": [
+        176.785389,
+        203.512032,
+        180.452175
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "matrix_unfused",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 284.58015500000005,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.3176117801339286,
+      "per_repeat_stream_ms": [
+        282.883608,
+        283.237473,
+        287.619384
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "same_mainloop_unfused",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 188.189495,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.2100329185267857,
+      "per_repeat_stream_ms": [
+        176.038535,
+        208.331672,
+        180.198278
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 32,
+      "label": "same_mainloop_unfused",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 296.26370000000003,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.3306514508928572,
+      "per_repeat_stream_ms": [
+        282.687344,
+        318.116711,
+        287.987045
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 191.01701300000002,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.21318863058035717,
+      "per_repeat_stream_ms": [
+        192.919098,
+        190.115111,
+        190.01683
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 273.22465,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.30493822544642857,
+      "per_repeat_stream_ms": [
+        272.914401,
+        274.201963,
+        272.557586
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_fused",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 192.35233099999996,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.21467894084821423,
+      "per_repeat_stream_ms": [
+        192.17114,
+        192.489212,
+        192.396641
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_fused",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 288.0847103333333,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.32152311421130947,
+      "per_repeat_stream_ms": [
+        287.529607,
+        289.184565,
+        287.539959
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_unfused",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 194.88647966666667,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.21750723177083334,
+      "per_repeat_stream_ms": [
+        192.295315,
+        200.151403,
+        192.212721
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "matrix_unfused",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 288.3474573333333,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.3218163586309523,
+      "per_repeat_stream_ms": [
+        288.758968,
+        288.208356,
+        288.075048
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "same_mainloop_unfused",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 193.43449833333332,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.21588671688988095,
+      "per_repeat_stream_ms": [
+        195.207316,
+        192.559882,
+        192.536297
+      ]
+    },
+    {
+      "scope": "host_payload_finite_stream",
+      "batch": 128,
+      "label": "same_mainloop_unfused",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 288.66304599999995,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.32216857812499994,
+      "per_repeat_stream_ms": [
+        289.692475,
+        288.084729,
+        288.211934
+      ]
+    },
+    {
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 94.44745466666666,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.1054101056547619,
+      "per_repeat_stream_ms": [
+        94.458699,
+        94.443871,
+        94.439794
+      ]
+    },
+    {
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "dp",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 99.50968333333333,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.1110599144345238,
+      "per_repeat_stream_ms": [
+        99.611343,
+        99.458686,
+        99.459021
+      ]
+    },
+    {
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "matrix",
+      "mode": "async",
+      "observations": 3,
+      "mean_ms": 96.568377,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.10777720647321429,
+      "per_repeat_stream_ms": [
+        96.57392,
+        96.563001,
+        96.56821
+      ]
+    },
+    {
+      "scope": "pinned_ready_finite_stream",
+      "batch": 128,
+      "label": "matrix",
+      "mode": "serial",
+      "observations": 3,
+      "mean_ms": 114.34213233333332,
+      "denominator": "all896 queries including fill/drain",
+      "mean_service_ms_per_query": 0.12761398697916665,
+      "per_repeat_stream_ms": [
+        114.354108,
+        114.337247,
+        114.335042
+      ]
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "dp",
+      "mode": "resident",
+      "observations": 2688,
+      "mean_ms": 0.032705904658152055,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.032705904658152055,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "matrix_fused",
+      "mode": "resident",
+      "observations": 2688,
+      "mean_ms": 0.0442121905424366,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.0442121905424366,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "matrix_unfused",
+      "mode": "resident",
+      "observations": 2688,
+      "mean_ms": 0.04469180975242385,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.04469180975242385,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 1,
+      "label": "same_mainloop_unfused",
+      "mode": "resident",
+      "observations": 2688,
+      "mean_ms": 0.04544000048190355,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.04544000048190355,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "dp",
+      "mode": "resident",
+      "observations": 336,
+      "mean_ms": 0.09156571548166019,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.011445714435207524,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "matrix_fused",
+      "mode": "resident",
+      "observations": 336,
+      "mean_ms": 0.23811657323191562,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.029764571653989453,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "matrix_unfused",
+      "mode": "resident",
+      "observations": 336,
+      "mean_ms": 0.2163596216234423,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.027044952702930287,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 8,
+      "label": "same_mainloop_unfused",
+      "mode": "resident",
+      "observations": 336,
+      "mean_ms": 0.21889219189151413,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.027361523986439266,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "dp",
+      "mode": "resident",
+      "observations": 84,
+      "mean_ms": 0.24579656744996706,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.0076811427328114705,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "matrix_fused",
+      "mode": "resident",
+      "observations": 84,
+      "mean_ms": 0.7871512408767428,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.024598476277398213,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "matrix_unfused",
+      "mode": "resident",
+      "observations": 84,
+      "mean_ms": 0.7758506735165914,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.024245333547393482,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 32,
+      "label": "same_mainloop_unfused",
+      "mode": "resident",
+      "observations": 84,
+      "mean_ms": 0.7761066754659017,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.02425333360830943,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "dp",
+      "mode": "resident",
+      "observations": 21,
+      "mean_ms": 0.818712382089524,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.006396190485074406,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "matrix_fused",
+      "mode": "resident",
+      "observations": 21,
+      "mean_ms": 2.940294072741554,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.02297104744329339,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "matrix_unfused",
+      "mode": "resident",
+      "observations": 21,
+      "mean_ms": 3.022604238419306,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.023614095612650828,
+      "per_repeat_stream_ms": null
+    },
+    {
+      "scope": "resident_confirmation",
+      "batch": 128,
+      "label": "same_mainloop_unfused",
+      "mode": "resident",
+      "observations": 21,
+      "mean_ms": 3.020751328695388,
+      "denominator": "one batch of B queries",
+      "mean_service_ms_per_query": 0.02359961975543272,
+      "per_repeat_stream_ms": null
+    }
+  ],
+  "ledger": [
+    {
+      "batch": 1,
+      "device_explicit_bytes": 73015724,
+      "primary_pinned_bytes": 7920624,
+      "sampled_device_used_before": 425525248,
+      "sampled_device_used_after": 431816704,
+      "same_allocated_slots": 3,
+      "graph_preparation_count": 70
+    },
+    {
+      "batch": 8,
+      "device_explicit_bytes": 349244768,
+      "primary_pinned_bytes": 63364992,
+      "sampled_device_used_before": 710737920,
+      "sampled_device_used_after": 710737920,
+      "same_allocated_slots": 3,
+      "graph_preparation_count": 70
+    },
+    {
+      "batch": 32,
+      "device_explicit_bytes": 1296315776,
+      "primary_pinned_bytes": 253459968,
+      "sampled_device_used_before": 1673330688,
+      "sampled_device_used_after": 1673330688,
+      "same_allocated_slots": 3,
+      "graph_preparation_count": 70
+    },
+    {
+      "batch": 128,
+      "device_explicit_bytes": 5084599808,
+      "primary_pinned_bytes": 1013839872,
+      "sampled_device_used_before": 5452398592,
+      "sampled_device_used_after": 5460787200,
+      "same_allocated_slots": 3,
+      "graph_preparation_count": 70
+    }
+  ],
+  "frozen_choices_verified": true,
+  "limitations": [
+    "All156 arrays independently match original exact keys; ordinary logs prove submission coverage/slotrotation, while completion drain is supported by hash-bound returned-event synchronization and completed==count assertion, not separate per-query device completion timestamps.",
+    "Resident graph includes conversion where needed,distance,local/global top10 with32MiB touch before graph. It excludes staging/H2D/D2H and graph construction. Primary finite-stream wall includes actual host staging,H2D,consumption,D2H,slotwait,answercopy and final drain, no artificial touch. Do not combine their cache/timing scopes.",
+    "All arms retain the same3 slots and maximum FP32 conversion scratch, with half views aliasing that scratch. Recorded before/after device usage is below32GiB, not continuous hardware peak proof. CUDAgraph/runtime objects have nonidentical metadata sizes; explicit payload/scratch equality does not assert byte-identical total allocator state.",
+    "Pinned-ready control removes initial full896 pin+copy from endpoint, adds2,365,554,688 host pinned bytes and1452.964803ms one-time preparation; totalB128 pinned bytes3,379,394,560. It cannot substitute for primary staging-inclusive results.",
+    "Frozen winners minimize calibration resident graph mean over first128\u00d73. They are strongest measured choices under that metric, not exhaustive optimization of finite-stream endpoint. Same-mainloop unfused holds matrix cfg/API rows fixed but necessarily changes score materialization and selector/merge granularity.",
+    "Actual overlap requires separate completed CUPTI capture. Async APIs and lower walltime alone do not certify overlap. Old main-v1 bookkeeping failure is excluded, not repaired into performance evidence.",
+    "Historical real candidate cohort,R20000,D128 exact semantics only. No candidate generation,NVMe/HBF supply,arrival SLO or global-optimality inference."
+  ],
+  "pinned_ready_resources": {
+    "extra_pinned_bytes": 2365554688,
+    "extra_prepare_ms": 1452.964803,
+    "total_control_pinned_bytes": 3379394560,
+    "scope": "Additional host supply payload is allocated for both serial/async control only; not included in primary ring ledger, must sum for total host budget."
+  },
+  "archived_answer_arrays": 156,
+  "archived_query_outputs": 139776
+}

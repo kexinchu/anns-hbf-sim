@@ -1,0 +1,15 @@
+# Shared joint-score evaluator
+
+Original C++17 implementation; no copied SET or other third-party code. This is evaluation infrastructure, not a new optimization mechanism. No large-fit driver is supplied.
+
+`joint_score.hpp` stores record→query CSR, fixed-capacity page members, sorted sparse query→page occurrence counts, and per-query bank/channel loads. Construction accepts record→logical-page and logical-page→physical-slot permutations plus candidate IDs. IDs must be unique within each query. It validates exact page occupancy and a complete physical-slot permutation. Full32768 use requires a remote memory/time preflight; no large run is authorized here.
+
+`evaluate(Move{x,y,a,b}, commit)` swaps records x/y then swaps physical slots of logical pages a/b; -1/-1 disables either component. Compound affected queries include the union of moved-record incidences and all original members of moved whole pages. The moved records themselves cover membership added by the first component. Every affected query updates counts for the union of affected logical pages, then replaces all affected pages' old/new bank contributions. All other candidate IDs remain unchanged. Distinct-page presence, not record count, drives bank and channel loads.
+
+The score is the exact integer sum over nonempty queries of `max(16320*max_bank+1024, 16320+1024*max_channel)`, followed lexicographically by summed distinct pages. Empty queries contribute zero. A tick is 1/6000 us. This is the specifically requested legacy full-page resource proxy, not a finite-queue latency prediction. It must not be substituted for the separate sector-response model.
+
+Trials do not mutate layout or query state; commits apply the same delta. Every evaluate call, including commit/undo, charges one objective evaluation, its unique affected-query count and runtime. Re-evaluating a trial to commit therefore costs another call and is reported. Initialization and independent test full-recomputes are outside those counters; any production fitting wrapper must separately report preprocessing/total runtime and peak memory. Compound and coordinate algorithms must use these same counters. Maxima are recomputed across 256 banks/16 channels on affected queries; sparse page counts are updated with sorted-vector insertion/erase. No Python bigint query masks are used.
+
+FM must retain the best **global lexicographic score** along a pass and roll back the suffix by applying inverse moves in reverse order. Any such evaluated undo is charged; no FM driver exists yet. Moves are self-inverse (record swap and logical-page physical swap commute in the representation).
+
+`test_joint_score.cpp` refuses execution outside cloudsys01. It includes exhaustive small record/page/compound trials, sequential committed random moves on 400 pages spanning repeated banks/channels, inverse roundtrips, empty and all-record queries, invalid input checks, internal-state comparison with reconstruction, and an independent set-based full oracle. Compilation and execution must occur only on authorized remote CPU after source review. No local compile/test.

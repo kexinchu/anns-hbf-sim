@@ -1,0 +1,148 @@
+{
+  "summary": {
+    "baseline": {
+      "wall_ms": 45.98519775,
+      "std_ms": 0.6582989718829914,
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "gpu_live_bytes": 13366530560,
+      "stages_ms": {
+        "input_transfer": 0.29179466888308525,
+        "coarse_route": 0.8042693336804708,
+        "group_pack_prepare": 1.5836773415406544,
+        "gemm": 32.28834629058838,
+        "local_top10": 10.29697871208191,
+        "global_merge": 0.65979732076327,
+        "result_transfer": 0.04059466657539209
+      },
+      "effective_TF": 10.34423058015446
+    },
+    "old_fused": {
+      "wall_ms": 81.22297083333333,
+      "std_ms": 0.4373701964090361,
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "gpu_live_bytes": 9711157760,
+      "stages_ms": {
+        "input_transfer": 0.23148799935976663,
+        "coarse_route": 0.8531919966141382,
+        "group_pack_prepare": 1.6377653380235035,
+        "gemm": 68.21304702758789,
+        "global_merge": 10.214751958847046,
+        "result_transfer": 0.05169599906851848
+      },
+      "effective_TF": 5.856489659508782
+    },
+    "postfilter": {
+      "wall_ms": 46.67245533333333,
+      "std_ms": 0.8074293257235746,
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "gpu_live_bytes": 13635098624,
+      "stages_ms": {
+        "input_transfer": 0.2577466666698456,
+        "coarse_route": 0.807218665877978,
+        "group_seed_prepare": 1.9175679882367451,
+        "seed_gemm": 1.714485337336858,
+        "seed_select_threshold": 1.7310773332913716,
+        "materialized_gemm": 32.34986082712809,
+        "post_filter": 7.741528034210205,
+        "overflow_check": 0.023000000044703484,
+        "final_select": 0.06813333245615165,
+        "result_transfer": 0.041730666843553386
+      },
+      "effective_TF": 10.191910526298575
+    },
+    "threshold": {
+      "wall_ms": 37.92169508333333,
+      "std_ms": 0.5089003804159896,
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "gpu_live_bytes": 8878283264,
+      "stages_ms": {
+        "input_transfer": 0.23336266726255417,
+        "coarse_route": 0.8629813343286514,
+        "group_seed_prepare": 1.91442667444547,
+        "seed_gemm": 1.8310186664263408,
+        "seed_select_threshold": 1.8384213348229725,
+        "filtered_gemm": 31.10589090983073,
+        "overflow_check": 0.01911999999235074,
+        "final_select": 0.06210666584471861,
+        "result_transfer": 0.035045333206653595
+      },
+      "effective_TF": 12.543782332374247
+    }
+  },
+  "paired": {
+    "baseline": {
+      "saved_ms": 8.063502666666666,
+      "approx95_t_interval": [
+        7.547941114335595,
+        8.579064218997738
+      ],
+      "latency_reduction": 0.17534996175300055
+    },
+    "old_fused": {
+      "saved_ms": 43.30127575,
+      "approx95_t_interval": [
+        43.020712891616675,
+        43.58183860838333
+      ],
+      "latency_reduction": 0.5331161284269285
+    },
+    "postfilter": {
+      "saved_ms": 8.75076025,
+      "approx95_t_interval": [
+        8.179545316790655,
+        9.321975183209346
+      ],
+      "latency_reduction": 0.18749303389980929
+    }
+  },
+  "chosen": {
+    "seed_n": 32,
+    "capacity": 8192
+  },
+  "preflight": [
+    {
+      "seed_n": 32,
+      "seed_bitwise_mismatches": 0,
+      "kept_min": 162,
+      "kept_median": 723.0,
+      "kept_p99": 1732.0699999999995,
+      "kept_max": 2376,
+      "kept_total": 1585973,
+      "retention": 0.0013336428154906161
+    },
+    {
+      "seed_n": 64,
+      "seed_bitwise_mismatches": 0,
+      "kept_min": 78,
+      "kept_median": 361.5,
+      "kept_p99": 928.2399999999998,
+      "kept_max": 1245,
+      "kept_total": 796938,
+      "retention": 0.0006701442194107091
+    },
+    {
+      "seed_n": 128,
+      "seed_bitwise_mismatches": 0,
+      "kept_min": 41,
+      "kept_median": 182.0,
+      "kept_p99": 456.7099999999998,
+      "kept_max": 801,
+      "kept_total": 401346,
+      "retention": 0.00033749137559460147
+    },
+    {
+      "seed_n": 256,
+      "seed_bitwise_mismatches": 0,
+      "kept_min": 22,
+      "kept_median": 91.0,
+      "kept_p99": 223.64999999999986,
+      "kept_max": 312,
+      "kept_total": 200315,
+      "retention": 0.0001684446460217184
+    }
+  ]
+}

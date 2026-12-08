@@ -1,0 +1,139 @@
+{
+  "scope": "Uniform64 custom actual addresses; byte accounting only, no measured GPU ingress bandwidth. Full-page bytes are unchanged HBF model output; records/sectors are hypothetical filtered payload accounting, not asserted physical transactions or rerun latency. Per-query rates use the SAME unchanged full-page HBF duration. No GPU context or raw read. Required full-page response/receive rate is not unconditional GDDR-write demand; see wording guard.",
+  "source_sha256": "533f1b3296731c66180dbccda57ba23243bc39ac1ace273238984c43d7d03e17",
+  "manifest_sha256": "3e23745508090c364f3852081120fea51738619e088c5fde8b5425c985bb1020",
+  "prior_audit_sha256": "82a6ca04c521959f50a5c18ef525ca1be3ff3582e6bcf1802afbffa39264fd2c",
+  "metadata_sha256": "f8edc5d3e0b3eed3af6a2124960dfa880564e25b2b0e2d055ab942277e92b51c",
+  "unchanged_model_sha256": "bb12dea9e2b842c150ea4350d5e7cff528cdcdc63eb663357ee623f704103fc3",
+  "elapsed_s": 2.158743071020581,
+  "results": {
+    "6": {
+      "queries": 64,
+      "repeats_collapsed_only_after_same_set_guard": true,
+      "hbf_service_us": {
+        "mean": 238.49300000000068,
+        "p95": 360.08586666667196,
+        "p99": 434.6190933333318,
+        "min": 122.57066666666663,
+        "max": 450.35733333332894
+      },
+      "bytes": {
+        "full_page_bytes": {
+          "mean": 74843712.0,
+          "p95": 114370150.39999995,
+          "p99": 139834286.07999995,
+          "min": 36839424.0,
+          "max": 148037632.0
+        },
+        "unique_record_bytes": {
+          "mean": 6600000.0,
+          "p95": 6600000.0,
+          "p99": 6600000.0,
+          "min": 6600000.0,
+          "max": 6600000.0
+        },
+        "unique_64B_sector_bytes": {
+          "mean": 9069293.0,
+          "p95": 9378400.0,
+          "p99": 9455855.36,
+          "min": 8539840.0,
+          "max": 9476096.0
+        }
+      },
+      "required_receive_write_B_per_s": {
+        "full_page_bytes": {
+          "mean": 312266830466.08875,
+          "p95": 334148122951.64386,
+          "p99": 339488614049.99445,
+          "min": 273557386227.30545,
+          "max": 342699763426.4323
+        },
+        "unique_record_bytes": {
+          "mean": 29718550972.272255,
+          "p95": 42404118214.44551,
+          "p99": 52404868960.13387,
+          "min": 14655029487.69584,
+          "max": 53846488556.26144
+        },
+        "unique_64B_sector_bytes": {
+          "mean": 40607244866.88186,
+          "p95": 56493541143.43491,
+          "p99": 68696922240.20638,
+          "min": 20962412069.82328,
+          "max": 72076755721.86931
+        }
+      },
+      "ratio_of_summed_bytes_to_summed_service_B_per_s": {
+        "full_page_bytes": 313819323837.596,
+        "unique_record_bytes": 27673768202.840256,
+        "unique_64B_sector_bytes": 38027501855.40026
+      },
+      "total_record_page_crossings": 99680
+    },
+    "8": {
+      "queries": 64,
+      "repeats_collapsed_only_after_same_set_guard": true,
+      "hbf_service_us": {
+        "mean": 151.00433333333328,
+        "p95": 208.38666666666657,
+        "p99": 233.98186666666655,
+        "min": 81.77066666666664,
+        "max": 247.6906666666666
+      },
+      "bytes": {
+        "full_page_bytes": {
+          "mean": 43114880.0,
+          "p95": 61746790.399999976,
+          "p99": 68373913.6,
+          "min": 23425024.0,
+          "max": 69160960.0
+        },
+        "unique_record_bytes": {
+          "mean": 2640000.0,
+          "p95": 2640000.0,
+          "p99": 2640000.0,
+          "min": 2640000.0,
+          "max": 2640000.0
+        },
+        "unique_64B_sector_bytes": {
+          "mean": 3724526.0,
+          "p95": 3794566.4,
+          "p99": 3813310.08,
+          "min": 3565056.0,
+          "max": 3816576.0
+        }
+      },
+      "required_receive_write_B_per_s": {
+        "full_page_bytes": {
+          "mean": 284864487273.64026,
+          "p95": 303858917330.4117,
+          "p99": 306273590763.4101,
+          "min": 244877866865.56042,
+          "max": 306779986697.21387
+        },
+        "unique_record_bytes": {
+          "mean": 18280835573.971413,
+          "p95": 26183967858.698353,
+          "p99": 31016665609.397842,
+          "min": 10658455708.195171,
+          "max": 32285416123.141155
+        },
+        "unique_64B_sector_bytes": {
+          "mean": 25715117940.66723,
+          "p95": 35798085301.666115,
+          "p99": 42183163086.24812,
+          "min": 15345850738.555622,
+          "max": 44094442995.04306
+        }
+      },
+      "ratio_of_summed_bytes_to_summed_service_B_per_s": {
+        "full_page_bytes": 285520812868.505,
+        "unique_record_bytes": 17482941990.62721,
+        "unique_64B_sector_bytes": 24665027272.94803
+      },
+      "total_record_page_crossings": 39659
+    }
+  },
+  "wording_amendment_previous_summary_sha256": "0baa8f4942caa4e4263cc76caa8f37a4f30065584d4f28ec8bdeab2b4b4b233b",
+  "receive_write_wording_guard": "The legacy field required_receive_write_B_per_s means required response/receive rate under full-page output. It is a GDDR write rate ONLY IF full pages are materialized in GDDR. Direct L2/SM consumption or streaming compaction may avoid full GDDR writes; neither is implemented here. No measured ingress bandwidth claim."
+}

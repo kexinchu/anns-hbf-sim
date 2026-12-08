@@ -1,0 +1,319 @@
+{
+  "scope": "Same custom64 selected-address page masks. Exact S64 command count assumes one64B sector per command; maximal contiguous sector runs are counted separately within each4KiB page and file namespace. Burst-run command count is conditional on BCS variable-length contiguous-burst capability, not established hardware behavior, latency, scheduling or quality evidence. Full-page bytes/H is response/receive rate under legacy full-output; GDDR write rate only if full pages materialize in GDDR. Direct L2/SM consumption or streaming compaction could avoid full GDDR writes and are not implemented here.",
+  "source_sha256": "45719b7f7aa40d138e305655d9cffcf845e2248513001d9e5da3ada7ffaa6f74",
+  "prior_per_query_sha256": "cc62d6be9774e39074708af36c1193fd041edd130e357fd6f944870d117f0ec8",
+  "prior_summary_sha256": "0baa8f4942caa4e4263cc76caa8f37a4f30065584d4f28ec8bdeab2b4b4b233b",
+  "elapsed_s": 2.6767560489824973,
+  "results": {
+    "6": {
+      "queries": 64,
+      "per_query_distributions": {
+        "full_page_burst_commands": {
+          "mean": 18272.390625,
+          "p95": 27922.399999999987,
+          "p99": 34139.22999999999,
+          "min": 8994.0,
+          "max": 36142.0
+        },
+        "S64_commands": {
+          "mean": 141707.703125,
+          "p95": 146537.5,
+          "p99": 147747.74,
+          "min": 133435.0,
+          "max": 148064.0
+        },
+        "conditional_maximal_burst_run_commands": {
+          "mean": 42724.4375,
+          "p95": 47887.15,
+          "p99": 49211.509999999995,
+          "min": 33916.0,
+          "max": 49604.0
+        },
+        "full_pages": {
+          "mean": 0.484375,
+          "p95": 0.0,
+          "p99": 11.359999999999928,
+          "min": 0.0,
+          "max": 29.0
+        },
+        "partial_pages": {
+          "mean": 18271.90625,
+          "p95": 27922.399999999987,
+          "p99": 34139.22999999999,
+          "min": 8994.0,
+          "max": 36142.0
+        },
+        "full_page_fraction": {
+          "mean": 3.750220160921072e-05,
+          "p95": 0.0,
+          "p99": 0.0008851474325447955,
+          "min": 0.0,
+          "max": 0.002275937843352692
+        },
+        "partial_page_fraction": {
+          "mean": 0.9999624977983907,
+          "p95": 1.0,
+          "p99": 1.0,
+          "min": 0.9977240621566473,
+          "max": 1.0
+        },
+        "sector_density": {
+          "mean": 0.13081791341096247,
+          "p95": 0.18916705062558414,
+          "p99": 0.23074547625557806,
+          "min": 0.06377146048918156,
+          "max": 0.23981091561040693
+        },
+        "partial_page_sector_density": {
+          "mean": 0.13078649694554298,
+          "p95": 0.18916705062558414,
+          "p99": 0.23074547625557806,
+          "min": 0.06377146048918156,
+          "max": 0.23981091561040693
+        },
+        "runs_per_page": {
+          "mean": 2.4847667652395984,
+          "p95": 3.374794990989929,
+          "p99": 3.903623292379803,
+          "min": 1.3531901942338553,
+          "max": 4.30653769179453
+        },
+        "S64_commands_per_page": {
+          "mean": 8.372346458301598,
+          "p95": 12.106691240037385,
+          "p99": 14.767710480356996,
+          "min": 4.08137347130762,
+          "max": 15.347898599066044
+        }
+      },
+      "page_weighted_occupancy_histogram_0_to_64": [
+        0,
+        16619,
+        16499,
+        504358,
+        13794,
+        29796,
+        196170,
+        12313,
+        30581,
+        87156,
+        10771,
+        25892,
+        41175,
+        10453,
+        19526,
+        20745,
+        9297,
+        13782,
+        11839,
+        8199,
+        9385,
+        7477,
+        6577,
+        6333,
+        5408,
+        5047,
+        4550,
+        4088,
+        3799,
+        3431,
+        3099,
+        2802,
+        2629,
+        2364,
+        2136,
+        2022,
+        1790,
+        1703,
+        1545,
+        1406,
+        1254,
+        1180,
+        1225,
+        1056,
+        1002,
+        907,
+        811,
+        760,
+        660,
+        641,
+        547,
+        453,
+        444,
+        347,
+        316,
+        249,
+        217,
+        190,
+        160,
+        112,
+        101,
+        90,
+        64,
+        60,
+        31
+      ],
+      "sum_commands": {
+        "full_page_burst_commands": 1169433,
+        "S64_commands": 9069293,
+        "conditional_maximal_burst_run_commands": 2734364
+      },
+      "page_weighted_sector_density": 0.12117641893550123
+    },
+    "8": {
+      "queries": 64,
+      "per_query_distributions": {
+        "full_page_burst_commands": {
+          "mean": 10526.09375,
+          "p95": 15074.899999999994,
+          "p99": 16692.85,
+          "min": 5719.0,
+          "max": 16885.0
+        },
+        "S64_commands": {
+          "mean": 58195.71875,
+          "p95": 59290.1,
+          "p99": 59582.97,
+          "min": 55704.0,
+          "max": 59634.0
+        },
+        "conditional_maximal_burst_run_commands": {
+          "mean": 18698.515625,
+          "p95": 19849.35,
+          "p99": 20195.79,
+          "min": 16025.0,
+          "max": 20238.0
+        },
+        "full_pages": {
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "partial_pages": {
+          "mean": 10526.09375,
+          "p95": 15074.899999999994,
+          "p99": 16692.85,
+          "min": 5719.0,
+          "max": 16885.0
+        },
+        "full_page_fraction": {
+          "mean": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "partial_page_fraction": {
+          "mean": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "sector_density": {
+          "mean": 0.09067717497603366,
+          "p95": 0.12708994240452784,
+          "p99": 0.14984673975323662,
+          "min": 0.05495909831211134,
+          "max": 0.15392223290785104
+        },
+        "partial_page_sector_density": {
+          "mean": 0.09067717497603366,
+          "p95": 0.12708994240452784,
+          "p99": 0.14984673975323662,
+          "min": 0.05495909831211134,
+          "max": 0.15392223290785104
+        },
+        "runs_per_page": {
+          "mean": 1.850945426908399,
+          "p95": 2.50551495293582,
+          "p99": 2.8226394691321803,
+          "min": 1.1828842167604383,
+          "max": 2.925861164539255
+        },
+        "S64_commands_per_page": {
+          "mean": 5.803339198466154,
+          "p95": 8.133756313889782,
+          "p99": 9.590191344207144,
+          "min": 3.517382291975126,
+          "max": 9.851022906102466
+        }
+      },
+      "page_weighted_occupancy_histogram_0_to_64": [
+        0,
+        12382,
+        12392,
+        381615,
+        7692,
+        16471,
+        107986,
+        5261,
+        13551,
+        38254,
+        4137,
+        9852,
+        15685,
+        3482,
+        6708,
+        6983,
+        2799,
+        4127,
+        3482,
+        2296,
+        2531,
+        2071,
+        1667,
+        1630,
+        1327,
+        1221,
+        1057,
+        939,
+        818,
+        716,
+        652,
+        514,
+        473,
+        446,
+        354,
+        286,
+        287,
+        252,
+        212,
+        169,
+        112,
+        140,
+        93,
+        89,
+        77,
+        68,
+        59,
+        44,
+        36,
+        43,
+        29,
+        26,
+        16,
+        14,
+        13,
+        15,
+        11,
+        2,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "sum_commands": {
+        "full_page_burst_commands": 673670,
+        "S64_commands": 3724526,
+        "conditional_maximal_burst_run_commands": 1196705
+      },
+      "page_weighted_sector_density": 0.08638609222616414
+    }
+  }
+}

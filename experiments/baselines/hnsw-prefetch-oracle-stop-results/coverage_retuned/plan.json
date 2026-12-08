@@ -1,0 +1,75 @@
+{
+  "jobs": [
+    [
+      "gorder_free_retuned_retained",
+      {
+        "split": "confirmation527",
+        "layout": "gorder",
+        "spec": {
+          "pool_mib": 16,
+          "timing_kind": "score_only",
+          "full_distance_cost": true,
+          "mode": "hybrid",
+          "method": "pq8t",
+          "combine_cached": false,
+          "two_phase": true,
+          "skip_ready_frontier": false,
+          "ready_queue_k": 0,
+          "queue_k": 0,
+          "new_k": 8,
+          "gate": 1.0,
+          "pin_fraction": 0.0,
+          "budget": 128,
+          "pre_queue_k": 1,
+          "no_gate": false
+        },
+        "gpu_mode": "dispatch_microbatch_max32",
+        "rate": 16000,
+        "seed": 20261119,
+        "limit": 64,
+        "warmup_cycles": 1,
+        "measure_cycles": 1,
+        "oracle_mode": "causal",
+        "reclaim_codes": false,
+        "instant_prediction": true
+      }
+    ],
+    [
+      "porder_free_retuned_retained",
+      {
+        "split": "confirmation527",
+        "layout": "porder",
+        "spec": {
+          "pool_mib": 16,
+          "timing_kind": "score_only",
+          "full_distance_cost": true,
+          "mode": "hybrid",
+          "method": "pq8t",
+          "combine_cached": false,
+          "two_phase": true,
+          "skip_ready_frontier": false,
+          "ready_queue_k": 0,
+          "queue_k": 0,
+          "new_k": 4,
+          "gate": 1.0,
+          "pin_fraction": 0.0,
+          "budget": 128,
+          "pre_queue_k": 1,
+          "no_gate": false
+        },
+        "gpu_mode": "dispatch_microbatch_max32",
+        "rate": 16000,
+        "seed": 20261119,
+        "limit": 64,
+        "warmup_cycles": 1,
+        "measure_cycles": 1,
+        "oracle_mode": "causal",
+        "reclaim_codes": false,
+        "instant_prediction": true
+      }
+    ]
+  ],
+  "free_retune_selection_sha256": "3c845f86955d8b1f74d6e422d3188dcc9a86de0f94b58acf075e4035c38b43e2",
+  "coverage_adapter_sha256": "a074fcc38d0b281d45ef28bb78f058ecf99c097db89bafbab8d17b4abd4896b5",
+  "frozen_adapter_sha256": "3363fc68732019a9642429a2ec1ca7a52485c83c3a9abd6a5da1eac3de5be5b1"
+}

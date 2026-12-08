@@ -1,0 +1,67 @@
+{
+  "complete": true,
+  "source_hashes": {
+    "adaptive_native_producer.py": "e5a90ac2843341ff3198cf0e66f8a27c71f01e924a0b5b759dbcdf8c63b84988",
+    "ordinary_serving.py": "a4546babd30b57d86813bc448ea48aff7bfa8ed70c8fea033c9effba0f25a086",
+    "bounded_select.py": "9c69e161526769ac3d8400c12c3e7d67cbe8440ac19defccc937a397af75b073",
+    "tiled_select.py": "a752ee11b9a1b1939af65f0070aea1c8bbf838be59ec0dc4f61a2095b28449c5",
+    "radix_select.py": "80a1574bc380e03af66ee74136b5138e05cb13de27f8a3f87353f8dc605d253c",
+    "device_descriptor_frontend.py": "dcb366fed2e5311a2f92502d8dafbcb36c45572b772de6ce9003b26896448dd5",
+    "test_device_descriptor_frontend.py": "d4a00506d2f0c26dcce924f7d2f47a5ec7e60a1246291dd941b5a82cfb90961c"
+  },
+  "tiny_guards": [
+    "empty_less",
+    "empty_ties",
+    "interleaved",
+    "tiled"
+  ],
+  "frontend_memory": {
+    "persistent_device_bytes": 1621296,
+    "pinned_host_bytes": 1268,
+    "aliased_dead_score_scratch_bytes": 1040628,
+    "selected_positions_protected": true,
+    "max_page_descriptors": 40000,
+    "max_sector_descriptors": 60000,
+    "namespace": "raw byte key=(file_id<<50)+file_byte_offset; pagekey=bytekey>>12; NOT hardware wire mapping",
+    "scope": "originalIMI or code/raw co-reordered within disjoint page-aligned cells; no arbitrary cross-cell map"
+  },
+  "producer_memory": {
+    "capacity": 8873984,
+    "full_capacity": 8893984,
+    "tile": 8388608,
+    "workspace_bytes": 36174920,
+    "driver_reserve_bytes": 8388608,
+    "rmm_limit_bytes": 0,
+    "raw_staging_bytes": 2880000
+  },
+  "queries": [
+    {
+      "qid": 1793,
+      "kind": "full",
+      "pages": 13678,
+      "sectors": 57822,
+      "sector_payload_bytes": 3700608,
+      "all_guards_pass": true,
+      "median_ms": {
+        "wall_ms": 2.280850021634251,
+        "producer_interval_ms": 2.2238080501556396,
+        "frontend_interval_ms": 0.04201599955558777,
+        "total_cuda_interval_ms": 2.2674560546875
+      }
+    },
+    {
+      "qid": 111,
+      "kind": "tiled",
+      "pages": 13724,
+      "sectors": 58930,
+      "sector_payload_bytes": 3771520,
+      "all_guards_pass": true,
+      "median_ms": {
+        "wall_ms": 4.232665000017732,
+        "producer_interval_ms": 4.171199798583984,
+        "frontend_interval_ms": 0.048128001391887665,
+        "total_cuda_interval_ms": 4.219327926635742
+      }
+    }
+  ]
+}

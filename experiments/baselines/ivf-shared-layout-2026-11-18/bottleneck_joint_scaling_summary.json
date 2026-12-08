@@ -1,0 +1,91 @@
+{
+  "complete": true,
+  "source_sha256": "c4f733bce9ba0293e8b75c9312ff339f95c8258990b9e0b741a196f39e769508",
+  "base_summary_sha256": "1ea6c580ed38d1d8b76fe1e0f2fbb6b234a747cdbf57b7ef24738712574f1369",
+  "per_query_sha256": "fcde3d3502e9bcdc9c3e1fe6141ef080381058e7778b3f0825e674ad93ff16de",
+  "rows": [
+    {
+      "joint_device_speed": 2.0,
+      "tr_us": 1.36,
+      "channel_bytes_us": 48000.0,
+      "arms": {
+        "6": {
+          "P_mean_us": 714.3839529817342,
+          "H_mean_us": 119.24650000000034,
+          "serial_prefix_mean_us": 833.6304529817345,
+          "producer_larger_queries": 64
+        },
+        "8": {
+          "P_mean_us": 787.4091361372848,
+          "H_mean_us": 75.50216666666664,
+          "serial_prefix_mean_us": 862.9113028039513,
+          "producer_larger_queries": 64
+        }
+      },
+      "eight_minus_six_mean_us": 29.280849822216908,
+      "descriptive_normal95_us": [
+        12.591472704653132,
+        45.97022693978069
+      ],
+      "six_faster_queries": 62,
+      "eight_faster_queries": 2
+    },
+    {
+      "joint_device_speed": 4.0,
+      "tr_us": 0.68,
+      "channel_bytes_us": 96000.0,
+      "arms": {
+        "6": {
+          "P_mean_us": 714.3839529817342,
+          "H_mean_us": 59.62325000000017,
+          "serial_prefix_mean_us": 774.0072029817343,
+          "producer_larger_queries": 64
+        },
+        "8": {
+          "P_mean_us": 787.4091361372848,
+          "H_mean_us": 37.75108333333332,
+          "serial_prefix_mean_us": 825.1602194706181,
+          "producer_larger_queries": 64
+        }
+      },
+      "eight_minus_six_mean_us": 51.15301648888378,
+      "descriptive_normal95_us": [
+        35.55226435099844,
+        66.75376862676912
+      ],
+      "six_faster_queries": 62,
+      "eight_faster_queries": 2
+    }
+  ],
+  "event_replay_checks": [
+    {
+      "speed": 2.0,
+      "bits": 6,
+      "qid": 1956,
+      "actual_replay_us": 100.72533333333331,
+      "homogeneity_pass": true
+    },
+    {
+      "speed": 2.0,
+      "bits": 8,
+      "qid": 1956,
+      "actual_replay_us": 70.80533333333332,
+      "homogeneity_pass": true
+    },
+    {
+      "speed": 4.0,
+      "bits": 6,
+      "qid": 1956,
+      "actual_replay_us": 50.362666666666655,
+      "homogeneity_pass": true
+    },
+    {
+      "speed": 4.0,
+      "bits": 8,
+      "qid": 1956,
+      "actual_replay_us": 35.40266666666666,
+      "homogeneity_pass": true
+    }
+  ],
+  "scope": "Exact scaling of inherited homogeneous event model; four actual-query event replays verify. No calibrated hardware profile, GPU changes, online dual-index selection or fullE2E claim."
+}

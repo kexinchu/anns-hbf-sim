@@ -1,0 +1,32 @@
+{
+  "scope": "saved-result re-audit, not a new GPU or physical HBF measurement",
+  "queries": 4096,
+  "recall_at_10": 0.9675781250000001,
+  "index_resident": true,
+  "external_address_stages_per_window": 1,
+  "stage_claim_basis": "source.py search/read/refine call structure; no native internal graph trace",
+  "trace_first_window": {
+    "requests": 2047,
+    "receiver_peak_bytes": 12288,
+    "all_released": true
+  },
+  "negative_controls": {
+    "early_issue": true,
+    "missing_release": true
+  },
+  "peak_allocated_bytes": 5256107648,
+  "gpu_phase_ms": 479.5118385106325,
+  "conditional_read_ms": 3.088289938,
+  "conditional_total_ms": 482.600128449,
+  "zero_read_cost_fixed_gpu_upper_speedup": 1.0064404873672352,
+  "zero_read_cost_fixed_gpu_reduction_percent": 0.6399272930003712,
+  "limitations": [
+    "raw vectors unavailable locally: no fresh distance/GT recomputation",
+    "only first-window full media trace retained",
+    "one timing repetition for 4096 queries",
+    "not a saturated/tuned online serving result",
+    "capacity-miss CAGRA not implemented by this diagnostic"
+  ],
+  "hardware_calibrated": false,
+  "performance_ready": false
+}

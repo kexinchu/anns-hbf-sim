@@ -1,0 +1,614 @@
+[
+  {
+    "cell": {
+      "layout": "gorder",
+      "gpu_mode": "dispatch_microbatch_max32",
+      "rate": 1000,
+      "label": "low"
+    },
+    "reclaim": false,
+    "best": {
+      "args": {
+        "split": "validation",
+        "layout": "gorder",
+        "spec": {
+          "pool_mib": 16,
+          "timing_kind": "score_only",
+          "full_distance_cost": true,
+          "mode": "hybrid",
+          "method": "pq8t",
+          "combine_cached": false,
+          "two_phase": true,
+          "skip_ready_frontier": false,
+          "ready_queue_k": 0,
+          "queue_k": 0,
+          "new_k": 4,
+          "gate": 1.0,
+          "pin_fraction": 0.0,
+          "budget": 128,
+          "pre_queue_k": 1,
+          "no_gate": true
+        },
+        "gpu_mode": "dispatch_microbatch_max32",
+        "rate": 1000,
+        "seed": 20261117,
+        "limit": 256,
+        "warmup_cycles": 1,
+        "measure_cycles": 2,
+        "oracle_mode": "proposal",
+        "reclaim_codes": false,
+        "instant_prediction": true,
+        "lookahead": 8,
+        "oracle_start": "l0_only"
+      },
+      "overloaded": 0,
+      "p99": 1088.6315574206474,
+      "mean": 864.0417471004123,
+      "seeds": [
+        20261117,
+        20261118
+      ]
+    }
+  },
+  {
+    "cell": {
+      "layout": "gorder",
+      "gpu_mode": "dispatch_microbatch_max32",
+      "rate": 1000,
+      "label": "low"
+    },
+    "reclaim": true,
+    "best": {
+      "args": {
+        "split": "validation",
+        "layout": "gorder",
+        "spec": {
+          "pool_mib": 16,
+          "timing_kind": "score_only",
+          "full_distance_cost": true,
+          "mode": "hybrid",
+          "method": "pq8t",
+          "combine_cached": false,
+          "two_phase": true,
+          "skip_ready_frontier": false,
+          "ready_queue_k": 0,
+          "queue_k": 0,
+          "new_k": 4,
+          "gate": 1.0,
+          "pin_fraction": 0.0,
+          "budget": 128,
+          "pre_queue_k": 1,
+          "no_gate": true
+        },
+        "gpu_mode": "dispatch_microbatch_max32",
+        "rate": 1000,
+        "seed": 20261118,
+        "limit": 256,
+        "warmup_cycles": 1,
+        "measure_cycles": 2,
+        "oracle_mode": "proposal",
+        "reclaim_codes": true,
+        "instant_prediction": true,
+        "lookahead": 8,
+        "oracle_start": "l0_only"
+      },
+      "overloaded": 0,
+      "p99": 1069.163844824764,
+      "mean": 863.2171177944504,
+      "seeds": [
+        20261118,
+        20261117
+      ]
+    }
+  },
+  {
+    "cell": {
+      "layout": "gorder",
+      "gpu_mode": "dispatch_microbatch_max32",
+      "rate": 16000,
+      "label": "knee"
+    },
+    "reclaim": false,
+    "best": {
+      "args": {
+        "split": "validation",
+        "layout": "gorder",
+        "spec": {
+          "pool_mib": 16,
+          "timing_kind": "score_only",
+          "full_distance_cost": true,
+          "mode": "hybrid",
+          "method": "pq8t",
+          "combine_cached": false,
+          "two_phase": true,
+          "skip_ready_frontier": false,
+          "ready_queue_k": 0,
+          "queue_k": 0,
+          "new_k": 8,
+          "gate": 1.0,
+          "pin_fraction": 0.0,
+          "budget": 128,
+          "pre_queue_k": 1,
+          "no_gate": false
+        },
+        "gpu_mode": "dispatch_microbatch_max32",
+        "rate": 16000,
+        "seed": 20261117,
+        "limit": 256,
+        "warmup_cycles": 1,
+        "measure_cycles": 2,
+        "oracle_mode": "proposal",
+        "reclaim_codes": false,
+        "instant_prediction": true,
+        "lookahead": 2,
+        "oracle_start": "l0_only"
+      },
+      "overloaded": 0,
+      "p99": 1413.301784991396,
+      "mean": 1205.2343792747547,
+      "seeds": [
+        20261117,
+        20261118
+      ]
+    }
+  },
+  {
+    "cell": {
+      "layout": "gorder",
+      "gpu_mode": "dispatch_microbatch_max32",
+      "rate": 16000,
+      "label": "knee"
+    },
+    "reclaim": true,
+    "best": {
+      "args": {
+        "split": "validation",
+        "layout": "gorder",
+        "spec": {
+          "pool_mib": 16,
+          "timing_kind": "score_only",
+          "full_distance_cost": true,
+          "mode": "hybrid",
+          "method": "pq8t",
+          "combine_cached": false,
+          "two_phase": true,
+          "skip_ready_frontier": false,
+          "ready_queue_k": 0,
+          "queue_k": 0,
+          "new_k": 8,
+          "gate": 1.0,
+          "pin_fraction": 0.0,
+          "budget": 128,
+          "pre_queue_k": 1,
+          "no_gate": false
+        },
+        "gpu_mode": "dispatch_microbatch_max32",
+        "rate": 16000,
+        "seed": 20261118,
+        "limit": 256,
+        "warmup_cycles": 1,
+        "measure_cycles": 2,
+        "oracle_mode": "proposal",
+        "reclaim_codes": true,
+        "instant_prediction": true,
+        "lookahead": 8,
+        "oracle_start": "l0_only"
+      },
+      "overloaded": 0,
+      "p99": 1392.0183002271442,
+      "mean": 1177.7363971042582,
+      "seeds": [
+        20261118,
+        20261117
+      ]
+    }
+  },
+  {
+    "cell": {
+      "layout": "gorder",
+      "gpu_mode": "dispatch_microbatch_max32",
+      "rate": 24000,
+      "label": "overload"
+    },
+    "reclaim": false,
+    "best": {
+      "args": {
+        "split": "validation",
+        "layout": "gorder",
+        "spec": {
+          "pool_mib": 16,
+          "timing_kind": "score_only",
+          "full_distance_cost": true,
+          "mode": "hybrid",
+          "method": "pq8t",
+          "combine_cached": false,
+          "two_phase": true,
+          "skip_ready_frontier": false,
+          "ready_queue_k": 0,
+          "queue_k": 0,
+          "new_k": 1,
+          "gate": 1.0,
+          "pin_fraction": 0.0,
+          "budget": 128,
+          "pre_queue_k": 1,
+          "no_gate": false
+        },
+        "gpu_mode": "dispatch_microbatch_max32",
+        "rate": 24000,
+        "seed": 20261117,
+        "limit": 256,
+        "warmup_cycles": 1,
+        "measure_cycles": 2,
+        "oracle_mode": "proposal",
+        "reclaim_codes": false,
+        "instant_prediction": true,
+        "lookahead": 2,
+        "oracle_start": "l0_only"
+      },
+      "overloaded": 0,
+      "p99": 1863.32923262993,
+      "mean": 1335.688048145046,
+      "seeds": [
+        20261117,
+        20261118
+      ]
+    }
+  },
+  {
+    "cell": {
+      "layout": "gorder",
+      "gpu_mode": "dispatch_microbatch_max32",
+      "rate": 24000,
+      "label": "overload"
+    },
+    "reclaim": true,
+    "best": {
+      "args": {
+        "split": "validation",
+        "layout": "gorder",
+        "spec": {
+          "pool_mib": 16,
+          "timing_kind": "score_only",
+          "full_distance_cost": true,
+          "mode": "hybrid",
+          "method": "pq8t",
+          "combine_cached": false,
+          "two_phase": true,
+          "skip_ready_frontier": false,
+          "ready_queue_k": 0,
+          "queue_k": 0,
+          "new_k": 1,
+          "gate": 1.0,
+          "pin_fraction": 0.0,
+          "budget": 128,
+          "pre_queue_k": 1,
+          "no_gate": false
+        },
+        "gpu_mode": "dispatch_microbatch_max32",
+        "rate": 24000,
+        "seed": 20261118,
+        "limit": 256,
+        "warmup_cycles": 1,
+        "measure_cycles": 2,
+        "oracle_mode": "proposal",
+        "reclaim_codes": true,
+        "instant_prediction": true,
+        "lookahead": 8,
+        "oracle_start": "l0_only"
+      },
+      "overloaded": 0,
+      "p99": 1767.3160305628255,
+      "mean": 1281.4399530081578,
+      "seeds": [
+        20261118,
+        20261117
+      ]
+    }
+  },
+  {
+    "cell": {
+      "layout": "porder",
+      "gpu_mode": "dispatch_microbatch_max32",
+      "rate": 1000,
+      "label": "low"
+    },
+    "reclaim": false,
+    "best": {
+      "args": {
+        "split": "validation",
+        "layout": "porder",
+        "spec": {
+          "pool_mib": 16,
+          "timing_kind": "score_only",
+          "full_distance_cost": true,
+          "mode": "hybrid",
+          "method": "pq8t",
+          "combine_cached": false,
+          "two_phase": true,
+          "skip_ready_frontier": false,
+          "ready_queue_k": 0,
+          "queue_k": 0,
+          "new_k": 2,
+          "gate": 1.0,
+          "pin_fraction": 0.0,
+          "budget": 128,
+          "pre_queue_k": 1,
+          "no_gate": true
+        },
+        "gpu_mode": "dispatch_microbatch_max32",
+        "rate": 1000,
+        "seed": 20261117,
+        "limit": 256,
+        "warmup_cycles": 1,
+        "measure_cycles": 2,
+        "oracle_mode": "proposal",
+        "reclaim_codes": false,
+        "instant_prediction": true,
+        "lookahead": 2,
+        "oracle_start": "l0_only"
+      },
+      "overloaded": 0,
+      "p99": 1130.7225356942558,
+      "mean": 886.7427095842179,
+      "seeds": [
+        20261117,
+        20261118
+      ]
+    }
+  },
+  {
+    "cell": {
+      "layout": "porder",
+      "gpu_mode": "dispatch_microbatch_max32",
+      "rate": 1000,
+      "label": "low"
+    },
+    "reclaim": true,
+    "best": {
+      "args": {
+        "split": "validation",
+        "layout": "porder",
+        "spec": {
+          "pool_mib": 16,
+          "timing_kind": "score_only",
+          "full_distance_cost": true,
+          "mode": "hybrid",
+          "method": "pq8t",
+          "combine_cached": false,
+          "two_phase": true,
+          "skip_ready_frontier": false,
+          "ready_queue_k": 0,
+          "queue_k": 0,
+          "new_k": 2,
+          "gate": 1.0,
+          "pin_fraction": 0.0,
+          "budget": 128,
+          "pre_queue_k": 1,
+          "no_gate": true
+        },
+        "gpu_mode": "dispatch_microbatch_max32",
+        "rate": 1000,
+        "seed": 20261118,
+        "limit": 256,
+        "warmup_cycles": 1,
+        "measure_cycles": 2,
+        "oracle_mode": "proposal",
+        "reclaim_codes": true,
+        "instant_prediction": true,
+        "lookahead": 8,
+        "oracle_start": "l0_only"
+      },
+      "overloaded": 0,
+      "p99": 1121.3277061750978,
+      "mean": 885.7091234231332,
+      "seeds": [
+        20261118,
+        20261117
+      ]
+    }
+  },
+  {
+    "cell": {
+      "layout": "porder",
+      "gpu_mode": "dispatch_microbatch_max32",
+      "rate": 16000,
+      "label": "knee"
+    },
+    "reclaim": false,
+    "best": {
+      "args": {
+        "split": "validation",
+        "layout": "porder",
+        "spec": {
+          "pool_mib": 16,
+          "timing_kind": "score_only",
+          "full_distance_cost": true,
+          "mode": "hybrid",
+          "method": "pq8t",
+          "combine_cached": false,
+          "two_phase": true,
+          "skip_ready_frontier": false,
+          "ready_queue_k": 0,
+          "queue_k": 0,
+          "new_k": 4,
+          "gate": 1.0,
+          "pin_fraction": 0.0,
+          "budget": 128,
+          "pre_queue_k": 1,
+          "no_gate": false
+        },
+        "gpu_mode": "dispatch_microbatch_max32",
+        "rate": 16000,
+        "seed": 20261118,
+        "limit": 256,
+        "warmup_cycles": 1,
+        "measure_cycles": 2,
+        "oracle_mode": "proposal",
+        "reclaim_codes": false,
+        "instant_prediction": true,
+        "lookahead": 2,
+        "oracle_start": "l0_only"
+      },
+      "overloaded": 0,
+      "p99": 1420.650560941854,
+      "mean": 1203.0985287999624,
+      "seeds": [
+        20261118,
+        20261117
+      ]
+    }
+  },
+  {
+    "cell": {
+      "layout": "porder",
+      "gpu_mode": "dispatch_microbatch_max32",
+      "rate": 16000,
+      "label": "knee"
+    },
+    "reclaim": true,
+    "best": {
+      "args": {
+        "split": "validation",
+        "layout": "porder",
+        "spec": {
+          "pool_mib": 16,
+          "timing_kind": "score_only",
+          "full_distance_cost": true,
+          "mode": "hybrid",
+          "method": "pq8t",
+          "combine_cached": false,
+          "two_phase": true,
+          "skip_ready_frontier": false,
+          "ready_queue_k": 0,
+          "queue_k": 0,
+          "new_k": 4,
+          "gate": 1.0,
+          "pin_fraction": 0.0,
+          "budget": 128,
+          "pre_queue_k": 1,
+          "no_gate": false
+        },
+        "gpu_mode": "dispatch_microbatch_max32",
+        "rate": 16000,
+        "seed": 20261117,
+        "limit": 256,
+        "warmup_cycles": 1,
+        "measure_cycles": 2,
+        "oracle_mode": "proposal",
+        "reclaim_codes": true,
+        "instant_prediction": true,
+        "lookahead": 1,
+        "oracle_start": "l0_only"
+      },
+      "overloaded": 0,
+      "p99": 1392.736667568412,
+      "mean": 1177.9552183699616,
+      "seeds": [
+        20261117,
+        20261118
+      ]
+    }
+  },
+  {
+    "cell": {
+      "layout": "porder",
+      "gpu_mode": "dispatch_microbatch_max32",
+      "rate": 24000,
+      "label": "overload"
+    },
+    "reclaim": false,
+    "best": {
+      "args": {
+        "split": "validation",
+        "layout": "porder",
+        "spec": {
+          "pool_mib": 16,
+          "timing_kind": "score_only",
+          "full_distance_cost": true,
+          "mode": "hybrid",
+          "method": "pq8t",
+          "combine_cached": false,
+          "two_phase": true,
+          "skip_ready_frontier": false,
+          "ready_queue_k": 0,
+          "queue_k": 0,
+          "new_k": 2,
+          "gate": 1.0,
+          "pin_fraction": 0.0,
+          "budget": 128,
+          "pre_queue_k": 1,
+          "no_gate": false
+        },
+        "gpu_mode": "dispatch_microbatch_max32",
+        "rate": 24000,
+        "seed": 20261117,
+        "limit": 256,
+        "warmup_cycles": 1,
+        "measure_cycles": 2,
+        "oracle_mode": "proposal",
+        "reclaim_codes": false,
+        "instant_prediction": true,
+        "lookahead": 2,
+        "oracle_start": "l0_only"
+      },
+      "overloaded": 0,
+      "p99": 1790.5820253462628,
+      "mean": 1297.1536866047259,
+      "seeds": [
+        20261117,
+        20261118
+      ]
+    }
+  },
+  {
+    "cell": {
+      "layout": "porder",
+      "gpu_mode": "dispatch_microbatch_max32",
+      "rate": 24000,
+      "label": "overload"
+    },
+    "reclaim": true,
+    "best": {
+      "args": {
+        "split": "validation",
+        "layout": "porder",
+        "spec": {
+          "pool_mib": 16,
+          "timing_kind": "score_only",
+          "full_distance_cost": true,
+          "mode": "hybrid",
+          "method": "pq8t",
+          "combine_cached": false,
+          "two_phase": true,
+          "skip_ready_frontier": false,
+          "ready_queue_k": 0,
+          "queue_k": 0,
+          "new_k": 2,
+          "gate": 1.0,
+          "pin_fraction": 0.0,
+          "budget": 128,
+          "pre_queue_k": 1,
+          "no_gate": false
+        },
+        "gpu_mode": "dispatch_microbatch_max32",
+        "rate": 24000,
+        "seed": 20261117,
+        "limit": 256,
+        "warmup_cycles": 1,
+        "measure_cycles": 2,
+        "oracle_mode": "proposal",
+        "reclaim_codes": true,
+        "instant_prediction": true,
+        "lookahead": 2,
+        "oracle_start": "l0_only"
+      },
+      "overloaded": 0,
+      "p99": 1725.3559789572269,
+      "mean": 1261.6807326618045,
+      "seeds": [
+        20261117,
+        20261118
+      ]
+    }
+  }
+]

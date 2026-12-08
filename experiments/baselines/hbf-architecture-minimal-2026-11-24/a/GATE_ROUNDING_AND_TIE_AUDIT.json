@@ -1,0 +1,47 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "case": "test256-r64-cap1",
+      "source_sha256": "e1f6578533295841e299e94e6d408c1545048ebda781646125bcc9d985c7a044",
+      "chunks": 64,
+      "minimum_actual_grant_slack_ns": 70040,
+      "internal_duration_rounding_min_ns": 0,
+      "internal_duration_rounding_max_ns": 0,
+      "exact_rational_observed_deadlines_pass": true
+    },
+    {
+      "case": "test-pq256-r32-stream-i128-cap1",
+      "source_sha256": "e1f6578533295841e299e94e6d408c1545048ebda781646125bcc9d985c7a044",
+      "chunks": 64,
+      "minimum_actual_grant_slack_ns": 63846,
+      "internal_duration_rounding_min_ns": 0,
+      "internal_duration_rounding_max_ns": 0,
+      "exact_rational_observed_deadlines_pass": true
+    },
+    {
+      "case": "test-pq128-r2048-stream-i32-cap1",
+      "source_sha256": "116f967f71dddd67af20f8e1c4c7cce481c2eba0c3964b4919927cc15298aaff",
+      "chunks": 512,
+      "minimum_actual_grant_slack_ns": 71789,
+      "internal_duration_rounding_min_ns": -1,
+      "internal_duration_rounding_max_ns": 0,
+      "exact_rational_observed_deadlines_pass": true
+    }
+  ],
+  "strict_output_check": {
+    "low128_all8192_rows_identical": true,
+    "high256_R32_changed_query": 1217,
+    "changed_rows_across_two_repeats": 2,
+    "strict_recall_perquery_identical": true,
+    "replaced_ids": [
+      395676,
+      404723,
+      1392578,
+      1731004
+    ],
+    "all_four_base_vectors_bitwise_identical": true,
+    "fp64_distance_all_four": 1.3393686350776974
+  },
+  "note": "Low128 uses floor-duration finite-slot source116f967; later runs useceil e1f657. Sources are archived and hashes exactly match. Actual visibility, independently recomputed using exact integer deadlines, satisfies the same1GB/s cap in every observed chunk."
+}

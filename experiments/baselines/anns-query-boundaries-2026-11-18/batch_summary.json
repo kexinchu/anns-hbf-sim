@@ -1,0 +1,2969 @@
+{
+  "scope": "resident exact-refinement CPU operator; 1 thread core0; no AMX; no SSD time; gather and output selection included",
+  "ordinary_selector": {
+    "reuse_threshold": 1.05,
+    "shared_method": "shared_sparse"
+  },
+  "rows": [
+    {
+      "key": "dev_consecutive_b8_r128_0",
+      "split": "dev",
+      "order": "consecutive",
+      "batch": 8,
+      "r": 128,
+      "unique_vectors": 1024,
+      "active_pairs": 1024,
+      "dense_pairs": 8192,
+      "reuse": 1.0,
+      "active_density": 0.125,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.036388,
+          0.024375,
+          0.028393,
+          0.021325,
+          0.027154,
+          0.021484,
+          0.024733
+        ],
+        "gather_sparse": [
+          0.192767,
+          0.113754,
+          0.115426,
+          0.123721,
+          0.108388,
+          0.118901,
+          0.107999
+        ],
+        "shared_sparse": [
+          0.076447,
+          0.066818,
+          0.060412,
+          0.062941,
+          0.063808,
+          0.06284,
+          0.058129
+        ],
+        "dense_blas": [
+          0.145127,
+          0.151076,
+          0.139226,
+          0.142103,
+          0.140511,
+          0.13484,
+          0.136227
+        ],
+        "blocked_blas": [
+          0.221953,
+          0.216771,
+          0.199138,
+          0.194454,
+          0.201188,
+          0.200532,
+          0.193757
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.024733,
+        "gather_sparse": 0.115426,
+        "shared_sparse": 0.062941,
+        "dense_blas": 0.140511,
+        "blocked_blas": 0.200532
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_consecutive_b8_r128_1",
+      "split": "dev",
+      "order": "consecutive",
+      "batch": 8,
+      "r": 128,
+      "unique_vectors": 1024,
+      "active_pairs": 1024,
+      "dense_pairs": 8192,
+      "reuse": 1.0,
+      "active_density": 0.125,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.029093,
+          0.021951,
+          0.027287,
+          0.021479,
+          0.027094,
+          0.021361,
+          0.024983
+        ],
+        "gather_sparse": [
+          0.119,
+          0.107185,
+          0.104979,
+          0.105545,
+          0.102113,
+          0.106588,
+          0.101141
+        ],
+        "shared_sparse": [
+          0.069356,
+          0.064609,
+          0.063013,
+          0.064432,
+          0.063358,
+          0.06188,
+          0.06128
+        ],
+        "dense_blas": [
+          0.139707,
+          0.137065,
+          0.132875,
+          0.135267,
+          0.136825,
+          0.129261,
+          0.131407
+        ],
+        "blocked_blas": [
+          0.197421,
+          0.196919,
+          0.200979,
+          0.185913,
+          0.200358,
+          0.192888,
+          0.191746
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.024983,
+        "gather_sparse": 0.105545,
+        "shared_sparse": 0.063358,
+        "dense_blas": 0.135267,
+        "blocked_blas": 0.196919
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_consecutive_b8_r512_0",
+      "split": "dev",
+      "order": "consecutive",
+      "batch": 8,
+      "r": 512,
+      "unique_vectors": 4087,
+      "active_pairs": 4096,
+      "dense_pairs": 32696,
+      "reuse": 1.0022021042329337,
+      "active_density": 0.1252752630291167,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.094859,
+          0.090972,
+          0.093712,
+          0.090388,
+          0.093932,
+          0.090429,
+          0.091044
+        ],
+        "gather_sparse": [
+          0.457103,
+          0.446572,
+          0.443772,
+          0.440096,
+          0.431083,
+          0.444342,
+          0.43078
+        ],
+        "shared_sparse": [
+          0.22866,
+          0.227595,
+          0.222206,
+          0.225552,
+          0.222764,
+          0.227758,
+          0.223281
+        ],
+        "dense_blas": [
+          0.518363,
+          0.522869,
+          0.516887,
+          0.518121,
+          0.523499,
+          0.513347,
+          0.525392
+        ],
+        "blocked_blas": [
+          0.769853,
+          0.769105,
+          0.769471,
+          0.768656,
+          0.761765,
+          0.768213,
+          0.759246
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.091044,
+        "gather_sparse": 0.443772,
+        "shared_sparse": 0.225552,
+        "dense_blas": 0.518363,
+        "blocked_blas": 0.768656
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_consecutive_b8_r512_1",
+      "split": "dev",
+      "order": "consecutive",
+      "batch": 8,
+      "r": 512,
+      "unique_vectors": 4096,
+      "active_pairs": 4096,
+      "dense_pairs": 32768,
+      "reuse": 1.0,
+      "active_density": 0.125,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.094762,
+          0.091115,
+          0.093523,
+          0.091143,
+          0.093191,
+          0.096586,
+          0.091008
+        ],
+        "gather_sparse": [
+          0.468349,
+          0.470794,
+          0.468577,
+          0.456572,
+          0.451995,
+          0.458152,
+          0.447518
+        ],
+        "shared_sparse": [
+          0.233986,
+          0.224007,
+          0.223125,
+          0.232244,
+          0.220565,
+          0.218523,
+          0.227444
+        ],
+        "dense_blas": [
+          0.551368,
+          0.546085,
+          0.548968,
+          0.548305,
+          0.544543,
+          0.543909,
+          0.543079
+        ],
+        "blocked_blas": [
+          0.780892,
+          0.771549,
+          0.778488,
+          0.766399,
+          0.780484,
+          0.772536,
+          0.76548
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.093191,
+        "gather_sparse": 0.458152,
+        "shared_sparse": 0.224007,
+        "dense_blas": 0.546085,
+        "blocked_blas": 0.772536
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_consecutive_b32_r128_0",
+      "split": "dev",
+      "order": "consecutive",
+      "batch": 32,
+      "r": 128,
+      "unique_vectors": 4029,
+      "active_pairs": 4096,
+      "dense_pairs": 128928,
+      "reuse": 1.0166294365847606,
+      "active_density": 0.03176966989327377,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.094295,
+          0.089099,
+          0.092097,
+          0.089624,
+          0.095718,
+          0.091762,
+          0.089789
+        ],
+        "gather_sparse": [
+          0.459724,
+          0.458169,
+          0.461,
+          0.465919,
+          0.460127,
+          0.451887,
+          0.447503
+        ],
+        "shared_sparse": [
+          0.277454,
+          0.284497,
+          0.267289,
+          0.281576,
+          0.273105,
+          0.270094,
+          0.271577
+        ],
+        "dense_blas": [
+          0.770581,
+          0.771772,
+          0.781467,
+          0.766557,
+          0.769862,
+          0.767504,
+          0.761165
+        ],
+        "blocked_blas": [
+          1.237233,
+          1.234471,
+          1.227379,
+          1.223312,
+          1.225777,
+          1.22839,
+          1.216967
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.091762,
+        "gather_sparse": 0.459724,
+        "shared_sparse": 0.273105,
+        "dense_blas": 0.769862,
+        "blocked_blas": 1.227379
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_consecutive_b32_r128_1",
+      "split": "dev",
+      "order": "consecutive",
+      "batch": 32,
+      "r": 128,
+      "unique_vectors": 4061,
+      "active_pairs": 4096,
+      "dense_pairs": 129952,
+      "reuse": 1.0086185668554544,
+      "active_density": 0.03151933021423295,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.104353,
+          0.091577,
+          0.09764,
+          0.095492,
+          0.096769,
+          0.093197,
+          0.091084
+        ],
+        "gather_sparse": [
+          0.491717,
+          0.473767,
+          0.503764,
+          0.480818,
+          0.477215,
+          0.472471,
+          0.466134
+        ],
+        "shared_sparse": [
+          0.282453,
+          0.288233,
+          0.271711,
+          0.287402,
+          0.285375,
+          0.280864,
+          0.275981
+        ],
+        "dense_blas": [
+          0.800051,
+          0.802316,
+          0.798554,
+          0.804652,
+          0.798727,
+          0.793056,
+          0.820078
+        ],
+        "blocked_blas": [
+          1.280575,
+          1.283658,
+          1.276873,
+          1.287174,
+          1.281677,
+          1.267049,
+          1.262724
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.095492,
+        "gather_sparse": 0.477215,
+        "shared_sparse": 0.282453,
+        "dense_blas": 0.800051,
+        "blocked_blas": 1.280575
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_consecutive_b32_r512_0",
+      "split": "dev",
+      "order": "consecutive",
+      "batch": 32,
+      "r": 512,
+      "unique_vectors": 15751,
+      "active_pairs": 16384,
+      "dense_pairs": 504032,
+      "reuse": 1.0401879245762173,
+      "active_density": 0.03250587264300679,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.804342,
+          1.055726,
+          0.966302,
+          0.872307,
+          0.966122,
+          0.859937,
+          0.729625
+        ],
+        "gather_sparse": [
+          3.180739,
+          2.587902,
+          2.828094,
+          2.881004,
+          3.629356,
+          2.822485,
+          3.344502
+        ],
+        "shared_sparse": [
+          2.316525,
+          1.566579,
+          2.263062,
+          1.616027,
+          2.248274,
+          2.224933,
+          1.395884
+        ],
+        "dense_blas": [
+          4.350988,
+          4.158535,
+          4.350646,
+          3.569966,
+          4.150023,
+          3.668163,
+          4.156068
+        ],
+        "blocked_blas": [
+          5.929697,
+          6.350823,
+          5.381444,
+          5.106846,
+          6.33866,
+          5.258686,
+          6.374325
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.872307,
+        "gather_sparse": 2.881004,
+        "shared_sparse": 2.224933,
+        "dense_blas": 4.156068,
+        "blocked_blas": 5.929697
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_consecutive_b32_r512_1",
+      "split": "dev",
+      "order": "consecutive",
+      "batch": 32,
+      "r": 512,
+      "unique_vectors": 16105,
+      "active_pairs": 16384,
+      "dense_pairs": 515360,
+      "reuse": 1.0173238124805961,
+      "active_density": 0.03179136914001863,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.758875,
+          1.130088,
+          1.018103,
+          0.854244,
+          1.150419,
+          0.925567,
+          0.771419
+        ],
+        "gather_sparse": [
+          2.910984,
+          2.487126,
+          2.771509,
+          2.760917,
+          3.517537,
+          2.981511,
+          3.33573
+        ],
+        "shared_sparse": [
+          2.266877,
+          1.657605,
+          2.192869,
+          1.708288,
+          2.301698,
+          2.29577,
+          1.478583
+        ],
+        "dense_blas": [
+          4.450866,
+          4.444543,
+          4.432606,
+          3.628024,
+          4.383433,
+          4.090949,
+          4.519609
+        ],
+        "blocked_blas": [
+          5.430434,
+          6.017977,
+          5.45243,
+          5.241823,
+          6.046436,
+          5.504071,
+          6.166435
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.925567,
+        "gather_sparse": 2.910984,
+        "shared_sparse": 2.192869,
+        "dense_blas": 4.432606,
+        "blocked_blas": 5.504071
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_centroid_grouped_b8_r128_0",
+      "split": "dev",
+      "order": "centroid_grouped",
+      "batch": 8,
+      "r": 128,
+      "unique_vectors": 1023,
+      "active_pairs": 1024,
+      "dense_pairs": 8184,
+      "reuse": 1.0009775171065494,
+      "active_density": 0.12512218963831867,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.030039,
+          0.021451,
+          0.027961,
+          0.020728,
+          0.025772,
+          0.020842,
+          0.024495
+        ],
+        "gather_sparse": [
+          0.140412,
+          0.110445,
+          0.109159,
+          0.113221,
+          0.107352,
+          0.112858,
+          0.106394
+        ],
+        "shared_sparse": [
+          0.070062,
+          0.062638,
+          0.061158,
+          0.06152,
+          0.060156,
+          0.059545,
+          0.05775
+        ],
+        "dense_blas": [
+          0.141392,
+          0.149808,
+          0.138498,
+          0.146067,
+          0.14149,
+          0.13504,
+          0.135186
+        ],
+        "blocked_blas": [
+          0.209588,
+          0.207158,
+          0.200798,
+          0.193391,
+          0.200105,
+          0.203732,
+          0.195338
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.024495,
+        "gather_sparse": 0.110445,
+        "shared_sparse": 0.061158,
+        "dense_blas": 0.141392,
+        "blocked_blas": 0.200798
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_centroid_grouped_b8_r128_1",
+      "split": "dev",
+      "order": "centroid_grouped",
+      "batch": 8,
+      "r": 128,
+      "unique_vectors": 1024,
+      "active_pairs": 1024,
+      "dense_pairs": 8192,
+      "reuse": 1.0,
+      "active_density": 0.125,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.028787,
+          0.02116,
+          0.026582,
+          0.021049,
+          0.028498,
+          0.020721,
+          0.025636
+        ],
+        "gather_sparse": [
+          0.119005,
+          0.110143,
+          0.109269,
+          0.113527,
+          0.115756,
+          0.113834,
+          0.11492
+        ],
+        "shared_sparse": [
+          0.06585,
+          0.062029,
+          0.063683,
+          0.060053,
+          0.060303,
+          0.061554,
+          0.058865
+        ],
+        "dense_blas": [
+          0.139496,
+          0.143935,
+          0.142393,
+          0.143019,
+          0.144526,
+          0.147855,
+          0.136159
+        ],
+        "blocked_blas": [
+          0.201582,
+          0.193927,
+          0.191169,
+          0.182995,
+          0.194466,
+          0.187727,
+          0.186353
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.025636,
+        "gather_sparse": 0.113834,
+        "shared_sparse": 0.061554,
+        "dense_blas": 0.143019,
+        "blocked_blas": 0.191169
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_centroid_grouped_b8_r512_0",
+      "split": "dev",
+      "order": "centroid_grouped",
+      "batch": 8,
+      "r": 512,
+      "unique_vectors": 4080,
+      "active_pairs": 4096,
+      "dense_pairs": 32640,
+      "reuse": 1.003921568627451,
+      "active_density": 0.12549019607843137,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.093802,
+          0.089657,
+          0.093462,
+          0.088723,
+          0.092253,
+          0.088313,
+          0.089262
+        ],
+        "gather_sparse": [
+          0.470919,
+          0.467518,
+          0.467733,
+          0.467437,
+          0.461673,
+          0.460576,
+          0.460522
+        ],
+        "shared_sparse": [
+          0.22692,
+          0.228239,
+          0.223648,
+          0.225877,
+          0.221994,
+          0.222614,
+          0.222639
+        ],
+        "dense_blas": [
+          0.539416,
+          0.536363,
+          0.537736,
+          0.533626,
+          0.538682,
+          0.552836,
+          0.54016
+        ],
+        "blocked_blas": [
+          0.736736,
+          0.753002,
+          0.740157,
+          0.750232,
+          0.726116,
+          0.737745,
+          0.733931
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.089657,
+        "gather_sparse": 0.467437,
+        "shared_sparse": 0.223648,
+        "dense_blas": 0.538682,
+        "blocked_blas": 0.737745
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_centroid_grouped_b8_r512_1",
+      "split": "dev",
+      "order": "centroid_grouped",
+      "batch": 8,
+      "r": 512,
+      "unique_vectors": 4096,
+      "active_pairs": 4096,
+      "dense_pairs": 32768,
+      "reuse": 1.0,
+      "active_density": 0.125,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.096258,
+          0.088495,
+          0.091881,
+          0.088534,
+          0.092438,
+          0.094811,
+          0.089197
+        ],
+        "gather_sparse": [
+          0.476307,
+          0.46603,
+          0.468456,
+          0.460281,
+          0.458964,
+          0.460617,
+          0.459128
+        ],
+        "shared_sparse": [
+          0.232615,
+          0.224096,
+          0.225659,
+          0.223433,
+          0.228375,
+          0.223546,
+          0.224314
+        ],
+        "dense_blas": [
+          0.537489,
+          0.537175,
+          0.544589,
+          0.541472,
+          0.535429,
+          0.538058,
+          0.539154
+        ],
+        "blocked_blas": [
+          0.776123,
+          0.761002,
+          0.761641,
+          0.749832,
+          0.757319,
+          0.774143,
+          0.758857
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.091881,
+        "gather_sparse": 0.460617,
+        "shared_sparse": 0.224314,
+        "dense_blas": 0.538058,
+        "blocked_blas": 0.761002
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_centroid_grouped_b32_r128_0",
+      "split": "dev",
+      "order": "centroid_grouped",
+      "batch": 32,
+      "r": 128,
+      "unique_vectors": 4059,
+      "active_pairs": 4096,
+      "dense_pairs": 129888,
+      "reuse": 1.0091155457009116,
+      "active_density": 0.031534860803153486,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.099973,
+          0.090611,
+          0.093736,
+          0.090058,
+          0.093926,
+          0.09621,
+          0.090667
+        ],
+        "gather_sparse": [
+          0.477239,
+          0.465433,
+          0.466841,
+          0.472026,
+          0.463838,
+          0.46189,
+          0.458936
+        ],
+        "shared_sparse": [
+          0.283724,
+          0.283661,
+          0.271981,
+          0.271858,
+          0.270972,
+          0.2706,
+          0.275319
+        ],
+        "dense_blas": [
+          0.769823,
+          0.762452,
+          0.764913,
+          0.753827,
+          0.756309,
+          0.750698,
+          0.749932
+        ],
+        "blocked_blas": [
+          1.257602,
+          1.25311,
+          1.245008,
+          1.243585,
+          1.240907,
+          1.254791,
+          1.240676
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.093736,
+        "gather_sparse": 0.465433,
+        "shared_sparse": 0.271981,
+        "dense_blas": 0.756309,
+        "blocked_blas": 1.245008
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_centroid_grouped_b32_r128_1",
+      "split": "dev",
+      "order": "centroid_grouped",
+      "batch": 32,
+      "r": 128,
+      "unique_vectors": 4024,
+      "active_pairs": 4096,
+      "dense_pairs": 128768,
+      "reuse": 1.0178926441351888,
+      "active_density": 0.03180914512922465,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.095084,
+          0.096,
+          0.093536,
+          0.101469,
+          0.094851,
+          0.08943,
+          0.095243
+        ],
+        "gather_sparse": [
+          0.454223,
+          0.439064,
+          0.436055,
+          0.432462,
+          0.425259,
+          0.433668,
+          0.426326
+        ],
+        "shared_sparse": [
+          0.277396,
+          0.292218,
+          0.27584,
+          0.272736,
+          0.269927,
+          0.267469,
+          0.270127
+        ],
+        "dense_blas": [
+          0.759534,
+          0.756522,
+          0.765723,
+          0.75347,
+          0.752897,
+          0.747909,
+          0.749428
+        ],
+        "blocked_blas": [
+          1.219492,
+          1.212757,
+          1.212659,
+          1.19697,
+          1.209274,
+          1.213077,
+          1.200888
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.095084,
+        "gather_sparse": 0.433668,
+        "shared_sparse": 0.272736,
+        "dense_blas": 0.75347,
+        "blocked_blas": 1.212659
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_centroid_grouped_b32_r512_0",
+      "split": "dev",
+      "order": "centroid_grouped",
+      "batch": 32,
+      "r": 512,
+      "unique_vectors": 15915,
+      "active_pairs": 16384,
+      "dense_pairs": 509280,
+      "reuse": 1.029469054351241,
+      "active_density": 0.03217090794847628,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.758522,
+          0.970352,
+          0.955108,
+          0.897729,
+          0.94224,
+          0.891825,
+          0.809711
+        ],
+        "gather_sparse": [
+          2.898868,
+          2.592398,
+          2.693447,
+          2.746494,
+          3.54112,
+          2.914472,
+          3.410266
+        ],
+        "shared_sparse": [
+          2.22075,
+          1.560162,
+          2.231469,
+          1.598922,
+          2.357614,
+          2.336027,
+          1.520031
+        ],
+        "dense_blas": [
+          4.141449,
+          4.038929,
+          4.178997,
+          3.433562,
+          4.184752,
+          3.74652,
+          4.25384
+        ],
+        "blocked_blas": [
+          5.806764,
+          6.351678,
+          5.359029,
+          5.223146,
+          6.4619,
+          5.319765,
+          6.603366
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.897729,
+        "gather_sparse": 2.898868,
+        "shared_sparse": 2.22075,
+        "dense_blas": 4.141449,
+        "blocked_blas": 5.806764
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "dev_centroid_grouped_b32_r512_1",
+      "split": "dev",
+      "order": "centroid_grouped",
+      "batch": 32,
+      "r": 512,
+      "unique_vectors": 15806,
+      "active_pairs": 16384,
+      "dense_pairs": 505792,
+      "reuse": 1.0365683917499684,
+      "active_density": 0.03239276224218651,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.755217,
+          1.064377,
+          0.997549,
+          0.843617,
+          1.023273,
+          0.865712,
+          0.736847
+        ],
+        "gather_sparse": [
+          2.933889,
+          2.526542,
+          2.809997,
+          2.928519,
+          3.655906,
+          3.008232,
+          3.379627
+        ],
+        "shared_sparse": [
+          2.196243,
+          1.610921,
+          2.19354,
+          1.642414,
+          2.277314,
+          2.246232,
+          1.407689
+        ],
+        "dense_blas": [
+          4.368551,
+          4.304075,
+          4.320157,
+          3.664541,
+          4.366275,
+          3.890793,
+          4.313944
+        ],
+        "blocked_blas": [
+          5.304936,
+          5.824363,
+          5.373191,
+          5.057071,
+          5.903388,
+          5.300137,
+          5.870679
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.865712,
+        "gather_sparse": 2.933889,
+        "shared_sparse": 2.19354,
+        "dense_blas": 4.313944,
+        "blocked_blas": 5.373191
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_consecutive_b8_r128_0",
+      "split": "test",
+      "order": "consecutive",
+      "batch": 8,
+      "r": 128,
+      "unique_vectors": 1024,
+      "active_pairs": 1024,
+      "dense_pairs": 8192,
+      "reuse": 1.0,
+      "active_density": 0.125,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.030995,
+          0.021704,
+          0.028074,
+          0.021099,
+          0.027421,
+          0.021358,
+          0.02477
+        ],
+        "gather_sparse": [
+          0.123709,
+          0.10878,
+          0.110039,
+          0.112227,
+          0.107025,
+          0.111881,
+          0.106203
+        ],
+        "shared_sparse": [
+          0.069432,
+          0.065365,
+          0.06006,
+          0.060486,
+          0.063182,
+          0.059912,
+          0.058246
+        ],
+        "dense_blas": [
+          0.138879,
+          0.143464,
+          0.137882,
+          0.141599,
+          0.141463,
+          0.140683,
+          0.135412
+        ],
+        "blocked_blas": [
+          0.207287,
+          0.212699,
+          0.200044,
+          0.202972,
+          0.203358,
+          0.200381,
+          0.194922
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.02477,
+        "gather_sparse": 0.110039,
+        "shared_sparse": 0.060486,
+        "dense_blas": 0.140683,
+        "blocked_blas": 0.202972
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_consecutive_b8_r128_1",
+      "split": "test",
+      "order": "consecutive",
+      "batch": 8,
+      "r": 128,
+      "unique_vectors": 1024,
+      "active_pairs": 1024,
+      "dense_pairs": 8192,
+      "reuse": 1.0,
+      "active_density": 0.125,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.026826,
+          0.021518,
+          0.028389,
+          0.020853,
+          0.025913,
+          0.020944,
+          0.024034
+        ],
+        "gather_sparse": [
+          0.128018,
+          0.108447,
+          0.108622,
+          0.110523,
+          0.104981,
+          0.113866,
+          0.105648
+        ],
+        "shared_sparse": [
+          0.070386,
+          0.063616,
+          0.059279,
+          0.061563,
+          0.059961,
+          0.062692,
+          0.057351
+        ],
+        "dense_blas": [
+          0.136966,
+          0.149503,
+          0.137088,
+          0.142153,
+          0.140189,
+          0.134186,
+          0.134846
+        ],
+        "blocked_blas": [
+          0.204303,
+          0.204347,
+          0.201249,
+          0.193615,
+          0.19982,
+          0.216935,
+          0.195109
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.024034,
+        "gather_sparse": 0.108622,
+        "shared_sparse": 0.061563,
+        "dense_blas": 0.137088,
+        "blocked_blas": 0.201249
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_consecutive_b8_r512_0",
+      "split": "test",
+      "order": "consecutive",
+      "batch": 8,
+      "r": 512,
+      "unique_vectors": 4096,
+      "active_pairs": 4096,
+      "dense_pairs": 32768,
+      "reuse": 1.0,
+      "active_density": 0.125,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.094627,
+          0.09222,
+          0.096389,
+          0.091384,
+          0.099205,
+          0.091173,
+          0.092466
+        ],
+        "gather_sparse": [
+          0.475576,
+          0.466999,
+          0.463217,
+          0.461841,
+          0.457245,
+          0.454063,
+          0.452487
+        ],
+        "shared_sparse": [
+          0.230755,
+          0.227351,
+          0.227891,
+          0.223653,
+          0.22085,
+          0.216587,
+          0.220117
+        ],
+        "dense_blas": [
+          0.544346,
+          0.541094,
+          0.533751,
+          0.532329,
+          0.569368,
+          0.532893,
+          0.526293
+        ],
+        "blocked_blas": [
+          0.736249,
+          0.726356,
+          0.728333,
+          0.728476,
+          0.733694,
+          0.729072,
+          0.716511
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.092466,
+        "gather_sparse": 0.461841,
+        "shared_sparse": 0.223653,
+        "dense_blas": 0.533751,
+        "blocked_blas": 0.728476
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_consecutive_b8_r512_1",
+      "split": "test",
+      "order": "consecutive",
+      "batch": 8,
+      "r": 512,
+      "unique_vectors": 4096,
+      "active_pairs": 4096,
+      "dense_pairs": 32768,
+      "reuse": 1.0,
+      "active_density": 0.125,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.094564,
+          0.091489,
+          0.094075,
+          0.096737,
+          0.09653,
+          0.09145,
+          0.092073
+        ],
+        "gather_sparse": [
+          0.467897,
+          0.453208,
+          0.452894,
+          0.446526,
+          0.448173,
+          0.446774,
+          0.446714
+        ],
+        "shared_sparse": [
+          0.238246,
+          0.22799,
+          0.222182,
+          0.231419,
+          0.2216,
+          0.217334,
+          0.218682
+        ],
+        "dense_blas": [
+          0.540467,
+          0.536738,
+          0.531783,
+          0.536049,
+          0.528959,
+          0.540001,
+          0.528096
+        ],
+        "blocked_blas": [
+          0.751132,
+          0.754057,
+          0.749158,
+          0.753471,
+          0.743663,
+          0.741854,
+          0.747926
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.094075,
+        "gather_sparse": 0.448173,
+        "shared_sparse": 0.222182,
+        "dense_blas": 0.536049,
+        "blocked_blas": 0.749158
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_consecutive_b32_r128_0",
+      "split": "test",
+      "order": "consecutive",
+      "batch": 32,
+      "r": 128,
+      "unique_vectors": 4088,
+      "active_pairs": 4096,
+      "dense_pairs": 130816,
+      "reuse": 1.0019569471624266,
+      "active_density": 0.03131115459882583,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.094828,
+          0.091303,
+          0.094052,
+          0.092073,
+          0.094703,
+          0.092675,
+          0.092254
+        ],
+        "gather_sparse": [
+          0.450017,
+          0.426232,
+          0.421084,
+          0.424965,
+          0.424668,
+          0.422938,
+          0.419208
+        ],
+        "shared_sparse": [
+          0.296591,
+          0.277723,
+          0.270502,
+          0.288452,
+          0.273164,
+          0.272542,
+          0.274014
+        ],
+        "dense_blas": [
+          0.73771,
+          0.735925,
+          0.72992,
+          0.730856,
+          0.729965,
+          0.727418,
+          0.723032
+        ],
+        "blocked_blas": [
+          1.234964,
+          1.220118,
+          1.210398,
+          1.212595,
+          1.210504,
+          1.208218,
+          1.210899
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.092675,
+        "gather_sparse": 0.424668,
+        "shared_sparse": 0.274014,
+        "dense_blas": 0.729965,
+        "blocked_blas": 1.210899
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_consecutive_b32_r128_1",
+      "split": "test",
+      "order": "consecutive",
+      "batch": 32,
+      "r": 128,
+      "unique_vectors": 4049,
+      "active_pairs": 4096,
+      "dense_pairs": 129568,
+      "reuse": 1.0116078043961472,
+      "active_density": 0.0316127438873796,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.094666,
+          0.096487,
+          0.094273,
+          0.090645,
+          0.095841,
+          0.091256,
+          0.091075
+        ],
+        "gather_sparse": [
+          0.480357,
+          0.471704,
+          0.474661,
+          0.478061,
+          0.466027,
+          0.466723,
+          0.459912
+        ],
+        "shared_sparse": [
+          0.28232,
+          0.282873,
+          0.270578,
+          0.277028,
+          0.278074,
+          0.283343,
+          0.278549
+        ],
+        "dense_blas": [
+          0.797851,
+          0.795546,
+          0.792647,
+          0.791662,
+          0.795736,
+          0.793454,
+          0.807611
+        ],
+        "blocked_blas": [
+          1.25419,
+          1.25962,
+          1.246895,
+          1.247016,
+          1.254059,
+          1.26,
+          1.239295
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.094273,
+        "gather_sparse": 0.471704,
+        "shared_sparse": 0.278549,
+        "dense_blas": 0.795546,
+        "blocked_blas": 1.254059
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_consecutive_b32_r512_0",
+      "split": "test",
+      "order": "consecutive",
+      "batch": 32,
+      "r": 512,
+      "unique_vectors": 16219,
+      "active_pairs": 16384,
+      "dense_pairs": 519008,
+      "reuse": 1.0101732535914667,
+      "active_density": 0.031567914174733334,
+      "raw_ms": {
+        "indexed_sparse": [
+          1.366377,
+          1.178867,
+          1.002792,
+          0.857025,
+          1.016202,
+          0.919806,
+          0.720724
+        ],
+        "gather_sparse": [
+          3.271865,
+          2.703304,
+          2.76749,
+          2.669918,
+          3.51436,
+          2.906809,
+          3.335732
+        ],
+        "shared_sparse": [
+          3.682433,
+          1.843591,
+          2.352187,
+          1.684783,
+          2.301851,
+          2.322776,
+          1.472915
+        ],
+        "dense_blas": [
+          5.078528,
+          4.438836,
+          4.550436,
+          3.53943,
+          4.337438,
+          3.909756,
+          4.449203
+        ],
+        "blocked_blas": [
+          7.318316,
+          6.825373,
+          5.738385,
+          5.326389,
+          6.587454,
+          5.528493,
+          6.727022
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 1.002792,
+        "gather_sparse": 2.906809,
+        "shared_sparse": 2.301851,
+        "dense_blas": 4.438836,
+        "blocked_blas": 6.587454
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_consecutive_b32_r512_1",
+      "split": "test",
+      "order": "consecutive",
+      "batch": 32,
+      "r": 512,
+      "unique_vectors": 15936,
+      "active_pairs": 16384,
+      "dense_pairs": 509952,
+      "reuse": 1.0281124497991967,
+      "active_density": 0.0321285140562249,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.760506,
+          1.037064,
+          1.116024,
+          0.87661,
+          0.973044,
+          0.922833,
+          0.721317
+        ],
+        "gather_sparse": [
+          3.008614,
+          2.456358,
+          2.888701,
+          2.875195,
+          3.6361,
+          2.879618,
+          3.289172
+        ],
+        "shared_sparse": [
+          2.267374,
+          1.63914,
+          2.182991,
+          1.624865,
+          2.309544,
+          2.18914,
+          1.417446
+        ],
+        "dense_blas": [
+          4.372282,
+          4.459597,
+          4.431467,
+          3.677354,
+          4.421894,
+          3.82633,
+          4.405241
+        ],
+        "blocked_blas": [
+          5.324187,
+          5.923551,
+          5.398971,
+          5.178226,
+          6.013071,
+          5.347855,
+          5.968182
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.922833,
+        "gather_sparse": 2.888701,
+        "shared_sparse": 2.182991,
+        "dense_blas": 4.405241,
+        "blocked_blas": 5.398971
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_centroid_grouped_b8_r128_0",
+      "split": "test",
+      "order": "centroid_grouped",
+      "batch": 8,
+      "r": 128,
+      "unique_vectors": 1019,
+      "active_pairs": 1024,
+      "dense_pairs": 8152,
+      "reuse": 1.0049067713444553,
+      "active_density": 0.1256133464180569,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.032085,
+          0.022118,
+          0.027164,
+          0.020804,
+          0.026127,
+          0.021015,
+          0.024638
+        ],
+        "gather_sparse": [
+          0.126546,
+          0.113252,
+          0.102764,
+          0.10751,
+          0.100778,
+          0.107572,
+          0.100101
+        ],
+        "shared_sparse": [
+          0.07135,
+          0.065916,
+          0.060822,
+          0.060634,
+          0.061628,
+          0.060942,
+          0.057621
+        ],
+        "dense_blas": [
+          0.13338,
+          0.137532,
+          0.129047,
+          0.134079,
+          0.133686,
+          0.135324,
+          0.12833
+        ],
+        "blocked_blas": [
+          0.20698,
+          0.198217,
+          0.190958,
+          0.190906,
+          0.19191,
+          0.188146,
+          0.184945
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.024638,
+        "gather_sparse": 0.10751,
+        "shared_sparse": 0.060942,
+        "dense_blas": 0.133686,
+        "blocked_blas": 0.190958
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_centroid_grouped_b8_r128_1",
+      "split": "test",
+      "order": "centroid_grouped",
+      "batch": 8,
+      "r": 128,
+      "unique_vectors": 1021,
+      "active_pairs": 1024,
+      "dense_pairs": 8168,
+      "reuse": 1.0029382957884427,
+      "active_density": 0.12536728697355534,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.026611,
+          0.020944,
+          0.02645,
+          0.021528,
+          0.02684,
+          0.021204,
+          0.024422
+        ],
+        "gather_sparse": [
+          0.111654,
+          0.102426,
+          0.111736,
+          0.107436,
+          0.10234,
+          0.115075,
+          0.099433
+        ],
+        "shared_sparse": [
+          0.069231,
+          0.062138,
+          0.062503,
+          0.062942,
+          0.129798,
+          0.064543,
+          0.056351
+        ],
+        "dense_blas": [
+          0.130887,
+          0.135502,
+          0.129574,
+          0.133749,
+          0.141898,
+          0.132413,
+          0.126556
+        ],
+        "blocked_blas": [
+          0.192891,
+          0.192917,
+          0.191871,
+          0.184415,
+          0.20113,
+          0.193581,
+          0.184372
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.024422,
+        "gather_sparse": 0.107436,
+        "shared_sparse": 0.062942,
+        "dense_blas": 0.132413,
+        "blocked_blas": 0.192891
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_centroid_grouped_b8_r512_0",
+      "split": "test",
+      "order": "centroid_grouped",
+      "batch": 8,
+      "r": 512,
+      "unique_vectors": 4056,
+      "active_pairs": 4096,
+      "dense_pairs": 32448,
+      "reuse": 1.009861932938856,
+      "active_density": 0.126232741617357,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.09442,
+          0.090877,
+          0.094453,
+          0.09073,
+          0.094666,
+          0.092159,
+          0.095694
+        ],
+        "gather_sparse": [
+          0.472134,
+          0.471029,
+          0.455119,
+          0.461102,
+          0.457577,
+          0.468484,
+          0.451773
+        ],
+        "shared_sparse": [
+          0.224903,
+          0.224696,
+          0.22419,
+          0.22511,
+          0.221212,
+          0.221847,
+          0.224793
+        ],
+        "dense_blas": [
+          0.554522,
+          0.544819,
+          0.537767,
+          0.533213,
+          0.542026,
+          0.539816,
+          0.535636
+        ],
+        "blocked_blas": [
+          0.772151,
+          0.771898,
+          0.764249,
+          0.757155,
+          0.759875,
+          0.758975,
+          0.760386
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.09442,
+        "gather_sparse": 0.461102,
+        "shared_sparse": 0.224696,
+        "dense_blas": 0.539816,
+        "blocked_blas": 0.760386
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_centroid_grouped_b8_r512_1",
+      "split": "test",
+      "order": "centroid_grouped",
+      "batch": 8,
+      "r": 512,
+      "unique_vectors": 4055,
+      "active_pairs": 4096,
+      "dense_pairs": 32440,
+      "reuse": 1.010110974106042,
+      "active_density": 0.12626387176325524,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.096897,
+          0.091391,
+          0.094083,
+          0.091792,
+          0.094394,
+          0.091558,
+          0.091314
+        ],
+        "gather_sparse": [
+          0.454346,
+          0.447865,
+          0.442584,
+          0.437152,
+          0.443769,
+          0.441585,
+          0.43947
+        ],
+        "shared_sparse": [
+          0.227478,
+          0.223762,
+          0.221487,
+          0.228737,
+          0.224753,
+          0.224145,
+          0.230828
+        ],
+        "dense_blas": [
+          0.522544,
+          0.517338,
+          0.520677,
+          0.517735,
+          0.522892,
+          0.516501,
+          0.510849
+        ],
+        "blocked_blas": [
+          0.77219,
+          0.769059,
+          0.76501,
+          0.754282,
+          0.765878,
+          0.766131,
+          0.76511
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.091792,
+        "gather_sparse": 0.442584,
+        "shared_sparse": 0.224753,
+        "dense_blas": 0.517735,
+        "blocked_blas": 0.765878
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_centroid_grouped_b32_r128_0",
+      "split": "test",
+      "order": "centroid_grouped",
+      "batch": 32,
+      "r": 128,
+      "unique_vectors": 4075,
+      "active_pairs": 4096,
+      "dense_pairs": 130400,
+      "reuse": 1.005153374233129,
+      "active_density": 0.03141104294478528,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.096352,
+          0.09715,
+          0.095369,
+          0.091672,
+          0.09558,
+          0.097244,
+          0.09178
+        ],
+        "gather_sparse": [
+          0.473725,
+          0.475105,
+          0.457523,
+          0.46308,
+          0.457182,
+          0.453546,
+          0.446628
+        ],
+        "shared_sparse": [
+          0.279746,
+          0.289871,
+          0.270304,
+          0.273305,
+          0.264648,
+          0.260436,
+          0.269599
+        ],
+        "dense_blas": [
+          0.799276,
+          0.794213,
+          0.791624,
+          0.783554,
+          0.815316,
+          0.775282,
+          0.771354
+        ],
+        "blocked_blas": [
+          1.251142,
+          1.24562,
+          1.240434,
+          1.240832,
+          1.229357,
+          1.228592,
+          1.227447
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.09558,
+        "gather_sparse": 0.457523,
+        "shared_sparse": 0.270304,
+        "dense_blas": 0.791624,
+        "blocked_blas": 1.240434
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_centroid_grouped_b32_r128_1",
+      "split": "test",
+      "order": "centroid_grouped",
+      "batch": 32,
+      "r": 128,
+      "unique_vectors": 4080,
+      "active_pairs": 4096,
+      "dense_pairs": 130560,
+      "reuse": 1.003921568627451,
+      "active_density": 0.03137254901960784,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.094115,
+          0.090705,
+          0.094736,
+          0.092414,
+          0.101806,
+          0.091284,
+          0.093305
+        ],
+        "gather_sparse": [
+          0.455817,
+          0.449871,
+          0.444218,
+          0.448959,
+          0.448079,
+          0.453703,
+          0.450908
+        ],
+        "shared_sparse": [
+          0.263953,
+          0.265144,
+          0.265557,
+          0.272887,
+          0.258332,
+          0.261195,
+          0.25938
+        ],
+        "dense_blas": [
+          0.774811,
+          0.773542,
+          0.781919,
+          0.775927,
+          0.787245,
+          0.771792,
+          0.777487
+        ],
+        "blocked_blas": [
+          1.233927,
+          1.231295,
+          1.240672,
+          1.230562,
+          1.22619,
+          1.221251,
+          1.240268
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.093305,
+        "gather_sparse": 0.449871,
+        "shared_sparse": 0.263953,
+        "dense_blas": 0.775927,
+        "blocked_blas": 1.231295
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_centroid_grouped_b32_r512_0",
+      "split": "test",
+      "order": "centroid_grouped",
+      "batch": 32,
+      "r": 512,
+      "unique_vectors": 16104,
+      "active_pairs": 16384,
+      "dense_pairs": 515328,
+      "reuse": 1.0173869846000994,
+      "active_density": 0.031793343268753105,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.765321,
+          1.007534,
+          0.957128,
+          0.851965,
+          0.949373,
+          0.901778,
+          0.792581
+        ],
+        "gather_sparse": [
+          2.780448,
+          2.433752,
+          2.671837,
+          2.710239,
+          3.444575,
+          2.84943,
+          3.374339
+        ],
+        "shared_sparse": [
+          2.264692,
+          1.672688,
+          2.265416,
+          1.626995,
+          2.271088,
+          2.345016,
+          1.475933
+        ],
+        "dense_blas": [
+          4.318877,
+          4.223073,
+          4.380377,
+          3.527064,
+          4.270078,
+          3.812271,
+          4.306833
+        ],
+        "blocked_blas": [
+          5.912863,
+          6.481018,
+          5.404073,
+          5.168736,
+          6.476478,
+          5.445533,
+          6.605218
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.901778,
+        "gather_sparse": 2.780448,
+        "shared_sparse": 2.264692,
+        "dense_blas": 4.270078,
+        "blocked_blas": 5.912863
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "test_centroid_grouped_b32_r512_1",
+      "split": "test",
+      "order": "centroid_grouped",
+      "batch": 32,
+      "r": 512,
+      "unique_vectors": 16136,
+      "active_pairs": 16384,
+      "dense_pairs": 516352,
+      "reuse": 1.0153693604362914,
+      "active_density": 0.03173029251363411,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.756336,
+          1.039894,
+          1.011116,
+          0.849728,
+          1.120134,
+          0.935648,
+          0.737649
+        ],
+        "gather_sparse": [
+          2.859128,
+          2.466012,
+          2.811409,
+          2.729525,
+          3.531555,
+          2.945027,
+          3.270952
+        ],
+        "shared_sparse": [
+          2.268915,
+          1.633617,
+          2.145866,
+          1.650448,
+          2.335294,
+          2.266588,
+          1.485005
+        ],
+        "dense_blas": [
+          4.427849,
+          4.4017,
+          4.408334,
+          3.648549,
+          4.613289,
+          3.892585,
+          4.504553
+        ],
+        "blocked_blas": [
+          5.447976,
+          6.068173,
+          5.550327,
+          5.343754,
+          6.18203,
+          5.550866,
+          6.197306
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.935648,
+        "gather_sparse": 2.859128,
+        "shared_sparse": 2.145866,
+        "dense_blas": 4.408334,
+        "blocked_blas": 5.550866
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "related_test_nearest_real_queries_b8_r128_0",
+      "split": "related_test",
+      "order": "nearest_real_queries",
+      "batch": 8,
+      "r": 128,
+      "unique_vectors": 971,
+      "active_pairs": 1024,
+      "dense_pairs": 7768,
+      "reuse": 1.054582904222451,
+      "active_density": 0.13182286302780638,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.030013,
+          0.021181,
+          0.02889,
+          0.020066,
+          0.02506,
+          0.021951,
+          0.024009
+        ],
+        "gather_sparse": [
+          0.121755,
+          0.110263,
+          0.11263,
+          0.111598,
+          0.106536,
+          0.110915,
+          0.10642
+        ],
+        "shared_sparse": [
+          0.072516,
+          0.059484,
+          0.059768,
+          0.059176,
+          0.05861,
+          0.06678,
+          0.060502
+        ],
+        "dense_blas": [
+          0.131171,
+          0.136358,
+          0.130659,
+          0.134522,
+          0.134403,
+          0.128102,
+          0.139406
+        ],
+        "blocked_blas": [
+          0.19868,
+          0.194387,
+          0.192309,
+          0.182518,
+          0.192648,
+          0.187666,
+          0.188239
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.024009,
+        "gather_sparse": 0.110915,
+        "shared_sparse": 0.059768,
+        "dense_blas": 0.134403,
+        "blocked_blas": 0.192309
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "shared_sparse"
+    },
+    {
+      "key": "related_test_nearest_real_queries_b8_r128_1",
+      "split": "related_test",
+      "order": "nearest_real_queries",
+      "batch": 8,
+      "r": 128,
+      "unique_vectors": 987,
+      "active_pairs": 1024,
+      "dense_pairs": 7896,
+      "reuse": 1.0374873353596759,
+      "active_density": 0.12968591691995948,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.026084,
+          0.020756,
+          0.02517,
+          0.020114,
+          0.026451,
+          0.020077,
+          0.023863
+        ],
+        "gather_sparse": [
+          0.120368,
+          0.109122,
+          0.108276,
+          0.115976,
+          0.107643,
+          0.112278,
+          0.105896
+        ],
+        "shared_sparse": [
+          0.067089,
+          0.061232,
+          0.059181,
+          0.058518,
+          0.060676,
+          0.058552,
+          0.058005
+        ],
+        "dense_blas": [
+          0.13816,
+          0.136515,
+          0.132,
+          0.133654,
+          0.136892,
+          0.142273,
+          0.131763
+        ],
+        "blocked_blas": [
+          0.196368,
+          0.196942,
+          0.19325,
+          0.18368,
+          0.20264,
+          0.194827,
+          0.190283
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.023863,
+        "gather_sparse": 0.109122,
+        "shared_sparse": 0.059181,
+        "dense_blas": 0.136515,
+        "blocked_blas": 0.194827
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "indexed_sparse"
+    },
+    {
+      "key": "related_test_nearest_real_queries_b8_r512_0",
+      "split": "related_test",
+      "order": "nearest_real_queries",
+      "batch": 8,
+      "r": 512,
+      "unique_vectors": 3518,
+      "active_pairs": 4096,
+      "dense_pairs": 28144,
+      "reuse": 1.1642978965321205,
+      "active_density": 0.14553723706651506,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.092694,
+          0.086286,
+          0.09144,
+          0.086225,
+          0.090504,
+          0.086851,
+          0.086099
+        ],
+        "gather_sparse": [
+          0.474275,
+          0.463604,
+          0.453815,
+          0.455677,
+          0.445944,
+          0.451558,
+          0.45897
+        ],
+        "shared_sparse": [
+          0.208364,
+          0.201806,
+          0.20539,
+          0.202408,
+          0.200056,
+          0.203091,
+          0.201654
+        ],
+        "dense_blas": [
+          0.463057,
+          0.472853,
+          0.460622,
+          0.4629,
+          0.471947,
+          0.456718,
+          0.460504
+        ],
+        "blocked_blas": [
+          0.667568,
+          0.664327,
+          0.66618,
+          0.661369,
+          0.66513,
+          0.661389,
+          0.659244
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.086851,
+        "gather_sparse": 0.455677,
+        "shared_sparse": 0.202408,
+        "dense_blas": 0.4629,
+        "blocked_blas": 0.664327
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "shared_sparse"
+    },
+    {
+      "key": "related_test_nearest_real_queries_b8_r512_1",
+      "split": "related_test",
+      "order": "nearest_real_queries",
+      "batch": 8,
+      "r": 512,
+      "unique_vectors": 3775,
+      "active_pairs": 4096,
+      "dense_pairs": 30200,
+      "reuse": 1.0850331125827815,
+      "active_density": 0.13562913907284768,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.091449,
+          0.091434,
+          0.091212,
+          0.090548,
+          0.091883,
+          0.088504,
+          0.089384
+        ],
+        "gather_sparse": [
+          0.478341,
+          0.46692,
+          0.4681,
+          0.470527,
+          0.460705,
+          0.470117,
+          0.457991
+        ],
+        "shared_sparse": [
+          0.217371,
+          0.212676,
+          0.210527,
+          0.212832,
+          0.213083,
+          0.210691,
+          0.216378
+        ],
+        "dense_blas": [
+          0.506691,
+          0.504468,
+          0.501091,
+          0.50816,
+          0.505838,
+          0.503806,
+          0.50226
+        ],
+        "blocked_blas": [
+          0.719648,
+          0.723084,
+          0.716904,
+          0.707696,
+          0.718393,
+          0.708212,
+          0.711812
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.091212,
+        "gather_sparse": 0.4681,
+        "shared_sparse": 0.212832,
+        "dense_blas": 0.504468,
+        "blocked_blas": 0.716904
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "shared_sparse"
+    },
+    {
+      "key": "related_test_nearest_real_queries_b32_r128_0",
+      "split": "related_test",
+      "order": "nearest_real_queries",
+      "batch": 32,
+      "r": 128,
+      "unique_vectors": 3671,
+      "active_pairs": 4096,
+      "dense_pairs": 117472,
+      "reuse": 1.115772269136475,
+      "active_density": 0.03486788341051485,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.091609,
+          0.087217,
+          0.090087,
+          0.087519,
+          0.091565,
+          0.08704,
+          0.087467
+        ],
+        "gather_sparse": [
+          0.461611,
+          0.460708,
+          0.457938,
+          0.460671,
+          0.45309,
+          0.449041,
+          0.441051
+        ],
+        "shared_sparse": [
+          0.268234,
+          0.261176,
+          0.253967,
+          0.262676,
+          0.252095,
+          0.248908,
+          0.251379
+        ],
+        "dense_blas": [
+          0.717017,
+          0.724734,
+          0.711263,
+          0.71626,
+          0.718273,
+          0.699767,
+          0.697905
+        ],
+        "blocked_blas": [
+          1.143263,
+          1.128099,
+          1.125052,
+          1.124224,
+          1.109412,
+          1.107049,
+          1.106861
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.087519,
+        "gather_sparse": 0.457938,
+        "shared_sparse": 0.253967,
+        "dense_blas": 0.71626,
+        "blocked_blas": 1.124224
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "shared_sparse"
+    },
+    {
+      "key": "related_test_nearest_real_queries_b32_r128_1",
+      "split": "related_test",
+      "order": "nearest_real_queries",
+      "batch": 32,
+      "r": 128,
+      "unique_vectors": 3791,
+      "active_pairs": 4096,
+      "dense_pairs": 121312,
+      "reuse": 1.0804537061461357,
+      "active_density": 0.03376417831706674,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.093001,
+          0.088784,
+          0.093974,
+          0.088834,
+          0.093101,
+          0.088227,
+          0.088675
+        ],
+        "gather_sparse": [
+          0.44302,
+          0.434549,
+          0.42806,
+          0.439392,
+          0.425531,
+          0.440875,
+          0.425755
+        ],
+        "shared_sparse": [
+          0.282623,
+          0.270519,
+          0.263749,
+          0.27198,
+          0.264541,
+          0.26498,
+          0.261656
+        ],
+        "dense_blas": [
+          0.712442,
+          0.705508,
+          0.71318,
+          0.708607,
+          0.702535,
+          0.701177,
+          0.709405
+        ],
+        "blocked_blas": [
+          1.170202,
+          1.163306,
+          1.167631,
+          1.157917,
+          1.171144,
+          1.159844,
+          1.155513
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.088834,
+        "gather_sparse": 0.434549,
+        "shared_sparse": 0.26498,
+        "dense_blas": 0.708607,
+        "blocked_blas": 1.163306
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "shared_sparse"
+    },
+    {
+      "key": "related_test_nearest_real_queries_b32_r512_0",
+      "split": "related_test",
+      "order": "nearest_real_queries",
+      "batch": 32,
+      "r": 512,
+      "unique_vectors": 12862,
+      "active_pairs": 16384,
+      "dense_pairs": 411584,
+      "reuse": 1.273829886487327,
+      "active_density": 0.03980718395272897,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.559231,
+          0.705825,
+          0.66675,
+          0.732541,
+          0.702134,
+          0.748875,
+          0.652392
+        ],
+        "gather_sparse": [
+          2.809498,
+          2.805196,
+          2.84169,
+          2.817702,
+          3.653257,
+          2.980388,
+          3.559289
+        ],
+        "shared_sparse": [
+          1.956085,
+          1.264963,
+          1.950197,
+          1.275108,
+          1.957217,
+          2.026672,
+          1.160461
+        ],
+        "dense_blas": [
+          3.454422,
+          3.442399,
+          3.617158,
+          2.793183,
+          3.447524,
+          2.889105,
+          3.368612
+        ],
+        "blocked_blas": [
+          4.583446,
+          5.108175,
+          4.100603,
+          4.237724,
+          5.116061,
+          4.055423,
+          5.134404
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.702134,
+        "gather_sparse": 2.84169,
+        "shared_sparse": 1.950197,
+        "dense_blas": 3.442399,
+        "blocked_blas": 4.583446
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "shared_sparse"
+    },
+    {
+      "key": "related_test_nearest_real_queries_b32_r512_1",
+      "split": "related_test",
+      "order": "nearest_real_queries",
+      "batch": 32,
+      "r": 512,
+      "unique_vectors": 13280,
+      "active_pairs": 16384,
+      "dense_pairs": 424960,
+      "reuse": 1.2337349397590363,
+      "active_density": 0.03855421686746988,
+      "raw_ms": {
+        "indexed_sparse": [
+          0.607758,
+          0.783026,
+          0.797222,
+          0.568945,
+          0.843506,
+          0.792979,
+          0.694972
+        ],
+        "gather_sparse": [
+          2.99397,
+          2.703412,
+          2.78231,
+          2.787304,
+          3.642962,
+          2.940013,
+          3.48631
+        ],
+        "shared_sparse": [
+          2.023691,
+          1.31617,
+          1.997465,
+          1.28449,
+          2.026617,
+          2.100875,
+          1.155331
+        ],
+        "dense_blas": [
+          3.507009,
+          3.673351,
+          3.657719,
+          2.814023,
+          3.701737,
+          2.964457,
+          3.558333
+        ],
+        "blocked_blas": [
+          4.352981,
+          4.989437,
+          4.11943,
+          3.998396,
+          4.964527,
+          4.2492,
+          4.910475
+        ]
+      },
+      "median_ms": {
+        "indexed_sparse": 0.783026,
+        "gather_sparse": 2.940013,
+        "shared_sparse": 1.997465,
+        "dense_blas": 3.558333,
+        "blocked_blas": 4.352981
+      },
+      "max_abs_error": {
+        "indexed_sparse": 0.0,
+        "gather_sparse": 0.0,
+        "shared_sparse": 0.0,
+        "dense_blas": 0.0,
+        "blocked_blas": 0.0
+      },
+      "ordinary_selector": "shared_sparse"
+    }
+  ]
+}

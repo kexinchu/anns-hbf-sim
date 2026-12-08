@@ -1,0 +1,345 @@
+diff --git a/apps/search_disk_index.cpp b/apps/search_disk_index.cpp
+index e96a39d..112c7ea 100644
+--- a/apps/search_disk_index.cpp
++++ b/apps/search_disk_index.cpp
+@@ -105,6 +105,13 @@ int search_disk_index(diskann::Metric &metric, const std::string &index_path_pre
+         diskann::cout << ", io_limit: " << search_io_limit << "." << std::endl;
+ 
+     std::string warmup_query_file = index_path_prefix + "_sample_data.bin";
++    const char *bc_warmup_path = std::getenv("BC_WARMUP_FILE");
++    const bool bc_warmup_enabled = bc_warmup_path && *bc_warmup_path;
++    if (bc_warmup_enabled) {
++        warmup_query_file = bc_warmup_path;
++        if (!file_exists(warmup_query_file) || beamwidth == 0 || Lvec.size() != 1)
++            throw std::runtime_error("BC warmup requires existing file, explicit W, and one L per process");
++    }
+ 
+     // load query bin
+     T *query = nullptr;
+@@ -203,11 +210,11 @@ int search_disk_index(diskann::Metric &metric, const std::string &index_path_pre
+ 
+     omp_set_num_threads(num_threads);
+ 
+-    uint64_t warmup_L = 20;
++    uint64_t warmup_L = bc_warmup_enabled ? Lvec.front() : 20;
+     uint64_t warmup_num = 0, warmup_dim = 0, warmup_aligned_dim = 0;
+     T *warmup = nullptr;
+ 
+-    if (WARMUP)
++    if (WARMUP || bc_warmup_enabled)
+     {
+         if (file_exists(warmup_query_file))
+         {
+@@ -232,17 +239,25 @@ int search_disk_index(diskann::Metric &metric, const std::string &index_path_pre
+             }
+         }
+         diskann::cout << "Warming up index... " << std::flush;
+-        std::vector<uint64_t> warmup_result_ids_64(warmup_num, 0);
+-        std::vector<float> warmup_result_dists(warmup_num, 0);
++        if (warmup_dim != query_dim) throw std::runtime_error("Warmup dimension mismatch");
++        const uint32_t warmup_k = bc_warmup_enabled ? recall_at : 1;
++        std::vector<uint64_t> warmup_result_ids_64(warmup_num * warmup_k, 0);
++        std::vector<float> warmup_result_dists(warmup_num * warmup_k, 0);
+ 
+ #pragma omp parallel for schedule(dynamic, 1)
+         for (int64_t i = 0; i < (int64_t)warmup_num; i++)
+         {
+-            _pFlashIndex->cached_beam_search(warmup + (i * warmup_aligned_dim), 1, warmup_L,
+-                                             warmup_result_ids_64.data() + (i * 1),
+-                                             warmup_result_dists.data() + (i * 1), 4);
++            _pFlashIndex->cached_beam_search(warmup + (i * warmup_aligned_dim), warmup_k, warmup_L,
++                                             warmup_result_ids_64.data() + (i * warmup_k),
++                                             warmup_result_dists.data() + (i * warmup_k),
++                                             bc_warmup_enabled ? beamwidth : 4,
++                                             use_reorder_data, nullptr, &aisaq_search_config);
+         }
+         diskann::cout << "..done" << std::endl;
++        if (bc_warmup_enabled) {
++            diskann::aligned_free(warmup);
++            warmup = nullptr;
++        }
+     }
+ 
+     diskann::cout.setf(std::ios_base::fixed, std::ios_base::floatfield);
+@@ -299,6 +314,7 @@ int search_disk_index(diskann::Metric &metric, const std::string &index_path_pre
+ #pragma omp parallel for schedule(dynamic, 1)
+         for (int64_t i = 0; i < (int64_t)query_num; i++)
+         {
++            diskann::bc_stage(stats+i, 0);
+             if (!filtered_search)
+             {
+                 _pFlashIndex->cached_beam_search(query + (i * query_aligned_dim), recall_at, L,
+@@ -323,6 +339,7 @@ int search_disk_index(diskann::Metric &metric, const std::string &index_path_pre
+                     query_result_dists[test_id].data() + (i * recall_at), optimized_beamwidth, true, label_for_search,
+                     use_reorder_data, stats + i, &aisaq_search_config);
+             }
++            diskann::bc_stage(stats+i, 6);
+         }
+         auto e = std::chrono::high_resolution_clock::now();
+         std::chrono::duration<double> diff = e - s;
+@@ -363,6 +380,26 @@ int search_disk_index(diskann::Metric &metric, const std::string &index_path_pre
+         }
+         else
+             diskann::cout << std::endl;
++        // Write outside the timed query interval; no per-request logging.
++        std::ofstream bc_out(result_output_prefix + "_" + std::to_string(L) + "_bcstats.csv");
++        bc_out << "query_row,L,W,total_us,io_us,cpu_us,n_ios,n_cmps,n_cache_hits,native_hops,graph_stages,pq_stages,iterations,graph_ios,pq_ios,graph_bytes,pq_bytes\n";
++        bc_out << std::setprecision(17);
++        for (uint64_t qi=0; qi<query_num; ++qi) {
++            const auto &x=stats[qi];
++            bc_out << qi << ',' << L << ',' << optimized_beamwidth << ',' << x.total_us << ',' << x.io_us << ',' << x.cpu_us << ',' << x.n_ios << ',' << x.n_cmps << ',' << x.n_cache_hits << ',' << x.n_hops << ',' << x.bc_graph_stages << ',' << x.bc_pq_stages << ',' << x.bc_iterations << ',' << x.bc_graph_ios << ',' << x.bc_pq_ios << ',' << x.bc_graph_bytes << ',' << x.bc_pq_bytes << '\n';
++        }
++        bc_out.close();
++        std::ofstream bc_wall(result_output_prefix + "_" + std::to_string(L) + "_bcwall.json");
++        bc_wall << std::setprecision(17) << "{\"queries\":" << query_num << ",\"seconds\":" << diff.count() << ",\"qps\":" << qps << ",\"recall_percent\":" << recall << "}\n";
++        if (diskann::bc_stage_enabled()) {
++            std::ofstream trace(result_output_prefix + "_" + std::to_string(L) + "_stages.csv");
++            trace << "query_row,sequence,steady_ns,kind,requests,bytes\n";
++            for (uint64_t qi=0;qi<query_num;++qi) {
++                uint64_t sequence=0;
++                for (const auto &event:stats[qi].bc_events)
++                    trace << qi << ',' << sequence++ << ',' << event.ns << ',' << event.kind << ',' << event.requests << ',' << event.bytes << '\n';
++            }
++        }
+         delete[] stats;
+     }
+ 
+diff --git a/include/aisaq_pq_reader.h b/include/aisaq_pq_reader.h
+index c1ccd95..2a15914 100644
+--- a/include/aisaq_pq_reader.h
++++ b/include/aisaq_pq_reader.h
+@@ -1,4 +1,4 @@
+-﻿// Copyright (c) KIOXIA Corporation. All rights reserved.
++// Copyright (c) KIOXIA Corporation. All rights reserved.
+ // Licensed under the MIT license.
+ #pragma once
+ 
+@@ -7,6 +7,7 @@
+ #include "aisaq.h"
+ 
+ namespace diskann {
++extern thread_local uint64_t bc_last_pq_read_bytes;
+ 
+ class aisaqPQReaderContext;
+ 
+diff --git a/include/percentile_stats.h b/include/percentile_stats.h
+index 7932575..a8fb674 100644
+--- a/include/percentile_stats.h
++++ b/include/percentile_stats.h
+@@ -2,6 +2,9 @@
+ // Licensed under the MIT license.
+ 
+ #pragma once
++#include <vector>
++#include <chrono>
++#include <cstdlib>
+ 
+ #include <cstddef>
+ #include <cstdint>
+@@ -18,6 +21,7 @@
+ 
+ namespace diskann
+ {
++struct BCStageEvent { uint64_t ns, kind, requests, bytes; };
+ struct QueryStats
+ {
+     float total_us = 0; // total time to process query in micros
+@@ -33,8 +37,28 @@ struct QueryStats
+     unsigned n_cmps = 0;       // # cmps
+     unsigned n_cache_hits = 0; // # cache_hits
+     unsigned n_hops = 0;       // # search hops
++    // BC: additive native counters, never used by search decisions.
++    uint64_t bc_graph_bytes = 0, bc_pq_bytes = 0;
++    uint64_t bc_graph_stages = 0, bc_pq_stages = 0, bc_iterations = 0;
++    uint64_t bc_pq_ios = 0, bc_graph_ios = 0;
++    std::vector<BCStageEvent> bc_events;
+ };
+ 
++inline bool bc_stage_enabled() {
++    static const bool enabled = std::getenv("BC_TRACE_STAGES") != nullptr;
++    return enabled;
++}
++inline void bc_stage(QueryStats *s, uint64_t kind, uint64_t count=0, uint64_t bytes=0) {
++    if (!s || !bc_stage_enabled()) return;
++    auto now=std::chrono::steady_clock::now().time_since_epoch();
++    s->bc_events.push_back({uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(now).count()),kind,count,bytes});
++}
++template<class Requests> inline void bc_stage_io(QueryStats *s,uint64_t kind,const Requests &requests) {
++    if (!s || !bc_stage_enabled()) return;
++    uint64_t bytes=0;
++    for (const auto &request:requests) bytes+=request.len;
++    bc_stage(s,kind,requests.size(),bytes);
++}
+ template <typename T>
+ inline T get_percentile_stats(QueryStats *stats, uint64_t len, float percentile,
+                               const std::function<T(const QueryStats &)> &member_fn)
+diff --git a/src/aisaq_pq_reader.cpp b/src/aisaq_pq_reader.cpp
+index ba1f2bd..278bcbf 100644
+--- a/src/aisaq_pq_reader.cpp
++++ b/src/aisaq_pq_reader.cpp
+@@ -27,6 +27,7 @@
+ 
+ namespace diskann
+ {
++thread_local uint64_t bc_last_pq_read_bytes = 0;
+ 
+ /* buffers pool manager */
+ class aisaqPQReaderBuffersPoolMgr {
+@@ -593,6 +594,7 @@ int aisaqPQReader_aio::read_pq_vectors_submit(aisaqPQReaderContext &ctx,
+     assert(aio_ctx.m_pending_io_count == 0);
+     aio_ctx.m_pending_io_completion_events_count = 0;
+     io_count = 0;
++    bc_last_pq_read_bytes = 0;
+     aio_ctx.m_io_data_count = 0;
+     if (m_rearranged) {
+         /* handle items in cache first, this ensures best cache utilization
+@@ -663,6 +665,7 @@ int aisaqPQReader_aio::read_pq_vectors_submit(aisaqPQReaderContext &ctx,
+             io_data->iocb.data = io_data;
+             aio_ctx.m_iocbs_ptr[io_count] = &io_data->iocb;
+             io_count++;
++            bc_last_pq_read_bytes += uint64_t(read_sector_count) * SECTOR_SIZE;
+         }
+         aio_ctx.m_io_data_count++;
+     }
+@@ -873,6 +876,7 @@ int aisaqPQReader_uring::read_pq_vectors_submit(aisaqPQReaderContext &ctx,
+     assert(uring_ctx.m_pending_io_count == 0);
+     uring_ctx.m_pending_io_completion_events_count = 0;
+     io_count = 0;
++    bc_last_pq_read_bytes = 0;
+     uring_ctx.m_io_data_count = 0;
+     if (m_rearranged) {
+         /* handle items in cache first, this ensures best cache utilization
+@@ -941,6 +945,7 @@ int aisaqPQReader_uring::read_pq_vectors_submit(aisaqPQReaderContext &ctx,
+                           read_sector_count * SECTOR_SIZE, io_data->from_sector * SECTOR_SIZE);
+             io_uring_sqe_set_data(sqe, io_data);
+             io_count++;
++            bc_last_pq_read_bytes += uint64_t(read_sector_count) * SECTOR_SIZE;
+         }
+         uring_ctx.m_io_data_count++;
+     }
+diff --git a/src/disk_utils.cpp b/src/disk_utils.cpp
+index 1082374..61ee70b 100644
+--- a/src/disk_utils.cpp
++++ b/src/disk_utils.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ // Copyright (c) Microsoft Corporation. All rights reserved.
+ // Licensed under the MIT license.
+ 
+@@ -1748,7 +1749,7 @@ int build_disk_index(const char *dataFilePath, const char *indexFilePath, const
+     }
+     if (created_temp_file_for_processed_data)
+         std::remove(prepped_base.c_str());
+-    std::remove(mem_index_path.c_str());
++    if (std::getenv("BC_KEEP_GRAPH") == nullptr) std::remove(mem_index_path.c_str());
+     std::remove((mem_index_path + ".data").c_str());
+     std::remove((mem_index_path + ".tags").c_str());
+     if (use_disk_pq)
+diff --git a/src/pq_flash_index.cpp b/src/pq_flash_index.cpp
+index 0eced9a..f9d7fda 100644
+--- a/src/pq_flash_index.cpp
++++ b/src/pq_flash_index.cpp
+@@ -1978,6 +1978,7 @@ void PQFlashIndex<T, LabelT>::cached_beam_search(const T *query1, const uint64_t
+ 
+     while (retset.has_unexpanded_node() && num_ios < io_limit)
+     {
++        if (stats) ++stats->bc_iterations;
+         // clear iteration state
+         frontier.clear();
+         frontier_nhoods.clear();
+@@ -2036,7 +2037,14 @@ void PQFlashIndex<T, LabelT>::cached_beam_search(const T *query1, const uint64_t
+             reader->read(frontier_read_reqs, ctx,
+                          true); // asynhronous reader for Bing.
+ #else
++            if (stats && !frontier_read_reqs.empty()) {
++                ++stats->bc_graph_stages;
++                stats->bc_graph_ios += frontier_read_reqs.size();
++                for (const auto &r : frontier_read_reqs) stats->bc_graph_bytes += r.len;
++            }
++            bc_stage_io(stats, 1, frontier_read_reqs);
+             reader->read(frontier_read_reqs, ctx); // synchronous IO linux
++            bc_stage_io(stats, 2, frontier_read_reqs);
+ #endif
+             if (stats != nullptr)
+             {
+@@ -2210,7 +2218,14 @@ void PQFlashIndex<T, LabelT>::cached_beam_search(const T *query1, const uint64_t
+ #ifdef USE_BING_INFRA
+         reader->read(vec_read_reqs, ctx, true); // async reader windows.
+ #else
+-        reader->read(vec_read_reqs, ctx); // synchronous IO linux
++        if (stats && !vec_read_reqs.empty()) {
++            ++stats->bc_graph_stages;
++            stats->bc_graph_ios += vec_read_reqs.size();
++            for (const auto &r : vec_read_reqs) stats->bc_graph_bytes += r.len;
++        }
++        bc_stage_io(stats, 1, vec_read_reqs);
++            reader->read(vec_read_reqs, ctx); // synchronous IO linux
++            bc_stage_io(stats, 2, vec_read_reqs);
+ #endif
+         if (stats != nullptr)
+         {
+@@ -2350,9 +2365,11 @@ void PQFlashIndex<T, LabelT>::aisaq_cached_beam_search(const T *query1, const ui
+         timer.reset();
+         uint32_t io_count;
+         /* submit */
++        bc_stage(stats, 3, n_ids, 0);
+         if (_aisaq_pq_vectors_reader->read_pq_vectors_submit(ctx, ids, n_ids, io_count) != 0) {
+             exit(-1);
+         }
++        bc_stage(stats, 4, io_count, bc_last_pq_read_bytes);
+         uint32_t read_vec[n_ids];       /* index array */
+         uint8_t *read_coords[n_ids];
+         uint32_t rcount, min_events = 8, read_remain = n_ids, i;
+@@ -2376,9 +2393,13 @@ void PQFlashIndex<T, LabelT>::aisaq_cached_beam_search(const T *query1, const ui
+             }
+             read_remain -= rcount;
+         } while (read_remain > 0);
++        bc_stage(stats, 5, io_count, bc_last_pq_read_bytes);
+         if (stats != nullptr) {
+             stats->io_us += (float)timer.elapsed();
+             stats->n_ios += io_count;
++            stats->bc_pq_ios += io_count;
++            stats->bc_pq_bytes += bc_last_pq_read_bytes;
++            stats->bc_pq_stages += (io_count > 0);
+             stats->n_4k += io_count;
+             stats->n_cmps += (uint32_t)n_ids;
+ #ifdef AISAQ_SEARCH_BATCH_PQ_DIST_LOOKUP
+@@ -2506,6 +2527,7 @@ void PQFlashIndex<T, LabelT>::aisaq_cached_beam_search(const T *query1, const ui
+     /* initialize free nodes pool */
+     cpu_timer.reset();
+     while (retset.has_unexpanded_node() && num_ios < io_limit) {
++        if (stats) ++stats->bc_iterations;
+         bv_count = 0;
+         /* #select Bi neighbors */
+         /* #phase 1, iterate over closest unexpanded neighbours in retset (without expanding) */
+@@ -2574,7 +2596,14 @@ void PQFlashIndex<T, LabelT>::aisaq_cached_beam_search(const T *query1, const ui
+         /* If frontier_read_req is not empty */
+         if (!frontier_read_reqs.empty()) {
+             io_timer.reset();
++            if (stats && !frontier_read_reqs.empty()) {
++                ++stats->bc_graph_stages;
++                stats->bc_graph_ios += frontier_read_reqs.size();
++                for (const auto &r : frontier_read_reqs) stats->bc_graph_bytes += r.len;
++            }
++            bc_stage_io(stats, 1, frontier_read_reqs);
+             reader->read(frontier_read_reqs, ctx); // synchronous IO linux
++            bc_stage_io(stats, 2, frontier_read_reqs);
+             if (stats != nullptr) {
+                 stats->io_us += (float)io_timer.elapsed();
+                 stats->n_hops++;
+@@ -2819,7 +2848,14 @@ void PQFlashIndex<T, LabelT>::aisaq_cached_beam_search(const T *query1, const ui
+         }
+ 
+         io_timer.reset();
+-        reader->read(vec_read_reqs, ctx); // synchronous IO linux
++        if (stats && !vec_read_reqs.empty()) {
++            ++stats->bc_graph_stages;
++            stats->bc_graph_ios += vec_read_reqs.size();
++            for (const auto &r : vec_read_reqs) stats->bc_graph_bytes += r.len;
++        }
++        bc_stage_io(stats, 1, vec_read_reqs);
++            reader->read(vec_read_reqs, ctx); // synchronous IO linux
++            bc_stage_io(stats, 2, vec_read_reqs);
+         if (stats != nullptr)
+         {
+             stats->io_us += io_timer.elapsed();

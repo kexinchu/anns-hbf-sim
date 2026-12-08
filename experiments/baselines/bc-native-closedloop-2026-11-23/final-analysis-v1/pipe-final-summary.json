@@ -1,0 +1,1317 @@
+{
+  "configurations": [
+    {
+      "selected_key": "25344a93fd6386fe",
+      "cells": [
+        {
+          "family": "pipeann",
+          "threads": 1,
+          "budget_mib": 256,
+          "target": 0.95
+        }
+      ],
+      "options": {
+        "--kind": "timing",
+        "--threads": "1",
+        "--index": "/mnt/nvme-pg/gc-anns-kec23008/bc-native-closedloop-20261123/pipeann/variants/rabitq4-nav1/index",
+        "--nbr-type": "rabitq4",
+        "--width": "16",
+        "--L": "20",
+        "--mem-L": "10",
+        "--mode": "2",
+        "--sqpoll": "off"
+      },
+      "timing": [
+        {
+          "block": 1,
+          "qps": 1531.0560943248256,
+          "recall": 0.96201171875,
+          "bytes_per_query": 123068.0,
+          "requests_per_query": 30.0458984375
+        },
+        {
+          "block": 2,
+          "qps": 1784.8695167827984,
+          "recall": 0.96142578125,
+          "bytes_per_query": 123724.0,
+          "requests_per_query": 30.2060546875
+        },
+        {
+          "block": 3,
+          "qps": 1611.9541157135027,
+          "recall": 0.96181640625,
+          "bytes_per_query": 123512.0,
+          "requests_per_query": 30.154296875
+        },
+        {
+          "block": 4,
+          "qps": 1540.5548576412446,
+          "recall": 0.96171875,
+          "bytes_per_query": 123056.0,
+          "requests_per_query": 30.04296875
+        },
+        {
+          "block": 5,
+          "qps": 1539.4408920860324,
+          "recall": 0.9615234375,
+          "bytes_per_query": 123048.0,
+          "requests_per_query": 30.041015625
+        }
+      ],
+      "timing_qps_median": 1540.5548576412446,
+      "timing_bytes_per_query_median": 123068.0,
+      "counter": {
+        "qps": 1496.9913230099535,
+        "recall": 0.96181640625,
+        "bytes_per_query": 123024.0,
+        "counter_qps_div_timing_median": 0.971722178918061,
+        "observed_duration_ratio_vs_timing_median": 1.0291007262110907,
+        "scope": "One later counter run versus5timing blocks; observed diagnostic cost/control-flow difference, not isolated instrumentation overhead."
+      },
+      "counter_vs_timing": [
+        {
+          "block": 1,
+          "queries": 1024,
+          "ordered_ids_different": 8,
+          "id_sets_different": 8,
+          "ordered_distances_different": 8,
+          "read_bytes_different": 192
+        },
+        {
+          "block": 2,
+          "queries": 1024,
+          "ordered_ids_different": 9,
+          "id_sets_different": 9,
+          "ordered_distances_different": 9,
+          "read_bytes_different": 272
+        },
+        {
+          "block": 3,
+          "queries": 1024,
+          "ordered_ids_different": 6,
+          "id_sets_different": 6,
+          "ordered_distances_different": 6,
+          "read_bytes_different": 227
+        },
+        {
+          "block": 4,
+          "queries": 1024,
+          "ordered_ids_different": 5,
+          "id_sets_different": 5,
+          "ordered_distances_different": 5,
+          "read_bytes_different": 166
+        },
+        {
+          "block": 5,
+          "queries": 1024,
+          "ordered_ids_different": 5,
+          "id_sets_different": 5,
+          "ordered_distances_different": 5,
+          "read_bytes_different": 178
+        }
+      ],
+      "profile": {
+        "queries": 32,
+        "actual_submitted_bytes": 3874816,
+        "bytes_per_query": 121088.0,
+        "unique_pages_per_query": {
+          "n": 32,
+          "mean": 29.5625,
+          "min": 24,
+          "p50": 29.0,
+          "p95": 36.349999999999994,
+          "max": 40
+        },
+        "repeated_bytes": 0,
+        "repeated_bytes_fraction": 0.0,
+        "issued_not_expanded_bytes": 602112,
+        "issued_not_expanded_fraction": 0.1553911205073996,
+        "issued_not_expanded_requests": 147,
+        "issued_max_discovery_parent_depth": {
+          "n": 32,
+          "mean": 4.28125,
+          "min": 3,
+          "p50": 4.0,
+          "p95": 6.449999999999999,
+          "max": 7
+        },
+        "max_host_observed_inflight": {
+          "n": 32,
+          "mean": 7.8125,
+          "min": 5,
+          "p50": 7.5,
+          "p95": 9.45,
+          "max": 11
+        },
+        "native_time_weighted_inflight": 3.826246645006357,
+        "per_query_native_time_weighted_inflight": {
+          "n": 32,
+          "mean": 3.8348137372678437,
+          "min": 3.0896860986547083,
+          "p50": 3.7811162804703615,
+          "p95": 4.507109979683785,
+          "max": 4.723618090452261
+        },
+        "issue_to_host_observed_completion_us": {
+          "n": 946,
+          "mean": 85.89640591966173,
+          "min": 33,
+          "p50": 66.0,
+          "p95": 160.0,
+          "max": 219
+        },
+        "profile_recall": 0.965625,
+        "profile_qps_diagnostic_only": 1494.5698308095577
+      }
+    },
+    {
+      "selected_key": "315219711b25b0b2",
+      "cells": [
+        {
+          "family": "pipeann",
+          "threads": 1,
+          "budget_mib": 256,
+          "target": 0.99
+        }
+      ],
+      "options": {
+        "--kind": "timing",
+        "--threads": "1",
+        "--index": "/mnt/nvme-pg/gc-anns-kec23008/bc-native-closedloop-20261123/pipeann/variants/rabitq4-nav1/index",
+        "--nbr-type": "rabitq4",
+        "--width": "16",
+        "--L": "60",
+        "--mem-L": "10",
+        "--mode": "2",
+        "--sqpoll": "off"
+      },
+      "timing": [
+        {
+          "block": 1,
+          "qps": 1039.8286312049077,
+          "recall": 0.9943359375,
+          "bytes_per_query": 272024.0,
+          "requests_per_query": 66.412109375
+        },
+        {
+          "block": 2,
+          "qps": 678.8189965963551,
+          "recall": 0.99423828125,
+          "bytes_per_query": 271560.0,
+          "requests_per_query": 66.298828125
+        },
+        {
+          "block": 3,
+          "qps": 895.0620267976308,
+          "recall": 0.9943359375,
+          "bytes_per_query": 271616.0,
+          "requests_per_query": 66.3125
+        },
+        {
+          "block": 4,
+          "qps": 725.458496234277,
+          "recall": 0.994140625,
+          "bytes_per_query": 271360.0,
+          "requests_per_query": 66.25
+        },
+        {
+          "block": 5,
+          "qps": 1045.5634923536022,
+          "recall": 0.99423828125,
+          "bytes_per_query": 271840.0,
+          "requests_per_query": 66.3671875
+        }
+      ],
+      "timing_qps_median": 895.0620267976308,
+      "timing_bytes_per_query_median": 271616.0,
+      "counter": {
+        "qps": 813.2997994894328,
+        "recall": 0.99423828125,
+        "bytes_per_query": 271584.0,
+        "counter_qps_div_timing_median": 0.90865188684104,
+        "observed_duration_ratio_vs_timing_median": 1.1005314735839429,
+        "scope": "One later counter run versus5timing blocks; observed diagnostic cost/control-flow difference, not isolated instrumentation overhead."
+      },
+      "counter_vs_timing": [
+        {
+          "block": 1,
+          "queries": 1024,
+          "ordered_ids_different": 1,
+          "id_sets_different": 1,
+          "ordered_distances_different": 1,
+          "read_bytes_different": 156
+        },
+        {
+          "block": 2,
+          "queries": 1024,
+          "ordered_ids_different": 3,
+          "id_sets_different": 3,
+          "ordered_distances_different": 3,
+          "read_bytes_different": 150
+        },
+        {
+          "block": 3,
+          "queries": 1024,
+          "ordered_ids_different": 1,
+          "id_sets_different": 1,
+          "ordered_distances_different": 1,
+          "read_bytes_different": 155
+        },
+        {
+          "block": 4,
+          "queries": 1024,
+          "ordered_ids_different": 3,
+          "id_sets_different": 3,
+          "ordered_distances_different": 3,
+          "read_bytes_different": 153
+        },
+        {
+          "block": 5,
+          "queries": 1024,
+          "ordered_ids_different": 0,
+          "id_sets_different": 0,
+          "ordered_distances_different": 0,
+          "read_bytes_different": 145
+        }
+      ],
+      "profile": {
+        "queries": 32,
+        "actual_submitted_bytes": 8654848,
+        "bytes_per_query": 270464.0,
+        "unique_pages_per_query": {
+          "n": 32,
+          "mean": 66,
+          "min": 64,
+          "p50": 65.5,
+          "p95": 69.0,
+          "max": 69
+        },
+        "repeated_bytes": 4096,
+        "repeated_bytes_fraction": 0.000473260766682442,
+        "issued_not_expanded_bytes": 221184,
+        "issued_not_expanded_fraction": 0.02555608140085187,
+        "issued_not_expanded_requests": 54,
+        "issued_max_discovery_parent_depth": {
+          "n": 32,
+          "mean": 5.25,
+          "min": 3,
+          "p50": 5.0,
+          "p95": 7.449999999999999,
+          "max": 8
+        },
+        "max_host_observed_inflight": {
+          "n": 32,
+          "mean": 13.6875,
+          "min": 9,
+          "p50": 14.5,
+          "p95": 16.0,
+          "max": 16
+        },
+        "native_time_weighted_inflight": 5.383664293742975,
+        "per_query_native_time_weighted_inflight": {
+          "n": 32,
+          "mean": 5.42713184729988,
+          "min": 4.0510948905109485,
+          "p50": 5.35471047924692,
+          "p95": 6.585013305072435,
+          "max": 7.443339960238569
+        },
+        "issue_to_host_observed_completion_us": {
+          "n": 2113,
+          "mean": 142.8059630856602,
+          "min": 48,
+          "p50": 147.0,
+          "p95": 239.39999999999986,
+          "max": 372
+        },
+        "profile_recall": 0.990625,
+        "profile_qps_diagnostic_only": 568.3028347993209
+      }
+    },
+    {
+      "selected_key": "6b39fece516b49e3",
+      "cells": [
+        {
+          "family": "pipeann",
+          "threads": 1,
+          "budget_mib": 512,
+          "target": 0.95
+        }
+      ],
+      "options": {
+        "--kind": "timing",
+        "--threads": "1",
+        "--index": "/mnt/nvme-pg/gc-anns-kec23008/bc-native-closedloop-20261123/pipeann/variants/rabitq8-nav50/index",
+        "--nbr-type": "rabitq8",
+        "--width": "8",
+        "--L": "20",
+        "--mem-L": "10",
+        "--mode": "2",
+        "--sqpoll": "off"
+      },
+      "timing": [
+        {
+          "block": 1,
+          "qps": 2315.333468186434,
+          "recall": 0.9595703125,
+          "bytes_per_query": 91932.0,
+          "requests_per_query": 22.4443359375
+        },
+        {
+          "block": 2,
+          "qps": 2231.2230573823767,
+          "recall": 0.959375,
+          "bytes_per_query": 91756.0,
+          "requests_per_query": 22.4013671875
+        },
+        {
+          "block": 3,
+          "qps": 2144.4547302182445,
+          "recall": 0.9591796875,
+          "bytes_per_query": 91700.0,
+          "requests_per_query": 22.3876953125
+        },
+        {
+          "block": 4,
+          "qps": 2293.957704653017,
+          "recall": 0.95947265625,
+          "bytes_per_query": 91820.0,
+          "requests_per_query": 22.4169921875
+        },
+        {
+          "block": 5,
+          "qps": 2098.7506836080856,
+          "recall": 0.95947265625,
+          "bytes_per_query": 91720.0,
+          "requests_per_query": 22.392578125
+        }
+      ],
+      "timing_qps_median": 2231.2230573823767,
+      "timing_bytes_per_query_median": 91756.0,
+      "counter": {
+        "qps": 2069.4621435553554,
+        "recall": 0.95927734375,
+        "bytes_per_query": 91728.0,
+        "counter_qps_div_timing_median": 0.9275012360186006,
+        "observed_duration_ratio_vs_timing_median": 1.078165679102066,
+        "scope": "One later counter run versus5timing blocks; observed diagnostic cost/control-flow difference, not isolated instrumentation overhead."
+      },
+      "counter_vs_timing": [
+        {
+          "block": 1,
+          "queries": 1024,
+          "ordered_ids_different": 5,
+          "id_sets_different": 5,
+          "ordered_distances_different": 5,
+          "read_bytes_different": 103
+        },
+        {
+          "block": 2,
+          "queries": 1024,
+          "ordered_ids_different": 3,
+          "id_sets_different": 3,
+          "ordered_distances_different": 3,
+          "read_bytes_different": 93
+        },
+        {
+          "block": 3,
+          "queries": 1024,
+          "ordered_ids_different": 5,
+          "id_sets_different": 5,
+          "ordered_distances_different": 5,
+          "read_bytes_different": 114
+        },
+        {
+          "block": 4,
+          "queries": 1024,
+          "ordered_ids_different": 4,
+          "id_sets_different": 4,
+          "ordered_distances_different": 4,
+          "read_bytes_different": 105
+        },
+        {
+          "block": 5,
+          "queries": 1024,
+          "ordered_ids_different": 5,
+          "id_sets_different": 5,
+          "ordered_distances_different": 5,
+          "read_bytes_different": 104
+        }
+      ],
+      "profile": {
+        "queries": 32,
+        "actual_submitted_bytes": 2883584,
+        "bytes_per_query": 90112.0,
+        "unique_pages_per_query": {
+          "n": 32,
+          "mean": 22,
+          "min": 20,
+          "p50": 21.0,
+          "p95": 27.349999999999998,
+          "max": 31
+        },
+        "repeated_bytes": 0,
+        "repeated_bytes_fraction": 0.0,
+        "issued_not_expanded_bytes": 126976,
+        "issued_not_expanded_fraction": 0.04403409090909091,
+        "issued_not_expanded_requests": 31,
+        "issued_max_discovery_parent_depth": {
+          "n": 32,
+          "mean": 2.6875,
+          "min": 1,
+          "p50": 2.5,
+          "p95": 4.449999999999999,
+          "max": 5
+        },
+        "max_host_observed_inflight": {
+          "n": 32,
+          "mean": 7.15625,
+          "min": 5,
+          "p50": 8.0,
+          "p95": 8.0,
+          "max": 8
+        },
+        "native_time_weighted_inflight": 3.55724430048586,
+        "per_query_native_time_weighted_inflight": {
+          "n": 32,
+          "mean": 3.5807037581732875,
+          "min": 2.887295081967213,
+          "p50": 3.603666326009198,
+          "p95": 4.075890628404245,
+          "max": 5.046184738955823
+        },
+        "issue_to_host_observed_completion_us": {
+          "n": 704,
+          "mean": 81.11931818181819,
+          "min": 50,
+          "p50": 69.0,
+          "p95": 174.4000000000001,
+          "max": 249
+        },
+        "profile_recall": 0.96875,
+        "profile_qps_diagnostic_only": 1971.2126567622265
+      }
+    },
+    {
+      "selected_key": "70c78046fed4c7af",
+      "cells": [
+        {
+          "family": "pipeann",
+          "threads": 1,
+          "budget_mib": 512,
+          "target": 0.99
+        }
+      ],
+      "options": {
+        "--kind": "timing",
+        "--threads": "1",
+        "--index": "/mnt/nvme-pg/gc-anns-kec23008/bc-native-closedloop-20261123/pipeann/variants/rabitq8-nav10/index",
+        "--nbr-type": "rabitq8",
+        "--width": "8",
+        "--L": "60",
+        "--mem-L": "10",
+        "--mode": "2",
+        "--sqpoll": "off"
+      },
+      "timing": [
+        {
+          "block": 1,
+          "qps": 1078.8077977453922,
+          "recall": 0.9953125,
+          "bytes_per_query": 251700.0,
+          "requests_per_query": 61.4501953125
+        },
+        {
+          "block": 2,
+          "qps": 1039.9456699883694,
+          "recall": 0.9953125,
+          "bytes_per_query": 251708.0,
+          "requests_per_query": 61.4521484375
+        },
+        {
+          "block": 3,
+          "qps": 841.0520923329688,
+          "recall": 0.9953125,
+          "bytes_per_query": 251628.0,
+          "requests_per_query": 61.4326171875
+        },
+        {
+          "block": 4,
+          "qps": 1094.4804427802717,
+          "recall": 0.9953125,
+          "bytes_per_query": 251664.0,
+          "requests_per_query": 61.44140625
+        },
+        {
+          "block": 5,
+          "qps": 670.7670947388286,
+          "recall": 0.99521484375,
+          "bytes_per_query": 251632.0,
+          "requests_per_query": 61.43359375
+        }
+      ],
+      "timing_qps_median": 1039.9456699883694,
+      "timing_bytes_per_query_median": 251664.0,
+      "counter": {
+        "qps": 886.9434661663003,
+        "recall": 0.9953125,
+        "bytes_per_query": 251644.0,
+        "counter_qps_div_timing_median": 0.8528748104467992,
+        "observed_duration_ratio_vs_timing_median": 1.1725050238922234,
+        "scope": "One later counter run versus5timing blocks; observed diagnostic cost/control-flow difference, not isolated instrumentation overhead."
+      },
+      "counter_vs_timing": [
+        {
+          "block": 1,
+          "queries": 1024,
+          "ordered_ids_different": 0,
+          "id_sets_different": 0,
+          "ordered_distances_different": 0,
+          "read_bytes_different": 24
+        },
+        {
+          "block": 2,
+          "queries": 1024,
+          "ordered_ids_different": 0,
+          "id_sets_different": 0,
+          "ordered_distances_different": 0,
+          "read_bytes_different": 27
+        },
+        {
+          "block": 3,
+          "queries": 1024,
+          "ordered_ids_different": 0,
+          "id_sets_different": 0,
+          "ordered_distances_different": 0,
+          "read_bytes_different": 32
+        },
+        {
+          "block": 4,
+          "queries": 1024,
+          "ordered_ids_different": 0,
+          "id_sets_different": 0,
+          "ordered_distances_different": 0,
+          "read_bytes_different": 25
+        },
+        {
+          "block": 5,
+          "queries": 1024,
+          "ordered_ids_different": 1,
+          "id_sets_different": 1,
+          "ordered_distances_different": 1,
+          "read_bytes_different": 27
+        }
+      ],
+      "profile": {
+        "queries": 32,
+        "actual_submitted_bytes": 8036352,
+        "bytes_per_query": 251136.0,
+        "unique_pages_per_query": {
+          "n": 32,
+          "mean": 61.28125,
+          "min": 59,
+          "p50": 61.0,
+          "p95": 64.0,
+          "max": 64
+        },
+        "repeated_bytes": 4096,
+        "repeated_bytes_fraction": 0.0005096839959225281,
+        "issued_not_expanded_bytes": 53248,
+        "issued_not_expanded_fraction": 0.006625891946992864,
+        "issued_not_expanded_requests": 13,
+        "issued_max_discovery_parent_depth": {
+          "n": 32,
+          "mean": 4.15625,
+          "min": 2,
+          "p50": 4.0,
+          "p95": 6.449999999999999,
+          "max": 8
+        },
+        "max_host_observed_inflight": {
+          "n": 32,
+          "mean": 8,
+          "min": 8,
+          "p50": 8.0,
+          "p95": 8.0,
+          "max": 8
+        },
+        "native_time_weighted_inflight": 4.967840705203214,
+        "per_query_native_time_weighted_inflight": {
+          "n": 32,
+          "mean": 4.953470596528399,
+          "min": 3.775587566338135,
+          "p50": 4.943906575939539,
+          "p95": 5.570211276312111,
+          "max": 5.816474863718958
+        },
+        "issue_to_host_observed_completion_us": {
+          "n": 1962,
+          "mean": 129.83231396534148,
+          "min": 45,
+          "p50": 136.0,
+          "p95": 205.0,
+          "max": 348
+        },
+        "profile_recall": 0.99375,
+        "profile_qps_diagnostic_only": 620.9584338186382
+      }
+    },
+    {
+      "selected_key": "1998a147ee4e2d49",
+      "cells": [
+        {
+          "family": "pipeann",
+          "threads": 8,
+          "budget_mib": 256,
+          "target": 0.95
+        }
+      ],
+      "options": {
+        "--kind": "timing",
+        "--threads": "8",
+        "--index": "/mnt/nvme-pg/gc-anns-kec23008/bc-native-closedloop-20261123/pipeann/variants/rabitq4-nav1/index",
+        "--nbr-type": "rabitq4",
+        "--width": "8",
+        "--L": "20",
+        "--mem-L": "10",
+        "--mode": "2",
+        "--sqpoll": "off"
+      },
+      "timing": [
+        {
+          "block": 1,
+          "qps": 5553.67588695458,
+          "recall": 0.96005859375,
+          "bytes_per_query": 119852.0,
+          "requests_per_query": 29.2607421875
+        },
+        {
+          "block": 2,
+          "qps": 5614.3942673613265,
+          "recall": 0.959375,
+          "bytes_per_query": 119940.0,
+          "requests_per_query": 29.2822265625
+        },
+        {
+          "block": 3,
+          "qps": 4823.0177618367825,
+          "recall": 0.9603515625,
+          "bytes_per_query": 120160.0,
+          "requests_per_query": 29.3359375
+        },
+        {
+          "block": 4,
+          "qps": 5541.89711834934,
+          "recall": 0.9591796875,
+          "bytes_per_query": 119856.0,
+          "requests_per_query": 29.26171875
+        },
+        {
+          "block": 5,
+          "qps": 5476.528934031936,
+          "recall": 0.96025390625,
+          "bytes_per_query": 119832.0,
+          "requests_per_query": 29.255859375
+        }
+      ],
+      "timing_qps_median": 5541.89711834934,
+      "timing_bytes_per_query_median": 119856.0,
+      "counter": {
+        "qps": 5548.514493072057,
+        "recall": 0.959765625,
+        "bytes_per_query": 119912.0,
+        "counter_qps_div_timing_median": 1.0011940630764882,
+        "observed_duration_ratio_vs_timing_median": 0.9988073610096938,
+        "scope": "One later counter run versus5timing blocks; observed diagnostic cost/control-flow difference, not isolated instrumentation overhead."
+      },
+      "counter_vs_timing": [
+        {
+          "block": 1,
+          "queries": 1024,
+          "ordered_ids_different": 29,
+          "id_sets_different": 29,
+          "ordered_distances_different": 29,
+          "read_bytes_different": 459
+        },
+        {
+          "block": 2,
+          "queries": 1024,
+          "ordered_ids_different": 34,
+          "id_sets_different": 34,
+          "ordered_distances_different": 34,
+          "read_bytes_different": 468
+        },
+        {
+          "block": 3,
+          "queries": 1024,
+          "ordered_ids_different": 37,
+          "id_sets_different": 37,
+          "ordered_distances_different": 37,
+          "read_bytes_different": 478
+        },
+        {
+          "block": 4,
+          "queries": 1024,
+          "ordered_ids_different": 31,
+          "id_sets_different": 31,
+          "ordered_distances_different": 31,
+          "read_bytes_different": 476
+        },
+        {
+          "block": 5,
+          "queries": 1024,
+          "ordered_ids_different": 28,
+          "id_sets_different": 28,
+          "ordered_distances_different": 28,
+          "read_bytes_different": 473
+        }
+      ],
+      "profile": {
+        "queries": 32,
+        "actual_submitted_bytes": 3854336,
+        "bytes_per_query": 120448.0,
+        "unique_pages_per_query": {
+          "n": 32,
+          "mean": 29.40625,
+          "min": 24,
+          "p50": 29.0,
+          "p95": 38.0,
+          "max": 40
+        },
+        "repeated_bytes": 0,
+        "repeated_bytes_fraction": 0.0,
+        "issued_not_expanded_bytes": 606208,
+        "issued_not_expanded_fraction": 0.15727948990435706,
+        "issued_not_expanded_requests": 148,
+        "issued_max_discovery_parent_depth": {
+          "n": 32,
+          "mean": 4.28125,
+          "min": 3,
+          "p50": 4.0,
+          "p95": 6.449999999999999,
+          "max": 7
+        },
+        "max_host_observed_inflight": {
+          "n": 32,
+          "mean": 7.59375,
+          "min": 6,
+          "p50": 8.0,
+          "p95": 8.0,
+          "max": 8
+        },
+        "native_time_weighted_inflight": 4.306513323730645,
+        "per_query_native_time_weighted_inflight": {
+          "n": 32,
+          "mean": 4.294338030101264,
+          "min": 3.6978653530377668,
+          "p50": 4.301440004538797,
+          "p95": 4.873670721655938,
+          "max": 4.996726677577741
+        },
+        "issue_to_host_observed_completion_us": {
+          "n": 941,
+          "mean": 203.34431455897982,
+          "min": 40,
+          "p50": 190.0,
+          "p95": 369.0,
+          "max": 469
+        },
+        "profile_recall": 0.965625,
+        "profile_qps_diagnostic_only": 5206.093797866575
+      }
+    },
+    {
+      "selected_key": "cb0a9ff6f3d1da1b",
+      "cells": [
+        {
+          "family": "pipeann",
+          "threads": 8,
+          "budget_mib": 256,
+          "target": 0.99
+        }
+      ],
+      "options": {
+        "--kind": "timing",
+        "--threads": "8",
+        "--index": "/mnt/nvme-pg/gc-anns-kec23008/bc-native-closedloop-20261123/pipeann/variants/rabitq4-nav1/index",
+        "--nbr-type": "rabitq4",
+        "--width": "16",
+        "--L": "60",
+        "--mem-L": "10",
+        "--mode": "2",
+        "--sqpoll": "off"
+      },
+      "timing": [
+        {
+          "block": 1,
+          "qps": 2611.289718822724,
+          "recall": 0.9939453125,
+          "bytes_per_query": 271756.0,
+          "requests_per_query": 66.3466796875
+        },
+        {
+          "block": 2,
+          "qps": 2600.897659188043,
+          "recall": 0.99375,
+          "bytes_per_query": 271628.0,
+          "requests_per_query": 66.3154296875
+        },
+        {
+          "block": 3,
+          "qps": 2625.8154875151604,
+          "recall": 0.9939453125,
+          "bytes_per_query": 271824.0,
+          "requests_per_query": 66.36328125
+        },
+        {
+          "block": 4,
+          "qps": 2616.514408695135,
+          "recall": 0.9939453125,
+          "bytes_per_query": 271760.0,
+          "requests_per_query": 66.34765625
+        },
+        {
+          "block": 5,
+          "qps": 2614.5301774166815,
+          "recall": 0.9939453125,
+          "bytes_per_query": 271720.0,
+          "requests_per_query": 66.337890625
+        }
+      ],
+      "timing_qps_median": 2614.5301774166815,
+      "timing_bytes_per_query_median": 271756.0,
+      "counter": {
+        "qps": 2642.566446907503,
+        "recall": 0.99384765625,
+        "bytes_per_query": 271776.0,
+        "counter_qps_div_timing_median": 1.0107232533527395,
+        "observed_duration_ratio_vs_timing_median": 0.9893905148445249,
+        "scope": "One later counter run versus5timing blocks; observed diagnostic cost/control-flow difference, not isolated instrumentation overhead."
+      },
+      "counter_vs_timing": [
+        {
+          "block": 1,
+          "queries": 1024,
+          "ordered_ids_different": 1,
+          "id_sets_different": 1,
+          "ordered_distances_different": 1,
+          "read_bytes_different": 198
+        },
+        {
+          "block": 2,
+          "queries": 1024,
+          "ordered_ids_different": 1,
+          "id_sets_different": 1,
+          "ordered_distances_different": 1,
+          "read_bytes_different": 184
+        },
+        {
+          "block": 3,
+          "queries": 1024,
+          "ordered_ids_different": 1,
+          "id_sets_different": 1,
+          "ordered_distances_different": 1,
+          "read_bytes_different": 204
+        },
+        {
+          "block": 4,
+          "queries": 1024,
+          "ordered_ids_different": 1,
+          "id_sets_different": 1,
+          "ordered_distances_different": 1,
+          "read_bytes_different": 221
+        },
+        {
+          "block": 5,
+          "queries": 1024,
+          "ordered_ids_different": 1,
+          "id_sets_different": 1,
+          "ordered_distances_different": 1,
+          "read_bytes_different": 210
+        }
+      ],
+      "profile": {
+        "queries": 32,
+        "actual_submitted_bytes": 8675328,
+        "bytes_per_query": 271104.0,
+        "unique_pages_per_query": {
+          "n": 32,
+          "mean": 66.15625,
+          "min": 64,
+          "p50": 66.0,
+          "p95": 69.45,
+          "max": 70
+        },
+        "repeated_bytes": 4096,
+        "repeated_bytes_fraction": 0.00047214353163361664,
+        "issued_not_expanded_bytes": 266240,
+        "issued_not_expanded_fraction": 0.030689329556185082,
+        "issued_not_expanded_requests": 65,
+        "issued_max_discovery_parent_depth": {
+          "n": 32,
+          "mean": 5.09375,
+          "min": 3,
+          "p50": 5.0,
+          "p95": 7.0,
+          "max": 8
+        },
+        "max_host_observed_inflight": {
+          "n": 32,
+          "mean": 15.6875,
+          "min": 13,
+          "p50": 16.0,
+          "p95": 16.0,
+          "max": 16
+        },
+        "native_time_weighted_inflight": 7.92032886480654,
+        "per_query_native_time_weighted_inflight": {
+          "n": 32,
+          "mean": 7.895354848411525,
+          "min": 5.322354211663067,
+          "p50": 8.07719176027031,
+          "p95": 9.548409949746846,
+          "max": 9.664840807942486
+        },
+        "issue_to_host_observed_completion_us": {
+          "n": 2118,
+          "mean": 318.8437204910293,
+          "min": 48,
+          "p50": 280.0,
+          "p95": 641.1499999999999,
+          "max": 837
+        },
+        "profile_recall": 0.990625,
+        "profile_qps_diagnostic_only": 1592.6704509511999
+      }
+    },
+    {
+      "selected_key": "43290b908e5bca62",
+      "cells": [
+        {
+          "family": "pipeann",
+          "threads": 8,
+          "budget_mib": 512,
+          "target": 0.95
+        }
+      ],
+      "options": {
+        "--kind": "timing",
+        "--threads": "8",
+        "--index": "/mnt/nvme-pg/gc-anns-kec23008/bc-native-closedloop-20261123/pipeann/variants/rabitq8-nav50/index",
+        "--nbr-type": "rabitq8",
+        "--width": "8",
+        "--L": "20",
+        "--mem-L": "10",
+        "--mode": "2",
+        "--sqpoll": "off"
+      },
+      "timing": [
+        {
+          "block": 1,
+          "qps": 6511.29069570197,
+          "recall": 0.95869140625,
+          "bytes_per_query": 91084.0,
+          "requests_per_query": 22.2373046875
+        },
+        {
+          "block": 2,
+          "qps": 7158.608128052846,
+          "recall": 0.9591796875,
+          "bytes_per_query": 91080.0,
+          "requests_per_query": 22.236328125
+        },
+        {
+          "block": 3,
+          "qps": 7201.854426876882,
+          "recall": 0.95849609375,
+          "bytes_per_query": 90952.0,
+          "requests_per_query": 22.205078125
+        },
+        {
+          "block": 4,
+          "qps": 7236.866901091683,
+          "recall": 0.95888671875,
+          "bytes_per_query": 90972.0,
+          "requests_per_query": 22.2099609375
+        },
+        {
+          "block": 5,
+          "qps": 7292.631287482006,
+          "recall": 0.95908203125,
+          "bytes_per_query": 91008.0,
+          "requests_per_query": 22.21875
+        }
+      ],
+      "timing_qps_median": 7201.854426876882,
+      "timing_bytes_per_query_median": 91008.0,
+      "counter": {
+        "qps": 7209.342000539461,
+        "recall": 0.95869140625,
+        "bytes_per_query": 91052.0,
+        "counter_qps_div_timing_median": 1.001039673009029,
+        "observed_duration_ratio_vs_timing_median": 0.9989614067883007,
+        "scope": "One later counter run versus5timing blocks; observed diagnostic cost/control-flow difference, not isolated instrumentation overhead."
+      },
+      "counter_vs_timing": [
+        {
+          "block": 1,
+          "queries": 1024,
+          "ordered_ids_different": 9,
+          "id_sets_different": 9,
+          "ordered_distances_different": 9,
+          "read_bytes_different": 266
+        },
+        {
+          "block": 2,
+          "queries": 1024,
+          "ordered_ids_different": 7,
+          "id_sets_different": 7,
+          "ordered_distances_different": 7,
+          "read_bytes_different": 251
+        },
+        {
+          "block": 3,
+          "queries": 1024,
+          "ordered_ids_different": 10,
+          "id_sets_different": 10,
+          "ordered_distances_different": 10,
+          "read_bytes_different": 243
+        },
+        {
+          "block": 4,
+          "queries": 1024,
+          "ordered_ids_different": 9,
+          "id_sets_different": 9,
+          "ordered_distances_different": 9,
+          "read_bytes_different": 254
+        },
+        {
+          "block": 5,
+          "queries": 1024,
+          "ordered_ids_different": 5,
+          "id_sets_different": 5,
+          "ordered_distances_different": 5,
+          "read_bytes_different": 237
+        }
+      ],
+      "profile": {
+        "queries": 32,
+        "actual_submitted_bytes": 2908160,
+        "bytes_per_query": 90880.0,
+        "unique_pages_per_query": {
+          "n": 32,
+          "mean": 22.1875,
+          "min": 20,
+          "p50": 21.0,
+          "p95": 28.0,
+          "max": 34
+        },
+        "repeated_bytes": 0,
+        "repeated_bytes_fraction": 0.0,
+        "issued_not_expanded_bytes": 159744,
+        "issued_not_expanded_fraction": 0.054929577464788736,
+        "issued_not_expanded_requests": 39,
+        "issued_max_discovery_parent_depth": {
+          "n": 32,
+          "mean": 2.6875,
+          "min": 1,
+          "p50": 3.0,
+          "p95": 4.449999999999999,
+          "max": 5
+        },
+        "max_host_observed_inflight": {
+          "n": 32,
+          "mean": 7.5,
+          "min": 5,
+          "p50": 8.0,
+          "p95": 8.0,
+          "max": 8
+        },
+        "native_time_weighted_inflight": 4.11524024024024,
+        "per_query_native_time_weighted_inflight": {
+          "n": 32,
+          "mean": 4.105904639369804,
+          "min": 3.280570652173913,
+          "p50": 4.07577648724394,
+          "p95": 4.8753313971877965,
+          "max": 5.085950413223141
+        },
+        "issue_to_host_observed_completion_us": {
+          "n": 710,
+          "mean": 200.73098591549297,
+          "min": 52,
+          "p50": 188.0,
+          "p95": 368.54999999999995,
+          "max": 648
+        },
+        "profile_recall": 0.965625,
+        "profile_qps_diagnostic_only": 6374.863911596574
+      }
+    },
+    {
+      "selected_key": "0067ea60cb501a8a",
+      "cells": [
+        {
+          "family": "pipeann",
+          "threads": 8,
+          "budget_mib": 512,
+          "target": 0.99
+        }
+      ],
+      "options": {
+        "--kind": "timing",
+        "--threads": "8",
+        "--index": "/mnt/nvme-pg/gc-anns-kec23008/bc-native-closedloop-20261123/pipeann/variants/rabitq8-nav10/index",
+        "--nbr-type": "rabitq8",
+        "--width": "8",
+        "--L": "60",
+        "--mem-L": "10",
+        "--mode": "2",
+        "--sqpoll": "off"
+      },
+      "timing": [
+        {
+          "block": 1,
+          "qps": 2758.088323625271,
+          "recall": 0.99521484375,
+          "bytes_per_query": 251728.0,
+          "requests_per_query": 61.45703125
+        },
+        {
+          "block": 2,
+          "qps": 2762.8268404591236,
+          "recall": 0.9953125,
+          "bytes_per_query": 251688.0,
+          "requests_per_query": 61.447265625
+        },
+        {
+          "block": 3,
+          "qps": 2750.6807370719807,
+          "recall": 0.99521484375,
+          "bytes_per_query": 251728.0,
+          "requests_per_query": 61.45703125
+        },
+        {
+          "block": 4,
+          "qps": 2728.744509927266,
+          "recall": 0.9953125,
+          "bytes_per_query": 251672.0,
+          "requests_per_query": 61.443359375
+        },
+        {
+          "block": 5,
+          "qps": 2764.4294843455423,
+          "recall": 0.9953125,
+          "bytes_per_query": 251696.0,
+          "requests_per_query": 61.44921875
+        }
+      ],
+      "timing_qps_median": 2758.088323625271,
+      "timing_bytes_per_query_median": 251696.0,
+      "counter": {
+        "qps": 2763.785014048894,
+        "recall": 0.99521484375,
+        "bytes_per_query": 251736.0,
+        "counter_qps_div_timing_median": 1.0020654488744345,
+        "observed_duration_ratio_vs_timing_median": 0.9979388084114121,
+        "scope": "One later counter run versus5timing blocks; observed diagnostic cost/control-flow difference, not isolated instrumentation overhead."
+      },
+      "counter_vs_timing": [
+        {
+          "block": 1,
+          "queries": 1024,
+          "ordered_ids_different": 0,
+          "id_sets_different": 0,
+          "ordered_distances_different": 0,
+          "read_bytes_different": 44
+        },
+        {
+          "block": 2,
+          "queries": 1024,
+          "ordered_ids_different": 1,
+          "id_sets_different": 1,
+          "ordered_distances_different": 1,
+          "read_bytes_different": 39
+        },
+        {
+          "block": 3,
+          "queries": 1024,
+          "ordered_ids_different": 0,
+          "id_sets_different": 0,
+          "ordered_distances_different": 0,
+          "read_bytes_different": 46
+        },
+        {
+          "block": 4,
+          "queries": 1024,
+          "ordered_ids_different": 1,
+          "id_sets_different": 1,
+          "ordered_distances_different": 1,
+          "read_bytes_different": 48
+        },
+        {
+          "block": 5,
+          "queries": 1024,
+          "ordered_ids_different": 1,
+          "id_sets_different": 1,
+          "ordered_distances_different": 1,
+          "read_bytes_different": 39
+        }
+      ],
+      "profile": {
+        "queries": 32,
+        "actual_submitted_bytes": 8032256,
+        "bytes_per_query": 251008.0,
+        "unique_pages_per_query": {
+          "n": 32,
+          "mean": 61.25,
+          "min": 59,
+          "p50": 61.0,
+          "p95": 64.0,
+          "max": 64
+        },
+        "repeated_bytes": 4096,
+        "repeated_bytes_fraction": 0.0005099439061703213,
+        "issued_not_expanded_bytes": 53248,
+        "issued_not_expanded_fraction": 0.006629270780214177,
+        "issued_not_expanded_requests": 13,
+        "issued_max_discovery_parent_depth": {
+          "n": 32,
+          "mean": 4.1875,
+          "min": 2,
+          "p50": 4.0,
+          "p95": 6.449999999999999,
+          "max": 8
+        },
+        "max_host_observed_inflight": {
+          "n": 32,
+          "mean": 8,
+          "min": 8,
+          "p50": 8.0,
+          "p95": 8.0,
+          "max": 8
+        },
+        "native_time_weighted_inflight": 5.823184897831278,
+        "per_query_native_time_weighted_inflight": {
+          "n": 32,
+          "mean": 5.826981985577417,
+          "min": 5.260268231349539,
+          "p50": 5.862851475130472,
+          "p95": 6.233644111902758,
+          "max": 6.541070698814876
+        },
+        "issue_to_host_observed_completion_us": {
+          "n": 1961,
+          "mean": 274.80622131565525,
+          "min": 52,
+          "p50": 264.0,
+          "p95": 494.0,
+          "max": 843
+        },
+        "profile_recall": 0.99375,
+        "profile_qps_diagnostic_only": 2618.5912944441434
+      }
+    }
+  ],
+  "scope": "Eight frozen Pipe configs;40timing results use own native_ios bytes;8counter runs retain own outputs/counts;8profiles each32complete events verified. Profiles are a32query subset, not1024 throughput. First-discovery depth is not fullDAG; inflight is host observation; latencies are not device service. No new search executed."
+}

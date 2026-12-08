@@ -1,0 +1,50 @@
+{
+  "scope": "CPU-only independent integer segment integration, target process, NVTX range clipping",
+  "profiles": {
+    "cagra": {
+      "window_ns": 19074955,
+      "kernel_union_ns": 5161042,
+      "memcpy_union_ns": 2140231,
+      "memset_union_ns": 0,
+      "kernel_memcpy_overlap_ns": 14976,
+      "target_activity_union_ns": 7286297,
+      "answer_recall": 0.96875
+    },
+    "raw_scan": {
+      "window_ns": 1150751141,
+      "kernel_union_ns": 268719352,
+      "memcpy_union_ns": 520201486,
+      "memset_union_ns": 793020,
+      "kernel_memcpy_overlap_ns": 48808039,
+      "target_activity_union_ns": 740646233,
+      "answer_recall": 0.9671875000000001
+    }
+  },
+  "bound": [
+    {
+      "rep": 0,
+      "minimum_delivery_bytes": 367297126400,
+      "actual_delivery_bytes": 392016912384,
+      "max_fixed_policy_byte_reduction": 0.06305795796836888,
+      "minimum_bytes_per_query": 89672150.0,
+      "minimum_delivery_Bps_at11900QPS": 1067098585000.0
+    },
+    {
+      "rep": 1,
+      "minimum_delivery_bytes": 367297126400,
+      "actual_delivery_bytes": 392016912384,
+      "max_fixed_policy_byte_reduction": 0.06305795796836888,
+      "minimum_bytes_per_query": 89672150.0,
+      "minimum_delivery_Bps_at11900QPS": 1067098585000.0
+    },
+    {
+      "rep": 2,
+      "minimum_delivery_bytes": 367297126400,
+      "actual_delivery_bytes": 392016912384,
+      "max_fixed_policy_byte_reduction": 0.06305795796836888,
+      "minimum_bytes_per_query": 89672150.0,
+      "minimum_delivery_Bps_at11900QPS": 1067098585000.0
+    }
+  ],
+  "bound_scope": "Fixed complete raw-page drain for each closed 128-query window; optimistic free initial oracle cache up to whole8GiB every window, ignoring all metadata/workspace. A delivery-byte necessary condition, not sense/bank demand or time/speedup bound."
+}

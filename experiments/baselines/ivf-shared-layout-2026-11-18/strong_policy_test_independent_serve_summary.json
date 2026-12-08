@@ -1,0 +1,209 @@
+{
+  "complete": true,
+  "source_sha256": "c61e48e6fe87197226d62eecc9a27cdc47eb579b8c8ca0a7a6b41f0d3c53ff64",
+  "serve_complete_sha256": "6b9c7a94703d5ba0c3a0450d15bf4f066bc9795c7b2c0881d4180baef9593734",
+  "freeze_sha256": "d0a9c2b4a5970d0844e6f8410d6982f5027157bba3ea37cec724739ede0eb417",
+  "extract_complete_sha256": "20e14094abe882ba380c45224b30856f657cb204ff6c36ec7ad661ecf537fcfe",
+  "policy_bundle_sha256": "f71959b4ae91c25ed9dba42b5ddd6230b636e356637f83814204abb882b1139f",
+  "source_hash_checks": 16,
+  "all6144_candidate_and_score_hashes_match_actual_extract": true,
+  "all2048_policy_query_groups_stable_across3passes": true,
+  "queries": 512,
+  "rows": 6144,
+  "policies": {
+    "fixed": {
+      "query_units": 512,
+      "choices": {
+        "50000": 512
+      },
+      "mean_query_median_us": 487.16319531249997,
+      "median_query_median_us": 347.197,
+      "sample_p95_query_median_us": 1244.2279499999997,
+      "all_pass_mean_us": 490.4668821614583,
+      "pass_means_us": [
+        469.311724609375,
+        499.58876562500006,
+        502.50015625
+      ]
+    },
+    "n_only": {
+      "query_units": 512,
+      "choices": {
+        "20000": 307,
+        "50000": 205
+      },
+      "mean_query_median_us": 486.7608203125,
+      "median_query_median_us": 346.7085,
+      "sample_p95_query_median_us": 1265.7110499999994,
+      "all_pass_mean_us": 492.685478515625,
+      "pass_means_us": [
+        464.6190546875,
+        504.59126171875005,
+        508.84611914062504
+      ]
+    },
+    "laet_transfer": {
+      "query_units": 512,
+      "choices": {
+        "50000": 480,
+        "20000": 8,
+        "100000": 24
+      },
+      "mean_query_median_us": 825.50515234375,
+      "median_query_median_us": 703.891,
+      "sample_p95_query_median_us": 1593.9274499999995,
+      "all_pass_mean_us": 829.5575384114583,
+      "pass_means_us": [
+        763.44251171875,
+        849.0790937500001,
+        876.151009765625
+      ]
+    },
+    "confidence": {
+      "query_units": 512,
+      "choices": {
+        "20000": 232,
+        "50000": 44,
+        "100000": 236
+      },
+      "mean_query_median_us": 916.831400390625,
+      "median_query_median_us": 798.502,
+      "sample_p95_query_median_us": 1679.2468999999999,
+      "all_pass_mean_us": 916.0597955729166,
+      "pass_means_us": [
+        854.39055859375,
+        941.4512656249999,
+        952.3375625
+      ]
+    }
+  },
+  "memory": {
+    "producer": [
+      {
+        "label": "compiled_before_corpus",
+        "free_bytes": 7808221184,
+        "total_bytes": 8186822656,
+        "pool_used": 268435456,
+        "pool_reserved": 268435456
+      },
+      {
+        "label": "loaded_file0",
+        "free_bytes": 4786225152,
+        "total_bytes": 8186822656,
+        "pool_used": 3281045504,
+        "pool_reserved": 3281045504
+      },
+      {
+        "label": "loaded_file1",
+        "free_bytes": 1797783552,
+        "total_bytes": 8186822656,
+        "pool_used": 6268435968,
+        "pool_reserved": 6268435968
+      },
+      {
+        "label": "persistent_plus_raw_staging",
+        "free_bytes": 1770520576,
+        "total_bytes": 8186822656,
+        "pool_used": 6292442112,
+        "pool_reserved": 6292442112
+      },
+      {
+        "label": "all_policy_warm_common_arena",
+        "free_bytes": 1499987968,
+        "total_bytes": 8186822656,
+        "pool_used": 6562807808,
+        "pool_reserved": 6562808832
+      }
+    ],
+    "score_bytes": 267857612,
+    "flush_bytes": 268435456,
+    "raw_staging_bytes": 14400000,
+    "max_n": 66964403,
+    "selector": {
+      "policy": {
+        "complete": true,
+        "qualified_development_only": true,
+        "main_method": "standard",
+        "feature_algorithm": 0,
+        "selection_semantics": "exact_score_index",
+        "dev_complete_sha256": "017d9b59743048bd8cbd1a71e4e44aa4147b9906d0402813791202ecf2e87de3",
+        "dev_summary_sha256": "2bb79bac8f9b0f304dc5320fcb84f1374550c71f3e7f49379aa9b7500a23a424",
+        "dev_root_freeze_path": "/home/kexin/ivf-shared-layout-2026-11-18/resident6/selector_dev_root_freeze_v2.json",
+        "dev_root_freeze_sha256": "6148890d7523522c67c9ce4e481302b4780eb3447ec2cbb888909cf9467fe70f",
+        "adapter_sha256": "8e19287eaf3ada9b8d32bba668392fc7222ecc1a075bb188a07a71d48c125f3c",
+        "candidate_source_sha256": "21b9f62b4d1f92eb174c2c829328d4fa96a37b6d21833c3c84aa97526723a9c6",
+        "common_selector_cap_bytes": 1073741824,
+        "rmm_cap_bytes": 536870912,
+        "selection_rule": {
+          "main": "min mean of 24 query/R median wall_ms, R20k/50k/100k only",
+          "feature": "min mean of eight query median bare10 wall_ms",
+          "tie": "lexicographic method name"
+        },
+        "scope": "Fastest measured compatible exact selector on eight exposed development queries; bare AIR controls slower even before quality qualification. Not global strongest or independent-test claim. Combined adapter interface remains gated by extractor preflight."
+      },
+      "common_max_bytes": 1073741824,
+      "payload_bytes": 2502060,
+      "rmm_peak_bytes": 16560,
+      "shared_handle": false,
+      "main": {
+        "method": "standard",
+        "payload_bytes": 2501900,
+        "common_max_bytes": 1073741824,
+        "native_int32_conversion_output_bytes": 0
+      },
+      "feature": {
+        "method": "air0",
+        "payload_bytes": 160,
+        "common_max_bytes": 1071239924,
+        "native_int32_conversion_output_bytes": 40,
+        "rmm_peak_bytes": 16560,
+        "rmm_current_bytes": 0,
+        "rmm_cap_bytes": 536870912
+      }
+    }
+  },
+  "selector_terminal": {
+    "policy": {
+      "complete": true,
+      "qualified_development_only": true,
+      "main_method": "standard",
+      "feature_algorithm": 0,
+      "selection_semantics": "exact_score_index",
+      "dev_complete_sha256": "017d9b59743048bd8cbd1a71e4e44aa4147b9906d0402813791202ecf2e87de3",
+      "dev_summary_sha256": "2bb79bac8f9b0f304dc5320fcb84f1374550c71f3e7f49379aa9b7500a23a424",
+      "dev_root_freeze_path": "/home/kexin/ivf-shared-layout-2026-11-18/resident6/selector_dev_root_freeze_v2.json",
+      "dev_root_freeze_sha256": "6148890d7523522c67c9ce4e481302b4780eb3447ec2cbb888909cf9467fe70f",
+      "adapter_sha256": "8e19287eaf3ada9b8d32bba668392fc7222ecc1a075bb188a07a71d48c125f3c",
+      "candidate_source_sha256": "21b9f62b4d1f92eb174c2c829328d4fa96a37b6d21833c3c84aa97526723a9c6",
+      "common_selector_cap_bytes": 1073741824,
+      "rmm_cap_bytes": 536870912,
+      "selection_rule": {
+        "main": "min mean of 24 query/R median wall_ms, R20k/50k/100k only",
+        "feature": "min mean of eight query median bare10 wall_ms",
+        "tie": "lexicographic method name"
+      },
+      "scope": "Fastest measured compatible exact selector on eight exposed development queries; bare AIR controls slower even before quality qualification. Not global strongest or independent-test claim. Combined adapter interface remains gated by extractor preflight."
+    },
+    "common_max_bytes": 1073741824,
+    "payload_bytes": 2502060,
+    "rmm_peak_bytes": 17280,
+    "shared_handle": false,
+    "main": {
+      "method": "standard",
+      "payload_bytes": 2501900,
+      "common_max_bytes": 1073741824,
+      "native_int32_conversion_output_bytes": 0
+    },
+    "feature": {
+      "method": "air0",
+      "payload_bytes": 160,
+      "common_max_bytes": 1071239924,
+      "native_int32_conversion_output_bytes": 40,
+      "rmm_peak_bytes": 17280,
+      "rmm_current_bytes": 0,
+      "rmm_cap_bytes": 536870912
+    }
+  },
+  "scope": "Policy-disjoint benchmark-informed test cohort. Timing and recorded candidate/score parity only; no quality claim. Measured closed-loop producer includes required reused-routing geometry/paid top10/CPU inference; excludes actual coarse routing, raw rerank, HBF hardware response, queueing and E2E.",
+  "audit_limits": "Reads compact manifests/rows and code only, not candidate payloads or raw vectors. Actual candidate payload/quality audit separately owned."
+}

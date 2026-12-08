@@ -1,0 +1,153 @@
+{
+  "audit_date": "2026-11-18",
+  "scope": "Published specification and paper-model audit. No attached HBF hardware or register dump was supplied.",
+  "sources": {
+    "ocp": {
+      "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf",
+      "version": "0.7.0",
+      "date": "2026-08-03",
+      "sections": [
+        "4.2 Tables 2-4 pp16",
+        "4.6 pp22-23",
+        "5.1.2 pp29-37",
+        "5.3 pp56-58",
+        "5.9.2.1 pp69-71",
+        "11.2.1 p115"
+      ]
+    },
+    "flint": {
+      "url": "https://arxiv.org/html/2608.25062",
+      "version": "v1",
+      "sections": [
+        "2",
+        "3.2",
+        "4.1",
+        "5 Table 2"
+      ]
+    },
+    "micron": {
+      "url": "https://www.mouser.com/datasheet/2/671/micron_technology_micts02805-1-1759154.pdf",
+      "version": "Rev. E 3/10",
+      "sections": [
+        "Device organization p19",
+        "Read Operations pp78-86"
+      ]
+    },
+    "hmb": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7051071/",
+      "version": "2020",
+      "sections": [
+        "Abstract",
+        "Introduction",
+        "HMB usage experiments"
+      ]
+    }
+  },
+  "confirmed_spec": {
+    "nand_page_bytes": 4096,
+    "host_read_unit_bytes": 64,
+    "buffers_per_bank": 2,
+    "buffer_bytes": 4096,
+    "buffer_location_wording": "BUCCAP.NCBB explicitly says buffers per NAND Bank in the Base die; do not identify with NAND plane latches without product evidence.",
+    "host_channels_max": 16,
+    "axi_ports_per_ucie_module": [
+      1,
+      2,
+      4
+    ],
+    "virtual_axi_ports_are_not_independent_physical_modules": true,
+    "mapping_host_readable": true,
+    "same_bank_sense_ordered": true,
+    "miss_starts_after_prior_bank_read_done": true,
+    "scratchpad_optional": true,
+    "outstanding_limit_implementation_specific": true
+  },
+  "speed_grades": [
+    {
+      "grade": 1,
+      "raw_GBps_per_module": 64,
+      "system_GBps_per_module_section_5_1_2": 48,
+      "modules_max": 8,
+      "total_GBps_table4": 384,
+      "product_of_section_5_1_2": 384
+    },
+    {
+      "grade": 2,
+      "raw_GBps_per_module": 128,
+      "system_GBps_per_module_section_5_1_2": 94,
+      "modules_max": 16,
+      "total_GBps_table4": 1536,
+      "product_of_section_5_1_2": 1504
+    },
+    {
+      "grade": 3,
+      "raw_GBps_per_module": 256,
+      "system_GBps_per_module_section_5_1_2": 188,
+      "modules_max": 16,
+      "total_GBps_table4": 3072,
+      "product_of_section_5_1_2": 3008
+    }
+  ],
+  "unresolved_product_facts": {
+    "total_physical_banks": null,
+    "bank_to_corechannel_to_ucie_graph": null,
+    "sustained_cold_page_interval_us": null,
+    "sense_latency_distribution_us": null,
+    "hit_roundtrip_latency_us": null,
+    "same_bank_sense_drain_overlap_contract": null,
+    "buffer_replacement_and_tag_visibility": null,
+    "scratchpad_bytes": null,
+    "actual_outstanding_commands": null,
+    "per_bank_and_core_channel_transfer_limits": null
+  },
+  "prior_model_parameters": [
+    {
+      "parameter": "total_banks",
+      "value": 256,
+      "status": "model assumption, not an identified device",
+      "source_file": "hnsw-layout-generalization/replay.py"
+    },
+    {
+      "parameter": "service_channels",
+      "value": 16,
+      "status": "model abstraction; distinguish virtual AXI, UCIe modules, and core channels",
+      "source_file": "hnsw-layout-generalization/replay.py"
+    },
+    {
+      "parameter": "bytes_per_us_per_service_channel",
+      "value": 24000,
+      "status": "model budget; can represent half of grade1 48GB/s module, not standalone UCIe grade",
+      "source_file": "hnsw-layout-generalization/replay.py"
+    },
+    {
+      "parameter": "sense_us",
+      "value": 12,
+      "status": "uncalibrated model point",
+      "source_file": "hbf-anns-gate1-2026-11-12/model_audit.py"
+    },
+    {
+      "parameter": "sense_us",
+      "value": 2.72,
+      "status": "uncalibrated model point in inspected replay",
+      "source_file": "hnsw-layout-generalization/replay.py"
+    },
+    {
+      "parameter": "sense_us",
+      "value": 2,
+      "status": "FLINT simulated SLC configuration, not OCP timing guarantee",
+      "source": "flint"
+    }
+  ],
+  "replay_branches": {
+    "strict_prior_read_done": "Next same-bank cold sense waits for prior modeled requested read/transfer completion; exact vendor interpretation remains unspecified.",
+    "optimistic_overlap": "Next sense may overlap prior transfer once a free buffer slot exists; ordered senses and protected in-transfer slots required. This is a sensitivity/architectural branch, not a default OCP guarantee."
+  },
+  "prohibited_inferences": [
+    "256 banks times 16 channels without specifying whether 256 is total or per-channel",
+    "Treating each virtual AXI port as adding independent physical bandwidth",
+    "Treating OCP Base-die cache buffers as FLINT per-plane NAND latches",
+    "Using 12us or 2.72us as measured HBF timing",
+    "Assuming large SSD DRAM is entirely user-data read cache",
+    "Adding independent oracle improvements to infer end-to-end throughput"
+  ]
+}

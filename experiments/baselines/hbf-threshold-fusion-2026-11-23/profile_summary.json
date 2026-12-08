@@ -1,0 +1,90 @@
+[
+  {
+    "name": "baseline_B2048_0",
+    "wall_ms": 49.8122,
+    "kernel_totals_ms": {
+      "other": 1.9415079999999996,
+      "GEMM": 31.746153,
+      "top-k": 10.609965,
+      "Merge": 0.668832
+    }
+  },
+  {
+    "name": "old_fused_B2048_0",
+    "wall_ms": 83.418514,
+    "kernel_totals_ms": {
+      "other": 2.423999,
+      "Old fused": 69.566009,
+      "Merge": 10.263629
+    }
+  },
+  {
+    "name": "postfilter_B2048_0",
+    "wall_ms": 47.066577,
+    "kernel_totals_ms": {
+      "other": 2.2178910000000016,
+      "Seed GEMM": 1.677698,
+      "top-k": 1.155522,
+      "Merge": 0.5775359999999999,
+      "GEMM": 32.208938,
+      "Post filter": 7.620201,
+      "Final compact top-k": 0.052385
+    }
+  },
+  {
+    "name": "threshold_B2048_0",
+    "wall_ms": 38.977029,
+    "kernel_totals_ms": {
+      "other": 2.3181819999999984,
+      "Seed GEMM": 1.872611,
+      "top-k": 1.291233,
+      "Merge": 0.6450579999999999,
+      "Filtered GEMM": 31.21268,
+      "Final compact top-k": 0.055617
+    }
+  },
+  {
+    "name": "baseline_B2048_1",
+    "wall_ms": 47.755371,
+    "kernel_totals_ms": {
+      "other": 2.276488999999999,
+      "GEMM": 33.278346,
+      "top-k": 10.605166,
+      "Merge": 0.6686730000000001
+    }
+  },
+  {
+    "name": "old_fused_B2048_1",
+    "wall_ms": 82.757241,
+    "kernel_totals_ms": {
+      "other": 2.3498629999999987,
+      "Old fused": 69.308089,
+      "Merge": 10.262573
+    }
+  },
+  {
+    "name": "postfilter_B2048_1",
+    "wall_ms": 47.370313,
+    "kernel_totals_ms": {
+      "other": 2.149314000000001,
+      "Seed GEMM": 1.611202,
+      "top-k": 1.107298,
+      "Merge": 0.553185,
+      "GEMM": 32.485225,
+      "Post filter": 7.847753,
+      "Final compact top-k": 0.056608
+    }
+  },
+  {
+    "name": "threshold_B2048_1",
+    "wall_ms": 39.287645,
+    "kernel_totals_ms": {
+      "other": 2.3549509999999985,
+      "Seed GEMM": 1.90925,
+      "top-k": 1.318594,
+      "Merge": 0.6583060000000001,
+      "Filtered GEMM": 31.418056,
+      "Final compact top-k": 0.054144
+    }
+  }
+]

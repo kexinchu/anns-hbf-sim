@@ -1,0 +1,229 @@
+{
+  "status": "PASS",
+  "evidence": "archived execution, source checks, analytical capacity floors",
+  "new_performance_experiment": false,
+  "hardware_calibrated": false,
+  "matched_manifest_files": [
+    "anns-hbf-sim/src/anns_loop.cpp",
+    "anns-hbf-sim/verify.py",
+    "anns-hbf-sim/scripts/prepare_eventlab.py",
+    "anns-hbf-sim/pins.json",
+    "anns-hbf-sim/docs/ACCEPTANCE.md",
+    "anns-hbf-sim/docs/OCP_NORMAL_READ_AUDIT_ZH.md",
+    "hbf-dependency-validation-2026-12-02/build/anns_loop",
+    "hbf-dependency-validation-2026-12-02/build/anns_loop_concurrent",
+    "hbf-dependency-validation-2026-12-02/build/protocol_probe",
+    "hbf-dependency-validation-2026-12-02/build/resource_contract",
+    "hbf-dependency-validation-2026-12-02/build/mechanism_probe",
+    "hbf-dependency-validation-2026-12-02/build/link_capacity_boundary_probe",
+    "hbf-dependency-validation-2026-12-02/build/cache_lease_probe",
+    "hbf-dependency-validation-2026-12-02/build/cache_egress_probe"
+  ],
+  "historical_identity": {
+    "windows": 128,
+    "queries": 4096,
+    "compute_ms": 479.511838511,
+    "conditional_read_ms": 3.088289938,
+    "conditional_total_ms": 482.600128449,
+    "read_fraction": 0.006399272930003712,
+    "maximum_window_read_fraction": 0.01015395073494634,
+    "zero_read_fixed_other_cost_speedup": 1.0064404873664639,
+    "delivery_bytes": 1072607232
+  },
+  "build": {
+    "complete": true,
+    "N": 10004480,
+    "D": 512,
+    "pq_dim": 256,
+    "pq_bits": 8,
+    "graph_degree": 64,
+    "build_algo": "nn_descent",
+    "build_seconds": 181.7556666843593,
+    "build_memory": {
+      "current_bytes": 25655682048,
+      "peak_bytes": 46100643840,
+      "physical_used_bytes": 26077888512,
+      "initial_context_bytes": 415039488,
+      "algorithm_limit_bytes": 47244640256
+    },
+    "after_dropping_raw": {
+      "current_bytes": 5166507008,
+      "peak_bytes": 46100643840,
+      "physical_used_bytes": 5588713472,
+      "initial_context_bytes": 415039488,
+      "algorithm_limit_bytes": 47244640256
+    },
+    "cuvs": "26.02.00",
+    "index_bytes": 5166509376,
+    "script_sha256": "942873e4ca13755daac08f94f67dce3dc249c662406dac7a77e59ee77aaaa452"
+  },
+  "capacity_floors": [
+    {
+      "N": 10004480,
+      "degree": 32,
+      "code_bytes": 32,
+      "graph_bytes": 1280573440,
+      "code_payload_bytes": 320143360,
+      "navigation_floor_bytes": 1600716800,
+      "navigation_floor_GiB": 1.49078369140625
+    },
+    {
+      "N": 10004480,
+      "degree": 32,
+      "code_bytes": 64,
+      "graph_bytes": 1280573440,
+      "code_payload_bytes": 640286720,
+      "navigation_floor_bytes": 1920860160,
+      "navigation_floor_GiB": 1.7889404296875
+    },
+    {
+      "N": 10004480,
+      "degree": 32,
+      "code_bytes": 256,
+      "graph_bytes": 1280573440,
+      "code_payload_bytes": 2561146880,
+      "navigation_floor_bytes": 3841720320,
+      "navigation_floor_GiB": 3.577880859375
+    },
+    {
+      "N": 10004480,
+      "degree": 64,
+      "code_bytes": 32,
+      "graph_bytes": 2561146880,
+      "code_payload_bytes": 320143360,
+      "navigation_floor_bytes": 2881290240,
+      "navigation_floor_GiB": 2.68341064453125
+    },
+    {
+      "N": 10004480,
+      "degree": 64,
+      "code_bytes": 64,
+      "graph_bytes": 2561146880,
+      "code_payload_bytes": 640286720,
+      "navigation_floor_bytes": 3201433600,
+      "navigation_floor_GiB": 2.9815673828125
+    },
+    {
+      "N": 10004480,
+      "degree": 64,
+      "code_bytes": 256,
+      "graph_bytes": 2561146880,
+      "code_payload_bytes": 2561146880,
+      "navigation_floor_bytes": 5122293760,
+      "navigation_floor_GiB": 4.7705078125
+    },
+    {
+      "N": 100000000,
+      "degree": 32,
+      "code_bytes": 32,
+      "graph_bytes": 12800000000,
+      "code_payload_bytes": 3200000000,
+      "navigation_floor_bytes": 16000000000,
+      "navigation_floor_GiB": 14.901161193847656
+    },
+    {
+      "N": 100000000,
+      "degree": 32,
+      "code_bytes": 64,
+      "graph_bytes": 12800000000,
+      "code_payload_bytes": 6400000000,
+      "navigation_floor_bytes": 19200000000,
+      "navigation_floor_GiB": 17.881393432617188
+    },
+    {
+      "N": 100000000,
+      "degree": 32,
+      "code_bytes": 256,
+      "graph_bytes": 12800000000,
+      "code_payload_bytes": 25600000000,
+      "navigation_floor_bytes": 38400000000,
+      "navigation_floor_GiB": 35.762786865234375
+    },
+    {
+      "N": 100000000,
+      "degree": 64,
+      "code_bytes": 32,
+      "graph_bytes": 25600000000,
+      "code_payload_bytes": 3200000000,
+      "navigation_floor_bytes": 28800000000,
+      "navigation_floor_GiB": 26.82209014892578
+    },
+    {
+      "N": 100000000,
+      "degree": 64,
+      "code_bytes": 64,
+      "graph_bytes": 25600000000,
+      "code_payload_bytes": 6400000000,
+      "navigation_floor_bytes": 32000000000,
+      "navigation_floor_GiB": 29.802322387695312
+    },
+    {
+      "N": 100000000,
+      "degree": 64,
+      "code_bytes": 256,
+      "graph_bytes": 25600000000,
+      "code_payload_bytes": 25600000000,
+      "navigation_floor_bytes": 51200000000,
+      "navigation_floor_GiB": 47.6837158203125
+    },
+    {
+      "N": 1000000000,
+      "degree": 32,
+      "code_bytes": 32,
+      "graph_bytes": 128000000000,
+      "code_payload_bytes": 32000000000,
+      "navigation_floor_bytes": 160000000000,
+      "navigation_floor_GiB": 149.01161193847656
+    },
+    {
+      "N": 1000000000,
+      "degree": 32,
+      "code_bytes": 64,
+      "graph_bytes": 128000000000,
+      "code_payload_bytes": 64000000000,
+      "navigation_floor_bytes": 192000000000,
+      "navigation_floor_GiB": 178.81393432617188
+    },
+    {
+      "N": 1000000000,
+      "degree": 32,
+      "code_bytes": 256,
+      "graph_bytes": 128000000000,
+      "code_payload_bytes": 256000000000,
+      "navigation_floor_bytes": 384000000000,
+      "navigation_floor_GiB": 357.62786865234375
+    },
+    {
+      "N": 1000000000,
+      "degree": 64,
+      "code_bytes": 32,
+      "graph_bytes": 256000000000,
+      "code_payload_bytes": 32000000000,
+      "navigation_floor_bytes": 288000000000,
+      "navigation_floor_GiB": 268.2209014892578
+    },
+    {
+      "N": 1000000000,
+      "degree": 64,
+      "code_bytes": 64,
+      "graph_bytes": 256000000000,
+      "code_payload_bytes": 64000000000,
+      "navigation_floor_bytes": 320000000000,
+      "navigation_floor_GiB": 298.0232238769531
+    },
+    {
+      "N": 1000000000,
+      "degree": 64,
+      "code_bytes": 256,
+      "graph_bytes": 256000000000,
+      "code_payload_bytes": 256000000000,
+      "navigation_floor_bytes": 512000000000,
+      "navigation_floor_GiB": 476.837158203125
+    }
+  ],
+  "limitations": [
+    "Capacity is necessary, not sufficient for recall or speed.",
+    "No graph-compression, multi-GPU, or IVF impossibility claim.",
+    "No new GPU run or materialization benefit measured."
+  ]
+}

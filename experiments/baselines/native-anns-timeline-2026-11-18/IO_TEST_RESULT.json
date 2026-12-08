@@ -1,0 +1,109 @@
+{
+  "complete": true,
+  "host": "kexin-server",
+  "scope": "tiny CPU-only deterministic real O_DIRECT tests; no GPU or corpus data",
+  "script_sha256": "7a41c2911d916e87cbc05403af8d9470b367acef1716f2babeeea1c0a46eb155",
+  "library_sha256": "e867f76b5357276498b6a9b44ffbf18647b20413ebf058e56efa2ec3724d3c3b",
+  "source_sha256": "a957c91996de4c3aa71c91d9a7dec8ec3a49001dd1fe9ba17c2df2015b11e86c",
+  "elapsed_ns": 103788188,
+  "tests": [
+    {
+      "name": "two_namespaces_and_adjacent_coalescing",
+      "pass_": true,
+      "extents": 4,
+      "bytes": 24576
+    },
+    {
+      "name": "gap_reads_charged_and_file_boundary",
+      "pass_": true,
+      "extents": 3,
+      "bytes": 28672
+    },
+    {
+      "name": "132byte_crosspage_and_non_crossing_gather",
+      "pass_": true
+    },
+    {
+      "name": "truncated_event_array_preserves_full_read",
+      "pass_": true
+    },
+    {
+      "name": "empty_read",
+      "pass_": true
+    },
+    {
+      "name": "invalid_keys_rejected_before_submission",
+      "pass_": true
+    },
+    {
+      "name": "eight_concurrent_callers",
+      "pass_": true,
+      "callers": [
+        {
+          "caller": 0,
+          "pages": 12,
+          "extents": 12,
+          "bytes": 49152
+        },
+        {
+          "caller": 1,
+          "pages": 12,
+          "extents": 12,
+          "bytes": 49152
+        },
+        {
+          "caller": 2,
+          "pages": 12,
+          "extents": 12,
+          "bytes": 49152
+        },
+        {
+          "caller": 3,
+          "pages": 12,
+          "extents": 12,
+          "bytes": 49152
+        },
+        {
+          "caller": 4,
+          "pages": 12,
+          "extents": 12,
+          "bytes": 49152
+        },
+        {
+          "caller": 5,
+          "pages": 12,
+          "extents": 12,
+          "bytes": 49152
+        },
+        {
+          "caller": 6,
+          "pages": 12,
+          "extents": 12,
+          "bytes": 49152
+        },
+        {
+          "caller": 7,
+          "pages": 12,
+          "extents": 12,
+          "bytes": 49152
+        }
+      ]
+    },
+    {
+      "name": "cold_then_warm_cache_and_namespaces",
+      "pass_": true,
+      "capacity": 8
+    },
+    {
+      "name": "tiny_cache_lru_eviction_and_hash_rebuild",
+      "pass_": true,
+      "capacity": 2
+    },
+    {
+      "name": "short_read_eof_drain_and_reuse",
+      "pass_": true,
+      "short_bytes": 512
+    }
+  ],
+  "count": 10
+}

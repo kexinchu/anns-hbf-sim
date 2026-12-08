@@ -1,0 +1,231 @@
+{
+  "status": "FINAL_FROZEN_VALIDATION",
+  "scope": "local arm64 native single-thread CPU measurements, not GPU/HBM; cachepollution64MiB outside timed queries",
+  "measurement_selection": "warm per-wave medians-of3 averaged over validation; uninstrumented per-query medians-of5; effective stage cost=max(instrumented mean,(uninstrumented query mean-prep mean)/meanwaves) to avoid timer-instrumentation/aggregation undercharging",
+  "models": {
+    "pq4": {
+      "prep_us": 3.3156640625000002,
+      "score_select_us_perwave": 0.3928446374090589,
+      "raw_instrumented_score_select_us_perwave": 0.3293969725416569,
+      "uninstrumented_scoring_us_perquery": 29.470523437500002,
+      "cold_prep_us": 5.28939453125,
+      "cold_score_select_us_perwave": 0.698391398732692,
+      "raw_cold_score_select_us_perwave": 0.698391398732692,
+      "cold_uninstrumented_scoring_us_perquery": 48.15025000000001
+    },
+    "pq8": {
+      "prep_us": 3.987765625,
+      "score_select_us_perwave": 0.4929431471485567,
+      "raw_instrumented_score_select_us_perwave": 0.4929431471485567,
+      "uninstrumented_scoring_us_perquery": 30.650902343750005,
+      "cold_prep_us": 5.21138671875,
+      "cold_score_select_us_perwave": 0.7752363881717906,
+      "raw_cold_score_select_us_perwave": 0.7752363881717906,
+      "cold_uninstrumented_scoring_us_perquery": 55.70561328125
+    },
+    "pq16": {
+      "prep_us": 4.42608203125,
+      "score_select_us_perwave": 0.6427245951654541,
+      "raw_instrumented_score_select_us_perwave": 0.6427245951654541,
+      "uninstrumented_scoring_us_perquery": 40.12371484375,
+      "cold_prep_us": 5.91098828125,
+      "cold_score_select_us_perwave": 1.1304962450129077,
+      "raw_cold_score_select_us_perwave": 1.1304962450129077,
+      "cold_uninstrumented_scoring_us_perquery": 80.51498046875001
+    },
+    "pca4": {
+      "prep_us": 0.11706250000000001,
+      "score_select_us_perwave": 0.4114123445200657,
+      "raw_instrumented_score_select_us_perwave": 0.4114123445200657,
+      "uninstrumented_scoring_us_perquery": 24.0355390625,
+      "cold_prep_us": 0.5257734374999999,
+      "cold_score_select_us_perwave": 0.7862115113823046,
+      "raw_cold_score_select_us_perwave": 0.71357961746069,
+      "cold_uninstrumented_scoring_us_perquery": 52.87026171875
+    },
+    "pca8": {
+      "prep_us": 0.14275000000000002,
+      "score_select_us_perwave": 0.38250486974888526,
+      "raw_instrumented_score_select_us_perwave": 0.37064004928420563,
+      "uninstrumented_scoring_us_perquery": 25.60920703125,
+      "cold_prep_us": 0.60789453125,
+      "cold_score_select_us_perwave": 0.5865053391222718,
+      "raw_cold_score_select_us_perwave": 0.5865053391222718,
+      "cold_uninstrumented_scoring_us_perquery": 38.4085625
+    },
+    "pca16": {
+      "prep_us": 0.23778125,
+      "score_select_us_perwave": 0.41448327857310485,
+      "raw_instrumented_score_select_us_perwave": 0.41448327857310485,
+      "uninstrumented_scoring_us_perquery": 21.8633046875,
+      "cold_prep_us": 0.82780078125,
+      "cold_score_select_us_perwave": 0.797724360478761,
+      "raw_cold_score_select_us_perwave": 0.682987385590237,
+      "cold_uninstrumented_scoring_us_perquery": 53.93879296875001
+    },
+    "pq4c": {
+      "prep_us": 3.5708085937500003,
+      "score_select_us_perwave": 0.1940207111006806,
+      "raw_instrumented_score_select_us_perwave": 0.1940207111006806,
+      "uninstrumented_scoring_us_perquery": 11.5173671875,
+      "cold_prep_us": 5.39306640625,
+      "cold_score_select_us_perwave": 0.5489359305327387,
+      "raw_cold_score_select_us_perwave": 0.5489359305327387,
+      "cold_uninstrumented_scoring_us_perquery": 39.61148046875
+    },
+    "pq8c": {
+      "prep_us": 4.6432421875,
+      "score_select_us_perwave": 0.3467833255104436,
+      "raw_instrumented_score_select_us_perwave": 0.3467833255104436,
+      "uninstrumented_scoring_us_perquery": 17.2421953125,
+      "cold_prep_us": 5.6863554687499995,
+      "cold_score_select_us_perwave": 0.6813453414691387,
+      "raw_cold_score_select_us_perwave": 0.6813453414691387,
+      "cold_uninstrumented_scoring_us_perquery": 49.49104296875
+    },
+    "pq16c": {
+      "prep_us": 4.91729296875,
+      "score_select_us_perwave": 0.5280331494954237,
+      "raw_instrumented_score_select_us_perwave": 0.46564263083783153,
+      "uninstrumented_scoring_us_perquery": 40.07275,
+      "cold_prep_us": 7.59622265625,
+      "cold_score_select_us_perwave": 0.9683561957287022,
+      "raw_cold_score_select_us_perwave": 0.9654379253696315,
+      "cold_uninstrumented_scoring_us_perquery": 72.06756250000001
+    },
+    "pq4t": {
+      "prep_us": 3.5638515625000005,
+      "score_select_us_perwave": 0.21288154189157474,
+      "raw_instrumented_score_select_us_perwave": 0.21288154189157474,
+      "uninstrumented_scoring_us_perquery": 12.54558203125,
+      "cold_prep_us": 5.16030859375,
+      "cold_score_select_us_perwave": 1.3269795235860127,
+      "raw_cold_score_select_us_perwave": 0.5414702534616287,
+      "cold_uninstrumented_scoring_us_perquery": 93.5081171875
+    },
+    "pq8t": {
+      "prep_us": 4.62544921875,
+      "score_select_us_perwave": 0.39349724243135425,
+      "raw_instrumented_score_select_us_perwave": 0.39245535085660643,
+      "uninstrumented_scoring_us_perquery": 30.823757812500006,
+      "cold_prep_us": 6.096542968750001,
+      "cold_score_select_us_perwave": 0.7933069115231166,
+      "raw_cold_score_select_us_perwave": 0.7933069115231166,
+      "cold_uninstrumented_scoring_us_perquery": 52.858699218750004
+    },
+    "pq16t": {
+      "prep_us": 5.6763046875,
+      "score_select_us_perwave": 0.4991061957287022,
+      "raw_instrumented_score_select_us_perwave": 0.4991061957287022,
+      "uninstrumented_scoring_us_perquery": 32.57336328125,
+      "cold_prep_us": 7.635234375,
+      "cold_score_select_us_perwave": 0.9429862121567708,
+      "raw_cold_score_select_us_perwave": 0.9412184933114293,
+      "cold_uninstrumented_scoring_us_perquery": 70.41748828125
+    }
+  },
+  "graph_us_by_parent_count": {
+    "1": 0.363197664867402,
+    "2": 0.6708503872330439,
+    "4": 1.15557944144567,
+    "8": 1.9816237385590236
+  },
+  "cold_graph_us_by_parent_count": {
+    "1": 0.649149788781976,
+    "2": 0.9095009974184464,
+    "4": 1.3809192091058438,
+    "8": 2.567894214973011
+  },
+  "exact_cache": {
+    "warm_intercept_us": 0.3770997402176619,
+    "warm_per_vector_us": 0.18603078541874604,
+    "cold_intercept_us": 0.6486200747528166,
+    "cold_per_vector_us": 0.2551261522844624,
+    "warm_by_count_us": {
+      "0": 0.034038725728811725,
+      "1": 0.7504746230123804,
+      "2": 0.6845469798657718,
+      "3": 0.8682282608695652,
+      "4": 1.6576297248349594,
+      "5": 1.1841021241830065,
+      "6": 1.4670238095238095,
+      "7": 1.7112254098360657,
+      "8": 2.3113357147333455,
+      "9": 1.8236817406143344,
+      "10": 2.0858863636363636,
+      "11": 2.1426350308641977,
+      "12": 2.5045618055555554,
+      "13": 2.6534226736566184,
+      "14": 2.9426733703190013,
+      "15": 3.075713541666667,
+      "16": 3.429595346987472,
+      "17": 3.710854166666667,
+      "18": 3.834501262626263,
+      "19": 3.9996617647058827,
+      "20": 4.151735558408216,
+      "21": 4.27152925170068,
+      "22": 4.405114568599718,
+      "23": 4.857092067988669,
+      "24": 4.579573717948718,
+      "25": 5.293210992907801,
+      "26": 5.2876344827586195,
+      "27": 5.434748267898383,
+      "28": 5.622769041769042,
+      "29": 5.712145270270271,
+      "30": 5.428109589041095,
+      "31": 6.79298449612403,
+      "32": 5.960106382978723
+    },
+    "cold_by_count_us": {
+      "0": 0.15985164151657744,
+      "1": 1.1645690899489525,
+      "2": 0.8707332214765101,
+      "3": 1.1345543478260869,
+      "4": 2.2040238943740142,
+      "5": 1.6619599673202619,
+      "6": 2.112154351395731,
+      "7": 2.3844631147540984,
+      "8": 3.1819575108103026,
+      "9": 2.9377133105802047,
+      "10": 3.0847938311688314,
+      "11": 3.2658819444444442,
+      "12": 3.828802083333333,
+      "13": 4.434049803407601,
+      "14": 4.399896671289875,
+      "15": 4.874615885416667,
+      "16": 5.922236229866773,
+      "17": 4.949829427083333,
+      "18": 4.938021464646464,
+      "19": 5.165117647058824,
+      "20": 5.361103979460847,
+      "21": 5.535277551020408,
+      "22": 5.858619519094766,
+      "23": 6.7675368271954675,
+      "24": 6.267748397435897,
+      "25": 7.161209219858157,
+      "26": 7.1019637931034465,
+      "27": 7.381041570438799,
+      "28": 7.574503685503685,
+      "29": 8.330760135135135,
+      "30": 7.620990867579909,
+      "31": 9.495472868217053,
+      "32": 8.979617021276596
+    },
+    "warm_median_intercept_slope": [
+      0.25113190730837753,
+      0.11251069518716583
+    ],
+    "cold_median_intercept_slope": [
+      0.5464857397504448,
+      0.1683399064171124
+    ],
+    "scope": "OLS per-count mean measured exact128 NEON+merge/top4; runtime mustgate residentIDs; notGPU"
+  },
+  "implementation": "AppleClang15 -O3 -ffast-math plus explicitARM NEON squared-L2 for PQ LUT and exactcachedbaseline; QOS_CLASS_USER_INITIATED",
+  "measured_files": {
+    "native_score_neon.cpp": "c563b2c2a53eb2630b52e6372109850a4e2771965b0179dcf1d3196d93a7620c",
+    "native_neon_validation.json": "b1692569ca38e259a8c3b2308af657d7d9c94456623d4e6ef2fb46a44c20a738",
+    "native_benchmark_validation.json": "c7195cebafda3813052b11cec64602114dcb36494eaba091dd5eb2eb03e75f66"
+  },
+  "freeze_test_inputs_used": false
+}

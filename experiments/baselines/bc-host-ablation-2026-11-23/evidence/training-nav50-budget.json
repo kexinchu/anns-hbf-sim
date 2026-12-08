@@ -1,0 +1,150 @@
+{
+  "input_sha256": "dc0e1b4a5c1a932a9829267abbff3a42011da59bfd4e6f86f5e499992cd577f2",
+  "parts": [
+    {
+      "lo": 0,
+      "hi": 50000,
+      "input_sha256": "4abc67ecd1a254332fa4d942c338a6dc6e0d0a6ad079c4d5a24da8dfff299348",
+      "rank": "/home/kec23008/bc-native-closedloop-20261123/host-ablation-v1/train-nav50-bounded-0.bin",
+      "run": {
+        "host": "cloudsys01.engr.uconn.edu",
+        "command": [
+          "taskset",
+          "-c",
+          "32-39",
+          "/home/kec23008/bc-native-closedloop-20261123/host-ablation-v1/bin/pipe-host",
+          "float",
+          "/mnt/nvme-pg/gc-anns-kec23008/bc-native-closedloop-20261123/pipeann/variants/rabitq8-nav50/index",
+          "8",
+          "8",
+          "/home/kec23008/bc-native-closedloop-20261123/host-ablation-v1/train-nav50-part0.fbin",
+          "null",
+          "10",
+          "l2",
+          "rabitq8",
+          "2",
+          "10",
+          "60"
+        ],
+        "cwd": "/home/kec23008",
+        "budget_mib": 512,
+        "budget_enforced": false,
+        "monitor_source_sha256": "2d23447e27ca3a7a5041e36c24e9486c23993f370bc153ccaa369335901c9267",
+        "selected_env": {
+          "OMP_NUM_THREADS": "8",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/kec23008/bc-native-closedloop-20261123/runtimes/pipeann/lib",
+          "PIPEANN_SCRATCH_THREADS": "8"
+        },
+        "before": {
+          "monotonic_ns": 5914397083931581,
+          "wall_time_ns": 1795483663628828642,
+          "diskstats": [
+            " 259       0 nvme0n1 6269008000 87934333 57413993862 2962109650 71392059 7427928 2863244515 670853965 0 124268100 3633618128 0 0 0 0 1259187 654511"
+          ],
+          "loadavg": "2.88 4.49 3.54 3/2857 691642\n",
+          "nvme_temperatures": {
+            "/sys/class/hwmon/hwmon0": {
+              "temp1_input": "40850\n"
+            }
+          }
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "launch_to_exit_seconds": 19.330069835,
+        "after": {
+          "monotonic_ns": 5914416420775803,
+          "wall_time_ns": 1795483682965677399,
+          "diskstats": [
+            " 259       0 nvme0n1 6272029424 87934333 57438165254 2962708348 71392059 7427928 2863244515 670853965 0 124285624 3634216825 0 0 0 0 1259187 654511"
+          ],
+          "loadavg": "4.43 4.74 3.64 5/2877 691904\n",
+          "nvme_temperatures": {
+            "/sys/class/hwmon/hwmon0": {
+              "temp1_input": "46850\n"
+            }
+          }
+        },
+        "sampled_tree_peak_rss_kib": 476488,
+        "gnu_time_peak_rss_kib": 475644,
+        "measured_budget_pass": true,
+        "scope": "Outer command includes index load and output; native search-only timing must be read separately. Closed-loop search latency is not online queue-inclusive latency. Device counters include other users. Memory cap measured, not enforced."
+      }
+    },
+    {
+      "lo": 50000,
+      "hi": 99899,
+      "input_sha256": "f8a2163779e4656b786535261d0edf2d5fabd59b21a3b4c562939250fc1d5ee3",
+      "rank": "/home/kec23008/bc-native-closedloop-20261123/host-ablation-v1/train-nav50-bounded-1.bin",
+      "run": {
+        "host": "cloudsys01.engr.uconn.edu",
+        "command": [
+          "taskset",
+          "-c",
+          "32-39",
+          "/home/kec23008/bc-native-closedloop-20261123/host-ablation-v1/bin/pipe-host",
+          "float",
+          "/mnt/nvme-pg/gc-anns-kec23008/bc-native-closedloop-20261123/pipeann/variants/rabitq8-nav50/index",
+          "8",
+          "8",
+          "/home/kec23008/bc-native-closedloop-20261123/host-ablation-v1/train-nav50-part1.fbin",
+          "null",
+          "10",
+          "l2",
+          "rabitq8",
+          "2",
+          "10",
+          "60"
+        ],
+        "cwd": "/home/kec23008",
+        "budget_mib": 512,
+        "budget_enforced": false,
+        "monitor_source_sha256": "2d23447e27ca3a7a5041e36c24e9486c23993f370bc153ccaa369335901c9267",
+        "selected_env": {
+          "OMP_NUM_THREADS": "8",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "LD_LIBRARY_PATH": "/home/kec23008/bc-native-closedloop-20261123/runtimes/pipeann/lib",
+          "PIPEANN_SCRATCH_THREADS": "8"
+        },
+        "before": {
+          "monotonic_ns": 5914422551552276,
+          "wall_time_ns": 1795483689096448896,
+          "diskstats": [
+            " 259       0 nvme0n1 6272116195 87934334 57438859430 2962720451 71392059 7427928 2863244515 670853965 0 124290804 3634228929 0 0 0 0 1259187 654511"
+          ],
+          "loadavg": "4.40 4.73 3.64 3/2860 692283\n",
+          "nvme_temperatures": {
+            "/sys/class/hwmon/hwmon0": {
+              "temp1_input": "42850\n"
+            }
+          }
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "launch_to_exit_seconds": 18.809091196,
+        "after": {
+          "monotonic_ns": 5914441367385254,
+          "wall_time_ns": 1795483707912273347,
+          "diskstats": [
+            " 259       0 nvme0n1 6275121383 87934334 57462900934 2963314599 71392059 7427928 2863244515 670853965 0 124307864 3634823077 0 0 0 0 1259187 654511"
+          ],
+          "loadavg": "5.56 4.96 3.74 4/2868 692499\n",
+          "nvme_temperatures": {
+            "/sys/class/hwmon/hwmon0": {
+              "temp1_input": "47850\n"
+            }
+          }
+        },
+        "sampled_tree_peak_rss_kib": 476520,
+        "gnu_time_peak_rss_kib": 475704,
+        "measured_budget_pass": true,
+        "scope": "Outer command includes index load and output; native search-only timing must be read separately. Closed-loop search latency is not online queue-inclusive latency. Device counters include other users. Memory cap measured, not enforced."
+      }
+    }
+  ],
+  "rank_sha256": "56a0b493ad41e8b907fda93b29ec29abe043d4c35f94d7036e36933b41b8422f",
+  "positive_pages": 199988,
+  "training_queries": 99899
+}

@@ -1,0 +1,260 @@
+{
+  "scope": "Exploratory matched quality threshold >=0.99 mean recall and >=0.98 fraction with recall>=0.9. Managed serving allocations <=2 GiB; driver/context separately reported. HBF timings are conditional substitution models, not hardware measurements.",
+  "query_sha256": "6393edd7c0668c7bd0a3feac8a258333d8a35ef75fea84d0d997dd05705799d8",
+  "raw": [
+    {
+      "batch": 128,
+      "recall": 0.9937255859375,
+      "good_fraction": 0.990966796875,
+      "wall_ms": 354.14512476041665,
+      "copy_ms": 317.24555081129074,
+      "compute_endpoint_ms": 36.89957394912593,
+      "read_bytes": 8000000000.0,
+      "peak_live": 639361024,
+      "peak_device": 1419575296,
+      "repeat_compute_means": [
+        36.82507543761825,
+        36.97509371433259,
+        36.89855269542694
+      ]
+    },
+    {
+      "batch": 2048,
+      "recall": 0.9937255859375,
+      "good_fraction": 0.990966796875,
+      "wall_ms": 378.7776986666666,
+      "copy_ms": 317.7165177663167,
+      "compute_endpoint_ms": 61.061180900349946,
+      "read_bytes": 8000000000.0,
+      "peak_live": 1074373632,
+      "peak_device": 2000486400,
+      "repeat_compute_means": [
+        61.102032570739766,
+        61.13461625195313,
+        60.946893878356946
+      ]
+    }
+  ],
+  "quantized": [
+    {
+      "method": "cuVS_PQ100_pool_FP16LUT_R128",
+      "batch": 128,
+      "probe": 256,
+      "recall": 0.9909179687499999,
+      "good_fraction": 0.98388671875,
+      "wall_ms": 18.755396958333332,
+      "producer_ms": 14.66157946875,
+      "rerank_ms": 4.0938174895833335,
+      "cold_page_bytes": 79128576.0,
+      "peak_device": 1658650624
+    },
+    {
+      "method": "cuVS_PQ100_pool_FP16LUT_R128",
+      "batch": 128,
+      "probe": 512,
+      "recall": 0.9974365234375,
+      "good_fraction": 0.998291015625,
+      "wall_ms": 32.06160357291666,
+      "producer_ms": 27.761487822916667,
+      "rerank_ms": 4.30011575,
+      "cold_page_bytes": 79129216.0,
+      "peak_device": 1658650624
+    },
+    {
+      "method": "cuVS_PQ100_pool_FP16LUT_R128",
+      "batch": 256,
+      "probe": 256,
+      "recall": 0.9909179687499999,
+      "good_fraction": 0.98388671875,
+      "wall_ms": 36.440915520833336,
+      "producer_ms": 28.12666266666667,
+      "rerank_ms": 8.314252854166666,
+      "cold_page_bytes": 157250560.0,
+      "peak_device": 1658650624
+    },
+    {
+      "method": "cuVS_PQ100_pool_FP16LUT_R128",
+      "batch": 256,
+      "probe": 512,
+      "recall": 0.9974365234375,
+      "good_fraction": 0.998291015625,
+      "wall_ms": 61.964228166666665,
+      "producer_ms": 53.570746604166665,
+      "rerank_ms": 8.3934815625,
+      "cold_page_bytes": 157255338.66666666,
+      "peak_device": 1973223424
+    },
+    {
+      "method": "cuVS_PQ100_pool_FP16LUT_R128",
+      "batch": 512,
+      "probe": 256,
+      "recall": 0.9909179687499999,
+      "good_fraction": 0.98388671875,
+      "wall_ms": 76.78050141666667,
+      "producer_ms": 54.132234958333335,
+      "rerank_ms": 22.648266458333335,
+      "cold_page_bytes": 310360064.0,
+      "peak_device": 1973223424
+    },
+    {
+      "method": "cuVS_PQ100_pool_FP16LUT_R128",
+      "batch": 512,
+      "probe": 512,
+      "recall": 0.9974365234375,
+      "good_fraction": 0.998291015625,
+      "wall_ms": 128.17066129166668,
+      "producer_ms": 105.64743233333333,
+      "rerank_ms": 22.523228958333334,
+      "cold_page_bytes": 310364160.0,
+      "peak_device": 1973223424
+    },
+    {
+      "method": "author_RaBitQ_rq_pool_test32_b4",
+      "batch": 128,
+      "probe": 1024,
+      "recall": 0.990234375,
+      "good_fraction": 0.984130859375,
+      "wall_ms": 18.125046875,
+      "producer_ms": 17.178576041666666
+    },
+    {
+      "method": "author_RaBitQ_rq_pool_test32_b4",
+      "batch": 256,
+      "probe": 1024,
+      "recall": 0.990185546875,
+      "good_fraction": 0.984130859375,
+      "wall_ms": 34.25704375,
+      "producer_ms": 31.99697916666667
+    },
+    {
+      "method": "author_RaBitQ_rq_pool_test32_b6",
+      "batch": 128,
+      "probe": 512,
+      "recall": 0.9918212890625,
+      "good_fraction": 0.9833984375,
+      "wall_ms": 12.093504166666666,
+      "producer_ms": 11.174929166666669
+    },
+    {
+      "method": "author_RaBitQ_rq_pool_test32_b6",
+      "batch": 64,
+      "probe": 512,
+      "recall": 0.9918701171875,
+      "good_fraction": 0.9833984375,
+      "wall_ms": 7.128582083333335,
+      "producer_ms": 6.514426666666666
+    }
+  ],
+  "comparison": [
+    {
+      "batch": 128,
+      "optimistic_quantized_method": "author_RaBitQ_rq_pool_test32_b6",
+      "quantized_internal_batch": 128,
+      "optimistic_quantized_ms": 11.174929166666669,
+      "direct_noncopy_ms": 36.89957394912593,
+      "crossover_effective_GBs": null,
+      "bandwidth_sweep": [
+        {
+          "effective_GBs": 25,
+          "conditional_direct_ms": 356.8995739491259,
+          "optimistic_quantized_over_direct": 0.03131113058784316
+        },
+        {
+          "effective_GBs": 50,
+          "conditional_direct_ms": 196.89957394912594,
+          "optimistic_quantized_over_direct": 0.056754460878386655
+        },
+        {
+          "effective_GBs": 64,
+          "conditional_direct_ms": 161.89957394912594,
+          "optimistic_quantized_over_direct": 0.06902383307184114
+        },
+        {
+          "effective_GBs": 100,
+          "conditional_direct_ms": 116.89957394912594,
+          "optimistic_quantized_over_direct": 0.09559426770477314
+        },
+        {
+          "effective_GBs": 192,
+          "conditional_direct_ms": 78.5662406157926,
+          "optimistic_quantized_over_direct": 0.14223576282992464
+        },
+        {
+          "effective_GBs": 256,
+          "conditional_direct_ms": 68.14957394912594,
+          "optimistic_quantized_over_direct": 0.16397650812914574
+        },
+        {
+          "effective_GBs": 512,
+          "conditional_direct_ms": 52.52457394912593,
+          "optimistic_quantized_over_direct": 0.2127562077417409
+        },
+        {
+          "effective_GBs": 1000,
+          "conditional_direct_ms": 44.89957394912593,
+          "optimistic_quantized_over_direct": 0.24888719833574754
+        },
+        {
+          "effective_GBs": 3000,
+          "conditional_direct_ms": 39.566240615792594,
+          "optimistic_quantized_over_direct": 0.28243596037290114
+        }
+      ]
+    },
+    {
+      "batch": 2048,
+      "optimistic_quantized_method": "author_RaBitQ_rq_pool_test32_b6",
+      "quantized_internal_batch": 128,
+      "optimistic_quantized_ms": 178.7988666666667,
+      "direct_noncopy_ms": 61.061180900349946,
+      "crossover_effective_GBs": 67.94765794767046,
+      "bandwidth_sweep": [
+        {
+          "effective_GBs": 25,
+          "conditional_direct_ms": 381.06118090034994,
+          "optimistic_quantized_over_direct": 0.4692130178261947
+        },
+        {
+          "effective_GBs": 50,
+          "conditional_direct_ms": 221.06118090034994,
+          "optimistic_quantized_over_direct": 0.8088207343254252
+        },
+        {
+          "effective_GBs": 64,
+          "conditional_direct_ms": 186.06118090034994,
+          "optimistic_quantized_over_direct": 0.9609681385523788
+        },
+        {
+          "effective_GBs": 100,
+          "conditional_direct_ms": 141.06118090034994,
+          "optimistic_quantized_over_direct": 1.2675270795653968
+        },
+        {
+          "effective_GBs": 192,
+          "conditional_direct_ms": 102.72784756701661,
+          "optimistic_quantized_over_direct": 1.7405102014818679
+        },
+        {
+          "effective_GBs": 256,
+          "conditional_direct_ms": 92.31118090034994,
+          "optimistic_quantized_over_direct": 1.9369145202430067
+        },
+        {
+          "effective_GBs": 512,
+          "conditional_direct_ms": 76.68618090034994,
+          "optimistic_quantized_over_direct": 2.331565668904641
+        },
+        {
+          "effective_GBs": 1000,
+          "conditional_direct_ms": 69.06118090034994,
+          "optimistic_quantized_over_direct": 2.5889923157360997
+        },
+        {
+          "effective_GBs": 3000,
+          "conditional_direct_ms": 63.72784756701661,
+          "optimistic_quantized_over_direct": 2.8056630420263398
+        }
+      ]
+    }
+  ]
+}

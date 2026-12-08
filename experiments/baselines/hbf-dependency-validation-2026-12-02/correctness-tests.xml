@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Darwin-c++"
+	tests="8"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="NKQ7975969"
+	time="123"
+	timestamp="2026-12-02T11:45:38"
+	>
+	<testcase name="anns_closed_loop" classname="anns_closed_loop" time="13.0969" status="run">
+		<properties/>
+		<system-out>Evidence: /Users/kexin.chu/Github/paper-manager/Ongoing-Idea/hbf-dependency-validation-2026-12-02/build/validation/20261202T164538Z-ad264e07
+{
+  "status": "PASS",
+  "scope": "CPU_FUNCTIONAL_AND_CAUSAL_ONLY",
+  "performance_ready": false,
+  "checks": [
+    {
+      "case": "default",
+      "events": 71,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "case": "one_slot",
+      "events": 71,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "case": "slow_media",
+      "events": 71,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "case": "slow_consumer",
+      "events": 71,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "case": "late_producer",
+      "events": 71,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "mutation": "early_consume",
+      "rejected": true,
+      "error": "FAIL backend cannot make progress: consume before HBM visibility"
+    },
+    {
+      "mutation": "corrupt_payload",
+      "rejected": true,
+...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="resource_contract" classname="resource_contract" time="0.870339" status="run">
+		<properties/>
+		<system-out>{"test":"online_hbm","cold_ps":30000,"parents":3,"status":"PASS"}
+{"test":"same_bank_order","status":"PASS"}
+{"test":"core_contention","shared_ps":2150201,"separate_ps":1127868,"status":"PASS"}
+{"test":"finite_core_and_cache","extra_ps":129000,"status":"PASS"}
+</system-out>
+	</testcase>
+	<testcase name="protocol_diff" classname="protocol_diff" time="2.45807" status="run">
+		<properties/>
+		<system-out>Evidence: /Users/kexin.chu/Github/paper-manager/Ongoing-Idea/hbf-dependency-validation-2026-12-02/build/protocol-validation/20261202T164539Z-88aed100
+{"status": "PASS", "cases": [{"seed": 0, "commands_and_control_steps": 806, "matched": true}, {"seed": 1, "commands_and_control_steps": 761, "matched": true}, {"seed": 2, "commands_and_control_steps": 783, "matched": true}, {"seed": 3, "commands_and_control_steps": 772, "matched": true}, {"seed": 4, "commands_and_control_steps": 758, "matched": true}, {"seed": 5, "commands_and_control_steps": 807, "matched": true}, {"seed": 6, "commands_and_control_steps": 799, "matched": true}, {"seed": 7, "commands_and_control_steps": 790, "matched": true}, {"seed": 8, "commands_and_control_steps": 760, "matched": true}, {"seed": 9, "commands_and_control_steps": 793, "matched": true}, {"seed": 10, "commands_and_control_steps": 772, "matched": true}, {"seed": 11, "commands_and_control_steps": 782, "matched": true}, {"seed": 12, "commands_and_control_steps": 784, "matched": true...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="anns_concurrent" classname="anns_concurrent" time="12.9195" status="run">
+		<properties/>
+		<system-out>Evidence: /Users/kexin.chu/Github/paper-manager/Ongoing-Idea/hbf-dependency-validation-2026-12-02/build/concurrent-validation/20261202T164541Z-458df4f8
+{
+  "status": "PASS",
+  "scope": "CPU_FUNCTIONAL_AND_CAUSAL_ONLY",
+  "performance_ready": false,
+  "checks": [
+    {
+      "case": "default",
+      "events": 2159,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "case": "one_slot",
+      "events": 2159,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "case": "slow_media",
+      "events": 2159,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "case": "slow_consumer",
+      "events": 2159,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "case": "late_producer",
+      "events": 2159,
+      "queries": 2,
+      "bytes_checked": 99584
+    },
+    {
+      "mutation": "early_consume",
+      "rejected": true,
+      "error": "FAIL backend cannot make progress: consume before HBM visibility"
+    },
+    {
+      "mutation": "corrupt_payload",
+   ...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="mechanism_diff" classname="mechanism_diff" time="8.55476" status="run">
+		<properties/>
+		<system-out>{'cache_reference_phases': 524, 'directed_runs': 8, 'corrupt_traces_rejected': 5, 'binary_sha256': '80da2e8927ab94f6c0556a44af8bb93b1400c93271cdaa71b35032d33cebf822', 'independent_scope': 'quiescent two-slot FIFO and opt-in LRU, event causality, bank exclusion/overlap, core FIFO serialization, sense sensitivity', 'not_proven': ['OCP full compliance', 'physical sense timing', 'paper throughput reproduction', 'ANNS design benefit'], 'performance_ready': False}
+</system-out>
+	</testcase>
+	<testcase name="cache_lease_contract" classname="cache_lease_contract" time="0.26924" status="run">
+		<properties/>
+		<system-out>PASS: 8 ownership phases, 43 corrupted observations rejected; no device timing claim
+</system-out>
+	</testcase>
+	<testcase name="cache_egress_contract" classname="cache_egress_contract" time="0.3805" status="run">
+		<properties/>
+		<system-out>PASS: four complete-driver egress cases, 28 corrupt traces rejected; timing is declared model only
+</system-out>
+	</testcase>
+	<testcase name="link_capacity_boundary_contract" classname="link_capacity_boundary_contract" time="106.779" status="run">
+		<properties/>
+		<system-out>PASS: 12 cases / 12288 commands; four predicted capacity boundaries; 12 negatives
+</system-out>
+	</testcase>
+</testsuite>

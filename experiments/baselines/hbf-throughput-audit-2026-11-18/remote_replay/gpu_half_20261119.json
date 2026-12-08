@@ -1,0 +1,1568 @@
+{
+  "scope": "Actual remoteGPU1 RTX A6000 GDDR6 primitive service measurements; full batch duration shared by all tasks, not divided latency; no HBF E2E.",
+  "max_active_queries": 32,
+  "per_query_PQ_LUT_bytes": 8192,
+  "fixture": "256-query global LUT allocation2MiB and preloadedarrivalraw are benchmarkfixtures, not free deploymentmemory; full1M PQ8 codes resident. max32score uses deterministic random IDs across1M real codes; exactmax32 reads32 actualarrival slots including zero padding, always computes32 distances.",
+  "services": {
+    "prep": {
+      "count_domain": "32 candidates/vectors per task (prep=PQ8 full2048entry LUT)",
+      "batch_size": {
+        "1": {
+          "event_mean_us": 6.16675004340625,
+          "event_p50_us": 6.144000053,
+          "event_p95_us": 7.168000221,
+          "host_mean_us": 11.816609374999999,
+          "vectors_per_task_mean": 32.0,
+          "rounds": 128
+        },
+        "2": {
+          "event_mean_us": 7.993000328414062,
+          "event_p50_us": 8.192000389,
+          "event_p95_us": 8.212800121199999,
+          "host_mean_us": 14.7205390625,
+          "vectors_per_task_mean": 32.0,
+          "rounds": 128
+        },
+        "4": {
+          "event_mean_us": 8.310000367375,
+          "event_p50_us": 8.192000389,
+          "event_p95_us": 9.216000557,
+          "host_mean_us": 15.075812500000001,
+          "vectors_per_task_mean": 32.0,
+          "rounds": 128
+        },
+        "8": {
+          "event_mean_us": 10.29399994009375,
+          "event_p50_us": 10.239999771,
+          "event_p95_us": 11.263999939,
+          "host_mean_us": 17.107531249999997,
+          "vectors_per_task_mean": 32.0,
+          "rounds": 128
+        },
+        "16": {
+          "event_mean_us": 13.519000277273438,
+          "event_p50_us": 13.312000275,
+          "event_p95_us": 14.336000443,
+          "host_mean_us": 20.2060859375,
+          "vectors_per_task_mean": 32.0,
+          "rounds": 128
+        },
+        "32": {
+          "event_mean_us": 19.99949948459375,
+          "event_p50_us": 19.968000412,
+          "event_p95_us": 20.479999542,
+          "host_mean_us": 26.890945312499998,
+          "vectors_per_task_mean": 32.0,
+          "rounds": 128
+        }
+      },
+      "duration_us_by_batch": {
+        "1": 3.083375021703125,
+        "2": 3.996500164207031,
+        "4": 4.1550001836875,
+        "8": 5.146999970046875,
+        "16": 6.759500138636719,
+        "32": 9.999749742296874
+      },
+      "p95_us_by_batch": {
+        "1": 7.168000221,
+        "2": 8.212800121199999,
+        "4": 9.216000557,
+        "8": 11.263999939,
+        "16": 14.336000443,
+        "32": 20.479999542
+      }
+    },
+    "score": {
+      "count_domain": "32 candidates/vectors per task (prep=PQ8 full2048entry LUT)",
+      "batch_size": {
+        "1": {
+          "event_mean_us": 6.486500039460937,
+          "event_p50_us": 6.144000053,
+          "event_p95_us": 7.168000221,
+          "host_mean_us": 12.001140625,
+          "vectors_per_task_mean": 32.0,
+          "rounds": 128
+        },
+        "2": {
+          "event_mean_us": 8.015500314390625,
+          "event_p50_us": 8.192000389,
+          "event_p95_us": 8.212800121199999,
+          "host_mean_us": 14.720328125,
+          "vectors_per_task_mean": 32.0,
+          "rounds": 128
+        },
+        "4": {
+          "event_mean_us": 8.07275032984375,
+          "event_p50_us": 8.192000389,
+          "event_p95_us": 9.184000015,
+          "host_mean_us": 14.74046875,
+          "vectors_per_task_mean": 32.0,
+          "rounds": 128
+        },
+        "8": {
+          "event_mean_us": 8.208750344703125,
+          "event_p50_us": 8.192000389,
+          "event_p95_us": 9.216000557,
+          "host_mean_us": 14.934375,
+          "vectors_per_task_mean": 32.0,
+          "rounds": 128
+        },
+        "16": {
+          "event_mean_us": 8.10575035203125,
+          "event_p50_us": 8.192000389,
+          "event_p95_us": 9.216000557,
+          "host_mean_us": 14.871445312499999,
+          "vectors_per_task_mean": 32.0,
+          "rounds": 128
+        },
+        "32": {
+          "event_mean_us": 7.96825031921875,
+          "event_p50_us": 8.192000389,
+          "event_p95_us": 8.192000389,
+          "host_mean_us": 14.772640624999998,
+          "vectors_per_task_mean": 32.0,
+          "rounds": 128
+        }
+      },
+      "duration_us_by_batch": {
+        "1": 3.2432500197304686,
+        "2": 4.0077501571953125,
+        "4": 4.036375164921875,
+        "8": 4.1043751723515625,
+        "16": 4.052875176015625,
+        "32": 3.984125159609375
+      },
+      "p95_us_by_batch": {
+        "1": 7.168000221,
+        "2": 8.212800121199999,
+        "4": 9.184000015,
+        "8": 9.216000557,
+        "16": 9.216000557,
+        "32": 8.192000389
+      }
+    },
+    "exact": {
+      "duration_us_by_batch": {
+        "1": 4.950064597580644,
+        "2": 5.792903227233871,
+        "4": 6.490580747346773,
+        "8": 6.4823226814758055,
+        "16": 6.279096845766128,
+        "32": 6.3091613632258055
+      },
+      "p95_us_by_batch": {
+        "1": 11.263999939,
+        "2": 13.312000275,
+        "4": 14.336000443,
+        "8": 14.155199957099994,
+        "16": 13.312000275,
+        "32": 13.312000275
+      },
+      "count_domain": "fixed32 gather+stagingwrite+exact128D vectors perquery",
+      "includes_staging_copy": true
+    }
+  },
+  "diagnostics": {
+    "actual_frontiers": {
+      "microbatch": {
+        "warm": {
+          "prep": {
+            "1": {
+              "event_mean_us": 6.455000046414062,
+              "event_p50_us": 6.144000053,
+              "event_p95_us": 7.168000221,
+              "host_mean_us": 12.4791875,
+              "vectors_per_task_mean": 16.28125,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 6.903250127828125,
+              "event_p50_us": 7.168000221,
+              "event_p95_us": 7.294400167699999,
+              "host_mean_us": 13.14540625,
+              "vectors_per_task_mean": 17.0703125,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 8.669250383937499,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.8342890625,
+              "vectors_per_task_mean": 16.7421875,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 10.607749849484374,
+              "event_p50_us": 10.239999771,
+              "event_p95_us": 11.263999939,
+              "host_mean_us": 18.167703125000003,
+              "vectors_per_task_mean": 16.6826171875,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 13.765750296796874,
+              "event_p50_us": 13.312000275,
+              "event_p95_us": 14.336000443,
+              "host_mean_us": 21.403210937500003,
+              "vectors_per_task_mean": 16.5302734375,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 20.04799956057031,
+              "event_p50_us": 20.479999542,
+              "event_p95_us": 20.479999542,
+              "host_mean_us": 27.53040625,
+              "vectors_per_task_mean": 16.7255859375,
+              "rounds": 128
+            }
+          },
+          "score": {
+            "1": {
+              "event_mean_us": 7.28475014103125,
+              "event_p50_us": 7.168000221,
+              "event_p95_us": 8.192000389,
+              "host_mean_us": 13.1587421875,
+              "vectors_per_task_mean": 16.28125,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 7.167000151953125,
+              "event_p50_us": 7.168000221,
+              "event_p95_us": 8.159999847,
+              "host_mean_us": 13.390210937500001,
+              "vectors_per_task_mean": 17.0703125,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 8.828500330453124,
+              "event_p50_us": 9.184000015,
+              "event_p95_us": 9.2687995433,
+              "host_mean_us": 15.889414062499998,
+              "vectors_per_task_mean": 16.7421875,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 9.145250365140626,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.239999771,
+              "host_mean_us": 16.592140625,
+              "vectors_per_task_mean": 16.6826171875,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 9.171000383796876,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.239999771,
+              "host_mean_us": 16.746085937500002,
+              "vectors_per_task_mean": 16.5302734375,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 8.695000421226561,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.984226562500002,
+              "vectors_per_task_mean": 16.7255859375,
+              "rounds": 128
+            }
+          },
+          "exact": {
+            "1": {
+              "event_mean_us": 6.984500109960937,
+              "event_p50_us": 7.168000221,
+              "event_p95_us": 8.13759980185,
+              "host_mean_us": 12.8429140625,
+              "vectors_per_task_mean": 16.28125,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 7.165000151656249,
+              "event_p50_us": 7.168000221,
+              "event_p95_us": 8.192000389,
+              "host_mean_us": 13.327132812499999,
+              "vectors_per_task_mean": 17.0703125,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 8.755250357085938,
+              "event_p50_us": 8.6880002025,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.7970546875,
+              "vectors_per_task_mean": 16.7421875,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 9.12875035403125,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.239999771,
+              "host_mean_us": 16.5749140625,
+              "vectors_per_task_mean": 16.6826171875,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 9.22425043584375,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.239999771,
+              "host_mean_us": 16.783953124999996,
+              "vectors_per_task_mean": 16.5302734375,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 8.725750356867188,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.239999771,
+              "host_mean_us": 16.098968749999997,
+              "vectors_per_task_mean": 16.7255859375,
+              "rounds": 128
+            }
+          }
+        },
+        "cold": {
+          "prep": {
+            "1": {
+              "event_mean_us": 7.08200015109375,
+              "event_p50_us": 7.168000221,
+              "event_p95_us": 8.0,
+              "host_mean_us": 13.341789062499998,
+              "vectors_per_task_mean": 16.28125,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 7.564750213007812,
+              "event_p50_us": 7.168000221,
+              "event_p95_us": 8.192000389,
+              "host_mean_us": 14.141218749999998,
+              "vectors_per_task_mean": 17.0703125,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 9.333000421546874,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.239999771,
+              "host_mean_us": 16.9101484375,
+              "vectors_per_task_mean": 16.7421875,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 11.582750000140624,
+              "event_p50_us": 11.263999939,
+              "event_p95_us": 12.288000107,
+              "host_mean_us": 19.5329921875,
+              "vectors_per_task_mean": 16.6826171875,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 15.9430002198125,
+              "event_p50_us": 16.384000778,
+              "event_p95_us": 16.384000778,
+              "host_mean_us": 23.853695312499998,
+              "vectors_per_task_mean": 16.5302734375,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 22.104999825374996,
+              "event_p50_us": 22.399999619,
+              "event_p95_us": 23.401600074399997,
+              "host_mean_us": 28.0424140625,
+              "vectors_per_task_mean": 16.7255859375,
+              "rounds": 128
+            }
+          },
+          "score": {
+            "1": {
+              "event_mean_us": 7.336750190539062,
+              "event_p50_us": 7.168000221,
+              "event_p95_us": 8.192000389,
+              "host_mean_us": 13.60225,
+              "vectors_per_task_mean": 16.28125,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 7.657750230140625,
+              "event_p50_us": 7.168000221,
+              "event_p95_us": 8.192000389,
+              "host_mean_us": 14.196429687499998,
+              "vectors_per_task_mean": 17.0703125,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 8.984500333671875,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.144000053,
+              "host_mean_us": 16.50825,
+              "vectors_per_task_mean": 16.7421875,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 9.328000351781249,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.239999771,
+              "host_mean_us": 17.0972734375,
+              "vectors_per_task_mean": 16.6826171875,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 9.209000401203125,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.239999771,
+              "host_mean_us": 17.10915625,
+              "vectors_per_task_mean": 16.5302734375,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 6.4832500775624995,
+              "event_p50_us": 6.144000053,
+              "event_p95_us": 7.168000221,
+              "host_mean_us": 12.465187499999999,
+              "vectors_per_task_mean": 16.7255859375,
+              "rounds": 128
+            }
+          },
+          "exact": {
+            "1": {
+              "event_mean_us": 7.270250182398437,
+              "event_p50_us": 7.168000221,
+              "event_p95_us": 8.192000389,
+              "host_mean_us": 13.53121875,
+              "vectors_per_task_mean": 16.28125,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 7.919250242320313,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 14.451046875,
+              "vectors_per_task_mean": 17.0703125,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 8.886750422421876,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 16.4805234375,
+              "vectors_per_task_mean": 16.7421875,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 9.25675033778125,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.239999771,
+              "host_mean_us": 17.211867187499998,
+              "vectors_per_task_mean": 16.6826171875,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 9.27825040371875,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.239999771,
+              "host_mean_us": 17.1029609375,
+              "vectors_per_task_mean": 16.5302734375,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 6.979750126390625,
+              "event_p50_us": 7.168000221,
+              "event_p95_us": 8.192000389,
+              "host_mean_us": 12.8567109375,
+              "vectors_per_task_mean": 16.7255859375,
+              "rounds": 128
+            }
+          }
+        }
+      },
+      "streams": {
+        "warm": {
+          "prep": {
+            "1": {
+              "event_mean_us": 10.86124987903125,
+              "event_p50_us": 10.43200016,
+              "event_p95_us": 12.158399534049998,
+              "host_mean_us": 16.633000000000003,
+              "vectors_per_task_mean": 16.28125,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 19.74499976617969,
+              "event_p50_us": 19.455999374,
+              "event_p95_us": 21.481599330949997,
+              "host_mean_us": 25.808335937500004,
+              "vectors_per_task_mean": 17.0703125,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 43.29050040239063,
+              "event_p50_us": 43.00799942,
+              "event_p95_us": 46.080001831,
+              "host_mean_us": 50.3756640625,
+              "vectors_per_task_mean": 16.7421875,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 85.83224987978127,
+              "event_p50_us": 85.055999756,
+              "event_p95_us": 89.087997437,
+              "host_mean_us": 93.18851562500001,
+              "vectors_per_task_mean": 16.6826171875,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 165.45325064647653,
+              "event_p50_us": 164.863998413,
+              "event_p95_us": 169.6255981444,
+              "host_mean_us": 172.9407890625,
+              "vectors_per_task_mean": 16.5302734375,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 300.96874880778904,
+              "event_p50_us": 319.487976074,
+              "event_p95_us": 326.656005859,
+              "host_mean_us": 308.3912578125,
+              "vectors_per_task_mean": 16.7255859375,
+              "rounds": 128
+            }
+          },
+          "score": {
+            "1": {
+              "event_mean_us": 10.739999867968752,
+              "event_p50_us": 10.319999695,
+              "event_p95_us": 11.263999939,
+              "host_mean_us": 16.5453203125,
+              "vectors_per_task_mean": 16.28125,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 19.382249951234375,
+              "event_p50_us": 19.455999374,
+              "event_p95_us": 20.5216002466,
+              "host_mean_us": 25.516,
+              "vectors_per_task_mean": 17.0703125,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 43.17625036834376,
+              "event_p50_us": 43.00799942,
+              "event_p95_us": 45.055999756,
+              "host_mean_us": 50.210796875,
+              "vectors_per_task_mean": 16.7421875,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 85.67225009196875,
+              "event_p50_us": 84.991996765,
+              "event_p95_us": 89.75520133959999,
+              "host_mean_us": 93.10038281249999,
+              "vectors_per_task_mean": 16.6826171875,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 164.98624980439064,
+              "event_p50_us": 164.863998413,
+              "event_p95_us": 167.936004639,
+              "host_mean_us": 172.6767734375,
+              "vectors_per_task_mean": 16.5302734375,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 303.8880008459375,
+              "event_p50_us": 321.536010742,
+              "event_p95_us": 328.3456039431,
+              "host_mean_us": 311.2127890625,
+              "vectors_per_task_mean": 16.7255859375,
+              "rounds": 128
+            }
+          },
+          "exact": {
+            "1": {
+              "event_mean_us": 10.451249882554688,
+              "event_p50_us": 10.239999771,
+              "event_p95_us": 11.263999939,
+              "host_mean_us": 16.334984374999998,
+              "vectors_per_task_mean": 16.28125,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 19.181250020742183,
+              "event_p50_us": 19.455999374,
+              "event_p95_us": 20.479999542,
+              "host_mean_us": 25.29378125,
+              "vectors_per_task_mean": 17.0703125,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 42.80175033213281,
+              "event_p50_us": 42.911998749,
+              "event_p95_us": 45.055999756,
+              "host_mean_us": 49.8464453125,
+              "vectors_per_task_mean": 16.7421875,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 85.12024974814064,
+              "event_p50_us": 84.991996765,
+              "event_p95_us": 88.064002991,
+              "host_mean_us": 92.534734375,
+              "vectors_per_task_mean": 16.6826171875,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 165.0885002611953,
+              "event_p50_us": 164.863998413,
+              "event_p95_us": 168.960006714,
+              "host_mean_us": 172.62948437499998,
+              "vectors_per_task_mean": 16.5302734375,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 300.83124935614063,
+              "event_p50_us": 319.487976074,
+              "event_p95_us": 326.29761047339997,
+              "host_mean_us": 308.14075,
+              "vectors_per_task_mean": 16.7255859375,
+              "rounds": 128
+            }
+          }
+        },
+        "cold": {
+          "prep": {
+            "1": {
+              "event_mean_us": 10.835249863578126,
+              "event_p50_us": 11.104000092,
+              "event_p95_us": 11.263999939,
+              "host_mean_us": 17.087515625,
+              "vectors_per_task_mean": 16.28125,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 20.935999676460938,
+              "event_p50_us": 20.479999542,
+              "event_p95_us": 23.552000046,
+              "host_mean_us": 27.534,
+              "vectors_per_task_mean": 17.0703125,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 44.63850033275,
+              "event_p50_us": 44.959999084,
+              "event_p95_us": 47.104000092,
+              "host_mean_us": 52.260492187500006,
+              "vectors_per_task_mean": 16.7421875,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 85.85399967423437,
+              "event_p50_us": 86.01599884,
+              "event_p95_us": 89.087997437,
+              "host_mean_us": 93.671046875,
+              "vectors_per_task_mean": 16.6826171875,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 165.1752507685078,
+              "event_p50_us": 164.863998413,
+              "event_p95_us": 168.960006714,
+              "host_mean_us": 173.109640625,
+              "vectors_per_task_mean": 16.5302734375,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 181.1157517433047,
+              "event_p50_us": 171.008010864,
+              "event_p95_us": 226.9696022034,
+              "host_mean_us": 186.89139062499999,
+              "vectors_per_task_mean": 16.7255859375,
+              "rounds": 128
+            }
+          },
+          "score": {
+            "1": {
+              "event_mean_us": 10.975999876835939,
+              "event_p50_us": 11.263999939,
+              "event_p95_us": 11.860800075699995,
+              "host_mean_us": 17.2783203125,
+              "vectors_per_task_mean": 16.28125,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 20.715749800085938,
+              "event_p50_us": 20.479999542,
+              "event_p95_us": 23.552000046,
+              "host_mean_us": 27.252000000000002,
+              "vectors_per_task_mean": 17.0703125,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 44.547000616695314,
+              "event_p50_us": 44.04800033550001,
+              "event_p95_us": 46.080001831,
+              "host_mean_us": 52.118851562500005,
+              "vectors_per_task_mean": 16.7421875,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 86.50499975683593,
+              "event_p50_us": 86.01599884,
+              "event_p95_us": 90.111999512,
+              "host_mean_us": 94.32646875,
+              "vectors_per_task_mean": 16.6826171875,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 165.6800006626953,
+              "event_p50_us": 164.863998413,
+              "event_p95_us": 169.6255981444,
+              "host_mean_us": 173.463046875,
+              "vectors_per_task_mean": 16.5302734375,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 182.81350100039845,
+              "event_p50_us": 173.055999756,
+              "event_p95_us": 228.65920562749997,
+              "host_mean_us": 188.51049999999998,
+              "vectors_per_task_mean": 16.7255859375,
+              "rounds": 128
+            }
+          },
+          "exact": {
+            "1": {
+              "event_mean_us": 10.846499867734376,
+              "event_p50_us": 11.1679997445,
+              "event_p95_us": 12.223999977,
+              "host_mean_us": 17.100609375,
+              "vectors_per_task_mean": 16.28125,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 20.441249668414066,
+              "event_p50_us": 20.479999542,
+              "event_p95_us": 23.249599933649993,
+              "host_mean_us": 27.1703046875,
+              "vectors_per_task_mean": 17.0703125,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 44.37850058067188,
+              "event_p50_us": 44.032001495,
+              "event_p95_us": 46.080001831,
+              "host_mean_us": 51.967195312499996,
+              "vectors_per_task_mean": 16.7421875,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 86.77649986753126,
+              "event_p50_us": 87.040000916,
+              "event_p95_us": 89.087997437,
+              "host_mean_us": 94.5708359375,
+              "vectors_per_task_mean": 16.6826171875,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 165.19150102128123,
+              "event_p50_us": 164.863998413,
+              "event_p95_us": 168.960006714,
+              "host_mean_us": 173.0485859375,
+              "vectors_per_task_mean": 16.5302734375,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 181.30600142470314,
+              "event_p50_us": 172.031997681,
+              "event_p95_us": 224.92159805275,
+              "host_mean_us": 186.96965625,
+              "vectors_per_task_mean": 16.7255859375,
+              "rounds": 128
+            }
+          }
+        }
+      }
+    },
+    "max32": {
+      "microbatch": {
+        "warm": {
+          "prep": {
+            "1": {
+              "event_mean_us": 6.16675004340625,
+              "event_p50_us": 6.144000053,
+              "event_p95_us": 7.168000221,
+              "host_mean_us": 11.816609374999999,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 7.993000328414062,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 8.212800121199999,
+              "host_mean_us": 14.7205390625,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 8.310000367375,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.075812500000001,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 10.29399994009375,
+              "event_p50_us": 10.239999771,
+              "event_p95_us": 11.263999939,
+              "host_mean_us": 17.107531249999997,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 13.519000277273438,
+              "event_p50_us": 13.312000275,
+              "event_p95_us": 14.336000443,
+              "host_mean_us": 20.2060859375,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 19.99949948459375,
+              "event_p50_us": 19.968000412,
+              "event_p95_us": 20.479999542,
+              "host_mean_us": 26.890945312499998,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            }
+          },
+          "score": {
+            "1": {
+              "event_mean_us": 6.486500039460937,
+              "event_p50_us": 6.144000053,
+              "event_p95_us": 7.168000221,
+              "host_mean_us": 12.001140625,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 8.015500314390625,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 8.212800121199999,
+              "host_mean_us": 14.720328125,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 8.07275032984375,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.184000015,
+              "host_mean_us": 14.74046875,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 8.208750344703125,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 14.934375,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 8.10575035203125,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 14.871445312499999,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 7.96825031921875,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 8.192000389,
+              "host_mean_us": 14.772640624999998,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            }
+          },
+          "exact": {
+            "1": {
+              "event_mean_us": 7.434250175789062,
+              "event_p50_us": 7.168000221,
+              "event_p95_us": 8.192000389,
+              "host_mean_us": 12.93321875,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 8.069500349328125,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 8.836800145899993,
+              "host_mean_us": 14.784515625000001,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 8.126500360546876,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 14.8886328125,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 8.478750400179688,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.237257812500001,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 8.343000382101565,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.0974453125,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 8.519750423671876,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.222085937500001,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            }
+          }
+        },
+        "cold": {
+          "prep": {
+            "1": {
+              "event_mean_us": 7.629500262273437,
+              "event_p50_us": 7.168000221,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 14.0885703125,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 8.271000370289062,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.2183125,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 9.087500467906251,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.239999771,
+              "host_mean_us": 16.103875,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 11.414999954453126,
+              "event_p50_us": 11.263999939,
+              "event_p95_us": 12.288000107,
+              "host_mean_us": 18.5147109375,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 15.815500021140625,
+              "event_p50_us": 15.359999657,
+              "event_p95_us": 16.384000778,
+              "host_mean_us": 22.8551953125,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 24.384250134515618,
+              "event_p50_us": 24.576000214,
+              "event_p95_us": 24.576000214,
+              "host_mean_us": 31.623171874999997,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            }
+          },
+          "score": {
+            "1": {
+              "event_mean_us": 7.489250235085938,
+              "event_p50_us": 7.168000221,
+              "event_p95_us": 9.19360017795,
+              "host_mean_us": 13.9558203125,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 8.25725038340625,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.269851562500001,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 8.215500362125,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.166140624999999,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 8.320000372742188,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.290093749999999,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 8.45600038759375,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.4300546875,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 8.247500352453125,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.287148437499999,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            }
+          },
+          "exact": {
+            "1": {
+              "event_mean_us": 8.092000324171874,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 14.624296874999999,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 8.519750408773437,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.491640625,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 8.455750420625,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.4233046875,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 8.725750409031251,
+              "event_p50_us": 8.192000389,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.8204375,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 8.895250447078126,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 9.216000557,
+              "host_mean_us": 15.82540625,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 9.158750481929687,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.208000183,
+              "host_mean_us": 16.101726562499998,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            }
+          }
+        }
+      },
+      "streams": {
+        "warm": {
+          "prep": {
+            "1": {
+              "event_mean_us": 9.968750052125001,
+              "event_p50_us": 10.160000323999999,
+              "event_p95_us": 11.166399908049998,
+              "host_mean_us": 15.424359375,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 22.150749802593747,
+              "event_p50_us": 21.9839992525,
+              "event_p95_us": 23.552000046,
+              "host_mean_us": 28.7634375,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 39.40799888961719,
+              "event_p50_us": 38.911998749,
+              "event_p95_us": 41.98400116,
+              "host_mean_us": 46.226585937500005,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 75.44900262378906,
+              "event_p50_us": 74.752006531,
+              "event_p95_us": 79.51359596289998,
+              "host_mean_us": 82.238203125,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 143.1679997443672,
+              "event_p50_us": 142.335998535,
+              "event_p95_us": 147.456008911,
+              "host_mean_us": 149.89371875,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 278.3107514382813,
+              "event_p50_us": 277.503997803,
+              "event_p95_us": 283.6687988283,
+              "host_mean_us": 285.0301953124999,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            }
+          },
+          "score": {
+            "1": {
+              "event_mean_us": 9.538500197242188,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.239999771,
+              "host_mean_us": 15.0615390625,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 21.761249720992186,
+              "event_p50_us": 21.50399971,
+              "event_p95_us": 22.527999878,
+              "host_mean_us": 28.420562499999996,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 38.8562495409375,
+              "event_p50_us": 38.911998749,
+              "event_p95_us": 40.959999084,
+              "host_mean_us": 45.57878906250001,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 74.79800283928125,
+              "event_p50_us": 74.752006531,
+              "event_p95_us": 77.823997498,
+              "host_mean_us": 81.47898437500001,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 141.6797485351172,
+              "event_p50_us": 141.31199646,
+              "event_p95_us": 144.384002686,
+              "host_mean_us": 148.4231796875,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 276.9290041925078,
+              "event_p50_us": 276.479980469,
+              "event_p95_us": 281.600006104,
+              "host_mean_us": 283.6193515625,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            }
+          },
+          "exact": {
+            "1": {
+              "event_mean_us": 9.430250324320312,
+              "event_p50_us": 9.216000557,
+              "event_p95_us": 10.239999771,
+              "host_mean_us": 14.984601562500002,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 21.487499669109376,
+              "event_p50_us": 21.50399971,
+              "event_p95_us": 22.527999878,
+              "host_mean_us": 28.207093750000002,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 38.53524976963281,
+              "event_p50_us": 37.888000488,
+              "event_p95_us": 40.94879856075,
+              "host_mean_us": 45.2798359375,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 74.79200249927344,
+              "event_p50_us": 74.256000519,
+              "event_p95_us": 77.823997498,
+              "host_mean_us": 81.49549999999999,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 141.5224987267969,
+              "event_p50_us": 141.31199646,
+              "event_p95_us": 144.384002686,
+              "host_mean_us": 148.23584375000002,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 274.84725356111716,
+              "event_p50_us": 274.432006836,
+              "event_p95_us": 279.552001953,
+              "host_mean_us": 281.4538671875,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            }
+          }
+        },
+        "cold": {
+          "prep": {
+            "1": {
+              "event_mean_us": 11.783000007374998,
+              "event_p50_us": 12.223999977,
+              "event_p95_us": 13.312000275,
+              "host_mean_us": 18.2714921875,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 22.360249877007817,
+              "event_p50_us": 22.527999878,
+              "event_p95_us": 23.552000046,
+              "host_mean_us": 29.234125,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 39.68749871842187,
+              "event_p50_us": 38.911998749,
+              "event_p95_us": 41.98400116,
+              "host_mean_us": 46.70554687500001,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 74.83325344349218,
+              "event_p50_us": 74.752006531,
+              "event_p95_us": 77.44480094925,
+              "host_mean_us": 81.73946093750001,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 143.0959995984922,
+              "event_p50_us": 143.3120040895,
+              "event_p95_us": 146.431991577,
+              "host_mean_us": 150.068390625,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 279.3835027219453,
+              "event_p50_us": 278.528015137,
+              "event_p95_us": 283.648010254,
+              "host_mean_us": 286.3466484375,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            }
+          },
+          "score": {
+            "1": {
+              "event_mean_us": 11.529999993812499,
+              "event_p50_us": 11.263999939,
+              "event_p95_us": 13.312000275,
+              "host_mean_us": 17.95121875,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 22.007499814023436,
+              "event_p50_us": 21.50399971,
+              "event_p95_us": 23.552000046,
+              "host_mean_us": 28.9563046875,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 39.145748764242185,
+              "event_p50_us": 38.911998749,
+              "event_p95_us": 40.94879856075,
+              "host_mean_us": 46.09134374999999,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 74.42525351067188,
+              "event_p50_us": 74.2560043335,
+              "event_p95_us": 76.800003052,
+              "host_mean_us": 81.45864062499999,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 142.88049900525783,
+              "event_p50_us": 142.335998535,
+              "event_p95_us": 146.0735961914,
+              "host_mean_us": 149.8197578125,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 278.43124842659375,
+              "event_p50_us": 277.503997803,
+              "event_p95_us": 283.648010254,
+              "host_mean_us": 285.35803124999995,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            }
+          },
+          "exact": {
+            "1": {
+              "event_mean_us": 11.962000042312498,
+              "event_p50_us": 12.288000107,
+              "event_p95_us": 13.3008000853,
+              "host_mean_us": 18.4712578125,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "2": {
+              "event_mean_us": 22.103749796742186,
+              "event_p50_us": 21.50399971,
+              "event_p95_us": 23.552000046,
+              "host_mean_us": 29.005226562500003,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "4": {
+              "event_mean_us": 39.3354988395625,
+              "event_p50_us": 38.911998749,
+              "event_p95_us": 40.959999084,
+              "host_mean_us": 46.2818046875,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "8": {
+              "event_mean_us": 74.69650357985157,
+              "event_p50_us": 74.752006531,
+              "event_p95_us": 76.800003052,
+              "host_mean_us": 81.70396875,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "16": {
+              "event_mean_us": 142.72024941444533,
+              "event_p50_us": 142.335998535,
+              "event_p95_us": 145.408004761,
+              "host_mean_us": 149.73706249999998,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            },
+            "32": {
+              "event_mean_us": 277.93600034729684,
+              "event_p50_us": 277.503997803,
+              "event_p95_us": 282.62399292,
+              "host_mean_us": 284.8801796875,
+              "vectors_per_task_mean": 32.0,
+              "rounds": 128
+            }
+          }
+        }
+      }
+    }
+  },
+  "source_hashes": {
+    "shared_gpu_benchmark.cu": "1c5093525f238b33bf146ea35330289e0644a27ca6b50bd74ef93b807874835c",
+    "shared_gpu_max32_benchmark.cu": "1c05b599adb5a519196520fa4357faade496104ac2cfe6fe4759f9abb5f40644"
+  },
+  "scheduler_contract": "One shared nonpreemptiveGPU; when idle choose oldest ready task kind, collect up toB currentlyready tasks of that kind with no deliberate batching delay, complete all after full measured batch duration; queuedtasks wait; others IO progress. For unmeasured batch sizes conservatively round up to next measured size. GPUwork may not overlap anotherGPUbatch in this primary model. Record formation size and wait separately. Maxactive32 globally.",
+  "persistent": {
+    "prep_us": 5.482124997328125,
+    "score_us": 1.6684842820474484,
+    "exact_cost_by_count": {
+      "0": 0.0,
+      "1": 1.6720952380952383,
+      "2": 1.7332698412698415,
+      "3": 1.7222698412698414,
+      "4": 1.7112698412698413,
+      "5": 1.7293015873015873,
+      "6": 1.7473333333333334,
+      "7": 1.7653650793650795,
+      "8": 1.7833968253968255,
+      "9": 2.14918253968254,
+      "10": 2.5149682539682545,
+      "11": 2.880753968253969,
+      "12": 3.2465396825396833,
+      "13": 3.2642777777777785,
+      "14": 3.2820158730158733,
+      "15": 3.2997539682539685,
+      "16": 3.3174920634920637,
+      "17": 3.5074880952380956,
+      "18": 3.6974841269841274,
+      "19": 3.887480158730159,
+      "20": 4.07747619047619,
+      "21": 4.2674722222222226,
+      "22": 4.457468253968254,
+      "23": 4.647464285714285,
+      "24": 4.837460317460318,
+      "25": 5.026412698412699,
+      "26": 5.215365079365079,
+      "27": 5.40431746031746,
+      "28": 5.593269841269841,
+      "29": 5.782222222222222,
+      "30": 5.971174603174603,
+      "31": 6.160126984126984,
+      "32": 6.349079365079365
+    },
+    "exact_sample_points": {
+      "0": 0.0,
+      "1": 1.6720952380952383,
+      "2": 1.7332698412698415,
+      "4": 1.7112698412698413,
+      "8": 1.7833968253968255,
+      "12": 3.2465396825396833,
+      "16": 3.3174920634920637,
+      "24": 4.837460317460318,
+      "32": 6.349079365079365
+    },
+    "exact_measurement_stats": {
+      "1": {
+        "stage_mean_us": 1.562127058252263,
+        "stage_p95_us": 2.048000097,
+        "span_us_perwave": 1.6720952380952383,
+        "launch_event_us_amortized": 1.7328055562480158,
+        "charged_us": 1.6720952380952383
+      },
+      "2": {
+        "stage_mean_us": 1.620508013388765,
+        "stage_p95_us": 2.048000097,
+        "span_us_perwave": 1.7332698412698415,
+        "launch_event_us_amortized": 1.7941150774083583,
+        "charged_us": 1.7332698412698415
+      },
+      "4": {
+        "stage_mean_us": 1.605142933372954,
+        "stage_p95_us": 2.048000097,
+        "span_us_perwave": 1.7112698412698413,
+        "launch_event_us_amortized": 1.7727212376066779,
+        "charged_us": 1.7112698412698413
+      },
+      "8": {
+        "stage_mean_us": 1.678063571708085,
+        "stage_p95_us": 2.048000097,
+        "span_us_perwave": 1.7833968253968255,
+        "launch_event_us_amortized": 1.845216259123884,
+        "charged_us": 1.7833968253968255
+      },
+      "12": {
+        "stage_mean_us": 3.1410794080758935,
+        "stage_p95_us": 4.096000195,
+        "span_us_perwave": 3.2465396825396833,
+        "launch_event_us_amortized": 3.3087301594867933,
+        "charged_us": 3.2465396825396833
+      },
+      "16": {
+        "stage_mean_us": 3.2112063995244924,
+        "stage_p95_us": 4.096000195,
+        "span_us_perwave": 3.3174920634920637,
+        "launch_event_us_amortized": 3.381312502754929,
+        "charged_us": 3.3174920634920637
+      },
+      "24": {
+        "stage_mean_us": 4.733460616096478,
+        "stage_p95_us": 5.120000362,
+        "span_us_perwave": 4.837460317460318,
+        "launch_event_us_amortized": 4.901196409785218,
+        "charged_us": 4.837460317460318
+      },
+      "32": {
+        "stage_mean_us": 6.243746109096105,
+        "stage_p95_us": 7.168000221,
+        "span_us_perwave": 6.349079365079365,
+        "launch_event_us_amortized": 6.411876986897197,
+        "charged_us": 6.349079365079365
+      }
+    },
+    "scope": "Conditional single shared persistent FIFO execution lane. Exact includes compactcache gather+16KiBmax staging write+128Ddistance, device span with loop bookkeeping. No stage-dispatch cost; integration not implemented online. Prep and score retained actually measured native values. Intermediate count curves interpolate between measured1/2/4/8/12/16/24/32, zero count skipped.",
+    "parity_max_abs_error": 0.0,
+    "warmup_queries_excluded": 4
+  },
+  "persistent_exact_cost_by_count": {
+    "0": 0.0,
+    "1": 1.6720952380952383,
+    "2": 1.7332698412698415,
+    "3": 1.7222698412698414,
+    "4": 1.7112698412698413,
+    "5": 1.7293015873015873,
+    "6": 1.7473333333333334,
+    "7": 1.7653650793650795,
+    "8": 1.7833968253968255,
+    "9": 2.14918253968254,
+    "10": 2.5149682539682545,
+    "11": 2.880753968253969,
+    "12": 3.2465396825396833,
+    "13": 3.2642777777777785,
+    "14": 3.2820158730158733,
+    "15": 3.2997539682539685,
+    "16": 3.3174920634920637,
+    "17": 3.5074880952380956,
+    "18": 3.6974841269841274,
+    "19": 3.887480158730159,
+    "20": 4.07747619047619,
+    "21": 4.2674722222222226,
+    "22": 4.457468253968254,
+    "23": 4.647464285714285,
+    "24": 4.837460317460318,
+    "25": 5.026412698412699,
+    "26": 5.215365079365079,
+    "27": 5.40431746031746,
+    "28": 5.593269841269841,
+    "29": 5.782222222222222,
+    "30": 5.971174603174603,
+    "31": 6.160126984126984,
+    "32": 6.349079365079365
+  },
+  "source_retention": {
+    "common_reserved_bytes": 4194304,
+    "max_active_queries": 32,
+    "max_pages_per_wave": 32,
+    "page_bytes": 4096,
+    "max_referenced_page_allocations": 1024,
+    "requires": "retain physical allocation versions until owningqueries fusedexactcompletion; logicalLRUeviction removes cache lookup eligibility but defers free; no copy into thispool. A reread samephysicalpage creates a newallocation version if oldevicted version remains referenced. Allpolicies pay reservation.",
+    "additional_per_query_stage_bytes": 16384
+  },
+  "status": "FROZEN_SHARED_GPU_DISPATCH_FUSED_AND_PERSISTENT_FUSED",
+  "case_costs": {
+    "primary": "dispatch_microbatch_max32: prep/score measured complete dispatchbatch services; exact measured complete fusedgather+copy+exact dispatchbatch. No second exact/copy charge.",
+    "sensitivity": "persistent_serial_lane1: persistent.prep_us, persistent.score_us, persistent.exact_cost_by_count, one shared FIFO lane; not eachquery independent and not an observed online deployment."
+  },
+  "component_profile_hashes": {
+    "shared_gpu_service_profile.json": "be8e5754794fe49c37654c4faadecd48b554111218a1b4b2cba1d7889aab3b67",
+    "staging_gpu_service_profile.json": "9b007ad506645e9d0e1ffa41a13be7b54ad2c62841ad4eace44cecfbd4e1982f",
+    "gpu_candidate_no_gate_profile.json": "82e4968a3485656e089071e8c6b3628f2f3011a91ae043cd34ffadffcdb5b19a",
+    "persistent_fused_benchmark.cu": "a4d95a8ed3e6ab94f4b4a4cf709fd9ade43f14f31e7241bb59dddc38beef5d93",
+    "persistent_fused_times.csv": "48efb8667ef40bbeab8dc6d0971dd532c8b63c7eaf885d530ef1606f48e69b1d"
+  }
+}

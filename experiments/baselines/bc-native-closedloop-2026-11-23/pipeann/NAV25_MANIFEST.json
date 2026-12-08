@@ -1,0 +1,67 @@
+{
+  "native_commit": "9fc73d09a1d6536ed4b6a58654c29225293b092d",
+  "sample_count": 250050,
+  "sample_probability": 0.25,
+  "seed": "native random_device seed not exposed; sample IDs/data frozen. Old nav1/nav10 seeds also unavailable. Not a same-seed causal ablation.",
+  "samples": [
+    {
+      "path": "sample_data.bin",
+      "bytes": 128025608,
+      "sha256": "2c2e4784e5be6ff53464a4f84734a1ba0910289e44b664a8ef259b85a25f1924"
+    },
+    {
+      "path": "sample_ids.bin",
+      "bytes": 1000208,
+      "sha256": "0502984192ade9277f6cb7bbbe41cdf4b06ec816f48943ea8dc68ddd8358af17"
+    }
+  ],
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "taskset",
+    "-c",
+    "16-23",
+    "/home/kec23008/bc-native-closedloop-20261123/pipeann/instrumented/build-static/tests/build_memory_index",
+    "float",
+    "/home/kec23008/bc-native-closedloop-20261123/pipeann/nav25/sample_data.bin",
+    "/home/kec23008/bc-native-closedloop-20261123/pipeann/nav25/sample_ids.bin",
+    "/home/kec23008/bc-native-closedloop-20261123/pipeann/nav25/sift1m_r64pq32_mem.index",
+    "32",
+    "64",
+    "1.2",
+    "8",
+    "l2",
+    "",
+    "0",
+    "1500",
+    "rabitq8"
+  ],
+  "files": [
+    {
+      "path": "sift1m_r64pq32_mem.index",
+      "bytes": 73162752,
+      "sha256": "1dc46410cd57117b1c591181ef4bdf953781f7be33138676bf0656702abc70bf"
+    },
+    {
+      "path": "sift1m_r64pq32_mem.index.tags",
+      "bytes": 1000208,
+      "sha256": "0502984192ade9277f6cb7bbbe41cdf4b06ec816f48943ea8dc68ddd8358af17"
+    },
+    {
+      "path": "sift1m_r64pq32_mem.index_rabitq_metadata.bin",
+      "bytes": 32,
+      "sha256": "17879328887c0eb2435b09ffa13db05f60d572065824b80a050aed431d2a5bc5"
+    },
+    {
+      "path": "sift1m_r64pq32_mem.index_rabitq_pivots.bin",
+      "bytes": 520,
+      "sha256": "d7c9aeb89492781c960eec19302ac4253ce3beda38b3a9e35b0d5c768b205d8c"
+    },
+    {
+      "path": "sift1m_r64pq32_mem.index_rabitq_rotator.bin",
+      "bytes": 136,
+      "sha256": "481564836c6fb81376482bb8e433dc7c798017f95b35e3a698f9c110a3d75c76"
+    }
+  ],
+  "scope": "Additional compatible resident-navigation allocation; public SIFT base only; no query training or test selection."
+}

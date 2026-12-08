@@ -1,0 +1,154 @@
+{
+  "chosen": {
+    "config": "cache50",
+    "groups": 2
+  },
+  "summary": {
+    "monolithic": {
+      "wall_ms": 45.649247583333334,
+      "gpu_live_bytes": 13366530560,
+      "score_bytes": 4756814888,
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "std_ms": 0.34193376987642127,
+      "stages_ms": {
+        "input_transfer": 0.21985600143671036,
+        "coarse_route": 0.819815993309021,
+        "group_pack_prepare": 1.5600693225860596,
+        "gemm": 32.253165086110435,
+        "local_top10": 10.087680021921793,
+        "global_merge": 0.6557093411684036,
+        "result_transfer": 0.035048000048846006
+      },
+      "effective_TF": 10.420357705384669
+    },
+    "serial": {
+      "wall_ms": 46.6974735,
+      "gpu_live_bytes": 13369573376,
+      "score_bytes": 4759657944,
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "std_ms": 0.4111423122670223,
+      "stages_ms": {
+        "input_transfer": 0.22040800005197525,
+        "coarse_route": 0.8407679994901022,
+        "group_pack_prepare": 2.051208039124807,
+        "gemm_selection_span": 42.89758904774984,
+        "global_merge": 0.6333519915739695,
+        "result_transfer": 0.036586666479706764
+      },
+      "effective_TF": 10.186450211273206,
+      "gemm_sum_ms": 32.923018206881046,
+      "select_sum_ms": 9.95797332127889,
+      "event_overlap_ms": 0
+    },
+    "overlap": {
+      "wall_ms": 47.37732508333333,
+      "gpu_live_bytes": 13369573376,
+      "score_bytes": 4759657944,
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "std_ms": 0.4064792805403844,
+      "stages_ms": {
+        "input_transfer": 0.24765333409110704,
+        "coarse_route": 0.8484959999720255,
+        "group_pack_prepare": 2.0603359937667847,
+        "gemm_selection_span": 43.4838612874349,
+        "global_merge": 0.6652613282203674,
+        "result_transfer": 0.05164266688128313
+      },
+      "effective_TF": 10.040277452627608,
+      "gemm_sum_ms": 32.93651985283941,
+      "select_sum_ms": 27.124688784281414,
+      "event_overlap_ms": 16.599722544352215
+    },
+    "priority_monolithic": {
+      "wall_ms": 45.793687,
+      "gpu_live_bytes": 13366530560,
+      "score_bytes": 4756814888,
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "std_ms": 0.4508703466297155,
+      "stages_ms": {
+        "input_transfer": 0.2519013335307439,
+        "coarse_route": 0.8481653283039728,
+        "group_pack_prepare": 1.6074933409690857,
+        "gemm": 32.26028060913086,
+        "local_top10": 10.103978792826334,
+        "global_merge": 0.6614400098721186,
+        "result_transfer": 0.04170666650558511
+      },
+      "effective_TF": 10.387490502784805
+    },
+    "priority_serial": {
+      "wall_ms": 47.005649166666664,
+      "gpu_live_bytes": 10991291392,
+      "score_bytes": 2381175896,
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "std_ms": 0.510522315043549,
+      "stages_ms": {
+        "input_transfer": 0.22011199841896692,
+        "coarse_route": 0.8315493315458298,
+        "group_pack_prepare": 2.319215993086497,
+        "gemm_selection_span": 42.92137304941813,
+        "global_merge": 0.633770669500033,
+        "result_transfer": 0.05947466753423214
+      },
+      "effective_TF": 10.119666406762919,
+      "gemm_sum_ms": 32.90203044222047,
+      "select_sum_ms": 9.998706420262655,
+      "event_overlap_ms": 0
+    },
+    "overlap_high": {
+      "wall_ms": 47.15970166666667,
+      "gpu_live_bytes": 10991291392,
+      "score_bytes": 2381175896,
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "std_ms": 0.31941317763968174,
+      "stages_ms": {
+        "input_transfer": 0.2488239978750547,
+        "coarse_route": 0.8422159949938456,
+        "group_pack_prepare": 2.313416004180908,
+        "gemm_selection_span": 43.03874651590983,
+        "global_merge": 0.6404213408629099,
+        "result_transfer": 0.055589333176612854
+      },
+      "effective_TF": 10.086609371751397,
+      "gemm_sum_ms": 40.415359480927386,
+      "select_sum_ms": 10.413225968678793,
+      "event_overlap_ms": 7.818665981292725
+    }
+  },
+  "paired": {
+    "monolithic": {
+      "saved_ms": -1.7280775000000002,
+      "approx95_t_interval": [
+        -2.073776866504275,
+        -1.3823781334957252
+      ]
+    },
+    "serial": {
+      "saved_ms": -0.679851583333333,
+      "approx95_t_interval": [
+        -0.9843737532336726,
+        -0.3753294134329933
+      ]
+    },
+    "priority_monolithic": {
+      "saved_ms": -1.366014666666669,
+      "approx95_t_interval": [
+        -1.7386901507059767,
+        -0.9933391826273613
+      ]
+    },
+    "priority_serial": {
+      "saved_ms": -0.15405250000000179,
+      "approx95_t_interval": [
+        -0.4816806314027595,
+        0.17357563140275598
+      ]
+    }
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "scope": "Frozen uniform64 descriptive paired prefix analysis; stress excluded; three timing repetitions reduced to perquery median. Not measured E2E or actual overlap.",
+  "queries": 64,
+  "input_bindings": {
+    "manifest_sha256": "3e23745508090c364f3852081120fea51738619e088c5fde8b5425c985bb1020",
+    "producer_summary_sha256": "6a3fc35f7b0f39590b9cbab1844b519a1e3f56ac478e327ccfc062679a2e7c7f",
+    "raw_hbf_perquery_audit_sha256": "82a6ca04c521959f50a5c18ef525ca1be3ff3582e6bcf1802afbffa39264fd2c",
+    "actual_result_sha256": {
+      "6": "bf4ca098ad986f9da6f3c540a5ff68a5e1730efee550e27fbbfebcd989984218",
+      "8": "4bfc95ecaf32a12f786c2d6d6084a15cb930102bc25337cf929871ce25cb8df2"
+    }
+  },
+  "definitions": {
+    "P": "Measured ordinary candidate-ready producer perquery median, ms converted to us",
+    "H": "Same actual candidate set cold full4096 HBF model service, tR2.72",
+    "L": "Same actual candidate set bank/channel resource lower bound; FIFO H is NOT substituted",
+    "serial": "P+H conditional no-overlap prefix composition",
+    "ideal": "max(P,L) optimistic fixed-producer resource lower bound, ignoring candidate release/dependency restrictions",
+    "paired_8_minus_6": "Positive means8B larger/slower for this prefix metric",
+    "wall": "Host wall time includes ordinary dispatch and synchronization to GPU-selected-position-ready",
+    "cuda_interval": "CUDA event interval includes host preparation/dispatch gaps; not pure kernel sum",
+    "excluded": "Unmeasured coarse routing, external frontend, actual raw fetch/transport implementation, raw GPU scoring/top10, queueing and startup",
+    "statistics": "Normal95 CI for paired query mean; p95/p99 are empirical quantiles of only64 query medians, not population-tail guarantees"
+  },
+  "results": {
+    "wall": {
+      "configs": {
+        "6": {
+          "P": {
+            "mean_us": 714.3839529817342,
+            "sample_p95_us": 2265.2477055089535,
+            "sample_p99_us": 3868.620449211448
+          },
+          "H": {
+            "mean_us": 238.49300000000068,
+            "sample_p95_us": 360.08586666667196,
+            "sample_p99_us": 434.6190933333318
+          },
+          "L": {
+            "mean_us": 238.17000000000002,
+            "sample_p95_us": 359.1759999999998,
+            "sample_p99_us": 433.3776
+          },
+          "serial": {
+            "mean_us": 952.8769529817349,
+            "sample_p95_us": 2645.9431721756214,
+            "sample_p99_us": 4224.178742544782
+          },
+          "ideal": {
+            "mean_us": 714.3839529817342,
+            "sample_p95_us": 2265.2477055089535,
+            "sample_p99_us": 3868.620449211448
+          }
+        },
+        "8": {
+          "P": {
+            "mean_us": 787.4091361372848,
+            "sample_p95_us": 2386.7918702308075,
+            "sample_p99_us": 3615.70528766606
+          },
+          "H": {
+            "mean_us": 151.00433333333328,
+            "sample_p95_us": 208.38666666666657,
+            "sample_p99_us": 233.98186666666655
+          },
+          "L": {
+            "mean_us": 150.79000000000002,
+            "sample_p95_us": 208.21599999999998,
+            "sample_p99_us": 233.81119999999996
+          },
+          "serial": {
+            "mean_us": 938.4134694706181,
+            "sample_p95_us": 2598.8505368974743,
+            "sample_p99_us": 3817.128754332726
+          },
+          "ideal": {
+            "mean_us": 787.4091361372848,
+            "sample_p95_us": 2386.7918702308075,
+            "sample_p99_us": 3615.70528766606
+          }
+        }
+      },
+      "paired_8_minus_6": {
+        "P": {
+          "mean_us": 73.02518315555062,
+          "paired_normal95_ci_us": [
+            58.23441092448086,
+            87.81595538662037
+          ],
+          "sample_p95_us": 110.4456925531849
+        },
+        "H": {
+          "mean_us": -87.4886666666674,
+          "paired_normal95_ci_us": [
+            -96.66921881920297,
+            -78.30811451413183
+          ],
+          "sample_p95_us": -41.167999999999985
+        },
+        "serial": {
+          "mean_us": -14.463483511116745,
+          "paired_normal95_ci_us": [
+            -33.96848140565266,
+            5.04151438341917
+          ],
+          "sample_p95_us": 45.52695487774164
+        },
+        "ideal": {
+          "mean_us": 73.02518315555062,
+          "paired_normal95_ci_us": [
+            58.23441092448086,
+            87.81595538662037
+          ],
+          "sample_p95_us": 110.4456925531849
+        }
+      },
+      "optimistic8_saving_vs6_serial": {
+        "mean_us": 165.46781684445003,
+        "paired_normal95_ci_us": [
+          140.66160177202897,
+          190.27403191687108
+        ],
+        "sample_p95_us": 271.9699089067144
+      }
+    },
+    "cuda_interval": {
+      "configs": {
+        "6": {
+          "P": {
+            "mean_us": 707.1624973323196,
+            "sample_p95_us": 2258.163225650786,
+            "sample_p99_us": 3861.1433219909663
+          },
+          "H": {
+            "mean_us": 238.49300000000068,
+            "sample_p95_us": 360.08586666667196,
+            "sample_p99_us": 434.6190933333318
+          },
+          "L": {
+            "mean_us": 238.17000000000002,
+            "sample_p95_us": 359.1759999999998,
+            "sample_p99_us": 433.3776
+          },
+          "serial": {
+            "mean_us": 945.6554973323204,
+            "sample_p95_us": 2638.858692317454,
+            "sample_p99_us": 4216.7016153243
+          },
+          "ideal": {
+            "mean_us": 707.1624973323196,
+            "sample_p95_us": 2258.163225650786,
+            "sample_p99_us": 3861.1433219909663
+          }
+        },
+        "8": {
+          "P": {
+            "mean_us": 780.3574991412461,
+            "sample_p95_us": 2379.4656157493578,
+            "sample_p99_us": 3608.9718675613403
+          },
+          "H": {
+            "mean_us": 151.00433333333328,
+            "sample_p95_us": 208.38666666666657,
+            "sample_p99_us": 233.98186666666655
+          },
+          "L": {
+            "mean_us": 150.79000000000002,
+            "sample_p95_us": 208.21599999999998,
+            "sample_p99_us": 233.81119999999996
+          },
+          "serial": {
+            "mean_us": 931.3618324745794,
+            "sample_p95_us": 2591.5242824160246,
+            "sample_p99_us": 3810.3953342280065
+          },
+          "ideal": {
+            "mean_us": 780.3574991412461,
+            "sample_p95_us": 2379.4656157493578,
+            "sample_p99_us": 3608.9718675613403
+          }
+        }
+      },
+      "paired_8_minus_6": {
+        "P": {
+          "mean_us": 73.19500180892646,
+          "paired_normal95_ci_us": [
+            58.42793551510465,
+            87.96206810274828
+          ],
+          "sample_p95_us": 110.39515137672421
+        },
+        "H": {
+          "mean_us": -87.4886666666674,
+          "paired_normal95_ci_us": [
+            -96.66921881920297,
+            -78.30811451413183
+          ],
+          "sample_p95_us": -41.167999999999985
+        },
+        "serial": {
+          "mean_us": -14.293664857740904,
+          "paired_normal95_ci_us": [
+            -33.77914156775753,
+            5.19181185227572
+          ],
+          "sample_p95_us": 45.361591173887255
+        },
+        "ideal": {
+          "mean_us": 73.19500180892646,
+          "paired_normal95_ci_us": [
+            58.42793551510465,
+            87.96206810274828
+          ],
+          "sample_p95_us": 110.39515137672421
+        }
+      },
+      "optimistic8_saving_vs6_serial": {
+        "mean_us": 165.29799819107419,
+        "paired_normal95_ci_us": [
+          140.50922747367875,
+          190.08676890846962
+        ],
+        "sample_p95_us": 272.0266594901768
+      }
+    }
+  },
+  "source_sha256": "c64ce3af1f5dc1fedb103bc6bec280fb0ee0198b482cf3854399918f21e90db0"
+}

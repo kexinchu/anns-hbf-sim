@@ -1,0 +1,59 @@
+{
+  "scope": "same test queries; measured GPU producer plus modeled cold HBF service; serial two-phase estimate excludes refinement and is NOT measured end-to-end",
+  "rows": [
+    {
+      "op": "p256_r1024",
+      "batch": 1,
+      "native_gpu_producer_us": 866.8292119140624,
+      "model_geometry_us": 21.91483333333333,
+      "model_learned_us": 21.61335416666666,
+      "model_saved_us": 0.3014791666666703,
+      "conditional_serial_phase_savings_pct": 0.0339219337984705
+    },
+    {
+      "op": "p256_r1024",
+      "batch": 32,
+      "native_gpu_producer_us": 5443.87409375,
+      "model_geometry_us": 330.4463333333358,
+      "model_learned_us": 327.19700000000205,
+      "model_saved_us": 3.249333333333766,
+      "conditional_serial_phase_savings_pct": 0.05627213408686839
+    },
+    {
+      "op": "p256_r1024",
+      "batch": 128,
+      "native_gpu_producer_us": 21486.87875,
+      "model_geometry_us": 1150.397333333266,
+      "model_learned_us": 1122.9613333332663,
+      "model_saved_us": 27.435999999999694,
+      "conditional_serial_phase_savings_pct": 0.12119832747986627
+    },
+    {
+      "op": "p128_r2048",
+      "batch": 1,
+      "native_gpu_producer_us": 1196.744126953125,
+      "model_geometry_us": 32.73916666666666,
+      "model_learned_us": 32.08353124999999,
+      "model_saved_us": 0.6556354166666694,
+      "conditional_serial_phase_savings_pct": 0.05332609398346323
+    },
+    {
+      "op": "p128_r2048",
+      "batch": 32,
+      "native_gpu_producer_us": 3522.43665625,
+      "model_geometry_us": 577.4466666666597,
+      "model_learned_us": 558.3809999999927,
+      "model_saved_us": 19.06566666666697,
+      "conditional_serial_phase_savings_pct": 0.46502949389066134
+    },
+    {
+      "op": "p128_r2048",
+      "batch": 128,
+      "native_gpu_producer_us": 13353.2215,
+      "model_geometry_us": 2007.1813333331759,
+      "model_learned_us": 1971.6653333331815,
+      "model_saved_us": 35.51599999999439,
+      "conditional_serial_phase_savings_pct": 0.23121789438309603
+    }
+  ]
+}

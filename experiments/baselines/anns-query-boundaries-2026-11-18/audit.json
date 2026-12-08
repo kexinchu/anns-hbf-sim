@@ -1,0 +1,141 @@
+{
+  "checks": {
+    "io_rows": 1152,
+    "io_outputs_match_offline_labels": true,
+    "physical_pages_match_accounting": true,
+    "repeats_identical": true,
+    "all_batch_active_scores_bit_exact": true,
+    "adc_faiss": [
+      {
+        "qid": 0,
+        "nprobe": 8,
+        "max_abs_score_difference": 0.03125,
+        "top1024_overlap": 1.0
+      },
+      {
+        "qid": 0,
+        "nprobe": 64,
+        "max_abs_score_difference": 0.03125,
+        "top1024_overlap": 1.0
+      },
+      {
+        "qid": 31,
+        "nprobe": 8,
+        "max_abs_score_difference": 0.0234375,
+        "top1024_overlap": 1.0
+      },
+      {
+        "qid": 31,
+        "nprobe": 64,
+        "max_abs_score_difference": 0.03125,
+        "top1024_overlap": 1.0
+      },
+      {
+        "qid": 127,
+        "nprobe": 8,
+        "max_abs_score_difference": 0.015625,
+        "top1024_overlap": 1.0
+      },
+      {
+        "qid": 127,
+        "nprobe": 64,
+        "max_abs_score_difference": 0.015625,
+        "top1024_overlap": 1.0
+      },
+      {
+        "qid": 128,
+        "nprobe": 8,
+        "max_abs_score_difference": 0.01953125,
+        "top1024_overlap": 1.0
+      },
+      {
+        "qid": 128,
+        "nprobe": 64,
+        "max_abs_score_difference": 0.015625,
+        "top1024_overlap": 1.0
+      },
+      {
+        "qid": 191,
+        "nprobe": 8,
+        "max_abs_score_difference": 0.0234375,
+        "top1024_overlap": 1.0
+      },
+      {
+        "qid": 191,
+        "nprobe": 64,
+        "max_abs_score_difference": 0.0234375,
+        "top1024_overlap": 1.0
+      },
+      {
+        "qid": 255,
+        "nprobe": 8,
+        "max_abs_score_difference": 0.0234375,
+        "top1024_overlap": 1.0
+      },
+      {
+        "qid": 255,
+        "nprobe": 64,
+        "max_abs_score_difference": 0.0234375,
+        "top1024_overlap": 1.0
+      }
+    ]
+  },
+  "paired_feedback_vs_no_feedback": {
+    "native_io_ms": {
+      "percent_change": 6.142563840952597,
+      "ci95": [
+        2.538204136159781,
+        9.455786499514712
+      ]
+    },
+    "read_plus_page_copy_ms": {
+      "percent_change": 6.407405133445443,
+      "ci95": [
+        2.8669431504307408,
+        9.696368912952662
+      ]
+    },
+    "pages": {
+      "percent_change": -6.459182413239473,
+      "ci95": [
+        -10.167837843641408,
+        -3.200568597946511
+      ]
+    },
+    "recall_difference_pp": {
+      "mean": -0.39062499999999983,
+      "ci95": [
+        -0.9374999999999994,
+        0.0781249999999998
+      ]
+    }
+  },
+  "host": {
+    "system": "Linux",
+    "node": "kexin-server",
+    "release": "6.8.0-147-generic",
+    "version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+    "machine": "x86_64",
+    "processor": "x86_64"
+  },
+  "numpy": "2.5.3",
+  "faiss": "1.15.0",
+  "source_hashes": {
+    "batching.py": "ff56acf353de2d03d0bef4b0954a4a91e267ce823ddbdc4ce4390de5ea30c5b5",
+    "audit.py": "198cafa4178934bf01398aa37368a04266f06c2910fd0c618c062f1215a4250d",
+    "feedback.py": "81fd0b1d51d802253fed34fec157243067c70e019c2ed639af1b04115887eef7",
+    "io_replay.py": "fe7c1ced7edd12c091e4cdbec329bb1c751ebfa880f1a2b4db6ec175f0fddb8e",
+    "prepare.py": "59d49f1ed6626ff0c4b25186c1fee23faf6ec29b62b9e4111d673718bafbb945",
+    "kernels.cpp": "3c5254ebd362a374997af623ae040b3eebca65571f06098214153633e5dad080",
+    "kernels.so": "eaf558ec808f8dac0115c172b979bee77af1261b6c36edaf676b6dc90fdfaf52"
+  },
+  "protocol_limits": [
+    "SIFT1M only",
+    "IVFPQ rather than full Recast/RaBitQ/QBAT implementations",
+    "ridge policy is a probe, not strongest learned selector",
+    "I/O replay excludes ADC/model and exact-feedback CPU time",
+    "batch operator is full-vector refinement after PQ selection, not progressive bit-level pruning",
+    "related-query sets are deliberately constructed from actual query vectors, not an observed arrival trace",
+    "BLAS baseline includes per-call norms; indexed sparse winner is sufficient but all alternative implementations are not optimal"
+  ]
+}

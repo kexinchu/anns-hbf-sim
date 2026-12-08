@@ -1,0 +1,69 @@
+{
+  "scope": "Existing independent1024test, family variants frozen from validation; no deployment reselection; CPU candidate trace matches oracle",
+  "candidate_sha256": "e3537da6511b9e90b89dfef8ef250ea2ae22472343170e722a2c24dea1b4710b",
+  "means": {
+    "SET": {
+      "uncoalesced_pages": 759.21875,
+      "service_us": 20.846270833333328,
+      "p50_completion_us": 20.846270833333328,
+      "p99_completion_us": 20.846270833333328,
+      "lb_us": 20.6496875,
+      "pages": 759.21875,
+      "bytes": 3109760.0,
+      "max_bank": 7.591796875,
+      "imbalance": 2.557620618976386,
+      "senses": 759.21875
+    },
+    "recursive_geometry_trainedbank": {
+      "uncoalesced_pages": 780.5400390625,
+      "service_us": 20.91917708333333,
+      "p50_completion_us": 20.91917708333333,
+      "p99_completion_us": 20.91917708333333,
+      "lb_us": 20.71609375,
+      "pages": 780.5400390625,
+      "bytes": 3197092.0,
+      "max_bank": 7.6162109375,
+      "imbalance": 2.490974925979754,
+      "senses": 780.5400390625
+    },
+    "query_metric_trainedbank": {
+      "uncoalesced_pages": 763.5166015625,
+      "service_us": 20.60639583333333,
+      "p50_completion_us": 20.60639583333333,
+      "p99_completion_us": 20.60639583333333,
+      "lb_us": 20.4053125,
+      "pages": 763.5166015625,
+      "bytes": 3127364.0,
+      "max_bank": 7.501953125,
+      "imbalance": 2.509844760673867,
+      "senses": 763.5166015625
+    }
+  },
+  "comparisons": {
+    "recursive_geometry_trainedbank_minus_SET": {
+      "saving_us": 0.07290624999999998,
+      "paired_bootstrap95_us": [
+        -0.1393635416666666,
+        0.2732236979166665
+      ]
+    },
+    "SET_minus_query_metric_trainedbank": {
+      "saving_us": 0.23987499999999987,
+      "paired_bootstrap95_us": [
+        0.04307890624999995,
+        0.4384695312499998
+      ]
+    }
+  },
+  "conservative_SET_reference_recovery": {
+    "B": 20.846270833333328,
+    "C": 20.60639583333333,
+    "W": 8.444281,
+    "L": 4.938667,
+    "interval": [
+      0.015079266652175212,
+      0.0193416543009313
+    ],
+    "limits": "Uses recorded rounded oracle endpoints; strongest observed test competitor is a comparison reference, not a test-reselected deployment policy."
+  }
+}

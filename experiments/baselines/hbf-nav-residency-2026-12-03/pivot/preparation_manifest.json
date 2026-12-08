@@ -1,0 +1,222 @@
+{
+  "host": "cloudsys02.engr.uconn.edu",
+  "kind": "CPU preparation only; no GPU queries or timings",
+  "base": "/home/kec23008/ANNS-Data/LAION10M/base.10M.fbin",
+  "base_bytes": 20489175048,
+  "base_mtime_ns": 1773172814921217090,
+  "builder": "/home/kec23008/bc-native-closedloop-20261123/aisaq/build/apps/build_memory_index",
+  "builder_sha256": "763b7260cfecbacccbb847bd58e8f5e654834acdbd2ef28f7900e925401ab6f0",
+  "builder_source_revision": "32881764fad3d2a56b337f17d26cbdd2dca4b554",
+  "builder_note": "AiSAQ checkout standard DiskANN MEMORY Vamana path, full precision, no disk/PQ build",
+  "sampler": "unmodified GustANN gen_small_file.cpp, std::mt19937(114514), shuffle without replacement, then sort ids",
+  "sampler_sha256": "3680ca63ea782eeeb7c5b93768422f2fc115490fa152564983efb9b1c7b90cb8",
+  "source_hashes": {
+    "/home/kec23008/hbf-diskann-2026-11-23/gustann/scripts/gen_pivot_graph.sh": "c684d8f6e33e9b9d03df23857cfc450b4f6b04705901035d30779cd8ffc0011a",
+    "/home/kec23008/hbf-diskann-2026-11-23/gustann/bin/gen_small_file.cpp": "f5261d848751ee0b9ff08c4ebd27f199e6a56997ab97e90d9d21be53ad36c622",
+    "/home/kec23008/bc-native-closedloop-20261123/aisaq/source/apps/build_memory_index.cpp": "9b91283ed0f4c9af3e2d64541c3c14ab2038a84b8242e640c35d680085941c1c",
+    "/home/kec23008/bc-native-closedloop-20261123/aisaq/source/src/in_mem_graph_store.cpp": "9e3c8eb1c6b06eb26e68c060369784812106151746520520303bf73fb0b5f5a2",
+    "/home/kec23008/hbf-architecture-minimal-2026-11-24/b/revisions/formal-affinity-v4/src/nav_graph.cu": "0a5a419ead6f42ae493a879ce7bc50e61a533ef472f284f5883fe8e4e7aae570",
+    "/home/kec23008/hbf-architecture-minimal-2026-11-24/b/revisions/formal-affinity-v4/src/nav_graph.hpp": "5574d0094d5c5f9f9a3dfd948654fe0261d7b038312c43e8174b044c62bfeb36",
+    "/home/kec23008/hbf-architecture-minimal-2026-11-24/b/revisions/formal-affinity-v4/src/impl/nav.cuh": "e44cb5682b74de11d21be74884262b736b0908a6d2087465e8f9938ade57bd16",
+    "/home/kec23008/hbf-architecture-minimal-2026-11-24/b/revisions/formal-affinity-v4/src/hyd_task_runner.cu": "62221ed0e3e8804a2d7e937022e162054aa181bd4686f94b232b480cb8a7716b"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "OMP_NUM_THREADS": "8",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "split": {
+    "training": [
+      0,
+      4096
+    ],
+    "calibration": [
+      4096,
+      4608
+    ],
+    "test": [
+      4608,
+      8704
+    ]
+  },
+  "query_use": "none: pivot construction uses only base vectors",
+  "outputs": [
+    {
+      "samples": 10000,
+      "dim": 512,
+      "metric": "raw_squared_l2",
+      "max_degree": 32,
+      "start": 5483,
+      "frozen_points": 0,
+      "mean_degree": 24.1189,
+      "reachable_from_start": {
+        "32": 9997,
+        "28": 9996
+      },
+      "gpu_static_bytes": 21760000,
+      "gpu_vectors_bytes": 20480000,
+      "gpu_graph_bytes": 1280000,
+      "host_retained_payload_bytes": 21800000,
+      "query_additional_global_allocations": "none in inspected entry kernel; reuses existing request/neighbor buffers",
+      "entry_kernel_semantics": {
+        "retained_candidates": 4,
+        "examined_edges_per_node": 28,
+        "output_entries": 1,
+        "passed_init_ef_is_unused": true,
+        "query_dim512_uses_global_memory": true,
+        "entry_only": true,
+        "continuous_navigation": false
+      },
+      "files": {
+        "data.bin": {
+          "bytes": 20480008,
+          "sha256": "6371ab00a932d0523aac4cc9588ac82bf0d023bff4e25b8d83ac66841c0ffcf9"
+        },
+        "map.txt": {
+          "bytes": 78861,
+          "sha256": "ad3789e31211121945981c483eeb630d0720439172cf0c3bb6ff1e02eb4b61d4"
+        },
+        "nav_index": {
+          "bytes": 1004780,
+          "sha256": "bd1692d6eef416cb15f4360a9c030317891cc8109abf54a120acc8aff0d8c860"
+        },
+        "nav_index.data": {
+          "bytes": 20480008,
+          "sha256": "6371ab00a932d0523aac4cc9588ac82bf0d023bff4e25b8d83ac66841c0ffcf9"
+        },
+        "nav_index.tags": {
+          "bytes": 40008,
+          "sha256": "194a8134dbef621e1a0fd048430c70ba16ccbe7c33e9b0ad8e64140872080e5c"
+        }
+      },
+      "preparation_seconds": 29.65008552838117,
+      "status": "CPU construction and file audit passed; native GPU integration untested"
+    },
+    {
+      "samples": 100000,
+      "dim": 512,
+      "metric": "raw_squared_l2",
+      "max_degree": 32,
+      "start": 14238,
+      "frozen_points": 0,
+      "mean_degree": 23.8926,
+      "reachable_from_start": {
+        "32": 99889,
+        "28": 99859
+      },
+      "gpu_static_bytes": 217600000,
+      "gpu_vectors_bytes": 204800000,
+      "gpu_graph_bytes": 12800000,
+      "host_retained_payload_bytes": 218000000,
+      "query_additional_global_allocations": "none in inspected entry kernel; reuses existing request/neighbor buffers",
+      "entry_kernel_semantics": {
+        "retained_candidates": 4,
+        "examined_edges_per_node": 28,
+        "output_entries": 1,
+        "passed_init_ef_is_unused": true,
+        "query_dim512_uses_global_memory": true,
+        "entry_only": true,
+        "continuous_navigation": false
+      },
+      "files": {
+        "data.bin": {
+          "bytes": 204800008,
+          "sha256": "6b42674061c0013f4e18dd70102305c65d88d87930aa71486d669da4c728257d"
+        },
+        "map.txt": {
+          "bytes": 788849,
+          "sha256": "2ec7a406a289599759b240ba0bb47de5e89f63aadabb59e18c00281f29cca869"
+        },
+        "nav_index": {
+          "bytes": 9957064,
+          "sha256": "441584d4738141b9670034d3e89fe64e4c88fc8eb900eed1938bb57fb6b8433a"
+        },
+        "nav_index.data": {
+          "bytes": 204800008,
+          "sha256": "6b42674061c0013f4e18dd70102305c65d88d87930aa71486d669da4c728257d"
+        },
+        "nav_index.tags": {
+          "bytes": 400008,
+          "sha256": "0b2523c751f6be68abbb3c74d77f5c1228e60970eb1d2ff1a21a33ced4a4978f"
+        }
+      },
+      "preparation_seconds": 224.67703455034643,
+      "status": "CPU construction and file audit passed; native GPU integration untested"
+    }
+  ],
+  "commands": [
+    [
+      "/usr/bin/g++",
+      "-O3",
+      "-std=c++17",
+      "/home/kec23008/hbf-diskann-2026-11-23/gustann/bin/gen_small_file.cpp",
+      "-o",
+      "/home/kec23008/hbf-nav-residency-2026-12-03/pivot/gen_small_file"
+    ],
+    [
+      "/home/kec23008/bc-native-closedloop-20261123/aisaq/build/apps/build_memory_index",
+      "--help"
+    ],
+    [
+      "/home/kec23008/hbf-nav-residency-2026-12-03/pivot/gen_small_file",
+      "10000",
+      "4",
+      "/home/kec23008/ANNS-Data/LAION10M/base.10M.fbin",
+      "/home/kec23008/hbf-nav-residency-2026-12-03/pivot/pivot_10000/data.bin",
+      "/home/kec23008/hbf-nav-residency-2026-12-03/pivot/pivot_10000/map.txt"
+    ],
+    [
+      "/home/kec23008/bc-native-closedloop-20261123/aisaq/build/apps/build_memory_index",
+      "--data_type",
+      "float",
+      "--dist_fn",
+      "l2",
+      "--index_path_prefix",
+      "/home/kec23008/hbf-nav-residency-2026-12-03/pivot/pivot_10000/nav_index",
+      "--data_path",
+      "/home/kec23008/hbf-nav-residency-2026-12-03/pivot/pivot_10000/data.bin",
+      "-R",
+      "32",
+      "-L",
+      "50",
+      "-T",
+      "8",
+      "--alpha",
+      "1.2",
+      "--build_PQ_bytes",
+      "0"
+    ],
+    [
+      "/home/kec23008/hbf-nav-residency-2026-12-03/pivot/gen_small_file",
+      "100000",
+      "4",
+      "/home/kec23008/ANNS-Data/LAION10M/base.10M.fbin",
+      "/home/kec23008/hbf-nav-residency-2026-12-03/pivot/pivot_100000/data.bin",
+      "/home/kec23008/hbf-nav-residency-2026-12-03/pivot/pivot_100000/map.txt"
+    ],
+    [
+      "/home/kec23008/bc-native-closedloop-20261123/aisaq/build/apps/build_memory_index",
+      "--data_type",
+      "float",
+      "--dist_fn",
+      "l2",
+      "--index_path_prefix",
+      "/home/kec23008/hbf-nav-residency-2026-12-03/pivot/pivot_100000/nav_index",
+      "--data_path",
+      "/home/kec23008/hbf-nav-residency-2026-12-03/pivot/pivot_100000/data.bin",
+      "-R",
+      "32",
+      "-L",
+      "50",
+      "-T",
+      "8",
+      "--alpha",
+      "1.2",
+      "--build_PQ_bytes",
+      "0"
+    ]
+  ],
+  "children_peak_rss_kib": 713968,
+  "complete": true
+}

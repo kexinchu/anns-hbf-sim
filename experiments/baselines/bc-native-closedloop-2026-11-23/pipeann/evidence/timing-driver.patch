@@ -1,0 +1,255 @@
+diff --git a/include/utils/percentile_stats.h b/include/utils/percentile_stats.h
+index 51fd463..f12e379 100644
+--- a/include/utils/percentile_stats.h
++++ b/include/utils/percentile_stats.h
+@@ -3,11 +3,35 @@
+ #include <cstdint>
+ #include <functional>
+ #include <vector>
++#include <unordered_map>
++#include <limits>
+ 
+ #include "utils.h"
+ 
+ namespace pipeann {
++  struct AuditEvent {
++    uint64_t us, offset, bytes;
++    uint32_t kind, id, parent, depth;
++  };
+   struct QueryStats {
++    bool audit_enabled = false;
++    uint64_t requested_bytes = 0, request_count = 0, completed_observed = 0, completed_bytes = 0;
++    uint64_t expanded_nodes = 0, max_inflight = 0;
++    std::unordered_map<uint32_t,std::pair<uint32_t,uint32_t>> audit_birth;
++    std::vector<AuditEvent> audit_events;
++    void audit_discover(uint32_t id, uint32_t parent, uint64_t us) {
++      if (!audit_enabled) return;
++      uint32_t depth = 0;
++      if (parent != UINT32_MAX) depth = audit_birth.at(parent).second + 1;
++      auto ins = audit_birth.emplace(id,std::make_pair(parent,depth));
++      if (ins.second) audit_events.push_back({us,0,0,parent==UINT32_MAX?0u:1u,id,parent,depth});
++    }
++    void audit_event(uint32_t kind,uint32_t id,uint64_t offset,uint64_t bytes,uint64_t us) {
++      if (!audit_enabled) return;
++      const auto &b=audit_birth.at(id);
++      audit_events.push_back({us,offset,bytes,kind,id,b.first,b.second});
++    }
++
+     double total_us = 0;        // total time to process query in micros
+     double n_ios = 0;           // total # of IOs issued
+     double io_us = 0;           // total time spent in IO
+diff --git a/src/utils/linux_aligned_file_reader.cpp b/src/utils/linux_aligned_file_reader.cpp
+index 5c54701..abd648a 100644
+--- a/src/utils/linux_aligned_file_reader.cpp
++++ b/src/utils/linux_aligned_file_reader.cpp
+@@ -537,6 +537,12 @@ void LinuxAlignedFileReader::write_fd(int fd, std::vector<IORequest> &reqs, void
+ 
+ #elif defined(USE_URING)
+ #include "linux_aligned_file_reader.h"
++#include <atomic>
++#include <sched.h>
++#include <cstdlib>
++#include <cstring>
++#include <sys/syscall.h>
++#include <fstream>
+ 
+ #include <cassert>
+ #include <cstdint>
+@@ -620,7 +626,36 @@ void *LinuxAlignedFileReader::get_ctx(int flag) {
+ void LinuxAlignedFileReader::register_thread(int flag) {
+   if (ioctx::ring == nullptr) {
+     ioctx::ring = new io_uring();
+-    int ret = io_uring_queue_init(MAX_EVENTS, ioctx::ring, flag);
++    int ret;
++    const char *policy=std::getenv("BC_SQPOLL_POLICY");
++    int assigned_cpu=-1;
++    if (policy && std::strcmp(policy,"off")==0) {
++      flag &= ~IORING_SETUP_SQPOLL;
++      ret=io_uring_queue_init(MAX_EVENTS,ioctx::ring,flag);
++    } else if (policy && std::strcmp(policy,"affinity")==0 && (flag & IORING_SETUP_SQPOLL)) {
++      cpu_set_t allowed; CPU_ZERO(&allowed);
++      if (sched_getaffinity(0,sizeof(allowed),&allowed)!=0) {LOG(ERROR)<<"sched_getaffinity failed";crash();}
++      std::vector<int> cpus;
++      for(int c=0;c<CPU_SETSIZE;++c) if(CPU_ISSET(c,&allowed)) cpus.push_back(c);
++      if(cpus.empty()) {LOG(ERROR)<<"empty CPU mask";crash();}
++      static std::atomic<uint64_t> next_cpu{0};
++      assigned_cpu=cpus[next_cpu.fetch_add(1)%cpus.size()];
++      io_uring_params params{};
++      params.flags=flag|IORING_SETUP_SQ_AFF;
++      params.sq_thread_cpu=assigned_cpu;
++      ret=io_uring_queue_init_params(MAX_EVENTS,ioctx::ring,&params);
++    } else if (!policy || std::strcmp(policy,"affinity")==0) {
++      ret=io_uring_queue_init(MAX_EVENTS,ioctx::ring,flag);
++    } else {LOG(ERROR)<<"Unknown BC_SQPOLL_POLICY: "<<policy;crash();}
++    if(policy) {
++      LOG(INFO)<<"BC_SQPOLL_POLICY="<<policy<<" creator_tid="<<syscall(SYS_gettid)
++        <<" requested_flags="<<flag<<" assigned_sq_cpu="<<assigned_cpu<<" setup_rc="<<ret;
++      if(ret==0) {
++        std::ifstream fdinfo("/proc/self/fdinfo/"+std::to_string(ioctx::ring->ring_fd));
++        std::string line;
++        while(std::getline(fdinfo,line)) if(line.rfind("SqThread",0)==0) LOG(INFO)<<"BC_RING "<<line;
++      }
++    }
+     if (ret != 0) {
+       LOG(ERROR) << "io_uring_queue_init failed: " << strerror(-ret);
+       crash();
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+index a73c111..6c9dbcd 100644
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -34,3 +34,6 @@ target_link_libraries(build_disk_index_filtered ${PROJECT_NAME})
+ 
+ add_executable(search_disk_index_filtered search_disk_index_filtered.cpp)
+ target_link_libraries(search_disk_index_filtered ${PROJECT_NAME})
++
++add_executable(bc_native_codecs /home/kec23008/bc-native-closedloop-20261123/pipeann/native_codecs.cpp)
++target_link_libraries(bc_native_codecs pipeann)
+diff --git a/tests/search_disk_index.cpp b/tests/search_disk_index.cpp
+index 4a9a066..014cd26 100644
+--- a/tests/search_disk_index.cpp
++++ b/tests/search_disk_index.cpp
+@@ -6,6 +6,9 @@
+ #include <algorithm>
+ #include <iomanip>
+ #include <limits>
++#include <fstream>
++#include <cstdlib>
++#include <sys/resource.h>
+ 
+ #include "utils/log.h"
+ #include "nbr/nbr.h"
+@@ -64,6 +67,13 @@ int search_disk_index(int argc, char **argv) {
+     std::cout << " beamwidth: " << beamwidth << std::endl;
+ 
+   pipeann::load_bin<T>(query_bin, query, query_num, query_dim);
++  T *warmup_query = nullptr;
++  size_t warmup_num = 0, warmup_dim = 0;
++  if (const char *warmup_file=std::getenv("BC_WARMUP_FILE")) {
++    pipeann::load_bin<T>(warmup_file,warmup_query,warmup_num,warmup_dim);
++    if(warmup_dim!=query_dim) throw std::runtime_error("warmup dimension mismatch");
++  }
++
+ 
+   if (file_exists(truthset_bin)) {
+     pipeann::load_truthset(truthset_bin, gt_ids, gt_dists, gt_num, gt_dim, &tags);
+@@ -78,6 +88,10 @@ int search_disk_index(int argc, char **argv) {
+   pipeann::AbstractNeighbor<T> *nbr_handler = pipeann::create_neighbor<T>(m, nbr_type);
+   pipeann::IndexBuildParameters idx_params;
+   idx_params.max_nthreads = std::max<uint32_t>(16, 2 * num_threads);
++  if (const char *n = std::getenv("PIPEANN_SCRATCH_THREADS")) {
++    idx_params.max_nthreads = std::stoul(n);
++    if (idx_params.max_nthreads < num_threads) throw std::runtime_error("insufficient scratch threads");
++  }
+   std::unique_ptr<pipeann::SSDIndex<T>> _pFlashIndex(
+       new pipeann::SSDIndex<T>(m, reader, nbr_handler, tags_flag, &idx_params));
+ 
+@@ -101,6 +115,11 @@ int search_disk_index(int argc, char **argv) {
+   auto run_tests = [&](uint32_t test_id, bool output) {
+     pipeann::QueryStats *stats = new pipeann::QueryStats[query_num];
+     uint64_t L = Lvec[test_id];
++    unsigned trace_limit=0;
++    if (const char *n=std::getenv("PIPEANN_TRACE_LIMIT")) trace_limit=std::stoul(n);
++    if (output) for (size_t i=0;i<std::min<size_t>(query_num,trace_limit);++i) stats[i].audit_enabled=true;
++    std::vector<uint64_t> begin_us(query_num),end_us(query_num);
++    auto audit_clock=std::chrono::steady_clock::now();
+ 
+     query_result_ids[test_id].resize(recall_at * query_num);
+     query_result_dists[test_id].resize(recall_at * query_num);
+@@ -108,23 +127,42 @@ int search_disk_index(int argc, char **argv) {
+ 
+     std::vector<uint64_t> query_result_tags_64(recall_at * query_num);
+     std::vector<uint32_t> query_result_tags_32(recall_at * query_num);
++    if (warmup_num) {
++#pragma omp parallel for schedule(dynamic, 1)
++      for (int64_t wi=0;wi<(int64_t)warmup_num;++wi) {
++        std::vector<uint32_t> wid(recall_at);
++        std::vector<float> wdist(recall_at);
++        if(search_mode==SearchMode::PIPE_SEARCH)
++          _pFlashIndex->pipe_search(warmup_query+wi*query_dim,recall_at,mem_L,L,wid.data(),wdist.data(),beamwidth,nullptr);
++        else if(search_mode==SearchMode::BEAM_SEARCH)
++          _pFlashIndex->beam_search(warmup_query+wi*query_dim,recall_at,mem_L,L,wid.data(),wdist.data(),beamwidth,nullptr);
++        else if(search_mode==SearchMode::PAGE_SEARCH)
++          _pFlashIndex->page_search(warmup_query+wi*query_dim,recall_at,mem_L,L,wid.data(),wdist.data(),beamwidth,nullptr);
++        else throw std::runtime_error("warmup adapter supports pipe/beam/page only");
++      }
++    }
++    audit_clock=std::chrono::steady_clock::now();
+     auto s = std::chrono::high_resolution_clock::now();
+ 
+     if (search_mode == SearchMode::PIPE_SEARCH) {
+ #pragma omp parallel for schedule(dynamic, 1)
+       for (int64_t i = 0; i < (int64_t) query_num; i++) {
++        begin_us[i]=std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now()-audit_clock).count();
+         _pFlashIndex->pipe_search(query + (i * query_dim), (uint64_t) recall_at, mem_L, (uint64_t) L,
+                                   query_result_tags_32.data() + (i * recall_at),
+                                   query_result_dists[test_id].data() + (i * recall_at), (uint64_t) beamwidth,
+                                   stats + i);
++        end_us[i]=std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now()-audit_clock).count();
+       }
+     } else if (search_mode == SearchMode::PAGE_SEARCH) {
+ #pragma omp parallel for schedule(dynamic, 1)
+       for (int64_t i = 0; i < (int64_t) query_num; i++) {
++        begin_us[i]=std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now()-audit_clock).count();
+         _pFlashIndex->page_search(query + (i * query_dim), (uint64_t) recall_at, mem_L, (uint64_t) L,
+                                   query_result_tags_32.data() + (i * recall_at),
+                                   query_result_dists[test_id].data() + (i * recall_at), (uint64_t) beamwidth,
+                                   stats + i);
++        end_us[i]=std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now()-audit_clock).count();
+       }
+     } else if (search_mode == SearchMode::CORO_SEARCH) {
+       constexpr uint64_t kBatchSize = 8;
+@@ -147,10 +185,12 @@ int search_disk_index(int argc, char **argv) {
+     } else if (search_mode == SearchMode::BEAM_SEARCH) {
+ #pragma omp parallel for schedule(dynamic, 1)
+       for (int64_t i = 0; i < (int64_t) query_num; i++) {
++        begin_us[i]=std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now()-audit_clock).count();
+         _pFlashIndex->beam_search(query + (i * query_dim), (uint64_t) recall_at, mem_L, (uint64_t) L,
+                                   query_result_tags_32.data() + (i * recall_at),
+                                   query_result_dists[test_id].data() + (i * recall_at), (uint64_t) beamwidth,
+                                   stats + i);
++        end_us[i]=std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now()-audit_clock).count();
+       }
+     } else {
+       std::cout << "Unknown search mode: " << search_mode << std::endl;
+@@ -176,6 +216,41 @@ int search_disk_index(int argc, char **argv) {
+     float mean_ios =
+         (float) pipeann::get_mean_stats(stats, query_num, [](const pipeann::QueryStats &stats) { return stats.n_ios; });
+ 
++    if (output) if (const char *prefix=std::getenv("PIPEANN_OUTPUT")) {
++      const std::string base=std::string(prefix)+".L"+std::to_string(L);
++      std::ofstream rows(base+".jsonl");
++      rows << std::setprecision(17);
++      for (size_t i=0;i<query_num;++i) {
++        auto &q=stats[i];
++        rows << "{\"query_row\":" << i << ",\"begin_us\":" << begin_us[i] << ",\"end_us\":" << end_us[i]
++          << ",\"native_us\":" << q.total_us << ",\"native_hops\":" << q.n_hops
++          << ",\"native_ios\":" << q.n_ios << ",\"requested_bytes\":" << q.requested_bytes
++          << ",\"request_count\":" << q.request_count << ",\"completed_observed\":" << q.completed_observed
++          << ",\"completed_bytes\":" << q.completed_bytes << ",\"expanded_nodes\":" << q.expanded_nodes
++          << ",\"max_inflight\":" << q.max_inflight << ",\"ids\":[";
++        for (size_t j=0;j<recall_at;++j) {if(j)rows<<",";rows<<query_result_tags_32[i*recall_at+j];}
++        rows << "],\"distances\":[";
++        for (size_t j=0;j<recall_at;++j) {if(j)rows<<",";rows<<query_result_dists[test_id][i*recall_at+j];}
++        rows << "],\"events\":[";
++        for(size_t j=0;j<q.audit_events.size();++j) {
++          if(j)rows<<",";const auto &ev=q.audit_events[j];
++          rows<<"["<<ev.us<<","<<ev.kind<<","<<ev.id<<","<<ev.parent<<","<<ev.depth<<","<<ev.offset<<","<<ev.bytes<<"]";
++        }
++        rows << "]}\n";
++      }
++      struct rusage ru;getrusage(RUSAGE_SELF,&ru);
++      std::ofstream meta(base+".meta.json");
++      meta<<std::setprecision(17)<<"{\"queries\":"<<query_num<<",\"batch_search_seconds\":"<<diff.count()
++          <<",\"threads\":"<<num_threads<<",\"scratch_threads\":"<<idx_params.max_nthreads
++          <<",\"maxrss_kib\":"<<ru.ru_maxrss<<",\"trace_limit\":"<<trace_limit
++          <<",\"warmup_queries\":"<<warmup_num
++#ifdef BC_COUNTERS
++          <<",\"core_counters_enabled\":true"
++#else
++          <<",\"core_counters_enabled\":false"
++#endif
++          <<",\"mode\":"<<search_mode<<",\"L\":"<<L<<",\"width\":"<<beamwidth<<",\"mem_L\":"<<mem_L<<"}\n";
++    }
+     delete[] stats;
+ 
+     if (output) {

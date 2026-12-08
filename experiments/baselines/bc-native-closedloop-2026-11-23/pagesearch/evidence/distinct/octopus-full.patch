@@ -1,0 +1,546 @@
+diff --git a/include/linux_aligned_file_reader.h b/include/linux_aligned_file_reader.h
+index 1a76d78..bd60f08 100644
+--- a/include/linux_aligned_file_reader.h
++++ b/include/linux_aligned_file_reader.h
+@@ -5,14 +5,19 @@
+ #ifndef _WINDOWS
+ 
+ #include "aligned_file_reader.h"
++#include <array>
++#include <unordered_map>
+ 
+ class LinuxAlignedFileReader : public AlignedFileReader {
+  private:
++  std::vector<std::array<char,4096>> bc_cached_pages;
++  std::unordered_map<uint64_t,size_t> bc_page_index;
+   uint64_t     file_sz;
+   FileHandle   file_desc;
+   io_context_t bad_ctx = (io_context_t) -1;
+ 
+  public:
++  static thread_local uint64_t bc_submitted, bc_completed, bc_hits, bc_miss_batches;
+   LinuxAlignedFileReader();
+   ~LinuxAlignedFileReader();
+ 
+diff --git a/include/percentile_stats.h b/include/percentile_stats.h
+index 39ff31c..4ffc010 100644
+--- a/include/percentile_stats.h
++++ b/include/percentile_stats.h
+@@ -18,7 +18,13 @@
+ #include "parameters.h"
+ 
+ namespace diskann {
++  struct BCPageWave {
++    uint64_t submit_begin_ns=0, submit_end_ns=0, compute_end_ns=0, wait_end_ns=0;
++    std::vector<uint64_t> offsets;
++  };
+   struct QueryStats {
++    bool bc_profile=false;
++    std::vector<BCPageWave> bc_waves;
+     float total_us = 0;  // total time to process query in micros
+     float io_us = 0;     // total time spent in IO
+     float cpu_us = 0;    // total time spent in CPU
+diff --git a/include/pq_flash_index.h b/include/pq_flash_index.h
+index 95643a6..22588c1 100644
+--- a/include/pq_flash_index.h
++++ b/include/pq_flash_index.h
+@@ -183,6 +183,8 @@ namespace diskann {
+ 
+     std::shared_ptr<AlignedFileReader> &reader;
+ 
++    _u64 bc_num_points() const { return num_points; }
++
+    protected:
+     DISKANN_DLLEXPORT void use_medoids_data_as_centroids();
+     DISKANN_DLLEXPORT void setup_thread_data(_u64 nthreads);
+diff --git a/src/linux_aligned_file_reader.cpp b/src/linux_aligned_file_reader.cpp
+index cff87f0..51a70d8 100644
+--- a/src/linux_aligned_file_reader.cpp
++++ b/src/linux_aligned_file_reader.cpp
+@@ -1,3 +1,6 @@
++#include <fstream>
++#include <cstdlib>
++#include <sys/stat.h>
+ // Copyright (c) Microsoft Corporation. All rights reserved.
+ // Licensed under the MIT license.
+ 
+@@ -171,12 +174,43 @@ void LinuxAlignedFileReader::deregister_all_threads() {
+   //  lk.unlock();
+ }
+ 
++thread_local uint64_t LinuxAlignedFileReader::bc_submitted=0;
++thread_local uint64_t LinuxAlignedFileReader::bc_completed=0;
++thread_local uint64_t LinuxAlignedFileReader::bc_hits=0;
++thread_local uint64_t LinuxAlignedFileReader::bc_miss_batches=0;
+ void LinuxAlignedFileReader::open(const std::string &fname) {
+   int flags = O_DIRECT | O_RDONLY | O_LARGEFILE;
+   this->file_desc = ::open(fname.c_str(), flags);
+   // error checks
+   assert(this->file_desc != -1);
+   std::cerr << "Opened file : " << fname << std::endl;
++  if (const char* page_file=std::getenv("BC_PAGE_CACHE_FILE")) {
++    std::ifstream input(page_file,std::ios::binary);
++    uint32_t magic=0,available=0;
++    input.read(reinterpret_cast<char*>(&magic),4);
++    input.read(reinterpret_cast<char*>(&available),4);
++    const char* count_env=std::getenv("BC_PAGE_CACHE_PAGES");
++    const uint64_t count=count_env?std::stoull(count_env):available;
++    struct stat info;
++    if (!input || magic!=0x31504342 || !count || count>available ||
++        fstat(file_desc,&info) || available>uint64_t(info.st_size)/4096)
++      throw std::runtime_error("Invalid static page-cache header/count");
++    bc_cached_pages.resize(count);bc_page_index.reserve(count);
++    void* aligned=nullptr;
++    if(posix_memalign(&aligned,4096,4096)) throw std::bad_alloc();
++    for(size_t i=0;i<count;++i) {
++      uint64_t offset=0;input.read(reinterpret_cast<char*>(&offset),8);
++      if(!input || offset<4096 || offset%4096 || offset+4096>uint64_t(info.st_size) ||
++         !bc_page_index.emplace(offset,i).second)
++        throw std::runtime_error("Invalid/duplicate static page offset");
++      if(pread(file_desc,aligned,4096,offset)!=4096)
++        throw std::runtime_error("Static page cache preload short/error read");
++      std::memcpy(bc_cached_pages[i].data(),aligned,4096);
++    }
++    free(aligned);
++    diskann::cout << "BC static page cache loaded: " << count << " pages" << std::endl;
++  }
++
+ }
+ 
+ void LinuxAlignedFileReader::close() {
+@@ -212,14 +246,31 @@ int LinuxAlignedFileReader::submit_reqs(std::vector<AlignedRead> &read_reqs,
+     std::cerr << "The number of requests should not exceed " << MAX_EVENTS << std::endl;
+     exit(-1);
+   }
+-  int n_ops = read_reqs.size();
++  std::vector<AlignedRead> misses;
++  if(!bc_page_index.empty()) misses.reserve(read_reqs.size());
++  if(!bc_page_index.empty()) for(const auto& req:read_reqs) {
++    if(req.len!=4096) throw std::runtime_error("Static cache requires 4096B reads");
++    const auto hit=bc_page_index.find(req.offset);
++    if(hit==bc_page_index.end()) misses.push_back(req);
++    else {
++      std::memcpy(req.buf,bc_cached_pages[hit->second].data(),4096);
++      ++bc_hits;
++    }
++  }
++  const auto& effective=bc_page_index.empty()?read_reqs:misses;
++  const int n_ops=effective.size();
++  if(!n_ops) return 0;
++  bc_submitted+=n_ops;++bc_miss_batches;
++  for (const auto& req : read_reqs) {
++    if (req.len != 4096) throw std::runtime_error("BC checked async page path requires 4096B requests");
++  }
+   std::vector<iocb_t *>    cbs(n_ops, nullptr);
+   std::vector<io_event_t>  evts(n_ops);
+   std::vector<struct iocb> cb(n_ops);
+   for (int j = 0; j < n_ops; j++) {
+-    io_prep_pread(cb.data() + j, this->file_desc, read_reqs[j].buf,
+-                  read_reqs[j].len,
+-                  read_reqs[j].offset);
++    io_prep_pread(cb.data() + j, this->file_desc, effective[j].buf,
++                  effective[j].len,
++                  effective[j].offset);
+   }
+   for (int i = 0; i < n_ops; i++) {
+     cbs[i] = cb.data() + i;
+@@ -237,6 +288,7 @@ int LinuxAlignedFileReader::submit_reqs(std::vector<AlignedRead> &read_reqs,
+ }
+ 
+ void LinuxAlignedFileReader::get_events(IOContext& ctx, int n_ops) {
++  if(!n_ops) return;
+   std::vector<io_event_t> evts(n_ops);
+   auto ret = io_getevents(ctx, (int64_t) n_ops, (int64_t) n_ops,
+                           evts.data(), nullptr);
+@@ -244,4 +296,11 @@ void LinuxAlignedFileReader::get_events(IOContext& ctx, int n_ops) {
+     std::cerr << "io_getevents() failed; returned " << ret;
+     exit(-1);
+   }
++  bc_completed+=n_ops;
++  for (const auto& event : evts) {
++    if (event.res != 4096 || event.res2 != 0) {
++      std::cerr << "BC async page short/error completion: " << event.res << ", " << event.res2 << std::endl;
++      exit(-1);
++    }
++  }
+ }
+\ No newline at end of file
+diff --git a/src/page_search.cpp b/src/page_search.cpp
+index 5d29a9e..b857be6 100644
+--- a/src/page_search.cpp
++++ b/src/page_search.cpp
+@@ -1,3 +1,5 @@
++#include <unordered_set>
++#include <chrono>
+ #include <immintrin.h>
+ #include <cstdlib>
+ #include <cstring>
+@@ -221,7 +223,10 @@ namespace diskann {
+     std::vector<char> last_pages(SECTOR_LEN * beam_width * 2);
+     int n_ops = 0;
+ 
++    auto bc_now=[](){return (uint64_t)std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();};
++    const bool bc_profile=stats && stats->bc_profile;
+     while (k < cur_list_size && num_ios < io_limit) {
++      BCPageWave bc_event;
+       unsigned nk = cur_list_size;
+       // clear iteration state
+       frontier.clear();
+@@ -287,12 +292,19 @@ namespace diskann {
+           }
+           num_ios++;
+         }
++        if(bc_profile) {
++          for(const auto& req:frontier_read_reqs) bc_event.offsets.push_back(req.offset);
++          bc_event.submit_begin_ns=bc_now();
++        }
+         n_ops = reader->submit_reqs(frontier_read_reqs, ctx);
++        if(bc_profile) bc_event.submit_end_ns=bc_now();
+         if (this->count_visited_nodes) {
+ #pragma omp critical
+           {
+-            auto &cnt = this->node_visit_counter[retset[marker].id].second;
+-            ++cnt;
++            // Count the requested frontier nodes, not the cursor after selection.
++            for (const auto frontier_id : frontier) {
++              ++this->node_visit_counter.at(frontier_id).second;
++            }
+           }
+         }
+       }
+@@ -344,7 +356,12 @@ namespace diskann {
+ 
+       // get last submitted io results, blocking
+       if (!frontier.empty()) {
++        if(bc_profile) bc_event.compute_end_ns=bc_now();
+         reader->get_events(ctx, n_ops);
++        if(bc_profile) {
++          bc_event.wait_end_ns=bc_now();
++          stats->bc_waves.push_back(std::move(bc_event));
++        }
+       }
+ 
+       // compute only the desired vectors in the pages - one for each page
+@@ -379,9 +396,11 @@ namespace diskann {
+               });
+ 
+     // copy k_search values
++    std::unordered_set<_u64> bc_emitted_ids;
++    bc_emitted_ids.reserve(k_search);
+     _u64 t = 0;
+     for (_u64 i = 0; i < full_retset.size() && t < k_search; i++) {
+-      if(i > 0 && full_retset[i].id == full_retset[i-1].id){
++      if (!bc_emitted_ids.insert(full_retset[i].id).second) {
+         continue;
+       }
+       indices[t] = full_retset[i].id;
+@@ -595,8 +614,10 @@ namespace diskann {
+         if (this->count_visited_nodes) {
+ #pragma omp critical
+           {
+-            auto &cnt = this->node_visit_counter[retset[marker].id].second;
+-            ++cnt;
++            // Count the requested frontier nodes, not the cursor after selection.
++            for (const auto frontier_id : frontier) {
++              ++this->node_visit_counter.at(frontier_id).second;
++            }
+           }
+         }
+       }
+@@ -683,9 +704,11 @@ namespace diskann {
+               });
+ 
+     // copy k_search values
++    std::unordered_set<_u64> bc_emitted_ids;
++    bc_emitted_ids.reserve(k_search);
+     _u64 t = 0;
+     for (_u64 i = 0; i < full_retset.size() && t < k_search; i++) {
+-      if(i > 0 && full_retset[i].id == full_retset[i-1].id){
++      if (!bc_emitted_ids.insert(full_retset[i].id).second) {
+         std::cout << "has replica" << std::endl;
+         continue;
+       }
+@@ -980,8 +1003,10 @@ namespace diskann {
+         if (this->count_visited_nodes) {
+ #pragma omp critical
+           {
+-            auto &cnt = this->node_visit_counter[retset[marker].id].second;
+-            ++cnt;
++            // Count the requested frontier nodes, not the cursor after selection.
++            for (const auto frontier_id : frontier) {
++              ++this->node_visit_counter.at(frontier_id).second;
++            }
+           }
+         }
+       }
+@@ -1068,9 +1093,11 @@ namespace diskann {
+               });
+ 
+     // copy k_search values
++    std::unordered_set<_u64> bc_emitted_ids;
++    bc_emitted_ids.reserve(k_search);
+     _u64 t = 0;
+     for (_u64 i = 0; i < full_retset.size() && t < k_search; i++) {
+-      if(i > 0 && full_retset[i].id == full_retset[i-1].id){
++      if (!bc_emitted_ids.insert(full_retset[i].id).second) {
+         continue;
+       }
+       indices[t] = full_retset[i].id;
+diff --git a/src/pq_flash_index.cpp b/src/pq_flash_index.cpp
+index adc6d8b..0e5d4a9 100644
+--- a/src/pq_flash_index.cpp
++++ b/src/pq_flash_index.cpp
+@@ -331,6 +331,18 @@ namespace diskann {
+       node_list.push_back(this->node_visit_counter[i].first);
+     }
+     this->count_visited_nodes = false;
++    // Optional training-only evidence; disabled in ordinary benchmark runs.
++    if (const char* audit_file = std::getenv("BC_CACHE_AUDIT_FILE")) {
++      std::ofstream audit(audit_file);
++      if (!audit) throw std::runtime_error("Cannot open BC_CACHE_AUDIT_FILE");
++      audit << "rank,node_id,visits,selected\n";
++      for (size_t rank = 0; rank < node_visit_counter.size(); ++rank) {
++        const auto& entry = node_visit_counter[rank];
++        if (entry.second || rank < num_nodes_to_cache)
++          audit << rank << "," << entry.first << "," << entry.second << ","
++                << (rank < num_nodes_to_cache) << "\n";
++      }
++    }
+ 
+     diskann::aligned_free(samples);
+   }
+diff --git a/tests/search_disk_index.cpp b/tests/search_disk_index.cpp
+index 03f62aa..f401c32 100644
+--- a/tests/search_disk_index.cpp
++++ b/tests/search_disk_index.cpp
+@@ -2,6 +2,8 @@
+ // Licensed under the MIT license.
+ 
+ #include <atomic>
++#include <cstdlib>
++#include <fstream>
+ #include <cstring>
+ #include <iomanip>
+ #include <omp.h>
+@@ -77,6 +79,7 @@ int search_disk_index(
+     diskann::cout << ", io_limit: " << search_io_limit << "." << std::endl;
+ 
+   std::string warmup_query_file = index_path_prefix + "_sample_data.bin";
++  if (const char* bc_train=std::getenv("BC_CACHE_TRAIN_FILE")) warmup_query_file=bc_train;
+ 
+   // load query bin
+   T*        query = nullptr;
+@@ -86,6 +89,13 @@ int search_disk_index(
+   diskann::load_aligned_bin<T>(query_file, query, query_num, query_dim,
+                                query_aligned_dim);
+ 
++  T* bc_warmup = nullptr;
++  size_t bc_warmup_num=0, bc_warmup_dim=0, bc_warmup_aligned_dim=0;
++  if (const char* bc_warmup_file=std::getenv("BC_WARMUP_FILE")) {
++    diskann::load_aligned_bin<T>(bc_warmup_file, bc_warmup, bc_warmup_num,
++                                bc_warmup_dim, bc_warmup_aligned_dim);
++    if (bc_warmup_dim != query_dim) throw std::runtime_error("BC warmup dimension mismatch");
++  }
+   bool calc_recall_flag = false;
+   if (gt_file != std::string("null") && gt_file != std::string("NULL") &&
+       file_exists(gt_file)) {
+@@ -139,8 +149,39 @@ int search_disk_index(
+       std::cout << "not support sq cache, please use mem index" << std::endl;
+       exit(-1);
+     }
+-    _pFlashIndex->generate_cache_list_from_sample_queries(
+-        warmup_query_file, 15, 6, num_nodes_to_cache, num_threads, node_list, use_page_search, mem_L);
++    if (const char* input = std::getenv("BC_CACHE_IDS_IN")) {
++      std::ifstream in(input, std::ios::binary);
++      uint32_t magic=0, available=0;
++      in.read(reinterpret_cast<char*>(&magic),4);
++      in.read(reinterpret_cast<char*>(&available),4);
++      if (!in || magic!=0x31434342 || available<num_nodes_to_cache ||
++          available>_pFlashIndex->bc_num_points())
++        throw std::runtime_error("Invalid frozen cache header/count");
++      node_list.resize(num_nodes_to_cache);
++      in.read(reinterpret_cast<char*>(node_list.data()),4*node_list.size());
++      if (!in) throw std::runtime_error("Truncated frozen cache IDs");
++      std::vector<uint32_t> sorted_ids=node_list;
++      std::sort(sorted_ids.begin(),sorted_ids.end());
++      if (sorted_ids.back()>=_pFlashIndex->bc_num_points() ||
++          std::adjacent_find(sorted_ids.begin(),sorted_ids.end())!=sorted_ids.end())
++        throw std::runtime_error("Duplicate or out-of-range frozen cache ID");
++    } else {
++      _pFlashIndex->generate_cache_list_from_sample_queries(
++          warmup_query_file, 15, 6, num_nodes_to_cache, num_threads, node_list, use_page_search, mem_L);
++    }
++    if (const char* output = std::getenv("BC_CACHE_IDS_OUT")) {
++      std::ofstream cache_out(output,std::ios::binary);
++      const uint32_t magic=0x31434342, count=node_list.size();
++      cache_out.write(reinterpret_cast<const char*>(&magic),4);
++      cache_out.write(reinterpret_cast<const char*>(&count),4);
++      cache_out.write(reinterpret_cast<const char*>(node_list.data()),4*node_list.size());
++      if (!cache_out) throw std::runtime_error("Cannot write frozen cache IDs");
++    }
++    if (std::getenv("BC_CACHE_TRAIN_ONLY")) {
++      if (!std::getenv("BC_CACHE_IDS_OUT"))
++        throw std::runtime_error("Build-only requires BC_CACHE_IDS_OUT");
++      return 0;
++    }
+     _pFlashIndex->load_cache_list(node_list);
+   }
+   
+@@ -235,9 +276,35 @@ int search_disk_index(
+     query_result_ids[test_id].resize(recall_at * query_num);
+     query_result_dists[test_id].resize(recall_at * query_num);
+ 
++    // Same native search, same configuration, disjoint fixed warmup queries.
++    // Warmup is excluded from the native query-loop wall timer below.
++    if (bc_warmup) {
++#pragma omp parallel for schedule(dynamic, 1)
++      for (_s64 bc_i=0; bc_i<(int64_t)bc_warmup_num; ++bc_i) {
++        std::vector<uint64_t> bc_ids(recall_at);
++        std::vector<float> bc_dist(recall_at);
++        const T* bc_q=bc_warmup+bc_i*bc_warmup_aligned_dim;
++        if (use_page_search) {
++          if (use_sq) _pFlashIndex->page_search_sq(bc_q,recall_at,mem_L,L,
++            bc_ids.data(),bc_dist.data(),optimized_beamwidth,search_io_limit,
++            use_reorder_data,use_ratio,nullptr);
++          else _pFlashIndex->page_search(bc_q,recall_at,mem_L,L,
++            bc_ids.data(),bc_dist.data(),optimized_beamwidth,search_io_limit,
++            use_reorder_data,use_ratio,nullptr);
++        } else _pFlashIndex->cached_beam_search(bc_q,recall_at,L,
++            bc_ids.data(),bc_dist.data(),optimized_beamwidth,search_io_limit,
++            use_reorder_data,nullptr,mem_L);
++      }
++    }
+     auto stats = new diskann::QueryStats[query_num];
++    if (std::getenv("BC_PROFILE_IO_PREFIX")) {
++      if (query_num>32) throw std::runtime_error("BC page profile is limited to 32 queries");
++      for(size_t bc_i=0;bc_i<query_num;++bc_i) stats[bc_i].bc_profile=true;
++    }
+ 
+     std::vector<uint64_t> query_result_ids_64(recall_at * query_num);
++    std::vector<double> bc_wrapper_us(query_num);
++    std::vector<uint64_t> bc_physical(query_num),bc_completed(query_num),bc_hits(query_num),bc_batches(query_num);
+     auto                  s = std::chrono::high_resolution_clock::now();
+ 
+     // Using branching outside the for loop instead of inside and 
+@@ -246,20 +313,40 @@ int search_disk_index(
+       if(use_sq){
+   #pragma omp parallel for schedule(dynamic, 1)
+         for (_s64 i = 0; i < (int64_t) query_num; i++) {
++          const auto bc_before_sub=LinuxAlignedFileReader::bc_submitted;
++          const auto bc_before_done=LinuxAlignedFileReader::bc_completed;
++          const auto bc_before_hits=LinuxAlignedFileReader::bc_hits;
++          const auto bc_before_batches=LinuxAlignedFileReader::bc_miss_batches;
++          const auto bc_begin=std::chrono::steady_clock::now();
+           _pFlashIndex->page_search_sq(
+               query + (i * query_aligned_dim), recall_at, mem_L, L,
+               query_result_ids_64.data() + (i * recall_at),
+               query_result_dists[test_id].data() + (i * recall_at),
+               optimized_beamwidth, search_io_limit, use_reorder_data, use_ratio, stats + i);
++          bc_wrapper_us[i]=std::chrono::duration<double,std::micro>(std::chrono::steady_clock::now()-bc_begin).count();
++          bc_physical[i]=LinuxAlignedFileReader::bc_submitted-bc_before_sub;
++          bc_completed[i]=LinuxAlignedFileReader::bc_completed-bc_before_done;
++          bc_hits[i]=LinuxAlignedFileReader::bc_hits-bc_before_hits;
++          bc_batches[i]=LinuxAlignedFileReader::bc_miss_batches-bc_before_batches;
+         }
+       }else{
+   #pragma omp parallel for schedule(dynamic, 1)
+         for (_s64 i = 0; i < (int64_t) query_num; i++) {
++          const auto bc_before_sub=LinuxAlignedFileReader::bc_submitted;
++          const auto bc_before_done=LinuxAlignedFileReader::bc_completed;
++          const auto bc_before_hits=LinuxAlignedFileReader::bc_hits;
++          const auto bc_before_batches=LinuxAlignedFileReader::bc_miss_batches;
++          const auto bc_begin=std::chrono::steady_clock::now();
+           _pFlashIndex->page_search(
+               query + (i * query_aligned_dim), recall_at, mem_L, L,
+               query_result_ids_64.data() + (i * recall_at),
+               query_result_dists[test_id].data() + (i * recall_at),
+               optimized_beamwidth, search_io_limit, use_reorder_data, use_ratio, stats + i);
++          bc_wrapper_us[i]=std::chrono::duration<double,std::micro>(std::chrono::steady_clock::now()-bc_begin).count();
++          bc_physical[i]=LinuxAlignedFileReader::bc_submitted-bc_before_sub;
++          bc_completed[i]=LinuxAlignedFileReader::bc_completed-bc_before_done;
++          bc_hits[i]=LinuxAlignedFileReader::bc_hits-bc_before_hits;
++          bc_batches[i]=LinuxAlignedFileReader::bc_miss_batches-bc_before_batches;
+         }
+       }
+     } else {
+@@ -269,11 +356,21 @@ int search_disk_index(
+       }
+ #pragma omp parallel for schedule(dynamic, 1)
+       for (_s64 i = 0; i < (int64_t) query_num; i++) {
++          const auto bc_before_sub=LinuxAlignedFileReader::bc_submitted;
++          const auto bc_before_done=LinuxAlignedFileReader::bc_completed;
++          const auto bc_before_hits=LinuxAlignedFileReader::bc_hits;
++          const auto bc_before_batches=LinuxAlignedFileReader::bc_miss_batches;
++          const auto bc_begin=std::chrono::steady_clock::now();
+         _pFlashIndex->cached_beam_search(
+             query + (i * query_aligned_dim), recall_at, L,
+             query_result_ids_64.data() + (i * recall_at),
+             query_result_dists[test_id].data() + (i * recall_at),
+             optimized_beamwidth, search_io_limit, use_reorder_data, stats + i, mem_L);
++        bc_wrapper_us[i]=std::chrono::duration<double,std::micro>(std::chrono::steady_clock::now()-bc_begin).count();
++          bc_physical[i]=LinuxAlignedFileReader::bc_submitted-bc_before_sub;
++          bc_completed[i]=LinuxAlignedFileReader::bc_completed-bc_before_done;
++          bc_hits[i]=LinuxAlignedFileReader::bc_hits-bc_before_hits;
++          bc_batches[i]=LinuxAlignedFileReader::bc_miss_batches-bc_before_batches;
+       }
+     }
+     auto                          e = std::chrono::high_resolution_clock::now();
+@@ -318,6 +415,50 @@ int search_disk_index(
+       diskann::cout << std::setw(16) << recall << std::endl;
+     } else
+       diskann::cout << std::endl;
++
++    // Measurement export occurs strictly after the native timed query loop.
++    // All fields below are existing native QueryStats; n_hops is nonempty
++    // frontier I/O batches, not an algorithm-independent dependency depth.
++    if (const char* bc_prefix = std::getenv("BC_STATS_PREFIX")) {
++      const std::string bc_base = std::string(bc_prefix) + "_L" + std::to_string(L);
++      std::ofstream bc_csv(bc_base + ".csv");
++      if (!bc_csv) throw std::runtime_error("Cannot open BC statistics output");
++      bc_csv << "query_local_id,physical_pages,completed_pages,page_cache_hits,physical_io_batches,wrapper_us,total_us,n_4k,n_ios,nonempty_io_batches,n_cmps,n_cache_hits,native_io_us,native_cpu_us\n";
++      bc_csv << std::setprecision(12);
++      for (size_t bc_i=0; bc_i<query_num; ++bc_i) {
++        const auto& bc_s = stats[bc_i];
++        bc_csv << bc_i << ',' << bc_physical[bc_i] << ',' << bc_completed[bc_i] << ',' << bc_hits[bc_i] << ',' << bc_batches[bc_i] << ',' << bc_wrapper_us[bc_i] << ',' << bc_s.total_us << ',' << bc_s.n_4k << ','
++               << bc_s.n_ios << ',' << bc_s.n_hops << ',' << bc_s.n_cmps << ','
++               << bc_s.n_cache_hits << ',' << bc_s.io_us << ',' << bc_s.cpu_us << '\n';
++      }
++      std::ofstream bc_meta(bc_base + ".json");
++      if (!bc_meta) throw std::runtime_error("Cannot open BC metadata output");
++      bc_meta << std::setprecision(17)
++              << "{\"queries\":" << query_num << ",\"search_L\":" << L
++              << ",\"threads\":" << num_threads << ",\"max_beamwidth\":" << optimized_beamwidth
++              << ",\"mem_L\":" << mem_L << ",\"cache_nodes\":" << num_nodes_to_cache
++              << ",\"page_search\":" << (use_page_search ? "true" : "false")
++              << ",\"use_ratio\":" << use_ratio
++              << ",\"loop_wall_seconds\":" << diff.count()
++              << ",\"loop_qps\":" << query_num / diff.count()
++              << ",\"load_rss_mib_floor\":" << load_mem << ",\"cache_rss_mib_floor\":" << cache_mem
++              << ",\"native_peak_rss_mib_floor\":" << getProcessPeakRSS()
++              << ",\"native_recall_percent\":" << recall
++              << ",\"native_io_cpu_timers_valid\":" << (use_page_search ? "false" : "true")
++              << ",\"stats_export_outside_timed_loop\":true}\n";
++    }
++
++    if (const char* bc_profile_prefix=std::getenv("BC_PROFILE_IO_PREFIX")) {
++      std::ofstream bc_trace(std::string(bc_profile_prefix)+"_L"+std::to_string(L)+".csv");
++      if(!bc_trace) throw std::runtime_error("Cannot open BC page timeline");
++      bc_trace<<"query_local_id,io_wave,read_offset,read_bytes,submit_begin_ns,submit_end_ns,compute_end_ns,wait_end_ns\n";
++      for(size_t bc_i=0;bc_i<query_num;++bc_i) {
++        for(size_t bc_w=0;bc_w<stats[bc_i].bc_waves.size();++bc_w) {
++          const auto& e=stats[bc_i].bc_waves[bc_w];
++          for(auto offset:e.offsets) bc_trace<<bc_i<<','<<bc_w<<','<<offset<<",4096,"<<e.submit_begin_ns<<','<<e.submit_end_ns<<','<<e.compute_end_ns<<','<<e.wait_end_ns<<'\n';
++        }
++      }
++    }
+     delete[] stats;
+   }
+ 
+@@ -340,6 +481,7 @@ int search_disk_index(
+   }
+ 
+   diskann::aligned_free(query);
++  if (bc_warmup) diskann::aligned_free(bc_warmup);
+   if (warmup != nullptr)
+     diskann::aligned_free(warmup);
+   return 0;

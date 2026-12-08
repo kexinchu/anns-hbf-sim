@@ -1,0 +1,11 @@
+# Conventional base PCA attribution control
+
+The previous `local_eig_geometry` and `pca_geometry` controls both learn rotations from queries. They do not establish a benefit over ordinary base-vector PCA.
+
+The added control fits an unscaled, full 200-dimensional PCA rotation separately to each IVF cell's base vectors. It reads no queries for page grouping and uses the exact previous recursive largest-variance split, deterministic tie breaking, five-vector capacity and global cross-cell tail handling. The complete 10M mapping has exactly 2M pages, all occupancy five. Construction took 142.41 seconds with four CPU threads on cloudsys01. The unchanged bank-placement routine then used the same frozen 32,768 training-query trace, taking 74.92 seconds. This bank placement is query-informed; the page grouping remains base-only.
+
+On the primary 1,024-query validation trace, base PCA requires 760.3984 senses and 20.890781 microseconds of modeled full-page service with trained bank placement. Query-metric grouping requires 776.5449 senses and 20.992229 microseconds. The paired service saving of .101448 microseconds has a normal 95% CI of [-.083555, .286451]; this validation latency difference is not statistically decisive. Both PCA mappings and source hashes were frozen before the separately authorized test replay.
+
+On the existing primary 1,024-query test, base PCA requires 749.1514 senses and 20.375354 microseconds. Relative to the unchanged query metric, it saves 14.3652 senses and .231042 microseconds (paired normal 95% CI [.036034, .426050]). Relative to the validation-selected SET variant, it saves 10.0674 senses and .470917 microseconds (CI [.263623, .678210]). Native GPU candidate replay gives the same PCA and metric costs; SET differs by .000977 senses with identical modeled time. No configuration was retuned on test.
+
+These results remove the claimed advantage attributable to query-learned page grouping in this comparison. They are HBF model results, not measured end-to-end latency or a new mechanism. Source and compact summaries: `baseline/base_pca_layout.py`, `base_pca_attribution_summary.json`, `base_pca_test_summary.json`. Remote frozen maps and hashes: cloudsys01 `/home/kec23008/ivf-shared-layout-2026-11-18/t2i/base_pca_control/`. No native 1B confirmation queries were used.

@@ -1,0 +1,47 @@
+{
+  "selections": {
+    "gorder": {
+      "8": {
+        "pool_mib": 8,
+        "pin_fraction": 0.5,
+        "budget": 128
+      },
+      "16": {
+        "pool_mib": 16,
+        "pin_fraction": 0.5,
+        "budget": 128
+      },
+      "32": {
+        "pool_mib": 32,
+        "pin_fraction": 0.9,
+        "budget": 128
+      }
+    },
+    "porder": {
+      "8": {
+        "pool_mib": 8,
+        "pin_fraction": 0.0,
+        "budget": 128
+      },
+      "16": {
+        "pool_mib": 16,
+        "pin_fraction": 0.5,
+        "budget": 128
+      },
+      "32": {
+        "pool_mib": 32,
+        "pin_fraction": 0.5,
+        "budget": 128
+      }
+    }
+  },
+  "selection": "validation first32 only; same ordinary top8 plus completion-driven exact bestfrontier lookahead",
+  "assumptions": "zero exact-score and graph/controller cost; diagnostic optimistic model, not measured E2E or optimal bound",
+  "memory": "no PQ; rawcache allocation charged same incremental pool; 1KiB score/ranking scratch",
+  "fresh_scope": "first256 fresh queries, not used for parameter selection",
+  "source_sha256": {
+    "streaming_simulator.py": "95d41fe9eddc5075f7e8d0d81af62d1b64f14b15d2b2b172d32a398d9028e514",
+    "streaming_policy.py": "569b750623d459ce27cae4048cd742ed6384562f6a9add0fbfc99ba07347bb8f",
+    "run_streaming.py": "b8b8939b85016ab0ed8b7b4ca9b84281c8439a1699ca420ad71e28d6eef6d3ed"
+  }
+}

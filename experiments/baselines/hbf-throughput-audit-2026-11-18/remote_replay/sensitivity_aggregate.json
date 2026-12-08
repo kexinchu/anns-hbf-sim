@@ -1,0 +1,1297 @@
+{
+  "complete": true,
+  "rows": 18,
+  "queries_per_seed": 1054,
+  "source_integrity_pass": true,
+  "strict_invariants_pass": true,
+  "aggregates": [
+    {
+      "name": "baseline",
+      "seeds": [
+        20261119,
+        20261120
+      ],
+      "mean_completed_qps": 23568.43682999559,
+      "mean_seed_p99_us": 2188.1517143710557,
+      "p99_by_seed_us": [
+        2439.375987864107,
+        1936.9274408780045
+      ],
+      "mean_bank_busy": 0.20224891823048252,
+      "mean_seed_max_bank_busy": 0.2171810571524856,
+      "mean_exact_batch_all_run": 22.26567082111437,
+      "stability": [
+        "no_overload_evidence_in_finite_window",
+        "no_overload_evidence_in_finite_window"
+      ],
+      "backlog_growth": [
+        -18,
+        3
+      ],
+      "config": {
+        "banks": 256,
+        "channels": 16,
+        "slots": 2,
+        "credits": 32,
+        "sense_us": 2.72,
+        "page_bytes": 4096,
+        "channel_bytes_per_us": 24000.0,
+        "host_cache_pages": 3958,
+        "max_active": 32,
+        "global_spec_window": 512,
+        "per_query_spec_window": 32,
+        "exact_cost_by_count": {
+          "0": 0.0,
+          "1": 1.6720952380952383,
+          "2": 1.7332698412698415,
+          "3": 1.7222698412698414,
+          "4": 1.7112698412698413,
+          "5": 1.7293015873015873,
+          "6": 1.7473333333333334,
+          "7": 1.7653650793650795,
+          "8": 1.7833968253968255,
+          "9": 2.14918253968254,
+          "10": 2.5149682539682545,
+          "11": 2.880753968253969,
+          "12": 3.2465396825396833,
+          "13": 3.2642777777777785,
+          "14": 3.2820158730158733,
+          "15": 3.2997539682539685,
+          "16": 3.3174920634920637,
+          "17": 3.5074880952380956,
+          "18": 3.6974841269841274,
+          "19": 3.887480158730159,
+          "20": 4.07747619047619,
+          "21": 4.2674722222222226,
+          "22": 4.457468253968254,
+          "23": 4.647464285714285,
+          "24": 4.837460317460318,
+          "25": 5.026412698412699,
+          "26": 5.215365079365079,
+          "27": 5.40431746031746,
+          "28": 5.593269841269841,
+          "29": 5.782222222222222,
+          "30": 5.971174603174603,
+          "31": 6.160126984126984,
+          "32": 6.349079365079365
+        },
+        "exact_intercept_us": 0.0,
+        "exact_per_vector_us": 0.0,
+        "gpu_mode": "dispatch_microbatch_max32",
+        "gpu_max_batch": 32,
+        "gpu_lanes": 1,
+        "coalesce_same_time": true,
+        "measurement_start_us": 20284.585142672327,
+        "measurement_end_us": 64848.53651773419,
+        "record_operations": false,
+        "record_gpu_batches": false,
+        "record_timeline": false,
+        "max_events": 100000000
+      },
+      "ledger": {
+        "method": "ordinary",
+        "max_active": 32,
+        "incremental": {
+          "pool_mib": 16,
+          "pool_bytes": 16777216,
+          "concurrency": 32,
+          "code_bytes": 0,
+          "asset_bytes": 0,
+          "query_scratch_bytes": 0,
+          "ranking_scratch_bytes_per_query": 0,
+          "cache_directory_bytes": 500000,
+          "cache_metadata_bytes_per_page": 16,
+          "cache_pages": 3958,
+          "cache_payload_bytes": 16211968,
+          "cache_entry_metadata_bytes": 63328,
+          "feasible": true,
+          "accounted_bytes": 16775296,
+          "unused_bytes": 1920,
+          "common_graph_upper_vectors_maps_search_state": "same for both; excluded from incremental pool"
+        },
+        "common_search_control": {
+          "per_query": {
+            "visited_bitset_bytes": 125000,
+            "candidate_heap_bytes": 131072,
+            "result_heap_bytes": 512,
+            "query_vector_bytes": 512,
+            "frontier_raw_staging_bytes": 16384,
+            "deferred_free_source_page_reserve_bytes": 131072,
+            "prefetch_workspace_bytes": 4096
+          },
+          "per_query_total_bytes": 408648,
+          "max_active_reserved_bytes": 13076736,
+          "global": {
+            "physical_read_records_bytes": 98304,
+            "query_read_references_bytes": 40960
+          },
+          "physical_read_record_capacity": 1536,
+          "per_query_window_capacity": 128,
+          "global_spec_window": 512,
+          "total_bytes": 13216000,
+          "candidate_heap_capacity_entries": 16384,
+          "source_retention_semantics": "up to32 current-wave page allocations per active query remain alive after logical LRU eviction until fused gather+exact completes; no copy and no extra cache hits for new queries; duplicate physical refs conservatively budgeted separately",
+          "representation": "modeled compact deployment payload; not native FAISS memory; fixed capacities, fail on overflow"
+        },
+        "incremental_plus_common_search_control_bytes": 29993216,
+        "shared_index_scope": "graph, upper raw vectors, vector/page/bank maps equal and excluded from both incremental budgets; add their identical deployment footprint separately",
+        "ingress_scope": "not-yet-admitted arrivals reside in external workload/host queue, no per-query GPU search allocation until admission",
+        "cache_scope": "ONE shared raw LRU and ONE pin set; ONE global code/codebook copy; max_active private PQ scratch reserved upfront, never per-query16MiB cache"
+      },
+      "cold_sense_overlap_counts": [
+        460372,
+        447671
+      ],
+      "transfer_overlap_counts": [
+        95228,
+        93860
+      ]
+    },
+    {
+      "name": "strict",
+      "seeds": [
+        20261119,
+        20261120
+      ],
+      "mean_completed_qps": 23601.379108034766,
+      "mean_seed_p99_us": 2284.702187024399,
+      "p99_by_seed_us": [
+        2532.3074421149745,
+        2037.0969319338237
+      ],
+      "mean_bank_busy": 0.20222763611943015,
+      "mean_seed_max_bank_busy": 0.21653608034166894,
+      "mean_exact_batch_all_run": 22.235999872038715,
+      "stability": [
+        "no_overload_evidence_in_finite_window",
+        "no_overload_evidence_in_finite_window"
+      ],
+      "backlog_growth": [
+        -18,
+        0
+      ],
+      "config": {
+        "banks": 256,
+        "channels": 16,
+        "slots": 2,
+        "credits": 32,
+        "sense_us": 2.72,
+        "page_bytes": 4096,
+        "channel_bytes_per_us": 24000.0,
+        "host_cache_pages": 3958,
+        "max_active": 32,
+        "global_spec_window": 512,
+        "per_query_spec_window": 32,
+        "exact_cost_by_count": {
+          "0": 0.0,
+          "1": 1.6720952380952383,
+          "2": 1.7332698412698415,
+          "3": 1.7222698412698414,
+          "4": 1.7112698412698413,
+          "5": 1.7293015873015873,
+          "6": 1.7473333333333334,
+          "7": 1.7653650793650795,
+          "8": 1.7833968253968255,
+          "9": 2.14918253968254,
+          "10": 2.5149682539682545,
+          "11": 2.880753968253969,
+          "12": 3.2465396825396833,
+          "13": 3.2642777777777785,
+          "14": 3.2820158730158733,
+          "15": 3.2997539682539685,
+          "16": 3.3174920634920637,
+          "17": 3.5074880952380956,
+          "18": 3.6974841269841274,
+          "19": 3.887480158730159,
+          "20": 4.07747619047619,
+          "21": 4.2674722222222226,
+          "22": 4.457468253968254,
+          "23": 4.647464285714285,
+          "24": 4.837460317460318,
+          "25": 5.026412698412699,
+          "26": 5.215365079365079,
+          "27": 5.40431746031746,
+          "28": 5.593269841269841,
+          "29": 5.782222222222222,
+          "30": 5.971174603174603,
+          "31": 6.160126984126984,
+          "32": 6.349079365079365
+        },
+        "exact_intercept_us": 0.0,
+        "exact_per_vector_us": 0.0,
+        "gpu_mode": "dispatch_microbatch_max32",
+        "gpu_max_batch": 32,
+        "gpu_lanes": 1,
+        "coalesce_same_time": true,
+        "measurement_start_us": 20284.585142672327,
+        "measurement_end_us": 64848.53651773419,
+        "record_operations": false,
+        "record_gpu_batches": false,
+        "record_timeline": false,
+        "max_events": 100000000
+      },
+      "ledger": {
+        "method": "ordinary",
+        "max_active": 32,
+        "incremental": {
+          "pool_mib": 16,
+          "pool_bytes": 16777216,
+          "concurrency": 32,
+          "code_bytes": 0,
+          "asset_bytes": 0,
+          "query_scratch_bytes": 0,
+          "ranking_scratch_bytes_per_query": 0,
+          "cache_directory_bytes": 500000,
+          "cache_metadata_bytes_per_page": 16,
+          "cache_pages": 3958,
+          "cache_payload_bytes": 16211968,
+          "cache_entry_metadata_bytes": 63328,
+          "feasible": true,
+          "accounted_bytes": 16775296,
+          "unused_bytes": 1920,
+          "common_graph_upper_vectors_maps_search_state": "same for both; excluded from incremental pool"
+        },
+        "common_search_control": {
+          "per_query": {
+            "visited_bitset_bytes": 125000,
+            "candidate_heap_bytes": 131072,
+            "result_heap_bytes": 512,
+            "query_vector_bytes": 512,
+            "frontier_raw_staging_bytes": 16384,
+            "deferred_free_source_page_reserve_bytes": 131072,
+            "prefetch_workspace_bytes": 4096
+          },
+          "per_query_total_bytes": 408648,
+          "max_active_reserved_bytes": 13076736,
+          "global": {
+            "physical_read_records_bytes": 98304,
+            "query_read_references_bytes": 40960
+          },
+          "physical_read_record_capacity": 1536,
+          "per_query_window_capacity": 128,
+          "global_spec_window": 512,
+          "total_bytes": 13216000,
+          "candidate_heap_capacity_entries": 16384,
+          "source_retention_semantics": "up to32 current-wave page allocations per active query remain alive after logical LRU eviction until fused gather+exact completes; no copy and no extra cache hits for new queries; duplicate physical refs conservatively budgeted separately",
+          "representation": "modeled compact deployment payload; not native FAISS memory; fixed capacities, fail on overflow"
+        },
+        "incremental_plus_common_search_control_bytes": 29993216,
+        "shared_index_scope": "graph, upper raw vectors, vector/page/bank maps equal and excluded from both incremental budgets; add their identical deployment footprint separately",
+        "ingress_scope": "not-yet-admitted arrivals reside in external workload/host queue, no per-query GPU search allocation until admission",
+        "cache_scope": "ONE shared raw LRU and ONE pin set; ONE global code/codebook copy; max_active private PQ scratch reserved upfront, never per-query16MiB cache"
+      },
+      "cold_sense_overlap_counts": [
+        0,
+        0
+      ],
+      "transfer_overlap_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "sense_quarter",
+      "seeds": [
+        20261119,
+        20261120
+      ],
+      "mean_completed_qps": 23568.197758412003,
+      "mean_seed_p99_us": 2051.9376057446716,
+      "p99_by_seed_us": [
+        2275.816924347955,
+        1828.0582871413878
+      ],
+      "mean_bank_busy": 0.05057500972980923,
+      "mean_seed_max_bank_busy": 0.05426004309913225,
+      "mean_exact_batch_all_run": 22.33283232246475,
+      "stability": [
+        "no_overload_evidence_in_finite_window",
+        "no_overload_evidence_in_finite_window"
+      ],
+      "backlog_growth": [
+        -17,
+        2
+      ],
+      "config": {
+        "banks": 256,
+        "channels": 16,
+        "slots": 2,
+        "credits": 32,
+        "sense_us": 0.68,
+        "page_bytes": 4096,
+        "channel_bytes_per_us": 24000.0,
+        "host_cache_pages": 3958,
+        "max_active": 32,
+        "global_spec_window": 512,
+        "per_query_spec_window": 32,
+        "exact_cost_by_count": {
+          "0": 0.0,
+          "1": 1.6720952380952383,
+          "2": 1.7332698412698415,
+          "3": 1.7222698412698414,
+          "4": 1.7112698412698413,
+          "5": 1.7293015873015873,
+          "6": 1.7473333333333334,
+          "7": 1.7653650793650795,
+          "8": 1.7833968253968255,
+          "9": 2.14918253968254,
+          "10": 2.5149682539682545,
+          "11": 2.880753968253969,
+          "12": 3.2465396825396833,
+          "13": 3.2642777777777785,
+          "14": 3.2820158730158733,
+          "15": 3.2997539682539685,
+          "16": 3.3174920634920637,
+          "17": 3.5074880952380956,
+          "18": 3.6974841269841274,
+          "19": 3.887480158730159,
+          "20": 4.07747619047619,
+          "21": 4.2674722222222226,
+          "22": 4.457468253968254,
+          "23": 4.647464285714285,
+          "24": 4.837460317460318,
+          "25": 5.026412698412699,
+          "26": 5.215365079365079,
+          "27": 5.40431746031746,
+          "28": 5.593269841269841,
+          "29": 5.782222222222222,
+          "30": 5.971174603174603,
+          "31": 6.160126984126984,
+          "32": 6.349079365079365
+        },
+        "exact_intercept_us": 0.0,
+        "exact_per_vector_us": 0.0,
+        "gpu_mode": "dispatch_microbatch_max32",
+        "gpu_max_batch": 32,
+        "gpu_lanes": 1,
+        "coalesce_same_time": true,
+        "measurement_start_us": 20284.585142672327,
+        "measurement_end_us": 64848.53651773419,
+        "record_operations": false,
+        "record_gpu_batches": false,
+        "record_timeline": false,
+        "max_events": 100000000
+      },
+      "ledger": {
+        "method": "ordinary",
+        "max_active": 32,
+        "incremental": {
+          "pool_mib": 16,
+          "pool_bytes": 16777216,
+          "concurrency": 32,
+          "code_bytes": 0,
+          "asset_bytes": 0,
+          "query_scratch_bytes": 0,
+          "ranking_scratch_bytes_per_query": 0,
+          "cache_directory_bytes": 500000,
+          "cache_metadata_bytes_per_page": 16,
+          "cache_pages": 3958,
+          "cache_payload_bytes": 16211968,
+          "cache_entry_metadata_bytes": 63328,
+          "feasible": true,
+          "accounted_bytes": 16775296,
+          "unused_bytes": 1920,
+          "common_graph_upper_vectors_maps_search_state": "same for both; excluded from incremental pool"
+        },
+        "common_search_control": {
+          "per_query": {
+            "visited_bitset_bytes": 125000,
+            "candidate_heap_bytes": 131072,
+            "result_heap_bytes": 512,
+            "query_vector_bytes": 512,
+            "frontier_raw_staging_bytes": 16384,
+            "deferred_free_source_page_reserve_bytes": 131072,
+            "prefetch_workspace_bytes": 4096
+          },
+          "per_query_total_bytes": 408648,
+          "max_active_reserved_bytes": 13076736,
+          "global": {
+            "physical_read_records_bytes": 98304,
+            "query_read_references_bytes": 40960
+          },
+          "physical_read_record_capacity": 1536,
+          "per_query_window_capacity": 128,
+          "global_spec_window": 512,
+          "total_bytes": 13216000,
+          "candidate_heap_capacity_entries": 16384,
+          "source_retention_semantics": "up to32 current-wave page allocations per active query remain alive after logical LRU eviction until fused gather+exact completes; no copy and no extra cache hits for new queries; duplicate physical refs conservatively budgeted separately",
+          "representation": "modeled compact deployment payload; not native FAISS memory; fixed capacities, fail on overflow"
+        },
+        "incremental_plus_common_search_control_bytes": 29993216,
+        "shared_index_scope": "graph, upper raw vectors, vector/page/bank maps equal and excluded from both incremental budgets; add their identical deployment footprint separately",
+        "ingress_scope": "not-yet-admitted arrivals reside in external workload/host queue, no per-query GPU search allocation until admission",
+        "cache_scope": "ONE shared raw LRU and ONE pin set; ONE global code/codebook copy; max_active private PQ scratch reserved upfront, never per-query16MiB cache"
+      },
+      "cold_sense_overlap_counts": [
+        459404,
+        445806
+      ],
+      "transfer_overlap_counts": [
+        51688,
+        51469
+      ]
+    },
+    {
+      "name": "sense4",
+      "seeds": [
+        20261119,
+        20261120
+      ],
+      "mean_completed_qps": 14606.314900767078,
+      "mean_seed_p99_us": 43908.34616546493,
+      "p99_by_seed_us": [
+        45261.27838999891,
+        42555.41394093095
+      ],
+      "mean_bank_busy": 0.5012286593313994,
+      "mean_seed_max_bank_busy": 0.5408824696727397,
+      "mean_exact_batch_all_run": 13.64898092500244,
+      "stability": [
+        "overload_evidence",
+        "overload_evidence"
+      ],
+      "backlog_growth": [
+        403,
+        389
+      ],
+      "config": {
+        "banks": 256,
+        "channels": 16,
+        "slots": 2,
+        "credits": 32,
+        "sense_us": 10.88,
+        "page_bytes": 4096,
+        "channel_bytes_per_us": 24000.0,
+        "host_cache_pages": 3958,
+        "max_active": 32,
+        "global_spec_window": 512,
+        "per_query_spec_window": 32,
+        "exact_cost_by_count": {
+          "0": 0.0,
+          "1": 1.6720952380952383,
+          "2": 1.7332698412698415,
+          "3": 1.7222698412698414,
+          "4": 1.7112698412698413,
+          "5": 1.7293015873015873,
+          "6": 1.7473333333333334,
+          "7": 1.7653650793650795,
+          "8": 1.7833968253968255,
+          "9": 2.14918253968254,
+          "10": 2.5149682539682545,
+          "11": 2.880753968253969,
+          "12": 3.2465396825396833,
+          "13": 3.2642777777777785,
+          "14": 3.2820158730158733,
+          "15": 3.2997539682539685,
+          "16": 3.3174920634920637,
+          "17": 3.5074880952380956,
+          "18": 3.6974841269841274,
+          "19": 3.887480158730159,
+          "20": 4.07747619047619,
+          "21": 4.2674722222222226,
+          "22": 4.457468253968254,
+          "23": 4.647464285714285,
+          "24": 4.837460317460318,
+          "25": 5.026412698412699,
+          "26": 5.215365079365079,
+          "27": 5.40431746031746,
+          "28": 5.593269841269841,
+          "29": 5.782222222222222,
+          "30": 5.971174603174603,
+          "31": 6.160126984126984,
+          "32": 6.349079365079365
+        },
+        "exact_intercept_us": 0.0,
+        "exact_per_vector_us": 0.0,
+        "gpu_mode": "dispatch_microbatch_max32",
+        "gpu_max_batch": 32,
+        "gpu_lanes": 1,
+        "coalesce_same_time": true,
+        "measurement_start_us": 20284.585142672327,
+        "measurement_end_us": 64848.53651773419,
+        "record_operations": false,
+        "record_gpu_batches": false,
+        "record_timeline": false,
+        "max_events": 100000000
+      },
+      "ledger": {
+        "method": "ordinary",
+        "max_active": 32,
+        "incremental": {
+          "pool_mib": 16,
+          "pool_bytes": 16777216,
+          "concurrency": 32,
+          "code_bytes": 0,
+          "asset_bytes": 0,
+          "query_scratch_bytes": 0,
+          "ranking_scratch_bytes_per_query": 0,
+          "cache_directory_bytes": 500000,
+          "cache_metadata_bytes_per_page": 16,
+          "cache_pages": 3958,
+          "cache_payload_bytes": 16211968,
+          "cache_entry_metadata_bytes": 63328,
+          "feasible": true,
+          "accounted_bytes": 16775296,
+          "unused_bytes": 1920,
+          "common_graph_upper_vectors_maps_search_state": "same for both; excluded from incremental pool"
+        },
+        "common_search_control": {
+          "per_query": {
+            "visited_bitset_bytes": 125000,
+            "candidate_heap_bytes": 131072,
+            "result_heap_bytes": 512,
+            "query_vector_bytes": 512,
+            "frontier_raw_staging_bytes": 16384,
+            "deferred_free_source_page_reserve_bytes": 131072,
+            "prefetch_workspace_bytes": 4096
+          },
+          "per_query_total_bytes": 408648,
+          "max_active_reserved_bytes": 13076736,
+          "global": {
+            "physical_read_records_bytes": 98304,
+            "query_read_references_bytes": 40960
+          },
+          "physical_read_record_capacity": 1536,
+          "per_query_window_capacity": 128,
+          "global_spec_window": 512,
+          "total_bytes": 13216000,
+          "candidate_heap_capacity_entries": 16384,
+          "source_retention_semantics": "up to32 current-wave page allocations per active query remain alive after logical LRU eviction until fused gather+exact completes; no copy and no extra cache hits for new queries; duplicate physical refs conservatively budgeted separately",
+          "representation": "modeled compact deployment payload; not native FAISS memory; fixed capacities, fail on overflow"
+        },
+        "incremental_plus_common_search_control_bytes": 29993216,
+        "shared_index_scope": "graph, upper raw vectors, vector/page/bank maps equal and excluded from both incremental budgets; add their identical deployment footprint separately",
+        "ingress_scope": "not-yet-admitted arrivals reside in external workload/host queue, no per-query GPU search allocation until admission",
+        "cache_scope": "ONE shared raw LRU and ONE pin set; ONE global code/codebook copy; max_active private PQ scratch reserved upfront, never per-query16MiB cache"
+      },
+      "cold_sense_overlap_counts": [
+        537011,
+        538179
+      ],
+      "transfer_overlap_counts": [
+        281411,
+        283218
+      ]
+    },
+    {
+      "name": "link4",
+      "seeds": [
+        20261119,
+        20261120
+      ],
+      "mean_completed_qps": 23601.857251201942,
+      "mean_seed_p99_us": 2195.4758553764436,
+      "p99_by_seed_us": [
+        2436.408908672803,
+        1954.542802080084
+      ],
+      "mean_bank_busy": 0.202325305589406,
+      "mean_seed_max_bank_busy": 0.21707844855640873,
+      "mean_exact_batch_all_run": 22.26942032117828,
+      "stability": [
+        "no_overload_evidence_in_finite_window",
+        "no_overload_evidence_in_finite_window"
+      ],
+      "backlog_growth": [
+        -20,
+        2
+      ],
+      "config": {
+        "banks": 256,
+        "channels": 16,
+        "slots": 2,
+        "credits": 32,
+        "sense_us": 2.72,
+        "page_bytes": 4096,
+        "channel_bytes_per_us": 96000,
+        "host_cache_pages": 3958,
+        "max_active": 32,
+        "global_spec_window": 512,
+        "per_query_spec_window": 32,
+        "exact_cost_by_count": {
+          "0": 0.0,
+          "1": 1.6720952380952383,
+          "2": 1.7332698412698415,
+          "3": 1.7222698412698414,
+          "4": 1.7112698412698413,
+          "5": 1.7293015873015873,
+          "6": 1.7473333333333334,
+          "7": 1.7653650793650795,
+          "8": 1.7833968253968255,
+          "9": 2.14918253968254,
+          "10": 2.5149682539682545,
+          "11": 2.880753968253969,
+          "12": 3.2465396825396833,
+          "13": 3.2642777777777785,
+          "14": 3.2820158730158733,
+          "15": 3.2997539682539685,
+          "16": 3.3174920634920637,
+          "17": 3.5074880952380956,
+          "18": 3.6974841269841274,
+          "19": 3.887480158730159,
+          "20": 4.07747619047619,
+          "21": 4.2674722222222226,
+          "22": 4.457468253968254,
+          "23": 4.647464285714285,
+          "24": 4.837460317460318,
+          "25": 5.026412698412699,
+          "26": 5.215365079365079,
+          "27": 5.40431746031746,
+          "28": 5.593269841269841,
+          "29": 5.782222222222222,
+          "30": 5.971174603174603,
+          "31": 6.160126984126984,
+          "32": 6.349079365079365
+        },
+        "exact_intercept_us": 0.0,
+        "exact_per_vector_us": 0.0,
+        "gpu_mode": "dispatch_microbatch_max32",
+        "gpu_max_batch": 32,
+        "gpu_lanes": 1,
+        "coalesce_same_time": true,
+        "measurement_start_us": 20284.585142672327,
+        "measurement_end_us": 64848.53651773419,
+        "record_operations": false,
+        "record_gpu_batches": false,
+        "record_timeline": false,
+        "max_events": 100000000
+      },
+      "ledger": {
+        "method": "ordinary",
+        "max_active": 32,
+        "incremental": {
+          "pool_mib": 16,
+          "pool_bytes": 16777216,
+          "concurrency": 32,
+          "code_bytes": 0,
+          "asset_bytes": 0,
+          "query_scratch_bytes": 0,
+          "ranking_scratch_bytes_per_query": 0,
+          "cache_directory_bytes": 500000,
+          "cache_metadata_bytes_per_page": 16,
+          "cache_pages": 3958,
+          "cache_payload_bytes": 16211968,
+          "cache_entry_metadata_bytes": 63328,
+          "feasible": true,
+          "accounted_bytes": 16775296,
+          "unused_bytes": 1920,
+          "common_graph_upper_vectors_maps_search_state": "same for both; excluded from incremental pool"
+        },
+        "common_search_control": {
+          "per_query": {
+            "visited_bitset_bytes": 125000,
+            "candidate_heap_bytes": 131072,
+            "result_heap_bytes": 512,
+            "query_vector_bytes": 512,
+            "frontier_raw_staging_bytes": 16384,
+            "deferred_free_source_page_reserve_bytes": 131072,
+            "prefetch_workspace_bytes": 4096
+          },
+          "per_query_total_bytes": 408648,
+          "max_active_reserved_bytes": 13076736,
+          "global": {
+            "physical_read_records_bytes": 98304,
+            "query_read_references_bytes": 40960
+          },
+          "physical_read_record_capacity": 1536,
+          "per_query_window_capacity": 128,
+          "global_spec_window": 512,
+          "total_bytes": 13216000,
+          "candidate_heap_capacity_entries": 16384,
+          "source_retention_semantics": "up to32 current-wave page allocations per active query remain alive after logical LRU eviction until fused gather+exact completes; no copy and no extra cache hits for new queries; duplicate physical refs conservatively budgeted separately",
+          "representation": "modeled compact deployment payload; not native FAISS memory; fixed capacities, fail on overflow"
+        },
+        "incremental_plus_common_search_control_bytes": 29993216,
+        "shared_index_scope": "graph, upper raw vectors, vector/page/bank maps equal and excluded from both incremental budgets; add their identical deployment footprint separately",
+        "ingress_scope": "not-yet-admitted arrivals reside in external workload/host queue, no per-query GPU search allocation until admission",
+        "cache_scope": "ONE shared raw LRU and ONE pin set; ONE global code/codebook copy; max_active private PQ scratch reserved upfront, never per-query16MiB cache"
+      },
+      "cold_sense_overlap_counts": [
+        460230,
+        447892
+      ],
+      "transfer_overlap_counts": [
+        96633,
+        94715
+      ]
+    },
+    {
+      "name": "gpu_half",
+      "seeds": [
+        20261119,
+        20261120
+      ],
+      "mean_completed_qps": 23478.439110972173,
+      "mean_seed_p99_us": 824.8891302606744,
+      "p99_by_seed_us": [
+        832.9207324489857,
+        816.857528072363
+      ],
+      "mean_bank_busy": 0.18750902145206028,
+      "mean_seed_max_bank_busy": 0.200747262093237,
+      "mean_exact_batch_all_run": 11.33268420474121,
+      "stability": [
+        "no_overload_evidence_in_finite_window",
+        "no_overload_evidence_in_finite_window"
+      ],
+      "backlog_growth": [
+        -9,
+        2
+      ],
+      "config": {
+        "banks": 256,
+        "channels": 16,
+        "slots": 2,
+        "credits": 32,
+        "sense_us": 2.72,
+        "page_bytes": 4096,
+        "channel_bytes_per_us": 24000.0,
+        "host_cache_pages": 3958,
+        "max_active": 32,
+        "global_spec_window": 512,
+        "per_query_spec_window": 32,
+        "exact_cost_by_count": {
+          "0": 0.0,
+          "1": 1.6720952380952383,
+          "2": 1.7332698412698415,
+          "3": 1.7222698412698414,
+          "4": 1.7112698412698413,
+          "5": 1.7293015873015873,
+          "6": 1.7473333333333334,
+          "7": 1.7653650793650795,
+          "8": 1.7833968253968255,
+          "9": 2.14918253968254,
+          "10": 2.5149682539682545,
+          "11": 2.880753968253969,
+          "12": 3.2465396825396833,
+          "13": 3.2642777777777785,
+          "14": 3.2820158730158733,
+          "15": 3.2997539682539685,
+          "16": 3.3174920634920637,
+          "17": 3.5074880952380956,
+          "18": 3.6974841269841274,
+          "19": 3.887480158730159,
+          "20": 4.07747619047619,
+          "21": 4.2674722222222226,
+          "22": 4.457468253968254,
+          "23": 4.647464285714285,
+          "24": 4.837460317460318,
+          "25": 5.026412698412699,
+          "26": 5.215365079365079,
+          "27": 5.40431746031746,
+          "28": 5.593269841269841,
+          "29": 5.782222222222222,
+          "30": 5.971174603174603,
+          "31": 6.160126984126984,
+          "32": 6.349079365079365
+        },
+        "exact_intercept_us": 0.0,
+        "exact_per_vector_us": 0.0,
+        "gpu_mode": "dispatch_microbatch_max32",
+        "gpu_max_batch": 32,
+        "gpu_lanes": 1,
+        "coalesce_same_time": true,
+        "measurement_start_us": 20284.585142672327,
+        "measurement_end_us": 64848.53651773419,
+        "record_operations": false,
+        "record_gpu_batches": false,
+        "record_timeline": false,
+        "max_events": 100000000
+      },
+      "ledger": {
+        "method": "ordinary",
+        "max_active": 32,
+        "incremental": {
+          "pool_mib": 16,
+          "pool_bytes": 16777216,
+          "concurrency": 32,
+          "code_bytes": 0,
+          "asset_bytes": 0,
+          "query_scratch_bytes": 0,
+          "ranking_scratch_bytes_per_query": 0,
+          "cache_directory_bytes": 500000,
+          "cache_metadata_bytes_per_page": 16,
+          "cache_pages": 3958,
+          "cache_payload_bytes": 16211968,
+          "cache_entry_metadata_bytes": 63328,
+          "feasible": true,
+          "accounted_bytes": 16775296,
+          "unused_bytes": 1920,
+          "common_graph_upper_vectors_maps_search_state": "same for both; excluded from incremental pool"
+        },
+        "common_search_control": {
+          "per_query": {
+            "visited_bitset_bytes": 125000,
+            "candidate_heap_bytes": 131072,
+            "result_heap_bytes": 512,
+            "query_vector_bytes": 512,
+            "frontier_raw_staging_bytes": 16384,
+            "deferred_free_source_page_reserve_bytes": 131072,
+            "prefetch_workspace_bytes": 4096
+          },
+          "per_query_total_bytes": 408648,
+          "max_active_reserved_bytes": 13076736,
+          "global": {
+            "physical_read_records_bytes": 98304,
+            "query_read_references_bytes": 40960
+          },
+          "physical_read_record_capacity": 1536,
+          "per_query_window_capacity": 128,
+          "global_spec_window": 512,
+          "total_bytes": 13216000,
+          "candidate_heap_capacity_entries": 16384,
+          "source_retention_semantics": "up to32 current-wave page allocations per active query remain alive after logical LRU eviction until fused gather+exact completes; no copy and no extra cache hits for new queries; duplicate physical refs conservatively budgeted separately",
+          "representation": "modeled compact deployment payload; not native FAISS memory; fixed capacities, fail on overflow"
+        },
+        "incremental_plus_common_search_control_bytes": 29993216,
+        "shared_index_scope": "graph, upper raw vectors, vector/page/bank maps equal and excluded from both incremental budgets; add their identical deployment footprint separately",
+        "ingress_scope": "not-yet-admitted arrivals reside in external workload/host queue, no per-query GPU search allocation until admission",
+        "cache_scope": "ONE shared raw LRU and ONE pin set; ONE global code/codebook copy; max_active private PQ scratch reserved upfront, never per-query16MiB cache"
+      },
+      "cold_sense_overlap_counts": [
+        269476,
+        250294
+      ],
+      "transfer_overlap_counts": [
+        86905,
+        81371
+      ]
+    },
+    {
+      "name": "slots8",
+      "seeds": [
+        20261119,
+        20261120
+      ],
+      "mean_completed_qps": 23579.41758934198,
+      "mean_seed_p99_us": 2199.449610980817,
+      "p99_by_seed_us": [
+        2432.688276819088,
+        1966.2109451425463
+      ],
+      "mean_bank_busy": 0.20226133516645584,
+      "mean_seed_max_bank_busy": 0.21670382478043776,
+      "mean_exact_batch_all_run": 22.282013968315773,
+      "stability": [
+        "no_overload_evidence_in_finite_window",
+        "no_overload_evidence_in_finite_window"
+      ],
+      "backlog_growth": [
+        -18,
+        2
+      ],
+      "config": {
+        "banks": 256,
+        "channels": 16,
+        "slots": 8,
+        "credits": 32,
+        "sense_us": 2.72,
+        "page_bytes": 4096,
+        "channel_bytes_per_us": 24000.0,
+        "host_cache_pages": 3958,
+        "max_active": 32,
+        "global_spec_window": 512,
+        "per_query_spec_window": 32,
+        "exact_cost_by_count": {
+          "0": 0.0,
+          "1": 1.6720952380952383,
+          "2": 1.7332698412698415,
+          "3": 1.7222698412698414,
+          "4": 1.7112698412698413,
+          "5": 1.7293015873015873,
+          "6": 1.7473333333333334,
+          "7": 1.7653650793650795,
+          "8": 1.7833968253968255,
+          "9": 2.14918253968254,
+          "10": 2.5149682539682545,
+          "11": 2.880753968253969,
+          "12": 3.2465396825396833,
+          "13": 3.2642777777777785,
+          "14": 3.2820158730158733,
+          "15": 3.2997539682539685,
+          "16": 3.3174920634920637,
+          "17": 3.5074880952380956,
+          "18": 3.6974841269841274,
+          "19": 3.887480158730159,
+          "20": 4.07747619047619,
+          "21": 4.2674722222222226,
+          "22": 4.457468253968254,
+          "23": 4.647464285714285,
+          "24": 4.837460317460318,
+          "25": 5.026412698412699,
+          "26": 5.215365079365079,
+          "27": 5.40431746031746,
+          "28": 5.593269841269841,
+          "29": 5.782222222222222,
+          "30": 5.971174603174603,
+          "31": 6.160126984126984,
+          "32": 6.349079365079365
+        },
+        "exact_intercept_us": 0.0,
+        "exact_per_vector_us": 0.0,
+        "gpu_mode": "dispatch_microbatch_max32",
+        "gpu_max_batch": 32,
+        "gpu_lanes": 1,
+        "coalesce_same_time": true,
+        "measurement_start_us": 20284.585142672327,
+        "measurement_end_us": 64848.53651773419,
+        "record_operations": false,
+        "record_gpu_batches": false,
+        "record_timeline": false,
+        "max_events": 100000000
+      },
+      "ledger": {
+        "method": "ordinary",
+        "max_active": 32,
+        "incremental": {
+          "pool_mib": 16,
+          "pool_bytes": 16777216,
+          "concurrency": 32,
+          "code_bytes": 0,
+          "asset_bytes": 0,
+          "query_scratch_bytes": 0,
+          "ranking_scratch_bytes_per_query": 0,
+          "cache_directory_bytes": 500000,
+          "cache_metadata_bytes_per_page": 16,
+          "cache_pages": 3958,
+          "cache_payload_bytes": 16211968,
+          "cache_entry_metadata_bytes": 63328,
+          "feasible": true,
+          "accounted_bytes": 16775296,
+          "unused_bytes": 1920,
+          "common_graph_upper_vectors_maps_search_state": "same for both; excluded from incremental pool"
+        },
+        "common_search_control": {
+          "per_query": {
+            "visited_bitset_bytes": 125000,
+            "candidate_heap_bytes": 131072,
+            "result_heap_bytes": 512,
+            "query_vector_bytes": 512,
+            "frontier_raw_staging_bytes": 16384,
+            "deferred_free_source_page_reserve_bytes": 131072,
+            "prefetch_workspace_bytes": 4096
+          },
+          "per_query_total_bytes": 408648,
+          "max_active_reserved_bytes": 13076736,
+          "global": {
+            "physical_read_records_bytes": 98304,
+            "query_read_references_bytes": 40960
+          },
+          "physical_read_record_capacity": 1536,
+          "per_query_window_capacity": 128,
+          "global_spec_window": 512,
+          "total_bytes": 13216000,
+          "candidate_heap_capacity_entries": 16384,
+          "source_retention_semantics": "up to32 current-wave page allocations per active query remain alive after logical LRU eviction until fused gather+exact completes; no copy and no extra cache hits for new queries; duplicate physical refs conservatively budgeted separately",
+          "representation": "modeled compact deployment payload; not native FAISS memory; fixed capacities, fail on overflow"
+        },
+        "incremental_plus_common_search_control_bytes": 29993216,
+        "shared_index_scope": "graph, upper raw vectors, vector/page/bank maps equal and excluded from both incremental budgets; add their identical deployment footprint separately",
+        "ingress_scope": "not-yet-admitted arrivals reside in external workload/host queue, no per-query GPU search allocation until admission",
+        "cache_scope": "ONE shared raw LRU and ONE pin set; ONE global code/codebook copy; max_active private PQ scratch reserved upfront, never per-query16MiB cache"
+      },
+      "cold_sense_overlap_counts": [
+        460277,
+        447364
+      ],
+      "transfer_overlap_counts": [
+        95320,
+        93241
+      ]
+    },
+    {
+      "name": "cache32m",
+      "seeds": [
+        20261119,
+        20261120
+      ],
+      "mean_completed_qps": 23545.997168135633,
+      "mean_seed_p99_us": 1961.665845861771,
+      "p99_by_seed_us": [
+        2160.6557351135475,
+        1762.6759566099945
+      ],
+      "mean_bank_busy": 0.17769024259065183,
+      "mean_seed_max_bank_busy": 0.19053869485583794,
+      "mean_exact_batch_all_run": 22.34767276820417,
+      "stability": [
+        "no_overload_evidence_in_finite_window",
+        "no_overload_evidence_in_finite_window"
+      ],
+      "backlog_growth": [
+        -16,
+        3
+      ],
+      "config": {
+        "banks": 256,
+        "channels": 16,
+        "slots": 2,
+        "credits": 32,
+        "sense_us": 2.72,
+        "page_bytes": 4096,
+        "channel_bytes_per_us": 24000.0,
+        "host_cache_pages": 8038,
+        "max_active": 32,
+        "global_spec_window": 512,
+        "per_query_spec_window": 32,
+        "exact_cost_by_count": {
+          "0": 0.0,
+          "1": 1.6720952380952383,
+          "2": 1.7332698412698415,
+          "3": 1.7222698412698414,
+          "4": 1.7112698412698413,
+          "5": 1.7293015873015873,
+          "6": 1.7473333333333334,
+          "7": 1.7653650793650795,
+          "8": 1.7833968253968255,
+          "9": 2.14918253968254,
+          "10": 2.5149682539682545,
+          "11": 2.880753968253969,
+          "12": 3.2465396825396833,
+          "13": 3.2642777777777785,
+          "14": 3.2820158730158733,
+          "15": 3.2997539682539685,
+          "16": 3.3174920634920637,
+          "17": 3.5074880952380956,
+          "18": 3.6974841269841274,
+          "19": 3.887480158730159,
+          "20": 4.07747619047619,
+          "21": 4.2674722222222226,
+          "22": 4.457468253968254,
+          "23": 4.647464285714285,
+          "24": 4.837460317460318,
+          "25": 5.026412698412699,
+          "26": 5.215365079365079,
+          "27": 5.40431746031746,
+          "28": 5.593269841269841,
+          "29": 5.782222222222222,
+          "30": 5.971174603174603,
+          "31": 6.160126984126984,
+          "32": 6.349079365079365
+        },
+        "exact_intercept_us": 0.0,
+        "exact_per_vector_us": 0.0,
+        "gpu_mode": "dispatch_microbatch_max32",
+        "gpu_max_batch": 32,
+        "gpu_lanes": 1,
+        "coalesce_same_time": true,
+        "measurement_start_us": 20284.585142672327,
+        "measurement_end_us": 64848.53651773419,
+        "record_operations": false,
+        "record_gpu_batches": false,
+        "record_timeline": false,
+        "max_events": 100000000
+      },
+      "ledger": {
+        "method": "ordinary",
+        "max_active": 32,
+        "incremental": {
+          "pool_mib": 32,
+          "pool_bytes": 33554432,
+          "concurrency": 32,
+          "code_bytes": 0,
+          "asset_bytes": 0,
+          "query_scratch_bytes": 0,
+          "ranking_scratch_bytes_per_query": 0,
+          "cache_directory_bytes": 500000,
+          "cache_metadata_bytes_per_page": 16,
+          "cache_pages": 8038,
+          "cache_payload_bytes": 32923648,
+          "cache_entry_metadata_bytes": 128608,
+          "feasible": true,
+          "accounted_bytes": 33552256,
+          "unused_bytes": 2176,
+          "common_graph_upper_vectors_maps_search_state": "same for both; excluded from incremental pool"
+        },
+        "common_search_control": {
+          "per_query": {
+            "visited_bitset_bytes": 125000,
+            "candidate_heap_bytes": 131072,
+            "result_heap_bytes": 512,
+            "query_vector_bytes": 512,
+            "frontier_raw_staging_bytes": 16384,
+            "deferred_free_source_page_reserve_bytes": 131072,
+            "prefetch_workspace_bytes": 4096
+          },
+          "per_query_total_bytes": 408648,
+          "max_active_reserved_bytes": 13076736,
+          "global": {
+            "physical_read_records_bytes": 98304,
+            "query_read_references_bytes": 40960
+          },
+          "physical_read_record_capacity": 1536,
+          "per_query_window_capacity": 128,
+          "global_spec_window": 512,
+          "total_bytes": 13216000,
+          "candidate_heap_capacity_entries": 16384,
+          "source_retention_semantics": "up to32 current-wave page allocations per active query remain alive after logical LRU eviction until fused gather+exact completes; no copy and no extra cache hits for new queries; duplicate physical refs conservatively budgeted separately",
+          "representation": "modeled compact deployment payload; not native FAISS memory; fixed capacities, fail on overflow"
+        },
+        "incremental_plus_common_search_control_bytes": 46770432,
+        "shared_index_scope": "graph, upper raw vectors, vector/page/bank maps equal and excluded from both incremental budgets; add their identical deployment footprint separately",
+        "ingress_scope": "not-yet-admitted arrivals reside in external workload/host queue, no per-query GPU search allocation until admission",
+        "cache_scope": "ONE shared raw LRU and ONE pin set; ONE global code/codebook copy; max_active private PQ scratch reserved upfront, never per-query16MiB cache"
+      },
+      "cold_sense_overlap_counts": [
+        370069,
+        357306
+      ],
+      "transfer_overlap_counts": [
+        80091,
+        79068
+      ]
+    },
+    {
+      "name": "credits8",
+      "seeds": [
+        20261119,
+        20261120
+      ],
+      "mean_completed_qps": 23579.178517758395,
+      "mean_seed_p99_us": 2304.957373221053,
+      "p99_by_seed_us": [
+        2570.7225166235926,
+        2039.1922298185134
+      ],
+      "mean_bank_busy": 0.2021147534330336,
+      "mean_seed_max_bank_busy": 0.21654538260742376,
+      "mean_exact_batch_all_run": 22.233994684764056,
+      "stability": [
+        "no_overload_evidence_in_finite_window",
+        "no_overload_evidence_in_finite_window"
+      ],
+      "backlog_growth": [
+        -17,
+        1
+      ],
+      "config": {
+        "banks": 256,
+        "channels": 16,
+        "slots": 2,
+        "credits": 8,
+        "sense_us": 2.72,
+        "page_bytes": 4096,
+        "channel_bytes_per_us": 24000.0,
+        "host_cache_pages": 3958,
+        "max_active": 32,
+        "global_spec_window": 512,
+        "per_query_spec_window": 32,
+        "exact_cost_by_count": {
+          "0": 0.0,
+          "1": 1.6720952380952383,
+          "2": 1.7332698412698415,
+          "3": 1.7222698412698414,
+          "4": 1.7112698412698413,
+          "5": 1.7293015873015873,
+          "6": 1.7473333333333334,
+          "7": 1.7653650793650795,
+          "8": 1.7833968253968255,
+          "9": 2.14918253968254,
+          "10": 2.5149682539682545,
+          "11": 2.880753968253969,
+          "12": 3.2465396825396833,
+          "13": 3.2642777777777785,
+          "14": 3.2820158730158733,
+          "15": 3.2997539682539685,
+          "16": 3.3174920634920637,
+          "17": 3.5074880952380956,
+          "18": 3.6974841269841274,
+          "19": 3.887480158730159,
+          "20": 4.07747619047619,
+          "21": 4.2674722222222226,
+          "22": 4.457468253968254,
+          "23": 4.647464285714285,
+          "24": 4.837460317460318,
+          "25": 5.026412698412699,
+          "26": 5.215365079365079,
+          "27": 5.40431746031746,
+          "28": 5.593269841269841,
+          "29": 5.782222222222222,
+          "30": 5.971174603174603,
+          "31": 6.160126984126984,
+          "32": 6.349079365079365
+        },
+        "exact_intercept_us": 0.0,
+        "exact_per_vector_us": 0.0,
+        "gpu_mode": "dispatch_microbatch_max32",
+        "gpu_max_batch": 32,
+        "gpu_lanes": 1,
+        "coalesce_same_time": true,
+        "measurement_start_us": 20284.585142672327,
+        "measurement_end_us": 64848.53651773419,
+        "record_operations": false,
+        "record_gpu_batches": false,
+        "record_timeline": false,
+        "max_events": 100000000
+      },
+      "ledger": {
+        "method": "ordinary",
+        "max_active": 32,
+        "incremental": {
+          "pool_mib": 16,
+          "pool_bytes": 16777216,
+          "concurrency": 32,
+          "code_bytes": 0,
+          "asset_bytes": 0,
+          "query_scratch_bytes": 0,
+          "ranking_scratch_bytes_per_query": 0,
+          "cache_directory_bytes": 500000,
+          "cache_metadata_bytes_per_page": 16,
+          "cache_pages": 3958,
+          "cache_payload_bytes": 16211968,
+          "cache_entry_metadata_bytes": 63328,
+          "feasible": true,
+          "accounted_bytes": 16775296,
+          "unused_bytes": 1920,
+          "common_graph_upper_vectors_maps_search_state": "same for both; excluded from incremental pool"
+        },
+        "common_search_control": {
+          "per_query": {
+            "visited_bitset_bytes": 125000,
+            "candidate_heap_bytes": 131072,
+            "result_heap_bytes": 512,
+            "query_vector_bytes": 512,
+            "frontier_raw_staging_bytes": 16384,
+            "deferred_free_source_page_reserve_bytes": 131072,
+            "prefetch_workspace_bytes": 4096
+          },
+          "per_query_total_bytes": 408648,
+          "max_active_reserved_bytes": 13076736,
+          "global": {
+            "physical_read_records_bytes": 98304,
+            "query_read_references_bytes": 40960
+          },
+          "physical_read_record_capacity": 1536,
+          "per_query_window_capacity": 128,
+          "global_spec_window": 512,
+          "total_bytes": 13216000,
+          "candidate_heap_capacity_entries": 16384,
+          "source_retention_semantics": "up to32 current-wave page allocations per active query remain alive after logical LRU eviction until fused gather+exact completes; no copy and no extra cache hits for new queries; duplicate physical refs conservatively budgeted separately",
+          "representation": "modeled compact deployment payload; not native FAISS memory; fixed capacities, fail on overflow"
+        },
+        "incremental_plus_common_search_control_bytes": 29993216,
+        "shared_index_scope": "graph, upper raw vectors, vector/page/bank maps equal and excluded from both incremental budgets; add their identical deployment footprint separately",
+        "ingress_scope": "not-yet-admitted arrivals reside in external workload/host queue, no per-query GPU search allocation until admission",
+        "cache_scope": "ONE shared raw LRU and ONE pin set; ONE global code/codebook copy; max_active private PQ scratch reserved upfront, never per-query16MiB cache"
+      },
+      "cold_sense_overlap_counts": [
+        319801,
+        314843
+      ],
+      "transfer_overlap_counts": [
+        201813,
+        194665
+      ]
+    }
+  ],
+  "scope": "two-seed fixed-policy finite-window sensitivity at 24k offered QPS; p99 is mean of seed quantiles; no CI/capacity claim",
+  "resource_counterfactuals": [
+    "sense_quarter",
+    "sense4",
+    "link4",
+    "gpu_half",
+    "slots8",
+    "cache32m"
+  ],
+  "count_scope": "exact batch and overlap counts include warmup and drain; busy uses measurement window"
+}

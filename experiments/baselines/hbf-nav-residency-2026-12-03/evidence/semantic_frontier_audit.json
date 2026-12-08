@@ -1,0 +1,147 @@
+{
+  "passed": true,
+  "capped_partial_cache_passed": true,
+  "identity": {
+    "driver_sha256": "9339754664fcb425e91dfc5868830b8cf50d6fe9f025b82aec930593fb2d9ed0",
+    "index": {
+      "path": "/dev/shm/hbf-diskann-kec23008-20261123/laion_unique_disk.index",
+      "bytes": 40978354176,
+      "mtime_ns": 1795473030302298563
+    },
+    "query": {
+      "path": "/home/kec23008/ANNS-Data/LAION10M/query.10k.fbin",
+      "bytes": 20480008,
+      "mtime_ns": 1773172815197229026
+    },
+    "pq_prefix": "/home/kec23008/hbf-diskann-2026-11-23/laion256_pq",
+    "pq_files": [
+      {
+        "path": "/home/kec23008/hbf-diskann-2026-11-23/laion256_pq_compressed.bin",
+        "bytes": 2561146888,
+        "mtime_ns": 1795473059303566775
+      },
+      {
+        "path": "/home/kec23008/hbf-diskann-2026-11-23/laion256_pq_pivots.bin",
+        "bytes": 531484,
+        "mtime_ns": 1795472875887551173
+      }
+    ]
+  },
+  "trace_query_id_scope": "local_to_driver_slice; source_row=4096+trace_query_id",
+  "cases": [
+    {
+      "name": "coupled",
+      "expanded_identical": true,
+      "output_bit_identical": true,
+      "nav": {
+        "adjacency_cache_nodes": 0,
+        "adjacency_cache_gpu_bytes": 0,
+        "adjacency_cache_host_map_bytes": 0,
+        "repetitions": [
+          {
+            "rep": 0,
+            "navigation_node_requests": 6184,
+            "external_node_requests": 6184,
+            "adjacency_hits": 0,
+            "record_page_hits": 0,
+            "full_resident_hits": 0,
+            "submitted_host_control_waves": 779,
+            "nonempty_external_waves": 779
+          }
+        ]
+      }
+    },
+    {
+      "name": "deferred",
+      "expanded_identical": true,
+      "output_bit_identical": true,
+      "nav": {
+        "adjacency_cache_nodes": 0,
+        "adjacency_cache_gpu_bytes": 0,
+        "adjacency_cache_host_map_bytes": 0,
+        "repetitions": [
+          {
+            "rep": 0,
+            "navigation_node_requests": 6184,
+            "external_node_requests": 6184,
+            "adjacency_hits": 0,
+            "record_page_hits": 0,
+            "full_resident_hits": 0,
+            "submitted_host_control_waves": 779,
+            "nonempty_external_waves": 779
+          }
+        ]
+      }
+    },
+    {
+      "name": "hot",
+      "expanded_identical": true,
+      "output_bit_identical": true,
+      "nav": {
+        "adjacency_cache_nodes": 16384,
+        "adjacency_cache_gpu_bytes": 44277760,
+        "adjacency_cache_host_map_bytes": 40017920,
+        "repetitions": [
+          {
+            "rep": 0,
+            "navigation_node_requests": 6184,
+            "external_node_requests": 6144,
+            "adjacency_hits": 40,
+            "record_page_hits": 0,
+            "full_resident_hits": 0,
+            "submitted_host_control_waves": 779,
+            "nonempty_external_waves": 778
+          }
+        ]
+      }
+    },
+    {
+      "name": "critical",
+      "expanded_identical": true,
+      "output_bit_identical": true,
+      "nav": {
+        "adjacency_cache_nodes": 16384,
+        "adjacency_cache_gpu_bytes": 44277760,
+        "adjacency_cache_host_map_bytes": 40017920,
+        "repetitions": [
+          {
+            "rep": 0,
+            "navigation_node_requests": 6184,
+            "external_node_requests": 6144,
+            "adjacency_hits": 40,
+            "record_page_hits": 0,
+            "full_resident_hits": 0,
+            "submitted_host_control_waves": 779,
+            "nonempty_external_waves": 778
+          }
+        ]
+      }
+    },
+    {
+      "name": "full",
+      "expanded_identical": true,
+      "output_bit_identical": true,
+      "nav": {
+        "adjacency_cache_nodes": 0,
+        "adjacency_cache_gpu_bytes": 0,
+        "adjacency_cache_host_map_bytes": 0,
+        "repetitions": [
+          {
+            "rep": 0,
+            "navigation_node_requests": 6184,
+            "external_node_requests": 0,
+            "adjacency_hits": 0,
+            "record_page_hits": 0,
+            "full_resident_hits": 6184,
+            "submitted_host_control_waves": 779,
+            "nonempty_external_waves": 0
+          }
+        ]
+      }
+    }
+  ],
+  "event_output_identical": true,
+  "mixed_hit_miss_covered": true,
+  "mixed_fixture_scope": "Correctness-only calibration-path fixture, forbidden as a performance/training ranking",
+  "missing": "packed-raw cache control not run in this fixed-record-layout protocol"
+}

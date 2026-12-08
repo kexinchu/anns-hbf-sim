@@ -1,0 +1,267 @@
+diff --git a/apps/search_disk_index.cpp b/apps/search_disk_index.cpp
+index e96a39d..d50af74 100644
+--- a/apps/search_disk_index.cpp
++++ b/apps/search_disk_index.cpp
+@@ -1,3 +1,4 @@
++#include <unordered_set>
+ // Copyright (c) Microsoft Corporation. All rights reserved.
+ // Licensed under the MIT license.
+ 
+@@ -105,6 +106,13 @@ int search_disk_index(diskann::Metric &metric, const std::string &index_path_pre
+         diskann::cout << ", io_limit: " << search_io_limit << "." << std::endl;
+ 
+     std::string warmup_query_file = index_path_prefix + "_sample_data.bin";
++    const char *bc_warmup_path = std::getenv("BC_WARMUP_FILE");
++    const bool bc_warmup_enabled = bc_warmup_path && *bc_warmup_path;
++    if (bc_warmup_enabled) {
++        warmup_query_file = bc_warmup_path;
++        if (!file_exists(warmup_query_file) || beamwidth == 0 || Lvec.size() != 1)
++            throw std::runtime_error("BC warmup requires existing file, explicit W, and one L per process");
++    }
+ 
+     // load query bin
+     T *query = nullptr;
+@@ -165,18 +173,10 @@ int search_disk_index(diskann::Metric &metric, const std::string &index_path_pre
+         }
+     }
+ 
+-    if (num_nodes_to_cache > 0) {
+-        std::vector<uint32_t> node_list;
+-        diskann::cout << "Caching " << num_nodes_to_cache << " nodes around medoid(s)" << std::endl;
+-        _pFlashIndex->cache_bfs_levels(num_nodes_to_cache, node_list);
+-        // if (num_nodes_to_cache > 0)
+-        //     _pFlashIndex->generate_cache_list_from_sample_queries(warmup_query_file, 15, 6, num_nodes_to_cache,
+-        //     num_threads, node_list);
+-        _pFlashIndex->load_cache_list(node_list);
+-        node_list.clear();
+-        node_list.shrink_to_fit();
+-    }
+-
++    // Sample-driven node-cache selection calls native search, so its AiSAQ
++    // reader contexts and medoid PQ data must already exist. Default BFS keeps
++    // the upstream initialization order; both routes initialize exactly once.
++    auto bc_initialize_aisaq = [&]() -> int {
+     /* load pq cache */
+     if (aisaq_search_config.aisaq) {
+         if (!aisaq_search_config.aisaq_deprecated) {
+@@ -201,13 +201,69 @@ int search_disk_index(diskann::Metric &metric, const std::string &index_path_pre
+         }
+     }
+ 
++        return 0;
++    };
++    const char *bc_train_init = std::getenv("BC_CACHE_TRAIN_FILE");
++    const bool bc_init_before_training = aisaq_search_config.aisaq && num_nodes_to_cache > 0 &&
++                                         bc_train_init && *bc_train_init;
++    if (bc_init_before_training && bc_initialize_aisaq() != 0) return -1;
++
++    if (num_nodes_to_cache > 0) {
++        std::vector<uint32_t> node_list;
++        const char *bc_train = std::getenv("BC_CACHE_TRAIN_FILE");
++        if (bc_train && *bc_train) {
++            if (!file_exists(bc_train) || beamwidth == 0 || Lvec.size() != 1)
++                throw std::runtime_error("BC cache training requires existing file, explicit W, and one L");
++            diskann::cout << "BC cache training via official sample-query selector: file=" << bc_train
++                          << " L=" << Lvec[0] << " W=" << beamwidth << " requested_nodes=" << num_nodes_to_cache << std::endl;
++            const auto bc_train_start = std::chrono::steady_clock::now();
++            _pFlashIndex->generate_cache_list_from_sample_queries(bc_train, Lvec[0], beamwidth,
++                                                                num_nodes_to_cache, num_threads, node_list,
++                                                                &aisaq_search_config);
++            const auto bc_train_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
++                std::chrono::steady_clock::now() - bc_train_start).count();
++            diskann::cout << "BC cache training ns=" << bc_train_ns << std::endl;
++            const char *bc_hybrid = std::getenv("BC_CACHE_HYBRID");
++            if (bc_hybrid && std::string(bc_hybrid) == "1") {
++                const size_t bc_goal = std::min(static_cast<size_t>(num_nodes_to_cache),
++                                                static_cast<size_t>(_pFlashIndex->get_num_points()));
++                std::vector<uint32_t> bc_bfs;
++                _pFlashIndex->cache_bfs_levels(std::min(bc_goal + node_list.size(),
++                                                        static_cast<size_t>(_pFlashIndex->get_num_points())), bc_bfs);
++                std::unordered_set<uint32_t> bc_seen(node_list.begin(), node_list.end());
++                for (uint32_t bc_id : bc_bfs) {
++                    if (node_list.size() == bc_goal) break;
++                    if (bc_seen.insert(bc_id).second) node_list.push_back(bc_id);
++                }
++                if (node_list.size() != bc_goal) throw std::runtime_error("BC hybrid BFS fill did not reach target");
++            }
++        } else {
++            diskann::cout << "Caching " << num_nodes_to_cache << " nodes around medoid(s)" << std::endl;
++            _pFlashIndex->cache_bfs_levels(num_nodes_to_cache, node_list);
++        }
++        diskann::cout << "BC selected cache nodes=" << node_list.size() << std::endl;
++        const char *bc_cache_out = std::getenv("BC_CACHE_IDS_FILE");
++        if (bc_cache_out && *bc_cache_out) {
++            std::ofstream bc_out(bc_cache_out, std::ios::binary);
++            const uint64_t bc_n = node_list.size();
++            bc_out.write(reinterpret_cast<const char *>(&bc_n), sizeof(bc_n));
++            bc_out.write(reinterpret_cast<const char *>(node_list.data()), node_list.size() * sizeof(uint32_t));
++            if (!bc_out) throw std::runtime_error("BC cache node-list export failed");
++        }
++        _pFlashIndex->load_cache_list(node_list);
++        node_list.clear();
++        node_list.shrink_to_fit();
++    }
++
++    if (!bc_init_before_training && bc_initialize_aisaq() != 0) return -1;
++
+     omp_set_num_threads(num_threads);
+ 
+-    uint64_t warmup_L = 20;
++    uint64_t warmup_L = bc_warmup_enabled ? Lvec.front() : 20;
+     uint64_t warmup_num = 0, warmup_dim = 0, warmup_aligned_dim = 0;
+     T *warmup = nullptr;
+ 
+-    if (WARMUP)
++    if (WARMUP || bc_warmup_enabled)
+     {
+         if (file_exists(warmup_query_file))
+         {
+@@ -232,17 +288,25 @@ int search_disk_index(diskann::Metric &metric, const std::string &index_path_pre
+             }
+         }
+         diskann::cout << "Warming up index... " << std::flush;
+-        std::vector<uint64_t> warmup_result_ids_64(warmup_num, 0);
+-        std::vector<float> warmup_result_dists(warmup_num, 0);
++        if (warmup_dim != query_dim) throw std::runtime_error("Warmup dimension mismatch");
++        const uint32_t warmup_k = bc_warmup_enabled ? recall_at : 1;
++        std::vector<uint64_t> warmup_result_ids_64(warmup_num * warmup_k, 0);
++        std::vector<float> warmup_result_dists(warmup_num * warmup_k, 0);
+ 
+ #pragma omp parallel for schedule(dynamic, 1)
+         for (int64_t i = 0; i < (int64_t)warmup_num; i++)
+         {
+-            _pFlashIndex->cached_beam_search(warmup + (i * warmup_aligned_dim), 1, warmup_L,
+-                                             warmup_result_ids_64.data() + (i * 1),
+-                                             warmup_result_dists.data() + (i * 1), 4);
++            _pFlashIndex->cached_beam_search(warmup + (i * warmup_aligned_dim), warmup_k, warmup_L,
++                                             warmup_result_ids_64.data() + (i * warmup_k),
++                                             warmup_result_dists.data() + (i * warmup_k),
++                                             bc_warmup_enabled ? beamwidth : 4,
++                                             use_reorder_data, nullptr, &aisaq_search_config);
+         }
+         diskann::cout << "..done" << std::endl;
++        if (bc_warmup_enabled) {
++            diskann::aligned_free(warmup);
++            warmup = nullptr;
++        }
+     }
+ 
+     diskann::cout.setf(std::ios_base::fixed, std::ios_base::floatfield);
+@@ -294,11 +358,13 @@ int search_disk_index(diskann::Metric &metric, const std::string &index_path_pre
+         auto stats = new diskann::QueryStats[query_num];
+ 
+         std::vector<uint64_t> query_result_ids_64(recall_at * query_num);
++        std::vector<uint64_t> bc_wrapper_ns(query_num);
+         auto s = std::chrono::high_resolution_clock::now();
+ 
+ #pragma omp parallel for schedule(dynamic, 1)
+         for (int64_t i = 0; i < (int64_t)query_num; i++)
+         {
++            const auto bc_query_start=std::chrono::steady_clock::now();
+             if (!filtered_search)
+             {
+                 _pFlashIndex->cached_beam_search(query + (i * query_aligned_dim), recall_at, L,
+@@ -323,6 +389,7 @@ int search_disk_index(diskann::Metric &metric, const std::string &index_path_pre
+                     query_result_dists[test_id].data() + (i * recall_at), optimized_beamwidth, true, label_for_search,
+                     use_reorder_data, stats + i, &aisaq_search_config);
+             }
++            bc_wrapper_ns[i]=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-bc_query_start).count();
+         }
+         auto e = std::chrono::high_resolution_clock::now();
+         std::chrono::duration<double> diff = e - s;
+@@ -363,6 +430,15 @@ int search_disk_index(diskann::Metric &metric, const std::string &index_path_pre
+         }
+         else
+             diskann::cout << std::endl;
++        std::ofstream wrapper(result_output_prefix + "_" + std::to_string(L) + "_wrapper.csv");
++        wrapper << "query_row,wrapper_ns,native_us,io_us,cpu_us,n_ios,native_hops,n_cmps,n_cache_hits\n";
++        wrapper << std::setprecision(17);
++        for (uint64_t qi=0;qi<query_num;++qi) {
++            const auto &x=stats[qi];
++            wrapper << qi << ',' << bc_wrapper_ns[qi] << ',' << x.total_us << ',' << x.io_us << ',' << x.cpu_us << ',' << x.n_ios << ',' << x.n_hops << ',' << x.n_cmps << ',' << x.n_cache_hits << '\n';
++        }
++        std::ofstream driver(result_output_prefix + "_" + std::to_string(L) + "_driver.json");
++        driver << std::setprecision(17) << "{\"queries\":" << query_num << ",\"seconds\":" << diff.count() << ",\"qps\":" << qps << ",\"native_recall_percent\":" << recall << "}\n";
+         delete[] stats;
+     }
+ 
+diff --git a/include/pq_flash_index.h b/include/pq_flash_index.h
+index 70cfd8a..abd7284 100644
+--- a/include/pq_flash_index.h
++++ b/include/pq_flash_index.h
+@@ -67,12 +67,14 @@ template <typename T, typename LabelT = uint32_t> class PQFlashIndex
+     DISKANN_DLLEXPORT void generate_cache_list_from_sample_queries(MemoryMappedFiles &files, std::string sample_bin,
+                                                                    uint64_t l_search, uint64_t beamwidth,
+                                                                    uint64_t num_nodes_to_cache, uint32_t nthreads,
+-                                                                   std::vector<uint32_t> &node_list);
++                                                                   std::vector<uint32_t> &node_list,
++                                                                   const struct aisaq_search_config *bc_config = nullptr);
+ #else
+     DISKANN_DLLEXPORT void generate_cache_list_from_sample_queries(std::string sample_bin, uint64_t l_search,
+                                                                    uint64_t beamwidth, uint64_t num_nodes_to_cache,
+                                                                    uint32_t num_threads,
+-                                                                   std::vector<uint32_t> &node_list);
++                                                                   std::vector<uint32_t> &node_list,
++                                                                   const struct aisaq_search_config *bc_config = nullptr);
+ #endif
+ 
+     DISKANN_DLLEXPORT void cache_bfs_levels(uint64_t num_nodes_to_cache, std::vector<uint32_t> &node_list,
+diff --git a/src/pq_flash_index.cpp b/src/pq_flash_index.cpp
+index 0eced9a..482bf3f 100644
+--- a/src/pq_flash_index.cpp
++++ b/src/pq_flash_index.cpp
+@@ -703,14 +703,16 @@ template <typename T, typename LabelT>
+ void PQFlashIndex<T, LabelT>::generate_cache_list_from_sample_queries(MemoryMappedFiles &files, std::string sample_bin,
+                                                                       uint64_t l_search, uint64_t beamwidth,
+                                                                       uint64_t num_nodes_to_cache, uint32_t nthreads,
+-                                                                      std::vector<uint32_t> &node_list)
++                                                                      std::vector<uint32_t> &node_list,
++                                                                      const struct aisaq_search_config *bc_config)
+ {
+ #else
+ template <typename T, typename LabelT>
+ void PQFlashIndex<T, LabelT>::generate_cache_list_from_sample_queries(std::string sample_bin, uint64_t l_search,
+                                                                       uint64_t beamwidth, uint64_t num_nodes_to_cache,
+                                                                       uint32_t nthreads,
+-                                                                      std::vector<uint32_t> &node_list)
++                                                                      std::vector<uint32_t> &node_list,
++                                                                      const struct aisaq_search_config *bc_config)
+ {
+ #endif
+     if (num_nodes_to_cache >= this->_num_points)
+@@ -772,7 +774,7 @@ void PQFlashIndex<T, LabelT>::generate_cache_list_from_sample_queries(std::strin
+         // concurrently update the node_visit_counter to track most visited nodes. The last false is to not use the
+         // "use_reorder_data" option which enables a final reranking if the disk index itself contains only PQ data.
+         cached_beam_search(samples + (i * sample_aligned_dim), 1, l_search, tmp_result_ids_64.data() + i,
+-                           tmp_result_dists.data() + i, beamwidth, filtered_search, label_for_search, false);
++                           tmp_result_dists.data() + i, beamwidth, filtered_search, label_for_search, false, nullptr, bc_config);
+     }
+ 
+     std::sort(this->_node_visit_counter.begin(), _node_visit_counter.end(),
+@@ -788,6 +790,14 @@ void PQFlashIndex<T, LabelT>::generate_cache_list_from_sample_queries(std::strin
+         node_list.push_back(this->_node_visit_counter[i].first);
+     }
+     this->_count_visited_nodes = false;
++    const auto bc_positive = std::count_if(this->_node_visit_counter.begin(), this->_node_visit_counter.end(),
++                                         [](const std::pair<uint32_t, uint32_t> &x) { return x.second > 0; });
++    diskann::cout << "BC cache training distinct visited nodes=" << bc_positive << std::endl;
++    const char *bc_hybrid = std::getenv("BC_CACHE_HYBRID");
++    if (bc_hybrid && std::string(bc_hybrid) == "1") {
++        node_list.resize(std::min(node_list.size(), static_cast<size_t>(bc_positive)));
++        diskann::cout << "BC hybrid positive cached nodes=" << node_list.size() << std::endl;
++    }
+ 
+     diskann::aligned_free(samples);
+ }
+@@ -802,7 +812,10 @@ void PQFlashIndex<T, LabelT>::cache_bfs_levels(uint64_t num_nodes_to_cache, std:
+     tsl::robin_set<uint32_t> node_set;
+ 
+     // Do not cache more than 10% of the nodes in the index
+-    uint64_t tenp_nodes = (uint64_t)(std::round(this->_num_points * 0.1));
++    const char *bc_uncap = std::getenv("BC_CACHE_UNCAP_BFS");
++    const bool bc_uncapped_bfs = bc_uncap && std::string(bc_uncap) == "1";
++    uint64_t tenp_nodes = bc_uncapped_bfs ? this->_num_points : (uint64_t)(std::round(this->_num_points * 0.1));
++    if (bc_uncapped_bfs) diskann::cout << "BC BFS cap explicitly raised to index size=" << this->_num_points << std::endl;
+     if (num_nodes_to_cache > tenp_nodes)
+     {
+         diskann::cout << "Reducing nodes to cache from: " << num_nodes_to_cache << " to: " << tenp_nodes

@@ -1,0 +1,402 @@
+{
+  "complete": true,
+  "all_checks_pass": true,
+  "prefix": "correctness_v2",
+  "cases": 3,
+  "rows": [
+    {
+      "tag": "correctness_v2_b0",
+      "config": {
+        "tag": "correctness_v2_b0",
+        "bits": 8,
+        "k": 20000,
+        "active": 4,
+        "workers": 32,
+        "backend": 0,
+        "inflight": 16,
+        "cache_mb": 0,
+        "gap": 8,
+        "extent": 64,
+        "start": 0,
+        "count": 8,
+        "rate": 0,
+        "duration": 120,
+        "seed": 20261121,
+        "verify": 8,
+        "trace": true,
+        "trace_queries": 8,
+        "demands": false,
+        "profile": true
+      },
+      "phase": "smoke",
+      "qps": 17.428263822827148,
+      "p99_ms": 323.60073176000003,
+      "recall": 0.9,
+      "cpu_reference_queries": 8,
+      "process_cpu_s": 0.6882590000000004,
+      "native_thread_cpu_s": 0.37,
+      "sampled_native_cpu_s": 0.513927573,
+      "profiled_queries": 8,
+      "profiled_extents": 11947,
+      "observed_sampled_peak_reads": 16,
+      "per_disk_sampled_peak_reads": [
+        16,
+        16
+      ],
+      "io_mean_ms": 178.73448475,
+      "sampled_native_diagnostics": {
+        "profiled_requests": 8,
+        "profiled_rids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "extents": 11947,
+        "scope": "Only declared bounded samples. Measured thread CPU excludes other kernel threads/interrupts and uninstrumented dispatch. caller contains build/submit/drain; do not add nested fields. copy and cache_put are separate. uring CPU shares are batch-accounted. eligible-to-admitted includes sequential submission, not pure credit blocking. Completion proxy includes kernel/device wait and scheduling, never NAND-only time.",
+        "thread_cpu_ms_per_sampled_query": {
+          "caller_cpu_ns": 23.72370225,
+          "build_cpu_ns": 0.399340875,
+          "submit_cpu_ns": 23.315545375,
+          "credit_wait_cpu_ns": 19.549361125,
+          "drain_wait_cpu_ns": 0.006949875
+        },
+        "worker_cpu_ms_per_sampled_query": {
+          "read_cpu_ns": 32.385244375,
+          "copy_cpu_ns": 8.132,
+          "cache_put_cpu_ns": 0.0,
+          "submit_cpu_share_ns": 0.0,
+          "reap_cpu_share_ns": 0.0
+        },
+        "per_disk": {
+          "0": {
+            "extents": 3990,
+            "eligible_to_admitted_ms": {
+              "mean": 125.11908097568922,
+              "p50": 73.967509,
+              "p99": 307.64344149000004,
+              "max": 309.83987
+            },
+            "native_queue_ms": {
+              "mean": 2.6395101709273185,
+              "p50": 2.3340615,
+              "p99": 7.85212249,
+              "max": 9.111583
+            },
+            "completion_proxy_ms": {
+              "mean": 0.532379711528822,
+              "p50": 0.3766125,
+              "p99": 2.415593230000001,
+              "max": 3.537247
+            },
+            "read_cpu_ms": {
+              "mean": 0.020484866917293235,
+              "p50": 0.015848,
+              "p99": 0.08468635000000005,
+              "max": 0.182609
+            }
+          },
+          "1": {
+            "extents": 7957,
+            "eligible_to_admitted_ms": {
+              "mean": 146.17625632436847,
+              "p50": 129.405538,
+              "p99": 309.6973656,
+              "max": 311.65321
+            },
+            "native_queue_ms": {
+              "mean": 2.249610385321101,
+              "p50": 1.940353,
+              "p99": 5.0864259999999994,
+              "max": 8.854072
+            },
+            "completion_proxy_ms": {
+              "mean": 0.6100437576976246,
+              "p50": 0.405404,
+              "p99": 2.4900598799999987,
+              "max": 4.13856
+            },
+            "read_cpu_ms": {
+              "mean": 0.022288216161870048,
+              "p50": 0.017912,
+              "p99": 0.07695583999999998,
+              "max": 0.19372
+            }
+          }
+        }
+      },
+      "read_bytes": 663887872,
+      "cache_hits": 0,
+      "page_requests": 82003,
+      "results_sha256": "cb2c0a02fb54c73df527c6865a39fcad5e9b3777b5cd9b46f1829b3e0cfdc19a",
+      "detail_sha256": "dc37883fa0bd7f1db025b745ee0cad1215bdf9bf7f397f061fa5e541dfea721d"
+    },
+    {
+      "tag": "correctness_v2_b1",
+      "config": {
+        "tag": "correctness_v2_b1",
+        "bits": 8,
+        "k": 20000,
+        "active": 4,
+        "workers": 32,
+        "backend": 1,
+        "inflight": 16,
+        "cache_mb": 0,
+        "gap": 8,
+        "extent": 64,
+        "start": 0,
+        "count": 8,
+        "rate": 0,
+        "duration": 120,
+        "seed": 20261121,
+        "verify": 8,
+        "trace": true,
+        "trace_queries": 8,
+        "demands": false,
+        "profile": true
+      },
+      "phase": "smoke",
+      "qps": 22.533831118056337,
+      "p99_ms": 233.10270992999997,
+      "recall": 0.9,
+      "cpu_reference_queries": 8,
+      "process_cpu_s": 0.48552200000000045,
+      "native_thread_cpu_s": 0.17,
+      "sampled_native_cpu_s": 0.339881476,
+      "profiled_queries": 8,
+      "profiled_extents": 11947,
+      "observed_sampled_peak_reads": 16,
+      "per_disk_sampled_peak_reads": [
+        8,
+        8
+      ],
+      "io_mean_ms": 127.35210512500001,
+      "sampled_native_diagnostics": {
+        "profiled_requests": 8,
+        "profiled_rids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "extents": 11947,
+        "scope": "Only declared bounded samples. Measured thread CPU excludes other kernel threads/interrupts and uninstrumented dispatch. caller contains build/submit/drain; do not add nested fields. copy and cache_put are separate. uring CPU shares are batch-accounted. eligible-to-admitted includes sequential submission, not pure credit blocking. Completion proxy includes kernel/device wait and scheduling, never NAND-only time.",
+        "thread_cpu_ms_per_sampled_query": {
+          "caller_cpu_ns": 17.1940135,
+          "build_cpu_ns": 0.342188625,
+          "submit_cpu_ns": 16.843937125,
+          "credit_wait_cpu_ns": 14.309854375,
+          "drain_wait_cpu_ns": 0.006050875
+        },
+        "worker_cpu_ms_per_sampled_query": {
+          "read_cpu_ns": 18.29740475,
+          "copy_cpu_ns": 6.99376625,
+          "cache_put_cpu_ns": 0.0,
+          "submit_cpu_share_ns": 0.0,
+          "reap_cpu_share_ns": 0.0
+        },
+        "per_disk": {
+          "0": {
+            "extents": 3990,
+            "eligible_to_admitted_ms": {
+              "mean": 70.26239584887217,
+              "p50": 59.924524500000004,
+              "p99": 163.61785976000002,
+              "max": 164.267738
+            },
+            "native_queue_ms": {
+              "mean": 1.8743131528822057,
+              "p50": 1.8197640000000002,
+              "p99": 4.1568224800000015,
+              "max": 4.616106
+            },
+            "completion_proxy_ms": {
+              "mean": 0.4622042604010026,
+              "p50": 0.41412150000000003,
+              "p99": 1.3867000000000003,
+              "max": 2.186108
+            },
+            "read_cpu_ms": {
+              "mean": 0.009998360401002505,
+              "p50": 0.0077675,
+              "p99": 0.03779863000000001,
+              "max": 0.069782
+            }
+          },
+          "1": {
+            "extents": 7957,
+            "eligible_to_admitted_ms": {
+              "mean": 94.3149022411713,
+              "p50": 79.540287,
+              "p99": 222.79649599999996,
+              "max": 224.838972
+            },
+            "native_queue_ms": {
+              "mean": 1.2880144901344726,
+              "p50": 1.00599,
+              "p99": 3.637478319999991,
+              "max": 4.610843
+            },
+            "completion_proxy_ms": {
+              "mean": 0.3161011593565414,
+              "p50": 0.209377,
+              "p99": 1.6516129999999996,
+              "max": 3.031665
+            },
+            "read_cpu_ms": {
+              "mean": 0.013382654266683424,
+              "p50": 0.009927,
+              "p99": 0.059193679999999985,
+              "max": 0.119065
+            }
+          }
+        }
+      },
+      "read_bytes": 663887872,
+      "cache_hits": 0,
+      "page_requests": 82003,
+      "results_sha256": "198443885572069d925717f6713eaa02e11b1dc5f7e8d3ab2e8d3bed63a309df",
+      "detail_sha256": "478d8bff96ef2d237b60ccbf699ebffb5c046c9354ce861302e4e3871146cd00"
+    },
+    {
+      "tag": "correctness_v2_b2",
+      "config": {
+        "tag": "correctness_v2_b2",
+        "bits": 8,
+        "k": 20000,
+        "active": 4,
+        "workers": 32,
+        "backend": 2,
+        "inflight": 16,
+        "cache_mb": 0,
+        "gap": 8,
+        "extent": 64,
+        "start": 0,
+        "count": 8,
+        "rate": 0,
+        "duration": 120,
+        "seed": 20261121,
+        "verify": 8,
+        "trace": true,
+        "trace_queries": 8,
+        "demands": false,
+        "profile": true
+      },
+      "phase": "smoke",
+      "qps": 24.73814962388643,
+      "p99_ms": 231.49528819,
+      "recall": 0.9,
+      "cpu_reference_queries": 8,
+      "process_cpu_s": 0.34293600000000035,
+      "native_thread_cpu_s": 0.13,
+      "sampled_native_cpu_s": 0.232370063,
+      "profiled_queries": 8,
+      "profiled_extents": 11947,
+      "observed_sampled_peak_reads": 16,
+      "per_disk_sampled_peak_reads": [
+        8,
+        8
+      ],
+      "io_mean_ms": 130.355617,
+      "sampled_native_diagnostics": {
+        "profiled_requests": 8,
+        "profiled_rids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "extents": 11947,
+        "scope": "Only declared bounded samples. Measured thread CPU excludes other kernel threads/interrupts and uninstrumented dispatch. caller contains build/submit/drain; do not add nested fields. copy and cache_put are separate. uring CPU shares are batch-accounted. eligible-to-admitted includes sequential submission, not pure credit blocking. Completion proxy includes kernel/device wait and scheduling, never NAND-only time.",
+        "thread_cpu_ms_per_sampled_query": {
+          "caller_cpu_ns": 15.10149925,
+          "build_cpu_ns": 0.299315875,
+          "submit_cpu_ns": 14.789449625,
+          "credit_wait_cpu_ns": 12.80429,
+          "drain_wait_cpu_ns": 0.010049375
+        },
+        "worker_cpu_ms_per_sampled_query": {
+          "read_cpu_ns": 0.0,
+          "copy_cpu_ns": 5.252791125,
+          "cache_put_cpu_ns": 0.0,
+          "submit_cpu_share_ns": 5.957783875,
+          "reap_cpu_share_ns": 2.734183625
+        },
+        "per_disk": {
+          "0": {
+            "extents": 3990,
+            "eligible_to_admitted_ms": {
+              "mean": 84.49554276441104,
+              "p50": 49.020982000000004,
+              "p99": 229.10140285,
+              "max": 229.758304
+            },
+            "native_queue_ms": {
+              "mean": 1.887757601253133,
+              "p50": 1.6606755,
+              "p99": 5.123108500000001,
+              "max": 6.826687
+            },
+            "completion_proxy_ms": {
+              "mean": 0.4660469661654136,
+              "p50": 0.397436,
+              "p99": 1.4848150900000003,
+              "max": 5.55943
+            },
+            "read_cpu_ms": {
+              "mean": 0.0,
+              "p50": 0.0,
+              "p99": 0.0,
+              "max": 0.0
+            }
+          },
+          "1": {
+            "extents": 7957,
+            "eligible_to_admitted_ms": {
+              "mean": 71.5798576043735,
+              "p50": 60.724014,
+              "p99": 161.87467972,
+              "max": 167.379278
+            },
+            "native_queue_ms": {
+              "mean": 0.9921803056428302,
+              "p50": 0.904259,
+              "p99": 2.2942915999999993,
+              "max": 2.672324
+            },
+            "completion_proxy_ms": {
+              "mean": 0.24415552783712455,
+              "p50": 0.204457,
+              "p99": 0.7204340799999993,
+              "max": 1.450324
+            },
+            "read_cpu_ms": {
+              "mean": 0.0,
+              "p50": 0.0,
+              "p99": 0.0,
+              "max": 0.0
+            }
+          }
+        }
+      },
+      "read_bytes": 663887872,
+      "cache_hits": 0,
+      "page_requests": 82003,
+      "results_sha256": "073e83bbbfe6e0fe804a0b09cabda54d56ffdf8f784f34f2d90294cb464a26e2",
+      "detail_sha256": "25ae88d2436dac1f505767e96a7cc1b51fb155addb01a1a884cf6e1f7587cc0f"
+    }
+  ],
+  "scope": "Independent CPU-only artifact check against original same-qid screen/quality identity. Sampled reads only; observed peak lower bound on whole-run concurrency. Buffer ownership and cap checked on sampled data and implementation. CPU samples are not the whole cohort; nested caller/submit/credit counters must not be added. Process CPU excludes other kernel threads. No causal media/controller conclusion."
+}

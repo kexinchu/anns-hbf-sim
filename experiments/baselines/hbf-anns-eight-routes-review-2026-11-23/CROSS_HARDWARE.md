@@ -1,0 +1,33 @@
+# Hardware cross-review: legality, comparison controls and taxonomy
+
+2026-11-23. Read REVIEW_PRIOR_ART.md, REVIEW_BASELINES.md, CROSS_PRIOR_ART.md, CROSS_BASELINES.md and SYNTHESIS.md after saving the independent first-round hardware report. The first-round report remains unchanged. No experiments. Judgment: no fundamental host-legality blocker in the synthesis's proposed investigation, subject to the precise corrections below. This is not acceptance of novelty, realizability on a shipping product, or benefit.
+
+## Required synthesis corrections
+
+1. **Taxonomy must remain conditional.** The third taxonomy bullet currently describes a reproducible conflict as existing. Replace that clause with “可能构成冲突，尚需在同一配置、同质量与同预算下给出完整反例”. An interface rule proves an obligation; it does not prove that ordinary software adaptation leaves a residual. “Amplified by HBF” also remains a performance hypothesis until a calibrated configuration demonstrates amplification or a changed optimum.
+
+2. **Separate quantities on the read path.** In hardware item 1 distinguish 64B host transfer requests, 4KiB Core logical units, unique cold demanded pages and repeated senses. Do not infer a sense from every host request or a saved sense from every saved sector. The relevant exact anchors are OCP §§4.6,5.3.1 (printed pp.23,56–57). The two-buffer rule and ordering do not make every delayed sector expensive: earlier complete draining, a hit, and software caching are different cases. [OCP HBF v0.7.0](https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf/)
+
+3. **Tighten the maintenance boundary.** Hardware item 3 should state that zone remapping requires invalid data and no further reads before rewriting (§11.4.1, pp.117–118). Add retention/read-disturb refresh as a host obligation, including the same-die refresh/read restriction (§11.5, p.118). These costs matter to E/F/G/H even when user writes are rare. They do not establish that a general-purpose FTL is required. [OCP specification](https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf/)
+
+## Host legality and controls
+
+The synthesis correctly rejects a free buffer lease, arbitrary placement and uncharged scratchpad. A new lease command belongs in an explicitly proposed hardware-extension branch. Its comparison must give the same extension and cost to appropriate nonsemantic policies, otherwise the result confounds an additional capability with algorithm quality. Host reordering before issue and a device policy that reorders already-issued commands are different mechanisms.
+
+Mapping need not be treated as wholly unknowable: OCP §4.6 and §5.7 provide configuration-based interpretation and geometry/stripe inputs. But those anchors do not license using another architecture's bank count or applying illustrative bank bits to an unconverted byte address. A counterpart to NDSearch should use only verified exposed mapping and ready work; in-storage computation or extra hardware queues require separate area/power/buffer accounting. [OCP specification](https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf/)
+
+For A/D, the synthesis now contains the decisive simple baseline: fully drain a demanded page to an equal-budget software cache and later consume it locally. Charge unused transfer, cache displacement, ownership/fan-out buffers and GPU handling. This may read not-yet-needed data without illegally executing unknown future work. Compare selective acquisition, drain-first issue, full drain with bounded cache, and the proposed semantic policy. No one of these is assumed universally optimal. A needs closed-loop stopping/recall evaluation; D begins with fixed legal readiness but also needs closed-loop evaluation whenever changed completion order changes traversal.
+
+For F, the legal competitor is OdinANN-like logical maintenance over an append/cleaner substrate, not direct raw-flash reuse of an invalid record slot. Publication must follow availability of complete new records and protect old readers until reclamation. The mapping's CPU/GPU coherence protocol is an implementation obligation, not an automatic property of a storage read/write interface. A cleaner must charge its live copies and reserve. The write contract does not require every update in the entire channel to share one application-wide monotonically advancing cursor: interleaved allocation streams require checking the actual block-level rules. [OCP §§5.4.1,11.5.2.6](https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf/)
+
+[OdinANN §§3.2–3.5](https://www.usenix.org/system/files/fast26-guo.pdf) already separates logical slot reuse from underlying physical GC. Its normal spare-slot configuration must be retuned or marked infeasible under a smaller reserve. Its record-level consistency cannot silently become a whole-graph atomic snapshot; equally, the proposal cannot gain by weakening acknowledgment or deletion visibility. The synthesis handles these distinctions correctly.
+
+## Disposition of other reviewers' corrections
+
+Accept the strengthened prior-art obligations: literal RaBitQ-SSD for A; AiSAQ and native/as-adapted pipeline branches for C; NDSearch as an architectural antecedent rather than free host functionality for C/D; separate LSM-Vec maintenance architecture for F; and MOST-style dynamic mirrors for H. My first-round older replication examples are insufficient as the closest H baseline. My A phrase “exact reranking” is overly restrictive unless exact final-distance semantics are required; native extra-precision-code refinement must remain eligible.
+
+The synthesis's remaining taxonomy is appropriately restrained: A–D can live in codec/index/runtime, E/F in index maintenance and host allocation, G in admission/resource management, H in allocation/routing. Device changes are optional branches with explicit capability and cost. C/G/H must demonstrate genuinely independent bottleneck resources; different addresses or banks alone do not prove independent end-to-end service. No report establishes a complete equal-budget counterexample, and agreement among reviewers does not substitute for one.
+
+## Closure
+
+Re-read the updated synthesis after root applied the three corrections. The taxonomy is conditional; read-transfer, cold-page and repeated-sense accounting are separated; invalid-zone remap and refresh duties are included. No remaining hardware/interface wording blocker to completing this literature/interface review. This closure does not validate any proposed device timing, new port, counterexample, performance advantage or choice of implementation layer.

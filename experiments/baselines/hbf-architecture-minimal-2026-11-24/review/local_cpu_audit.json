@@ -1,0 +1,91 @@
+{
+  "scope": "CPU-only local archival checks; not GPU rerun, not complete independent recall check without fullGT",
+  "inputs": {
+    "PROTOCOL.md": "9d4b50b8dfc98a3a07aef2fa16c42f5e663738c3a098fe0a7b5801d5c51d21c7",
+    "BASELINES.md": "3933aa7e810f97d54640da88aed661f29dc55048e84df9763e9521c4e920327c",
+    "a/RABITQ_RESULT.md": "647100aa7fab618d22203e8df2b70ceab23b95ef8437103b1f888ed285931091",
+    "b/RESULTS.md": "6b1aae105177c14e00bb95b61fa66fe2ca4602326b060dcccc5ce0b29e93a3d4",
+    "c/RESULTS.md": "14bbcbff5bb1b4031487eb84124da4cfa3abb8afa303f9d3d5115bfd7df8b901",
+    "shared/cagra_endpoint.py": "5fac1ca7002f80da4e5fc2d4350e627d3938dcaf2507625c2a5a26f66083b251",
+    "shared/rate_limited_store.py": "e1f6578533295841e299e94e6d408c1545048ebda781646125bcc9d985c7a044"
+  },
+  "rabitq": {
+    "last_repeat_ids_valid_unique": true,
+    "recall_vector_mean_matches": 0.9676757812500001,
+    "timed_passes_recomputed": 2,
+    "per_repeat_ids_archived": false,
+    "driver_sha_matches": true
+  },
+  "c_timeline_schema": [
+    "rep",
+    "lo",
+    "hi",
+    "begin_ns",
+    "route_begin_ns",
+    "route_end_ns",
+    "end_ns",
+    "wall_s",
+    "recall_at10",
+    "legal_query_vector_pairs",
+    "dense_query_vector_pairs",
+    "extra_dense_pairs",
+    "pair_execution",
+    "memory",
+    "requested_pages",
+    "hit_pages",
+    "miss_pages",
+    "transferred_bytes",
+    "request_sha256",
+    "copy_event_ms",
+    "scan_event_ms",
+    "scans",
+    "chunks",
+    "request_origin_ns",
+    "completed_ns",
+    "scope"
+  ],
+  "c": {
+    "three_pass_ids_identical_valid_unique": true,
+    "query_outputs": 12288,
+    "analysis_payload_sha_matches": true,
+    "rows": 96
+  },
+  "c_performance_pilots": [
+    {
+      "name": "direct128-native-v2",
+      "start": 512,
+      "count": 128,
+      "overlap_final_evaluation": true
+    },
+    {
+      "name": "direct128-sgemm-v3",
+      "start": 512,
+      "count": 128,
+      "overlap_final_evaluation": true
+    }
+  ],
+  "c_paired": {
+    "outputs": 384,
+    "P1_P2_three_pass_ids_equal": true
+  },
+  "b_formal_summary": [
+    {
+      "name": "formal_r64_cap64_c1",
+      "qps_recomputed": 1150.661995847953,
+      "budget_and_fault_summary_consistent": true,
+      "full_ids_paths_not_local": true
+    },
+    {
+      "name": "formal_r64_cap64_c4",
+      "qps_recomputed": 1104.8918980888284,
+      "budget_and_fault_summary_consistent": true,
+      "full_ids_paths_not_local": true
+    },
+    {
+      "name": "formal_coupled_r64_c4",
+      "qps_recomputed": 867.0287753641901,
+      "budget_and_fault_summary_consistent": true,
+      "full_ids_paths_not_local": true
+    }
+  ]
+}

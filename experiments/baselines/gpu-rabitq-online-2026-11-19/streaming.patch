@@ -1,0 +1,26 @@
+--- strong_baseline.cu
++++ streaming.cu
+@@ -23,6 +23,7 @@
+ #include <thrust/fill.h>
+ 
+ #include <cstdint>
++#include <cuda/atomic>
+ #include <cstdlib>
+ #include <cuda_runtime.h>
+ #include <limits>
+@@ -233,6 +234,15 @@
+ 
+   // Phase 1: Bitwise inner product filter
+   for (size_t vec_base = 0; vec_base < range_len; vec_base += num_threads) {
++    // Coherent, read-only threshold consumption per warp/filter iteration.
++    // No read-modify-write operation and no additional CTA/grid barrier.
++    float fresh = 0.0f;
++    if ((tid & 31) == 0) {
++      cuda::atomic_ref<int, cuda::thread_scope_device> ref(*const_cast<int*>(reinterpret_cast<const int*>(params.d_threshold + query_idx)));
++      fresh = __int_as_float(ref.load(cuda::memory_order_relaxed));
++    }
++    threshold = __shfl_sync(0xffffffff, fresh, 0);
++
+     size_t range_vec_idx = vec_base + tid;
+     size_t vec_idx       = range_start + range_vec_idx;
+ 

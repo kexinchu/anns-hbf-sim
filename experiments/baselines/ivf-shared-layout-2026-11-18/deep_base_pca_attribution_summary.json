@@ -1,0 +1,367 @@
+{
+  "scope": "Existing independent queries, frozen PCA attribution control, primary full4096 output/tR2.72 only; no bank training or query access for PCA; HBF model not E2E",
+  "frozen": {
+    "source_sha256": "72aae17b9cd0c3ecc684c2bc6eb384baf7c7b17ba78b8ec7dbbf4a8ae5ba0aa8",
+    "evaluator_sha256": "15ee01052b00d48ba4a74ef5e8bfcded6299b0592550824945fed48552e53e79",
+    "layout_hashes": {
+      "base_local_pca": "9388f762726cf208147e0eaef3f17a6cbc15b5161221028974c82b23a47d7a9b",
+      "ivf_recursive_geometry": "55154eee93c1abd97d543cce032bbd2bee36779401cf9f56a21b427c65a29193",
+      "local_eig_geometry": "2710d62da0c34c32bbddec978a6215a7eb29afaaa3fc00d2e3266ced6ee34915",
+      "query_metric": "5dbf4dc4e278ec5a820c371009f6ac4079167d1e20385242781c6dcaea71e4cb"
+    },
+    "capacity": 10,
+    "record_bytes": 384,
+    "bank_policy": "unchanged striped page%256",
+    "scope": "Fixed base-only per-cell96D PCA; deterministic float64 partition matches query-layout construction, not original float32 argpartition geometry bitwise; no parameters selected or changed",
+    "test_read": false,
+    "validation_sha256": {
+      "validation_pq12_base_local_pca": "edc1c0ee8c149046461e2a2a30bd49966735e110a14507fc75097677e2c91cfb",
+      "validation_pq12_ivf_recursive_geometry": "5b6ca5d1d0985d4c33669dfb208de782dfb0fcde23ac733191a882fe2da8eaa0",
+      "validation_pq12_local_eig_geometry": "c04b9bf35cb177d93efc7a5a330ab10f36becfe1608360073d77a18296c94e9f",
+      "validation_pq12_query_metric": "bb2c33cbebd9e7c20915cccd492f2cafb5ba03fd634a2a65928886779da045f2",
+      "validation_pq24_base_local_pca": "103b0abcdc4f659c087907edca7ee269dca2a5b2ef0eb0313c388a7b8b1ac5b7",
+      "validation_pq24_ivf_recursive_geometry": "03d54acdcc8ca739fd749dc0105671c536962a93690798cf7140bb34421da95d",
+      "validation_pq24_local_eig_geometry": "9fca901cdf1bbcecb87fdab2d64ae4b3235cc967d5cc6eeba3471586f1965c66",
+      "validation_pq24_query_metric": "ff413d94dc982e4e21bf491202c801168f03186975d2bbc20af0608fc2802aa4"
+    },
+    "frozen_at": 1794990523.3903413,
+    "no_test_reselection": true
+  },
+  "results": {
+    "validation_pq12": {
+      "candidate_sha256": "5656047128856e612fbbda627f4ecae363f404cfd2bdc26b140866d06c2c26a0",
+      "means": {
+        "base_local_pca": {
+          "uncoalesced_pages": 348.3134765625,
+          "service_us": 13.360197916666671,
+          "p50_completion_us": 13.360197916666671,
+          "p99_completion_us": 13.360197916666671,
+          "lb_us": 13.132499999999997,
+          "pages": 348.3134765625,
+          "bytes": 1426692.0,
+          "max_bank": 4.828125,
+          "imbalance": 3.464949029816615,
+          "senses": 348.3134765625
+        },
+        "ivf_recursive_geometry": {
+          "uncoalesced_pages": 370.2099609375,
+          "service_us": 13.839312500000002,
+          "p50_completion_us": 13.839312500000002,
+          "p99_completion_us": 13.839312500000002,
+          "lb_us": 13.615937499999998,
+          "pages": 370.2099609375,
+          "bytes": 1516380.0,
+          "max_bank": 5.005859375,
+          "imbalance": 3.401397399904303,
+          "senses": 370.2099609375
+        },
+        "local_eig_geometry": {
+          "uncoalesced_pages": 359.234375,
+          "service_us": 13.620187500000004,
+          "p50_completion_us": 13.620187500000004,
+          "p99_completion_us": 13.620187500000004,
+          "lb_us": 13.395468749999996,
+          "pages": 359.234375,
+          "bytes": 1471424.0,
+          "max_bank": 4.9248046875,
+          "imbalance": 3.444649069359446,
+          "senses": 359.234375
+        },
+        "query_metric": {
+          "uncoalesced_pages": 359.5546875,
+          "service_us": 13.570583333333335,
+          "p50_completion_us": 13.570583333333335,
+          "p99_completion_us": 13.570583333333335,
+          "lb_us": 13.337031249999995,
+          "pages": 359.5546875,
+          "bytes": 1472736.0,
+          "max_bank": 4.9033203125,
+          "imbalance": 3.422124399668767,
+          "senses": 359.5546875
+        }
+      },
+      "base_pca_population_p95_p99": [
+        19.210666666666665,
+        21.305066666666615
+      ],
+      "comparisons": {
+        "ivf_recursive_geometry": {
+          "base_pca_saving_us": 0.47911458333333307,
+          "paired_bootstrap95": [
+            0.31779713541666654,
+            0.6370036458333329
+          ],
+          "base_pca_senses_saved": 21.896484375
+        },
+        "local_eig_geometry": {
+          "base_pca_saving_us": 0.2599895833333333,
+          "paired_bootstrap95": [
+            0.10413124999999994,
+            0.42168802083333295
+          ],
+          "base_pca_senses_saved": 10.9208984375
+        },
+        "query_metric": {
+          "base_pca_saving_us": 0.21038541666666657,
+          "paired_bootstrap95": [
+            0.05002213541666667,
+            0.3757041666666663
+          ],
+          "base_pca_senses_saved": 11.2412109375
+        }
+      }
+    },
+    "validation_pq24": {
+      "candidate_sha256": "bd35770a5a312f30c4d400be7555171a23deae3a2a719faf47782787f00e208b",
+      "means": {
+        "base_local_pca": {
+          "uncoalesced_pages": 54.568359375,
+          "service_us": 6.120166666666668,
+          "p50_completion_us": 6.120166666666668,
+          "p99_completion_us": 6.120166666666668,
+          "lb_us": 5.864999999999998,
+          "pages": 54.568359375,
+          "bytes": 223512.0,
+          "max_bank": 2.15625,
+          "imbalance": 2.15625,
+          "senses": 54.568359375
+        },
+        "ivf_recursive_geometry": {
+          "uncoalesced_pages": 56.517578125,
+          "service_us": 6.159864583333334,
+          "p50_completion_us": 6.159864583333334,
+          "p99_completion_us": 6.159864583333334,
+          "lb_us": 5.899531249999999,
+          "pages": 56.517578125,
+          "bytes": 231496.0,
+          "max_bank": 2.1689453125,
+          "imbalance": 2.1689453125,
+          "senses": 56.517578125
+        },
+        "local_eig_geometry": {
+          "uncoalesced_pages": 55.73046875,
+          "service_us": 6.179114583333335,
+          "p50_completion_us": 6.179114583333335,
+          "p99_completion_us": 6.179114583333335,
+          "lb_us": 5.920781249999998,
+          "pages": 55.73046875,
+          "bytes": 228272.0,
+          "max_bank": 2.1767578125,
+          "imbalance": 2.1767578125,
+          "senses": 55.73046875
+        },
+        "query_metric": {
+          "uncoalesced_pages": 56.0380859375,
+          "service_us": 6.162989583333335,
+          "p50_completion_us": 6.162989583333335,
+          "p99_completion_us": 6.162989583333335,
+          "lb_us": 5.910156249999998,
+          "pages": 56.0380859375,
+          "bytes": 229532.0,
+          "max_bank": 2.1728515625,
+          "imbalance": 2.1728515625,
+          "senses": 56.0380859375
+        }
+      },
+      "base_pca_population_p95_p99": [
+        8.330666666666668,
+        8.462079999999998
+      ],
+      "comparisons": {
+        "ivf_recursive_geometry": {
+          "base_pca_saving_us": 0.039697916666666666,
+          "paired_bootstrap95": [
+            -0.059218750000000014,
+            0.1380940104166667
+          ],
+          "base_pca_senses_saved": 1.94921875
+        },
+        "local_eig_geometry": {
+          "base_pca_saving_us": 0.058947916666666676,
+          "paired_bootstrap95": [
+            -0.043160156250000005,
+            0.16000807291666658
+          ],
+          "base_pca_senses_saved": 1.162109375
+        },
+        "query_metric": {
+          "base_pca_saving_us": 0.042822916666666655,
+          "paired_bootstrap95": [
+            -0.060583333333333364,
+            0.1429531249999998
+          ],
+          "base_pca_senses_saved": 1.4697265625
+        }
+      }
+    },
+    "test_pq12": {
+      "candidate_sha256": "5f471539a6a3f25eae9b782c6d216753165295b96a69ffbab1e36948fc53559a",
+      "means": {
+        "base_local_pca": {
+          "uncoalesced_pages": 349.7138671875,
+          "service_us": 13.428052083333338,
+          "p50_completion_us": 13.428052083333338,
+          "p99_completion_us": 13.428052083333338,
+          "lb_us": 13.204218749999995,
+          "pages": 349.7138671875,
+          "bytes": 1432428.0,
+          "max_bank": 4.8544921875,
+          "imbalance": 3.494549181982157,
+          "senses": 349.7138671875
+        },
+        "ivf_recursive_geometry": {
+          "uncoalesced_pages": 372.9453125,
+          "service_us": 13.880458333333335,
+          "p50_completion_us": 13.880458333333335,
+          "p99_completion_us": 13.880458333333335,
+          "lb_us": 13.655781249999997,
+          "pages": 372.9453125,
+          "bytes": 1527584.0,
+          "max_bank": 5.0205078125,
+          "imbalance": 3.4061879425429193,
+          "senses": 372.9453125
+        },
+        "local_eig_geometry": {
+          "uncoalesced_pages": 360.84765625,
+          "service_us": 13.631572916666668,
+          "p50_completion_us": 13.631572916666668,
+          "p99_completion_us": 13.631572916666668,
+          "lb_us": 13.414062499999996,
+          "pages": 360.84765625,
+          "bytes": 1478032.0,
+          "max_bank": 4.931640625,
+          "imbalance": 3.450598070387742,
+          "senses": 360.84765625
+        },
+        "query_metric": {
+          "uncoalesced_pages": 362.4287109375,
+          "service_us": 13.728864583333335,
+          "p50_completion_us": 13.728864583333335,
+          "p99_completion_us": 13.728864583333335,
+          "lb_us": 13.509687499999998,
+          "pages": 362.4287109375,
+          "bytes": 1484508.0,
+          "max_bank": 4.966796875,
+          "imbalance": 3.4600219493666318,
+          "senses": 362.4287109375
+        }
+      },
+      "base_pca_population_p95_p99": [
+        19.210666666666665,
+        19.210666666666665
+      ],
+      "comparisons": {
+        "ivf_recursive_geometry": {
+          "base_pca_saving_us": 0.4524062499999998,
+          "paired_bootstrap95": [
+            0.3028640625,
+            0.5992934895833331
+          ],
+          "base_pca_senses_saved": 23.2314453125
+        },
+        "local_eig_geometry": {
+          "base_pca_saving_us": 0.20352083333333326,
+          "paired_bootstrap95": [
+            0.04983255208333332,
+            0.3640416666666665
+          ],
+          "base_pca_senses_saved": 11.1337890625
+        },
+        "query_metric": {
+          "base_pca_saving_us": 0.3008124999999999,
+          "paired_bootstrap95": [
+            0.1487768229166666,
+            0.4576940104166663
+          ],
+          "base_pca_senses_saved": 12.71484375
+        }
+      }
+    },
+    "test_pq24": {
+      "candidate_sha256": "8838a75563294f571c6b2a4c3a68a07b921461919f0936adcfea6b50d942a7c1",
+      "means": {
+        "base_local_pca": {
+          "uncoalesced_pages": 55.083984375,
+          "service_us": 6.163302083333335,
+          "p50_completion_us": 6.163302083333335,
+          "p99_completion_us": 6.163302083333335,
+          "lb_us": 5.915468749999999,
+          "pages": 55.083984375,
+          "bytes": 225624.0,
+          "max_bank": 2.1748046875,
+          "imbalance": 2.1748046875,
+          "senses": 55.083984375
+        },
+        "ivf_recursive_geometry": {
+          "uncoalesced_pages": 57.0859375,
+          "service_us": 6.228895833333334,
+          "p50_completion_us": 6.228895833333334,
+          "p99_completion_us": 6.228895833333334,
+          "lb_us": 5.976562499999998,
+          "pages": 57.0859375,
+          "bytes": 233824.0,
+          "max_bank": 2.197265625,
+          "imbalance": 2.197265625,
+          "senses": 57.0859375
+        },
+        "local_eig_geometry": {
+          "uncoalesced_pages": 56.1904296875,
+          "service_us": 6.158677083333335,
+          "p50_completion_us": 6.158677083333335,
+          "p99_completion_us": 6.158677083333335,
+          "lb_us": 5.904843749999998,
+          "pages": 56.1904296875,
+          "bytes": 230156.0,
+          "max_bank": 2.1708984375,
+          "imbalance": 2.1708984375,
+          "senses": 56.1904296875
+        },
+        "query_metric": {
+          "uncoalesced_pages": 56.5146484375,
+          "service_us": 6.236375000000002,
+          "p50_completion_us": 6.236375000000002,
+          "p99_completion_us": 6.236375000000002,
+          "lb_us": 5.981874999999999,
+          "pages": 56.5146484375,
+          "bytes": 231484.0,
+          "max_bank": 2.19921875,
+          "imbalance": 2.19921875,
+          "senses": 56.5146484375
+        }
+      },
+      "base_pca_population_p95_p99": [
+        8.330666666666668,
+        8.330666666666668
+      ],
+      "comparisons": {
+        "ivf_recursive_geometry": {
+          "base_pca_saving_us": 0.06559375,
+          "paired_bootstrap95": [
+            -0.032191145833333344,
+            0.1650744791666665
+          ],
+          "base_pca_senses_saved": 2.001953125
+        },
+        "local_eig_geometry": {
+          "base_pca_saving_us": -0.004625000000000002,
+          "paired_bootstrap95": [
+            -0.10720208333333338,
+            0.09865651041666666
+          ],
+          "base_pca_senses_saved": 1.1064453125
+        },
+        "query_metric": {
+          "base_pca_saving_us": 0.07307291666666667,
+          "paired_bootstrap95": [
+            -0.028190625000000004,
+            0.17901536458333317
+          ],
+          "base_pca_senses_saved": 1.4306640625
+        }
+      }
+    }
+  },
+  "complete": true,
+  "completed_at": 1794990542.2950447,
+  "terminal_hash_audit_pass": true
+}
