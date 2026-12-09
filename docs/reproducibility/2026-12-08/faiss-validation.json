@@ -1,0 +1,100 @@
+{
+  "valid": true,
+  "cases": [
+    {
+      "nprobe": 1,
+      "candidates": 32,
+      "recall_at_10": [
+        0.2,
+        0.0
+      ],
+      "exact_within_candidates": true,
+      "bounded_stream_matches_batch": true,
+      "peak_frames_per_job": 2,
+      "stage_link_cases": [
+        {
+          "model": "packed-v1",
+          "GBps": 1,
+          "exact_answers": true,
+          "full_pipeline_audit": true
+        },
+        {
+          "model": "packed-v1",
+          "GBps": 47,
+          "exact_answers": true,
+          "full_pipeline_audit": true
+        }
+      ]
+    },
+    {
+      "nprobe": 4,
+      "candidates": 32,
+      "recall_at_10": [
+        0.4,
+        0.4
+      ],
+      "exact_within_candidates": true,
+      "bounded_stream_matches_batch": true,
+      "peak_frames_per_job": 2,
+      "stage_link_cases": [
+        {
+          "model": "packed-v1",
+          "GBps": 1,
+          "exact_answers": true,
+          "full_pipeline_audit": true
+        },
+        {
+          "model": "packed-v1",
+          "GBps": 47,
+          "exact_answers": true,
+          "full_pipeline_audit": true
+        }
+      ]
+    }
+  ],
+  "top100_cases": [
+    {
+      "nprobe": 16,
+      "candidates": 128,
+      "returned_k": 100,
+      "recall_at_10": [
+        0.9,
+        0.8
+      ],
+      "recall_at_100": [
+        0.65,
+        0.59
+      ],
+      "sort_durations_ps": [
+        36000,
+        36000
+      ],
+      "full_pipeline_audit": true
+    },
+    {
+      "nprobe": 16,
+      "candidates": 512,
+      "returned_k": 100,
+      "recall_at_10": [
+        1.0,
+        1.0
+      ],
+      "recall_at_100": [
+        1.0,
+        1.0
+      ],
+      "sort_durations_ps": [
+        108000,
+        108000
+      ],
+      "full_pipeline_audit": true
+    }
+  ],
+  "negative_checks": 21,
+  "flat_ground_truth_verified": true,
+  "serialized_index_search_identical": true,
+  "gpu_execution": false,
+  "hardware_calibrated": false,
+  "paper_curve_reproduced": false,
+  "performance_ready": false
+}
