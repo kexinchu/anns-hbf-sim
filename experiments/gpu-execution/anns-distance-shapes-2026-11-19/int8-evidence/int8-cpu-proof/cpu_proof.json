@@ -1,0 +1,41 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "query": 0,
+      "all_candidate_distances_equal": true,
+      "old_reference_equal": true
+    },
+    {
+      "query": 127,
+      "all_candidate_distances_equal": true,
+      "old_reference_equal": true
+    },
+    {
+      "query": 128,
+      "all_candidate_distances_equal": true,
+      "old_reference_equal": true
+    },
+    {
+      "query": 129,
+      "all_candidate_distances_equal": true,
+      "old_reference_equal": true
+    },
+    {
+      "query": 1023,
+      "all_candidate_distances_equal": true,
+      "old_reference_equal": true
+    }
+  ],
+  "exhaustive_one_dimension_pairs": 65536,
+  "signed_range": [
+    -128,
+    127
+  ],
+  "max_norm": 2097152,
+  "max_abs_dot_bound": 2097152,
+  "intermediate_abs_bound": 8388608,
+  "max_l2": 8323200,
+  "proof": "Lossless x-128 and q-128 preserve difference; INT32 norm+normq-2dot never overflows for D128. No quantization/rounding.",
+  "scope": "Remote CPU only. Not cuBLAS support, GPU correctness, Tensor Core use, or performance evidence."
+}

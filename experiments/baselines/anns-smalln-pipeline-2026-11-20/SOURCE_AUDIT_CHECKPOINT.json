@@ -1,0 +1,50 @@
+{
+  "checkpoint_utc": "2026-11-20T19:03:19.120682+00:00",
+  "cpu_source_review_only": true,
+  "source_sha256": {
+    "bigann/smalln.cu": "809f6d06bdf99e46c63fded28719b06bc6162c6e541fc56071a1ec5da564a875",
+    "bigann/convert.cu": "7babc8fb55df0ba4c348049db0ab8b1140567ac24299b5a2f6ce3bac68c9798f",
+    "t2i/cutlass_smalln.cu": "484af59afc426e91ac0d4cfd64f31e76ea886c25b1608ed9d99eb4bc536f18e8",
+    "t2i/cutlass_smalln_resources.cu": "b4652dac071c5837b2648254420c2d5e799891fbc517a1b0141d58b6d3ad367e",
+    "t2i/context.py": "8f126aec700abdd799adc89b7a8a1d2465019dfeee1bc518826884334f04858f",
+    "t2i/baseline.py": "9b1589a08eda61dc1b79f7f46230d79511c43df84d7ceb00350ee654e3c5a643",
+    "t2i/bench.py": "8b0ce48f0a80b81c52b4a5f5d3141169bece73801a682f61574d054dc40711e8",
+    "activity/analyze_overlap.py": "44c82e2cd3355cf0fc90091cc4b71f863b5c62c9225d30c8fc72f56a555c25be",
+    "activity/activity.cpp": "a33c57dcb9c0cdfae7be35319ac6da1bfe9c9638647c036f7113c3a2c6864cf9",
+    "activity/activity.py": "2d770342b58907e8971f2c9829886163e5b64e40029052d86606ca5c4e74b163"
+  },
+  "status": "No new kernel correctness blocker identified; mapping requires actual correctness gates. Two diagnostic scope improvements reported to root.",
+  "findings": [
+    {
+      "status": "closed",
+      "subject": "T2I BM8 stripe",
+      "detail": "Fragment scatter bounds r<BM, fused selection stripe+r<BM and materialized store r<BM all present; prior16-row boundary defect fixed."
+    },
+    {
+      "status": "reviewed_requires_smoke",
+      "subject": "BIGANN accumulator mapping",
+      "detail": "Uses actual Mma::Operator::IteratorC TensorRef row-major BN, warp offset row=w%(BM/WM),col=w/(BM/WM), then store fragment and barrier. Uses only query row0 for keys; Mpad rows cannot enter result. Expected mapping, but static review cannot replace score/key checks for every compiled template and tail."
+    },
+    {
+      "status": "closed",
+      "subject": "Strong cuBLAS selector",
+      "detail": "New bench.py builds four-query-warp selectors512/1024 from legacy kernel, dispatches ceil(M/4),128threads; previous concern based on baseline.py alone resolved."
+    },
+    {
+      "status": "pass_with_scope_notes",
+      "subject": "Activity interval sweep",
+      "detail": "Clipped interval union/intersection, same-timestamp endpoint handling and kernel-multistream counts are sound for one device. Name sums currently untrimmed vs clipped interval denominator; use common clipping or reject out-of-window records. Assert device homogeneity and raw count vs summary to strengthen acceptance."
+    },
+    {
+      "status": "scope_correction_requested",
+      "subject": "Profile marker extent",
+      "detail": "T2I outer markers include dispatch post-timing route copy/statistics whereas ordinary elapsed ends before them. Label instrumented dispatch wrapper or align endpoint_end to ordinary stop point; do not substitute marker span for ordinary endpoint throughput."
+    },
+    {
+      "status": "pending",
+      "subject": "Pipeline code",
+      "detail": "Read existing query-partition Plan ownership/ready event/drain; no obvious owner lifetime hazard. List-partition control and BIGANN pipeline not yet available in inspected source, require later source/results audit."
+    }
+  ],
+  "subsequent_blocker": "Original small-M SIMT loader threadmaps alias valid operand-A shared addresses. See appended header proof and simt_shared_address_proof.json; original failure is invalid correctness, not performance evidence."
+}

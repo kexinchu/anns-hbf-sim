@@ -1,0 +1,8 @@
+# Execution notes
+- Original single-query-batch-20261206 inputs/code/results remain unchanged.
+- New GPU producer/score correctness passed before large EventLab replay. New source already includes native per-CTA release; prior simulator was the component imposing batch-end reuse.
+- The full-fresh native kernel publishes completion only after CTA barrier, credit release and FREE publication; per-slot generation reuse tested separately. Stage timings include these instructions. Cached scoring remains the shared cheaper accepted implementation.
+- Nsight first attempt retirement_profile.nsys-rep failed at the initial observation pair: observer timed out and fused only began afterwards. This script had not preloaded the fused entry before launching a waiting observer. Warmup was added, then retirement_profile_v2 completed1024 valid overlapping pairs. First output/log/failed SQLite are retained and excluded from estimates.
+- Nsight 2023.4.4 kernel start/end versus single-observer-SM clock64 yielded positive observer prologue+epilogue ranges around1.0–1.5us. This is insufficient to pinpoint the absolute internal observation timestamp. Main replay keeps the declared relative-profile timing model; sensitivity shifts coupled to the early side of the mean alignment interval. Sensitivity is deliberately asymmetric, not a fair point estimate or certified physical upper bound.
+- All active model stages serialized on the same producer agent; empty observation polls cost time. Numeric precision and graph traces unchanged. There is no round-times-constant latency model and no physical HBF walltime claim.
+- Max4nice19 replay processes; GPU0 activity checked before/after and per group; target-scoped Nsight only, CPU sampling/context-switch tracing disabled.

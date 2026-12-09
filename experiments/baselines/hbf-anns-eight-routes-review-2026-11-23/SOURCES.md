@@ -1,0 +1,32 @@
+# Primary sources checked for this review
+
+Checked 2026-11-23. This is a bounded mechanism review, not an exhaustive systematic literature review. Do not transfer published speedups across devices/workloads. Exact reports record additional sources.
+
+| Source | Verified mechanism relevant to routes | Boundary |
+|---|---|---|
+| [OCP HBF v0.7.0](https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf/) §§5.3–5.4,11.3–11.5 | 64B host reads; bank sense ordering and two bank cache buffers; optional scratchpad; sequential writes; host-side active-data movement/GC obligations | Product-specific topology and performance; not a free buffer pinning or live-migration API |
+| [RaBitQ-SSD v1](https://arxiv.org/html/2610.02652v1) §§3–4 | Prefix codes, probabilistic pruning, suffix/extra-code storage, page coalescing and asynchronous reads | A direct overlap; CPU/SSD implementation is not a measured GPU/HBF port; probabilistic bounds are not exact-search guarantees |
+| [GPU IVF-RaBitQ](https://arxiv.org/abs/2602.23999) | GPU-native compressed distance and fused search; configurations avoiding raw-vector reranking | Resident feasibility and achieved recall must be checked for the actual dataset/budget |
+| [cuVS integration announcement](https://github.com/NVIDIA/cuvs/discussions/2525) | Official release integration of IVF-RaBitQ | Library availability is not a performance result for this task |
+| [SPANN](https://www.microsoft.com/en-us/research/publication/spann-highly-efficient-billion-scale-approximate-nearest-neighbor-search/) | Memory routing, balanced posting lists, boundary augmentation, query-aware pruning | Separate IVF-family baseline, not automatically compatible with a graph layout |
+| [RUMMY](https://www.usenix.org/conference/nsdi24/presentation/zhang-zili-pipelining) | Cluster-based cross-query transmission dedup, padding/balancing, query reordering/grouping, GPU memory management | Host-DRAM/GPU system; SSD/HBF supply is a proposed adaptation, not its measured deployment |
+| [FusionANNS](https://arxiv.org/abs/2409.16576) | CPU/GPU filtering, hierarchical indexing, heuristic rerank and I/O dedup | Heuristic accuracy must be matched, no assumption of exact pruning |
+| [cuVS CAGRA](https://docs.nvidia.com/cuvs/user-guide/api-guides/indexing-guide/cagra) | GPU graph search, compression options, persistent search | Resident requirements apply; not evidence of native HBF graph search |
+| [DiskANN++](https://arxiv.org/abs/2310.00402) | Query-sensitive entry, isomorphic graph layout, asynchronous page search | C's general layout/search-progress idea is covered; exact HBF port remains to implement |
+| [Starling](https://arxiv.org/abs/2401.02116) | In-memory navigation, reordered disk graph, block search | Segment-scale memory and capacity constraints matter |
+| [AiSAQ v2](https://arxiv.org/html/2404.06004v2) §3 | Out-neighbor PQ data packed with the node chunk | Direct competitor to adjacency plus compact neighbor information; does not automatically cover arbitrary multi-hop replication |
+| [PipeANN](https://www.usenix.org/conference/osdi25/presentation/guo) | Relaxed strict compute/I/O sequencing across graph-search steps | Algorithm/pipeline adaptation is not automatically composable with every packed layout |
+| [HyperPage v1](https://arxiv.org/abs/2611.16149) | Traversal-log-trained layout with joint cache-budget choice | Recent preprint; layout-independent logged traversal assumption does not apply to every block-search algorithm |
+| [NDSearch](https://arxiv.org/html/2312.03141v2) §§IV,VI,VII | LUNCSR, physical/LUN-aware layout, cross-query LUN scheduling, speculative next-iteration work | Near-data architecture and simulator; not a drop-in GPU software baseline or measured HBF |
+| [FreshDiskANN](https://www.microsoft.com/en-us/research/publication/freshdiskann-a-fast-and-accurate-graph-based-ann-index-for-streaming-similarity-search/) | Dynamic graph search, update visibility and buffered/merged architecture | Graph update quality/consistency must be matched |
+| [SPFresh](https://arxiv.org/abs/2410.14452) | Incremental partition split/reassignment and in-place logical updates | Separate partition-based algorithm branch |
+| [OdinANN](https://www.usenix.org/system/files/fast26-guo.pdf) §§3.2–3.5 | Direct inserts, ID-to-location indirection, out-of-place records and logical free-slot reuse | Logical GC-free does not mean NAND GC-free; assumes an SSD FTL; do not silently impose whole-graph snapshots |
+| [LSM-Vec v3](https://arxiv.org/html/2505.17152v3) §3 | Separate graph LSM and paged vector store, out-of-place edge changes, vector locality reordering | Updated Oct 24 2026; bounded dynamic workload claims only |
+| [ZNS](https://www.usenix.org/conference/atc21/presentation/bjorling) | Host/device responsibility split, sequential zones and host reclamation | Analogy/baseline family, not identical to HBF zone remapping |
+| [NVMe FDP, Base Spec 2.1](https://nvmexpress.org/wp-content/uploads/NVM-Express-Base-Specification-Revision-2.1-2024.08.05-Ratified.pdf) §8.1.10.1 | Host-guided reclaim-unit placement to reduce write amplification | Does not grant arbitrary bank steering or eliminate all device GC |
+| [FlashBlox](https://www.usenix.org/conference/fast17/technical-sessions/presentation/huang) | Channel/die isolation with coarse wear balancing | Explicit precedent for isolation versus wear tension in SSDs |
+| [FLIN](https://people.inf.ethz.ch/~omutlu/pub/FLIN-fair-and-high-performance-NVMe-SSD-scheduling_isca18.pdf) | Flash-level intensity/parallelism-aware fairness and read/write/GC scheduling | Controller-level capabilities cannot be assumed available to an ordinary host |
+| [mClock](https://www.usenix.org/conference/osdi10/mclock-handling-throughput-variability-hypervisor-io-scheduling) | Reservation, limit and proportional-share scheduling | Generic host baseline, not bank-aware hardware implementation |
+| [MOST](https://www.usenix.org/conference/fast26/presentation/tu) | Dynamic small hot-data mirrors with tiering to balance load and avoid migration | Cross-device tiering precedent; not a claim that intra-HBF bank replication is implemented |
+
+Local evidence re-opened: `../anns-smalln-pipeline-2026-11-20/RESULTS.md`. It motivates keeping tuned dedicated distance kernels and tuned GEMM/selection/pipelining alternatives. Its RTX A6000 replay/endpoint timings do not establish physical HBF sense, bank, buffer or link limits.

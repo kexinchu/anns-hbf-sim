@@ -1,0 +1,742 @@
+{
+  "complete": true,
+  "cases": [
+    {
+      "tag": "reallocate_confirm_v1_b4_d32_c1024_a4_g8_e64_r0",
+      "start_utc": "2026-11-18T23:40:57.574796+00:00",
+      "elapsed_s": 36.906347199,
+      "process_cpu": {
+        "user_s": 21.456665,
+        "system_s": 13.68596,
+        "voluntary_context_switches": 5031820,
+        "involuntary_context_switches": 1752,
+        "scope": "Whole process over full cohort before serialization; excludes independent kernel/IRQ CPU."
+      },
+      "bins": [
+        {
+          "start_s": 0,
+          "end_s": 10.0,
+          "completed": 268,
+          "io_max_ms": 1273.999965,
+          "cpu_busy_mean_pct": 6.8799812487393766,
+          "cpu_iowait_mean_pct": 7.258549914637481,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1060.4149769492485,
+              "read_await_ms_interval_mean": 1.0958197224505686,
+              "aqu_sz_mean": 20.132378440540055,
+              "profiled_extents": 13961,
+              "profiled_completion_proxy_ms_mean": 1.0793792055726668,
+              "profiled_completion_proxy_ms_max": 7.241622
+            },
+            "1": {
+              "read_MiBs_mean": 972.7647583733495,
+              "read_await_ms_interval_mean": 0.7690715040507953,
+              "aqu_sz_mean": 13.103277671491785,
+              "profiled_extents": 10876,
+              "profiled_completion_proxy_ms_mean": 0.9247245230783376,
+              "profiled_completion_proxy_ms_max": 5.589898
+            }
+          }
+        },
+        {
+          "start_s": 10,
+          "end_s": 20.0,
+          "completed": 287,
+          "io_max_ms": 2004.246127,
+          "cpu_busy_mean_pct": 5.869698171764133,
+          "cpu_iowait_mean_pct": 6.913087720074589,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1106.3957449161267,
+              "read_await_ms_interval_mean": 1.0730210809676686,
+              "aqu_sz_mean": 20.386715771604063,
+              "profiled_extents": 6606,
+              "profiled_completion_proxy_ms_mean": 1.0914193345443535,
+              "profiled_completion_proxy_ms_max": 22.03253
+            },
+            "1": {
+              "read_MiBs_mean": 970.1356336656806,
+              "read_await_ms_interval_mean": 0.725968286722159,
+              "aqu_sz_mean": 12.073714387686941,
+              "profiled_extents": 3419,
+              "profiled_completion_proxy_ms_mean": 0.6193936592570927,
+              "profiled_completion_proxy_ms_max": 2.264799
+            }
+          }
+        },
+        {
+          "start_s": 20,
+          "end_s": 30.0,
+          "completed": 289,
+          "io_max_ms": 1576.444862,
+          "cpu_busy_mean_pct": 6.405130744312675,
+          "cpu_iowait_mean_pct": 7.146453123462122,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1112.437416620271,
+              "read_await_ms_interval_mean": 1.023443370653349,
+              "aqu_sz_mean": 20.216222819923274,
+              "profiled_extents": 3100,
+              "profiled_completion_proxy_ms_mean": 1.1984818348387096,
+              "profiled_completion_proxy_ms_max": 4.275038
+            },
+            "1": {
+              "read_MiBs_mean": 1090.5111203017616,
+              "read_await_ms_interval_mean": 0.7027354220702328,
+              "aqu_sz_mean": 13.497008817719808,
+              "profiled_extents": 7849,
+              "profiled_completion_proxy_ms_mean": 0.604095247165244,
+              "profiled_completion_proxy_ms_max": 3.721113
+            }
+          }
+        },
+        {
+          "start_s": 30,
+          "end_s": 36.906347199,
+          "completed": 180,
+          "io_max_ms": 1136.482828,
+          "cpu_busy_mean_pct": 5.529521977294049,
+          "cpu_iowait_mean_pct": 6.856710996121618,
+          "device_samples": 6,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1098.65337329662,
+              "read_await_ms_interval_mean": 1.0041811401153515,
+              "aqu_sz_mean": 20.071231749835025,
+              "profiled_extents": 2804,
+              "profiled_completion_proxy_ms_mean": 0.9779010156918688,
+              "profiled_completion_proxy_ms_max": 3.286552
+            },
+            "1": {
+              "read_MiBs_mean": 909.7843932723263,
+              "read_await_ms_interval_mean": 0.7023975224094694,
+              "aqu_sz_mean": 11.36780411542024,
+              "profiled_extents": 2565,
+              "profiled_completion_proxy_ms_mean": 0.7011211996101364,
+              "profiled_completion_proxy_ms_max": 2.308704
+            }
+          }
+        }
+      ],
+      "slowest_queries": [
+        {
+          "rid": 303,
+          "qid": 2303,
+          "io_start_s": 11.093405247,
+          "io_ms": 2004.246127
+        },
+        {
+          "rid": 555,
+          "qid": 2555,
+          "io_start_s": 19.883234437,
+          "io_ms": 1576.444862
+        },
+        {
+          "rid": 120,
+          "qid": 2120,
+          "io_start_s": 4.743333107,
+          "io_ms": 1273.999965
+        },
+        {
+          "rid": 78,
+          "qid": 2078,
+          "io_start_s": 3.035615716,
+          "io_ms": 1268.587053
+        },
+        {
+          "rid": 883,
+          "qid": 2883,
+          "io_start_s": 31.130716918,
+          "io_ms": 1136.482828
+        },
+        {
+          "rid": 335,
+          "qid": 2335,
+          "io_start_s": 12.376559842,
+          "io_ms": 1093.561845
+        },
+        {
+          "rid": 447,
+          "qid": 2447,
+          "io_start_s": 16.283843662,
+          "io_ms": 1003.942693
+        },
+        {
+          "rid": 753,
+          "qid": 2753,
+          "io_start_s": 26.854087892,
+          "io_ms": 917.475436
+        },
+        {
+          "rid": 816,
+          "qid": 2816,
+          "io_start_s": 28.945990452,
+          "io_ms": 916.906379
+        },
+        {
+          "rid": 918,
+          "qid": 2918,
+          "io_start_s": 32.797947506,
+          "io_ms": 869.249157
+        }
+      ]
+    },
+    {
+      "tag": "reallocate_confirm_v1_b4_d128_c928_a4_g8_e64_r0",
+      "start_utc": "2026-11-18T23:41:35.140756+00:00",
+      "elapsed_s": 35.89858145,
+      "process_cpu": {
+        "user_s": 20.630694000000002,
+        "system_s": 12.892592,
+        "voluntary_context_switches": 4414143,
+        "involuntary_context_switches": 896,
+        "scope": "Whole process over full cohort before serialization; excludes independent kernel/IRQ CPU."
+      },
+      "bins": [
+        {
+          "start_s": 0,
+          "end_s": 10.0,
+          "completed": 285,
+          "io_max_ms": 604.854126,
+          "cpu_busy_mean_pct": 5.852329703655572,
+          "cpu_iowait_mean_pct": 6.981828165467473,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1131.5375244446923,
+              "read_await_ms_interval_mean": 4.131784074593521,
+              "aqu_sz_mean": 80.32682037366324,
+              "profiled_extents": 13971,
+              "profiled_completion_proxy_ms_mean": 3.980245650490301,
+              "profiled_completion_proxy_ms_max": 37.703655
+            },
+            "1": {
+              "read_MiBs_mean": 1047.4241618170165,
+              "read_await_ms_interval_mean": 2.753789372410292,
+              "aqu_sz_mean": 49.98423720289947,
+              "profiled_extents": 10864,
+              "profiled_completion_proxy_ms_mean": 2.661521913843888,
+              "profiled_completion_proxy_ms_max": 7.847226
+            }
+          }
+        },
+        {
+          "start_s": 10,
+          "end_s": 20.0,
+          "completed": 288,
+          "io_max_ms": 1100.578127,
+          "cpu_busy_mean_pct": 5.654423605285672,
+          "cpu_iowait_mean_pct": 6.940539212438064,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1120.4919378668624,
+              "read_await_ms_interval_mean": 4.1454068929087855,
+              "aqu_sz_mean": 80.61812077272624,
+              "profiled_extents": 6647,
+              "profiled_completion_proxy_ms_mean": 4.077941555739431,
+              "profiled_completion_proxy_ms_max": 15.716281
+            },
+            "1": {
+              "read_MiBs_mean": 1009.5914062968181,
+              "read_await_ms_interval_mean": 2.767419105132519,
+              "aqu_sz_mean": 48.22508854844317,
+              "profiled_extents": 3836,
+              "profiled_completion_proxy_ms_mean": 2.57808656725756,
+              "profiled_completion_proxy_ms_max": 7.442535
+            }
+          }
+        },
+        {
+          "start_s": 20,
+          "end_s": 30.0,
+          "completed": 300,
+          "io_max_ms": 1776.456779,
+          "cpu_busy_mean_pct": 5.981449947297787,
+          "cpu_iowait_mean_pct": 7.104931923726033,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1127.8684234462294,
+              "read_await_ms_interval_mean": 3.9444462569764474,
+              "aqu_sz_mean": 79.94656290324541,
+              "profiled_extents": 3617,
+              "profiled_completion_proxy_ms_mean": 4.318633455902682,
+              "profiled_completion_proxy_ms_max": 11.432654
+            },
+            "1": {
+              "read_MiBs_mean": 1146.8195072495796,
+              "read_await_ms_interval_mean": 2.6597989116616736,
+              "aqu_sz_mean": 54.11014717093222,
+              "profiled_extents": 7917,
+              "profiled_completion_proxy_ms_mean": 2.3598782612100546,
+              "profiled_completion_proxy_ms_max": 7.829795
+            }
+          }
+        },
+        {
+          "start_s": 30,
+          "end_s": 35.89858145,
+          "completed": 151,
+          "io_max_ms": 853.688682,
+          "cpu_busy_mean_pct": 5.705317713908302,
+          "cpu_iowait_mean_pct": 6.6330633256333815,
+          "device_samples": 5,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1117.3470694820328,
+              "read_await_ms_interval_mean": 3.897949752372239,
+              "aqu_sz_mean": 79.60438806960642,
+              "profiled_extents": 2264,
+              "profiled_completion_proxy_ms_mean": 3.930046935070671,
+              "profiled_completion_proxy_ms_max": 10.839238
+            },
+            "1": {
+              "read_MiBs_mean": 913.8733697355004,
+              "read_await_ms_interval_mean": 2.672996383839507,
+              "aqu_sz_mean": 43.26498420837074,
+              "profiled_extents": 2174,
+              "profiled_completion_proxy_ms_mean": 2.6236450616375344,
+              "profiled_completion_proxy_ms_max": 6.217511
+            }
+          }
+        }
+      ],
+      "slowest_queries": [
+        {
+          "rid": 636,
+          "qid": 2636,
+          "io_start_s": 21.941528917,
+          "io_ms": 1776.456779
+        },
+        {
+          "rid": 303,
+          "qid": 2303,
+          "io_start_s": 10.526378267,
+          "io_ms": 1100.578127
+        },
+        {
+          "rid": 894,
+          "qid": 2894,
+          "io_start_s": 30.670914954,
+          "io_ms": 853.688682
+        },
+        {
+          "rid": 753,
+          "qid": 2753,
+          "io_start_s": 26.02444661,
+          "io_ms": 795.584925
+        },
+        {
+          "rid": 994,
+          "qid": 2994,
+          "io_start_s": 34.724375064,
+          "io_ms": 785.257574
+        },
+        {
+          "rid": 365,
+          "qid": 2365,
+          "io_start_s": 12.898338931,
+          "io_ms": 754.869432
+        },
+        {
+          "rid": 272,
+          "qid": 2272,
+          "io_start_s": 9.441089317,
+          "io_ms": 746.646209
+        },
+        {
+          "rid": 705,
+          "qid": 2705,
+          "io_start_s": 24.358746831,
+          "io_ms": 739.683745
+        },
+        {
+          "rid": 598,
+          "qid": 2598,
+          "io_start_s": 20.6476146,
+          "io_ms": 716.133129
+        },
+        {
+          "rid": 793,
+          "qid": 2793,
+          "io_start_s": 27.334165133,
+          "io_ms": 708.030884
+        }
+      ]
+    },
+    {
+      "tag": "reallocate_confirm_v1_b4_d128_c928_a4_g8_e64_r1",
+      "start_utc": "2026-11-18T23:42:11.717729+00:00",
+      "elapsed_s": 35.964181679,
+      "process_cpu": {
+        "user_s": 22.054387,
+        "system_s": 13.562269,
+        "voluntary_context_switches": 4441795,
+        "involuntary_context_switches": 1047,
+        "scope": "Whole process over full cohort before serialization; excludes independent kernel/IRQ CPU."
+      },
+      "bins": [
+        {
+          "start_s": 0,
+          "end_s": 10.0,
+          "completed": 284,
+          "io_max_ms": 1361.225321,
+          "cpu_busy_mean_pct": 5.827584026898861,
+          "cpu_iowait_mean_pct": 7.25639370408339,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1129.861577565428,
+              "read_await_ms_interval_mean": 4.126360538623247,
+              "aqu_sz_mean": 80.15383650345994,
+              "profiled_extents": 13967,
+              "profiled_completion_proxy_ms_mean": 3.946702054915157,
+              "profiled_completion_proxy_ms_max": 26.909035
+            },
+            "1": {
+              "read_MiBs_mean": 1042.8040336296317,
+              "read_await_ms_interval_mean": 2.7762574644973066,
+              "aqu_sz_mean": 50.05966522593219,
+              "profiled_extents": 10842,
+              "profiled_completion_proxy_ms_mean": 2.6781763508577754,
+              "profiled_completion_proxy_ms_max": 9.31868
+            }
+          }
+        },
+        {
+          "start_s": 10,
+          "end_s": 20.0,
+          "completed": 291,
+          "io_max_ms": 1738.767945,
+          "cpu_busy_mean_pct": 5.741676625282581,
+          "cpu_iowait_mean_pct": 7.019203564386332,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1135.4106555466528,
+              "read_await_ms_interval_mean": 4.181588925614195,
+              "aqu_sz_mean": 81.13342404813893,
+              "profiled_extents": 6689,
+              "profiled_completion_proxy_ms_mean": 4.188922478546868,
+              "profiled_completion_proxy_ms_max": 21.813175
+            },
+            "1": {
+              "read_MiBs_mean": 1005.8025586276734,
+              "read_await_ms_interval_mean": 2.750643681867791,
+              "aqu_sz_mean": 47.8710115417575,
+              "profiled_extents": 3893,
+              "profiled_completion_proxy_ms_mean": 2.4813722694580016,
+              "profiled_completion_proxy_ms_max": 7.365547
+            }
+          }
+        },
+        {
+          "start_s": 20,
+          "end_s": 30.0,
+          "completed": 295,
+          "io_max_ms": 697.790849,
+          "cpu_busy_mean_pct": 19.75780649965522,
+          "cpu_iowait_mean_pct": 6.770451433804656,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1120.9771719828605,
+              "read_await_ms_interval_mean": 3.9757324721673433,
+              "aqu_sz_mean": 79.39530336897487,
+              "profiled_extents": 3571,
+              "profiled_completion_proxy_ms_mean": 3.842948555026603,
+              "profiled_completion_proxy_ms_max": 9.421797
+            },
+            "1": {
+              "read_MiBs_mean": 1139.4866289487036,
+              "read_await_ms_interval_mean": 2.608656365786956,
+              "aqu_sz_mean": 53.076483940242184,
+              "profiled_extents": 7848,
+              "profiled_completion_proxy_ms_mean": 2.3169638291284405,
+              "profiled_completion_proxy_ms_max": 7.787695
+            }
+          }
+        },
+        {
+          "start_s": 30,
+          "end_s": 35.964181679,
+          "completed": 154,
+          "io_max_ms": 742.696904,
+          "cpu_busy_mean_pct": 34.25915929296591,
+          "cpu_iowait_mean_pct": 6.0470354335402305,
+          "device_samples": 5,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1112.9925249323974,
+              "read_await_ms_interval_mean": 3.9282457591807733,
+              "aqu_sz_mean": 79.36952341537861,
+              "profiled_extents": 2264,
+              "profiled_completion_proxy_ms_mean": 3.618640038869258,
+              "profiled_completion_proxy_ms_max": 7.284335
+            },
+            "1": {
+              "read_MiBs_mean": 933.4765384567751,
+              "read_await_ms_interval_mean": 2.6342588732649297,
+              "aqu_sz_mean": 43.80972570383055,
+              "profiled_extents": 2174,
+              "profiled_completion_proxy_ms_mean": 2.6806190873965043,
+              "profiled_completion_proxy_ms_max": 6.892113
+            }
+          }
+        }
+      ],
+      "slowest_queries": [
+        {
+          "rid": 303,
+          "qid": 2303,
+          "io_start_s": 10.560578792,
+          "io_ms": 1738.767945
+        },
+        {
+          "rid": 220,
+          "qid": 2220,
+          "io_start_s": 7.684745116,
+          "io_ms": 1361.225321
+        },
+        {
+          "rid": 322,
+          "qid": 2322,
+          "io_start_s": 11.246776463,
+          "io_ms": 1148.511312
+        },
+        {
+          "rid": 51,
+          "qid": 2051,
+          "io_start_s": 1.672076564,
+          "io_ms": 955.217041
+        },
+        {
+          "rid": 388,
+          "qid": 2388,
+          "io_start_s": 13.637218757,
+          "io_ms": 844.080432
+        },
+        {
+          "rid": 898,
+          "qid": 2898,
+          "io_start_s": 30.850501368,
+          "io_ms": 742.696904
+        },
+        {
+          "rid": 116,
+          "qid": 2116,
+          "io_start_s": 4.22562378,
+          "io_ms": 717.889456
+        },
+        {
+          "rid": 663,
+          "qid": 2663,
+          "io_start_s": 22.902966252,
+          "io_ms": 697.790849
+        },
+        {
+          "rid": 973,
+          "qid": 2973,
+          "io_start_s": 33.863463653,
+          "io_ms": 672.646913
+        },
+        {
+          "rid": 636,
+          "qid": 2636,
+          "io_start_s": 21.967660518,
+          "io_ms": 606.64843
+        }
+      ]
+    },
+    {
+      "tag": "reallocate_confirm_v1_b4_d32_c1024_a4_g8_e64_r1",
+      "start_utc": "2026-11-18T23:42:48.496212+00:00",
+      "elapsed_s": 36.571977976,
+      "process_cpu": {
+        "user_s": 21.598088000000004,
+        "system_s": 13.273868,
+        "voluntary_context_switches": 5010433,
+        "involuntary_context_switches": 1890,
+        "scope": "Whole process over full cohort before serialization; excludes independent kernel/IRQ CPU."
+      },
+      "bins": [
+        {
+          "start_s": 0,
+          "end_s": 10.0,
+          "completed": 276,
+          "io_max_ms": 1201.79541,
+          "cpu_busy_mean_pct": 19.62558330777896,
+          "cpu_iowait_mean_pct": 8.855347167039865,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1084.2476119574178,
+              "read_await_ms_interval_mean": 1.053673875788241,
+              "aqu_sz_mean": 19.803428857613778,
+              "profiled_extents": 13978,
+              "profiled_completion_proxy_ms_mean": 1.0054478024753184,
+              "profiled_completion_proxy_ms_max": 3.138485
+            },
+            "1": {
+              "read_MiBs_mean": 1039.3611675853547,
+              "read_await_ms_interval_mean": 0.7912494534179192,
+              "aqu_sz_mean": 13.997427995406518,
+              "profiled_extents": 10864,
+              "profiled_completion_proxy_ms_mean": 1.0820396188328423,
+              "profiled_completion_proxy_ms_max": 23.983887
+            }
+          }
+        },
+        {
+          "start_s": 10,
+          "end_s": 20.0,
+          "completed": 285,
+          "io_max_ms": 1148.55431,
+          "cpu_busy_mean_pct": 14.571559908009618,
+          "cpu_iowait_mean_pct": 6.953917830369343,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1114.503787198841,
+              "read_await_ms_interval_mean": 1.0674020766324748,
+              "aqu_sz_mean": 20.40249978768223,
+              "profiled_extents": 6606,
+              "profiled_completion_proxy_ms_mean": 1.0856805874962154,
+              "profiled_completion_proxy_ms_max": 3.999131
+            },
+            "1": {
+              "read_MiBs_mean": 966.991325615689,
+              "read_await_ms_interval_mean": 0.7356714621603165,
+              "aqu_sz_mean": 12.287862091885756,
+              "profiled_extents": 3419,
+              "profiled_completion_proxy_ms_mean": 0.6377173960222287,
+              "profiled_completion_proxy_ms_max": 2.752006
+            }
+          }
+        },
+        {
+          "start_s": 20,
+          "end_s": 30.0,
+          "completed": 296,
+          "io_max_ms": 875.349638,
+          "cpu_busy_mean_pct": 8.091456609960101,
+          "cpu_iowait_mean_pct": 7.562900530651215,
+          "device_samples": 9,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1117.4935567985294,
+              "read_await_ms_interval_mean": 1.0247715194845195,
+              "aqu_sz_mean": 20.317533792967584,
+              "profiled_extents": 3103,
+              "profiled_completion_proxy_ms_mean": 1.0700068375765386,
+              "profiled_completion_proxy_ms_max": 2.72155
+            },
+            "1": {
+              "read_MiBs_mean": 1105.5444727445674,
+              "read_await_ms_interval_mean": 0.7408381893595678,
+              "aqu_sz_mean": 14.29616509265289,
+              "profiled_extents": 7857,
+              "profiled_completion_proxy_ms_mean": 0.6359884197530865,
+              "profiled_completion_proxy_ms_max": 3.183875
+            }
+          }
+        },
+        {
+          "start_s": 30,
+          "end_s": 36.571977976,
+          "completed": 167,
+          "io_max_ms": 1174.320053,
+          "cpu_busy_mean_pct": 8.257450975861653,
+          "cpu_iowait_mean_pct": 6.8184584227065494,
+          "device_samples": 6,
+          "disks": {
+            "0": {
+              "read_MiBs_mean": 1095.7464993552542,
+              "read_await_ms_interval_mean": 0.9950721920967246,
+              "aqu_sz_mean": 19.964100058469807,
+              "profiled_extents": 2804,
+              "profiled_completion_proxy_ms_mean": 1.0319253519971467,
+              "profiled_completion_proxy_ms_max": 2.938295
+            },
+            "1": {
+              "read_MiBs_mean": 904.7404381716979,
+              "read_await_ms_interval_mean": 0.7071293239930799,
+              "aqu_sz_mean": 11.317845486492677,
+              "profiled_extents": 2565,
+              "profiled_completion_proxy_ms_mean": 0.7417330857699805,
+              "profiled_completion_proxy_ms_max": 3.463411
+            }
+          }
+        }
+      ],
+      "slowest_queries": [
+        {
+          "rid": 209,
+          "qid": 2209,
+          "io_start_s": 7.693172128,
+          "io_ms": 1201.79541
+        },
+        {
+          "rid": 901,
+          "qid": 2901,
+          "io_start_s": 31.683816839,
+          "io_ms": 1174.320053
+        },
+        {
+          "rid": 279,
+          "qid": 2279,
+          "io_start_s": 9.996420314,
+          "io_ms": 1148.55431
+        },
+        {
+          "rid": 973,
+          "qid": 2973,
+          "io_start_s": 34.450020877,
+          "io_ms": 975.213812
+        },
+        {
+          "rid": 882,
+          "qid": 2882,
+          "io_start_s": 30.7778621,
+          "io_ms": 896.345804
+        },
+        {
+          "rid": 898,
+          "qid": 2898,
+          "io_start_s": 31.410359744,
+          "io_ms": 895.885206
+        },
+        {
+          "rid": 708,
+          "qid": 2708,
+          "io_start_s": 24.975547446,
+          "io_ms": 875.349638
+        },
+        {
+          "rid": 497,
+          "qid": 2497,
+          "io_start_s": 17.602680621,
+          "io_ms": 869.937466
+        },
+        {
+          "rid": 648,
+          "qid": 2648,
+          "io_start_s": 22.928862096,
+          "io_ms": 862.596875
+        },
+        {
+          "rid": 211,
+          "qid": 2211,
+          "io_start_s": 7.701901852,
+          "io_ms": 858.657062
+        }
+      ]
+    }
+  ],
+  "scope": "Only fully contained device intervals in each clipped ten-second bin. Detailed extent population is bounded profiling subset and assigned by read_begin. completion_proxy includes OS/device/scheduler, not NAND-only. Block queue depth may exceed native logical extent cap due to block splitting. No thermal/firmware causal conclusion."
+}

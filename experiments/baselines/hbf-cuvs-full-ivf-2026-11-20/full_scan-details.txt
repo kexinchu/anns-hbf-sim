@@ -1,0 +1,112 @@
+[3798721] python3.12@127.0.0.1
+  void cuvs::neighbors::ivf_flat::detail::interleaved_scan_kernel<(int)16, (int)4, (bool)0, (bool)0, float, float, long, cuvs::neighbors::filtering::ivf_to_sample_filter<long, cuvs::neighbors::filtering::none_sample_filter>, cuvs::neighbors::ivf_flat::detail::inner_prod_dist<(int)4, float, float>, raft::identity_op>(T9, T10, unsigned int, const T5 *, const unsigned int *, const T5 *const *, const unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, T8, unsigned int *, float *) (1, 2048, 1)x(128, 1, 1), Context 1, Stream 17, Device 0, CC 8.6
+    Section: Command line profiler metrics
+    --------------------- ----------- ------------
+    Metric Name           Metric Unit Metric Value
+    --------------------- ----------- ------------
+    dram__bytes_read.sum        Gbyte       948.91
+    dram__bytes_write.sum       Mbyte         6.60
+    --------------------- ----------- ------------
+
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ------------- -------------
+    Metric Name               Metric Unit  Metric Value
+    ----------------------- ------------- -------------
+    DRAM Frequency          cycle/nsecond          7.59
+    SM Frequency            cycle/nsecond          1.41
+    Elapsed Cycles                  cycle    1907028222
+    Memory Throughput                   %         96.25
+    DRAM Throughput                     %         96.25
+    Duration                       second          1.35
+    L1/TEX Cache Throughput             %         18.90
+    L2 Cache Throughput                 %         34.32
+    SM Active Cycles                cycle 1873087987.69
+    Compute (SM) Throughput             %          4.88
+    ----------------------- ------------- -------------
+
+    INF   The kernel is utilizing greater than 80.0% of the available compute or memory performance of the device. To   
+          further improve performance, work will likely need to be shifted from the most utilized to another unit.      
+          Start by analyzing DRAM in the Memory Workload Analysis section.                                              
+
+    Section: Compute Workload Analysis
+    -------------------- ----------- ------------
+    Metric Name          Metric Unit Metric Value
+    -------------------- ----------- ------------
+    Executed Ipc Active   inst/cycle         0.10
+    Executed Ipc Elapsed  inst/cycle         0.10
+    Issue Slots Busy               %         2.68
+    Issued Ipc Active     inst/cycle         0.11
+    SM Busy                        %         2.68
+    -------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 98.6%                                                                                     
+          All compute pipelines are under-utilized. Either this kernel is very small or it doesn't issue enough warps   
+          per scheduler. Check the Launch Statistics and Scheduler Statistics sections for further details.             
+
+    Section: Memory Workload Analysis
+    --------------------------- ------------ ------------
+    Metric Name                  Metric Unit Metric Value
+    --------------------------- ------------ ------------
+    Memory Throughput           Gbyte/second       701.60
+    Mem Busy                               %        34.32
+    Max Bandwidth                          %        96.25
+    L1/TEX Hit Rate                        %         0.14
+    L2 Compression Success Rate            %            0
+    L2 Compression Ratio                                0
+    L2 Hit Rate                            %         0.29
+    Mem Pipes Busy                         %         4.88
+    --------------------------- ------------ ------------
+
+    Section: Scheduler Statistics
+    ---------------------------- ----------- ------------
+    Metric Name                  Metric Unit Metric Value
+    ---------------------------- ----------- ------------
+    One or More Eligible                   %         2.68
+    Issued Warp Per Scheduler                        0.03
+    No Eligible                            %        97.32
+    Active Warps Per Scheduler          warp         9.12
+    Eligible Warps Per Scheduler        warp         0.03
+    ---------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 3.754%                                                                                    
+          Every scheduler is capable of issuing one instruction per cycle, but for this kernel each scheduler only      
+          issues an instruction every 37.3 cycles. This might leave hardware resources underutilized and may lead to    
+          less optimal performance. Out of the maximum of 12 warps per scheduler, this kernel allocates an average of   
+          9.12 active warps per scheduler, but only an average of 0.03 warps were eligible per cycle. Eligible warps    
+          are the subset of active warps that are ready to issue their next instruction. Every cycle with no eligible   
+          warp results in no instruction being issued and the issue slot remains unused. To increase the number of      
+          eligible warps, avoid possible load imbalances due to highly different execution durations per warp.          
+          Reducing stalls indicated on the Warp State Statistics and Source Counters sections can help, too.            
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                   2048
+    Registers Per Thread             register/thread              48
+    Shared Memory Configuration Size           Kbyte           65.54
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block      Kbyte/block            2.05
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              84
+    Threads                                   thread          262144
+    Uses Green Context                                             0
+    Waves Per SM                                                2.44
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           10
+    Block Limit Shared Mem                block           21
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83.33
+    Achieved Occupancy                        %        75.93
+    Achieved Active Warps Per SM           warp        36.45
+    ------------------------------- ----------- ------------
+

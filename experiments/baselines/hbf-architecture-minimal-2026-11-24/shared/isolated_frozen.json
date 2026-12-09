@@ -1,0 +1,24 @@
+{
+  "selected": {
+    "config": {
+      "itopk_size": 512,
+      "search_width": 4,
+      "algo": "multi_cta",
+      "batch": 128
+    },
+    "R": 64,
+    "tune_quality": {
+      "R": 64,
+      "recall": 0.9671875000000001,
+      "lower95": 0.961627621944972
+    },
+    "candidate_file": "i512-w4-multi_cta-ids.npy",
+    "selection": "fastest native producer among quality-qualified settings; choose its smallest passing R; endpoint tuning still required",
+    "qualified": true
+  },
+  "refine": "fused",
+  "changed_from_previous": "uniform readonly host prefault plus 128MiB measured-workspace reserve; no change to candidate/quality selection",
+  "source_sha256": "92fc4ad611eb95755b1b1699f2d6365028006e5d61630204d6cd2c95c08789a2",
+  "gate_sha256": "e1f6578533295841e299e94e6d408c1545048ebda781646125bcc9d985c7a044",
+  "rate_scope": "executed artificial serial service on issued chunks; not HBF"
+}

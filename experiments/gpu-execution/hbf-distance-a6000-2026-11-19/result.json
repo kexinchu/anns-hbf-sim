@@ -1,0 +1,100 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "B": 64,
+  "K": 16384,
+  "D": 96,
+  "seed": 20261119,
+  "warmup": 10,
+  "repeats": 30,
+  "rounds": 3,
+  "cupy": "14.0.1",
+  "cuda_runtime": 12090,
+  "source_sha256": "f0aad6cc6526dd3961449db51d15bd954215821ead628c6a9ffa7e1b7481f8d3",
+  "kernel_sha256": "8a5878292c243a52847463cd14476096520ca4f9dbfd59e4ce6062816b739681",
+  "rows": [
+    {
+      "round": 0,
+      "format": "fp32",
+      "mean_ms": 1.4096661885579427,
+      "effective_candidate_GBs": 285.6372574360355,
+      "screenshot_convention_TFLOPs": 0.14281862871801773
+    },
+    {
+      "round": 0,
+      "format": "bf16",
+      "mean_ms": 0.4222976048787435,
+      "effective_candidate_GBs": 476.74102262031045,
+      "screenshot_convention_TFLOPs": 0.4767410226203105
+    },
+    {
+      "round": 0,
+      "format": "fp8",
+      "mean_ms": 0.8822101593017578,
+      "effective_candidate_GBs": 114.10353297186228,
+      "screenshot_convention_TFLOPs": 0.22820706594372456
+    },
+    {
+      "round": 1,
+      "format": "bf16",
+      "mean_ms": 0.42219200134277346,
+      "effective_candidate_GBs": 476.86027058704263,
+      "screenshot_convention_TFLOPs": 0.4768602705870426
+    },
+    {
+      "round": 1,
+      "format": "fp8",
+      "mean_ms": 0.8933706919352213,
+      "effective_candidate_GBs": 112.67808190790653,
+      "screenshot_convention_TFLOPs": 0.22535616381581305
+    },
+    {
+      "round": 1,
+      "format": "fp32",
+      "mean_ms": 1.4549332936604817,
+      "effective_candidate_GBs": 276.7502714759937,
+      "screenshot_convention_TFLOPs": 0.13837513573799687
+    },
+    {
+      "round": 2,
+      "format": "fp8",
+      "mean_ms": 0.8816640218098958,
+      "effective_candidate_GBs": 114.1742132035246,
+      "screenshot_convention_TFLOPs": 0.2283484264070492
+    },
+    {
+      "round": 2,
+      "format": "fp32",
+      "mean_ms": 1.4460928599039713,
+      "effective_candidate_GBs": 278.44213547028954,
+      "screenshot_convention_TFLOPs": 0.13922106773514478
+    },
+    {
+      "round": 2,
+      "format": "bf16",
+      "mean_ms": 0.40410451889038085,
+      "effective_candidate_GBs": 498.20425802912814,
+      "screenshot_convention_TFLOPs": 0.49820425802912816
+    }
+  ],
+  "quality_first_query_first1024": {
+    "fp32": {
+      "median_relative_error": 0.0,
+      "top32_overlap": 32
+    },
+    "bf16": {
+      "median_relative_error": 0.0003061641473323107,
+      "top32_overlap": 32
+    },
+    "fp8": {
+      "median_relative_error": 0.005227820016443729,
+      "top32_overlap": 31
+    }
+  },
+  "notes": [
+    "Reconstructed low-precision variants of recovered original FP32 kernel.",
+    "FP32 query and arithmetic; storage conversion excluded; no Tensor Cores.",
+    "TFLOP/s follows screenshot 2D convention; subtraction makes full operation count 3D.",
+    "Candidate bytes/time is effective bandwidth, not measured DRAM traffic."
+  ],
+  "nvidia_smi": "Thu Nov 19 13:02:39 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA RTX A6000               On  |   00000000:17:00.0 Off |                  Off |\n| 30%   30C    P8             32W /  300W |     131MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  NVIDIA RTX A6000               On  |   00000000:31:00.0 Off |                  Off |\n| 30%   35C    P2            118W /  300W |     960MiB /  49140MiB |     52%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    1   N/A  N/A          287317      C   ...nda3/envs/gpu-anns/bin/python        950MiB |\n+-----------------------------------------------------------------------------------------+\n"
+}

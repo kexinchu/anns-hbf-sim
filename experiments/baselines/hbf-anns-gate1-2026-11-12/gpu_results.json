@@ -1,0 +1,259 @@
+{
+  "shape": [
+    2000000,
+    512
+  ],
+  "raw_bytes": 4096000000,
+  "builds": [
+    {
+      "name": "pq64",
+      "seconds": 0.00018072128295898438,
+      "serialized_bytes": 151217065,
+      "index_sha256": "595bf4b86e94412ac4cc71cd1dd5f399694f05246233f1408279604b6006642e",
+      "RMM_peak": 0
+    },
+    {
+      "name": "pq128",
+      "seconds": 0.0002448558807373047,
+      "serialized_bytes": 280271785,
+      "index_sha256": "fd769014cc58d6ebc04901a573f8cd8a5aa7e298e25ffcc293fbd3521d56f9c8",
+      "RMM_peak": 303170048
+    },
+    {
+      "name": "rabitq4",
+      "seconds": 0.00016832351684570312,
+      "serialized_bytes": 563153961,
+      "index_sha256": "61785f47f5562726404bec7b314a363141148a06ccf9e07bf0bbb3423e48513b",
+      "RMM_peak": 596615680
+    },
+    {
+      "name": "rabitq7",
+      "seconds": 9.327977418899536,
+      "serialized_bytes": 947153961,
+      "index_sha256": "d09908640c1d651b1dd44672a3ab34799b04cd86fa6081877053252594e4437a",
+      "RMM_peak": 2635003392
+    }
+  ],
+  "selections": [
+    {
+      "target": 0.95,
+      "mode": "direct",
+      "calibration": {
+        "codec": "rabitq7",
+        "probes": 1024,
+        "split": "tune",
+        "width": 0,
+        "queries": 256,
+        "mean_recall": 0.9675781250000001,
+        "fraction_ge90": 0.99609375,
+        "mean_raw_pages": 0.0,
+        "search512_wall_s_median": 0.56700624153018,
+        "device_used_after_search": 1415315456,
+        "RMM_current": 948214784,
+        "RMM_peak": 3019003392
+      },
+      "all_splits": [
+        {
+          "codec": "rabitq7",
+          "probes": 1024,
+          "split": "tune",
+          "width": 0,
+          "queries": 256,
+          "mean_recall": 0.9675781250000001,
+          "fraction_ge90": 0.99609375,
+          "mean_raw_pages": 0.0,
+          "search512_wall_s_median": 0.56700624153018,
+          "device_used_after_search": 1415315456,
+          "RMM_current": 948214784,
+          "RMM_peak": 3019003392
+        },
+        {
+          "codec": "rabitq7",
+          "probes": 1024,
+          "split": "validation",
+          "width": 0,
+          "queries": 256,
+          "mean_recall": 0.9652343750000001,
+          "fraction_ge90": 0.9765625,
+          "mean_raw_pages": 0.0,
+          "search512_wall_s_median": 0.5669551631435752,
+          "device_used_after_search": 1415315456,
+          "RMM_current": 948214784,
+          "RMM_peak": 3019003392
+        },
+        {
+          "codec": "rabitq7",
+          "probes": 1024,
+          "split": "test",
+          "width": 0,
+          "queries": 1024,
+          "mean_recall": 0.96845703125,
+          "fraction_ge90": 0.986328125,
+          "mean_raw_pages": 0.0,
+          "search512_wall_s_median": 2.270431177690625,
+          "device_used_after_search": 1415315456,
+          "RMM_current": 948214784,
+          "RMM_peak": 3019003392
+        }
+      ]
+    },
+    {
+      "target": 0.95,
+      "mode": "rerank",
+      "calibration": {
+        "codec": "rabitq7",
+        "probes": 1024,
+        "split": "tune",
+        "width": 10,
+        "queries": 256,
+        "mean_recall": 0.9675781250000001,
+        "fraction_ge90": 0.99609375,
+        "mean_raw_pages": 10.0,
+        "search512_wall_s_median": 0.56700624153018,
+        "device_used_after_search": 1415315456,
+        "RMM_current": 948214784,
+        "RMM_peak": 3019003392
+      },
+      "all_splits": [
+        {
+          "codec": "rabitq7",
+          "probes": 1024,
+          "split": "tune",
+          "width": 10,
+          "queries": 256,
+          "mean_recall": 0.9675781250000001,
+          "fraction_ge90": 0.99609375,
+          "mean_raw_pages": 10.0,
+          "search512_wall_s_median": 0.56700624153018,
+          "device_used_after_search": 1415315456,
+          "RMM_current": 948214784,
+          "RMM_peak": 3019003392
+        },
+        {
+          "codec": "rabitq7",
+          "probes": 1024,
+          "split": "validation",
+          "width": 10,
+          "queries": 256,
+          "mean_recall": 0.9652343750000001,
+          "fraction_ge90": 0.9765625,
+          "mean_raw_pages": 10.0,
+          "search512_wall_s_median": 0.5669551631435752,
+          "device_used_after_search": 1415315456,
+          "RMM_current": 948214784,
+          "RMM_peak": 3019003392
+        },
+        {
+          "codec": "rabitq7",
+          "probes": 1024,
+          "split": "test",
+          "width": 10,
+          "queries": 1024,
+          "mean_recall": 0.96845703125,
+          "fraction_ge90": 0.986328125,
+          "mean_raw_pages": 10.0,
+          "search512_wall_s_median": 2.270431177690625,
+          "device_used_after_search": 1415315456,
+          "RMM_current": 948214784,
+          "RMM_peak": 3019003392
+        }
+      ]
+    },
+    {
+      "target": 0.99,
+      "mode": "direct",
+      "status": "no_calibration_qualified_configuration"
+    },
+    {
+      "target": 0.99,
+      "mode": "rerank",
+      "calibration": {
+        "codec": "rabitq7",
+        "probes": 1024,
+        "split": "tune",
+        "width": 16,
+        "queries": 256,
+        "mean_recall": 1.0,
+        "fraction_ge90": 1.0,
+        "mean_raw_pages": 16.0,
+        "search512_wall_s_median": 0.56700624153018,
+        "device_used_after_search": 1415315456,
+        "RMM_current": 948214784,
+        "RMM_peak": 3019003392
+      },
+      "all_splits": [
+        {
+          "codec": "rabitq7",
+          "probes": 1024,
+          "split": "tune",
+          "width": 16,
+          "queries": 256,
+          "mean_recall": 1.0,
+          "fraction_ge90": 1.0,
+          "mean_raw_pages": 16.0,
+          "search512_wall_s_median": 0.56700624153018,
+          "device_used_after_search": 1415315456,
+          "RMM_current": 948214784,
+          "RMM_peak": 3019003392
+        },
+        {
+          "codec": "rabitq7",
+          "probes": 1024,
+          "split": "validation",
+          "width": 16,
+          "queries": 256,
+          "mean_recall": 1.0,
+          "fraction_ge90": 1.0,
+          "mean_raw_pages": 16.0,
+          "search512_wall_s_median": 0.5669551631435752,
+          "device_used_after_search": 1415315456,
+          "RMM_current": 948214784,
+          "RMM_peak": 3019003392
+        },
+        {
+          "codec": "rabitq7",
+          "probes": 1024,
+          "split": "test",
+          "width": 16,
+          "queries": 1024,
+          "mean_recall": 1.0,
+          "fraction_ge90": 1.0,
+          "mean_raw_pages": 16.0,
+          "search512_wall_s_median": 2.270431177690625,
+          "device_used_after_search": 1415315456,
+          "RMM_current": 948214784,
+          "RMM_peak": 3019003392
+        }
+      ]
+    }
+  ],
+  "cuvs": "26.10 C++ official APIs via prior compiled bridge",
+  "GPU": "RTX A6000 GPU0",
+  "bridge_sha256": "8bb73f67e3871043828fc1bbd81882558f34106d3336ce6e5e486552885c3dbd",
+  "bridge_source_sha256": "f40f45ff155ebafa1defc6b4c2b18d2a4745b410e11b2eb28b87bb5ff7cb7c8f",
+  "query_hashes": {
+    "tune": "a02cba53bac89057f69dd57941e679795718d27bd6c80da99e2b9152e9c25ca9",
+    "validation": "2640b2167ee4349a87f531a26781ba3ab2cdc61a797f0995fe57b7a53b5844b5",
+    "test": "3fe5ef0f8c7ac6cadef8409678ecd02cdee2571fb78ccd2f30d091d39c8326b7"
+  },
+  "GT_hashes": {
+    "tune": "4e482c369f8208b60bbbcf17c539841a89505e3a94288a390cd03d7f91641fae",
+    "validation": "2db9c09eb072dc766472450be898b24a84fbb9aea6ee0f30eacdbe8e7466111d",
+    "test": "44d055811a1fc84971ea4c94675dcf3832798ae106b8bb729dea893e519fa397"
+  },
+  "source": "/mnt/nvme-pg/gc-anns-kec23008/continuous-followup-20261103/data/laion2m/train.fbin",
+  "source_header_sha256": "7301b3ce32f38a5d4b3366ec35f128415f7c0c5681c4aa301576c8848a0738d8",
+  "source_size": 4096000008,
+  "protocol_sha256": "cc1fcf9be27ce8a7b7de23a80039c427d79862a39ed652172f7c6832003e2dac",
+  "elapsed_s": 138.05435180664062,
+  "limitations": [
+    "raw corpus fits physical GPU; no above-HBM claim",
+    "search wall includes host-device copies and synchronization",
+    "all search timing uses top512; direct top10 needs separate timing",
+    "RMM peak cumulative across runs",
+    "CPU exact rerank is quality/reference only, not SSD/HBF timing",
+    "no physical HBF",
+    "no online arrival model"
+  ],
+  "completed_at_utc": "2026-11-12T16:19:31.996603+00:00"
+}

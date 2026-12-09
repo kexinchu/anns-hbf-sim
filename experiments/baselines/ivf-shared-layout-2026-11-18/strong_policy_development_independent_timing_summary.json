@@ -1,0 +1,616 @@
+{
+  "complete": true,
+  "scope": "384 development queries, not test; CPU JSON and derived-feature audit only, no GPU or raw vector/candidate reads",
+  "source_sha256": "8cc560c47836f84057455f923f063df82d92a76aca2c0cdf13438acc690b535c",
+  "extract_complete_sha256": "02814add25bf06670ef57ccce40537b8e8540093869b4aa438e78ace02fef09e",
+  "freeze_sha256": "17891cec11ccdef966be4b35efc09df0b7183a6646519d7cadf918223de26e48",
+  "policy_sha256": "1c6ac29785b01aff8f573b4554046e975877be7ad75312cfa09c9dc5d51406bb",
+  "rows": 3456,
+  "queries": 384,
+  "candidate_hash_repeat_groups_stable": 1152,
+  "score_hash_stable_across_all9_per_query": true,
+  "feature_shape": [
+    384,
+    143
+  ],
+  "runtime_top10_min_max_ratio_structural_checks": true,
+  "feature_repeat_evidence": "Frozen extractor asserts exact feature equality on every repeat/R; only one feature vector/query persisted. This audit cannot independently recompute GPU top10 values without scores; no such recomputation claimed.",
+  "candidate_payload_audit": "Delegated to independent raw-union audit; this audit validates manifest names and repeated hashes, not NPZ payloads",
+  "selector_ledger": {
+    "policy": {
+      "complete": true,
+      "qualified_development_only": true,
+      "main_method": "standard",
+      "feature_algorithm": 0,
+      "selection_semantics": "exact_score_index",
+      "dev_complete_sha256": "017d9b59743048bd8cbd1a71e4e44aa4147b9906d0402813791202ecf2e87de3",
+      "dev_summary_sha256": "2bb79bac8f9b0f304dc5320fcb84f1374550c71f3e7f49379aa9b7500a23a424",
+      "dev_root_freeze_path": "/home/kexin/ivf-shared-layout-2026-11-18/resident6/selector_dev_root_freeze_v2.json",
+      "dev_root_freeze_sha256": "6148890d7523522c67c9ce4e481302b4780eb3447ec2cbb888909cf9467fe70f",
+      "adapter_sha256": "8e19287eaf3ada9b8d32bba668392fc7222ecc1a075bb188a07a71d48c125f3c",
+      "candidate_source_sha256": "21b9f62b4d1f92eb174c2c829328d4fa96a37b6d21833c3c84aa97526723a9c6",
+      "common_selector_cap_bytes": 1073741824,
+      "rmm_cap_bytes": 536870912,
+      "selection_rule": {
+        "main": "min mean of 24 query/R median wall_ms, R20k/50k/100k only",
+        "feature": "min mean of eight query median bare10 wall_ms",
+        "tie": "lexicographic method name"
+      },
+      "scope": "Fastest measured compatible exact selector on eight exposed development queries; bare AIR controls slower even before quality qualification. Not global strongest or independent-test claim. Combined adapter interface remains gated by extractor preflight."
+    },
+    "common_max_bytes": 1073741824,
+    "payload_bytes": 2502060,
+    "rmm_peak_bytes": 17280,
+    "shared_handle": false,
+    "main": {
+      "method": "standard",
+      "payload_bytes": 2501900,
+      "common_max_bytes": 1073741824,
+      "native_int32_conversion_output_bytes": 0
+    },
+    "feature": {
+      "method": "air0",
+      "payload_bytes": 160,
+      "common_max_bytes": 1071239924,
+      "native_int32_conversion_output_bytes": 40,
+      "rmm_peak_bytes": 17280,
+      "rmm_current_bytes": 0,
+      "rmm_cap_bytes": 536870912
+    }
+  },
+  "memory": {
+    "producer": [
+      {
+        "label": "compiled_before_corpus",
+        "free_bytes": 7808221184,
+        "total_bytes": 8186822656,
+        "pool_used": 268435456,
+        "pool_reserved": 268435456
+      },
+      {
+        "label": "loaded_file0",
+        "free_bytes": 4786225152,
+        "total_bytes": 8186822656,
+        "pool_used": 3281045504,
+        "pool_reserved": 3281045504
+      },
+      {
+        "label": "loaded_file1",
+        "free_bytes": 1797783552,
+        "total_bytes": 8186822656,
+        "pool_used": 6268435968,
+        "pool_reserved": 6268435968
+      },
+      {
+        "label": "persistent_plus_raw_staging",
+        "free_bytes": 1770520576,
+        "total_bytes": 8186822656,
+        "pool_used": 6292442112,
+        "pool_reserved": 6292442112
+      }
+    ],
+    "scores_bytes": 267857612,
+    "flush_bytes": 268435456,
+    "selector": {
+      "policy": {
+        "complete": true,
+        "qualified_development_only": true,
+        "main_method": "standard",
+        "feature_algorithm": 0,
+        "selection_semantics": "exact_score_index",
+        "dev_complete_sha256": "017d9b59743048bd8cbd1a71e4e44aa4147b9906d0402813791202ecf2e87de3",
+        "dev_summary_sha256": "2bb79bac8f9b0f304dc5320fcb84f1374550c71f3e7f49379aa9b7500a23a424",
+        "dev_root_freeze_path": "/home/kexin/ivf-shared-layout-2026-11-18/resident6/selector_dev_root_freeze_v2.json",
+        "dev_root_freeze_sha256": "6148890d7523522c67c9ce4e481302b4780eb3447ec2cbb888909cf9467fe70f",
+        "adapter_sha256": "8e19287eaf3ada9b8d32bba668392fc7222ecc1a075bb188a07a71d48c125f3c",
+        "candidate_source_sha256": "21b9f62b4d1f92eb174c2c829328d4fa96a37b6d21833c3c84aa97526723a9c6",
+        "common_selector_cap_bytes": 1073741824,
+        "rmm_cap_bytes": 536870912,
+        "selection_rule": {
+          "main": "min mean of 24 query/R median wall_ms, R20k/50k/100k only",
+          "feature": "min mean of eight query median bare10 wall_ms",
+          "tie": "lexicographic method name"
+        },
+        "scope": "Fastest measured compatible exact selector on eight exposed development queries; bare AIR controls slower even before quality qualification. Not global strongest or independent-test claim. Combined adapter interface remains gated by extractor preflight."
+      },
+      "common_max_bytes": 1073741824,
+      "payload_bytes": 2502060,
+      "rmm_peak_bytes": 0,
+      "shared_handle": false,
+      "main": {
+        "method": "standard",
+        "payload_bytes": 2501900,
+        "common_max_bytes": 1073741824,
+        "native_int32_conversion_output_bytes": 0
+      },
+      "feature": {
+        "method": "air0",
+        "payload_bytes": 160,
+        "common_max_bytes": 1071239924,
+        "native_int32_conversion_output_bytes": 40,
+        "rmm_peak_bytes": 0,
+        "rmm_current_bytes": 0,
+        "rmm_cap_bytes": 536870912
+      }
+    },
+    "max_n": 66964403
+  },
+  "summary": {
+    "development384": {
+      "20000": {
+        "wall_us": {
+          "per_query_median": {
+            "mean": 428.3808333333333,
+            "median": 318.436,
+            "p95": 967.66,
+            "min": 188.699,
+            "max": 2355.076
+          },
+          "all_pass_mean": 432.81493489583335
+        },
+        "feature_us": {
+          "per_query_median": {
+            "mean": 342.7626171875,
+            "median": 326.594,
+            "p95": 448.41769999999997,
+            "min": 268.406,
+            "max": 755.212
+          },
+          "all_pass_mean": 364.8030980902778
+        },
+        "setup_us": {
+          "per_query_median": {
+            "mean": 49.07816666915702,
+            "median": 48.207998275756836,
+            "p95": 53.585598804056644,
+            "min": 46.65600135922432,
+            "max": 65.85600227117538
+          },
+          "all_pass_mean": 50.855138927646394
+        },
+        "adc_us": {
+          "per_query_median": {
+            "mean": 85.86341683743133,
+            "median": 48.128001391887665,
+            "p95": 279.52801138162613,
+            "min": 12.28800043463707,
+            "max": 620.5440163612366
+          },
+          "all_pass_mean": 86.23638896905403
+        },
+        "selection_us": {
+          "per_query_median": {
+            "mean": 213.2844996813219,
+            "median": 142.4959972500801,
+            "p95": 527.752003073692,
+            "min": 58.36800113320351,
+            "max": 1595.3919887542725
+          },
+          "all_pass_mean": 213.6141943919938
+        }
+      },
+      "50000": {
+        "wall_us": {
+          "per_query_median": {
+            "mean": 429.60260416666665,
+            "median": 314.9415,
+            "p95": 969.27715,
+            "min": 197.167,
+            "max": 2360.688
+          },
+          "all_pass_mean": 434.106625
+        },
+        "feature_us": {
+          "per_query_median": {
+            "mean": 337.8234322916667,
+            "median": 318.6325,
+            "p95": 446.57999999999936,
+            "min": 262.077,
+            "max": 767.885
+          },
+          "all_pass_mean": 350.54687065972223
+        },
+        "setup_us": {
+          "per_query_median": {
+            "mean": 48.7095000668584,
+            "median": 48.09600114822388,
+            "p95": 51.83999985456467,
+            "min": 46.78399860858917,
+            "max": 65.98400324583054
+          },
+          "all_pass_mean": 50.57350003820223
+        },
+        "adc_us": {
+          "per_query_median": {
+            "mean": 85.8976669042022,
+            "median": 48.128001391887665,
+            "p95": 280.29759079217905,
+            "min": 12.28800043463707,
+            "max": 620.5440163612366
+          },
+          "all_pass_mean": 86.29244469759416
+        },
+        "selection_us": {
+          "per_query_median": {
+            "mean": 215.1977499209655,
+            "median": 142.84799993038177,
+            "p95": 529.5103877782819,
+            "min": 69.63200122117996,
+            "max": 1651.7119407653809
+          },
+          "all_pass_mean": 215.49147215490746
+        }
+      },
+      "100000": {
+        "wall_us": {
+          "per_query_median": {
+            "mean": 431.0744973958333,
+            "median": 316.211,
+            "p95": 978.0752499999998,
+            "min": 195.721,
+            "max": 2375.189
+          },
+          "all_pass_mean": 435.7329236111111
+        },
+        "feature_us": {
+          "per_query_median": {
+            "mean": 340.79866666666663,
+            "median": 324.501,
+            "p95": 430.76085,
+            "min": 263.766,
+            "max": 718.315
+          },
+          "all_pass_mean": 354.14201736111113
+        },
+        "setup_us": {
+          "per_query_median": {
+            "mean": 48.8575833151117,
+            "median": 48.14400151371956,
+            "p95": 52.507201209664345,
+            "min": 46.52800038456917,
+            "max": 64.35199826955795
+          },
+          "all_pass_mean": 50.70569444797002
+        },
+        "adc_us": {
+          "per_query_median": {
+            "mean": 85.92700004858973,
+            "median": 48.128001391887665,
+            "p95": 280.422393977642,
+            "min": 12.28800043463707,
+            "max": 618.8160181045532
+          },
+          "all_pass_mean": 86.28250011517795
+        },
+        "selection_us": {
+          "per_query_median": {
+            "mean": 217.6895829034038,
+            "median": 144.3839967250824,
+            "p95": 570.3168004751203,
+            "min": 67.58400052785873,
+            "max": 1668.0959463119507
+          },
+          "all_pass_mean": 217.95108314189645
+        }
+      }
+    },
+    "train256": {
+      "20000": {
+        "wall_us": {
+          "per_query_median": {
+            "mean": 423.52422656249996,
+            "median": 314.0865,
+            "p95": 972.10825,
+            "min": 188.699,
+            "max": 2355.076
+          },
+          "all_pass_mean": 429.1470546875
+        },
+        "feature_us": {
+          "per_query_median": {
+            "mean": 342.66109765625,
+            "median": 324.8285,
+            "p95": 448.94425,
+            "min": 268.406,
+            "max": 755.212
+          },
+          "all_pass_mean": 368.10396614583334
+        },
+        "setup_us": {
+          "per_query_median": {
+            "mean": 49.16712493286468,
+            "median": 48.22399839758873,
+            "p95": 53.528000600636005,
+            "min": 46.65600135922432,
+            "max": 65.85600227117538
+          },
+          "all_pass_mean": 50.83933338755742
+        },
+        "adc_us": {
+          "per_query_median": {
+            "mean": 85.04487520986004,
+            "median": 47.10400104522705,
+            "p95": 285.18401086330414,
+            "min": 12.28800043463707,
+            "max": 620.5440163612366
+          },
+          "all_pass_mean": 85.566208435921
+        },
+        "selection_us": {
+          "per_query_median": {
+            "mean": 208.9814999344526,
+            "median": 135.16800105571747,
+            "p95": 536.311998963356,
+            "min": 58.36800113320351,
+            "max": 1595.3919887542725
+          },
+          "all_pass_mean": 209.46087523770984
+        }
+      },
+      "50000": {
+        "wall_us": {
+          "per_query_median": {
+            "mean": 423.9677109375,
+            "median": 306.8375,
+            "p95": 972.4807500000001,
+            "min": 203.525,
+            "max": 2360.688
+          },
+          "all_pass_mean": 429.10096875
+        },
+        "feature_us": {
+          "per_query_median": {
+            "mean": 335.46955859375,
+            "median": 317.0895,
+            "p95": 422.01375,
+            "min": 265.042,
+            "max": 767.885
+          },
+          "all_pass_mean": 347.9513919270833
+        },
+        "setup_us": {
+          "per_query_median": {
+            "mean": 48.716125020291656,
+            "median": 48.11200127005577,
+            "p95": 51.40000022947788,
+            "min": 46.78399860858917,
+            "max": 65.98400324583054
+          },
+          "all_pass_mean": 50.5591666684874
+        },
+        "adc_us": {
+          "per_query_median": {
+            "mean": 85.08812512445729,
+            "median": 47.10400104522705,
+            "p95": 285.69599241018295,
+            "min": 12.28800043463707,
+            "max": 620.5440163612366
+          },
+          "all_pass_mean": 85.63187524002085
+        },
+        "selection_us": {
+          "per_query_median": {
+            "mean": 210.2184994437266,
+            "median": 136.7039978504181,
+            "p95": 538.3999943733215,
+            "min": 70.3359991312027,
+            "max": 1596.4159965515137
+          },
+          "all_pass_mean": 210.62154144359133
+        }
+      },
+      "100000": {
+        "wall_us": {
+          "per_query_median": {
+            "mean": 426.12158203125,
+            "median": 307.5225,
+            "p95": 981.44175,
+            "min": 204.132,
+            "max": 2358.888
+          },
+          "all_pass_mean": 431.7513255208333
+        },
+        "feature_us": {
+          "per_query_median": {
+            "mean": 340.0490703125,
+            "median": 323.0165,
+            "p95": 427.09725000000003,
+            "min": 267.065,
+            "max": 718.315
+          },
+          "all_pass_mean": 352.67376562499993
+        },
+        "setup_us": {
+          "per_query_median": {
+            "mean": 48.884000003454275,
+            "median": 48.09600114822388,
+            "p95": 52.84800007939339,
+            "min": 46.68800160288811,
+            "max": 64.35199826955795
+          },
+          "all_pass_mean": 50.681166719490044
+        },
+        "adc_us": {
+          "per_query_median": {
+            "mean": 85.12725008040434,
+            "median": 47.10400104522705,
+            "p95": 285.95199435949326,
+            "min": 12.28800043463707,
+            "max": 618.8160181045532
+          },
+          "all_pass_mean": 85.64295853041888
+        },
+        "selection_us": {
+          "per_query_median": {
+            "mean": 213.0201244726777,
+            "median": 138.8159990310669,
+            "p95": 572.160005569458,
+            "min": 67.58400052785873,
+            "max": 1597.1200466156006
+          },
+          "all_pass_mean": 213.3950831873032
+        }
+      }
+    },
+    "calibration128": {
+      "20000": {
+        "wall_us": {
+          "per_query_median": {
+            "mean": 438.094046875,
+            "median": 338.989,
+            "p95": 893.93805,
+            "min": 197.663,
+            "max": 2190.149
+          },
+          "all_pass_mean": 440.1506953125
+        },
+        "feature_us": {
+          "per_query_median": {
+            "mean": 342.96565625,
+            "median": 331.90049999999997,
+            "p95": 437.68394999999975,
+            "min": 270.401,
+            "max": 575.049
+          },
+          "all_pass_mean": 358.2013619791667
+        },
+        "setup_us": {
+          "per_query_median": {
+            "mean": 48.90025014174171,
+            "median": 48.11200127005577,
+            "p95": 53.9327997714281,
+            "min": 46.9760000705719,
+            "max": 61.91999837756157
+          },
+          "all_pass_mean": 50.886750007824354
+        },
+        "adc_us": {
+          "per_query_median": {
+            "mean": 87.50050009257393,
+            "median": 54.78399991989136,
+            "p95": 252.69601047039023,
+            "min": 13.311999849975109,
+            "max": 586.5920186042786
+          },
+          "all_pass_mean": 87.5767500353201
+        },
+        "selection_us": {
+          "per_query_median": {
+            "mean": 221.89049917506054,
+            "median": 157.18399733304977,
+            "p95": 518.628790974617,
+            "min": 68.51200014352798,
+            "max": 1463.2960557937622
+          },
+          "all_pass_mean": 221.92083270056173
+        }
+      },
+      "50000": {
+        "wall_us": {
+          "per_query_median": {
+            "mean": 440.8723906249999,
+            "median": 338.661,
+            "p95": 896.6615499999999,
+            "min": 197.167,
+            "max": 2354.58
+          },
+          "all_pass_mean": 444.1179375
+        },
+        "feature_us": {
+          "per_query_median": {
+            "mean": 342.5311796875,
+            "median": 325.0925,
+            "p95": 454.71205,
+            "min": 262.077,
+            "max": 570.793
+          },
+          "all_pass_mean": 355.737828125
+        },
+        "setup_us": {
+          "per_query_median": {
+            "mean": 48.696250159991905,
+            "median": 48.08000102639198,
+            "p95": 52.5295989587903,
+            "min": 47.07200080156326,
+            "max": 61.28000095486641
+          },
+          "all_pass_mean": 50.602166777631886
+        },
+        "adc_us": {
+          "per_query_median": {
+            "mean": 87.516750463692,
+            "median": 55.10400049388409,
+            "p95": 252.46720090508455,
+            "min": 13.311999849975109,
+            "max": 585.8880281448364
+          },
+          "all_pass_mean": 87.61358361274081
+        },
+        "selection_us": {
+          "per_query_median": {
+            "mean": 225.15625087544322,
+            "median": 158.7039977312088,
+            "p95": 519.1680192947388,
+            "min": 69.63200122117996,
+            "max": 1651.7119407653809
+          },
+          "all_pass_mean": 225.23133357753977
+        }
+      },
+      "100000": {
+        "wall_us": {
+          "per_query_median": {
+            "mean": 440.98032812499997,
+            "median": 336.41999999999996,
+            "p95": 907.5456499999998,
+            "min": 195.721,
+            "max": 2375.189
+          },
+          "all_pass_mean": 443.69611979166666
+        },
+        "feature_us": {
+          "per_query_median": {
+            "mean": 342.29785937500003,
+            "median": 327.56,
+            "p95": 436.38019999999995,
+            "min": 263.766,
+            "max": 580.432
+          },
+          "all_pass_mean": 357.07852083333336
+        },
+        "setup_us": {
+          "per_query_median": {
+            "mean": 48.80474993842654,
+            "median": 48.22399839758873,
+            "p95": 51.5184011310339,
+            "min": 46.52800038456917,
+            "max": 60.60799956321716
+          },
+          "all_pass_mean": 50.75474990492997
+        },
+        "adc_us": {
+          "per_query_median": {
+            "mean": 87.52649998496054,
+            "median": 55.296000093221664,
+            "p95": 253.18559929728502,
+            "min": 13.311999849975109,
+            "max": 586.7519974708557
+          },
+          "all_pass_mean": 87.5615832846961
+        },
+        "selection_us": {
+          "per_query_median": {
+            "mean": 227.02849976485595,
+            "median": 157.69599378108978,
+            "p95": 521.4816272258759,
+            "min": 69.63200122117996,
+            "max": 1668.0959463119507
+          },
+          "all_pass_mean": 227.063083051083
+        }
+      }
+    }
+  },
+  "feature_timing_warning": "Bundled geometry recomputation + GPU top10/40B D2H; coarse geometry is redundant when real routing intermediates are reused. Do not subtract inferred cost or call this corrected serving latency.",
+  "timing_scope": "Wall includes producer prepare/setup/ADC/select; events measured separately. Feature separately measured. No inference, HBF hardware, or end-to-end latency."
+}

@@ -5,6 +5,8 @@
 #include <memory>
 #include <functional>
 #include <cmath>
+#include <chrono>
+#include <cstdlib>
 // Online, bounded, nonpreemptive burst FCFS per pseudo-channel.
 // One outstanding burst/PC: permits PC concurrency but does NOT claim full FR-FCFS/MLP.
 class OnlineHbm {
@@ -16,6 +18,8 @@ class OnlineHbm {
  hbfsim::physical::hbm::HbmDevice device;
  std::map<U,Lane> lanes;
  U used=0,limit,serial=0,last=0;
+ bool wall_profile=std::getenv("PAGE_PROFILE")!=nullptr;
+ double issue_seconds_=0;
  std::function<void(U,std::function<void()>)> schedule;
  std::function<void(U,U,U,U)> observe;
  U lane(U address) const {auto a=device.decode(address);auto&c=device.config();return (a.stack*c.channels_per_stack+a.channel)*c.pseudo_channels_per_channel+a.pseudo_channel;}
@@ -23,7 +27,9 @@ class OnlineHbm {
   auto&l=lanes[key];if(l.busy||l.queue.empty())return;
   auto b=l.queue.front();l.queue.pop_front();l.busy=true;
   using namespace hbfsim::physical;
+  auto wall_start=wall_profile?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
   auto receipt=device.issue(PhysicalRequest{.id=std::to_string(++serial),.tier=Tier::HBM,.op=b.write?Op::Write:Op::Read,.arrival_ns=double(now)/1000.,.addr=b.address,.bytes=b.bytes});
+  if(wall_profile)issue_seconds_+=std::chrono::duration<double>(std::chrono::steady_clock::now()-wall_start).count();
   U end=U(std::ceil(receipt.finish_ns*1000.));
   if(end<now)throw std::runtime_error("HBM time reversal");
   observe(key,now,end,receipt.physical_bytes);
@@ -50,6 +56,7 @@ public:
   for(auto key:keys)start(key,now);
   return true;
  }
+ double issue_wall_seconds()const{return issue_seconds_;}
  U resident_bursts()const{return used;}
  U refresh_count()const{return device.stats().refresh_count;}
 };

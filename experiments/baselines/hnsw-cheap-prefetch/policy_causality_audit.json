@@ -1,0 +1,17 @@
+{
+  "tests": "8 independent test_policy.py causal-access checks passed",
+  "reviewed_files": {
+    "experiment.py": "d13c1dd90181c95d8c5d042f5bf3e583595f87779a6611f710f8c1f5c6975715",
+    "simulator.py": "56620e28d36226b53589f3a44212ac7e93491d0f4a0f4b9c7c39d50752709b24",
+    "test_policy.py": "79fa17a93cf9f3b3fe80d9d2dfeeda5defa50ebcc21474796194ed7f78e96d78"
+  },
+  "findings": [
+    "No unavailable exact score access observed: upper, pin or currenthost gate precedes truth read.",
+    "prepare callback snapshots candidate choices before advancing control cost; arrivals during cost do not alter chosen ranks.",
+    "Corrected and training-query PQ use exact queue score units; rawPQ andPCA use same surrogate for queue andfrontier.",
+    "score_only removes graph-control time for allmethods while retaining measured scoring/queryprep.",
+    "code_gather_bytes telemetry may overcount knownqueue gathers for correctedPQ variants that reuse exactqueue scores.",
+    "Per-wave mean native costs are model calibration, not measured HBF E2E.",
+    "Known result-heap stopping threshold omitted: policies can over-prefetch inadmissiblefrontier nodes when viablequeueempty; waste charged; notoptimality proof."
+  ]
+}

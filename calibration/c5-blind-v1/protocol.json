@@ -1,0 +1,124 @@
+{
+  "schema": "c5-blind-v1",
+  "created_utc": "2026-12-03T17:40:00.795684+00:00",
+  "status": "frozen-before-new-GPU-observations",
+  "fit_allowed": false,
+  "seeds": {
+    "development": [
+      501,
+      503
+    ],
+    "blind": [
+      17011,
+      29009,
+      43003
+    ]
+  },
+  "scope": "A6000 GDDR6 mechanism diagnostics; no HBM/HBF claims",
+  "device": "cloudsys02 free A6000 only",
+  "protocol": {
+    "outstanding": {
+      "warps": [
+        1,
+        4,
+        8
+      ],
+      "independent_chains_per_lane": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "nodes": [
+        128,
+        2048,
+        65536
+      ],
+      "policy": [
+        "ca",
+        "cg"
+      ],
+      "iterations": 256,
+      "grid_blocks": 1,
+      "mapping": "32 uint32 lanes per node; shuffled single-cycle pointer chain; starts spaced by 97 nodes; independent chains unrolled before consuming registers"
+    },
+    "contention": {
+      "warps": 4,
+      "chains": 4,
+      "nodes": 2048,
+      "grid_multipliers_of_SM": [
+        1,
+        2,
+        4
+      ],
+      "dynamic_shared_bytes": [
+        0,
+        32768,
+        66048
+      ],
+      "policy": [
+        "ca",
+        "cg"
+      ],
+      "iterations": 256,
+      "mapping": "CTA-private partitions; exact physical SM placement is observed, never assumed"
+    },
+    "interference": {
+      "warps": 4,
+      "chains": 4,
+      "nodes": 128,
+      "interference_nodes": [
+        0,
+        128,
+        512,
+        2048,
+        65536
+      ],
+      "policy": [
+        "ca",
+        "cg"
+      ],
+      "iterations": 256,
+      "ordering": "target pass -> disjoint interference traversal -> same target pass, all within same kernel; both target checksums and interference checksum observable"
+    },
+    "timing": {
+      "warmup_launches": 3,
+      "repeats": 9,
+      "shuffle_case_order_seed": 76231,
+      "record": [
+        "CUDA event whole kernel ns",
+        "per CTA globaltimer start/end",
+        "SM ID before/after",
+        "clock64 per target pass",
+        "register count",
+        "local/shared bytes",
+        "checksums",
+        "GPU state before/after"
+      ],
+      "cpu_wall_is_hardware_latency": false,
+      "same_SM_overlap_required_for_contention_claim": true
+    },
+    "split": "development seeds only for debugging; freeze source/model/predictions and SASS hashes before blind seeds; any change after blind inspection requires v2/new seeds",
+    "checks": {
+      "all_checksums_exact": true,
+      "sanitizer_errors": 0,
+      "negative_corruption_must_fail": true,
+      "no_other_compute_processes": true,
+      "median_relative_error_max": 0.1,
+      "p95_relative_error_max": 0.2,
+      "group_by": [
+        "mechanism",
+        "cache policy",
+        "warp count",
+        "ILP",
+        "working set",
+        "CTA shared allocation"
+      ],
+      "no_pooling_to_hide_failed_groups": true
+    },
+    "identifiability": "Latency/throughput plateau alone NEVER identifies physical MSHR or request limit. Require issued outstanding transactions evidence/counters and stable knee under issue/occupancy/cache controls; otherwise report unidentified. Warp instructions and 32B sectors are different units.",
+    "predictions": "C4 unsupported for ILP>1/multiCTA/interference timing: explicitly unsupported, not zero error. New resource model uses synthetic capacities only until measured; no blind fitting.",
+    "ANNS": "same SIFT1M graph hash 5d002351ca0a847036319cafa4c150a827f79e16c1b957528b71d9fbba906fd1, original 16 fit and 48 validation IDs, five beams; preserve C4 reference, only integrate calibrated model; report regression separately from new blind test"
+  }
+}

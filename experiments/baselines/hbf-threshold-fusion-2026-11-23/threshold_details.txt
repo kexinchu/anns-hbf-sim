@@ -1,0 +1,383 @@
+[43523] python3.12@127.0.0.1
+  void cutlass_grouped<(int)64, (int)128, (int)32, (int)64, (bool)0>(Args) (10202, 1, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Command line profiler metrics
+    --------------------- ----------- ------------
+    Metric Name           Metric Unit Metric Value
+    --------------------- ----------- ------------
+    dram__bytes_read.sum        Mbyte       590.12
+    dram__bytes_write.sum       Mbyte        72.88
+    --------------------- ----------- ------------
+
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ------------- ------------
+    Metric Name               Metric Unit Metric Value
+    ----------------------- ------------- ------------
+    DRAM Frequency          cycle/nsecond         7.59
+    SM Frequency            cycle/nsecond         1.41
+    Elapsed Cycles                  cycle      2718892
+    Memory Throughput                   %        58.52
+    DRAM Throughput                     %        47.14
+    Duration                      msecond         1.93
+    L1/TEX Cache Throughput             %        59.17
+    L2 Cache Throughput                 %        19.17
+    SM Active Cycles                cycle   2677667.83
+    Compute (SM) Throughput             %        79.85
+    ----------------------- ------------- ------------
+
+    OPT   Compute is more heavily utilized than Memory: Look at the Compute Workload Analysis section to see what the   
+          compute pipelines are spending their time doing. Also, consider whether any computation is redundant and      
+          could be reduced or moved to look-up tables.                                                                  
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  10202
+    Registers Per Thread             register/thread             128
+    Shared Memory Configuration Size           Kbyte           65.54
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block      Kbyte/block           12.80
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              84
+    Threads                                   thread         1305856
+    Uses Green Context                                             0
+    Waves Per SM                                               30.36
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            4
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33.33
+    Achieved Occupancy                        %        33.10
+    Achieved Active Warps Per SM           warp        15.89
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the number of required      
+          registers. This kernel's theoretical occupancy (33.3%) is limited by the required amount of shared memory.    
+
+  void official_select<(int)2, (int)32, (int)2>(Args, int) (132610, 1, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Command line profiler metrics
+    --------------------- ----------- ------------
+    Metric Name           Metric Unit Metric Value
+    --------------------- ----------- ------------
+    dram__bytes_read.sum        Mbyte        86.29
+    dram__bytes_write.sum       Mbyte        83.83
+    --------------------- ----------- ------------
+
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ------------- ------------
+    Metric Name               Metric Unit Metric Value
+    ----------------------- ------------- ------------
+    DRAM Frequency          cycle/nsecond         7.59
+    SM Frequency            cycle/nsecond         1.41
+    Elapsed Cycles                  cycle      1855671
+    Memory Throughput                   %        47.40
+    DRAM Throughput                     %        17.72
+    Duration                      msecond         1.32
+    L1/TEX Cache Throughput             %        47.48
+    L2 Cache Throughput                 %         8.16
+    SM Active Cycles                cycle   1846762.07
+    Compute (SM) Throughput             %        84.97
+    ----------------------- ------------- ------------
+
+    INF   The kernel is utilizing greater than 80.0% of the available compute or memory performance of the device. To   
+          further improve performance, work will likely need to be shifted from the most utilized to another unit.      
+          Start by analyzing workloads in the Compute Workload Analysis section.                                        
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                 132610
+    Registers Per Thread             register/thread              47
+    Shared Memory Configuration Size           Kbyte           16.38
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              84
+    Threads                                   thread        16974080
+    Uses Green Context                                             0
+    Waves Per SM                                              157.87
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           10
+    Block Limit Shared Mem                block           16
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83.33
+    Achieved Occupancy                        %        80.53
+    Achieved Active Warps Per SM           warp        38.66
+    ------------------------------- ----------- ------------
+
+  merge (2048, 3, 1)x(256, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Command line profiler metrics
+    --------------------- ----------- ------------
+    Metric Name           Metric Unit Metric Value
+    --------------------- ----------- ------------
+    dram__bytes_read.sum        Mbyte        69.25
+    dram__bytes_write.sum       Mbyte         2.83
+    --------------------- ----------- ------------
+
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ------------- ------------
+    Metric Name               Metric Unit Metric Value
+    ----------------------- ------------- ------------
+    DRAM Frequency          cycle/nsecond         7.59
+    SM Frequency            cycle/nsecond         1.41
+    Elapsed Cycles                  cycle       785064
+    Memory Throughput                   %        38.43
+    DRAM Throughput                     %        17.75
+    Duration                      usecond       557.22
+    L1/TEX Cache Throughput             %        38.76
+    L2 Cache Throughput                 %        23.24
+    SM Active Cycles                cycle    773521.60
+    Compute (SM) Throughput             %        57.21
+    ----------------------- ------------- ------------
+
+    OPT   This kernel exhibits low compute throughput and memory bandwidth utilization relative to the peak performance 
+          of this device. Achieved compute throughput and/or memory bandwidth below 60.0% of peak typically indicate    
+          latency issues. Look at Scheduler Statistics and Warp State Statistics for potential reasons.                 
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   256
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                   6144
+    Registers Per Thread             register/thread              48
+    Shared Memory Configuration Size           Kbyte           65.54
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            3.15
+    # SMs                                         SM              84
+    Threads                                   thread         1572864
+    Uses Green Context                                             0
+    Waves Per SM                                               14.63
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            5
+    Block Limit Shared Mem                block           15
+    Block Limit Warps                     block            6
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83.33
+    Achieved Occupancy                        %        81.47
+    Achieved Active Warps Per SM           warp        39.11
+    ------------------------------- ----------- ------------
+
+  merge (2048, 1, 1)x(256, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Command line profiler metrics
+    --------------------- ----------- ------------
+    Metric Name           Metric Unit Metric Value
+    --------------------- ----------- ------------
+    dram__bytes_read.sum        Kbyte       766.08
+    dram__bytes_write.sum       Kbyte        23.68
+    --------------------- ----------- ------------
+
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ------------- ------------
+    Metric Name               Metric Unit Metric Value
+    ----------------------- ------------- ------------
+    DRAM Frequency          cycle/nsecond         7.59
+    SM Frequency            cycle/nsecond         1.41
+    Elapsed Cycles                  cycle       151384
+    Memory Throughput                   %        25.05
+    DRAM Throughput                     %         1.01
+    Duration                      usecond       107.52
+    L1/TEX Cache Throughput             %        25.93
+    L2 Cache Throughput                 %         1.43
+    SM Active Cycles                cycle    145786.02
+    Compute (SM) Throughput             %        44.12
+    ----------------------- ------------- ------------
+
+    OPT   This kernel exhibits low compute throughput and memory bandwidth utilization relative to the peak performance 
+          of this device. Achieved compute throughput and/or memory bandwidth below 60.0% of peak typically indicate    
+          latency issues. Look at Scheduler Statistics and Warp State Statistics for potential reasons.                 
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   256
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                   2048
+    Registers Per Thread             register/thread              48
+    Shared Memory Configuration Size           Kbyte           65.54
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            3.15
+    # SMs                                         SM              84
+    Threads                                   thread          524288
+    Uses Green Context                                             0
+    Waves Per SM                                                4.88
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            5
+    Block Limit Shared Mem                block           15
+    Block Limit Warps                     block            6
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83.33
+    Achieved Occupancy                        %        80.00
+    Achieved Active Warps Per SM           warp        38.40
+    ------------------------------- ----------- ------------
+
+  void cutlass_filter<(int)64, (int)128, (int)32, (int)64, (bool)1>(Args) (188415, 1, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Command line profiler metrics
+    --------------------- ----------- ------------
+    Metric Name           Metric Unit Metric Value
+    --------------------- ----------- ------------
+    dram__bytes_read.sum        Gbyte        10.08
+    dram__bytes_write.sum       Mbyte        30.46
+    --------------------- ----------- ------------
+
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ------------- ------------
+    Metric Name               Metric Unit Metric Value
+    ----------------------- ------------- ------------
+    DRAM Frequency          cycle/nsecond         7.59
+    SM Frequency            cycle/nsecond         1.41
+    Elapsed Cycles                  cycle     50415667
+    Memory Throughput                   %        59.44
+    DRAM Throughput                     %        38.78
+    Duration                      msecond        35.77
+    L1/TEX Cache Throughput             %        59.48
+    L2 Cache Throughput                 %        35.89
+    SM Active Cycles                cycle  50265799.61
+    Compute (SM) Throughput             %        79.11
+    ----------------------- ------------- ------------
+
+    OPT   Compute is more heavily utilized than Memory: Look at the Compute Workload Analysis section to see what the   
+          compute pipelines are spending their time doing. Also, consider whether any computation is redundant and      
+          could be reduced or moved to look-up tables.                                                                  
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                 188415
+    Registers Per Thread             register/thread             128
+    Shared Memory Configuration Size           Kbyte           65.54
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block      Kbyte/block           12.80
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              84
+    Threads                                   thread        24117120
+    Uses Green Context                                             0
+    Waves Per SM                                              560.76
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            4
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33.33
+    Achieved Occupancy                        %        33.23
+    Achieved Active Warps Per SM           warp        15.95
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the number of required      
+          registers. This kernel's theoretical occupancy (33.3%) is limited by the required amount of shared memory.    
+
+  final_select(const float *, const long long *, const int *, int, float *, long long *) (512, 1, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Command line profiler metrics
+    --------------------- ----------- ------------
+    Metric Name           Metric Unit Metric Value
+    --------------------- ----------- ------------
+    dram__bytes_read.sum        Mbyte         7.05
+    dram__bytes_write.sum       Mbyte         1.94
+    --------------------- ----------- ------------
+
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ------------- ------------
+    Metric Name               Metric Unit Metric Value
+    ----------------------- ------------- ------------
+    DRAM Frequency          cycle/nsecond         7.58
+    SM Frequency            cycle/nsecond         1.40
+    Elapsed Cycles                  cycle        83451
+    Memory Throughput                   %        20.71
+    DRAM Throughput                     %        20.71
+    Duration                      usecond        59.62
+    L1/TEX Cache Throughput             %        18.53
+    L2 Cache Throughput                 %         6.38
+    SM Active Cycles                cycle     59475.81
+    Compute (SM) Throughput             %        28.33
+    ----------------------- ------------- ------------
+
+    OPT   This kernel grid is too small to fill the available resources on this device, resulting in only 0.6 full      
+          waves across all SMs. Look at Launch Statistics for more details.                                             
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                    512
+    Registers Per Thread             register/thread              41
+    Shared Memory Configuration Size           Kbyte           16.38
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              84
+    Threads                                   thread           65536
+    Uses Green Context                                             0
+    Waves Per SM                                                0.61
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           10
+    Block Limit Shared Mem                block           16
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83.33
+    Achieved Occupancy                        %        33.69
+    Achieved Active Warps Per SM           warp        16.17
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 59.57%                                                                                    
+          The difference between calculated theoretical (83.3%) and measured achieved occupancy (33.7%) can be the      
+          result of warp scheduling overheads or workload imbalances during the kernel execution. Load imbalances can   
+          occur between warps within a block as well as across blocks of the same kernel. See the CUDA Best Practices   
+          Guide (https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#occupancy) for more details on     
+          optimizing occupancy.                                                                                         
+

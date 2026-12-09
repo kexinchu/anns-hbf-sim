@@ -1,0 +1,176 @@
+{
+  "activity_rows": [
+    {
+      "file": "bigann-activity/batched_f16/activity_bigann_b128_batched_f16.jsonl",
+      "sha256": "082a703eaf42cc36e2c3cf66a46fbbfe362699c6d7e23552466bdf5dad64e6ab",
+      "kernel_records": 5,
+      "kernel_activity_sum_ms": 3.16087,
+      "kernel_active_union_ms": 3.16087,
+      "categories_kernel_duration_sum_ms": {
+        "layout_conversion_and_norms": 1.661379,
+        "candidate_matrix": 0.955426,
+        "dot_to_exact_distance_keys": 0.084448,
+        "local_top10": 0.434849,
+        "global_merge": 0.024768
+      },
+      "drops": 0,
+      "invalid_timestamps": 0,
+      "errors": 0,
+      "classification": "Known source kernel names; matrix prior to group is T2I coarse matrix. Raw per-name records preserved."
+    },
+    {
+      "file": "bigann-activity/fuseddp256/activity_bigann_b128_fuseddp256.jsonl",
+      "sha256": "ca6547c481839426d0e3952d6e85bb64ab3690feb72b55bb1ae2ab45d5af841a",
+      "kernel_records": 2,
+      "kernel_activity_sum_ms": 0.836513,
+      "kernel_active_union_ms": 0.836513,
+      "categories_kernel_duration_sum_ms": {
+        "fused_distance_and_local_top10": 0.811137,
+        "global_merge": 0.025376
+      },
+      "drops": 0,
+      "invalid_timestamps": 0,
+      "errors": 0,
+      "classification": "Known source kernel names; matrix prior to group is T2I coarse matrix. Raw per-name records preserved."
+    },
+    {
+      "file": "bigann-activity/grouped_f32/activity_bigann_b128_grouped_f32.jsonl",
+      "sha256": "d862619c7187debf09558c81dd8e4b9e9c8ec1ce7e2cb91a825dbb6d555183c1",
+      "kernel_records": 5,
+      "kernel_activity_sum_ms": 6.89278,
+      "kernel_active_union_ms": 6.89278,
+      "categories_kernel_duration_sum_ms": {
+        "layout_conversion_and_norms": 2.4657,
+        "candidate_matrix": 3.879719,
+        "dot_to_exact_distance_keys": 0.087424,
+        "local_top10": 0.435168,
+        "global_merge": 0.024769
+      },
+      "drops": 0,
+      "invalid_timestamps": 0,
+      "errors": 0,
+      "classification": "Known source kernel names; matrix prior to group is T2I coarse matrix. Raw per-name records preserved."
+    },
+    {
+      "file": "bigann-activity/warp/activity_bigann_b128_warp.jsonl",
+      "sha256": "0867dbee66f4e04fd192ee6f68036258db0cf355e1d2e060094f275fe6a46e30",
+      "kernel_records": 3,
+      "kernel_activity_sum_ms": 1.179714,
+      "kernel_active_union_ms": 1.179714,
+      "categories_kernel_duration_sum_ms": {
+        "distance": 0.720417,
+        "local_top10": 0.434625,
+        "global_merge": 0.024672
+      },
+      "drops": 0,
+      "invalid_timestamps": 0,
+      "errors": 0,
+      "classification": "Known source kernel names; matrix prior to group is T2I coarse matrix. Raw per-name records preserved."
+    },
+    {
+      "file": "t2i/activity_bucketed_1024_b1024.jsonl",
+      "sha256": "76ccdfee63a5344294dea18dc489007ddb278818c1b7c18806ab80f09ffc28eb",
+      "kernel_records": 209,
+      "kernel_activity_sum_ms": 50.133746,
+      "kernel_active_union_ms": 49.955985,
+      "categories_kernel_duration_sum_ms": {
+        "coarse_matrix": 0.158688,
+        "other_route_group_setup": 1.019908,
+        "candidate_matrix": 30.944187,
+        "local_top10": 17.196049,
+        "global_merge": 0.814914
+      },
+      "drops": 0,
+      "invalid_timestamps": 0,
+      "errors": 0,
+      "classification": "Known source kernel names; matrix prior to group is T2I coarse matrix. Raw per-name records preserved."
+    },
+    {
+      "file": "t2i/activity_fused16_b128.jsonl",
+      "sha256": "1c47f8170f420f0008c262459251684a08d3e0a83aead437baf9eb6deb41e8ea",
+      "kernel_records": 25,
+      "kernel_activity_sum_ms": 22.346013,
+      "kernel_active_union_ms": 22.346013,
+      "categories_kernel_duration_sum_ms": {
+        "coarse_matrix": 0.019488,
+        "other_route_group_setup": 0.089408,
+        "fused_distance_and_local_top10": 21.636891,
+        "global_merge": 0.600226
+      },
+      "drops": 0,
+      "invalid_timestamps": 0,
+      "errors": 0,
+      "classification": "Known source kernel names; matrix prior to group is T2I coarse matrix. Raw per-name records preserved."
+    },
+    {
+      "file": "t2i/activity_grouped_fast_1024_b1024.jsonl",
+      "sha256": "3d51ba4ee57f61846a5873415ab8b44cee74fb098b64311e9904921e72d97194",
+      "kernel_records": 26,
+      "kernel_activity_sum_ms": 51.288674,
+      "kernel_active_union_ms": 51.104673,
+      "categories_kernel_duration_sum_ms": {
+        "coarse_matrix": 0.165696,
+        "other_route_group_setup": 0.881442,
+        "candidate_matrix": 30.135232,
+        "local_top10": 19.253757,
+        "global_merge": 0.852547
+      },
+      "drops": 0,
+      "invalid_timestamps": 0,
+      "errors": 0,
+      "classification": "Known source kernel names; matrix prior to group is T2I coarse matrix. Raw per-name records preserved."
+    }
+  ],
+  "isolated_graph_stage_rows": [
+    {
+      "method": "grouped_fast_1024",
+      "batch": 128,
+      "stage_means_ms": {
+        "matrix_only": 25.633493423461914,
+        "selector_only": 2.513216018676758,
+        "global_merge_only": 0.12791467209657034,
+        "full_core_graph": 28.05077362060547
+      },
+      "IDs_routes_agree": true,
+      "scope": "Independent stage graphs, cache states differ. Do not add as a causal endpoint decomposition."
+    },
+    {
+      "method": "grouped_fast_1024",
+      "batch": 1024,
+      "stage_means_ms": {
+        "matrix_only": 31.758676528930664,
+        "selector_only": 18.260650634765625,
+        "global_merge_only": 0.7795946598052979,
+        "full_core_graph": 51.204779307047524
+      },
+      "IDs_routes_agree": true,
+      "scope": "Independent stage graphs, cache states differ. Do not add as a causal endpoint decomposition."
+    },
+    {
+      "method": "bucketed_1024",
+      "batch": 128,
+      "stage_means_ms": {
+        "matrix_only": 20.79368527730306,
+        "selector_only": 2.931370655695597,
+        "global_merge_only": 0.11605333536863327,
+        "full_core_graph": 23.641429265340168
+      },
+      "IDs_routes_agree": true,
+      "scope": "Independent stage graphs, cache states differ. Do not add as a causal endpoint decomposition."
+    },
+    {
+      "method": "bucketed_1024",
+      "batch": 1024,
+      "stage_means_ms": {
+        "matrix_only": 33.58508809407552,
+        "selector_only": 17.258079528808594,
+        "global_merge_only": 0.7559893131256104,
+        "full_core_graph": 50.955946604410805
+      },
+      "IDs_routes_agree": true,
+      "scope": "Independent stage graphs, cache states differ. Do not add as a causal endpoint decomposition."
+    }
+  ],
+  "scope": "Actual CUPTI kernel activity durations from single profiled batches, not ordinary benchmark repetitions. Instrumentation overhead applies; overlapping kernel durations sum above union. No DRAM byte or SM/FMA/Tensor utilization counters.",
+  "source_sha256": "0633a15368ade5bbfabaf71bf2a0a15efe9ef302bd3abe7ea178efb49605418b"
+}

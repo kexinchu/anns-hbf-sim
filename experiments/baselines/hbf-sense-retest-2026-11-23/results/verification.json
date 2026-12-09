@@ -1,0 +1,25 @@
+{
+  "complete": true,
+  "fresh_gpu_batches": 127,
+  "unique_queries": 4096,
+  "answer_checks": 57344,
+  "recall_at_10": 0.9595703125000001,
+  "max_sampled_gpu_bytes": 24951717888,
+  "raw_bytes": 8589934592,
+  "all_cold_page_counts_match_prior_native_run": true,
+  "model_directed": {
+    "passed": true,
+    "cases": 4,
+    "includes": [
+      "buffer hit/miss/eviction",
+      "parallel senses and shared channel",
+      "same-bank read completion before next sense",
+      "zero-sense link limit"
+    ]
+  },
+  "model_independent": {
+    "passed": true,
+    "random_cases": 100,
+    "reference": "max bank page count times (sense plus transfer); independent channel per bank, unique pages, sense>=transfer"
+  }
+}

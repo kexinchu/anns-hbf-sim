@@ -1,0 +1,19 @@
+{
+  "layout": "rule",
+  "file": "layout_rule.npz",
+  "sha256": "7468f294df77a52757a0fd0ca9eb251840402550807298da19cdddd5abc332e6",
+  "N": 10000000,
+  "dimension": 200,
+  "metric": "inner_product",
+  "graph_degree": 64,
+  "record_bytes": 1056,
+  "logical_page_bytes": 4096,
+  "records_per_page": 3,
+  "logical_page_count": 3333334,
+  "logical_padded_storage_bytes": 13653336064,
+  "vector_path_remote": "/dev/shm/hbf_gemm25m_base.f32",
+  "graph_path_remote": "/home/kec23008/hbf-blockgraph-2026-11-24/graph.u32",
+  "graph_sha256": "485a596441eaa1f517b64472cc7822076937f4b2a939db8c0c84d43e01f17d22",
+  "format": "NPZ perm:uint32[10000000], inv:uint32[10000000]. node v occupies page inv[v]//3, record slot inv[v]%3. Existing original vector/graph arrays are referenced; not a materialized page image.",
+  "search_engine": "../runner.py Engine.run(q,(perm,inv,3),L=...,width=16,extra=True)"
+}

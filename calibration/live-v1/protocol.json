@@ -1,0 +1,41 @@
+{
+  "schema": "anns-live-v1",
+  "frozen_utc": "2026-12-03T19:11:02.390823+00:00",
+  "calibration_source_sha256": "b3c9b4d4a7c5e4d2c89cc80883ac3eed29cc59eb1009b25e9d111b90dbdba376",
+  "calibration": "existing C3 independent micro fit only; no refit",
+  "physical_outstanding_sector_capacity": null,
+  "shared_L2_bandwidth": null,
+  "model": "issue-time cache lookup, completion-time fill, shared L2/pending transactions, per-SM L1/issue/compute queues, per-CTA dependencies",
+  "cache_policy": "fully associative LRU remains a falsifiable assumption",
+  "unknown_policy": "unknown physical capacities stay null; no hardware acceptance while unidentified bottlenecks affect prediction",
+  "blind_seeds": [
+    71003,
+    71023,
+    71039
+  ],
+  "fit_and_blind_disjoint": true,
+  "blind_cases": "same 118 C5 cases per seed; first-reload 24 cases per seed",
+  "timing_gate": {
+    "median_relative_error_max": 0.1,
+    "p95_relative_error_max": 0.2,
+    "all_groups_required": true
+  },
+  "ANNS": {
+    "graph_sha256": "5d002351ca0a847036319cafa4c150a827f79e16c1b957528b71d9fbba906fd1",
+    "queries": "original 16 fit / 48 validation IDs; regression, not new blind queries",
+    "beams": [
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "warmup_kernels": 3,
+    "concurrent_queries": [
+      1,
+      2,
+      4
+    ]
+  },
+  "HBM_HBF_performance_conclusions": false
+}

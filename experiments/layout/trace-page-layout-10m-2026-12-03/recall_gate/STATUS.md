@@ -1,0 +1,1 @@
+Completed:11-candidate recall diagnosis, two matched-budget recall-gated optimizations, fresh6-layout evaluation, paired bootstrap,96-file/hash audits and FP64 training/test checks. All outputs archived locally. No follow-up experiment launched.

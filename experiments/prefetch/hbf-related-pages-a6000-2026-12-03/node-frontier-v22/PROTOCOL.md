@@ -1,0 +1,30 @@
+# v22: identify fresh nodes that drive the next expansion
+
+Freeze date 2026-12-07. Reuse v21 10k queries, graph, layout, beam128/width64, no-prefetch paths. No parameter sweep and no new prefetch policy performance comparison.
+
+Labels: a fresh node is positive iff it is in the recorded next wave's expanded parent list. Labels never enter feature computation. Future wave pages/parents are not predictor inputs. Inner product is the exact search score (larger is better), not Euclidean distance.
+
+Feature availability checkpoints:
+1. A 1024-page scoring batch is complete: its exact scores and the previously committed frontier are available; current wave's complete demand set was already determined. Compute score gaps and ranks against that OLD frontier, source record adjacency, already seen/current demand neighbor-page counts.
+2. A hypothetical partial top128 merge over only already scored batches plus the old frontier permits prefix ranks, excluding already expanded nodes. These ranks are derivable online but are NOT materialized by the existing baseline after every batch. Their extraction is not free and is not timed in this offline analysis.
+3. Full-wave final merge: the next top64 unexpanded nodes within top128 are deterministic. Such recognition is late and must not be credited as early prediction.
+
+At node's first batch completion, retain only new nodes in partial top64 unexpanded within top128. A new node excluded from that set cannot become a next-wave parent after adding more competing scores; exhaustive parent/answer replay and positive-count checks verify this necessary filter. Each node is evaluated once. This means reported row precision is conditional on this prefix filter, not on all scored nodes; even the score-only model's population uses that filter. Applying the score-only model to all new scores is not claimed.
+
+The 10k collector used sorted demand pages in 1024-page batches. Reconstruct that actual collector order, but do not equate it with HBF completion order. Exclude rounds 0 and 1 for main metrics. Early rows require at least one remaining demand page after the current scoring batch; final-batch rows are reported separately.
+
+Training 0..3999, calibration 4000..4999, untouched validation 5000..9999. Fixed depth4 decision trees, min_samples_leaf200, seed22. Three nested feature sets: scores/old frontier; plus partial ranks and same-page scored statistics; plus graph-neighbor page statistics. No query or node IDs, future labels, future scores, final ranks or future access times as features. Choose lowest model probability threshold satisfying >=90% precision and >=200 selections on calibration; otherwise abstain. This is a fixed training/calibration procedure, not test-set tuning. Compare fixed partial-top64, partial-top8, and previous fused trigger masks as diagnostics.
+
+Timing: v21 has no HBF timestamps. Collect a fixed held-out subset q5000..5031 in B1/B8 using the original v20 full simulator and actual A6000 services, mode0, original pressure rule (off), 8192 frames, score batch1024, no prefetch. Keep paths/answers identical. New query buffer has10176 rows; report recall=null because no exact GT for these queries. Use actual score_done groups and read_issue events to reconstruct prefix features in that execution order and measure the observed interval from score availability to the corresponding future neighbor-page demand issue. This is an opportunity window, not saved latency. Notification, feature extraction, inference, prefetch admission and changed resource competition are not implemented, so their cost cannot be omitted from a future speedup claim.
+
+Do not convert logical rounds to microseconds or subtract kernel service from response latency. Record B1 and B8 individually and all selection counts, including false positives and final-batch-only recognition.
+
+Graph-completeness supplement: after the first outgoing-count diagnostic, add three already-known incoming signals: exact count of current expanded-parent edges to the node, edge count to its page, and best-ranked current parent pointing directly to it (65 when only co-resident). These use current wave parents and their already-read adjacency only. Keep tree depth, leaf size, split and threshold calibration unchanged. Preserve the first diagnostic in initial-outgoing-graph. This is an exploratory feature ablation, not a newly preregistered confirmatory test.
+
+For the timed actual-order analysis, `wave_batch_count` is ceil(current demand pages / 1024), known before scoring; it is NOT the future actual number of partial/pressure jobs. Only completed score batches enter prefix ranks. `next_control_ps`, future page issue times, gate timestamps and next-parent lists are evaluation metadata, never model features.
+
+Actionable predictions must also have at least one unseen and not-current-demand outgoing neighbor page. The previous fused trigger comparator includes that nonempty condition. Node identification metrics are also retained before this action filter.
+
+Admission window: reconstruct the no-prefetch baseline's pending demand queue and free frames from wave_known/read_issue/score_done events. Find the first event time at or after a score becomes available with zero pending demand and at least one free frame, then compare with the baseline future demand issue timestamp. This describes an opening under the global-demand-first policy; it does not simulate inserting predictions, queue admission overhead, fair arbitration, or prefetch contention. It is not an actual prefetch launch or a causal latency saving. The minimum20us media-read parameter is only a reference scale; a window above20us does not guarantee HBF+HBM completion.
+
+The previous_fused_trigger diagnostic reproduces the source score predicate plus a nonempty unseen-neighbor condition. It does not reproduce cross-wave attempted-page tags, admission caps or expiry. Its selections are source-predicate opportunities, not actual notifications or admitted prefetch requests.

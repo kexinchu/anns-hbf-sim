@@ -1,0 +1,842 @@
+[
+  {
+    "name": "gorder_filtered_reclaimed",
+    "measured_queries": 64,
+    "measured_l0_waves": 4260,
+    "scope": "union of preissue and prepare logical targets before physical window admission; cold removes wave-entry host/inflight after current mandatory demand enqueue but before any prefetch; not physical-arrival hits",
+    "groups": {
+      "next1": {
+        "target_pages": 62356,
+        "covered_pages": 46174,
+        "cold_target_pages": 41147,
+        "cold_covered_pages": 27893,
+        "whole_covered": 3175,
+        "cold_whole_covered": 2537,
+        "nonempty_waves": 4193,
+        "cold_nonempty_waves": 3555,
+        "weighted_page_coverage": 0.7404900891654371,
+        "weighted_cold_page_coverage": 0.677886601696357,
+        "whole_frontier_fraction": 0.7572144049606487,
+        "cold_whole_frontier_fraction": 0.7136427566807314
+      },
+      "next2_only": {
+        "target_pages": 60996,
+        "covered_pages": 9616,
+        "cold_target_pages": 45126,
+        "cold_covered_pages": 5344,
+        "whole_covered": 535,
+        "cold_whole_covered": 392,
+        "nonempty_waves": 4129,
+        "cold_nonempty_waves": 3800,
+        "weighted_page_coverage": 0.15764968194635715,
+        "weighted_cold_page_coverage": 0.1184239684439126,
+        "whole_frontier_fraction": 0.1295713247759748,
+        "cold_whole_frontier_fraction": 0.1031578947368421
+      },
+      "next12": {
+        "target_pages": 121625,
+        "covered_pages": 54575,
+        "cold_target_pages": 85303,
+        "cold_covered_pages": 32633,
+        "whole_covered": 169,
+        "cold_whole_covered": 293,
+        "nonempty_waves": 4196,
+        "cold_nonempty_waves": 4136,
+        "weighted_page_coverage": 0.4487153134635149,
+        "weighted_cold_page_coverage": 0.38255395472609405,
+        "whole_frontier_fraction": 0.040276453765490945,
+        "cold_whole_frontier_fraction": 0.07084139264990329
+      }
+    },
+    "union_proposals": 70098,
+    "raw_union_proposals": 82092,
+    "would_filter_unique": 11994,
+    "removed_unique": 11994,
+    "removed_phase_count": 13059,
+    "would_filter_fraction": 0.14610437070603713,
+    "lead_scope": "per-wave unique logical proposal appearances, not unique physical pages/operations; first strictly future owner-demand wave distance",
+    "proposal_lead_all": {
+      "counts": {
+        "next1": 46174,
+        "next2": 8401,
+        "3_to_8": 8580,
+        "gt8": 6943,
+        "never": 0
+      },
+      "fractions": {
+        "next1": 0.6587063824930811,
+        "next2": 0.11984650061342692,
+        "3_to_8": 0.12240006847556278,
+        "gt8": 0.09904704841792919,
+        "never": 0.0
+      }
+    },
+    "proposal_lead_cold": {
+      "counts": {
+        "next1": 27893,
+        "next2": 4740,
+        "3_to_8": 4656,
+        "gt8": 4405,
+        "never": 0
+      },
+      "fractions": {
+        "next1": 0.6689931404998322,
+        "next2": 0.11368542236292992,
+        "3_to_8": 0.11167074399194128,
+        "gt8": 0.10565069314529668,
+        "never": 0.0
+      }
+    },
+    "raw_proposal_lead_cold": {
+      "counts": {
+        "next1": 27893,
+        "next2": 4740,
+        "3_to_8": 4656,
+        "gt8": 4405,
+        "never": 10274
+      },
+      "fractions": {
+        "next1": 0.5367341440886699,
+        "next2": 0.09120997536945813,
+        "3_to_8": 0.0895935960591133,
+        "gt8": 0.08476370073891626,
+        "never": 0.19769858374384236
+      }
+    }
+  },
+  {
+    "name": "gorder_pq_retained",
+    "measured_queries": 64,
+    "measured_l0_waves": 4260,
+    "scope": "union of preissue and prepare logical targets before physical window admission; cold removes wave-entry host/inflight after current mandatory demand enqueue but before any prefetch; not physical-arrival hits",
+    "groups": {
+      "next1": {
+        "target_pages": 62356,
+        "covered_pages": 46554,
+        "cold_target_pages": 46622,
+        "cold_covered_pages": 32656,
+        "whole_covered": 3197,
+        "cold_whole_covered": 2675,
+        "nonempty_waves": 4193,
+        "cold_nonempty_waves": 3671,
+        "weighted_page_coverage": 0.7465841298351401,
+        "weighted_cold_page_coverage": 0.7004418514864227,
+        "whole_frontier_fraction": 0.7624612449320296,
+        "cold_whole_frontier_fraction": 0.7286842822119314
+      },
+      "next2_only": {
+        "target_pages": 60996,
+        "covered_pages": 9655,
+        "cold_target_pages": 50947,
+        "cold_covered_pages": 6186,
+        "whole_covered": 536,
+        "cold_whole_covered": 420,
+        "nonempty_waves": 4129,
+        "cold_nonempty_waves": 3901,
+        "weighted_page_coverage": 0.15828906813561544,
+        "weighted_cold_page_coverage": 0.12142029952695939,
+        "whole_frontier_fraction": 0.12981351416807943,
+        "cold_whole_frontier_fraction": 0.10766470135862599
+      },
+      "next12": {
+        "target_pages": 121625,
+        "covered_pages": 54983,
+        "cold_target_pages": 96410,
+        "cold_covered_pages": 38081,
+        "whole_covered": 172,
+        "cold_whole_covered": 256,
+        "nonempty_waves": 4196,
+        "cold_nonempty_waves": 4169,
+        "weighted_page_coverage": 0.45206988694758476,
+        "weighted_cold_page_coverage": 0.394990146250389,
+        "whole_frontier_fraction": 0.04099142040038131,
+        "cold_whole_frontier_fraction": 0.06140561285680019
+      }
+    },
+    "union_proposals": 85730,
+    "raw_union_proposals": 85730,
+    "would_filter_unique": 14095,
+    "removed_unique": 0,
+    "removed_phase_count": 0,
+    "would_filter_fraction": 0.1644115245538318,
+    "lead_scope": "per-wave unique logical proposal appearances, not unique physical pages/operations; first strictly future owner-demand wave distance",
+    "proposal_lead_all": {
+      "counts": {
+        "next1": 46554,
+        "next2": 8429,
+        "3_to_8": 9043,
+        "gt8": 7609,
+        "never": 14095
+      },
+      "fractions": {
+        "next1": 0.5430304444185232,
+        "next2": 0.09832030794354368,
+        "3_to_8": 0.1054823282398227,
+        "gt8": 0.08875539484427855,
+        "never": 0.1644115245538318
+      }
+    },
+    "proposal_lead_cold": {
+      "counts": {
+        "next1": 32656,
+        "next2": 5425,
+        "3_to_8": 5742,
+        "gt8": 5366,
+        "never": 12444
+      },
+      "fractions": {
+        "next1": 0.52984602404556,
+        "next2": 0.08802102769620171,
+        "3_to_8": 0.09316437622702124,
+        "gt8": 0.08706374831664855,
+        "never": 0.2019048237145685
+      }
+    },
+    "raw_proposal_lead_cold": {
+      "counts": {
+        "next1": 32656,
+        "next2": 5425,
+        "3_to_8": 5742,
+        "gt8": 5366,
+        "never": 12444
+      },
+      "fractions": {
+        "next1": 0.52984602404556,
+        "next2": 0.08802102769620171,
+        "3_to_8": 0.09316437622702124,
+        "gt8": 0.08706374831664855,
+        "never": 0.2019048237145685
+      }
+    }
+  },
+  {
+    "name": "gorder_future_h2_reclaimed",
+    "measured_queries": 64,
+    "measured_l0_waves": 4260,
+    "scope": "union of preissue and prepare logical targets before physical window admission; cold removes wave-entry host/inflight after current mandatory demand enqueue but before any prefetch; not physical-arrival hits",
+    "groups": {
+      "next1": {
+        "target_pages": 62356,
+        "covered_pages": 62356,
+        "cold_target_pages": 3229,
+        "cold_covered_pages": 3229,
+        "whole_covered": 4193,
+        "cold_whole_covered": 494,
+        "nonempty_waves": 4193,
+        "cold_nonempty_waves": 494,
+        "weighted_page_coverage": 1.0,
+        "weighted_cold_page_coverage": 1.0,
+        "whole_frontier_fraction": 1.0,
+        "cold_whole_frontier_fraction": 1.0
+      },
+      "next2_only": {
+        "target_pages": 60996,
+        "covered_pages": 60996,
+        "cold_target_pages": 49426,
+        "cold_covered_pages": 49426,
+        "whole_covered": 4129,
+        "cold_whole_covered": 4111,
+        "nonempty_waves": 4129,
+        "cold_nonempty_waves": 4111,
+        "weighted_page_coverage": 1.0,
+        "weighted_cold_page_coverage": 1.0,
+        "whole_frontier_fraction": 1.0,
+        "cold_whole_frontier_fraction": 1.0
+      },
+      "next12": {
+        "target_pages": 121625,
+        "covered_pages": 121625,
+        "cold_target_pages": 52498,
+        "cold_covered_pages": 52498,
+        "whole_covered": 4196,
+        "cold_whole_covered": 4116,
+        "nonempty_waves": 4196,
+        "cold_nonempty_waves": 4116,
+        "weighted_page_coverage": 1.0,
+        "weighted_cold_page_coverage": 1.0,
+        "whole_frontier_fraction": 1.0,
+        "cold_whole_frontier_fraction": 1.0
+      }
+    },
+    "union_proposals": 121625,
+    "raw_union_proposals": 121625,
+    "would_filter_unique": 0,
+    "removed_unique": 0,
+    "removed_phase_count": 0,
+    "would_filter_fraction": 0.0,
+    "lead_scope": "per-wave unique logical proposal appearances, not unique physical pages/operations; first strictly future owner-demand wave distance",
+    "proposal_lead_all": {
+      "counts": {
+        "next1": 62356,
+        "next2": 59269,
+        "3_to_8": 0,
+        "gt8": 0,
+        "never": 0
+      },
+      "fractions": {
+        "next1": 0.5126906474820144,
+        "next2": 0.48730935251798563,
+        "3_to_8": 0.0,
+        "gt8": 0.0,
+        "never": 0.0
+      }
+    },
+    "proposal_lead_cold": {
+      "counts": {
+        "next1": 3229,
+        "next2": 49269,
+        "3_to_8": 0,
+        "gt8": 0,
+        "never": 0
+      },
+      "fractions": {
+        "next1": 0.061507105032572666,
+        "next2": 0.9384928949674274,
+        "3_to_8": 0.0,
+        "gt8": 0.0,
+        "never": 0.0
+      }
+    },
+    "raw_proposal_lead_cold": {
+      "counts": {
+        "next1": 3229,
+        "next2": 49269,
+        "3_to_8": 0,
+        "gt8": 0,
+        "never": 0
+      },
+      "fractions": {
+        "next1": 0.061507105032572666,
+        "next2": 0.9384928949674274,
+        "3_to_8": 0.0,
+        "gt8": 0.0,
+        "never": 0.0
+      }
+    }
+  },
+  {
+    "name": "gorder_pq_reclaimed",
+    "measured_queries": 64,
+    "measured_l0_waves": 4260,
+    "scope": "union of preissue and prepare logical targets before physical window admission; cold removes wave-entry host/inflight after current mandatory demand enqueue but before any prefetch; not physical-arrival hits",
+    "groups": {
+      "next1": {
+        "target_pages": 62356,
+        "covered_pages": 46429,
+        "cold_target_pages": 42142,
+        "cold_covered_pages": 28969,
+        "whole_covered": 3184,
+        "cold_whole_covered": 2576,
+        "nonempty_waves": 4193,
+        "cold_nonempty_waves": 3585,
+        "weighted_page_coverage": 0.7445795111937905,
+        "weighted_cold_page_coverage": 0.6874139813013146,
+        "whole_frontier_fraction": 0.7593608394943954,
+        "cold_whole_frontier_fraction": 0.7185495118549512
+      },
+      "next2_only": {
+        "target_pages": 60996,
+        "covered_pages": 9585,
+        "cold_target_pages": 46062,
+        "cold_covered_pages": 5472,
+        "whole_covered": 532,
+        "cold_whole_covered": 400,
+        "nonempty_waves": 4129,
+        "cold_nonempty_waves": 3828,
+        "weighted_page_coverage": 0.15714145189848513,
+        "weighted_cold_page_coverage": 0.11879640484564283,
+        "whole_frontier_fraction": 0.12884475659966094,
+        "cold_whole_frontier_fraction": 0.1044932079414838
+      },
+      "next12": {
+        "target_pages": 121625,
+        "covered_pages": 54793,
+        "cold_target_pages": 87205,
+        "cold_covered_pages": 33813,
+        "whole_covered": 163,
+        "cold_whole_covered": 276,
+        "nonempty_waves": 4196,
+        "cold_nonempty_waves": 4142,
+        "weighted_page_coverage": 0.4505077081192189,
+        "weighted_cold_page_coverage": 0.3877415285820767,
+        "whole_frontier_fraction": 0.0388465204957102,
+        "cold_whole_frontier_fraction": 0.06663447609850313
+      }
+    },
+    "union_proposals": 82879,
+    "raw_union_proposals": 82879,
+    "would_filter_unique": 12274,
+    "removed_unique": 0,
+    "removed_phase_count": 0,
+    "would_filter_fraction": 0.1480954162091724,
+    "lead_scope": "per-wave unique logical proposal appearances, not unique physical pages/operations; first strictly future owner-demand wave distance",
+    "proposal_lead_all": {
+      "counts": {
+        "next1": 46429,
+        "next2": 8364,
+        "3_to_8": 8698,
+        "gt8": 7114,
+        "never": 12274
+      },
+      "fractions": {
+        "next1": 0.5602022225171636,
+        "next2": 0.10091820605943605,
+        "3_to_8": 0.10494817746353118,
+        "gt8": 0.0858359777506968,
+        "never": 0.1480954162091724
+      }
+    },
+    "proposal_lead_cold": {
+      "counts": {
+        "next1": 28969,
+        "next2": 4844,
+        "3_to_8": 4776,
+        "gt8": 4551,
+        "never": 10214
+      },
+      "fractions": {
+        "next1": 0.5429583536379653,
+        "next2": 0.09078981894515875,
+        "3_to_8": 0.0895153128162837,
+        "gt8": 0.08529819694868239,
+        "never": 0.19143831765190988
+      }
+    },
+    "raw_proposal_lead_cold": {
+      "counts": {
+        "next1": 28969,
+        "next2": 4844,
+        "3_to_8": 4776,
+        "gt8": 4551,
+        "never": 10214
+      },
+      "fractions": {
+        "next1": 0.5429583536379653,
+        "next2": 0.09078981894515875,
+        "3_to_8": 0.0895153128162837,
+        "gt8": 0.08529819694868239,
+        "never": 0.19143831765190988
+      }
+    }
+  },
+  {
+    "name": "porder_pq_reclaimed",
+    "measured_queries": 64,
+    "measured_l0_waves": 4260,
+    "scope": "union of preissue and prepare logical targets before physical window admission; cold removes wave-entry host/inflight after current mandatory demand enqueue but before any prefetch; not physical-arrival hits",
+    "groups": {
+      "next1": {
+        "target_pages": 62032,
+        "covered_pages": 46088,
+        "cold_target_pages": 42721,
+        "cold_covered_pages": 29232,
+        "whole_covered": 3180,
+        "cold_whole_covered": 2568,
+        "nonempty_waves": 4193,
+        "cold_nonempty_waves": 3576,
+        "weighted_page_coverage": 0.7429713696156822,
+        "weighted_cold_page_coverage": 0.6842536457479927,
+        "whole_frontier_fraction": 0.758406868590508,
+        "cold_whole_frontier_fraction": 0.7181208053691275
+      },
+      "next2_only": {
+        "target_pages": 60810,
+        "covered_pages": 9240,
+        "cold_target_pages": 46706,
+        "cold_covered_pages": 5326,
+        "whole_covered": 531,
+        "cold_whole_covered": 397,
+        "nonempty_waves": 4129,
+        "cold_nonempty_waves": 3826,
+        "weighted_page_coverage": 0.15194869264923533,
+        "weighted_cold_page_coverage": 0.11403245835652807,
+        "whole_frontier_fraction": 0.1286025672075563,
+        "cold_whole_frontier_fraction": 0.10376372190277051
+      },
+      "next12": {
+        "target_pages": 121505,
+        "covered_pages": 54390,
+        "cold_target_pages": 88614,
+        "cold_covered_pages": 34049,
+        "whole_covered": 168,
+        "cold_whole_covered": 277,
+        "nonempty_waves": 4196,
+        "cold_nonempty_waves": 4135,
+        "weighted_page_coverage": 0.44763589975721163,
+        "weighted_cold_page_coverage": 0.3842395106867989,
+        "whole_frontier_fraction": 0.04003813155386082,
+        "cold_whole_frontier_fraction": 0.06698911729141475
+      }
+    },
+    "union_proposals": 82657,
+    "raw_union_proposals": 82657,
+    "would_filter_unique": 12401,
+    "removed_unique": 0,
+    "removed_phase_count": 0,
+    "would_filter_fraction": 0.15002964056280774,
+    "lead_scope": "per-wave unique logical proposal appearances, not unique physical pages/operations; first strictly future owner-demand wave distance",
+    "proposal_lead_all": {
+      "counts": {
+        "next1": 46088,
+        "next2": 8302,
+        "3_to_8": 8644,
+        "gt8": 7222,
+        "never": 12401
+      },
+      "fractions": {
+        "next1": 0.5575813300748877,
+        "next2": 0.1004391642571107,
+        "3_to_8": 0.10457674486129426,
+        "gt8": 0.08737312024389948,
+        "never": 0.15002964056280774
+      }
+    },
+    "proposal_lead_cold": {
+      "counts": {
+        "next1": 29232,
+        "next2": 4817,
+        "3_to_8": 4768,
+        "gt8": 4687,
+        "never": 10570
+      },
+      "fractions": {
+        "next1": 0.5405925213596183,
+        "next2": 0.08908162887894366,
+        "3_to_8": 0.08817546325405926,
+        "gt8": 0.08667751599659726,
+        "never": 0.19547287051078152
+      }
+    },
+    "raw_proposal_lead_cold": {
+      "counts": {
+        "next1": 29232,
+        "next2": 4817,
+        "3_to_8": 4768,
+        "gt8": 4687,
+        "never": 10570
+      },
+      "fractions": {
+        "next1": 0.5405925213596183,
+        "next2": 0.08908162887894366,
+        "3_to_8": 0.08817546325405926,
+        "gt8": 0.08667751599659726,
+        "never": 0.19547287051078152
+      }
+    }
+  },
+  {
+    "name": "porder_future_h2_reclaimed",
+    "measured_queries": 64,
+    "measured_l0_waves": 4260,
+    "scope": "union of preissue and prepare logical targets before physical window admission; cold removes wave-entry host/inflight after current mandatory demand enqueue but before any prefetch; not physical-arrival hits",
+    "groups": {
+      "next1": {
+        "target_pages": 62032,
+        "covered_pages": 62032,
+        "cold_target_pages": 2907,
+        "cold_covered_pages": 2907,
+        "whole_covered": 4193,
+        "cold_whole_covered": 465,
+        "nonempty_waves": 4193,
+        "cold_nonempty_waves": 465,
+        "weighted_page_coverage": 1.0,
+        "weighted_cold_page_coverage": 1.0,
+        "whole_frontier_fraction": 1.0,
+        "cold_whole_frontier_fraction": 1.0
+      },
+      "next2_only": {
+        "target_pages": 60810,
+        "covered_pages": 60810,
+        "cold_target_pages": 50368,
+        "cold_covered_pages": 50368,
+        "whole_covered": 4129,
+        "cold_whole_covered": 4108,
+        "nonempty_waves": 4129,
+        "cold_nonempty_waves": 4108,
+        "weighted_page_coverage": 1.0,
+        "weighted_cold_page_coverage": 1.0,
+        "whole_frontier_fraction": 1.0,
+        "cold_whole_frontier_fraction": 1.0
+      },
+      "next12": {
+        "target_pages": 121505,
+        "covered_pages": 121505,
+        "cold_target_pages": 53149,
+        "cold_covered_pages": 53149,
+        "whole_covered": 4196,
+        "cold_whole_covered": 4115,
+        "nonempty_waves": 4196,
+        "cold_nonempty_waves": 4115,
+        "weighted_page_coverage": 1.0,
+        "weighted_cold_page_coverage": 1.0,
+        "whole_frontier_fraction": 1.0,
+        "cold_whole_frontier_fraction": 1.0
+      }
+    },
+    "union_proposals": 121505,
+    "raw_union_proposals": 121505,
+    "would_filter_unique": 0,
+    "removed_unique": 0,
+    "removed_phase_count": 0,
+    "would_filter_fraction": 0.0,
+    "lead_scope": "per-wave unique logical proposal appearances, not unique physical pages/operations; first strictly future owner-demand wave distance",
+    "proposal_lead_all": {
+      "counts": {
+        "next1": 62032,
+        "next2": 59473,
+        "3_to_8": 0,
+        "gt8": 0,
+        "never": 0
+      },
+      "fractions": {
+        "next1": 0.5105304308464672,
+        "next2": 0.4894695691535328,
+        "3_to_8": 0.0,
+        "gt8": 0.0,
+        "never": 0.0
+      }
+    },
+    "proposal_lead_cold": {
+      "counts": {
+        "next1": 2907,
+        "next2": 50242,
+        "3_to_8": 0,
+        "gt8": 0,
+        "never": 0
+      },
+      "fractions": {
+        "next1": 0.05469529059812979,
+        "next2": 0.9453047094018702,
+        "3_to_8": 0.0,
+        "gt8": 0.0,
+        "never": 0.0
+      }
+    },
+    "raw_proposal_lead_cold": {
+      "counts": {
+        "next1": 2907,
+        "next2": 50242,
+        "3_to_8": 0,
+        "gt8": 0,
+        "never": 0
+      },
+      "fractions": {
+        "next1": 0.05469529059812979,
+        "next2": 0.9453047094018702,
+        "3_to_8": 0.0,
+        "gt8": 0.0,
+        "never": 0.0
+      }
+    }
+  },
+  {
+    "name": "porder_pq_retained",
+    "measured_queries": 64,
+    "measured_l0_waves": 4260,
+    "scope": "union of preissue and prepare logical targets before physical window admission; cold removes wave-entry host/inflight after current mandatory demand enqueue but before any prefetch; not physical-arrival hits",
+    "groups": {
+      "next1": {
+        "target_pages": 62032,
+        "covered_pages": 46550,
+        "cold_target_pages": 46946,
+        "cold_covered_pages": 33009,
+        "whole_covered": 3204,
+        "cold_whole_covered": 2687,
+        "nonempty_waves": 4193,
+        "cold_nonempty_waves": 3675,
+        "weighted_page_coverage": 0.7504191385091565,
+        "weighted_cold_page_coverage": 0.7031269969752482,
+        "whole_frontier_fraction": 0.7641306940138326,
+        "cold_whole_frontier_fraction": 0.731156462585034
+      },
+      "next2_only": {
+        "target_pages": 60810,
+        "covered_pages": 9450,
+        "cold_target_pages": 51163,
+        "cold_covered_pages": 6128,
+        "whole_covered": 542,
+        "cold_whole_covered": 426,
+        "nonempty_waves": 4129,
+        "cold_nonempty_waves": 3896,
+        "weighted_page_coverage": 0.15540207202762704,
+        "weighted_cold_page_coverage": 0.11977405546977307,
+        "whole_frontier_fraction": 0.13126665052070718,
+        "cold_whole_frontier_fraction": 0.10934291581108829
+      },
+      "next12": {
+        "target_pages": 121505,
+        "covered_pages": 55038,
+        "cold_target_pages": 97192,
+        "cold_covered_pages": 38526,
+        "whole_covered": 177,
+        "cold_whole_covered": 266,
+        "nonempty_waves": 4196,
+        "cold_nonempty_waves": 4167,
+        "weighted_page_coverage": 0.45296901362083863,
+        "weighted_cold_page_coverage": 0.3963906494361676,
+        "whole_frontier_fraction": 0.04218303145853194,
+        "cold_whole_frontier_fraction": 0.06383489320854331
+      }
+    },
+    "union_proposals": 85822,
+    "raw_union_proposals": 85822,
+    "would_filter_unique": 13647,
+    "removed_unique": 0,
+    "removed_phase_count": 0,
+    "would_filter_fraction": 0.15901517093519144,
+    "lead_scope": "per-wave unique logical proposal appearances, not unique physical pages/operations; first strictly future owner-demand wave distance",
+    "proposal_lead_all": {
+      "counts": {
+        "next1": 46550,
+        "next2": 8488,
+        "3_to_8": 9141,
+        "gt8": 7996,
+        "never": 13647
+      },
+      "fractions": {
+        "next1": 0.5424017151779265,
+        "next2": 0.09890237934329194,
+        "3_to_8": 0.10651115098692643,
+        "gt8": 0.0931695835566638,
+        "never": 0.15901517093519144
+      }
+    },
+    "proposal_lead_cold": {
+      "counts": {
+        "next1": 33009,
+        "next2": 5517,
+        "3_to_8": 5799,
+        "gt8": 5843,
+        "never": 12266
+      },
+      "fractions": {
+        "next1": 0.5287023096389788,
+        "next2": 0.08836531377134253,
+        "3_to_8": 0.09288208348015504,
+        "gt8": 0.09358682769004069,
+        "never": 0.19646346541948298
+      }
+    },
+    "raw_proposal_lead_cold": {
+      "counts": {
+        "next1": 33009,
+        "next2": 5517,
+        "3_to_8": 5799,
+        "gt8": 5843,
+        "never": 12266
+      },
+      "fractions": {
+        "next1": 0.5287023096389788,
+        "next2": 0.08836531377134253,
+        "3_to_8": 0.09288208348015504,
+        "gt8": 0.09358682769004069,
+        "never": 0.19646346541948298
+      }
+    }
+  },
+  {
+    "name": "porder_filtered_reclaimed",
+    "measured_queries": 64,
+    "measured_l0_waves": 4260,
+    "scope": "union of preissue and prepare logical targets before physical window admission; cold removes wave-entry host/inflight after current mandatory demand enqueue but before any prefetch; not physical-arrival hits",
+    "groups": {
+      "next1": {
+        "target_pages": 62032,
+        "covered_pages": 45986,
+        "cold_target_pages": 41768,
+        "cold_covered_pages": 28320,
+        "whole_covered": 3173,
+        "cold_whole_covered": 2539,
+        "nonempty_waves": 4193,
+        "cold_nonempty_waves": 3554,
+        "weighted_page_coverage": 0.7413270570028373,
+        "weighted_cold_page_coverage": 0.6780310285385941,
+        "whole_frontier_fraction": 0.756737419508705,
+        "cold_whole_frontier_fraction": 0.7144063027574564
+      },
+      "next2_only": {
+        "target_pages": 60810,
+        "covered_pages": 9238,
+        "cold_target_pages": 45722,
+        "cold_covered_pages": 5242,
+        "whole_covered": 530,
+        "cold_whole_covered": 401,
+        "nonempty_waves": 4129,
+        "cold_nonempty_waves": 3814,
+        "weighted_page_coverage": 0.15191580332182206,
+        "weighted_cold_page_coverage": 0.11464940291325838,
+        "whole_frontier_fraction": 0.12836037781545168,
+        "cold_whole_frontier_fraction": 0.10513896171997902
+      },
+      "next12": {
+        "target_pages": 121505,
+        "covered_pages": 54277,
+        "cold_target_pages": 86699,
+        "cold_covered_pages": 33059,
+        "whole_covered": 163,
+        "cold_whole_covered": 291,
+        "nonempty_waves": 4196,
+        "cold_nonempty_waves": 4137,
+        "weighted_page_coverage": 0.4467058968766717,
+        "weighted_cold_page_coverage": 0.3813077428805407,
+        "whole_frontier_fraction": 0.0388465204957102,
+        "cold_whole_frontier_fraction": 0.07034082668600435
+      }
+    },
+    "union_proposals": 69941,
+    "raw_union_proposals": 81875,
+    "would_filter_unique": 11934,
+    "removed_unique": 11934,
+    "removed_phase_count": 12976,
+    "would_filter_fraction": 0.1457587786259542,
+    "lead_scope": "per-wave unique logical proposal appearances, not unique physical pages/operations; first strictly future owner-demand wave distance",
+    "proposal_lead_all": {
+      "counts": {
+        "next1": 45986,
+        "next2": 8291,
+        "3_to_8": 8556,
+        "gt8": 7108,
+        "never": 0
+      },
+      "fractions": {
+        "next1": 0.6574970332137087,
+        "next2": 0.11854277176477317,
+        "3_to_8": 0.12233167955848501,
+        "gt8": 0.10162851546303313,
+        "never": 0.0
+      }
+    },
+    "proposal_lead_cold": {
+      "counts": {
+        "next1": 28320,
+        "next2": 4739,
+        "3_to_8": 4611,
+        "gt8": 4596,
+        "never": 0
+      },
+      "fractions": {
+        "next1": 0.670042114228931,
+        "next2": 0.1121232196091421,
+        "3_to_8": 0.10909478067477404,
+        "gt8": 0.1087398854871528,
+        "never": 0.0
+      }
+    },
+    "raw_proposal_lead_cold": {
+      "counts": {
+        "next1": 28320,
+        "next2": 4739,
+        "3_to_8": 4611,
+        "gt8": 4596,
+        "never": 10470
+      },
+      "fractions": {
+        "next1": 0.5370145631067961,
+        "next2": 0.08986271237864078,
+        "3_to_8": 0.08743552791262135,
+        "gt8": 0.08715109223300971,
+        "never": 0.19853610436893204
+      }
+    }
+  }
+]

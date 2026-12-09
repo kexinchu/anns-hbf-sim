@@ -1,0 +1,245 @@
+{
+  "complete": true,
+  "config": {
+    "scope": "Existing native same2000 validation descriptive baseline; all candidates ready, cold singlequery full4096 pages; no oracle, E2E, parameter search or GPU timing",
+    "model_sha256": "bb12dea9e2b842c150ea4350d5e7cff528cdcdc63eb663357ee623f704103fc3",
+    "source_sha256": "ec9ff32db0a65d8eded5c2e150461b04e28a88c8f9f28baa39e895dff703f733",
+    "native_summary_sha256": "7bf110a59a4e2a8edad42f2bc209fddf4b0cff5ffd2a6619e8141f442fa37327",
+    "native_rows_sha256": "da05079d934cecd78cff994385992c6b228c7d0b548c42441de5ad13e55f2de8",
+    "native_audit_sha256": "2b09b8f4cd872d884737a92ef2115b24d724481b3d072f642cd80b8a7a27f96f",
+    "parameters": {
+      "banks": 256,
+      "channels": 16,
+      "tr_us": 2.72,
+      "channel_bytes_per_us": 24000,
+      "slots": 2,
+      "full": true,
+      "outstanding_per_channel": 32
+    },
+    "workers": 4,
+    "fraction_definition": "Sum of isolated perquery service values over this fixed query sample; not queueing, overlapped E2E, or population latency attribution"
+  },
+  "elapsed_s": 18.632308804022614,
+  "all": {
+    "queries": 2000,
+    "query_fraction": 1.0,
+    "stats": {
+      "routed_candidates": {
+        "mean": 2077080.7695,
+        "p95": 7679560.8,
+        "p99": 13269331.739999998,
+        "sum": 4154161539.0
+      },
+      "raw_candidates": {
+        "mean": 20000.0,
+        "p95": 20000.0,
+        "p99": 20000.0,
+        "sum": 40000000.0
+      },
+      "pages": {
+        "mean": 10404.229,
+        "p95": 14755.15,
+        "p99": 16547.329999999998,
+        "sum": 20808458.0
+      },
+      "max_bank_pages": {
+        "mean": 55.042,
+        "p95": 76.0,
+        "p99": 86.0,
+        "sum": 110084.0
+      },
+      "max_channel_pages": {
+        "mean": 680.627,
+        "p95": 963.0,
+        "p99": 1088.02,
+        "sum": 1361254.0
+      },
+      "bank_resource_lb_us": {
+        "mean": 149.71424000000002,
+        "p95": 206.72000000000003,
+        "p99": 233.92000000000002,
+        "sum": 299428.48000000004
+      },
+      "channel_resource_lb_us": {
+        "mean": 116.16034133333335,
+        "p95": 164.352,
+        "p99": 185.68874666666667,
+        "sum": 232320.6826666667
+      },
+      "resource_lb_us": {
+        "mean": 149.71424000000002,
+        "p95": 206.72000000000003,
+        "p99": 233.92000000000002,
+        "sum": 299428.48000000004
+      },
+      "service_us": {
+        "mean": 149.9295999999999,
+        "p95": 206.89066666666662,
+        "p99": 234.0906666666666,
+        "sum": 299859.19999999984
+      },
+      "service_minus_resource_lb_us": {
+        "mean": 0.2153599999999048,
+        "p95": 0.49066666666533365,
+        "p99": 0.5974400000001784,
+        "sum": 430.7199999998096
+      }
+    },
+    "shares_of_all_queries": {
+      "routed_candidates": 1.0,
+      "raw_candidates": 1.0,
+      "pages": 1.0,
+      "service_us": 1.0,
+      "resource_lb_us": 1.0
+    }
+  },
+  "strata": {
+    "full": {
+      "queries": 1954,
+      "query_fraction": 0.977,
+      "stats": {
+        "routed_candidates": {
+          "mean": 1827308.4027635618,
+          "p95": 6336158.099999997,
+          "p99": 8687773.690000001,
+          "sum": 3570560619.0
+        },
+        "raw_candidates": {
+          "mean": 20000.0,
+          "p95": 20000.0,
+          "p99": 20000.0,
+          "sum": 39080000.0
+        },
+        "pages": {
+          "mean": 10296.067553735926,
+          "p95": 14369.7,
+          "p99": 16067.200000000004,
+          "sum": 20118516.0
+        },
+        "max_bank_pages": {
+          "mean": 54.5532241555783,
+          "p95": 74.0,
+          "p99": 82.47000000000003,
+          "sum": 106597.0
+        },
+        "max_channel_pages": {
+          "mean": 673.596724667349,
+          "p95": 938.3499999999999,
+          "p99": 1055.41,
+          "sum": 1316208.0
+        },
+        "bank_resource_lb_us": {
+          "mean": 148.38476970317296,
+          "p95": 201.28,
+          "p99": 224.31840000000008,
+          "sum": 289943.83999999997
+        },
+        "channel_resource_lb_us": {
+          "mean": 114.9605076765609,
+          "p95": 160.14506666666665,
+          "p99": 180.12330666666668,
+          "sum": 224632.832
+        },
+        "resource_lb_us": {
+          "mean": 148.38476970317296,
+          "p95": 201.28,
+          "p99": 224.31840000000008,
+          "sum": 289943.83999999997
+        },
+        "service_us": {
+          "mean": 148.59858341862838,
+          "p95": 201.45066666666662,
+          "p99": 224.59082666666632,
+          "sum": 290361.63199999987
+        },
+        "service_minus_resource_lb_us": {
+          "mean": 0.21381371545538339,
+          "p95": 0.47999999999991444,
+          "p99": 0.5916799999991486,
+          "sum": 417.79199999981915
+        }
+      },
+      "shares_of_all_queries": {
+        "routed_candidates": 0.8595141487587683,
+        "raw_candidates": 0.977,
+        "pages": 0.9668431942434178,
+        "service_us": 0.9683265746056817,
+        "resource_lb_us": 0.9683241888012788
+      }
+    },
+    "tiled": {
+      "queries": 46,
+      "query_fraction": 0.023,
+      "stats": {
+        "routed_candidates": {
+          "mean": 12686976.52173913,
+          "p95": 15451585.0,
+          "p99": 16748172.499999998,
+          "sum": 583600920.0
+        },
+        "raw_candidates": {
+          "mean": 20000.0,
+          "p95": 20000.0,
+          "p99": 20000.0,
+          "sum": 920000.0
+        },
+        "pages": {
+          "mean": 14998.739130434782,
+          "p95": 17540.25,
+          "p99": 17956.149999999998,
+          "sum": 689942.0
+        },
+        "max_bank_pages": {
+          "mean": 75.80434782608695,
+          "p95": 89.5,
+          "p99": 92.64999999999999,
+          "sum": 3487.0
+        },
+        "max_channel_pages": {
+          "mean": 979.2608695652174,
+          "p95": 1148.25,
+          "p99": 1171.8,
+          "sum": 45046.0
+        },
+        "bank_resource_lb_us": {
+          "mean": 206.1878260869565,
+          "p95": 243.44,
+          "p99": 252.00799999999998,
+          "sum": 9484.64
+        },
+        "channel_resource_lb_us": {
+          "mean": 167.1271884057971,
+          "p95": 195.96800000000002,
+          "p99": 199.9872,
+          "sum": 7687.850666666667
+        },
+        "resource_lb_us": {
+          "mean": 206.1878260869565,
+          "p95": 243.44,
+          "p99": 252.00799999999998,
+          "sum": 9484.64
+        },
+        "service_us": {
+          "mean": 206.46886956521715,
+          "p95": 243.7493333333332,
+          "p99": 252.17866666666657,
+          "sum": 9497.567999999988
+        },
+        "service_minus_resource_lb_us": {
+          "mean": 0.2810434782606619,
+          "p95": 0.5973333333335233,
+          "p99": 0.7429333333331682,
+          "sum": 12.927999999990448
+        }
+      },
+      "shares_of_all_queries": {
+        "routed_candidates": 0.14048585124123167,
+        "raw_candidates": 0.023,
+        "pages": 0.03315680575658225,
+        "service_us": 0.03167342539431838,
+        "resource_lb_us": 0.03167581119872097
+      }
+    }
+  },
+  "per_query_sha256": "39bbf2b84892180a9fd5e3b2e21df28c5e6b5bf919158679d3b91429c98c4217"
+}

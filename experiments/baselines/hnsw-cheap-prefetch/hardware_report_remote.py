@@ -1,0 +1,18 @@
+from pathlib import Path
+import socket,json,hashlib
+import numpy as np
+assert socket.gethostname().startswith('cloudsys')
+R=Path(__file__).resolve().parent;D=R/'residual_analysis';names=['ordinary','free','perfect_parent_k2','visible_page_oracle'];hw=['real','infinite_slots','parallel_sense_2slots','parallel_sense_infinite_slots'];data={};result={};lines=['# Conditional hardware attribution','','Exploratory analysis of the fixed first256 existing fresh queries, not a new confirmation set. All policies use the same frozen16MiB PQ8t cache allocation, per-layout pins/LRU/window, Q1, common exact-distance costs. Ordinary here deliberately retains unused PQ code allocation and is a conditional-resource control; it is not the best full-pool ordinary baseline. All four address-selection policies are free-cost factors.','','Parallel sense per page and infinite bank slots are nonphysical counterfactuals. Sense remains2.72µs; link transfer, shared channels, credits, host cache and demand dependencies remain unchanged. No bank/link telemetry sums are interpreted as additive loss.']
+ix=np.random.default_rng(20261118).integers(0,256,(10000,256))
+def ci(a):return {'mean_us':float(a.mean()),'paired95_us':np.quantile(a[ix].mean(axis=1),[.025,.975]).tolist()}
+for layout in ['gorder','porder']:
+ data[layout]={};result[layout]={};lines+=['',f'## {layout}','','| Policy | Real2slots | Infinite slots | Parallel sense2slots | Both relaxed |','|---|---:|---:|---:|---:|']
+ for name in names:
+  runs={h:json.loads((D/f'hardware_{layout}_{name}_{h}.json').read_text()) for h in hw};a={h:np.array([q['time_us'] for q in run['rows']]) for h,run in runs.items()};data[layout][name]=a
+  assert runs['real']['original_scenario_parity_mismatches']==[]
+  result[layout][name]={'means_us':{h:float(v.mean()) for h,v in a.items()},'slot_gain':ci(a['real']-a['infinite_slots']),'parallel_gain_2slots':ci(a['real']-a['parallel_sense_2slots']),'joint_gain':ci(a['real']-a['parallel_sense_infinite_slots']),'interaction_gain':ci(a['infinite_slots']+a['parallel_sense_2slots']-a['real']-a['parallel_sense_infinite_slots']),'senses':{h:runs[h]['summary']['senses'] for h in hw},'bank_evictions':{h:runs[h]['summary']['bank_evictions'] for h in hw}}
+  lines.append('| '+name+' | '+' | '.join(f'{a[h].mean():.6f}' for h in hw)+' |')
+ gap={h:ci(data[layout]['free'][h]-data[layout]['visible_page_oracle'][h]) for h in hw};did={h:ci((data[layout]['free']['real']-data[layout]['visible_page_oracle']['real'])-(data[layout]['free'][h]-data[layout]['visible_page_oracle'][h])) for h in hw[1:]};result[layout]['free_minus_pageoracle_gap']=gap;result[layout]['gap_removed_difference_in_differences']=did
+ lines+=['','Free-PQ minus visible-page-oracle gap (µs): '+', '.join(f"{h}={v['mean_us']:.6f}" for h,v in gap.items())+'.','Gap removed by each hardware relaxation, difference-in-differences (positive means it explains part of the policy gap): '+', '.join(f"{h}={v['mean_us']:.6f} CI{v['paired95_us']}" for h,v in did.items())+'.']
+lines+=['','Default hardware replay matched the original scenario simulator exactly on all output counters for256 queries ×4 policies ×2 layouts. Paired uncertainty uses10,000 query bootstrap resamples, seed20261118. Raw per-query files, policy snapshot and manifest hashes are retained. These are modeled HBF counterfactual latencies informed by separately measured GPU exact-distance components; they are not measurements on real HBF hardware.']
+(D/'hardware_attribution.json').write_text(json.dumps(result,indent=2));(D/'HARDWARE_ATTRIBUTION.md').write_text('\n'.join(lines)+'\n');print(json.dumps(result,indent=2))

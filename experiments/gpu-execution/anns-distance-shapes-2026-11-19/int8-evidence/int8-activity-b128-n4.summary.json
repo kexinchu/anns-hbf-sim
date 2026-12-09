@@ -1,0 +1,161 @@
+{
+  "metadata": [
+    {
+      "type": "metadata",
+      "compile_cupti_api": 22,
+      "runtime_cupti_api": 22,
+      "kernel_layout": "CUpti_ActivityKernel9",
+      "memcpy_layout": "CUpti_ActivityMemcpy5",
+      "scope": "CUPTI activity timestamps/launch metadata only; no performance counters, DRAM traffic or achieved utilization"
+    }
+  ],
+  "summary": {
+    "type": "summary",
+    "kernel_records": 5,
+    "memcpy_records": 0,
+    "dropped_records": 0,
+    "invalid_timestamps": 0,
+    "errors": 0,
+    "complete": true
+  },
+  "kernels": {
+    "count": 5,
+    "duration_sum_ns": 3681792,
+    "active_union_ns": 3681792
+  },
+  "first_to_last_kernel_envelope_ns": 3684672,
+  "within_envelope_no_kernel_active_ns": 2880,
+  "by_name": {
+    "convert_i8": {
+      "count": 1,
+      "duration_sum_ns": 1403392,
+      "active_union_ns": 1403392,
+      "grid_block_register_variants": [
+        [
+          [
+            2500,
+            128,
+            1
+          ],
+          [
+            256,
+            1,
+            1
+          ],
+          33
+        ]
+      ]
+    },
+    "void gemmSN_kernel_int32<256, 32, 4, 8, 8, 1, true, 4, cublasGemvTensorStridedBatched<signed char const>, cublasGemvTensorStridedBatched<int const>, cublasGemvTensorStridedBatched<int> >(cublasGemmSmallNParams<cublasGemvTensorStridedBatched<signed char const>, cublasGemvTensorStridedBatched<int const>, cublasGemvTensorStridedBatched<int>, int>)": {
+      "count": 1,
+      "duration_sum_ns": 1745056,
+      "active_union_ns": 1745056,
+      "grid_block_register_variants": [
+        [
+          [
+            2500,
+            1,
+            128
+          ],
+          [
+            256,
+            1,
+            1
+          ],
+          50
+        ]
+      ]
+    },
+    "make_keys_i8": {
+      "count": 1,
+      "duration_sum_ns": 73600,
+      "active_union_ns": 73600,
+      "grid_block_register_variants": [
+        [
+          [
+            79,
+            128,
+            1
+          ],
+          [
+            256,
+            1,
+            1
+          ],
+          17
+        ]
+      ]
+    },
+    "select256": {
+      "count": 1,
+      "duration_sum_ns": 435104,
+      "active_union_ns": 435104,
+      "grid_block_register_variants": [
+        [
+          [
+            79,
+            128,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          39
+        ]
+      ]
+    },
+    "merge1024": {
+      "count": 1,
+      "duration_sum_ns": 24640,
+      "active_union_ns": 24640,
+      "grid_block_register_variants": [
+        [
+          [
+            1,
+            128,
+            1
+          ],
+          [
+            256,
+            1,
+            1
+          ],
+          47
+        ]
+      ]
+    }
+  },
+  "heuristic_categories": {
+    "route_group_setup_or_unclassified": {
+      "count": 3,
+      "duration_sum_ns": 1912096,
+      "active_union_ns": 1912096
+    },
+    "matrix_name_match_including_possible_coarse_route": {
+      "count": 1,
+      "duration_sum_ns": 1745056,
+      "active_union_ns": 1745056
+    },
+    "global_merge": {
+      "count": 1,
+      "duration_sum_ns": 24640,
+      "active_union_ns": 24640
+    }
+  },
+  "memcpy_records": [],
+  "host_markers": [
+    {
+      "type": "host_marker",
+      "label": "CPU_resident_begin",
+      "timestamp_ns": 1795142506610719845
+    },
+    {
+      "type": "host_marker",
+      "label": "CPU_resident_complete",
+      "timestamp_ns": 1795142506614472745
+    }
+  ],
+  "scope": "Actual CUPTI kernel activities, instrumentation overhead applies. Sums can overlap; union separately reported. Name categories are heuristic, not Tensor Core/FMA instruction counters. No DRAM/SM utilization counters and no CPU API trace."
+}

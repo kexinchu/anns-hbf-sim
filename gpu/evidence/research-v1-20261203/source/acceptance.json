@@ -1,0 +1,37 @@
+{
+ "schema":"anns-research-v1",
+ "scope":"resident SIFT1M trace-driven ANNS; explicit multi-CTA sharing scenarios",
+ "performance_entry":"scripts/research_anns_acceptance.py",
+ "physical_outstanding_sector_capacity":null,
+ "parameter_refitting":false,
+ "allowed_costs":["launch_residual","compute","payload_inclusive"],
+ "payload_includes":["load/cache service","issue dependencies","shared store/loop","payload barrier"],
+ "forbidden_extra_charges":["measured whole GPU time","second HBM service charge","simulator wall time"],
+ "sharing_scenarios":["processor_sharing","ideal_overlap"],
+ "sharing_is_calibrated":false,
+ "cache_mode":"frozen per-query C4 residency; cross-CTA cache interference not predicted",
+ "acceptance":{
+  "unique_stage_charge":true,
+  "service_conservation_relative_tolerance":1e-9,
+  "independent_scheduler_oracle":true,
+  "unknown_capacity_preserved":true,
+  "single_CTA_frozen_C4_relative_tolerance":1e-9,
+  "same_graph_original_queries":true,
+  "first_reload_protocol_completed":true
+ },
+ "hardware_acceptance":false,
+ "HBM_HBF_performance_conclusions":false,
+ "boundary":"research scenario replay only; not a calibrated multi-CTA or cache-interference predictor",
+ "first_reload_protocol":{
+  "seeds":[61001,61027,61043],
+  "target_sectors":[64,512,2048],
+  "noise_sectors":[0,512,4096,262144],
+  "policies":["ca","cg"],
+  "sequence":"prime target -> disjoint noise -> exactly one target pass -> one hot target pass, same kernel",
+  "repeats":7,
+  "warp_count":1,
+  "clock":"clock64 + per-kernel clock64/globaltimer conversion tail outside timed passes",
+  "checks":"observable per-pass sum and CPU exact oracle; corruption rejected; memcheck zero",
+  "fit_allowed":false
+ }
+}

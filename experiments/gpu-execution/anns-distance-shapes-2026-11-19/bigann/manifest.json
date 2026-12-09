@@ -1,0 +1,94 @@
+{
+  "complete": true,
+  "shape": {
+    "vectors": [
+      1024,
+      20000,
+      128
+    ],
+    "ids": [
+      1024,
+      20000
+    ],
+    "queries": [
+      1024,
+      128
+    ]
+  },
+  "dtype": {
+    "vectors": "uint8",
+    "ids": "uint32 little endian",
+    "queries": "uint8"
+  },
+  "source_hashes": {
+    "/home/kexin/native-anns-io-diagnosis-20261118/native_io.so": "428d19801ea36dd5531d56cd045348f35aebe07f4014df3e3f7b23479258063c",
+    "/home/kexin/native-anns-io-diagnosis-20261118/native_io.cpp": "96e4224b04c50d3fe3e963ea8a938902c65ba8413e13654a4f5998673bbeff71",
+    "/home/kexin/native-anns-io-diagnosis-20261118/raw_uring.hpp": "8854256fed328125ebb339b965365cd1de6b3ba77c4b3ff9606df12e17599919",
+    "/home/kexin/native-anns-io-diagnosis-20261118/demand_diagnostic_v1_quality/results.json": "633cba4cf71df4116c305d4008cfbcfcfeaaccf8cf7b904a569d50a48ca89438",
+    "/data/bigann1b-gate/query.bin": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552"
+  },
+  "raw_file_stat": {
+    "/data/bigann1b-gate/imi-runs/cells.bin": {
+      "size": 67383877632,
+      "mtime_ns": 1794536387401143567,
+      "inode": 1443188
+    },
+    "/home/kexin/bigann1b-imi-runs/cells.bin": {
+      "size": 66833600512,
+      "mtime_ns": 1794536396975184119,
+      "inode": 37890241
+    }
+  },
+  "scope": "Actual immutable candidate positions -> native O_DIRECT pages -> 132-byte records. uint32 ID from first four record bytes, not trace position. GPU not invoked. Export time is not an ANN performance measurement.",
+  "split": {
+    "tuning_rows": [
+      0,
+      128
+    ],
+    "confirmation_rows": [
+      128,
+      256
+    ],
+    "additional_confirmation_rows": [
+      256,
+      1024
+    ],
+    "note": "Half-open intervals; original ANN quality queries were previously exposed. This split separates GPU-kernel tuning/confirmation only."
+  },
+  "elapsed_export_s": 44.68739676475525,
+  "validated_queries": 1024,
+  "original_record_spotchecks": 16384,
+  "outputs": {
+    "vectors.npy": {
+      "bytes": 2621440128,
+      "sha256": "e066ad2dacd0026e11fb306abe4098d0e64dfa0895e2dab39e0c1ac1379999fa"
+    },
+    "ids.npy": {
+      "bytes": 81920128,
+      "sha256": "6fc8cef315392b3ec704ae5100bb09f9e2576a50ad82347c629767b3b44045ed"
+    },
+    "queries.npy": {
+      "bytes": 131200,
+      "sha256": "2b4a80edd81b9463156dee9aeab81b2ed4b10829ddb299ee7c5c66e63e5e1e79"
+    },
+    "qids.npy": {
+      "bytes": 8320,
+      "sha256": "a7e0ad27d38094f2cb80251fbb76e1eccf213bbabfdaeb7f612a7b7a58e76f4b"
+    },
+    "reference_keys.npy": {
+      "bytes": 82048,
+      "sha256": "3988dcfbb2802b854159a6e382a1c36ffbef3d1a2a97c72037a4bcc35e0efdbd"
+    }
+  },
+  "reference_keys": {
+    "dtype": "uint64 little endian",
+    "shape": [
+      1024,
+      10
+    ],
+    "meaning": "Exact squared-L2 distance in high32 bits, original ID in low32 bits, ascending lexical distance/ID tie ordering.",
+    "source": "/home/kexin/native-anns-io-diagnosis-20261118/demand_diagnostic_v1_quality/results.json",
+    "source_sha256": "633cba4cf71df4116c305d4008cfbcfcfeaaccf8cf7b904a569d50a48ca89438",
+    "scope": "Original real GPU run outputs. Exporter separately recomputed all candidate-set CPU integer distances and verified exactly these answers. No newly optimized backend used as reference."
+  }
+}

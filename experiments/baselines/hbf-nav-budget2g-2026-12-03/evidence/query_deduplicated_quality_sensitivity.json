@@ -1,0 +1,200 @@
+{
+  "complete": true,
+  "rule": "Exclude any test row whose exact serialized bytes occur in training or calibration; then retain only smallest source row for internal test duplicates. No quality or timing used to select rows.",
+  "query_file_sha256": "03f309697b65be79f8bfd11433691ad5339d18f425ab3b06835101c98e70d16b",
+  "original_test_rows": [
+    4608,
+    8704
+  ],
+  "original_test_size": 4096,
+  "effective_test_size": 4092,
+  "excluded": [
+    {
+      "source_row": 5013,
+      "row_bytes_sha256": "45d7c86592125b6131de128be7b7545fd4cabf96e05d5cb5fa2de194fb109a6b",
+      "reasons": [
+        "equal_training_row_bytes",
+        "equal_calibration_row_bytes"
+      ]
+    },
+    {
+      "source_row": 5313,
+      "row_bytes_sha256": "45d7c86592125b6131de128be7b7545fd4cabf96e05d5cb5fa2de194fb109a6b",
+      "reasons": [
+        "equal_training_row_bytes",
+        "equal_calibration_row_bytes",
+        "test_internal_repeat_keep_smallest_source_row"
+      ]
+    },
+    {
+      "source_row": 7086,
+      "row_bytes_sha256": "93bec39b7d776c5e02aaa7e6706cbb2188e9b8132974254208e96d0838e0d670",
+      "reasons": [
+        "equal_training_row_bytes"
+      ]
+    },
+    {
+      "source_row": 7253,
+      "row_bytes_sha256": "2176548b6839f38a90b4af0551e6f118a76759eb7f8134e32472a9dc610326e9",
+      "reasons": [
+        "equal_training_row_bytes"
+      ]
+    }
+  ],
+  "deterministic_supplement_source_ids": [
+    8704,
+    8705,
+    8706,
+    8707
+  ],
+  "supplement_rule": "Scan source>=8704 ascending; reject hashes in all original train/cal/test rows or already selected supplement",
+  "supplement_GT_or_results_available": false,
+  "main_performance_modified": false,
+  "performance_scope": "No proportional latency subtraction. New4096 validation would require new GT for supplement and an explicitly separate batch execution.",
+  "reports": [
+    {
+      "arm": "code_heavy",
+      "quality": [
+        {
+          "rep": 0,
+          "original_recall": 0.97255859375,
+          "deduplicated_recall": 0.9726783968719452,
+          "effective_queries": 4092
+        },
+        {
+          "rep": 1,
+          "original_recall": 0.972705078125,
+          "deduplicated_recall": 0.9728250244379277,
+          "effective_queries": 4092
+        },
+        {
+          "rep": 2,
+          "original_recall": 0.9727294921875,
+          "deduplicated_recall": 0.9728494623655914,
+          "effective_queries": 4092
+        }
+      ],
+      "answers_sha256": "47a8ee30b1b90af6b16637a7c0267a6d46d32e63c642925fed4fe258efa16a9b"
+    },
+    {
+      "arm": "nav_heavy",
+      "quality": [
+        {
+          "rep": 0,
+          "original_recall": 0.972607421875,
+          "deduplicated_recall": 0.9727272727272727,
+          "effective_queries": 4092
+        },
+        {
+          "rep": 1,
+          "original_recall": 0.9729736328125,
+          "deduplicated_recall": 0.9730938416422287,
+          "effective_queries": 4092
+        },
+        {
+          "rep": 2,
+          "original_recall": 0.9727294921875,
+          "deduplicated_recall": 0.9728494623655914,
+          "effective_queries": 4092
+        }
+      ],
+      "answers_sha256": "5ec04fe1a6e4f20e65dba0a7db09b27a251adf8946fea252a924b219a1d30266"
+    },
+    {
+      "arm": "navigation_balanced",
+      "quality": [
+        {
+          "rep": 0,
+          "original_recall": 0.972705078125,
+          "deduplicated_recall": 0.9728250244379277,
+          "effective_queries": 4092
+        },
+        {
+          "rep": 1,
+          "original_recall": 0.972607421875,
+          "deduplicated_recall": 0.9727272727272727,
+          "effective_queries": 4092
+        },
+        {
+          "rep": 2,
+          "original_recall": 0.9726806640625,
+          "deduplicated_recall": 0.972800586510264,
+          "effective_queries": 4092
+        }
+      ],
+      "answers_sha256": "60b6c5d4bfcd3b830c89d41943eda5bc868a469b768672d715e4d5a92740ecc1"
+    },
+    {
+      "arm": "balanced",
+      "quality": [
+        {
+          "rep": 0,
+          "original_recall": 0.97255859375,
+          "deduplicated_recall": 0.9726783968719452,
+          "effective_queries": 4092
+        },
+        {
+          "rep": 1,
+          "original_recall": 0.9727783203125,
+          "deduplicated_recall": 0.9728983382209189,
+          "effective_queries": 4092
+        },
+        {
+          "rep": 2,
+          "original_recall": 0.9727783203125,
+          "deduplicated_recall": 0.9728983382209189,
+          "effective_queries": 4092
+        }
+      ],
+      "answers_sha256": "0458df0dc6564c71275225c24fbe93f25f62347357b1213a5e6f38ab35a596a6"
+    },
+    {
+      "arm": "raw_heavy",
+      "quality": [
+        {
+          "rep": 0,
+          "original_recall": 0.97275390625,
+          "deduplicated_recall": 0.9728739002932552,
+          "effective_queries": 4092
+        },
+        {
+          "rep": 1,
+          "original_recall": 0.9725830078125,
+          "deduplicated_recall": 0.972702834799609,
+          "effective_queries": 4092
+        },
+        {
+          "rep": 2,
+          "original_recall": 0.9725830078125,
+          "deduplicated_recall": 0.972702834799609,
+          "effective_queries": 4092
+        }
+      ],
+      "answers_sha256": "cb97dc19a60858bd72a882491288c5d9d80434735eeeee1b3db4d3ad1ba4e40f"
+    },
+    {
+      "arm": "joint_ordinary_greedy",
+      "quality": [
+        {
+          "rep": 0,
+          "original_recall": 0.9725341796875,
+          "deduplicated_recall": 0.9726539589442815,
+          "effective_queries": 4092
+        },
+        {
+          "rep": 1,
+          "original_recall": 0.9726806640625,
+          "deduplicated_recall": 0.972800586510264,
+          "effective_queries": 4092
+        },
+        {
+          "rep": 2,
+          "original_recall": 0.97265625,
+          "deduplicated_recall": 0.9727761485826003,
+          "effective_queries": 4092
+        }
+      ],
+      "answers_sha256": "fa56db21917cb3a71f502e48fea8207587901dbb57ab99e44e194d5a0beaec4b"
+    }
+  ]
+}

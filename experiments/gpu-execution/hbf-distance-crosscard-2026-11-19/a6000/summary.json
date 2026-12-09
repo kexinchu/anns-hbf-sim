@@ -1,0 +1,129 @@
+{
+  "all_source_kernel_input_hashes_equal": true,
+  "timings": {
+    "a6000": {
+      "fp32": 1.4036376953125,
+      "bf16": 0.4132860395643446,
+      "fp8": 0.9012028588189019
+    },
+    "4060": {
+      "fp32": 1.7657084570990669,
+      "bf16": 1.066382196214464,
+      "fp8": 0.5211473676893447
+    }
+  },
+  "profile": [
+    {
+      "Kernel Name": "l2_fp32",
+      "dram__bytes.sum.per_second": {
+        "value": "419.144863",
+        "unit": "Gbyte/second"
+      },
+      "gpu__time_duration.sum": {
+        "value": "1.262432",
+        "unit": "msecond"
+      },
+      "l1tex__throughput.avg.pct_of_peak_sustained_active": {
+        "value": "68.461044",
+        "unit": "%"
+      },
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "value": "5.420230",
+        "unit": "%"
+      },
+      "smsp__inst_executed.sum": {
+        "value": "11194368.000000",
+        "unit": "inst"
+      },
+      "smsp__thread_inst_executed_per_inst_executed.ratio": {
+        "value": "32",
+        "unit": ""
+      }
+    },
+    {
+      "Kernel Name": "l2_bf16",
+      "dram__bytes.sum.per_second": {
+        "value": "496.078364",
+        "unit": "Gbyte/second"
+      },
+      "gpu__time_duration.sum": {
+        "value": "0.524320",
+        "unit": "msecond"
+      },
+      "l1tex__throughput.avg.pct_of_peak_sustained_active": {
+        "value": "99.181066",
+        "unit": "%"
+      },
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "value": "12.952200",
+        "unit": "%"
+      },
+      "smsp__inst_executed.sum": {
+        "value": "14340096.000000",
+        "unit": "inst"
+      },
+      "smsp__thread_inst_executed_per_inst_executed.ratio": {
+        "value": "32",
+        "unit": ""
+      }
+    },
+    {
+      "Kernel Name": "l2_fp8",
+      "dram__bytes.sum.per_second": {
+        "value": "381.619685",
+        "unit": "Gbyte/second"
+      },
+      "gpu__time_duration.sum": {
+        "value": "0.932448",
+        "unit": "msecond"
+      },
+      "l1tex__throughput.avg.pct_of_peak_sustained_active": {
+        "value": "31.866991",
+        "unit": "%"
+      },
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "value": "22.643127",
+        "unit": "%"
+      },
+      "smsp__inst_executed.sum": {
+        "value": "99022202.000000",
+        "unit": "inst"
+      },
+      "smsp__thread_inst_executed_per_inst_executed.ratio": {
+        "value": "23.95",
+        "unit": ""
+      }
+    },
+    {
+      "Kernel Name": "l2_fp8_lut",
+      "dram__bytes.sum.per_second": {
+        "value": "355.037778",
+        "unit": "Gbyte/second"
+      },
+      "gpu__time_duration.sum": {
+        "value": "304.096000",
+        "unit": "usecond"
+      },
+      "l1tex__throughput.avg.pct_of_peak_sustained_active": {
+        "value": "98.323534",
+        "unit": "%"
+      },
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "value": "40.606654",
+        "unit": "%"
+      },
+      "smsp__inst_executed.sum": {
+        "value": "17694720.000000",
+        "unit": "inst"
+      },
+      "smsp__thread_inst_executed_per_inst_executed.ratio": {
+        "value": "32",
+        "unit": ""
+      }
+    }
+  ],
+  "ablation": {
+    "fp8": 0.9020302242702908,
+    "lut": 0.23614577717251248
+  }
+}

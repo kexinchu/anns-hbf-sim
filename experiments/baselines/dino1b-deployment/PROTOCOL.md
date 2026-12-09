@@ -1,0 +1,11 @@
+# DINO-1B deployment screen
+
+Provisional experimental contract selected 2026-11-12. DINO-10B first billion as in RaBitQ-SSD Fig. 9, official subset-specific exhaustive truth, squared L2, mean Recall@10 >= 0.95. Primary metric is maximum sustainable open-loop arrival rate with P99 response <= 10 ms including admission and batch formation. 10 ms is an experimental assumption. Count timeouts as missed deadlines. Compare the fastest validated baseline to an admissible HBF upper bound. Stop if upper bound <= 1.20 times measured baseline goodput. The 20% margin is a research threshold.
+
+One server, at most 32 CPU cores, 768 GB host DRAM, at most one GPU and 144 GiB accelerator fast memory. Same CPU/GPU compute envelope across GPU variants. Logical searchable cold payload including any cold sidecars <= 1 TiB, same snapshot and precision contract. Allow CPU to omit GPU. NVMe arms use 1/2/4 physical drives and permit sharding, DRAM refinement and GPU direct access. HBF arm uses the OCP illustrative 2 x 512 GiB configuration. Tune each arm separately on disjoint queries. This matches declared capacities; wattage, board cost and physical PCIe topology still need an actual matched deployment. Report wall power under load before claiming cost or power superiority.
+
+Executed work covers published operating point, capacity audit and a conditional bound at 544.2 cold page senses/query, with all banks busy and other service free. Page demand is that of the published SSD configuration; it may change with HBF caching, layout, encoding, or query scheduling. SSD multi-drive figures use ideal scaling of a single-drive measured reference. Neither calculation validates open-loop latency. Do not apply the stopping rule to two upper bounds.
+
+Cloudsys01 reported 28 GiB available on its NVMe mount; cloudsys02 reported 20 GiB. No eligible local multi-drive dataset was established. Third host kexin-server returned No route to host. Open-loop CPU/multi-SSD, GPU/multi-SSD and a qualifying same-budget HBF deployment bound remain unmeasured. Decision: inconclusive; do not advance hardware implementation.
+
+Sources: https://arxiv.org/html/2610.02652#S5.SS4 and https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=113

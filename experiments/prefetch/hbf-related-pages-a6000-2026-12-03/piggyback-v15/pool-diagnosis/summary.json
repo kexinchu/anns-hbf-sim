@@ -1,0 +1,421 @@
+{
+  "pool": [
+    {
+      "pool_positive_distinct_per_query": 465.875,
+      "split": "train",
+      "queries": 16,
+      "waves": 110,
+      "pool_per_query": 6485.125,
+      "budget_per_query": 281.0625,
+      "pool_positive_per_query": 466.5625,
+      "budget_upper_per_query": 122.75,
+      "original_positive_per_query": 23.625,
+      "waves_with_no_positive": 47,
+      "waves_with_positive_enough_for_K": 26,
+      "pool_future_expanded_per_query": 24.8125,
+      "pool_answer_ancestors_per_query": 5.1875
+    },
+    {
+      "pool_positive_distinct_per_query": 461.75,
+      "split": "test",
+      "queries": 16,
+      "waves": 127,
+      "pool_per_query": 8357.6875,
+      "budget_per_query": 339.5,
+      "pool_positive_per_query": 462.75,
+      "budget_upper_per_query": 132.0,
+      "original_positive_per_query": 21.9375,
+      "waves_with_no_positive": 46,
+      "waves_with_positive_enough_for_K": 28,
+      "pool_future_expanded_per_query": 20.875,
+      "pool_answer_ancestors_per_query": 3.5
+    }
+  ],
+  "rules": [
+    {
+      "split": "train",
+      "rule": "original",
+      "queries": 16,
+      "budget_per_query": 281.0625,
+      "positive_pages_per_query": 23.625,
+      "joint_next64_pages_per_query": 18.8125,
+      "precision": 0.08405603735823883,
+      "future_expanded_pages_per_query": 2.4375,
+      "answer_ancestor_pages_per_query": 0.25,
+      "distinct_selected_per_query": 281.0625,
+      "distinct_positive_per_query": 23.625,
+      "distinct_joint_next64_per_query": 18.8125
+    },
+    {
+      "split": "train",
+      "rule": "edge_sum",
+      "queries": 16,
+      "budget_per_query": 281.0625,
+      "positive_pages_per_query": 28.6875,
+      "joint_next64_pages_per_query": 22.375,
+      "precision": 0.10206804536357572,
+      "future_expanded_pages_per_query": 3.4375,
+      "answer_ancestor_pages_per_query": 0.375,
+      "distinct_selected_per_query": 279.25,
+      "distinct_positive_per_query": 28.6875,
+      "distinct_joint_next64_per_query": 22.375
+    },
+    {
+      "split": "train",
+      "rule": "offline_exact_score",
+      "queries": 16,
+      "budget_per_query": 281.0625,
+      "positive_pages_per_query": 122.75,
+      "joint_next64_pages_per_query": 94.625,
+      "precision": 0.4367356015121192,
+      "future_expanded_pages_per_query": 24.75,
+      "answer_ancestor_pages_per_query": 5.1875,
+      "distinct_selected_per_query": 267.0625,
+      "distinct_positive_per_query": 122.0625,
+      "distinct_joint_next64_per_query": 94.0625
+    },
+    {
+      "split": "train",
+      "rule": "static_probe",
+      "queries": 16,
+      "budget_per_query": 281.0625,
+      "positive_pages_per_query": 28.6875,
+      "joint_next64_pages_per_query": 22.625,
+      "precision": 0.10206804536357572,
+      "future_expanded_pages_per_query": 3.4375,
+      "answer_ancestor_pages_per_query": 0.3125,
+      "distinct_selected_per_query": 278.875,
+      "distinct_positive_per_query": 28.6875,
+      "distinct_joint_next64_per_query": 22.625
+    },
+    {
+      "split": "train",
+      "rule": "known_node_probe",
+      "queries": 16,
+      "budget_per_query": 281.0625,
+      "positive_pages_per_query": 28.875,
+      "joint_next64_pages_per_query": 22.375,
+      "precision": 0.1027351567711808,
+      "future_expanded_pages_per_query": 2.125,
+      "answer_ancestor_pages_per_query": 0.3125,
+      "distinct_selected_per_query": 279.25,
+      "distinct_positive_per_query": 28.875,
+      "distinct_joint_next64_per_query": 22.375
+    },
+    {
+      "split": "test",
+      "rule": "original",
+      "queries": 16,
+      "budget_per_query": 339.5,
+      "positive_pages_per_query": 21.9375,
+      "joint_next64_pages_per_query": 17.375,
+      "precision": 0.06461708394698086,
+      "future_expanded_pages_per_query": 2.0,
+      "answer_ancestor_pages_per_query": 0.4375,
+      "distinct_selected_per_query": 339.5,
+      "distinct_positive_per_query": 21.9375,
+      "distinct_joint_next64_per_query": 17.375
+    },
+    {
+      "split": "test",
+      "rule": "edge_sum",
+      "queries": 16,
+      "budget_per_query": 339.5,
+      "positive_pages_per_query": 27.9375,
+      "joint_next64_pages_per_query": 21.75,
+      "precision": 0.0822901325478645,
+      "future_expanded_pages_per_query": 3.0,
+      "answer_ancestor_pages_per_query": 0.25,
+      "distinct_selected_per_query": 337.8125,
+      "distinct_positive_per_query": 27.9375,
+      "distinct_joint_next64_per_query": 21.75
+    },
+    {
+      "split": "test",
+      "rule": "offline_exact_score",
+      "queries": 16,
+      "budget_per_query": 339.5,
+      "positive_pages_per_query": 132.0,
+      "joint_next64_pages_per_query": 100.25,
+      "precision": 0.38880706921944036,
+      "future_expanded_pages_per_query": 20.625,
+      "answer_ancestor_pages_per_query": 3.5,
+      "distinct_selected_per_query": 318.5,
+      "distinct_positive_per_query": 131,
+      "distinct_joint_next64_per_query": 99.375
+    },
+    {
+      "split": "test",
+      "rule": "static_probe",
+      "queries": 16,
+      "budget_per_query": 339.5,
+      "positive_pages_per_query": 29.625,
+      "joint_next64_pages_per_query": 23.375,
+      "precision": 0.08726067746686303,
+      "future_expanded_pages_per_query": 3.3125,
+      "answer_ancestor_pages_per_query": 0.375,
+      "distinct_selected_per_query": 337.125,
+      "distinct_positive_per_query": 29.625,
+      "distinct_joint_next64_per_query": 23.375
+    },
+    {
+      "split": "test",
+      "rule": "known_node_probe",
+      "queries": 16,
+      "budget_per_query": 339.5,
+      "positive_pages_per_query": 28.1875,
+      "joint_next64_pages_per_query": 21.625,
+      "precision": 0.08302650957290132,
+      "future_expanded_pages_per_query": 1.875,
+      "answer_ancestor_pages_per_query": 0.25,
+      "distinct_selected_per_query": 337.3125,
+      "distinct_positive_per_query": 28.1875,
+      "distinct_joint_next64_per_query": 21.625
+    }
+  ],
+  "paired": [
+    {
+      "rule": "edge_sum",
+      "positive_queries": 13,
+      "equal_queries": 0,
+      "negative_queries": 3,
+      "joint_deltas": [
+        4,
+        1,
+        6,
+        4,
+        5,
+        2,
+        15,
+        -4,
+        9,
+        5,
+        4,
+        14,
+        -8,
+        9,
+        6,
+        -2
+      ]
+    },
+    {
+      "rule": "offline_exact_score",
+      "positive_queries": 16,
+      "equal_queries": 0,
+      "negative_queries": 0,
+      "joint_deltas": [
+        98,
+        100,
+        91,
+        83,
+        70,
+        58,
+        93,
+        62,
+        74,
+        66,
+        87,
+        106,
+        75,
+        69,
+        95,
+        99
+      ]
+    },
+    {
+      "rule": "static_probe",
+      "positive_queries": 14,
+      "equal_queries": 0,
+      "negative_queries": 2,
+      "joint_deltas": [
+        7,
+        2,
+        6,
+        4,
+        6,
+        2,
+        16,
+        -4,
+        13,
+        7,
+        3,
+        15,
+        -4,
+        14,
+        6,
+        3
+      ]
+    },
+    {
+      "rule": "known_node_probe",
+      "positive_queries": 14,
+      "equal_queries": 0,
+      "negative_queries": 2,
+      "joint_deltas": [
+        6,
+        5,
+        1,
+        3,
+        4,
+        1,
+        7,
+        -5,
+        9,
+        5,
+        2,
+        9,
+        -3,
+        14,
+        5,
+        5
+      ]
+    }
+  ],
+  "models": {
+    "static_probe": {
+      "columns": [
+        "log_edge_sum",
+        "log_edge_max",
+        "log_anchor_count",
+        "best_reciprocal_dir_rank",
+        "mean_reciprocal_dir_rank"
+      ],
+      "coef": [
+        0.2074359889017926,
+        0.10178031187017089,
+        0.1135024416254531,
+        -0.019063571959962822,
+        -0.11395657583368202
+      ],
+      "intercept": [
+        -0.04932830450487479
+      ],
+      "scale": [
+        0.3215637472742712,
+        0.24312131734388684,
+        0.20477378414031183,
+        0.18901131817760322,
+        0.17505801439569754
+      ],
+      "mean": [
+        0.9213004412845074,
+        0.8542794097038925,
+        0.762724184784344,
+        0.13121044166129936,
+        0.12279449064817691
+      ],
+      "iterations": [
+        11
+      ],
+      "heldout_AUPRC": 0.0810166482827886,
+      "heldout_AUROC": 0.5852357613440822
+    },
+    "known_node_probe": {
+      "columns": [
+        "log_edge_sum",
+        "log_edge_max",
+        "log_anchor_count",
+        "best_reciprocal_dir_rank",
+        "mean_reciprocal_dir_rank",
+        "log_parent_rank_weighted_edges",
+        "log_other_parent_support",
+        "best_known_parent_quality",
+        "log_deferred_frontier_links",
+        "best_deferred_parent_quality"
+      ],
+      "coef": [
+        -0.30452725936976066,
+        0.056944292562540855,
+        0.17930177398126465,
+        0.08687469183302274,
+        -0.21073672219734438,
+        0.5499765415851519,
+        -0.5440433022321269,
+        5.496917690203529,
+        -0.42308528033743986,
+        0.12776897000804935
+      ],
+      "intercept": [
+        -2.5735985664329375
+      ],
+      "scale": [
+        0.3215637472742712,
+        0.24312131734388684,
+        0.20477378414031183,
+        0.18901131817760322,
+        0.17505801439569754,
+        0.48751485393269356,
+        0.48740391487247525,
+        0.2810291587171985,
+        0.12901718205134996,
+        0.017494538563763394
+      ],
+      "mean": [
+        0.9213004412845074,
+        0.8542794097038925,
+        0.762724184784344,
+        0.13121044166129936,
+        0.12279449064817691,
+        4.538588257126932,
+        0.24037905127477166,
+        0.8601215608822091,
+        0.020556214097557705,
+        0.0023909053710026514
+      ],
+      "iterations": [
+        41
+      ],
+      "heldout_AUPRC": 0.12065700557701997,
+      "heldout_AUROC": 0.7364036047648979
+    }
+  },
+  "train_queries": [
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159
+  ],
+  "test_queries": [
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175
+  ],
+  "features": [
+    "log_edge_sum",
+    "log_edge_max",
+    "log_anchor_count",
+    "best_reciprocal_dir_rank",
+    "mean_reciprocal_dir_rank",
+    "log_parent_rank_weighted_edges",
+    "log_other_parent_support",
+    "best_known_parent_quality",
+    "log_deferred_frontier_links",
+    "best_deferred_parent_quality"
+  ],
+  "constant_features": []
+}

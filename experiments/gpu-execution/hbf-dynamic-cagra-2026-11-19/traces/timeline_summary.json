@@ -1,0 +1,266 @@
+{
+  "native": {
+    "outer_ms": 656.90907,
+    "queries": 2048,
+    "gpu_busy_union_fraction": 0.8936048607153498,
+    "kernels": {
+      "void cuvs::neighbors::cagra::detail::multi_cta_search::set_value_batch_kernel<unsigned int>(T1 *, unsigned long, T1, unsigned long, unsigned long)": {
+        "n": 2048,
+        "p50_us": 1.184,
+        "p99_us": 1.248,
+        "mean_us": 1.1930966796875
+      },
+      "void cuvs::neighbors::cagra::detail::multi_cta_search::search_kernel<(unsigned int)128, cuvs::neighbors::cagra::detail::dataset_descriptor_base_t<float, unsigned int, float>, unsigned int, cuvs::neighbors::filtering::none_sample_filter>(T2::INDEX_T *, T2::DISTANCE_T *, const T2*, const T2::DATA_T *, const T2::INDEX_T *, unsigned int, const T3 *, unsigned int, unsigned long, const T2::INDEX_T *, unsigned int, unsigned int, T2::INDEX_T *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int *, T4)": {
+        "n": 2048,
+        "p50_us": 274.337,
+        "p99_us": 307.56644,
+        "mean_us": 275.1789990234375
+      },
+      "void cuvs::neighbors::cagra::detail::kern_topk_cta_11<(int)8, (int)2, (int)32, (int)32, unsigned int>(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, const T5 *, unsigned int, unsigned int *, unsigned int, T5 *, unsigned int, unsigned char *, unsigned int *, bool)": {
+        "n": 2048,
+        "p50_us": 7.008,
+        "p99_us": 8.46496,
+        "mean_us": 7.0088544921875
+      },
+      "void raft::linalg::detail::map_kernel<(int)1, (bool)0, float, unsigned long, raft::compose_op<raft::plug_const_op<float, raft::mul_op>, raft::cast_op<float>>, float>(T3 *, T4, T5, const T6 *...)": {
+        "n": 2048,
+        "p50_us": 1.664,
+        "p99_us": 1.824,
+        "mean_us": 1.656162109375
+      }
+    },
+    "edges": {
+      "0_H2D_to_kernel": {
+        "n": 2048,
+        "p50_us": 11.2,
+        "p99_us": 45.36096,
+        "mean_us": 12.87668505859375
+      },
+      "1_kernel_to_kernel": {
+        "n": 2048,
+        "p50_us": 3.296,
+        "p99_us": 14.209919999999999,
+        "mean_us": 3.83329443359375
+      },
+      "2_kernel_to_kernel": {
+        "n": 2048,
+        "p50_us": 0.704,
+        "p99_us": 0.832,
+        "mean_us": 0.71922119140625
+      },
+      "3_kernel_to_kernel": {
+        "n": 2048,
+        "p50_us": 1.44,
+        "p99_us": 1.76,
+        "mean_us": 1.44889501953125
+      },
+      "4_kernel_to_D2H": {
+        "n": 2048,
+        "p50_us": 4.448,
+        "p99_us": 8.48,
+        "mean_us": 4.47367138671875
+      }
+    },
+    "submit_to_h2d": {
+      "n": 2048,
+      "p50_us": 6.251,
+      "p99_us": 14.812269999999998,
+      "mean_us": 6.77886083984375
+    },
+    "notification": {
+      "n": 2048,
+      "p50_us": 2.741,
+      "p99_us": 6.359829999999997,
+      "mean_us": 2.99951318359375
+    },
+    "gpu_span": {
+      "n": 2048,
+      "p50_us": 307.841,
+      "p99_us": 362.32803999999993,
+      "mean_us": 309.98122900390626
+    },
+    "within_request_uncovered": {
+      "n": 2048,
+      "p50_us": 21.76,
+      "p99_us": 67.19348999999998,
+      "mean_us": 23.35176708984375
+    },
+    "topk_preissued_fraction": 1.0
+  },
+  "async_graph": {
+    "outer_ms": 205.014444,
+    "queries": 2048,
+    "gpu_busy_union_fraction": 0.9877581942470356,
+    "kernels": {
+      "void cuvs::neighbors::cagra::detail::multi_cta_search::set_value_batch_kernel<unsigned int>(T1 *, unsigned long, T1, unsigned long, unsigned long)": {
+        "n": 2048,
+        "p50_us": 1.088,
+        "p99_us": 1.408,
+        "mean_us": 1.12683251953125
+      },
+      "void cuvs::neighbors::cagra::detail::multi_cta_search::search_kernel<(unsigned int)128, cuvs::neighbors::cagra::detail::dataset_descriptor_base_t<float, unsigned int, float>, unsigned int, cuvs::neighbors::filtering::none_sample_filter>(T2::INDEX_T *, T2::DISTANCE_T *, const T2*, const T2::DATA_T *, const T2::INDEX_T *, unsigned int, const T3 *, unsigned int, unsigned long, const T2::INDEX_T *, unsigned int, unsigned int, T2::INDEX_T *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int *, T4)": {
+        "n": 2048,
+        "p50_us": 263.713,
+        "p99_us": 286.28996,
+        "mean_us": 264.82521826171876
+      },
+      "void cuvs::neighbors::cagra::detail::kern_topk_cta_11<(int)8, (int)2, (int)32, (int)32, unsigned int>(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, const T5 *, unsigned int, unsigned int *, unsigned int, T5 *, unsigned int, unsigned char *, unsigned int *, bool)": {
+        "n": 2048,
+        "p50_us": 8.0,
+        "p99_us": 9.856,
+        "mean_us": 8.01705517578125
+      },
+      "void raft::linalg::detail::map_kernel<(int)1, (bool)0, float, unsigned long, raft::compose_op<raft::plug_const_op<float, raft::mul_op>, raft::cast_op<float>>, float>(T3 *, T4, T5, const T6 *...)": {
+        "n": 2048,
+        "p50_us": 1.28,
+        "p99_us": 2.256959999999999,
+        "mean_us": 1.33411328125
+      }
+    },
+    "edges": {
+      "0_H2D_to_kernel": {
+        "n": 2048,
+        "p50_us": 5.504,
+        "p99_us": 14.09696,
+        "mean_us": 6.2715361328125
+      },
+      "1_kernel_to_kernel": {
+        "n": 2048,
+        "p50_us": 0.064,
+        "p99_us": 0.096,
+        "mean_us": 0.06568896484375
+      },
+      "2_kernel_to_kernel": {
+        "n": 2048,
+        "p50_us": 0.0,
+        "p99_us": 0.0,
+        "mean_us": 3.173828125e-05
+      },
+      "3_kernel_to_kernel": {
+        "n": 2048,
+        "p50_us": 0.0,
+        "p99_us": 0.0,
+        "mean_us": 7.91015625e-05
+      },
+      "4_kernel_to_D2H": {
+        "n": 2048,
+        "p50_us": 4.448,
+        "p99_us": 11.377429999999999,
+        "mean_us": 4.84621142578125
+      }
+    },
+    "submit_to_h2d": {
+      "n": 2048,
+      "p50_us": 7.624,
+      "p99_us": 56.47957999999999,
+      "mean_us": 9.89423876953125
+    },
+    "notification": {
+      "n": 2048,
+      "p50_us": 5.1665,
+      "p99_us": 154.33145999999994,
+      "mean_us": 17.92048095703125
+    },
+    "gpu_span": {
+      "n": 2048,
+      "p50_us": 286.945,
+      "p99_us": 310.96388,
+      "mean_us": 288.09586865234377
+    },
+    "within_request_uncovered": {
+      "n": 2048,
+      "p50_us": 10.752,
+      "p99_us": 20.899839999999998,
+      "mean_us": 11.18354736328125
+    },
+    "topk_preissued_fraction": 1.0
+  },
+  "batch_graph": {
+    "outer_ms": 41.134075,
+    "queries": 64,
+    "gpu_busy_union_fraction": 0.9924639365295075,
+    "kernels": {
+      "void cuvs::neighbors::cagra::detail::multi_cta_search::set_value_batch_kernel<unsigned int>(T1 *, unsigned long, T1, unsigned long, unsigned long)": {
+        "n": 64,
+        "p50_us": 1.536,
+        "p99_us": 4.102719999999998,
+        "mean_us": 1.711
+      },
+      "void cuvs::neighbors::cagra::detail::multi_cta_search::search_kernel<(unsigned int)128, cuvs::neighbors::cagra::detail::dataset_descriptor_base_t<float, unsigned int, float>, unsigned int, cuvs::neighbors::filtering::none_sample_filter>(T2::INDEX_T *, T2::DISTANCE_T *, const T2*, const T2::DATA_T *, const T2::INDEX_T *, unsigned int, const T3 *, unsigned int, unsigned long, const T2::INDEX_T *, unsigned int, unsigned int, T2::INDEX_T *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int *, T4)": {
+        "n": 64,
+        "p50_us": 923.2995,
+        "p99_us": 1564.03832,
+        "mean_us": 1028.322703125
+      },
+      "void cuvs::neighbors::cagra::detail::kern_topk_cta_11<(int)8, (int)2, (int)32, (int)32, unsigned int>(unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, const T5 *, unsigned int, unsigned int *, unsigned int, T5 *, unsigned int, unsigned char *, unsigned int *, bool)": {
+        "n": 64,
+        "p50_us": 37.184,
+        "p99_us": 209.44227999999998,
+        "mean_us": 46.094125
+      },
+      "void raft::linalg::detail::map_kernel<(int)1, (bool)0, float, unsigned long, raft::compose_op<raft::plug_const_op<float, raft::mul_op>, raft::cast_op<float>>, float>(T3 *, T4, T5, const T6 *...)": {
+        "n": 64,
+        "p50_us": 1.472,
+        "p99_us": 8.023999999999985,
+        "mean_us": 1.757
+      }
+    },
+    "edges": {
+      "0_H2D_to_kernel": {
+        "n": 64,
+        "p50_us": 12.912,
+        "p99_us": 38.95039999999992,
+        "mean_us": 13.167515625
+      },
+      "1_kernel_to_kernel": {
+        "n": 64,
+        "p50_us": 0.064,
+        "p99_us": 0.14335999999999968,
+        "mean_us": 0.070015625
+      },
+      "2_kernel_to_kernel": {
+        "n": 64,
+        "p50_us": 44.112,
+        "p99_us": 488.82631999999995,
+        "mean_us": 138.5130625
+      },
+      "3_kernel_to_kernel": {
+        "n": 64,
+        "p50_us": 0.0,
+        "p99_us": 0.09471999999999935,
+        "mean_us": 0.004
+      },
+      "4_kernel_to_D2H": {
+        "n": 64,
+        "p50_us": 3.424,
+        "p99_us": 8.01536,
+        "mean_us": 4.0285
+      }
+    },
+    "submit_to_h2d": {
+      "n": 64,
+      "p50_us": 18.234,
+      "p99_us": 201.20693999999924,
+      "mean_us": 25.10275
+    },
+    "notification": {
+      "n": 64,
+      "p50_us": 5.4885,
+      "p99_us": 34.03463999999999,
+      "mean_us": 8.178140625
+    },
+    "gpu_span": {
+      "n": 64,
+      "p50_us": 1382.917,
+      "p99_us": 1724.46392,
+      "mean_us": 1239.406421875
+    },
+    "within_request_uncovered": {
+      "n": 64,
+      "p50_us": 61.312,
+      "p99_us": 509.63975999999997,
+      "mean_us": 155.78309375
+    },
+    "topk_preissued_fraction": 1.0
+  }
+}

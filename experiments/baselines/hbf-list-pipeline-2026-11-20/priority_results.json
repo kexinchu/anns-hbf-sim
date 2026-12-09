@@ -1,0 +1,2162 @@
+[
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 46.301027,
+    "stages_ms": {
+      "input_transfer": 0.22111999988555908,
+      "coarse_route": 0.8618879914283752,
+      "group_pack_prepare": 1.950368046760559,
+      "gemm": 32.43452835083008,
+      "local_top10": 10.097663879394531,
+      "global_merge": 0.6584320068359375,
+      "result_transfer": 0.056832000613212585
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 4756814888,
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 13366530560,
+    "device_free_bytes": 32148226048,
+    "name": "monolithic",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 0,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 46.519223,
+    "stages_ms": {
+      "input_transfer": 0.22326399385929108,
+      "coarse_route": 0.7807040214538574,
+      "group_pack_prepare": 2.292479991912842,
+      "gemm_selection_span": 42.45779037475586,
+      "global_merge": 0.638975977897644,
+      "result_transfer": 0.10713600367307663
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": false,
+    "gemm_sum_ms": 32.45277041615918,
+    "select_sum_ms": 9.986050605773926,
+    "event_overlap_ms": 0,
+    "event_intervals": [
+      {
+        "g0": 0.0054720002226531506,
+        "g1": 8.076576232910156,
+        "s0": 8.07759952545166,
+        "s1": 10.558752059936523
+      },
+      {
+        "g0": 10.559776306152344,
+        "g1": 18.56972885131836,
+        "s0": 18.571552276611328,
+        "s1": 21.025056838989258
+      },
+      {
+        "g0": 21.026079177856445,
+        "g1": 29.08291244506836,
+        "s0": 29.08393669128418,
+        "s1": 31.529247283935547
+      },
+      {
+        "g0": 31.531295776367188,
+        "g1": 39.84617614746094,
+        "s0": 39.847198486328125,
+        "s1": 42.45328140258789
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "serial",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 0,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 46.799688,
+    "stages_ms": {
+      "input_transfer": 0.21961599588394165,
+      "coarse_route": 0.8049920201301575,
+      "group_pack_prepare": 2.292992115020752,
+      "gemm_selection_span": 42.76816177368164,
+      "global_merge": 0.6455360054969788,
+      "result_transfer": 0.05129599943757057
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": true,
+    "gemm_sum_ms": 40.1295360410586,
+    "select_sum_ms": 10.395676612854004,
+    "event_overlap_ms": 7.790589332580566,
+    "event_intervals": [
+      {
+        "g0": 0.010944000445306301,
+        "g1": 8.262335777282715,
+        "s0": 8.26540756225586,
+        "s1": 10.903231620788574
+      },
+      {
+        "g0": 8.264384269714355,
+        "g1": 18.730688095092773,
+        "s0": 18.733760833740234,
+        "s1": 21.296831130981445
+      },
+      {
+        "g0": 18.732736587524414,
+        "g1": 29.11199951171875,
+        "s0": 29.11609649658203,
+        "s1": 31.705791473388672
+      },
+      {
+        "g0": 29.11404800415039,
+        "g1": 40.14662551879883,
+        "s0": 40.149696350097656,
+        "s1": 42.754783630371094
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "overlap_high",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 0,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 47.468894,
+    "stages_ms": {
+      "input_transfer": 0.21913599967956543,
+      "coarse_route": 0.8581119775772095,
+      "group_pack_prepare": 2.2916159629821777,
+      "gemm_selection_span": 43.40748977661133,
+      "global_merge": 0.6393920183181763,
+      "result_transfer": 0.03513599932193756
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": true,
+    "gemm_sum_ms": 40.77343752793968,
+    "select_sum_ms": 10.576897621154785,
+    "event_overlap_ms": 7.971840858459473,
+    "event_intervals": [
+      {
+        "g0": 0.013504000380635262,
+        "g1": 8.637439727783203,
+        "s0": 8.641535758972168,
+        "s1": 11.368448257446289
+      },
+      {
+        "g0": 8.639488220214844,
+        "g1": 19.059711456298828,
+        "s0": 19.06278419494629,
+        "s1": 21.611520767211914
+      },
+      {
+        "g0": 19.06073570251465,
+        "g1": 29.411327362060547,
+        "s0": 29.414400100708008,
+        "s1": 32.110591888427734
+      },
+      {
+        "g0": 29.412351608276367,
+        "g1": 40.791038513183594,
+        "s0": 40.793087005615234,
+        "s1": 43.39814376831055
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "overlap_high",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 1,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 47.919567,
+    "stages_ms": {
+      "input_transfer": 0.22032000124454498,
+      "coarse_route": 0.8572480082511902,
+      "group_pack_prepare": 2.297823905944824,
+      "gemm_selection_span": 43.70127868652344,
+      "global_merge": 0.6369280219078064,
+      "result_transfer": 0.16652800142765045
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": false,
+    "gemm_sum_ms": 33.61196886608377,
+    "select_sum_ms": 10.070015907287598,
+    "event_overlap_ms": 0,
+    "event_intervals": [
+      {
+        "g0": 0.005663999821990728,
+        "g1": 8.518367767333984,
+        "s0": 8.519392013549805,
+        "s1": 10.94115161895752
+      },
+      {
+        "g0": 10.94320011138916,
+        "g1": 18.809568405151367,
+        "s0": 18.810592651367188,
+        "s1": 21.236448287963867
+      },
+      {
+        "g0": 21.237472534179688,
+        "g1": 29.572832107543945,
+        "s0": 29.573856353759766,
+        "s1": 32.191200256347656
+      },
+      {
+        "g0": 32.192222595214844,
+        "g1": 41.089759826660156,
+        "s0": 41.090782165527344,
+        "s1": 43.695838928222656
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "serial",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 1,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 46.807452,
+    "stages_ms": {
+      "input_transfer": 0.5690879821777344,
+      "coarse_route": 0.9505919814109802,
+      "group_pack_prepare": 1.6848640441894531,
+      "gemm": 32.682464599609375,
+      "local_top10": 10.181632041931152,
+      "global_merge": 0.6512640118598938,
+      "result_transfer": 0.06543999910354614
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 4756814888,
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 13366530560,
+    "device_free_bytes": 32148226048,
+    "name": "monolithic",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 1,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 45.651784,
+    "stages_ms": {
+      "input_transfer": 0.22038400173187256,
+      "coarse_route": 0.8915839791297913,
+      "group_pack_prepare": 1.5525439977645874,
+      "gemm": 32.17638397216797,
+      "local_top10": 10.080256462097168,
+      "global_merge": 0.6698560118675232,
+      "result_transfer": 0.04275200143456459
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 4756814888,
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 13366530560,
+    "device_free_bytes": 32148226048,
+    "name": "monolithic",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 2,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 46.747813,
+    "stages_ms": {
+      "input_transfer": 0.22044800221920013,
+      "coarse_route": 0.7990080118179321,
+      "group_pack_prepare": 2.3610880374908447,
+      "gemm_selection_span": 42.67443084716797,
+      "global_merge": 0.6369280219078064,
+      "result_transfer": 0.038176000118255615
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": false,
+    "gemm_sum_ms": 32.658752313349396,
+    "select_sum_ms": 9.992193222045898,
+    "event_overlap_ms": 0,
+    "event_intervals": [
+      {
+        "g0": 0.005663999821990728,
+        "g1": 8.152928352355957,
+        "s0": 8.154975891113281,
+        "s1": 10.653535842895508
+      },
+      {
+        "g0": 10.655584335327148,
+        "g1": 18.68783950805664,
+        "s0": 18.68988800048828,
+        "s1": 21.14134407043457
+      },
+      {
+        "g0": 21.14236831665039,
+        "g1": 29.164384841918945,
+        "s0": 29.166431427001953,
+        "s1": 31.608671188354492
+      },
+      {
+        "g0": 31.610719680786133,
+        "g1": 40.067935943603516,
+        "s0": 40.0689582824707,
+        "s1": 42.66889572143555
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "serial",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 2,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 46.971825,
+    "stages_ms": {
+      "input_transfer": 0.21859200298786163,
+      "coarse_route": 0.8119360208511353,
+      "group_pack_prepare": 2.3055999279022217,
+      "gemm_selection_span": 42.92230224609375,
+      "global_merge": 0.641152024269104,
+      "result_transfer": 0.05446400120854378
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": true,
+    "gemm_sum_ms": 40.29132888652384,
+    "select_sum_ms": 10.388476371765137,
+    "event_overlap_ms": 7.786494255065918,
+    "event_intervals": [
+      {
+        "g0": 0.016767999157309532,
+        "g1": 8.383872032165527,
+        "s0": 8.387968063354492,
+        "s1": 11.072896003723145
+      },
+      {
+        "g0": 8.385919570922852,
+        "g1": 18.839935302734375,
+        "s0": 18.843008041381836,
+        "s1": 21.39379119873047
+      },
+      {
+        "g0": 18.840959548950195,
+        "g1": 29.209983825683594,
+        "s0": 29.214080810546875,
+        "s1": 31.764863967895508
+      },
+      {
+        "g0": 29.212032318115234,
+        "g1": 40.31321716308594,
+        "s0": 40.31526565551758,
+        "s1": 42.9172477722168
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "overlap_high",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 2,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 46.856366,
+    "stages_ms": {
+      "input_transfer": 0.2284799963235855,
+      "coarse_route": 0.823360025882721,
+      "group_pack_prepare": 2.279103994369507,
+      "gemm_selection_span": 42.83763122558594,
+      "global_merge": 0.6352959871292114,
+      "result_transfer": 0.034432001411914825
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": true,
+    "gemm_sum_ms": 40.22886552661657,
+    "select_sum_ms": 10.343423843383789,
+    "event_overlap_ms": 7.756799697875977,
+    "event_intervals": [
+      {
+        "g0": 0.009759999811649323,
+        "g1": 8.436256408691406,
+        "s0": 8.440352439880371,
+        "s1": 10.967583656311035
+      },
+      {
+        "g0": 8.43727970123291,
+        "g1": 18.65782356262207,
+        "s0": 18.66089630126953,
+        "s1": 21.200416564941406
+      },
+      {
+        "g0": 18.65884780883789,
+        "g1": 28.99407958984375,
+        "s0": 28.99817657470703,
+        "s1": 31.68822479248047
+      },
+      {
+        "g0": 28.99612808227539,
+        "g1": 40.24272155761719,
+        "s0": 40.24476623535156,
+        "s1": 42.831390380859375
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "overlap_high",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 3,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 47.622582,
+    "stages_ms": {
+      "input_transfer": 0.21935999393463135,
+      "coarse_route": 0.8687999844551086,
+      "group_pack_prepare": 2.314239978790283,
+      "gemm_selection_span": 43.517921447753906,
+      "global_merge": 0.6307839751243591,
+      "result_transfer": 0.05344000086188316
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": false,
+    "gemm_sum_ms": 33.45856158062816,
+    "select_sum_ms": 10.03929615020752,
+    "event_overlap_ms": 0,
+    "event_intervals": [
+      {
+        "g0": 0.0063680000603199005,
+        "g1": 8.441439628601074,
+        "s0": 8.442463874816895,
+        "s1": 10.86832046508789
+      },
+      {
+        "g0": 10.869343757629395,
+        "g1": 18.737760543823242,
+        "s0": 18.73980712890625,
+        "s1": 21.17180824279785
+      },
+      {
+        "g0": 21.172832489013672,
+        "g1": 29.566560745239258,
+        "s0": 29.568607330322266,
+        "s1": 32.16444778442383
+      },
+      {
+        "g0": 32.165470123291016,
+        "g1": 40.926815032958984,
+        "s0": 40.92784118652344,
+        "s1": 43.5134391784668
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "serial",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 3,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 46.288223,
+    "stages_ms": {
+      "input_transfer": 0.21904000639915466,
+      "coarse_route": 0.8694720268249512,
+      "group_pack_prepare": 1.5805439949035645,
+      "gemm": 32.700897216796875,
+      "local_top10": 10.194944381713867,
+      "global_merge": 0.6492159962654114,
+      "result_transfer": 0.05385600030422211
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 4756814888,
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 13366530560,
+    "device_free_bytes": 32148226048,
+    "name": "monolithic",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 3,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 45.337277,
+    "stages_ms": {
+      "input_transfer": 0.2316800057888031,
+      "coarse_route": 0.861407995223999,
+      "group_pack_prepare": 1.5781760215759277,
+      "gemm": 31.9749755859375,
+      "local_top10": 9.970687866210938,
+      "global_merge": 0.6676480174064636,
+      "result_transfer": 0.03488000109791756
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 4756814888,
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 13366530560,
+    "device_free_bytes": 32148226048,
+    "name": "monolithic",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 4,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 46.733413,
+    "stages_ms": {
+      "input_transfer": 0.21935999393463135,
+      "coarse_route": 0.7914559841156006,
+      "group_pack_prepare": 2.364703893661499,
+      "gemm_selection_span": 42.66409683227539,
+      "global_merge": 0.6359040141105652,
+      "result_transfer": 0.038336001336574554
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": false,
+    "gemm_sum_ms": 32.65375984739512,
+    "select_sum_ms": 9.991167068481445,
+    "event_overlap_ms": 0,
+    "event_intervals": [
+      {
+        "g0": 0.006240000016987324,
+        "g1": 8.155679702758789,
+        "s0": 8.15772819519043,
+        "s1": 10.656288146972656
+      },
+      {
+        "g0": 10.657312393188477,
+        "g1": 18.69059181213379,
+        "s0": 18.69161605834961,
+        "s1": 21.142047882080078
+      },
+      {
+        "g0": 21.1430721282959,
+        "g1": 29.165088653564453,
+        "s0": 29.166112899780273,
+        "s1": 31.60527992248535
+      },
+      {
+        "g0": 31.606304168701172,
+        "g1": 40.055328369140625,
+        "s0": 40.05635070800781,
+        "s1": 42.659358978271484
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "serial",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 4,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 47.273904,
+    "stages_ms": {
+      "input_transfer": 0.21939200162887573,
+      "coarse_route": 0.8403199911117554,
+      "group_pack_prepare": 2.289695978164673,
+      "gemm_selection_span": 43.21440124511719,
+      "global_merge": 0.6424639821052551,
+      "result_transfer": 0.05004800111055374
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": true,
+    "gemm_sum_ms": 40.58204691391438,
+    "select_sum_ms": 10.412032127380371,
+    "event_overlap_ms": 7.81107234954834,
+    "event_intervals": [
+      {
+        "g0": 0.012095999903976917,
+        "g1": 8.50607967376709,
+        "s0": 8.50915241241455,
+        "s1": 11.209440231323242
+      },
+      {
+        "g0": 8.50812816619873,
+        "g1": 19.095264434814453,
+        "s0": 19.09833526611328,
+        "s1": 21.648096084594727
+      },
+      {
+        "g0": 19.096288681030273,
+        "g1": 29.46326446533203,
+        "s0": 29.46633529663086,
+        "s1": 32.02735900878906
+      },
+      {
+        "g0": 29.46428871154785,
+        "g1": 40.59823989868164,
+        "s0": 40.60028839111328,
+        "s1": 43.20124816894531
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "overlap_high",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 4,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 47.126438,
+    "stages_ms": {
+      "input_transfer": 0.22096000611782074,
+      "coarse_route": 0.8345919847488403,
+      "group_pack_prepare": 2.359391927719116,
+      "gemm_selection_span": 43.01772689819336,
+      "global_merge": 0.6373440027236938,
+      "result_transfer": 0.038495998829603195
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": true,
+    "gemm_sum_ms": 40.39474925212562,
+    "select_sum_ms": 10.4079008102417,
+    "event_overlap_ms": 7.8151655197143555,
+    "event_intervals": [
+      {
+        "g0": 0.010528000071644783,
+        "g1": 8.462623596191406,
+        "s0": 8.465696334838867,
+        "s1": 10.990880012512207
+      },
+      {
+        "g0": 8.464672088623047,
+        "g1": 18.664735794067383,
+        "s0": 18.668832778930664,
+        "s1": 21.201183319091797
+      },
+      {
+        "g0": 18.666784286499023,
+        "g1": 29.118751525878906,
+        "s0": 29.121824264526367,
+        "s1": 31.87945556640625
+      },
+      {
+        "g0": 29.120800018310547,
+        "g1": 40.41142272949219,
+        "s0": 40.41350555419922,
+        "s1": 43.00624084472656
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "overlap_high",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 5,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 47.438323,
+    "stages_ms": {
+      "input_transfer": 0.21984000504016876,
+      "coarse_route": 0.8724799752235413,
+      "group_pack_prepare": 2.3027520179748535,
+      "gemm_selection_span": 43.35123062133789,
+      "global_merge": 0.6246399879455566,
+      "result_transfer": 0.049536000937223434
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": false,
+    "gemm_sum_ms": 33.31856144499034,
+    "select_sum_ms": 10.01062297821045,
+    "event_overlap_ms": 0,
+    "event_intervals": [
+      {
+        "g0": 0.006240000016987324,
+        "g1": 8.380096435546875,
+        "s0": 8.3821439743042,
+        "s1": 10.805952072143555
+      },
+      {
+        "g0": 10.807999610900879,
+        "g1": 18.679487228393555,
+        "s0": 18.680511474609375,
+        "s1": 21.112512588500977
+      },
+      {
+        "g0": 21.113536834716797,
+        "g1": 29.497087478637695,
+        "s0": 29.49907112121582,
+        "s1": 32.081600189208984
+      },
+      {
+        "g0": 32.08262252807617,
+        "g1": 40.77228927612305,
+        "s0": 40.77433776855469,
+        "s1": 43.346622467041016
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "serial",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 5,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 45.838421,
+    "stages_ms": {
+      "input_transfer": 0.22441600263118744,
+      "coarse_route": 0.841920018196106,
+      "group_pack_prepare": 1.5661439895629883,
+      "gemm": 32.390689849853516,
+      "local_top10": 10.110976219177246,
+      "global_merge": 0.6502400040626526,
+      "result_transfer": 0.036159999668598175
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 4756814888,
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 13366530560,
+    "device_free_bytes": 32148226048,
+    "name": "monolithic",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 5,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 45.399136,
+    "stages_ms": {
+      "input_transfer": 0.220768004655838,
+      "coarse_route": 0.8397759795188904,
+      "group_pack_prepare": 1.5486719608306885,
+      "gemm": 32.01091384887695,
+      "local_top10": 10.053631782531738,
+      "global_merge": 0.6686720252037048,
+      "result_transfer": 0.038656000047922134
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 4756814888,
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 13366530560,
+    "device_free_bytes": 32148226048,
+    "name": "monolithic",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 6,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 46.683979,
+    "stages_ms": {
+      "input_transfer": 0.22127999365329742,
+      "coarse_route": 0.7848640084266663,
+      "group_pack_prepare": 2.3125760555267334,
+      "gemm_selection_span": 42.675838470458984,
+      "global_merge": 0.6369280219078064,
+      "result_transfer": 0.03478400036692619
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": false,
+    "gemm_sum_ms": 32.663490375038236,
+    "select_sum_ms": 9.993407249450684,
+    "event_overlap_ms": 0,
+    "event_intervals": [
+      {
+        "g0": 0.005535999778658152,
+        "g1": 8.139103889465332,
+        "s0": 8.140128135681152,
+        "s1": 10.641759872436523
+      },
+      {
+        "g0": 10.642784118652344,
+        "g1": 18.671968460083008,
+        "s0": 18.672992706298828,
+        "s1": 21.125471115112305
+      },
+      {
+        "g0": 21.126495361328125,
+        "g1": 29.15465545654297,
+        "s0": 29.15670394897461,
+        "s1": 31.59587287902832
+      },
+      {
+        "g0": 31.596895217895508,
+        "g1": 40.06947326660156,
+        "s0": 40.07049560546875,
+        "s1": 42.670623779296875
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "serial",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 6,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 47.442241,
+    "stages_ms": {
+      "input_transfer": 0.2197120040655136,
+      "coarse_route": 0.8395199775695801,
+      "group_pack_prepare": 2.3167359828948975,
+      "gemm_selection_span": 43.21603012084961,
+      "global_merge": 0.6373440027236938,
+      "result_transfer": 0.16819199919700623
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": true,
+    "gemm_sum_ms": 40.58931138925254,
+    "select_sum_ms": 10.417154312133789,
+    "event_overlap_ms": 7.815168380737305,
+    "event_intervals": [
+      {
+        "g0": 0.009535999968647957,
+        "g1": 8.646976470947266,
+        "s0": 8.651071548461914,
+        "s1": 11.38924789428711
+      },
+      {
+        "g0": 8.64799976348877,
+        "g1": 19.170623779296875,
+        "s0": 19.173696517944336,
+        "s1": 21.71526336669922
+      },
+      {
+        "g0": 19.172672271728516,
+        "g1": 29.513023376464844,
+        "s0": 29.516096115112305,
+        "s1": 32.05152130126953
+      },
+      {
+        "g0": 29.514047622680664,
+        "g1": 40.602943420410156,
+        "s0": 40.6049919128418,
+        "s1": 43.20697784423828
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "overlap_high",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 6,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 47.819079,
+    "stages_ms": {
+      "input_transfer": 0.5584319829940796,
+      "coarse_route": 0.9164159893989563,
+      "group_pack_prepare": 2.4379520416259766,
+      "gemm_selection_span": 43.191776275634766,
+      "global_merge": 0.640608012676239,
+      "result_transfer": 0.05555199831724167
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": true,
+    "gemm_sum_ms": 40.56166425254196,
+    "select_sum_ms": 10.421249389648438,
+    "event_overlap_ms": 7.821311950683594,
+    "event_intervals": [
+      {
+        "g0": 0.01548799965530634,
+        "g1": 8.342656135559082,
+        "s0": 8.345727920532227,
+        "s1": 10.875007629394531
+      },
+      {
+        "g0": 8.343680381774902,
+        "g1": 18.542720794677734,
+        "s0": 18.546815872192383,
+        "s1": 21.085311889648438
+      },
+      {
+        "g0": 18.544767379760742,
+        "g1": 29.190271377563477,
+        "s0": 29.194368362426758,
+        "s1": 31.947904586791992
+      },
+      {
+        "g0": 29.192319869995117,
+        "g1": 40.582271575927734,
+        "s0": 40.58534240722656,
+        "s1": 43.185279846191406
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "overlap_high",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 7,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 47.094236,
+    "stages_ms": {
+      "input_transfer": 0.2192319929599762,
+      "coarse_route": 0.8706240057945251,
+      "group_pack_prepare": 2.3122239112854004,
+      "gemm_selection_span": 42.989952087402344,
+      "global_merge": 0.6307839751243591,
+      "result_transfer": 0.053279999643564224
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": false,
+    "gemm_sum_ms": 33.00454636802897,
+    "select_sum_ms": 9.963521003723145,
+    "event_overlap_ms": 0,
+    "event_intervals": [
+      {
+        "g0": 0.006047999951988459,
+        "g1": 8.185759544372559,
+        "s0": 8.1878080368042,
+        "s1": 10.611616134643555
+      },
+      {
+        "g0": 10.612640380859375,
+        "g1": 18.483104705810547,
+        "s0": 18.485151290893555,
+        "s1": 20.916128158569336
+      },
+      {
+        "g0": 20.917152404785156,
+        "g1": 29.33238410949707,
+        "s0": 29.33443260192871,
+        "s1": 31.889312744140625
+      },
+      {
+        "g0": 31.890335083007812,
+        "g1": 40.429473876953125,
+        "s0": 40.4315185546875,
+        "s1": 42.985374450683594
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "serial",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 7,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 45.483182,
+    "stages_ms": {
+      "input_transfer": 0.21907199919223785,
+      "coarse_route": 0.8566719889640808,
+      "group_pack_prepare": 1.5931520462036133,
+      "gemm": 32.13123321533203,
+      "local_top10": 9.975808143615723,
+      "global_merge": 0.6553599834442139,
+      "result_transfer": 0.03308799862861633
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 4756814888,
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 13366530560,
+    "device_free_bytes": 32148226048,
+    "name": "monolithic",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 7,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 45.499857,
+    "stages_ms": {
+      "input_transfer": 0.22099199891090393,
+      "coarse_route": 0.7726079821586609,
+      "group_pack_prepare": 1.5521600246429443,
+      "gemm": 32.071903228759766,
+      "local_top10": 10.159104347229004,
+      "global_merge": 0.6686720252037048,
+      "result_transfer": 0.03651199862360954
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 4756814888,
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 13366530560,
+    "device_free_bytes": 32148226048,
+    "name": "monolithic",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 8,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 47.288018,
+    "stages_ms": {
+      "input_transfer": 0.22044800221920013,
+      "coarse_route": 0.81523197889328,
+      "group_pack_prepare": 2.3059520721435547,
+      "gemm_selection_span": 43.25795364379883,
+      "global_merge": 0.6359040141105652,
+      "result_transfer": 0.034591998904943466
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": false,
+    "gemm_sum_ms": 33.196771182119846,
+    "select_sum_ms": 10.041342735290527,
+    "event_overlap_ms": 0,
+    "event_intervals": [
+      {
+        "g0": 0.0058559998869895935,
+        "g1": 8.365504264831543,
+        "s0": 8.366527557373047,
+        "s1": 10.917311668395996
+      },
+      {
+        "g0": 10.918335914611816,
+        "g1": 19.001792907714844,
+        "s0": 19.00281524658203,
+        "s1": 21.45427131652832
+      },
+      {
+        "g0": 21.45529556274414,
+        "g1": 29.500864028930664,
+        "s0": 29.501888275146484,
+        "s1": 31.940031051635742
+      },
+      {
+        "g0": 31.942079544067383,
+        "g1": 40.650177001953125,
+        "s0": 40.65119934082031,
+        "s1": 43.252159118652344
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "serial",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 8,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 46.983977,
+    "stages_ms": {
+      "input_transfer": 0.21887999773025513,
+      "coarse_route": 0.8175359964370728,
+      "group_pack_prepare": 2.2848000526428223,
+      "gemm_selection_span": 42.94281768798828,
+      "global_merge": 0.6445119976997375,
+      "result_transfer": 0.0560000017285347
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": true,
+    "gemm_sum_ms": 40.313855923712254,
+    "select_sum_ms": 10.419198989868164,
+    "event_overlap_ms": 7.818239212036133,
+    "event_intervals": [
+      {
+        "g0": 0.009824000298976898,
+        "g1": 8.395359992980957,
+        "s0": 8.398431777954102,
+        "s1": 11.009632110595703
+      },
+      {
+        "g0": 8.397407531738281,
+        "g1": 18.684511184692383,
+        "s0": 18.688608169555664,
+        "s1": 21.22812843322754
+      },
+      {
+        "g0": 18.686559677124023,
+        "g1": 29.040224075317383,
+        "s0": 29.043296813964844,
+        "s1": 31.7108154296875
+      },
+      {
+        "g0": 29.041248321533203,
+        "g1": 40.328800201416016,
+        "s0": 40.330848693847656,
+        "s1": 42.93180847167969
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "overlap_high",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 8,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 47.27783,
+    "stages_ms": {
+      "input_transfer": 0.22047999501228333,
+      "coarse_route": 0.8519039750099182,
+      "group_pack_prepare": 2.314016103744507,
+      "gemm_selection_span": 43.19929504394531,
+      "global_merge": 0.6373440027236938,
+      "result_transfer": 0.03612799942493439
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": true,
+    "gemm_sum_ms": 40.58396899048239,
+    "select_sum_ms": 10.404864311218262,
+    "event_overlap_ms": 7.818240165710449,
+    "event_intervals": [
+      {
+        "g0": 0.008895999751985073,
+        "g1": 8.340959548950195,
+        "s0": 8.344032287597656,
+        "s1": 10.875359535217285
+      },
+      {
+        "g0": 8.343008041381836,
+        "g1": 18.5696964263916,
+        "s0": 18.57276725769043,
+        "s1": 21.114336013793945
+      },
+      {
+        "g0": 18.570720672607422,
+        "g1": 29.304288864135742,
+        "s0": 29.30735969543457,
+        "s1": 32.052703857421875
+      },
+      {
+        "g0": 29.30633544921875,
+        "g1": 40.597984313964844,
+        "s0": 40.600032806396484,
+        "s1": 43.1866569519043
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "overlap_high",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 9,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 46.655949,
+    "stages_ms": {
+      "input_transfer": 0.2194560021162033,
+      "coarse_route": 0.8631359934806824,
+      "group_pack_prepare": 2.287616014480591,
+      "gemm_selection_span": 42.58812713623047,
+      "global_merge": 0.6297600269317627,
+      "result_transfer": 0.050144001841545105
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": false,
+    "gemm_sum_ms": 32.62703903531656,
+    "select_sum_ms": 9.937918663024902,
+    "event_overlap_ms": 0,
+    "event_intervals": [
+      {
+        "g0": 0.005535999778658152,
+        "g1": 8.000255584716797,
+        "s0": 8.002304077148438,
+        "s1": 10.425087928771973
+      },
+      {
+        "g0": 10.427136421203613,
+        "g1": 18.328319549560547,
+        "s0": 18.329343795776367,
+        "s1": 20.76134490966797
+      },
+      {
+        "g0": 20.763391494750977,
+        "g1": 29.068031311035156,
+        "s0": 29.069055557250977,
+        "s1": 31.5993595123291
+      },
+      {
+        "g0": 31.601408004760742,
+        "g1": 40.02790451049805,
+        "s0": 40.02995300292969,
+        "s1": 42.58278274536133
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "serial",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 9,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 45.558164,
+    "stages_ms": {
+      "input_transfer": 0.2189120054244995,
+      "coarse_route": 0.8511999845504761,
+      "group_pack_prepare": 1.5615999698638916,
+      "gemm": 32.18739318847656,
+      "local_top10": 10.028032302856445,
+      "global_merge": 0.6615999937057495,
+      "result_transfer": 0.0315839983522892
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 4756814888,
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 13366530560,
+    "device_free_bytes": 32148226048,
+    "name": "monolithic",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 9,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 45.847482,
+    "stages_ms": {
+      "input_transfer": 0.23798400163650513,
+      "coarse_route": 0.7981759905815125,
+      "group_pack_prepare": 1.5777920484542847,
+      "gemm": 32.226497650146484,
+      "local_top10": 10.279935836791992,
+      "global_merge": 0.6676480174064636,
+      "result_transfer": 0.04169600084424019
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 4756814888,
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 13366530560,
+    "device_free_bytes": 32148226048,
+    "name": "monolithic",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 10,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 47.213525,
+    "stages_ms": {
+      "input_transfer": 0.21929599344730377,
+      "coarse_route": 0.8213120102882385,
+      "group_pack_prepare": 2.3792319297790527,
+      "gemm_selection_span": 43.097633361816406,
+      "global_merge": 0.6359040141105652,
+      "result_transfer": 0.03884800150990486
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": false,
+    "gemm_sum_ms": 33.074624679517,
+    "select_sum_ms": 10.00243091583252,
+    "event_overlap_ms": 0,
+    "event_intervals": [
+      {
+        "g0": 0.005791999865323305,
+        "g1": 8.360960006713867,
+        "s0": 8.361984252929688,
+        "s1": 10.911744117736816
+      },
+      {
+        "g0": 10.912768363952637,
+        "g1": 18.87139129638672,
+        "s0": 18.87334442138672,
+        "s1": 21.304319381713867
+      },
+      {
+        "g0": 21.306367874145508,
+        "g1": 29.321216583251953,
+        "s0": 29.322240829467773,
+        "s1": 31.743999481201172
+      },
+      {
+        "g0": 31.745023727416992,
+        "g1": 40.49100875854492,
+        "s0": 40.49203109741211,
+        "s1": 43.09196853637695
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "serial",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 10,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 47.178961,
+    "stages_ms": {
+      "input_transfer": 0.21967999637126923,
+      "coarse_route": 0.8373439908027649,
+      "group_pack_prepare": 2.2995519638061523,
+      "gemm_selection_span": 43.111358642578125,
+      "global_merge": 0.6404160261154175,
+      "result_transfer": 0.050783999264240265
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": true,
+    "gemm_sum_ms": 40.48383871372789,
+    "select_sum_ms": 10.437631607055664,
+    "event_overlap_ms": 7.838720321655273,
+    "event_intervals": [
+      {
+        "g0": 0.012543999589979649,
+        "g1": 8.503552436828613,
+        "s0": 8.506624221801758,
+        "s1": 11.037952423095703
+      },
+      {
+        "g0": 8.505599975585938,
+        "g1": 18.680063247680664,
+        "s0": 18.683135986328125,
+        "s1": 21.21651268005371
+      },
+      {
+        "g0": 18.681087493896484,
+        "g1": 29.10643196105957,
+        "s0": 29.11052894592285,
+        "s1": 31.884544372558594
+      },
+      {
+        "g0": 29.10848045349121,
+        "g1": 40.501502990722656,
+        "s0": 40.50457763671875,
+        "s1": 43.10348892211914
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "overlap_high",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 10,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 46.717217,
+    "stages_ms": {
+      "input_transfer": 0.22252799570560455,
+      "coarse_route": 0.8705599904060364,
+      "group_pack_prepare": 2.2895359992980957,
+      "gemm_selection_span": 42.63596725463867,
+      "global_merge": 0.6436480283737183,
+      "result_transfer": 0.03654399886727333
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": true,
+    "gemm_sum_ms": 40.05171035323292,
+    "select_sum_ms": 10.334205627441406,
+    "event_overlap_ms": 7.7803497314453125,
+    "event_intervals": [
+      {
+        "g0": 0.009855999611318111,
+        "g1": 8.19264030456543,
+        "s0": 8.195712089538574,
+        "s1": 10.73523235321045
+      },
+      {
+        "g0": 8.194687843322754,
+        "g1": 18.400896072387695,
+        "s0": 18.403968811035156,
+        "s1": 20.959871292114258
+      },
+      {
+        "g0": 18.401920318603516,
+        "g1": 29.109888076782227,
+        "s0": 29.112960815429688,
+        "s1": 31.797887802124023
+      },
+      {
+        "g0": 29.110912322998047,
+        "g1": 40.0656623840332,
+        "s0": 40.0687370300293,
+        "s1": 42.62259292602539
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "overlap_high",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 11,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 46.151162,
+    "stages_ms": {
+      "input_transfer": 0.21904000639915466,
+      "coarse_route": 0.8537279963493347,
+      "group_pack_prepare": 2.2999041080474854,
+      "gemm_selection_span": 42.080223083496094,
+      "global_merge": 0.6318079829216003,
+      "result_transfer": 0.048895999789237976
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 2381175896,
+    "groups": 4,
+    "overlap": false,
+    "gemm_sum_ms": 32.10351919801906,
+    "select_sum_ms": 9.956510543823242,
+    "event_overlap_ms": 0,
+    "event_intervals": [
+      {
+        "g0": 0.005439999978989363,
+        "g1": 8.016287803649902,
+        "s0": 8.017312049865723,
+        "s1": 10.472960472106934
+      },
+      {
+        "g0": 10.4749116897583,
+        "g1": 18.413984298706055,
+        "s0": 18.415008544921875,
+        "s1": 20.877727508544922
+      },
+      {
+        "g0": 20.878751754760742,
+        "g1": 28.951967239379883,
+        "s0": 28.954015731811523,
+        "s1": 31.404447555541992
+      },
+      {
+        "g0": 31.405471801757812,
+        "g1": 39.48585510253906,
+        "s0": 39.486881256103516,
+        "s1": 42.07459259033203
+      }
+    ],
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 10991291392,
+    "device_free_bytes": 32148226048,
+    "name": "serial",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 11,
+    "config": "cache50",
+    "requested_groups": 4
+  },
+  {
+    "cfg": 1,
+    "shape": [
+      64,
+      128,
+      32,
+      64
+    ],
+    "fuse": false,
+    "pad": false,
+    "refresh": false,
+    "wall_ms": 45.512239,
+    "stages_ms": {
+      "input_transfer": 0.21935999393463135,
+      "coarse_route": 0.7826880216598511,
+      "group_pack_prepare": 1.5439039468765259,
+      "gemm": 32.1354866027832,
+      "local_top10": 10.115072250366211,
+      "global_merge": 0.6686720252037048,
+      "result_transfer": 0.029023999348282814
+    },
+    "useful_flops": 475681488800,
+    "logical_gemm_flops": 475681488800,
+    "tile_fma_flops": 617398272000,
+    "bucket": null,
+    "selector": -1,
+    "direct_mode": 3,
+    "chunk": 0,
+    "score_bytes": 4756814888,
+    "query_pack_bytes": 419430400,
+    "local_top10_bytes": 62914560,
+    "gpu_live_bytes": 13366530560,
+    "device_free_bytes": 32148226048,
+    "name": "monolithic",
+    "recall": 0.9937988281250001,
+    "agreement": 1.0,
+    "repeat": 11,
+    "config": "cache50",
+    "requested_groups": 4
+  }
+]

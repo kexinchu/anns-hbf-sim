@@ -1,0 +1,24 @@
+{
+  "sha256": {
+    "layouts/gorder4096_strict.npy": "2d867034b9f31cf49b72f8b7dc4a5b14defa478325c5ddfee430a4d0341e5ffd",
+    "layouts/gorder4096_strict_banks.npy": "86c2dd5b96b559896800a02909183f822b3f7e7c636e628ec6c6ec3c40637110",
+    "layouts/porder4096_strict.npy": "b5bda6d52878ead1057d7ed4dd7e2aa1b7e41c4b29473ad6e712a5e38880744b",
+    "layouts/porder4096_strict_banks.npy": "93f58f1385714449a8c1dd1850cda7d83abd2eea20ad9db1834cc93560066cca",
+    "layouts/starling4096_strict.npy": "d263be5e9a0478ada86da3b58b8ca58a63680ff3ecf02d4d40f2714d6ba71fa7",
+    "layouts/starling4096_strict_banks.npy": "755bf03662905bce9ac3a61f58e21d78b564f450c3b54838c22de75697bfaf16",
+    "layouts/frontier_io4096_strict.npy": "bc7e9b784e0dbc5e9ef76ecb49cf0b1eef145958ff18a54f0e0bb4459e3c7bc5",
+    "layouts/frontier_io4096_strict_banks.npy": "1684cd48f227b28fb99c9ed0d1269c4afa4dbb1e04590e6c26f47c394e1662f9",
+    "train4096_trace.json": "594a5d2c9ed74dd2509a01301f3de90f2dcc057863ea50ef593a7ed3078bf954",
+    "train4096_io_trace.json": "659862b23bb05f72873cedd22892aba8039ed86324ec7cc8d13bc205de94b902",
+    "validation_io_trace.json": "738711de248b4aadb56d3a56346ed37ed9e9da3955740c088f717ad0461c7b01",
+    "test_io_trace.json": "9ff956435c10c6908727a5b3a3ffd21bf08f5cbcbd18b201db773b190c6399ea"
+  },
+  "selected_existing": "gorder4096_strict_trained",
+  "selected_proposed": "frontier_io4096_strict_trained",
+  "training_inputs": {
+    "gorder4096_strict": "graph-only page packing; train4096_trace.json bank fitting",
+    "porder4096_strict": "train4096_trace.json edge profile; train4096_io_trace.json bank fitting",
+    "starling4096_strict": "graph-only page packing; train4096_io_trace.json bank fitting",
+    "frontier_io4096_strict": "train4096_io_trace.json page and bank fitting"
+  }
+}

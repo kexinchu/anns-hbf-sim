@@ -1,0 +1,53 @@
+{
+  "dataset": "SIFT1M",
+  "source_url": "https://ann-benchmarks.com/sift-128-euclidean.hdf5",
+  "n": 1000000,
+  "dim": 128,
+  "vector_bytes": 512,
+  "vectors_per_page": 8,
+  "m": 16,
+  "efConstruction": 100,
+  "efSearch": 64,
+  "split_seed": 20261114,
+  "validation": {
+    "queries": 256,
+    "recall10": 0.958984375,
+    "native_recall10": 0.958984375,
+    "native_answer_equal_fraction": 1.0,
+    "mean_visited": 1087.3203125,
+    "mean_nonempty_frontiers": 66.44921875
+  },
+  "trace_algorithm": "standard unbounded candidate heap and ef-size result heap, frontier barrier per expansion",
+  "upper_navigation": "upper navigation excluded from timing; raw bottom-layer trace includes upper nodes, requiring an explicit upper-node bypass for permanent HBM residency",
+  "train": {
+    "queries": 1024,
+    "recall10": 0.9580078125,
+    "native_recall10": 0.9580078125,
+    "native_answer_equal_fraction": 1.0,
+    "mean_visited": 1089.23046875,
+    "mean_nonempty_frontiers": 66.361328125
+  },
+  "test": {
+    "queries": 1024,
+    "recall10": 0.958203125,
+    "native_recall10": 0.958203125,
+    "native_answer_equal_fraction": 1.0,
+    "mean_visited": 1088.7685546875,
+    "mean_nonempty_frontiers": 66.224609375
+  },
+  "source_sha256": "dd6f0a6ed6b7ebb8934680f861a33ed01ff33991eaee4fd60914d854a0ca5984",
+  "current_run_seconds": 6.325567833002424,
+  "initial_index_build_seconds": 87.67255212499003,
+  "query_content_disjoint": true,
+  "ef_selection": [
+    {
+      "ef": 32,
+      "recall10": 0.8921875
+    },
+    {
+      "ef": 64,
+      "recall10": 0.958984375
+    }
+  ],
+  "upper_node_mask": "data/upper_node_mask.npy"
+}

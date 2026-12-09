@@ -1,0 +1,256 @@
+{
+  "best": {
+    "false": 3,
+    "true": 3
+  },
+  "summary": [
+    {
+      "job": "cublas",
+      "refresh": false,
+      "wall_ms": 104.72550466666667,
+      "effective_TFLOPs": 4.542174232667182,
+      "stages_ms": {
+        "input_transfer": 0.23147733509540558,
+        "coarse_route": 0.7368533213933309,
+        "gpu_group_prepare": 1.7395519812901814,
+        "gemm_local_top10": 91.76302846272786,
+        "global_merge": 10.200064023335775,
+        "result_transfer": 0.03557333474357923
+      },
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "score_bytes": 7664058368,
+      "logical_gemm_flops": null,
+      "tile_fma_flops": null,
+      "useful_flops": 475681488800
+    },
+    {
+      "job": "cublas_split",
+      "refresh": false,
+      "wall_ms": 109.94915766666666,
+      "effective_TFLOPs": 4.326376835392642,
+      "stages_ms": {
+        "input_transfer": 0.3214613248904546,
+        "coarse_route": 0.7790720065434774,
+        "gpu_group_prepare": 2.202399969100952,
+        "gemm": 45.75880559285482,
+        "local_top10": 50.92010625203451,
+        "global_merge": 9.887402534484863,
+        "result_transfer": 0.046687999119361244
+      },
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "score_bytes": 7664058368,
+      "logical_gemm_flops": null,
+      "tile_fma_flops": null,
+      "useful_flops": 475681488800
+    },
+    {
+      "job": "cut_exact",
+      "refresh": false,
+      "wall_ms": 69.272099,
+      "effective_TFLOPs": 6.866855424721575,
+      "stages_ms": {
+        "input_transfer": 0.3081173300743103,
+        "coarse_route": 0.7559786836306254,
+        "group_pack_prepare": 1.6675306558609009,
+        "gemm": 42.39735412597656,
+        "local_top10": 18.588042577107746,
+        "global_merge": 5.492394765218099,
+        "result_transfer": 0.03565866748491923
+      },
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "score_bytes": 4756814888,
+      "logical_gemm_flops": 475681488800,
+      "tile_fma_flops": 633942835200,
+      "useful_flops": 475681488800
+    },
+    {
+      "job": "cut_fused",
+      "refresh": false,
+      "wall_ms": 79.230725,
+      "effective_TFLOPs": 6.003750297627593,
+      "stages_ms": {
+        "input_transfer": 0.36662400762240094,
+        "coarse_route": 0.8230826656023661,
+        "group_pack_prepare": 1.613258679707845,
+        "gemm_fused_top10": 71.43832397460938,
+        "global_merge": 4.864341417948405,
+        "result_transfer": 0.09777066608270009
+      },
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "score_bytes": 0,
+      "logical_gemm_flops": 475681488800,
+      "tile_fma_flops": 633942835200,
+      "useful_flops": 475681488800
+    },
+    {
+      "job": "cut_padded",
+      "refresh": false,
+      "wall_ms": 86.16468066666667,
+      "effective_TFLOPs": 5.520608735732486,
+      "stages_ms": {
+        "input_transfer": 0.23995733757813772,
+        "coarse_route": 0.7551146745681763,
+        "group_pack_prepare": 1.9389546712239583,
+        "gemm": 60.34561030069987,
+        "local_top10": 17.598880132039387,
+        "global_merge": 5.184149265289307,
+        "result_transfer": 0.07644799972573917
+      },
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "score_bytes": 7664058368,
+      "logical_gemm_flops": 766405836800,
+      "tile_fma_flops": 774871449600,
+      "useful_flops": 475681488800
+    },
+    {
+      "job": "cut_same_mainloop_unfused",
+      "refresh": false,
+      "wall_ms": 69.22102366666667,
+      "effective_TFLOPs": 6.871922193619105,
+      "stages_ms": {
+        "input_transfer": 0.3788266678651174,
+        "coarse_route": 0.7670079867045084,
+        "group_pack_prepare": 1.636512001355489,
+        "gemm": 42.223915100097656,
+        "local_top10": 18.666154861450195,
+        "global_merge": 5.4743038813273115,
+        "result_transfer": 0.05531733234723409
+      },
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "score_bytes": 4756814888,
+      "logical_gemm_flops": 475681488800,
+      "tile_fma_flops": 633942835200,
+      "useful_flops": 475681488800
+    },
+    {
+      "job": "cublas",
+      "refresh": true,
+      "wall_ms": 435.2860483333333,
+      "effective_TFLOPs": 1.092802056535781,
+      "stages_ms": {
+        "input_transfer": 331.4110412597656,
+        "coarse_route": 0.683733344078064,
+        "gpu_group_prepare": 1.8010133504867554,
+        "gemm_local_top10": 91.06534576416016,
+        "global_merge": 10.233855883280436,
+        "result_transfer": 0.06790399923920631
+      },
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "score_bytes": 7664058368,
+      "logical_gemm_flops": null,
+      "tile_fma_flops": null,
+      "useful_flops": 475681488800
+    },
+    {
+      "job": "cublas_split",
+      "refresh": true,
+      "wall_ms": 440.373488,
+      "effective_TFLOPs": 1.080177398871932,
+      "stages_ms": {
+        "input_transfer": 331.02002970377606,
+        "coarse_route": 0.6877653201421102,
+        "gpu_group_prepare": 1.8672320048014324,
+        "gemm": 45.70589828491211,
+        "local_top10": 50.94570668538412,
+        "global_merge": 9.893226623535156,
+        "result_transfer": 0.22317867229382196
+      },
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "score_bytes": 7664058368,
+      "logical_gemm_flops": null,
+      "tile_fma_flops": null,
+      "useful_flops": 475681488800
+    },
+    {
+      "job": "cut_exact",
+      "refresh": true,
+      "wall_ms": 399.84699266666667,
+      "effective_TFLOPs": 1.1896587882969345,
+      "stages_ms": {
+        "input_transfer": 331.43311564127606,
+        "coarse_route": 0.6905493338902792,
+        "group_pack_prepare": 1.6656426191329956,
+        "gemm": 41.742879231770836,
+        "local_top10": 18.752853393554688,
+        "global_merge": 5.4821546872456866,
+        "result_transfer": 0.05612799897789955
+      },
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "score_bytes": 4756814888,
+      "logical_gemm_flops": 475681488800,
+      "tile_fma_flops": 633942835200,
+      "useful_flops": 475681488800
+    },
+    {
+      "job": "cut_fused",
+      "refresh": true,
+      "wall_ms": 408.80096,
+      "effective_TFLOPs": 1.1636016921290988,
+      "stages_ms": {
+        "input_transfer": 331.3494567871094,
+        "coarse_route": 0.683840016523997,
+        "group_pack_prepare": 1.6687146425247192,
+        "gemm_fused_top10": 70.08685811360677,
+        "global_merge": 4.924415906270345,
+        "result_transfer": 0.06469333296020825
+      },
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "score_bytes": 0,
+      "logical_gemm_flops": 475681488800,
+      "tile_fma_flops": 633942835200,
+      "useful_flops": 475681488800
+    },
+    {
+      "job": "cut_padded",
+      "refresh": true,
+      "wall_ms": 416.31427033333335,
+      "effective_TFLOPs": 1.1426019300734818,
+      "stages_ms": {
+        "input_transfer": 331.71396891276044,
+        "coarse_route": 0.6877013246218363,
+        "group_pack_prepare": 1.9195839961369832,
+        "gemm": 59.04746627807617,
+        "local_top10": 17.581055959065754,
+        "global_merge": 5.295104026794434,
+        "result_transfer": 0.049920001377662025
+      },
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "score_bytes": 7664058368,
+      "logical_gemm_flops": 766405836800,
+      "tile_fma_flops": 774871449600,
+      "useful_flops": 475681488800
+    },
+    {
+      "job": "cut_same_mainloop_unfused",
+      "refresh": true,
+      "wall_ms": 399.510688,
+      "effective_TFLOPs": 1.1906602328496403,
+      "stages_ms": {
+        "input_transfer": 331.48985799153644,
+        "coarse_route": 0.6912213365236918,
+        "group_pack_prepare": 1.648085316022237,
+        "gemm": 41.37609608968099,
+        "local_top10": 18.708479563395183,
+        "global_merge": 5.515605449676514,
+        "result_transfer": 0.05977599943677584
+      },
+      "recall": 0.9937988281250001,
+      "agreement": 1.0,
+      "score_bytes": 4756814888,
+      "logical_gemm_flops": 475681488800,
+      "tile_fma_flops": 633942835200,
+      "useful_flops": 475681488800
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Independent confirmation audit
+
+The frozen527 confirmation run was reviewed without rerunning any candidate or performing test-set selection. The independent read-only audit ran during and after execution; both passed. Evidence is in confirmation_freeze_audit_during.json and confirmation_freeze_audit_after.json.
+
+The candidate module and simulator hashes match candidate_final_frozen.json before and after confirmation. Both selected cost profiles match frozen hashes. The no-gate measurement's raw timing CSVs, prediction binary and CUDA source also match their recorded hashes. Preparation metadata binds the confirmation trace to the same frozen selection. The reserved query-ID and vector files retain their reservation hashes.
+
+The selected policy uses explicit no_gate=True: stable top2 current-frontier approximate scores, no queue-score threshold, no queue participation in that top2 ranking. Ordinary queue4 neighbor reads issue first. The measured native warp kernel outputs precisely frontier-only top2 IDs; its unused queue comparison flag is ignored and its cost retained. Validation parity covers all17044 waves with zero mismatches. Native isfinite/sentinel behavior is narrower than an artificial infinite-score policy test; all validation reference scores used for parity and all527 confirmation frontier/queue scores are finite, so that edge does not affect this experiment.
+
+Graph neighbor candidates use the existing current-visited/upper exclusion snapshot. No future parent or future page usefulness enters the candidate. Metadata-only all-ready detection skips the predictor and returns queue8. Otherwise the candidate scores the frontier from PQ codes; combine_cached=False prevents hidden exact-distance access. Query preparation and the complete top2 cost remain paid even if later admission rejects its pages.
+
+Both methods use16MiB incremental HBM budgets with cache directory and entry metadata charged. The PQ candidate additionally charges codes, codebooks, calibration and query scratch, reducing available raw cache. The ordinary baseline reclaims those bytes. Shared graph, upper vectors and search state are outside both incremental ledgers. The audit checks actual selected ledger accounting does not exceed16MiB.
+
+Prequeue and later predicted reads share the same outstanding window. Per-wave admission starts phase2 at issued=preissued, so completion during scoring does not refund the phase1 admission count. Existing in-flight reads are not cancelled for free. Synthetic tests verify width/dedup and this non-refund rule.
+
+The confirmation script uses frozen ordinary and candidate configurations and retains the old PQ configuration as a reference only. Its oracle reuses previously frozen full-pool parameters. This is a future-informed feasible visible-page policy, not a mathematical optimum. Its code-free full-pool cache is the appropriate full-budget opportunity reference, distinct from an oracle constrained to the predictor's smaller raw cache.
+
+Statistics pair all methods by the same query order. Bootstrap samples query indices jointly; saved time is mean(ordinary-candidate), and capture is mean(ordinary-candidate)/mean(ordinary-oracle). The capture is a ratio of means, not the mean of per-query ratios. The5000 bootstrap samples give conditional query-sampling intervals under fixed cost models; they do not include GPU timing-estimation variance, hardware-model uncertainty or deployment/controller costs. HBF end-to-end latency remains event replay driven by remotely measured GPU component costs, not physical-HBF end-to-end measurement.
+
+The run script itself records but does not enforce all source/profile hashes; the independent during/after audit supplies that check. No source or profile drift was observed. No additional confirmation candidates were run by this auditor.

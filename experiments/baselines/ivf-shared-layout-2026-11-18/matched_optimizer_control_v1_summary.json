@@ -1,0 +1,101 @@
+{
+  "complete": true,
+  "manifest_sha256": "3c93718289acae8146460a81ed862ae2b28928a3a7618bba8dd0c49a0238249f",
+  "source_sha256": "99d5e3ff9262fd48d40c6100dc4d448e9dda635f5fcd6d36a3978b81ed018a3b",
+  "outputs": {
+    "T": {
+      "arm": "T",
+      "output_sha256": "943815119e35e6f88f4ca6e4cef7ac047342b84a6eabfad4dd9e11454cd170be",
+      "original_optimizer_json_sha256": "dc925bb2769a8ad5f066d213cee7ee88a5a3db7fe6af45d56f5b27ecc733d91b",
+      "fit_trace_sha256": "4d6d15b11471afe5880a382993a0da84aa4e75aef37620c84800adae4aad5d34",
+      "completed_unix": 1795016653.2314608,
+      "elapsed_seconds": 23.633293390274048,
+      "fit_mean_pages": 497.9638671875,
+      "accepted": 265957,
+      "correct_label": "fits fixed training1024 only; historical optimizer JSON test-informed label is incorrect for this arm and retained verbatim",
+      "test_evaluation_read": false
+    },
+    "O": {
+      "arm": "O",
+      "output_sha256": "a05e11b1b6ec184422205058e26d0b0e53a3cf8913d732daa380b5d3b92b3e87",
+      "original_optimizer_json_sha256": "0da51c8b37e832f65d7090a720dd27a5903a8a5ee671a39c40f413f39f1d7649",
+      "fit_trace_sha256": "b092035de1c0423f7f7201f1cfe7aa5a4c962501f7ac93ad22c17f60fbc14738",
+      "completed_unix": 1795016676.8197522,
+      "elapsed_seconds": 23.138286352157593,
+      "fit_mean_pages": 494.158203125,
+      "accepted": 258088,
+      "correct_label": "deliberate test-informed empirical witness, not optimum",
+      "test_evaluation_read": "test cohort deliberately used by oracle fit"
+    }
+  },
+  "page_counts_sha256": "1fbd9a93142db37f3332bda854025b46d83eabc0e6b843a2400ce7b9d14f511d",
+  "statistics": {
+    "initial_train1024": {
+      "mean": 760.283203125,
+      "p95": 932.8499999999999,
+      "p99": 967.77
+    },
+    "initial_test1024": {
+      "mean": 749.1513671875,
+      "p95": 937.0,
+      "p99": 976.54
+    },
+    "T_train1024": {
+      "mean": 497.9638671875,
+      "p95": 575.8499999999999,
+      "p99": 603.0
+    },
+    "T_test1024": {
+      "mean": 773.806640625,
+      "p95": 949.0,
+      "p99": 978.0
+    },
+    "O_train1024": {
+      "mean": 783.4267578125,
+      "p95": 948.0,
+      "p99": 973.77
+    },
+    "O_test1024": {
+      "mean": 494.158203125,
+      "p95": 576.0,
+      "p99": 596.77
+    }
+  },
+  "paired_test": [
+    {
+      "meaning": "initial minus T test pages",
+      "mean": -24.6552734375,
+      "paired_normal95": [
+        -25.753282655996088,
+        -23.557264219003912
+      ],
+      "positive": 18,
+      "negative": 999,
+      "equal": 7
+    },
+    {
+      "meaning": "initial minus O test pages",
+      "mean": 254.9931640625,
+      "paired_normal95": [
+        249.51088060318142,
+        260.4754475218186
+      ],
+      "positive": 1024,
+      "negative": 0,
+      "equal": 0
+    },
+    {
+      "meaning": "T minus O test pages",
+      "mean": 279.6484375,
+      "paired_normal95": [
+        274.417905277392,
+        284.878969722608
+      ],
+      "positive": 1024,
+      "negative": 0,
+      "equal": 0
+    }
+  ],
+  "secondary_latency": "not run; requires verified existing frozen evaluator entrypoint",
+  "scope": "previously evaluated cohorts; not fresh independent qualification"
+}

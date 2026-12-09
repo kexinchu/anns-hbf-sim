@@ -1,0 +1,51 @@
+{
+  "command": [
+    "/home/kec23008/hbf-nav-residency-2026-12-03/native/driver",
+    "/dev/shm/hbf-diskann-kec23008-20261123/laion_unique_disk.index",
+    "/home/kec23008/hbf-diskann-2026-11-23/laion256_pq",
+    "/home/kec23008/ANNS-Data/LAION10M/query.10k.fbin",
+    "4608",
+    "4096",
+    "768",
+    "32",
+    "/home/kec23008/hbf-nav-residency-2026-12-03/native/final-events-unique-001/codes_page/run"
+  ],
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "1",
+    "OMP_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "8",
+    "OMP_WAIT_POLICY": "PASSIVE",
+    "BC_DEVICE_BUDGET_BYTES": "4294967296",
+    "BC_PINNED_BUDGET": "1073741824",
+    "BC_CONTEXTS": "4",
+    "BC_REPS": "1",
+    "BC_WARMUPS": "1",
+    "BC_PREFAULT_HOST": "1",
+    "BC_EXPANDED_CAP": "8192",
+    "BC_GATE_SUMMARY": "/home/kec23008/hbf-nav-residency-2026-12-03/native/final-events-unique-001/codes_page/gate.json",
+    "BC_NAV_STATS": "/home/kec23008/hbf-nav-residency-2026-12-03/native/final-events-unique-001/codes_page/nav.json",
+    "BC_DEFER_RAW": "1",
+    "BC_CACHE_IDS": "/home/kec23008/hbf-nav-residency-2026-12-03/rankings_unique001/frequency_onehop.u32",
+    "BC_CACHE_PAGES": "357334",
+    "BC_RERANK_R": "64",
+    "BC_GPU_EVENTS": "1",
+    "BC_GPU_EVENT_STATS": "/home/kec23008/hbf-nav-residency-2026-12-03/native/final-events-unique-001/codes_page/gpu_events.json"
+  },
+  "driver_sha256": "e961f1d76715c90e2beaf76eb5a84809d8833b44a60d25699961e2241109895c",
+  "target_uuid": "GPU-474505f8-4b3d-0ba7-65de-8014425baee0",
+  "preflight_all_contexts": [
+    {
+      "uuid": "GPU-513bd779-a9a3-bcfc-e831-b41f91b87b80",
+      "pid": 1258241,
+      "name": "TierAgentMem/.venv/bin/python",
+      "memory_mib": "14994"
+    }
+  ],
+  "frozen_extra_inputs": {
+    "/home/kec23008/hbf-nav-residency-2026-12-03/rankings_unique001/frequency_onehop.u32": {
+      "bytes": 38632108,
+      "sha256": "2e186e42168dd9231265118ee7130960464f9067801d88866622d12641567315"
+    }
+  },
+  "scope": "real host-memory/PCIe endpoint; no HBF hardware"
+}

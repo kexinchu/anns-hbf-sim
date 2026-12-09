@@ -1,0 +1,43 @@
+{
+  "schema": "block-pq-v1",
+  "dataset": "same SIFT1M CAGRA graph and 128 query IDs",
+  "development": 32,
+  "validation": 96,
+  "page": "6 nodes (FP32 vector + degree32 adjacency) per 4KiB, 8-page cold LRU",
+  "PQ": "16 subquantizers, 8 bits, 65536 base-only training IDs seed 240116, 20 kmeans iterations; 16MB codes; LUT rounded to int64 at scale256 for deterministic CPU/CUDA ADC",
+  "variants": [
+    "natural-k0",
+    "reordered-k0",
+    "reordered-k1",
+    "reordered-k2",
+    "reordered-k5"
+  ],
+  "beams": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "pruning": "target plus up to k nearest unexpanded co-page nodes ranked by full precision distance; discarded nodes do not enter exact output until expanded",
+  "route": "resident PQ codes, exact score only for loaded page nodes",
+  "seeds": [
+    0,
+    250000,
+    500000,
+    750000
+  ],
+  "round_limit": 8192,
+  "targets": [
+    0.95,
+    0.99
+  ],
+  "selection": "development only: minimum rounds feasible beam per variant; pruning variant selected by minimum rounds at target .99, fallback .95; no holdout reselection",
+  "matching": "both validation recalls meet target and difference <=0.005",
+  "GPU_latency": "same GPU UUID; frozen selected settings; all96 validation queries, 3 interleaved repeats seed481, warm kernels, cold software page cache, host E2E including synchronization; excludes setup and PQ training",
+  "wire_latency": "first16 heldout queries, 2 interleaved repeats; separate EventLab wall-time diagnostic, no hardware speedup",
+  "hardware_performance": false,
+  "sweep": "development32 on full grid, validate96 only frozen selected configurations",
+  "exact_baseline_latency": "previous reordered exact routing, beam128, same backend and queries, PQ codes remain allocated but unused"
+}

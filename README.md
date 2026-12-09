@@ -1,8 +1,14 @@
 # ANNS HBF Simulator
 
+[研究资产与复现索引](docs/RESEARCH_ASSETS.md)：按模拟器、布局、GPU执行、预取和基线整理冻结代码与证据；大型原件保留在本地工件区，依赖缺口与验收范围单列。
+
+当前整体设计、执行路径与证据边界见 [框架说明与汇报讲稿（2026-12-03）](docs/SIMULATOR_ARCHITECTURE_ZH.md)。下方按时间积累的模块说明包含历史阶段；请勿把所有路径的能力合并解读为已经验收的单一硬件模型。
+
 A correctness-first research scaffold for ANNS across GPU, HBM and HBF.
 **Experimental software: not an OCP-certified implementation, not a calibrated
-hardware predictor. Performance experiments remain disabled.** EventLab GPU computation
+hardware predictor. Hardware performance claims remain gated.** Explicitly labeled
+native GPU benchmarks and simulator-runtime diagnostics are available; they do not
+qualify simulated HBM/HBF performance. EventLab GPU computation
 is a synthetic resource with CPU-side payload checks. The separate A6000 functional
 path executes real CUDA distance/top-k and event-gated page lifetimes; it does not
 calibrate HBM/HBF. The optional integrated CUDA target now follows EventLab
@@ -21,11 +27,22 @@ See [Host execution optimization review](docs/FCFS_EXECUTION_REVIEW.md) for FCFS
 index equivalence, negative tests, and high-QD diagnostic coverage. This improves
 simulator execution efficiency only; external timing calibration remains gated.
 
+See [page-runtime optimization and unified clock](docs/PAGE_RUNTIME_UNIFIED_CLOCK_20261202.md)
+for the frozen SIFT1M page replay, ordered read/response directories, real CUDA
+consumption timing and the explicit GPU/HBM overlap approximation. Simulator wall
+time and modeled service time are separate domains, not interchangeable QPS.
+
+See [resident A/B comparison and C acceptance](docs/RESIDENT_AB_C_ACCEPTANCE_20261203.md)
+for same-graph SIFT1M Recall–latency curves, separate GPU/end-to-end measurements,
+Nsight evidence and the held-out resident-model rejection. C is not qualified for
+hardware performance predictions, even where its fitted device intervals agree.
+
 ## Reproduce
 
 Requires Python 3, Git, CMake >=3.20 and a C++20 compiler. No GPU required.
 
 ```sh
+python3 -m pip install -r requirements-cpu.txt
 python3 bootstrap.py
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON
 cmake --build build -j 4
@@ -128,3 +145,25 @@ Frozen paper-aligned topology, closed-loop QD/dependency sweeps, and calibration
 - [Distinct concurrent queries](calibration/haven-batch-v1/README.md): explicit per-job query file mode, shared-candidate isolation and serialized/concurrent result equivalence; no performance acceptance.
 
 - [CPU IVF-PQ to EventLab closure](calibration/haven-faiss-v1/README.md): real Faiss candidates, independent full-database distance checks and explicit low recall; synthetic correctness only, performance still gated.
+
+- [GPU 搜索控制 B2 与 C2 验收：性能改善，硬件校准仍失败](docs/RESIDENT_B2_C2_20261203.md)
+
+- [C3 初版实现与阻断记录（已由后续校准报告更新）](docs/RESIDENT_C3_PAYLOAD_20261203.md)
+
+- [C3 校准恢复：ANNS 曲线通过，独立机制验证仍失败](docs/RESIDENT_C3_CALIBRATION_20261203.md)
+
+[C4 kernel/cache 与 resident-warp 修正](docs/RESIDENT_C4_LAUNCH_20261203.md)：冻结 C3 系数，独立机制验证；HBM/HBF 性能结论仍关闭。
+
+[C5 盲测协议与资源子模型](docs/RESIDENT_C5_BLIND_PROTOCOL_20261203.md)：CPU验证通过；GPU占用，硬件机制校准仍阻断。
+
+[C5 开发与盲测结果](docs/RESIDENT_C5_VALIDATION_20261203.md)：354个盲测配置已完成；物理容量不可辨识、缓存首轮干扰及争用时间模型仍阻断校准。
+
+## 驻留 ANNS 研究版入口
+
+新实验使用统一入口 `scripts/research_anns_acceptance.py` 和 `calibration/live-v1/protocol.json`：载荷地址、共享缓存及队列已在执行过程中耦合。[实现、复现命令及失败证据](docs/ANNS_LIVE_V1_20261203.md)。同图回归通过，但独立缓存与争用计时盲测失败，HBM/HBF 性能结论仍关闭。原 [research-v1 契约](docs/RESEARCH_V1_ACCEPTANCE.md) 与 `_v1.py` 入口仅作历史回归。
+
+[Starling 式完整块扩展与布局消融](docs/BLOCK_SIFT_V2.md)：同一 SIFT1M CAGRA 图、128 查询、两种页面格式，共 5120 条工作量记录。近似匹配 Recall 下完整块扩展未减少 rounds；只重排保留搜索语义并减少页面读取。无硬件加速声明。
+
+[常驻 PQ 路由与块内剪枝](docs/BLOCK_PQ_V1.md)：保留只重排强基线，分开报告 rounds、页面读取、完整距离和 ADC 次数，以及同平台原型端到端延迟。k=1 缓解全块浪费，但尚未证明优于只重排＋PQ；HBF硬件性能结论仍关闭。
+
+[GPU 页面控制器与 220 ms 实现开销审计](docs/BLOCK_PQ_DEVICE_V1.md)：候选、visited、frontier 和 PQ 路由移至 GPU；同图同查询差分通过。只重排＋PQ / 剪枝的平均软件延迟降至 25.80 / 22.67 ms；rounds 仍未减少，HBM/HBF 硬件性能结论仍关闭。

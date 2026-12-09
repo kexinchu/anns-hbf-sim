@@ -1,0 +1,1 @@
+Completed: full10M local and R0-16 layout indices, fresh2048cal/4096test evaluation, paired bootstrap2000, real-data prefix reference audit, all64 result hashes verified locally. See REPORT.md. No additional tuning runs started.

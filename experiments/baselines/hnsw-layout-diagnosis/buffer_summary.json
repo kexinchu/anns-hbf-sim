@@ -1,0 +1,50 @@
+{
+  "scope": "SIFT1M fixed shared layouts, 1024 independent cold queries, HBM upper-node bypass, original demand-frontier barriers, no early prefetch",
+  "device": {
+    "banks": 256,
+    "channels": 16,
+    "sense_us": 2.72,
+    "page_bytes": 4096,
+    "vector_bytes": 512,
+    "output": "full",
+    "credits_per_channel": 32
+  },
+  "certified": "Infinite bank residency replay equals per-query sum of compulsory bank+channel frontier lower bounds for every tested layout. Thus bound covers any demand-only retention and within-frontier scheduler at fixed page+bank assignment and identical output bytes.",
+  "methods": {
+    "original": {
+      "slots2_us": 265.43821875000003,
+      "ideal_us": 265.1078229166667,
+      "maximum_reduction_pct": 0.12447183939420237,
+      "compulsory_waves": 65.189453125,
+      "reread_only_waves": 0.0078125
+    },
+    "gorder4096_strict": {
+      "slots2_us": 223.32868749999994,
+      "ideal_us": 220.86981249999997,
+      "maximum_reduction_pct": 1.1010117094786498,
+      "compulsory_waves": 64.314453125,
+      "reread_only_waves": 0.1171875
+    },
+    "porder4096_strict": {
+      "slots2_us": 225.79284374999997,
+      "ideal_us": 223.24193749999998,
+      "maximum_reduction_pct": 1.129755136449051,
+      "compulsory_waves": 64.3330078125,
+      "reread_only_waves": 0.1376953125
+    },
+    "frontier_io4096_strict": {
+      "slots2_us": 226.07660416666664,
+      "ideal_us": 223.48678124999998,
+      "maximum_reduction_pct": 1.1455510516945933,
+      "compulsory_waves": 64.1103515625,
+      "reread_only_waves": 0.1494140625
+    },
+    "oracle": {
+      "slots2_us": 148.7961145833333,
+      "ideal_us": 148.79611458333332,
+      "maximum_reduction_pct": -2.220446049250313e-14,
+      "compulsory_waves": 47.5830078125,
+      "reread_only_waves": 0.0
+    }
+  }
+}

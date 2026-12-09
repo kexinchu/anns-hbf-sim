@@ -1,0 +1,33 @@
+{
+  "recall": 0.9859375000000001,
+  "server_wait_seconds": 561.2657661633566,
+  "copy_seconds": 6.415548886172473,
+  "setup_seconds": 17.634712151251733,
+  "model_ps": 368560151501,
+  "cuda_envelope_ps": 277671494897,
+  "page_reads": 122288,
+  "batches": 16573,
+  "graph_sha256": "5d002351ca0a847036319cafa4c150a827f79e16c1b957528b71d9fbba906fd1",
+  "protocol": "cuda-envelope-v1-max",
+  "cuda_timing": "events and kernel captured in one CUDA graph; excludes Python enqueue gaps",
+  "gpu": "A6000 GDDR6 empirical CUDA kernel envelope; not pure compute",
+  "model_assumption": "HBM read and CUDA envelope fully overlap after HBF/HBM write barrier",
+  "excluded_from_model": [
+    "CPU graph control",
+    "PCIe staging and result return",
+    "metadata construction and transfer"
+  ],
+  "hardware_calibrated": false,
+  "all_step_traces_match": true,
+  "query_count": 64,
+  "wall_total_s": 583.6959776785225,
+  "wall_mean_s": 9.120249651226914,
+  "model_mean_ms": 5.758752367203125,
+  "server_wait_fraction": 0.9615720985359958,
+  "recall_counts": {
+    "0.9": 9,
+    "1.0": 55
+  },
+  "wall_min_s": 4.384521628729999,
+  "wall_max_s": 11.348229529336095
+}

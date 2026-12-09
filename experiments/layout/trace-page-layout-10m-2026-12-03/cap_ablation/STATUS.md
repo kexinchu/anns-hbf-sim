@@ -1,0 +1,1 @@
+Completed: primary matched-budget ablation, fresh independent evaluation, fixed highest-support rejected-swap diagnostic, paired bootstrap and80-file audit. See REPORT.md. All result artifacts archived locally; no task processes intentionally left running.

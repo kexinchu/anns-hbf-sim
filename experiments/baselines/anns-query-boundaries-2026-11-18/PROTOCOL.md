@@ -1,0 +1,19 @@
+# Two query-boundary falsification pilots
+
+Host: kexin-server; CPU only; isolated files; no source-data changes or cache dropping.
+
+Dataset: existing SIFT1M base, learn, query, and exact ground truth. Build a bounded IVF1024,PQ16x8 index if no compatible index exists. Fixed first 256 benchmark queries: 0..127 development, 128..255 held out. No claims about billion-scale, HBF, GPU, or production latency.
+
+Gate A: route/refinement feedback. Save actual coarse routing, ADC scores, IDs, exact squared-L2 distances and global GT membership for list prefixes 4,8,16,32,64 and rerank budgets 32,64,128,256,512,1024. Exact distances used to construct labels/oracles are explicitly unavailable to the online baseline. Compare static Pareto policies, per-query hindsight, and matched query-disjoint learned selectors with and without 32-candidate exact feedback at nprobe=8. Charge pilot reads and duplicate-avoidance union for feedback. Learning models and calibration must be fixed before held-out evaluation. No model becomes a quality guarantee. Report work in scanned codes and unique raw pages separately before any latency claims. A positive oracle alone is not a design result.
+
+Gate B: pruning/batching conflict. Use real query/list routing and PQ-derived survivor masks. Compare query-major sparse, vector-major shared sparse, density-based blocked execution, and optimized dense BLAS with the same exact-distance outputs for active pairs. Include compaction/gathering in sparse operator time; separate setup from kernel timings, preserve raw repetitions, validate active outputs. Explore ordinary and centroid-grouped query batches and multiple shortlist sizes. Dense arithmetic on inactive pairs is counted. All kernels use one CPU thread on the same CPU; input data already resident, so this is a CPU operator pilot, not SSD serving evidence.
+
+Interpretation: ordinary adaptive execution covering the gain stops the new-mechanism claim. New positive candidates require matched quality, all extra costs, independent confirmation, and end-to-end SSD implementation. An inconclusive or negative pilot does not rule out all datasets. Preserve manifests, source hashes, traces, raw timings and invalid runs.
+
+## Executed deltas and follow-ups
+
+- The executable action surface starts at nprobe=8 (not 4): both adaptive policies observe the same initial eight-list scan. Budgets are 32..1024. No online policy observes exact future candidate distances.
+- scikit-learn was unavailable. Use fixed multioutput ridge regression (alpha=10), 96 training queries, 32 calibration queries, 128 held-out queries; select predicted-recall threshold on calibration only. This is an information probe, not a substitute for QBAT/Quake/Recast.
+- Work-cost sensitivity uses 16/64/256/1024 scanned codes per page-cost unit. These are explicit hypothetical exchange rates, not measured latency models. After inspecting this exploratory surface, choose ratio=256 for a separate physical I/O replay because both adaptive policies met the aggregate 0.95 quality target. Thus it is not an independently preregistered winner-selection test.
+- I/O replay: all 128 test queries, three rotating-order repetitions, real O_DIRECT, zero software cache, no gap coalescing, total backend depth32/effective used-file depth16. Feedback reads the pilot pages first, then remaining final pages; retains pilot pages within query. Decision/model/ADC costs are omitted. Verify every raw vector and final output.
+- Batch pilot uses exact full-vector refinement of real PQ shortlists, not progressive bit-level refinement. Add two groups of nearest REAL query embeddings from unused SIFT queries (IDs >=256), batches8/32, shortlists128/512. These deliberately related groups are not measured application arrivals. All methods are single-threaded on core0 and include vector gathering when used. The immutable global data and candidate metadata are resident before timing.

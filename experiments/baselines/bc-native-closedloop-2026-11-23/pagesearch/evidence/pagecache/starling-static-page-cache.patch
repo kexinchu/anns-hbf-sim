@@ -1,0 +1,214 @@
+--- a/include/linux_aligned_file_reader.h
++++ b/include/linux_aligned_file_reader.h
+@@ -5,14 +5,19 @@
+ #ifndef _WINDOWS
+ 
+ #include "aligned_file_reader.h"
++#include <array>
++#include <unordered_map>
+ 
+ class LinuxAlignedFileReader : public AlignedFileReader {
+  private:
++  std::vector<std::array<char,4096>> bc_cached_pages;
++  std::unordered_map<uint64_t,size_t> bc_page_index;
+   uint64_t     file_sz;
+   FileHandle   file_desc;
+   io_context_t bad_ctx = (io_context_t) -1;
+ 
+  public:
++  static thread_local uint64_t bc_submitted, bc_completed, bc_hits, bc_miss_batches;
+   LinuxAlignedFileReader();
+   ~LinuxAlignedFileReader();
+ 
+--- a/src/linux_aligned_file_reader.cpp
++++ b/src/linux_aligned_file_reader.cpp
+@@ -1,3 +1,6 @@
++#include <fstream>
++#include <cstdlib>
++#include <sys/stat.h>
+ // Copyright (c) Microsoft Corporation. All rights reserved.
+ // Licensed under the MIT license.
+ 
+@@ -171,12 +174,43 @@
+   //  lk.unlock();
+ }
+ 
++thread_local uint64_t LinuxAlignedFileReader::bc_submitted=0;
++thread_local uint64_t LinuxAlignedFileReader::bc_completed=0;
++thread_local uint64_t LinuxAlignedFileReader::bc_hits=0;
++thread_local uint64_t LinuxAlignedFileReader::bc_miss_batches=0;
+ void LinuxAlignedFileReader::open(const std::string &fname) {
+   int flags = O_DIRECT | O_RDONLY | O_LARGEFILE;
+   this->file_desc = ::open(fname.c_str(), flags);
+   // error checks
+   assert(this->file_desc != -1);
+   std::cerr << "Opened file : " << fname << std::endl;
++  if (const char* page_file=std::getenv("BC_PAGE_CACHE_FILE")) {
++    std::ifstream input(page_file,std::ios::binary);
++    uint32_t magic=0,available=0;
++    input.read(reinterpret_cast<char*>(&magic),4);
++    input.read(reinterpret_cast<char*>(&available),4);
++    const char* count_env=std::getenv("BC_PAGE_CACHE_PAGES");
++    const uint64_t count=count_env?std::stoull(count_env):available;
++    struct stat info;
++    if (!input || magic!=0x31504342 || !count || count>available ||
++        fstat(file_desc,&info) || available>uint64_t(info.st_size)/4096)
++      throw std::runtime_error("Invalid static page-cache header/count");
++    bc_cached_pages.resize(count);bc_page_index.reserve(count);
++    void* aligned=nullptr;
++    if(posix_memalign(&aligned,4096,4096)) throw std::bad_alloc();
++    for(size_t i=0;i<count;++i) {
++      uint64_t offset=0;input.read(reinterpret_cast<char*>(&offset),8);
++      if(!input || offset<4096 || offset%4096 || offset+4096>uint64_t(info.st_size) ||
++         !bc_page_index.emplace(offset,i).second)
++        throw std::runtime_error("Invalid/duplicate static page offset");
++      if(pread(file_desc,aligned,4096,offset)!=4096)
++        throw std::runtime_error("Static page cache preload short/error read");
++      std::memcpy(bc_cached_pages[i].data(),aligned,4096);
++    }
++    free(aligned);
++    diskann::cout << "BC static page cache loaded: " << count << " pages" << std::endl;
++  }
++
+ }
+ 
+ void LinuxAlignedFileReader::close() {
+@@ -212,7 +246,21 @@
+     std::cerr << "The number of requests should not exceed " << MAX_EVENTS << std::endl;
+     exit(-1);
+   }
+-  int n_ops = read_reqs.size();
++  std::vector<AlignedRead> misses;
++  if(!bc_page_index.empty()) misses.reserve(read_reqs.size());
++  if(!bc_page_index.empty()) for(const auto& req:read_reqs) {
++    if(req.len!=4096) throw std::runtime_error("Static cache requires 4096B reads");
++    const auto hit=bc_page_index.find(req.offset);
++    if(hit==bc_page_index.end()) misses.push_back(req);
++    else {
++      std::memcpy(req.buf,bc_cached_pages[hit->second].data(),4096);
++      ++bc_hits;
++    }
++  }
++  const auto& effective=bc_page_index.empty()?read_reqs:misses;
++  const int n_ops=effective.size();
++  if(!n_ops) return 0;
++  bc_submitted+=n_ops;++bc_miss_batches;
+   for (const auto& req : read_reqs) {
+     if (req.len != 4096) throw std::runtime_error("BC checked async page path requires 4096B requests");
+   }
+@@ -220,9 +268,9 @@
+   std::vector<io_event_t>  evts(n_ops);
+   std::vector<struct iocb> cb(n_ops);
+   for (int j = 0; j < n_ops; j++) {
+-    io_prep_pread(cb.data() + j, this->file_desc, read_reqs[j].buf,
+-                  read_reqs[j].len,
+-                  read_reqs[j].offset);
++    io_prep_pread(cb.data() + j, this->file_desc, effective[j].buf,
++                  effective[j].len,
++                  effective[j].offset);
+   }
+   for (int i = 0; i < n_ops; i++) {
+     cbs[i] = cb.data() + i;
+@@ -240,6 +288,7 @@
+ }
+ 
+ void LinuxAlignedFileReader::get_events(IOContext& ctx, int n_ops) {
++  if(!n_ops) return;
+   std::vector<io_event_t> evts(n_ops);
+   auto ret = io_getevents(ctx, (int64_t) n_ops, (int64_t) n_ops,
+                           evts.data(), nullptr);
+@@ -247,6 +296,7 @@
+     std::cerr << "io_getevents() failed; returned " << ret;
+     exit(-1);
+   }
++  bc_completed+=n_ops;
+   for (const auto& event : evts) {
+     if (event.res != 4096 || event.res2 != 0) {
+       std::cerr << "BC async page short/error completion: " << event.res << ", " << event.res2 << std::endl;
+--- a/tests/search_disk_index.cpp
++++ b/tests/search_disk_index.cpp
+@@ -304,6 +304,7 @@
+ 
+     std::vector<uint64_t> query_result_ids_64(recall_at * query_num);
+     std::vector<double> bc_wrapper_us(query_num);
++    std::vector<uint64_t> bc_physical(query_num),bc_completed(query_num),bc_hits(query_num),bc_batches(query_num);
+     auto                  s = std::chrono::high_resolution_clock::now();
+ 
+     // Using branching outside the for loop instead of inside and 
+@@ -312,6 +313,10 @@
+       if(use_sq){
+   #pragma omp parallel for schedule(dynamic, 1)
+         for (_s64 i = 0; i < (int64_t) query_num; i++) {
++          const auto bc_before_sub=LinuxAlignedFileReader::bc_submitted;
++          const auto bc_before_done=LinuxAlignedFileReader::bc_completed;
++          const auto bc_before_hits=LinuxAlignedFileReader::bc_hits;
++          const auto bc_before_batches=LinuxAlignedFileReader::bc_miss_batches;
+           const auto bc_begin=std::chrono::steady_clock::now();
+           _pFlashIndex->page_search_sq(
+               query + (i * query_aligned_dim), recall_at, mem_L, L,
+@@ -319,10 +324,18 @@
+               query_result_dists[test_id].data() + (i * recall_at),
+               optimized_beamwidth, search_io_limit, use_reorder_data, use_ratio, stats + i);
+           bc_wrapper_us[i]=std::chrono::duration<double,std::micro>(std::chrono::steady_clock::now()-bc_begin).count();
++          bc_physical[i]=LinuxAlignedFileReader::bc_submitted-bc_before_sub;
++          bc_completed[i]=LinuxAlignedFileReader::bc_completed-bc_before_done;
++          bc_hits[i]=LinuxAlignedFileReader::bc_hits-bc_before_hits;
++          bc_batches[i]=LinuxAlignedFileReader::bc_miss_batches-bc_before_batches;
+         }
+       }else{
+   #pragma omp parallel for schedule(dynamic, 1)
+         for (_s64 i = 0; i < (int64_t) query_num; i++) {
++          const auto bc_before_sub=LinuxAlignedFileReader::bc_submitted;
++          const auto bc_before_done=LinuxAlignedFileReader::bc_completed;
++          const auto bc_before_hits=LinuxAlignedFileReader::bc_hits;
++          const auto bc_before_batches=LinuxAlignedFileReader::bc_miss_batches;
+           const auto bc_begin=std::chrono::steady_clock::now();
+           _pFlashIndex->page_search(
+               query + (i * query_aligned_dim), recall_at, mem_L, L,
+@@ -330,6 +343,10 @@
+               query_result_dists[test_id].data() + (i * recall_at),
+               optimized_beamwidth, search_io_limit, use_reorder_data, use_ratio, stats + i);
+           bc_wrapper_us[i]=std::chrono::duration<double,std::micro>(std::chrono::steady_clock::now()-bc_begin).count();
++          bc_physical[i]=LinuxAlignedFileReader::bc_submitted-bc_before_sub;
++          bc_completed[i]=LinuxAlignedFileReader::bc_completed-bc_before_done;
++          bc_hits[i]=LinuxAlignedFileReader::bc_hits-bc_before_hits;
++          bc_batches[i]=LinuxAlignedFileReader::bc_miss_batches-bc_before_batches;
+         }
+       }
+     } else {
+@@ -339,6 +356,10 @@
+       }
+ #pragma omp parallel for schedule(dynamic, 1)
+       for (_s64 i = 0; i < (int64_t) query_num; i++) {
++          const auto bc_before_sub=LinuxAlignedFileReader::bc_submitted;
++          const auto bc_before_done=LinuxAlignedFileReader::bc_completed;
++          const auto bc_before_hits=LinuxAlignedFileReader::bc_hits;
++          const auto bc_before_batches=LinuxAlignedFileReader::bc_miss_batches;
+           const auto bc_begin=std::chrono::steady_clock::now();
+         _pFlashIndex->cached_beam_search(
+             query + (i * query_aligned_dim), recall_at, L,
+@@ -346,6 +367,10 @@
+             query_result_dists[test_id].data() + (i * recall_at),
+             optimized_beamwidth, search_io_limit, use_reorder_data, stats + i, mem_L);
+         bc_wrapper_us[i]=std::chrono::duration<double,std::micro>(std::chrono::steady_clock::now()-bc_begin).count();
++          bc_physical[i]=LinuxAlignedFileReader::bc_submitted-bc_before_sub;
++          bc_completed[i]=LinuxAlignedFileReader::bc_completed-bc_before_done;
++          bc_hits[i]=LinuxAlignedFileReader::bc_hits-bc_before_hits;
++          bc_batches[i]=LinuxAlignedFileReader::bc_miss_batches-bc_before_batches;
+       }
+     }
+     auto                          e = std::chrono::high_resolution_clock::now();
+@@ -398,11 +423,11 @@
+       const std::string bc_base = std::string(bc_prefix) + "_L" + std::to_string(L);
+       std::ofstream bc_csv(bc_base + ".csv");
+       if (!bc_csv) throw std::runtime_error("Cannot open BC statistics output");
+-      bc_csv << "query_local_id,wrapper_us,total_us,n_4k,n_ios,nonempty_io_batches,n_cmps,n_cache_hits,native_io_us,native_cpu_us\n";
++      bc_csv << "query_local_id,physical_pages,completed_pages,page_cache_hits,physical_io_batches,wrapper_us,total_us,n_4k,n_ios,nonempty_io_batches,n_cmps,n_cache_hits,native_io_us,native_cpu_us\n";
+       bc_csv << std::setprecision(12);
+       for (size_t bc_i=0; bc_i<query_num; ++bc_i) {
+         const auto& bc_s = stats[bc_i];
+-        bc_csv << bc_i << ',' << bc_wrapper_us[bc_i] << ',' << bc_s.total_us << ',' << bc_s.n_4k << ','
++        bc_csv << bc_i << ',' << bc_physical[bc_i] << ',' << bc_completed[bc_i] << ',' << bc_hits[bc_i] << ',' << bc_batches[bc_i] << ',' << bc_wrapper_us[bc_i] << ',' << bc_s.total_us << ',' << bc_s.n_4k << ','
+                << bc_s.n_ios << ',' << bc_s.n_hops << ',' << bc_s.n_cmps << ','
+                << bc_s.n_cache_hits << ',' << bc_s.io_us << ',' << bc_s.cpu_us << '\n';
+       }

@@ -1,0 +1,69 @@
+{
+  "complete": true,
+  "all_checks_pass": true,
+  "rows": [
+    {
+      "tag": "trace8_v1_trace1_pass0",
+      "trace_queries": 8,
+      "extents": 11947,
+      "payload_identity": true,
+      "worker_nonoverlap": true,
+      "extent_queue_ms": {
+        "mean": 2.0592902957227754,
+        "p99": 4.86935229999999,
+        "max": 6.49265
+      },
+      "pread_call_ms": {
+        "mean": 0.46178120180798526,
+        "p99": 1.7902455999999936,
+        "max": 2.807064
+      },
+      "copy_ms": {
+        "mean": 0.005350428475767975,
+        "p99": 0.0524179399999999,
+        "max": 0.121615
+      }
+    },
+    {
+      "tag": "trace8_v1_trace1_pass1",
+      "trace_queries": 8,
+      "extents": 11947,
+      "payload_identity": true,
+      "worker_nonoverlap": true,
+      "extent_queue_ms": {
+        "mean": 2.1108540361597052,
+        "p99": 5.244226939999939,
+        "max": 7.154478
+      },
+      "pread_call_ms": {
+        "mean": 0.462917170000837,
+        "p99": 1.7769732199999972,
+        "max": 2.683584
+      },
+      "copy_ms": {
+        "mean": 0.005957485142713652,
+        "p99": 0.05899059999999996,
+        "max": 0.104447
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "pass_index": 0,
+      "off_qps": 23.129595465276275,
+      "on_qps": 25.635090090622786,
+      "on_over_off_qps": 1.1083241870402762,
+      "off_p99_ms": 636.6637911499997,
+      "on_p99_ms": 513.1649729699996
+    },
+    {
+      "pass_index": 1,
+      "off_qps": 25.755533763861038,
+      "on_qps": 25.989532780646424,
+      "on_over_off_qps": 1.0090853879764559,
+      "off_p99_ms": 547.0731532499997,
+      "on_p99_ms": 522.8995709999997
+    }
+  ],
+  "scope": "ABBA on/off single pair per order, same 64 query sequence. First 8 query extent and demand payloads only. Faster trace-on measurements do not prove negative overhead; short-run variability precludes a tight perturbation bound. pread API intervals include kernel and device queueing, not NAND-only service."
+}

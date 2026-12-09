@@ -1,0 +1,217 @@
+{
+  "complete": true,
+  "all_checks_pass": true,
+  "rows": [
+    {
+      "prefix": "load_shared1_v1",
+      "source_matches": true,
+      "same_normalized_schedule": true,
+      "config": {
+        "tag": "load_shared1_v1_rate35_seed20261121",
+        "bits": 8,
+        "k": 20000,
+        "active": 4,
+        "workers": 32,
+        "backend": 0,
+        "inflight": 16,
+        "cache_mb": 0,
+        "gap": 8,
+        "extent": 64,
+        "start": 2000,
+        "count": 1024,
+        "rate": 35.0,
+        "duration": 120.0,
+        "seed": 20261121,
+        "verify": 0,
+        "trace": false,
+        "trace_queries": 8,
+        "demands": false,
+        "profile": true
+      },
+      "ledger": null,
+      "open_statistics": {
+        "tag": "load_shared1_v1_rate35_seed20261121",
+        "rate": 35.0,
+        "seed": 20261121,
+        "arrival_seconds": 120.0,
+        "arrivals": 4243,
+        "completed_in_window": 2926,
+        "backlog_at_window_end": 1317,
+        "window_qps": 24.383333333333333,
+        "drained_qps": 24.52644297997503,
+        "drain_after_window_s": 52.997288857,
+        "latency_ms": {
+          "mean": 26983.66661895923,
+          "p50": 26342.941993,
+          "p95": 51129.326838199995,
+          "p99": 52938.81984752
+        },
+        "admission_mean_ms": 26821.13396658921,
+        "admission_p99_ms": 52805.45472418,
+        "io_mean_ms": 155.02536675583315,
+        "io_p99_ms": 527.13827722,
+        "all_schedule_backlog_latency_checks_pass": true
+      },
+      "read_bytes": 339658190848
+    },
+    {
+      "prefix": "load_optimized1_v1",
+      "source_matches": true,
+      "same_normalized_schedule": true,
+      "config": {
+        "tag": "load_optimized1_v1_rate35_seed20261121",
+        "bits": 8,
+        "k": 20000,
+        "active": 4,
+        "workers": 32,
+        "backend": 4,
+        "inflight": 32,
+        "cache_mb": 1024,
+        "gap": 8,
+        "extent": 64,
+        "start": 2000,
+        "count": 1024,
+        "rate": 35.0,
+        "duration": 120.0,
+        "seed": 20261121,
+        "verify": 0,
+        "trace": false,
+        "trace_queries": 8,
+        "demands": false,
+        "profile": true
+      },
+      "ledger": null,
+      "open_statistics": {
+        "tag": "load_optimized1_v1_rate35_seed20261121",
+        "rate": 35.0,
+        "seed": 20261121,
+        "arrival_seconds": 120.0,
+        "arrivals": 4243,
+        "completed_in_window": 3350,
+        "backlog_at_window_end": 893,
+        "window_qps": 27.916666666666668,
+        "drained_qps": 15.780381704708573,
+        "drain_after_window_s": 148.878263819,
+        "latency_ms": {
+          "mean": 29027.392746130095,
+          "p50": 15521.380849,
+          "p95": 143027.3172224,
+          "p99": 147742.9097204
+        },
+        "admission_mean_ms": 28774.307605454633,
+        "admission_p99_ms": 147599.46599018,
+        "io_mean_ms": 247.47430799010132,
+        "io_p99_ms": 4045.7134198,
+        "all_schedule_backlog_latency_checks_pass": true
+      },
+      "read_bytes": 337156018176
+    },
+    {
+      "prefix": "reallocate_load_v1",
+      "source_matches": true,
+      "same_normalized_schedule": true,
+      "config": {
+        "tag": "reallocate_load_v1_b4_d128_c928_a4_g8_e64_rate35_seed20261121",
+        "bits": 8,
+        "k": 20000,
+        "active": 4,
+        "workers": 128,
+        "backend": 4,
+        "inflight": 128,
+        "cache_mb": 928,
+        "gap": 8,
+        "extent": 64,
+        "start": 2000,
+        "count": 1024,
+        "rate": 35.0,
+        "duration": 120.0,
+        "seed": 20261121,
+        "verify": 0,
+        "trace": false,
+        "trace_queries": 8,
+        "demands": false,
+        "profile": true
+      },
+      "ledger": {
+        "native_cache_budget_bytes": 973078528,
+        "read_buffer_bytes": 134217728,
+        "native_cache_plus_read_buffer_cap_bytes": 1107296256,
+        "actual_native_ring_threads": 2,
+        "native_api_workers_argument": 128,
+        "native_api_workers_meaning": "Constructor slot cap; not actual CPU threads for backend4.",
+        "total_read_slots": 128,
+        "per_disk_read_slots": 64,
+        "max_queued_jobs_per_disk": 256,
+        "preallocated_host_slots": 8,
+        "active_queries": 4,
+        "python_io_caller_pool_max_workers": 8,
+        "outside_reallocated_budget": [
+          "Identical resident GPU index and GPU scratch.",
+          "Identical eight preallocated host staging/output/event slots.",
+          "Ring mappings: measured separately; may grow with depth.",
+          "Kernel registered-resource metadata/io-wq: unknown, not zero.",
+          "Context/queue/caller metadata and allocator overhead: not an exact total-memory equality claim."
+        ],
+        "scope": "Equal configured cache+read-buffer sub-budget; fixed actual native thread count. Not equal total kernel/host memory.",
+        "observed_native_ring_threads": 2,
+        "host_slot_bytes": 1410834432,
+        "ring_mapping_page_bytes": 16384,
+        "kernel_extra_bytes": null
+      },
+      "open_statistics": {
+        "tag": "reallocate_load_v1_b4_d128_c928_a4_g8_e64_rate35_seed20261121",
+        "rate": 35.0,
+        "seed": 20261121,
+        "arrival_seconds": 120.0,
+        "arrivals": 4243,
+        "completed_in_window": 3396,
+        "backlog_at_window_end": 847,
+        "window_qps": 28.3,
+        "drained_qps": 28.467878664194167,
+        "drain_after_window_s": 29.045222873,
+        "latency_ms": {
+          "mean": 14925.374427736979,
+          "p50": 14259.944772,
+          "p95": 28443.3043711,
+          "p99": 29145.87052208
+        },
+        "admission_mean_ms": 14785.239559436719,
+        "admission_p99_ms": 29007.07902454,
+        "io_mean_ms": 134.70504210676407,
+        "io_p99_ms": 657.5458688,
+        "all_schedule_backlog_latency_checks_pass": true
+      },
+      "read_bytes": 337321209856
+    }
+  ],
+  "selected_host_gpu_payload_matches_confirm": true,
+  "selected_device_threshold_flags": [
+    {
+      "start_offset_s": -9.659230914,
+      "end_offset_s": -8.658990524,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 19.995193355469276,
+          "read_await_ms": 8.0,
+          "read_ios": 1,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.007998077342187711,
+          "util_pct": 0.19995193355469276,
+          "inflight": 0
+        }
+      }
+    }
+  ],
+  "scope": "Exact arrival/qid schedule and native-harness hashes agree; independent full-drain and per-query checks passed. Different device states, chronology and cache/depth remain. The slow B1 denominator is preserved, not a causal depth speedup. Equal configured 1056MiB cache+read buffers applies only optimized32 versus selected128; not equal all host/kernel memory."
+}

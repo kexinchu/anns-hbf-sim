@@ -1,0 +1,123 @@
+{
+  "complete": true,
+  "identity": {
+    "driver_sha256": "9339754664fcb425e91dfc5868830b8cf50d6fe9f025b82aec930593fb2d9ed0",
+    "index": {
+      "path": "/dev/shm/hbf-diskann-kec23008-20261123/laion_unique_disk.index",
+      "bytes": 40978354176,
+      "mtime_ns": 1795473030302298563
+    },
+    "query": {
+      "path": "/home/kec23008/ANNS-Data/LAION10M/query.10k.fbin",
+      "bytes": 20480008,
+      "mtime_ns": 1773172815197229026
+    },
+    "pq_prefix": "/home/kec23008/hbf-diskann-2026-11-23/laion256_pq",
+    "pq_files": [
+      {
+        "path": "/home/kec23008/hbf-diskann-2026-11-23/laion256_pq_compressed.bin",
+        "bytes": 2561146888,
+        "mtime_ns": 1795473059303566775
+      },
+      {
+        "path": "/home/kec23008/hbf-diskann-2026-11-23/laion256_pq_pivots.bin",
+        "bytes": 531484,
+        "mtime_ns": 1795472875887551173
+      }
+    ]
+  },
+  "source_sha256": "9622172954be6f55aaa3e649901a787125c208dbcd60e56c724a6883a581e8fd",
+  "runner_sha256": "0ee63db601bd42dc623cdc32e20832691daf2a015a6dd595deb390d27367b1f0",
+  "semantic_report": "/home/kec23008/hbf-nav-residency-2026-12-03/native/semantic-frontier-001/semantic_audit.json",
+  "semantic_report_sha256": "ca7f473b32e1ed79b3c68b5156cd8b58a534b4ccd6edb12b3d926e479f46a09d",
+  "train_rows": [
+    0,
+    4096
+  ],
+  "validation_rows": [
+    4096,
+    4608
+  ],
+  "test_rows": [
+    4608,
+    8704
+  ],
+  "training_entry_node": 2175604,
+  "paths_include_initial_entry": true,
+  "source_step0_provenance": [
+    {
+      "rows": [
+        0,
+        4096
+      ],
+      "source": "train_deferred_4g/expanded.bin",
+      "action": "verified existing directly supplied starter; no synthetic prepend"
+    }
+  ],
+  "query_identity_rule": "driver offset0; trace-local query IDs equal source rows0:4096",
+  "navigation": {
+    "L": 768,
+    "batch": 32,
+    "contexts": 4,
+    "terminal_R": 128,
+    "cache": "none",
+    "pivot": "none",
+    "budget_bytes": 4294967296
+  },
+  "original_training_metadata": {
+    "train512": {
+      "row": {
+        "batch": "512",
+        "L": "768",
+        "contexts": "1",
+        "rep": "0",
+        "query_offset": "0",
+        "queries": "512",
+        "wall_ms": "3355.18",
+        "internal_ms": "2981.67",
+        "device_bytes_after": "3158114304",
+        "context_bytes": "410845184"
+      },
+      "sha256": "cbd9f0b798a223bfe3a42f71c5b971e63cd2fbcc47f8803fc574639e67512434"
+    },
+    "coupled_path4096": {
+      "row": {
+        "batch": "4096",
+        "L": "768",
+        "contexts": "1",
+        "rep": "0",
+        "query_offset": "512",
+        "queries": "4096",
+        "wall_ms": "7189.87",
+        "internal_ms": "6466.57",
+        "device_bytes_after": "8809938944",
+        "context_bytes": "410845184"
+      },
+      "sha256": "d1fd47dccdf5a88c8a965f251d8917084e8a573cc3597289939decab5b69239e"
+    }
+  },
+  "old_paths_comparison": {
+    "old_sha256": "4c400f0de034cc21657bf1cf673398a16ac9eceb1fa1af9228990c367c3f6e28",
+    "queries_compared": 4096,
+    "changed_queries": 0,
+    "changed_source_rows": [],
+    "all_paths_identical": true
+  },
+  "full_adjacency_equivalence": null,
+  "train_paths_sha256": "b9bdd189f448fa1459e5e70bdf0ade24b5f5e0b7e1473955f73a3c0520dc9754",
+  "expanded_sha256": "ddf45e2ab7e0a8c183f6dad312d94663b8443ca41a0c3318574080900d7c3c37",
+  "total_visits": 3179582,
+  "scope": "Training-data regeneration only; instrumentation timing is not endpoint performance; retrain all rankings/conditioned sets from this export",
+  "artifact_status": "corrected_fresh_native_single_source",
+  "source_training_manifest": "native/training-frontier-002/training_manifest.json",
+  "source_training_manifest_sha256": "2cd4462dabc3bfdc67519040d5a9180bc09283ce9bbb958b60f23ff006ba813f",
+  "preparation_script_sha256": "746ca37dee2a1dccc9a854579478fea2bf5a1ebaa9150d15d40ab1aef775fad4",
+  "files": {
+    "frequency_tie_onehop.u32": "d977f5588fc9febe46beeb09b46c71ae3dd4943d3be613854ad2eccba5d1a905",
+    "frequency.u32": "f4e0659c58e0213e0d772d7536ed5e3ac46479858a77a35a7eb54ea7dfbebdca",
+    "frequency_onehop.u32": "2e186e42168dd9231265118ee7130960464f9067801d88866622d12641567315"
+  },
+  "ranking_rule": "visit frequency including resident entry; onehop score=freq+0.1 neighbor-distributed freq; strong-hot frequency primary, onehop rank then ID ties",
+  "numerical_execution": "remote CPU only; no calibration or test reads",
+  "unique_visited": 2431225
+}

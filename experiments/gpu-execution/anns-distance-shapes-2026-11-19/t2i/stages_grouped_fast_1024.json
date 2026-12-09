@@ -1,0 +1,188 @@
+{
+  "rows": [
+    {
+      "wall_ms": 29.739827,
+      "stages_gpu_event_envelope_ms": {
+        "input_transfer": 0.1350719928741455,
+        "coarse_route": 0.24473600089550018,
+        "gpu_group_prepare": 1.3685120344161987,
+        "scan_local_top10": 27.831296920776367,
+        "global_merge": 0.13312000036239624,
+        "result_transfer": 0.014720000326633453
+      },
+      "host_stage_end_ms": {
+        "start": 0.009321,
+        "input_transfer": 0.143674,
+        "coarse_route": 0.330869,
+        "gpu_group_prepare": 1.719031,
+        "scan_local_top10": 1.839091,
+        "global_merge": 1.857262,
+        "result_transfer": 29.735879
+      },
+      "host_outside_event_envelope_ms": 0.012370050348756934,
+      "score_bytes": 299470100,
+      "live_pool_bytes": 8420193792,
+      "device_allocated_bytes": 9107734528,
+      "metadata": {
+        "host_metadata_wall_ns": 269264,
+        "device_metadata_wall_ns": 69910,
+        "problem_count": 3977,
+        "shape_group_count": 3977,
+        "host_shape_array_bytes": 174988,
+        "host_pointer_bytes": 95448,
+        "device_pointer_bytes": 95448,
+        "scope": "Vectorized metadata. Each active list is one group,size1. Bounds verified; independent CuPy-owned X/qg/scores allocations prevent alias. No perproblem CuPy views or quadratic validation."
+      },
+      "useful_pairs": 74867525,
+      "unique_candidate_rows": 9667493,
+      "weighted_real_reuse": 7.744254379082561,
+      "union_dense_pairs": 1237439104,
+      "union_dense_extra_pairs": 1162571579,
+      "executed_tile_pairs": 74867525,
+      "pair_padding": 1.0,
+      "K_useful": 200,
+      "K_executed": 200,
+      "executed_flops": 29947010000,
+      "useful_flops": 29947010000,
+      "active_lists": 3977,
+      "route_sha256": "b3d464c8f4fd30185ef500a843e2b86dd6b7f8089b503b760d5b7a196ca7e7e9",
+      "graph_gpu_span_ms": null,
+      "isolated_stage_graphs": {
+        "matrix_only": {
+          "graph_gpu_span_ms": [
+            25.583616256713867,
+            25.67897605895996,
+            25.637887954711914
+          ],
+          "event_nodes": 2,
+          "scope": "External event nodes inside graph; device scheduling included. Isolated stage/cache state, non-additive. Not profiler kernel activity sum."
+        },
+        "selector_only": {
+          "graph_gpu_span_ms": [
+            2.515968084335327,
+            2.515968084335327,
+            2.507711887359619
+          ],
+          "event_nodes": 2,
+          "scope": "External event nodes inside graph; device scheduling included. Isolated stage/cache state, non-additive. Not profiler kernel activity sum."
+        },
+        "global_merge_only": {
+          "graph_gpu_span_ms": [
+            0.12774400413036346,
+            0.130048006772995,
+            0.12595200538635254
+          ],
+          "event_nodes": 2,
+          "scope": "External event nodes inside graph; device scheduling included. Isolated stage/cache state, non-additive. Not profiler kernel activity sum."
+        },
+        "full_core_graph": {
+          "graph_gpu_span_ms": [
+            28.15590476989746,
+            28.043264389038086,
+            27.95315170288086
+          ],
+          "event_nodes": 2,
+          "scope": "External event nodes inside graph; device scheduling included. Isolated stage/cache state, non-additive. Not profiler kernel activity sum."
+        }
+      },
+      "stage_result_agreement": true,
+      "batch": 128,
+      "method": "grouped_fast_1024",
+      "lo": 0,
+      "crossmethod_set_agreement": 1.0
+    },
+    {
+      "wall_ms": 51.529774,
+      "stages_gpu_event_envelope_ms": {
+        "input_transfer": 0.26131200790405273,
+        "coarse_route": 0.5586879849433899,
+        "gpu_group_prepare": 1.3644160032272339,
+        "scan_local_top10": 48.447486877441406,
+        "global_merge": 0.8366079926490784,
+        "result_transfer": 0.043327998369932175
+      },
+      "host_stage_end_ms": {
+        "start": 0.014522,
+        "input_transfer": 0.255832,
+        "coarse_route": 0.454756,
+        "gpu_group_prepare": 1.810803,
+        "scan_local_top10": 1.912699,
+        "global_merge": 1.932582,
+        "result_transfer": 51.525471
+      },
+      "host_outside_event_envelope_ms": 0.01793513546490999,
+      "score_bytes": 2373819076,
+      "live_pool_bytes": 10773921792,
+      "device_allocated_bytes": 11481710592,
+      "metadata": {
+        "host_metadata_wall_ns": 206036,
+        "device_metadata_wall_ns": 76597,
+        "problem_count": 4096,
+        "shape_group_count": 4096,
+        "host_shape_array_bytes": 180224,
+        "host_pointer_bytes": 98304,
+        "device_pointer_bytes": 98304,
+        "scope": "Vectorized metadata. Each active list is one group,size1. Bounds verified; independent CuPy-owned X/qg/scores allocations prevent alias. No perproblem CuPy views or quadratic validation."
+      },
+      "useful_pairs": 593454769,
+      "unique_candidate_rows": 10000000,
+      "weighted_real_reuse": 59.3454769,
+      "union_dense_pairs": 10240000000,
+      "union_dense_extra_pairs": 9646545231,
+      "executed_tile_pairs": 593454769,
+      "pair_padding": 1.0,
+      "K_useful": 200,
+      "K_executed": 200,
+      "executed_flops": 237381907600,
+      "useful_flops": 237381907600,
+      "active_lists": 4096,
+      "route_sha256": "0ff52a73ea5362d7d4224c4d8a14fd12c68433415b57309820c0b417388510c1",
+      "graph_gpu_span_ms": null,
+      "isolated_stage_graphs": {
+        "matrix_only": {
+          "graph_gpu_span_ms": [
+            31.625215530395508,
+            31.435775756835938,
+            32.21503829956055
+          ],
+          "event_nodes": 2,
+          "scope": "External event nodes inside graph; device scheduling included. Isolated stage/cache state, non-additive. Not profiler kernel activity sum."
+        },
+        "selector_only": {
+          "graph_gpu_span_ms": [
+            18.585599899291992,
+            18.20467185974121,
+            17.991680145263672
+          ],
+          "event_nodes": 2,
+          "scope": "External event nodes inside graph; device scheduling included. Isolated stage/cache state, non-additive. Not profiler kernel activity sum."
+        },
+        "global_merge_only": {
+          "graph_gpu_span_ms": [
+            0.7802879810333252,
+            0.779263973236084,
+            0.7792320251464844
+          ],
+          "event_nodes": 2,
+          "scope": "External event nodes inside graph; device scheduling included. Isolated stage/cache state, non-additive. Not profiler kernel activity sum."
+        },
+        "full_core_graph": {
+          "graph_gpu_span_ms": [
+            51.399681091308594,
+            51.145729064941406,
+            51.06892776489258
+          ],
+          "event_nodes": 2,
+          "scope": "External event nodes inside graph; device scheduling included. Isolated stage/cache state, non-additive. Not profiler kernel activity sum."
+        }
+      },
+      "stage_result_agreement": true,
+      "batch": 1024,
+      "method": "grouped_fast_1024",
+      "lo": 0,
+      "crossmethod_set_agreement": 1.0
+    }
+  ],
+  "scope": "Real heldout first batch only. GPU1 exclusive. Isolated graph diagnostics have different cache states and are non-additive; neither DRAM counter evidence nor kernel activity sums.",
+  "source_sha256": "cb9a1fcbefe0889aca1bb92a0ac2062e7f21c5fa4f5b16bcdef6568445a3e73b"
+}

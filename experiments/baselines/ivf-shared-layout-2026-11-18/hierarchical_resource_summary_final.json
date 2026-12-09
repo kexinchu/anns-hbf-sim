@@ -1,0 +1,95 @@
+{
+  "pid": 827204,
+  "scope": "Observed current successful-attempt process resource checkpoints; file milestone sampled every0.2s may include up to0.2s of following stage; last sample before exit is lower bound",
+  "prior_aborted_preparation_attempts": [
+    {
+      "pid": 824036,
+      "observed_elapsed_s_at_least": 103,
+      "observed_read_bytes_at_least": 11858325504,
+      "reason": "sparse reads before MADV_RANDOM"
+    },
+    {
+      "pid": 824931,
+      "observed_elapsed_s_at_least": 114,
+      "observed_read_bytes_at_least": 7622205440,
+      "reason": "uint32 stored IDs searched with int64 keys induced avoidable conversions"
+    },
+    {
+      "pid": 826410,
+      "observed_elapsed_s_at_least": 53,
+      "observed_read_bytes_at_least": 443109376,
+      "reason": "serial sparse lookup replaced by8I/Oworkers; identical training IDs"
+    }
+  ],
+  "checkpoints": [
+    {
+      "file": "train_parents.npz",
+      "elapsed_s": 181.72827675298322,
+      "cpu_user_s": 125.03,
+      "cpu_system_s": 27.82,
+      "io": {
+        "rchar": 55102713,
+        "wchar": 31580864,
+        "syscr": 871,
+        "syscw": 76,
+        "read_bytes": 6697058304,
+        "write_bytes": 31678464,
+        "cancelled_write_bytes": 4096
+      }
+    },
+    {
+      "file": "training_manifest.json",
+      "elapsed_s": 181.72827675298322,
+      "cpu_user_s": 125.03,
+      "cpu_system_s": 27.82,
+      "io": {
+        "rchar": 55102713,
+        "wchar": 31580864,
+        "syscr": 871,
+        "syscw": 76,
+        "read_bytes": 6697058304,
+        "write_bytes": 31678464,
+        "cancelled_write_bytes": 4096
+      }
+    }
+  ],
+  "latest": {
+    "elapsed_s": 737.7155801209738,
+    "cpu_user_s": 888.03,
+    "cpu_system_s": 178.77,
+    "io": {
+      "rchar": 55102713,
+      "wchar": 40143788,
+      "syscr": 871,
+      "syscw": 292,
+      "read_bytes": 40940204032,
+      "write_bytes": 40615936,
+      "cancelled_write_bytes": 4096
+    }
+  },
+  "process_exited_observed": true,
+  "monitor_shutdown_note": "Monitor got PermissionError during process teardown; latest saved process I/O is a lower bound, not exactfinal.",
+  "checkpoint_correction": {
+    "scope": "Corrects resource_audit checkpoint interpretation: monitor started after training files existed; checkpoint I/O is preparation upper bound including early validation. Stage walltimes inferred from immutable artifact mtimes relative to process start, not exact instrumentation.",
+    "process_start_unix": 1794985130.6855989,
+    "stages": [
+      {
+        "file": "train_parents.npz",
+        "file_mtime_unix": 1794985233.284436,
+        "elapsed_s_from_process_start": 102.59883713722229
+      },
+      {
+        "file": "children.npy",
+        "file_mtime_unix": 1794985233.7484376,
+        "elapsed_s_from_process_start": 103.0628387928009
+      },
+      {
+        "file": "training_manifest.json",
+        "file_mtime_unix": 1794985233.7484376,
+        "elapsed_s_from_process_start": 103.0628387928009
+      }
+    ]
+  },
+  "final_validation_artifact_elapsed_s": 740.0661635398865,
+  "cache_state_note": "Preparation followed aborted sparse-read attempts; successful attempt is not a cold-cache benchmark."
+}

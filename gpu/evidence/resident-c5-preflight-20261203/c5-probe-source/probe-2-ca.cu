@@ -1,0 +1,23 @@
+
+__device__ unsigned long long timer(){unsigned long long t;asm volatile("mov.u64 %0, %%globaltimer;":"=l"(t));return t;}
+extern "C" __global__ void probe(const unsigned*x,const unsigned*noise,unsigned nodes,unsigned noise_nodes,unsigned long long*trace,unsigned long long*checks){
+ extern __shared__ unsigned char pad[];
+ if(threadIdx.x==0){unsigned sm;asm volatile("mov.u32 %0, %%smid;":"=r"(sm));trace[blockIdx.x*12]=sm;trace[blockIdx.x*12+1]=timer();}
+ const unsigned*base=x+(unsigned long long)blockIdx.x*nodes*32;
+ for(int pass=0;pass<2;pass++){
+ unsigned r0=((threadIdx.x/32)*2+0)*97u%nodes;unsigned r1=((threadIdx.x/32)*2+1)*97u%nodes;
+ __syncthreads();unsigned long long t=timer(),c=clock64();
+ for(int iter=0;iter<256;iter++){const unsigned*p0=base+(unsigned long long)r0*32+threadIdx.x%32;const unsigned*p1=base+(unsigned long long)r1*32+threadIdx.x%32;asm volatile("ld.global.ca.u32 %0, [%2]; ld.global.ca.u32 %1, [%3];":"=r"(r0),"=r"(r1):"l"(p0),"l"(p1):"memory");}
+ unsigned long long elapsed=clock64()-c;__syncthreads();
+ if(threadIdx.x==0){trace[blockIdx.x*12+2+pass*3]=t;trace[blockIdx.x*12+3+pass*3]=timer();trace[blockIdx.x*12+4+pass*3]=elapsed;}
+ checks[((unsigned long long)blockIdx.x*3+pass)*blockDim.x+threadIdx.x]=(unsigned long long)r0+(unsigned long long)r1;
+ unsigned long long acc=0;
+ if(pass==0){
+  for(unsigned k=threadIdx.x;k<noise_nodes*32;k+=blockDim.x){unsigned v;const unsigned*p=noise+(unsigned long long)blockIdx.x*noise_nodes*32+k;
+  asm volatile("ld.global.ca.u32 %0, [%1];":"=r"(v):"l"(p):"memory");acc+=v;}
+  checks[((unsigned long long)blockIdx.x*3+2)*blockDim.x+threadIdx.x]=acc;
+ }
+ __syncthreads();
+ }
+ if(threadIdx.x==0){unsigned sm;asm volatile("mov.u32 %0, %%smid;":"=r"(sm));trace[blockIdx.x*12+8]=sm;trace[blockIdx.x*12+9]=timer();}
+}

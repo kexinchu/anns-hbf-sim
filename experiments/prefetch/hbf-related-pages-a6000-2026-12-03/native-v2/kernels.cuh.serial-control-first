@@ -1,0 +1,97 @@
+#pragma once
+#include <cuda_runtime.h>
+#include <cub/cub.cuh>
+#include <stdint.h>
+#include <faiss/gpu/utils/Select.cuh>
+using U=unsigned; using K=unsigned long long;
+constexpr int N=10000000,D=200,NP=(N+2)/3,MAXP=16384,CACHEP=131072,MAXV=524288;
+struct State {int beam,width,extra,rule,qi,epoch,round,npage,ndemand,nvote,nchosen,ncache,done,error;};
+struct Dev {State*s; const U*order,*inv; const float*queries; unsigned char*backing,*cache; U*seen,*expanded,*slot,*pages,*chosen,*dir; unsigned short*counts; float*centers; K*votes,*vkeys,*pkeys,*front,*keys; U*vtouch;};
+__device__ K key(float v,U id){U b=__float_as_uint(v); b=(b&0x80000000u)?~b:(b^0x80000000u);return (K(b)<<32)|U(~id);}
+__device__ U ident(K k){return ~U(k);}
+__device__ float value(K k){U b=k>>32;b=(b&0x80000000u)?(b^0x80000000u):~b;return __uint_as_float(b);}
+__global__ void empty_kernel(){}
+__global__ void pack_pages(const float*x,const U*g,const U*order,unsigned char*out,float*centers){
+ int p=blockIdx.x,t=threadIdx.x;
+ for(int k=t;k<1024;k+=256){int r=k/264,off=k%264;U z=0;if(r<3&&p*3+r<N){U id=order[p*3+r];z=off<200?__float_as_uint(x[(size_t)id*200+off]):g[(size_t)id*64+off-200];}((U*)(out+(size_t)p*4096))[k]=z;}
+ if(t<200){float v=0;int nr=min(3,N-p*3);for(int j=0;j<nr;j++)v+=x[(size_t)order[p*3+j]*200+t];centers[(size_t)p*200+t]=v/nr;}
+}
+__global__ void build_dir(const U*g,const U*order,const U*inv,U*out,unsigned short*cnt){
+ using R=cub::BlockRadixSort<U,256,1>;using R64=cub::BlockRadixSort<K,256,1>;
+ __shared__ union {typename R::TempStorage a;typename R64::TempStorage b;} temp;
+ __shared__ U a[256];int p=blockIdx.x,t=threadIdx.x;U v=0xffffffff;
+ if(t<192&&p*3+t/64<N){v=inv[g[(size_t)order[p*3+t/64]*64+t%64]]/3;if(v==p)v=0xffffffff;}
+ U reg[1]={v};R(temp.a).Sort(reg);a[t]=reg[0];__syncthreads();
+ K kval=0;if(a[t]!=0xffffffff&&(t==0||a[t]!=a[t-1])){int j=t+1;while(j<256&&a[j]==a[t])j++;kval=(K(j-t)<<32)|U(~a[t]);}
+ __syncthreads();K ks[1]={kval};R64(temp.b).SortDescending(ks);
+ if(t<32){out[(size_t)p*32+t]=ks[0]?ident(ks[0]):0xffffffff;cnt[(size_t)p*32+t]=ks[0]>>32;}
+}
+// Official Faiss bounded block queues: scan input, retain at most K per warp,
+// merge bounded queues; no whole-input sorting. Encoded key gives exact ID ties.
+template<int CAP> __device__ void bounded_select(const K*in,int n,K*out,int want,K*sk,U*sv){
+ faiss::gpu::BlockSelect<K,U,true,faiss::gpu::Comparator<K>,CAP,4,128> q(0,0,sk,sv,want);
+ int i=threadIdx.x,lim=n/128*128;for(;i<lim;i+=128)q.add(in[i],0);
+ if(i<n)q.addThreadQ(in[i],0);q.reduce();__syncthreads();
+ for(int j=threadIdx.x;j<want;j+=128)out[j]=sk[j];__syncthreads();
+}
+__device__ void select_top(const K*in,int n,K*out,int want){
+ __shared__ K sk[4*512];__shared__ U sv[4*512];
+ if(want<=32)bounded_select<32>(in,n,out,want,sk,sv);
+ else if(want<=64)bounded_select<64>(in,n,out,want,sk,sv);
+ else if(want<=128)bounded_select<128>(in,n,out,want,sk,sv);
+ else if(want<=256)bounded_select<256>(in,n,out,want,sk,sv);
+ else bounded_select<512>(in,n,out,want,sk,sv);
+}
+__global__ void init_query(Dev a,State s){
+ if(threadIdx.x==0){*a.s=s;a.s->npage=0;a.s->ncache=0;a.s->round=0;a.s->done=0;a.s->error=0;for(int j=0;j<4;j++){U p=a.inv[j*(N/4)]/3;if(a.seen[p]!=s.epoch){a.seen[p]=s.epoch;a.pages[a.s->npage++]=p;}}a.s->ndemand=a.s->npage;}
+ for(int i=threadIdx.x;i<512;i+=256)a.front[i]=0;
+}
+__global__ void prepare(Dev a){
+ if(threadIdx.x==0){a.s->round++;a.s->nchosen=0;a.s->npage=0;a.s->nvote=0;
+  for(int i=0;i<a.s->beam&&a.s->nchosen<a.s->width;i++){K k=a.front[i];if(!k)break;U id=ident(k);if(a.expanded[id]!=(U)a.s->epoch){a.chosen[a.s->nchosen++]=id;a.expanded[id]=a.s->epoch;}}
+  a.s->done=a.s->nchosen==0;
+ }
+}
+__global__ void demand(Dev a){
+ int i=blockIdx.x*blockDim.x+threadIdx.x;if(i>=a.s->nchosen*64)return;
+ U id=a.chosen[i/64],p=a.inv[id]/3,r=a.inv[id]%3;
+ if(a.seen[p]!=(U)a.s->epoch||a.slot[p]>=(U)a.s->ncache){atomicExch(&a.s->error,1);return;}
+ U v=((U*)(a.cache+(size_t)a.slot[p]*4096+r*1056+800))[i%64];U dest=a.inv[v]/3;
+ if(atomicExch(a.seen+dest,U(a.s->epoch))!=(U)a.s->epoch){int j=atomicAdd(&a.s->npage,1);if(j<MAXP)a.pages[j]=dest;else atomicExch(&a.s->error,2);}
+}
+__global__ void vote(Dev a){
+ int i=blockIdx.x*blockDim.x+threadIdx.x;if(i>=a.s->npage*32)return;U p=a.pages[i/32],r=a.dir[(size_t)p*32+i%32];
+ if(r==0xffffffff||a.seen[r]==(U)a.s->epoch)return;
+ U w=a.counts[(size_t)p*32+i%32];if(a.s->rule!=1){U total=0;for(int k=0;k<32;k++)total+=a.counts[(size_t)p*32+k];w=max(1u,100000u*w/total);}
+ U ver=(U(a.s->epoch)<<12)|U(a.s->round);K old=a.votes[r],assumed;
+ do{assumed=old;K next=(K(ver)<<32)|U((U(assumed>>32)==ver?U(assumed):0)+w);old=atomicCAS(a.votes+r,assumed,next);}while(old!=assumed);
+ if(U(assumed>>32)!=ver){int j=atomicAdd(&a.s->nvote,1);if(j<MAXV)a.vtouch[j]=r;else atomicExch(&a.s->error,3);}
+}
+__global__ void vote_keys(Dev a){int i=blockIdx.x*blockDim.x+threadIdx.x;if(i<a.s->nvote){U p=a.vtouch[i];a.vkeys[i]=(K(U(a.votes[p]))<<32)|U(~p);}}
+__global__ void select_pages(Dev a){select_top(a.vkeys,a.s->nvote,a.pkeys,a.s->rule==3?256:a.s->extra);}
+__global__ void centroid_keys(Dev a){
+ int i=(blockIdx.x*blockDim.x+threadIdx.x)/32,l=threadIdx.x%32;if(i>=256)return;K pk=a.pkeys[i];float v=0;
+ if(pk){U p=ident(pk);for(int d=l;d<200;d+=32)v+=a.centers[(size_t)p*200+d]*a.queries[(size_t)a.s->qi*200+d];}
+ for(int o=16;o;o/=2)v+=__shfl_down_sync(0xffffffff,v,o);if(!l)a.vkeys[i]=pk?key(v,ident(pk)):0;
+}
+__global__ void select_centroid(Dev a){select_top(a.vkeys,256,a.pkeys,a.s->extra);}
+__global__ void append_pages(Dev a){if(threadIdx.x==0){a.s->ndemand=a.s->npage;for(int i=0;i<a.s->extra;i++){K k=a.pkeys[i];if(k){U p=ident(k);if(a.seen[p]!=(U)a.s->epoch){a.seen[p]=a.s->epoch;a.pages[a.s->npage++]=p;}}}}}
+__global__ void set_demand(Dev a){if(!threadIdx.x)a.s->ndemand=a.s->npage;}
+__global__ void gather(Dev a,int offset,int length){
+ int j=blockIdx.x;if(j>=length||offset+j>=a.s->npage)return;int at=offset+j;U p=a.pages[at];int slot=a.s->ncache+at;
+ if(slot>=CACHEP){if(!threadIdx.x)atomicExch(&a.s->error,4);return;}
+ if(!threadIdx.x)a.slot[p]=slot;for(int k=threadIdx.x;k<1024;k+=256)((U*)(a.cache+(size_t)slot*4096))[k]=((U*)(a.backing+(size_t)p*4096))[k];
+}
+__global__ void score_pages(Dev a,int offset,int length){
+ int t=blockIdx.x*blockDim.x+threadIdx.x,v=t/32,l=t%32;
+ if(t<a.s->beam)a.keys[t]=a.front[t];
+ int n=max(0,min(length,a.s->npage-offset))*3;if(v>=n)return;
+ U p=a.pages[offset+v/3];int r=v%3;K result=0;
+ if(p*3+r<N){U id=a.order[p*3+r];const float*x=(const float*)(a.cache+(size_t)(a.s->ncache+offset+v/3)*4096+r*1056);float val=0;
+  for(int d=l;d<200;d+=32)val+=x[d]*a.queries[(size_t)a.s->qi*200+d];for(int o=16;o;o/=2)val+=__shfl_down_sync(0xffffffff,val,o);result=key(val,id);}
+ if(!l)a.keys[a.s->beam+v]=result;
+}
+__global__ void merge_front(Dev a,int offset,int length){select_top(a.keys,a.s->beam+3*max(0,min(length,a.s->npage-offset)),a.front,a.s->beam);}
+__global__ void advance(Dev a){if(!threadIdx.x)a.s->ncache+=a.s->npage;}
+__global__ void micro_score(const float*x,const float*q,K*out,int n){int v=(blockIdx.x*blockDim.x+threadIdx.x)/32,l=threadIdx.x%32;if(v>=n)return;float s=0;for(int d=l;d<200;d+=32)s+=x[(size_t)v*200+d]*q[d];for(int o=16;o;o/=2)s+=__shfl_down_sync(0xffffffff,s,o);if(!l)out[v]=key(s,v);}
+__global__ void micro_select(const K*in,int n,K*out,int k){select_top(in,n,out,k);}

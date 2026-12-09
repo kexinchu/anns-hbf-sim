@@ -1,0 +1,228 @@
+{
+  "complete": true,
+  "prefix": "privileged_repro_v1",
+  "bpf_snapshot": "/home/kexin/native-anns-io-diagnosis-20261118/privileged_20261118T231642Z_bpf_audit_asof_468942024703996/independent_audit.json",
+  "smart_snapshot": "/home/kexin/native-anns-io-diagnosis-20261118/privileged_20261118T231642Z_audit_asof_468889684985694/independent_audit.json",
+  "rows": [
+    {
+      "tag": "privileged_repro_v1_rate35_seed20261123",
+      "window_start_ns": 468538672924809,
+      "drain_end_ns": 468842162651215,
+      "bpf_full_interval_coverage_s": 299.999993576,
+      "omitted_start_s": 3.351778869,
+      "omitted_end_s": 0.137953961,
+      "devices_by_first_minor": {
+        "0": {
+          "counters_delta": {
+            "driver_sum_ns": 6056323072450,
+            "driver_n": 5859926,
+            "overlap": 1,
+            "no_insert": 5859930
+          },
+          "driver_mean_ms": 1.0335152820103872,
+          "insert_to_issue_mean_ms": null,
+          "cumulative_driver_max_ms_at_end": 37.024576
+        },
+        "2": {
+          "counters_delta": {
+            "queue_sum_ns": 288401,
+            "driver_n": 5344938,
+            "queue_n": 27,
+            "driver_sum_ns": 3749015652070,
+            "no_insert": 5344914
+          },
+          "driver_mean_ms": 0.7014142450426928,
+          "insert_to_issue_mean_ms": 0.010681518518518519,
+          "cumulative_driver_max_ms_at_end": 28.796279
+        }
+      },
+      "smart_in_cohort": {
+        "/dev/nvme0": {
+          "samples": 30,
+          "critical_warning_values": [
+            0
+          ],
+          "temperature_kelvin_range": [
+            320,
+            329
+          ],
+          "counter_delta": {
+            "media_errors": 0,
+            "error_log_entries": 0,
+            "warning_temp_minutes": 0,
+            "critical_temp_minutes": 0,
+            "thermal_t1_transitions": 0,
+            "thermal_t2_transitions": 0,
+            "thermal_t1_seconds": 0,
+            "thermal_t2_seconds": 0
+          }
+        },
+        "/dev/nvme1": {
+          "samples": 30,
+          "critical_warning_values": [
+            0
+          ],
+          "temperature_kelvin_range": [
+            313,
+            321
+          ],
+          "counter_delta": {
+            "media_errors": 0,
+            "error_log_entries": 0,
+            "warning_temp_minutes": 0,
+            "critical_temp_minutes": 0,
+            "thermal_t1_transitions": 0,
+            "thermal_t2_transitions": 0,
+            "thermal_t1_seconds": 0,
+            "thermal_t2_seconds": 0
+          }
+        }
+      },
+      "top_process_read": [
+        {
+          "pid": 1016831,
+          "comm": "python",
+          "read_bytes": 651010994176,
+          "write_bytes": 36864,
+          "benchmark_thread_ledger_match": true
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "read_bytes": 27787264,
+          "write_bytes": 277344256,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "read_bytes": 10252288,
+          "write_bytes": 8192,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 84264,
+          "comm": "MainThread",
+          "read_bytes": 8097792,
+          "write_bytes": 0,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 1010042,
+          "comm": "kworker/u32:1-flush-252:0",
+          "read_bytes": 106496,
+          "write_bytes": 0,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 34008,
+          "comm": "MainThread",
+          "read_bytes": 94208,
+          "write_bytes": 0,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 104749,
+          "comm": "systemd-journal",
+          "read_bytes": 12288,
+          "write_bytes": 17809408,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 104748,
+          "comm": "systemd-resolve",
+          "read_bytes": 4096,
+          "write_bytes": 0,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "benchmark_thread_ledger_match": false
+        }
+      ],
+      "top_process_write": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "read_bytes": 27787264,
+          "write_bytes": 277344256,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 1016828,
+          "comm": "python3",
+          "read_bytes": 0,
+          "write_bytes": 23314432,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 104749,
+          "comm": "systemd-journal",
+          "read_bytes": 12288,
+          "write_bytes": 17809408,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 414,
+          "comm": "jbd2/dm-0-8",
+          "read_bytes": 0,
+          "write_bytes": 6135808,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 1016314,
+          "comm": "python3",
+          "read_bytes": 0,
+          "write_bytes": 2166784,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 84521,
+          "comm": "codex",
+          "read_bytes": 0,
+          "write_bytes": 856064,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 104744,
+          "comm": "rsyslogd",
+          "read_bytes": 0,
+          "write_bytes": 258048,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 1016315,
+          "comm": "bpftrace",
+          "read_bytes": 0,
+          "write_bytes": 212992,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 1016829,
+          "comm": "nvidia-smi",
+          "read_bytes": 0,
+          "write_bytes": 53248,
+          "benchmark_thread_ledger_match": false
+        },
+        {
+          "pid": 1016831,
+          "comm": "python",
+          "read_bytes": 651010994176,
+          "write_bytes": 36864,
+          "benchmark_thread_ledger_match": true
+        }
+      ]
+    }
+  ],
+  "scope": "Completed workload, bounded available root evidence. BPF cumulative-map differences are approximate full intervals only; edge seconds omitted. Cumulative maximum can include pre-cohort reads. SMART counter deltas use in-cohort samples, leaving edge gaps. Process io uses surviving same-PID/starttime intervals, may include waited-child accounting and omit short-lived processes. No NAND-only or retrospective cause conclusion."
+}

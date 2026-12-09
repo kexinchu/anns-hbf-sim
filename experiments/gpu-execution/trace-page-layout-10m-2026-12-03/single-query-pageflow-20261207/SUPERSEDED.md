@@ -1,0 +1,1 @@
+Root implementation: initial register-spill compile log retained; corrected conversion but ungated empty Tensor pages. Full correctness gates passed, timing intentionally stopped before completion. Only final/ results are used in the final comparison. Stop was scoped to exact experiment cwd and run.py.

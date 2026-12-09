@@ -1,0 +1,17 @@
+# Native GPU ANNS end-to-end measurement
+
+This run implements and measures one actual BIGANN-1B GPU+dual-NVMe path. It does not simulate HBF. All numerical execution, compilation and tests are remote on kexin-server; local work is source editing and artifact inspection/transfer.
+
+Frozen starting path: existing audited full-corpus 6 B PQ, live FAISS MIQ317 routing, existing persistent native CUDA ADC/topR50k, real O_DIRECT reads from original packed IMI files, native record gather, pinned H2D and native CUDA integer-L2/hierarchical top10. Routing and storage submission are CPU-controlled and charged; this is not GPU-initiated I/O. Fullpage reads and any gap overfetch are recorded.
+
+First validate integrated output against CPU integer rerank of the same fetched candidates, sampled record identity against original corpus, and actual GT recall. MIQ returned order differs from old frozen routes, so no old per-query output identity is inherited. Query IDs 0..1999 are development; 2000..3023 are a fixed subsequent cohort, not claimed never previously exposed. Preserve every output, failure and invalid run.
+
+Serial is a correctness/attribution control, not the strong final comparator. The strong finite screen combines native persistent producer/consumer, page dedup/coalescing, native persistent I/O worker pool, pinned staging, bounded cross-query pipeline, and optional native bounded LRU. Compare actual 6B/R50k with 8B/R20k if complete-state GPU capacity and current output quality permit; 4B/R200k is retained as a codec control if feasible. No claim of exhaustive algorithm/codec optimality.
+
+Bound active queries/staging; GPU stages run on one explicit scheduler so shared producer/scratch cannot be overwritten while still in use. Producer outputs are copied into per-request host metadata before the shared arena is reused. Consumers restore their own query and raw records. Consumer-ready work has priority over new producers. Real I/O runs concurrently; no artificial I/O time substitution. Same resource ceiling applies to compared runtime configurations; unused cache allowance is not repurposed invisibly.
+
+Record monotonic arrival, admission, GPU producer queue, live routing, native candidate computation/CUDA events, candidate export, descriptor assembly, I/O enqueue/start/pread/end/copy, native record gather, consumer-ready wait, H2D CUDA events, GPU exact/top10 events, result completion. Host clock and device duration measurements are identified separately. Preserve per-query outputs and per-extent trace for diagnosis; trace overhead is checked against untraced runs.
+
+Execution order: remote smoke/correctness; bounded closed-loop development screen; freeze runtime/codec; measured open-loop offered-load sweep and independent arrival repeats, including overload; final output quality and instrumented/uninstrumented comparison. Arrivals include admission and queue waits; failures remain in denominator; window completions and drained cohort latencies are separate. Sustained production capacity is claimed only for adequately long runs with no growing backlog and a declared SLO; short runs are pilot measurements. Saturation attribution requires scaling/ablation and actual phase intervals, not summing overlapped times.
+
+No original index, source module, data or unrelated job is modified. New source/results live under /home/kexin/native-anns-timeline-20261118. Startup load/hash/compilation is separate from warm service; cold/warm cache states and any preload bytes are reported.

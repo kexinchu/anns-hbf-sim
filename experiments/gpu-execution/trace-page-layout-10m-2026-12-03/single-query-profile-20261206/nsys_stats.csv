@@ -1,0 +1,32 @@
+Generating SQLite file single_query.sqlite from single_query.nsys-rep
+Processing [single_query.sqlite] with [/opt/nvidia/nsight-systems/2023.4.4/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+94.4,24332532,70,347607.6,347648.0,347295,347712,98.2,cupy_fill
+3.8,967906,24,40329.4,35248.0,8544,77472,28845.0,bitonic
+0.6,145701,32,4553.2,3152.0,2752,9248,2595.3,score_warp
+0.5,135456,8,16932.0,16992.0,16544,17056,162.7,radix_128_8
+0.4,97983,8,12247.9,12271.5,12064,12320,85.0,radix_128_4
+0.3,75520,8,9440.0,9472.0,9088,9600,150.1,radix_128_1
+0.0,10368,4,2592.0,2368.0,2304,3328,491.6,cupy_take
+
+Processing [single_query.sqlite] with [/opt/nvidia/nsight-systems/2023.4.4/host-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+47.9,41196586,140,294261.3,50935.0,2404,5431823,695568.9,cudaEventSynchronize
+34.1,29343442,100,293434.4,343612.5,5675,2351009,262215.8,cudaStreamSynchronize
+4.3,3684305,474,7772.8,2672.5,1762,75204,11355.8,cuLaunchKernel
+3.6,3060391,10,306039.1,309902.5,235269,350076,29799.1,cudaGraphInstantiate_v12000
+2.7,2326915,80,29086.4,19516.5,14083,96922,23991.5,cudaGraphLaunch_v10000
+1.8,1523378,280,5440.6,4881.5,3210,15366,1948.4,cudaEventRecord
+1.2,998788,1,998788.0,998788.0,998788,998788,0.0,cuModuleLoad
+0.8,691734,280,2470.5,2035.5,899,10752,1511.3,cudaEventCreateWithFlags
+0.8,659839,9,73315.4,74163.0,66107,80497,4908.9,cudaGraphExecDestroy_v10000
+0.7,564248,10,56424.8,54460.0,48942,84406,10330.8,cudaMemcpyAsync
+0.6,478193,2,239096.5,239096.5,197072,281121,59431.6,cuModuleLoadData
+0.5,452321,278,1627.1,1393.0,681,5283,782.6,cudaEventDestroy
+0.4,372876,9,41430.7,41655.0,35680,45368,2709.0,cudaGraphDestroy_v10000
+0.4,367439,10,36743.9,36406.5,33144,45730,3458.0,cudaStreamBeginCapture_v10000
+0.1,105791,3,35263.7,39187.0,25933,40671,8114.6,cudaMalloc
+0.1,69049,10,6904.9,7006.5,5429,7353,550.5,cudaStreamEndCapture_v10000
+0.0,38658,10,3865.8,3853.0,3497,4230,217.8,cudaStreamIsCapturing_v10000
+0.0,7402,1,7402.0,7402.0,7402,7402,0.0,cuProfilerStart
+

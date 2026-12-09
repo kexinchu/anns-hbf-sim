@@ -1,0 +1,33 @@
+{
+  "geometry": {
+    "single_physical_page_per_original_page": true,
+    "full_page_permutation": true,
+    "untouched_identity": true,
+    "exact_touched_bank_quotas": true,
+    "pages": 2000000,
+    "touched": 1951681,
+    "vectors": 10000000,
+    "output_sha256": "1e8d4cfefd6071344c8146e7a676636764f8560818c15965d1afaaba9262b408"
+  },
+  "SET": {
+    "single_physical_page_per_original_page": true,
+    "full_page_permutation": true,
+    "untouched_identity": true,
+    "exact_touched_bank_quotas": true,
+    "pages": 2000000,
+    "touched": 1645758,
+    "vectors": 10000000,
+    "output_sha256": "32570f58d99c37878a1685bb7e8e4e793ddcbfda91b5a584849e1e93c4a68896"
+  },
+  "same_training_trace_sha256": "e92f6ee15265f26b6422b2b202ffbbd782ada9fa12d08e8dbc65cd10f5c9f033",
+  "training_queries": 32768,
+  "source_audit": "Greedy loops exactly same ordering, weighted max/sum cost, capacity tie counts, unavailable bank mask, argmin, touchedslot allocation. Older validation randomselection is separate after trained map; newwrapper omits randomcontrol but matchestrained branch.",
+  "comparison": {
+    "same_candidates": true,
+    "SET_minus_geometry_mean_us": 0.2671458333333333,
+    "SET_actual_across_query_p99_us": 32.81066666666666,
+    "geometry_actual_across_query_p99_us": 30.09066666666666,
+    "mean_bankmax_difference": 0.0986328125,
+    "note": "mean p99_completion_us in input is mean withinbatchquantile, not acrossqueryp99; comparisons use service_us"
+  }
+}

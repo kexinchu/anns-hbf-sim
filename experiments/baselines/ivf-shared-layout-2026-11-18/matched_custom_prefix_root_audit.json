@@ -1,0 +1,93 @@
+{
+  "scope": "Two existing validation queries; fastest measured plans are diagnostic, not a frozen online policy. Warm concurrent CPU-validation context. Native producer plus modeled HBF serial prefix, excludes coarse routing, raw scoring, controller and interference. No quality or E2E claim. Fixed-producer oracle bounds are conditional, not intrinsic lower bounds; cuVS control pending.",
+  "input_sha256": {
+    "6": {
+      "results.json": "1a43ab706d1f505b681a77c600fdd5198075bbb22b4fa1a60f545e0c2ebb15dd",
+      "independent_raw_page_audit.json": "103eaac580433f584ab27303d03ccb45239d5dbb512a237aaeaa896561ec90fa"
+    },
+    "8": {
+      "results.json": "79ec39eba32209317465dba59f952a5bfa35c0908b045bdadb07a79a382bfbb4",
+      "independent_raw_page_audit.json": "ea66273d142f8537c8a049f18b79c888d8404a3f33382a774ad3be5cb28124e4"
+    }
+  },
+  "rows": [
+    {
+      "qid": 1793,
+      "models": {
+        "6": {
+          "plan": {
+            "kind": "full",
+            "n": 8486331,
+            "k": 50000,
+            "tile": null,
+            "bytes": 34411560,
+            "budget": 2038956032
+          },
+          "producer_us": 2034.2400074005127,
+          "HBF_us": 340.36266666667177,
+          "HBF_resource_lower_bound_us": 340.0,
+          "pages": 27158,
+          "serial_prefix_us": 2374.6026740671846,
+          "future_final_set_fixed_cost_lower_bound_us": 2034.2400074005127
+        },
+        "8": {
+          "plan": {
+            "kind": "full",
+            "n": 8486331,
+            "k": 20000,
+            "tile": null,
+            "bytes": 34291560,
+            "budget": 38273024
+          },
+          "producer_us": 2129.1840076446533,
+          "HBF_us": 199.23199999999883,
+          "HBF_resource_lower_bound_us": 198.56,
+          "pages": 13678,
+          "serial_prefix_us": 2328.4160076446524,
+          "future_final_set_fixed_cost_lower_bound_us": 2129.1840076446533
+        }
+      },
+      "six_to_eight_serial_prefix_saving_us": 46.1866664225322,
+      "eight_future_oracle_saving_vs_six_serial_at_most_us": 245.41866642253126
+    },
+    {
+      "qid": 111,
+      "models": {
+        "6": {
+          "plan": {
+            "kind": "tiled",
+            "n": 16358778,
+            "k": 50000,
+            "tile": 4194304,
+            "bytes": 17910896,
+            "budget": 2038956032
+          },
+          "producer_us": 3904.6080112457275,
+          "HBF_us": 299.370666666667,
+          "HBF_resource_lower_bound_us": 299.20000000000005,
+          "pages": 24768,
+          "serial_prefix_us": 4203.978677912394,
+          "future_final_set_fixed_cost_lower_bound_us": 3904.6080112457275
+        },
+        "8": {
+          "plan": {
+            "kind": "tiled",
+            "n": 16358778,
+            "k": 20000,
+            "tile": 4194304,
+            "bytes": 17309960,
+            "budget": 38273024
+          },
+          "producer_us": 4054.719924926758,
+          "HBF_us": 185.45066666666534,
+          "HBF_resource_lower_bound_us": 184.96,
+          "pages": 13724,
+          "serial_prefix_us": 4240.1705915934235,
+          "future_final_set_fixed_cost_lower_bound_us": 4054.719924926758
+        }
+      },
+      "six_to_eight_serial_prefix_saving_us": -36.19191368102929,
+      "eight_future_oracle_saving_vs_six_serial_at_most_us": 149.25875298563642
+    }
+  ]
+}

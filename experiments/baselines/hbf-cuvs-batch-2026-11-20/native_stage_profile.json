@@ -1,0 +1,1874 @@
+{
+  "summary": [
+    {
+      "batch": 64,
+      "samples": 64,
+      "profile_range_ms": 43.199435875,
+      "coarse_gemm": 0.014765515625,
+      "route_topk": 0.030695609375000002,
+      "prepare_chunks": 0.002371515625,
+      "scan_fused_distance_topk": 42.53903,
+      "postprocess": 0.0053580468749999995,
+      "other_kernels": 0.0
+    },
+    {
+      "batch": 128,
+      "samples": 32,
+      "profile_range_ms": 86.05045165625,
+      "coarse_gemm": 0.0197960625,
+      "route_topk": 0.0383991875,
+      "prepare_chunks": 0.002975,
+      "scan_fused_distance_topk": 85.13726109375,
+      "postprocess": 0.0054430625,
+      "other_kernels": 0.0
+    },
+    {
+      "batch": 256,
+      "samples": 16,
+      "profile_range_ms": 170.530851,
+      "coarse_gemm": 0.0356140625,
+      "route_topk": 0.093658375,
+      "prepare_chunks": 0.003676,
+      "scan_fused_distance_topk": 169.73839175,
+      "postprocess": 0.00559,
+      "other_kernels": 0.0
+    },
+    {
+      "batch": 512,
+      "samples": 8,
+      "profile_range_ms": 341.262702,
+      "coarse_gemm": 0.06039625,
+      "route_topk": 0.105336625,
+      "prepare_chunks": 0.00426,
+      "scan_fused_distance_topk": 340.442534375,
+      "postprocess": 0.005884,
+      "other_kernels": 0.0
+    },
+    {
+      "batch": 1024,
+      "samples": 4,
+      "profile_range_ms": 685.1926405,
+      "coarse_gemm": 0.0919845,
+      "route_topk": 0.13968825,
+      "prepare_chunks": 0.005112,
+      "scan_fused_distance_topk": 683.9400322500001,
+      "postprocess": 0.006928,
+      "other_kernels": 0.0
+    },
+    {
+      "batch": 2048,
+      "samples": 2,
+      "profile_range_ms": 1347.0266775,
+      "coarse_gemm": 0.16468850000000002,
+      "route_topk": 0.24262450000000002,
+      "prepare_chunks": 0.007104,
+      "scan_fused_distance_topk": 1345.246789,
+      "postprocess": 0.008656,
+      "other_kernels": 0.0
+    },
+    {
+      "batch": 4096,
+      "samples": 1,
+      "profile_range_ms": 2678.042632,
+      "coarse_gemm": 0.312993,
+      "route_topk": 0.442818,
+      "prepare_chunks": 0.015776,
+      "scan_fused_distance_topk": 2675.456627,
+      "postprocess": 0.012064,
+      "other_kernels": 0.0
+    }
+  ],
+  "ranges": [
+    {
+      "batch": 64,
+      "offset": 0,
+      "start": 30221278,
+      "end": 75858061,
+      "phases": {
+        "coarse_gemm": 0.014656,
+        "route_topk": 0.031200000000000002,
+        "prepare_chunks": 0.002688,
+        "scan_fused_distance_topk": 42.282198,
+        "postprocess": 0.005408,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 64,
+      "start": 77058917,
+      "end": 120614405,
+      "phases": {
+        "coarse_gemm": 0.01472,
+        "route_topk": 0.03056,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 42.600119,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 128,
+      "start": 121285015,
+      "end": 163564401,
+      "phases": {
+        "coarse_gemm": 0.014688,
+        "route_topk": 0.030848,
+        "prepare_chunks": 0.002336,
+        "scan_fused_distance_topk": 41.560563,
+        "postprocess": 0.005344,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 192,
+      "start": 164188839,
+      "end": 208551715,
+      "phases": {
+        "coarse_gemm": 0.014752,
+        "route_topk": 0.030592,
+        "prepare_chunks": 0.0024,
+        "scan_fused_distance_topk": 43.711387,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 256,
+      "start": 209187834,
+      "end": 252823130,
+      "phases": {
+        "coarse_gemm": 0.014848,
+        "route_topk": 0.03072,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 43.002009,
+        "postprocess": 0.005472,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 320,
+      "start": 253442628,
+      "end": 294777203,
+      "phases": {
+        "coarse_gemm": 0.014912,
+        "route_topk": 0.03056,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 40.730449,
+        "postprocess": 0.005312,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 384,
+      "start": 295397297,
+      "end": 337678756,
+      "phases": {
+        "coarse_gemm": 0.014656,
+        "route_topk": 0.030912,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 41.663476,
+        "postprocess": 0.005472,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 448,
+      "start": 338297292,
+      "end": 381042977,
+      "phases": {
+        "coarse_gemm": 0.01488,
+        "route_topk": 0.030624,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 42.144309,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 512,
+      "start": 381664384,
+      "end": 424337091,
+      "phases": {
+        "coarse_gemm": 0.014688,
+        "route_topk": 0.030879999999999998,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 42.045429,
+        "postprocess": 0.005216,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 576,
+      "start": 424958768,
+      "end": 469066867,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.0304,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 43.493947,
+        "postprocess": 0.005408,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 640,
+      "start": 469684122,
+      "end": 513320491,
+      "phases": {
+        "coarse_gemm": 0.014752,
+        "route_topk": 0.030719999999999997,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 43.024793,
+        "postprocess": 0.005504,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 704,
+      "start": 513918270,
+      "end": 556298143,
+      "phases": {
+        "coarse_gemm": 0.01472,
+        "route_topk": 0.030688,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 41.77538,
+        "postprocess": 0.005409,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 768,
+      "start": 556920586,
+      "end": 600887128,
+      "phases": {
+        "coarse_gemm": 0.014656,
+        "route_topk": 0.030785,
+        "prepare_chunks": 0.0024,
+        "scan_fused_distance_topk": 43.36009,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 832,
+      "start": 601512527,
+      "end": 644237018,
+      "phases": {
+        "coarse_gemm": 0.01488,
+        "route_topk": 0.030752,
+        "prepare_chunks": 0.0024,
+        "scan_fused_distance_topk": 42.12207,
+        "postprocess": 0.005344,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 896,
+      "start": 644860278,
+      "end": 687865573,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.03088,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 42.402423,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 960,
+      "start": 688471536,
+      "end": 731043954,
+      "phases": {
+        "coarse_gemm": 0.014784,
+        "route_topk": 0.030657,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 41.950261,
+        "postprocess": 0.00528,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1024,
+      "start": 731672667,
+      "end": 775213881,
+      "phases": {
+        "coarse_gemm": 0.014784,
+        "route_topk": 0.030879999999999998,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 42.938009,
+        "postprocess": 0.00528,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1088,
+      "start": 775841756,
+      "end": 819829159,
+      "phases": {
+        "coarse_gemm": 0.014848,
+        "route_topk": 0.030656,
+        "prepare_chunks": 0.002336,
+        "scan_fused_distance_topk": 43.382618,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1152,
+      "start": 820446108,
+      "end": 863803753,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.030784000000000002,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 42.758808,
+        "postprocess": 0.005312,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1216,
+      "start": 864407476,
+      "end": 907113707,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.030784,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 42.099798,
+        "postprocess": 0.005312,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1280,
+      "start": 907741210,
+      "end": 949963034,
+      "phases": {
+        "coarse_gemm": 0.014656,
+        "route_topk": 0.03072,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 41.629588,
+        "postprocess": 0.00528,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1344,
+      "start": 950570469,
+      "end": 996026219,
+      "phases": {
+        "coarse_gemm": 0.014656,
+        "route_topk": 0.030592,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 44.827327,
+        "postprocess": 0.005216,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1408,
+      "start": 996807977,
+      "end": 1042379898,
+      "phases": {
+        "coarse_gemm": 0.014784,
+        "route_topk": 0.03072,
+        "prepare_chunks": 0.002369,
+        "scan_fused_distance_topk": 44.914239,
+        "postprocess": 0.00528,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1472,
+      "start": 1043008980,
+      "end": 1086002854,
+      "phases": {
+        "coarse_gemm": 0.014752,
+        "route_topk": 0.03072,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 42.394551,
+        "postprocess": 0.005408,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1536,
+      "start": 1086624941,
+      "end": 1128639045,
+      "phases": {
+        "coarse_gemm": 0.014624,
+        "route_topk": 0.030688,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 41.411123,
+        "postprocess": 0.005312,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1600,
+      "start": 1129277216,
+      "end": 1173048654,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.030752,
+        "prepare_chunks": 0.002336,
+        "scan_fused_distance_topk": 43.169273,
+        "postprocess": 0.00528,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1664,
+      "start": 1173684095,
+      "end": 1216831344,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.030688,
+        "prepare_chunks": 0.002336,
+        "scan_fused_distance_topk": 42.544599,
+        "postprocess": 0.005472,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1728,
+      "start": 1217458023,
+      "end": 1260461503,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.030592,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 42.40751,
+        "postprocess": 0.005312,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1792,
+      "start": 1261093399,
+      "end": 1304467088,
+      "phases": {
+        "coarse_gemm": 0.014688,
+        "route_topk": 0.030688,
+        "prepare_chunks": 0.002336,
+        "scan_fused_distance_topk": 42.508183,
+        "postprocess": 0.00528,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1856,
+      "start": 1305225649,
+      "end": 1349148275,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.030656000000000003,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 43.211449,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1920,
+      "start": 1349777313,
+      "end": 1391940420,
+      "phases": {
+        "coarse_gemm": 0.014624,
+        "route_topk": 0.030784000000000002,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 41.553267,
+        "postprocess": 0.005408,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 1984,
+      "start": 1392552119,
+      "end": 1435380814,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.030624000000000002,
+        "prepare_chunks": 0.0024,
+        "scan_fused_distance_topk": 42.215126,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2048,
+      "start": 1436002153,
+      "end": 1477406572,
+      "phases": {
+        "coarse_gemm": 0.01472,
+        "route_topk": 0.030656,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 40.803184,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2112,
+      "start": 1478017017,
+      "end": 1519810749,
+      "phases": {
+        "coarse_gemm": 0.01472,
+        "route_topk": 0.030656000000000003,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 41.205714,
+        "postprocess": 0.005344,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2176,
+      "start": 1520433002,
+      "end": 1563365838,
+      "phases": {
+        "coarse_gemm": 0.014848,
+        "route_topk": 0.030624000000000002,
+        "prepare_chunks": 0.002336,
+        "scan_fused_distance_topk": 42.333655,
+        "postprocess": 0.005312,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2240,
+      "start": 1563980932,
+      "end": 1607685977,
+      "phases": {
+        "coarse_gemm": 0.014848,
+        "route_topk": 0.030752,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 43.095001,
+        "postprocess": 0.00528,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2304,
+      "start": 1608305177,
+      "end": 1650569915,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.030784,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 41.66194,
+        "postprocess": 0.005408,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2368,
+      "start": 1651189795,
+      "end": 1694614216,
+      "phases": {
+        "coarse_gemm": 0.014656,
+        "route_topk": 0.030624000000000002,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 42.83516,
+        "postprocess": 0.005408,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2432,
+      "start": 1695233722,
+      "end": 1739307234,
+      "phases": {
+        "coarse_gemm": 0.014689,
+        "route_topk": 0.030592,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 43.477338,
+        "postprocess": 0.00528,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2496,
+      "start": 1739928747,
+      "end": 1782100306,
+      "phases": {
+        "coarse_gemm": 0.014848,
+        "route_topk": 0.03056,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 41.583347,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2560,
+      "start": 1782720738,
+      "end": 1826646282,
+      "phases": {
+        "coarse_gemm": 0.01488,
+        "route_topk": 0.030912000000000002,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 43.310297,
+        "postprocess": 0.005312,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2624,
+      "start": 1827257580,
+      "end": 1871317745,
+      "phases": {
+        "coarse_gemm": 0.014752,
+        "route_topk": 0.030592,
+        "prepare_chunks": 0.0024,
+        "scan_fused_distance_topk": 43.462939,
+        "postprocess": 0.00544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2688,
+      "start": 1871939040,
+      "end": 1914001805,
+      "phases": {
+        "coarse_gemm": 0.014848,
+        "route_topk": 0.030656000000000003,
+        "prepare_chunks": 0.002336,
+        "scan_fused_distance_topk": 41.479893,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2752,
+      "start": 1914620724,
+      "end": 1958140960,
+      "phases": {
+        "coarse_gemm": 0.014688,
+        "route_topk": 0.03056,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 42.893818,
+        "postprocess": 0.005312,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2816,
+      "start": 1958756129,
+      "end": 2001997715,
+      "phases": {
+        "coarse_gemm": 0.014688,
+        "route_topk": 0.03056,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 42.626937,
+        "postprocess": 0.005472,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2880,
+      "start": 2002609887,
+      "end": 2044945977,
+      "phases": {
+        "coarse_gemm": 0.014784,
+        "route_topk": 0.030624,
+        "prepare_chunks": 0.0024,
+        "scan_fused_distance_topk": 41.729206,
+        "postprocess": 0.005408,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 2944,
+      "start": 2045560783,
+      "end": 2088660519,
+      "phases": {
+        "coarse_gemm": 0.014688,
+        "route_topk": 0.030688,
+        "prepare_chunks": 0.002336,
+        "scan_fused_distance_topk": 42.505912,
+        "postprocess": 0.005473,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3008,
+      "start": 2089279425,
+      "end": 2131550773,
+      "phases": {
+        "coarse_gemm": 0.014752,
+        "route_topk": 0.030689,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 41.666965,
+        "postprocess": 0.005504,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3072,
+      "start": 2132158049,
+      "end": 2176496409,
+      "phases": {
+        "coarse_gemm": 0.01472,
+        "route_topk": 0.03056,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 43.740861,
+        "postprocess": 0.005408,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3136,
+      "start": 2177117125,
+      "end": 2219368726,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.030624000000000002,
+        "prepare_chunks": 0.002336,
+        "scan_fused_distance_topk": 41.627413,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3200,
+      "start": 2219966951,
+      "end": 2262551369,
+      "phases": {
+        "coarse_gemm": 0.01488,
+        "route_topk": 0.030719999999999997,
+        "prepare_chunks": 0.002336,
+        "scan_fused_distance_topk": 41.997558,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3264,
+      "start": 2263182744,
+      "end": 2306400913,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.030721,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 42.602232,
+        "postprocess": 0.005441,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3328,
+      "start": 2307019697,
+      "end": 2350381073,
+      "phases": {
+        "coarse_gemm": 0.014752,
+        "route_topk": 0.030657,
+        "prepare_chunks": 0.0024,
+        "scan_fused_distance_topk": 42.771897,
+        "postprocess": 0.00528,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3392,
+      "start": 2350992872,
+      "end": 2394725055,
+      "phases": {
+        "coarse_gemm": 0.01472,
+        "route_topk": 0.03056,
+        "prepare_chunks": 0.0024,
+        "scan_fused_distance_topk": 43.137499,
+        "postprocess": 0.00528,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3456,
+      "start": 2395350609,
+      "end": 2439607397,
+      "phases": {
+        "coarse_gemm": 0.014848,
+        "route_topk": 0.030656000000000003,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 43.670205,
+        "postprocess": 0.005344,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3520,
+      "start": 2440223638,
+      "end": 2482435471,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.030848,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 41.605269,
+        "postprocess": 0.00544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3584,
+      "start": 2483080480,
+      "end": 2527003279,
+      "phases": {
+        "coarse_gemm": 0.014688,
+        "route_topk": 0.030656000000000003,
+        "prepare_chunks": 0.002336,
+        "scan_fused_distance_topk": 43.333724,
+        "postprocess": 0.005312,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3648,
+      "start": 2527624207,
+      "end": 2570210305,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.030497,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 42.000758,
+        "postprocess": 0.005344,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3712,
+      "start": 2570828696,
+      "end": 2612975141,
+      "phases": {
+        "coarse_gemm": 0.014656,
+        "route_topk": 0.030752,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 41.555157,
+        "postprocess": 0.005248,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3776,
+      "start": 2613603010,
+      "end": 2657709217,
+      "phases": {
+        "coarse_gemm": 0.014784,
+        "route_topk": 0.030559999999999997,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 43.523388,
+        "postprocess": 0.00528,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3840,
+      "start": 2658331037,
+      "end": 2702629845,
+      "phases": {
+        "coarse_gemm": 0.014752,
+        "route_topk": 0.030976,
+        "prepare_chunks": 0.002336,
+        "scan_fused_distance_topk": 43.703165,
+        "postprocess": 0.005248,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3904,
+      "start": 2703259852,
+      "end": 2745501016,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.030624,
+        "prepare_chunks": 0.002432,
+        "scan_fused_distance_topk": 41.641717,
+        "postprocess": 0.005344,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 3968,
+      "start": 2746135466,
+      "end": 2788855322,
+      "phases": {
+        "coarse_gemm": 0.01472,
+        "route_topk": 0.030753000000000003,
+        "prepare_chunks": 0.002336,
+        "scan_fused_distance_topk": 42.127127,
+        "postprocess": 0.00544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 64,
+      "offset": 4032,
+      "start": 2789474447,
+      "end": 2835016914,
+      "phases": {
+        "coarse_gemm": 0.014816,
+        "route_topk": 0.03072,
+        "prepare_chunks": 0.002368,
+        "scan_fused_distance_topk": 44.954273,
+        "postprocess": 0.005344,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 0,
+      "start": 2837849592,
+      "end": 2924585538,
+      "phases": {
+        "coarse_gemm": 0.020064,
+        "route_topk": 0.038496,
+        "prepare_chunks": 0.002944,
+        "scan_fused_distance_topk": 86.067444,
+        "postprocess": 0.005472,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 128,
+      "start": 2925756425,
+      "end": 3012389081,
+      "phases": {
+        "coarse_gemm": 0.019584,
+        "route_topk": 0.038464,
+        "prepare_chunks": 0.003072,
+        "scan_fused_distance_topk": 85.76306,
+        "postprocess": 0.00544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 256,
+      "start": 3013609243,
+      "end": 3097084232,
+      "phases": {
+        "coarse_gemm": 0.019584,
+        "route_topk": 0.038592,
+        "prepare_chunks": 0.002944,
+        "scan_fused_distance_topk": 82.789545,
+        "postprocess": 0.005568,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 384,
+      "start": 3098239158,
+      "end": 3182353729,
+      "phases": {
+        "coarse_gemm": 0.01984,
+        "route_topk": 0.038432,
+        "prepare_chunks": 0.002912,
+        "scan_fused_distance_topk": 83.472299,
+        "postprocess": 0.005472,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 512,
+      "start": 3183766394,
+      "end": 3271247101,
+      "phases": {
+        "coarse_gemm": 0.01984,
+        "route_topk": 0.038145000000000005,
+        "prepare_chunks": 0.003168,
+        "scan_fused_distance_topk": 86.811383,
+        "postprocess": 0.005472,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 640,
+      "start": 3272407403,
+      "end": 3357942552,
+      "phases": {
+        "coarse_gemm": 0.019744,
+        "route_topk": 0.038304000000000005,
+        "prepare_chunks": 0.002976,
+        "scan_fused_distance_topk": 84.906416,
+        "postprocess": 0.005472,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 768,
+      "start": 3359092923,
+      "end": 3444023576,
+      "phases": {
+        "coarse_gemm": 0.020064,
+        "route_topk": 0.037984,
+        "prepare_chunks": 0.003104,
+        "scan_fused_distance_topk": 84.309294,
+        "postprocess": 0.005472,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 896,
+      "start": 3445179053,
+      "end": 3532613801,
+      "phases": {
+        "coarse_gemm": 0.019648,
+        "route_topk": 0.03824,
+        "prepare_chunks": 0.002912,
+        "scan_fused_distance_topk": 86.814807,
+        "postprocess": 0.005408,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 1024,
+      "start": 3533770626,
+      "end": 3620098430,
+      "phases": {
+        "coarse_gemm": 0.019744,
+        "route_topk": 0.038144,
+        "prepare_chunks": 0.003104,
+        "scan_fused_distance_topk": 85.704275,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 1152,
+      "start": 3621250760,
+      "end": 3705338954,
+      "phases": {
+        "coarse_gemm": 0.019808,
+        "route_topk": 0.038497,
+        "prepare_chunks": 0.002912,
+        "scan_fused_distance_topk": 83.476267,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 1280,
+      "start": 3706485019,
+      "end": 3794898567,
+      "phases": {
+        "coarse_gemm": 0.019936,
+        "route_topk": 0.038528,
+        "prepare_chunks": 0.003136,
+        "scan_fused_distance_topk": 87.645018,
+        "postprocess": 0.005568,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 1408,
+      "start": 3796751424,
+      "end": 3882715904,
+      "phases": {
+        "coarse_gemm": 0.019904,
+        "route_topk": 0.038464,
+        "prepare_chunks": 0.002784,
+        "scan_fused_distance_topk": 85.076496,
+        "postprocess": 0.00544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 1536,
+      "start": 3884571797,
+      "end": 3970922370,
+      "phases": {
+        "coarse_gemm": 0.019808,
+        "route_topk": 0.038049,
+        "prepare_chunks": 0.003136,
+        "scan_fused_distance_topk": 85.457617,
+        "postprocess": 0.00544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 1664,
+      "start": 3972799021,
+      "end": 4059714440,
+      "phases": {
+        "coarse_gemm": 0.019744,
+        "route_topk": 0.038496,
+        "prepare_chunks": 0.002944,
+        "scan_fused_distance_topk": 85.956691,
+        "postprocess": 0.005408,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 1792,
+      "start": 4061611688,
+      "end": 4149483600,
+      "phases": {
+        "coarse_gemm": 0.019872,
+        "route_topk": 0.038239999999999996,
+        "prepare_chunks": 0.002912,
+        "scan_fused_distance_topk": 86.83695,
+        "postprocess": 0.005472,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 1920,
+      "start": 4151356289,
+      "end": 4237049144,
+      "phases": {
+        "coarse_gemm": 0.019713,
+        "route_topk": 0.038528,
+        "prepare_chunks": 0.002912,
+        "scan_fused_distance_topk": 84.659502,
+        "postprocess": 0.005408,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 2048,
+      "start": 4238930654,
+      "end": 4322634839,
+      "phases": {
+        "coarse_gemm": 0.019968,
+        "route_topk": 0.038272,
+        "prepare_chunks": 0.002912,
+        "scan_fused_distance_topk": 82.679847,
+        "postprocess": 0.00544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 2176,
+      "start": 4324532838,
+      "end": 4412471758,
+      "phases": {
+        "coarse_gemm": 0.019872,
+        "route_topk": 0.038496,
+        "prepare_chunks": 0.002784,
+        "scan_fused_distance_topk": 86.879798,
+        "postprocess": 0.005408,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 2304,
+      "start": 4414368662,
+      "end": 4501288921,
+      "phases": {
+        "coarse_gemm": 0.019776,
+        "route_topk": 0.038368000000000006,
+        "prepare_chunks": 0.00288,
+        "scan_fused_distance_topk": 85.890995,
+        "postprocess": 0.005408,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 2432,
+      "start": 4503183612,
+      "end": 4588647410,
+      "phases": {
+        "coarse_gemm": 0.019712,
+        "route_topk": 0.038593,
+        "prepare_chunks": 0.002752,
+        "scan_fused_distance_topk": 84.405645,
+        "postprocess": 0.00544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 2560,
+      "start": 4590522445,
+      "end": 4678073384,
+      "phases": {
+        "coarse_gemm": 0.019488,
+        "route_topk": 0.038304000000000005,
+        "prepare_chunks": 0.003104,
+        "scan_fused_distance_topk": 86.167635,
+        "postprocess": 0.005472,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 2688,
+      "start": 4680031082,
+      "end": 4764955902,
+      "phases": {
+        "coarse_gemm": 0.019872,
+        "route_topk": 0.038336,
+        "prepare_chunks": 0.003104,
+        "scan_fused_distance_topk": 83.753034,
+        "postprocess": 0.00544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 2816,
+      "start": 4766854713,
+      "end": 4851406724,
+      "phases": {
+        "coarse_gemm": 0.019808,
+        "route_topk": 0.038304,
+        "prepare_chunks": 0.002912,
+        "scan_fused_distance_topk": 83.515145,
+        "postprocess": 0.005409,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 2944,
+      "start": 4853299522,
+      "end": 4939038181,
+      "phases": {
+        "coarse_gemm": 0.020032,
+        "route_topk": 0.038432,
+        "prepare_chunks": 0.002752,
+        "scan_fused_distance_topk": 84.712238,
+        "postprocess": 0.005376,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 3072,
+      "start": 4940933833,
+      "end": 5027837111,
+      "phases": {
+        "coarse_gemm": 0.019681,
+        "route_topk": 0.038272,
+        "prepare_chunks": 0.002944,
+        "scan_fused_distance_topk": 85.88373,
+        "postprocess": 0.00544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 3200,
+      "start": 5029723271,
+      "end": 5114936573,
+      "phases": {
+        "coarse_gemm": 0.02,
+        "route_topk": 0.038656,
+        "prepare_chunks": 0.003072,
+        "scan_fused_distance_topk": 84.190092,
+        "postprocess": 0.00544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 3328,
+      "start": 5116821070,
+      "end": 5204188669,
+      "phases": {
+        "coarse_gemm": 0.019584,
+        "route_topk": 0.038465,
+        "prepare_chunks": 0.003104,
+        "scan_fused_distance_topk": 86.352084,
+        "postprocess": 0.00544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 3456,
+      "start": 5206095461,
+      "end": 5290336822,
+      "phases": {
+        "coarse_gemm": 0.019552,
+        "route_topk": 0.03888,
+        "prepare_chunks": 0.002944,
+        "scan_fused_distance_topk": 83.228393,
+        "postprocess": 0.005472,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 3584,
+      "start": 5292254166,
+      "end": 5377493655,
+      "phases": {
+        "coarse_gemm": 0.019808,
+        "route_topk": 0.038528,
+        "prepare_chunks": 0.003104,
+        "scan_fused_distance_topk": 84.176268,
+        "postprocess": 0.005473,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 3712,
+      "start": 5379380132,
+      "end": 5465610594,
+      "phases": {
+        "coarse_gemm": 0.020032,
+        "route_topk": 0.038496,
+        "prepare_chunks": 0.002944,
+        "scan_fused_distance_topk": 85.203375,
+        "postprocess": 0.00544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 3840,
+      "start": 5467529548,
+      "end": 5553631667,
+      "phases": {
+        "coarse_gemm": 0.019712,
+        "route_topk": 0.038273,
+        "prepare_chunks": 0.003072,
+        "scan_fused_distance_topk": 85.073135,
+        "postprocess": 0.005472,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 128,
+      "offset": 3968,
+      "start": 5555510230,
+      "end": 5643069278,
+      "phases": {
+        "coarse_gemm": 0.01968,
+        "route_topk": 0.038496,
+        "prepare_chunks": 0.002944,
+        "scan_fused_distance_topk": 86.533877,
+        "postprocess": 0.005344,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 0,
+      "start": 5648705871,
+      "end": 5819940540,
+      "phases": {
+        "coarse_gemm": 0.035168,
+        "route_topk": 0.093633,
+        "prepare_chunks": 0.003616,
+        "scan_fused_distance_topk": 170.055966,
+        "postprocess": 0.005568,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 256,
+      "start": 5822153659,
+      "end": 5991882088,
+      "phases": {
+        "coarse_gemm": 0.035712,
+        "route_topk": 0.09356800000000001,
+        "prepare_chunks": 0.00368,
+        "scan_fused_distance_topk": 168.911828,
+        "postprocess": 0.005664,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 512,
+      "start": 5994072756,
+      "end": 6164958363,
+      "phases": {
+        "coarse_gemm": 0.035552,
+        "route_topk": 0.09350399999999999,
+        "prepare_chunks": 0.003744,
+        "scan_fused_distance_topk": 170.183706,
+        "postprocess": 0.005504,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 768,
+      "start": 6167137426,
+      "end": 6338158247,
+      "phases": {
+        "coarse_gemm": 0.035584,
+        "route_topk": 0.094049,
+        "prepare_chunks": 0.003648,
+        "scan_fused_distance_topk": 170.159225,
+        "postprocess": 0.005728,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 1024,
+      "start": 6340423686,
+      "end": 6511983983,
+      "phases": {
+        "coarse_gemm": 0.034944,
+        "route_topk": 0.093152,
+        "prepare_chunks": 0.003744,
+        "scan_fused_distance_topk": 170.811164,
+        "postprocess": 0.005632,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 1280,
+      "start": 6514210230,
+      "end": 6684198699,
+      "phases": {
+        "coarse_gemm": 0.035521,
+        "route_topk": 0.093664,
+        "prepare_chunks": 0.003648,
+        "scan_fused_distance_topk": 169.29183,
+        "postprocess": 0.005568,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 1536,
+      "start": 6686371552,
+      "end": 6858847272,
+      "phases": {
+        "coarse_gemm": 0.036096,
+        "route_topk": 0.09327999999999999,
+        "prepare_chunks": 0.00368,
+        "scan_fused_distance_topk": 171.519646,
+        "postprocess": 0.005536,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 1792,
+      "start": 6861054584,
+      "end": 7029400825,
+      "phases": {
+        "coarse_gemm": 0.036288,
+        "route_topk": 0.094176,
+        "prepare_chunks": 0.00368,
+        "scan_fused_distance_topk": 167.643248,
+        "postprocess": 0.005536,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 2048,
+      "start": 7031599751,
+      "end": 7200537598,
+      "phases": {
+        "coarse_gemm": 0.035552,
+        "route_topk": 0.094048,
+        "prepare_chunks": 0.003648,
+        "scan_fused_distance_topk": 168.248531,
+        "postprocess": 0.005568,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 2304,
+      "start": 7202687082,
+      "end": 7370815831,
+      "phases": {
+        "coarse_gemm": 0.035296,
+        "route_topk": 0.09373,
+        "prepare_chunks": 0.003648,
+        "scan_fused_distance_topk": 167.434415,
+        "postprocess": 0.005568,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 2560,
+      "start": 7372938329,
+      "end": 7545540976,
+      "phases": {
+        "coarse_gemm": 0.035392,
+        "route_topk": 0.09478400000000001,
+        "prepare_chunks": 0.003776,
+        "scan_fused_distance_topk": 171.902816,
+        "postprocess": 0.00544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 2816,
+      "start": 7547647174,
+      "end": 7717886108,
+      "phases": {
+        "coarse_gemm": 0.036192,
+        "route_topk": 0.093441,
+        "prepare_chunks": 0.003648,
+        "scan_fused_distance_topk": 169.527895,
+        "postprocess": 0.005664,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 3072,
+      "start": 7720048690,
+      "end": 7888242378,
+      "phases": {
+        "coarse_gemm": 0.035808,
+        "route_topk": 0.09372799999999999,
+        "prepare_chunks": 0.003648,
+        "scan_fused_distance_topk": 167.411309,
+        "postprocess": 0.0056,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 3328,
+      "start": 7890430485,
+      "end": 8060656903,
+      "phases": {
+        "coarse_gemm": 0.035232,
+        "route_topk": 0.093568,
+        "prepare_chunks": 0.003648,
+        "scan_fused_distance_topk": 169.256875,
+        "postprocess": 0.005568,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 3584,
+      "start": 8062908703,
+      "end": 8235392714,
+      "phases": {
+        "coarse_gemm": 0.03568,
+        "route_topk": 0.0928,
+        "prepare_chunks": 0.003712,
+        "scan_fused_distance_topk": 171.723763,
+        "postprocess": 0.005632,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 256,
+      "offset": 3840,
+      "start": 8237526515,
+      "end": 8409967584,
+      "phases": {
+        "coarse_gemm": 0.035808,
+        "route_topk": 0.09340899999999999,
+        "prepare_chunks": 0.003648,
+        "scan_fused_distance_topk": 171.732051,
+        "postprocess": 0.005664,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 512,
+      "offset": 0,
+      "start": 8414776169,
+      "end": 8756589558,
+      "phases": {
+        "coarse_gemm": 0.060224,
+        "route_topk": 0.10646499999999999,
+        "prepare_chunks": 0.00432,
+        "scan_fused_distance_topk": 340.946526,
+        "postprocess": 0.005888,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 512,
+      "offset": 512,
+      "start": 8760855126,
+      "end": 9104131585,
+      "phases": {
+        "coarse_gemm": 0.060384,
+        "route_topk": 0.104993,
+        "prepare_chunks": 0.00432,
+        "scan_fused_distance_topk": 342.48602,
+        "postprocess": 0.005888,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 512,
+      "offset": 1024,
+      "start": 9108366316,
+      "end": 9450189694,
+      "phases": {
+        "coarse_gemm": 0.060704,
+        "route_topk": 0.104481,
+        "prepare_chunks": 0.004192,
+        "scan_fused_distance_topk": 341.020607,
+        "postprocess": 0.005856,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 512,
+      "offset": 1536,
+      "start": 9454718450,
+      "end": 9796480708,
+      "phases": {
+        "coarse_gemm": 0.060416,
+        "route_topk": 0.104897,
+        "prepare_chunks": 0.004256,
+        "scan_fused_distance_topk": 340.792382,
+        "postprocess": 0.005952,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 512,
+      "offset": 2048,
+      "start": 9800815868,
+      "end": 10135058533,
+      "phases": {
+        "coarse_gemm": 0.060673,
+        "route_topk": 0.10627199999999999,
+        "prepare_chunks": 0.004256,
+        "scan_fused_distance_topk": 333.41984,
+        "postprocess": 0.005824,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 512,
+      "offset": 2560,
+      "start": 10139336524,
+      "end": 10480377294,
+      "phases": {
+        "coarse_gemm": 0.060608,
+        "route_topk": 0.10502500000000001,
+        "prepare_chunks": 0.004192,
+        "scan_fused_distance_topk": 340.275255,
+        "postprocess": 0.005888,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 512,
+      "offset": 3072,
+      "start": 10484621753,
+      "end": 10825529932,
+      "phases": {
+        "coarse_gemm": 0.060128,
+        "route_topk": 0.10575999999999999,
+        "prepare_chunks": 0.004256,
+        "scan_fused_distance_topk": 340.134871,
+        "postprocess": 0.005856,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 512,
+      "offset": 3584,
+      "start": 10829713393,
+      "end": 11174947911,
+      "phases": {
+        "coarse_gemm": 0.060033,
+        "route_topk": 0.1048,
+        "prepare_chunks": 0.004288,
+        "scan_fused_distance_topk": 344.464774,
+        "postprocess": 0.00592,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 1024,
+      "offset": 0,
+      "start": 11181583613,
+      "end": 11864934991,
+      "phases": {
+        "coarse_gemm": 0.091553,
+        "route_topk": 0.141632,
+        "prepare_chunks": 0.005152,
+        "scan_fused_distance_topk": 682.011987,
+        "postprocess": 0.006944,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 1024,
+      "offset": 1024,
+      "start": 11873358328,
+      "end": 12559977966,
+      "phases": {
+        "coarse_gemm": 0.091968,
+        "route_topk": 0.13888,
+        "prepare_chunks": 0.00512,
+        "scan_fused_distance_topk": 685.44531,
+        "postprocess": 0.00688,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 1024,
+      "offset": 2048,
+      "start": 12568340131,
+      "end": 13251143335,
+      "phases": {
+        "coarse_gemm": 0.091616,
+        "route_topk": 0.138753,
+        "prepare_chunks": 0.005088,
+        "scan_fused_distance_topk": 681.4876,
+        "postprocess": 0.006976,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 1024,
+      "offset": 3072,
+      "start": 13259533292,
+      "end": 13947529634,
+      "phases": {
+        "coarse_gemm": 0.092801,
+        "route_topk": 0.139488,
+        "prepare_chunks": 0.005088,
+        "scan_fused_distance_topk": 686.815232,
+        "postprocess": 0.006912,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 2048,
+      "offset": 0,
+      "start": 13958286090,
+      "end": 15307141188,
+      "phases": {
+        "coarse_gemm": 0.164544,
+        "route_topk": 0.242017,
+        "prepare_chunks": 0.007104,
+        "scan_fused_distance_topk": 1347.095475,
+        "postprocess": 0.008768,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 2048,
+      "offset": 2048,
+      "start": 15323796115,
+      "end": 16668994372,
+      "phases": {
+        "coarse_gemm": 0.164833,
+        "route_topk": 0.243232,
+        "prepare_chunks": 0.007104,
+        "scan_fused_distance_topk": 1343.398103,
+        "postprocess": 0.008544,
+        "other_kernels": 0.0
+      }
+    },
+    {
+      "batch": 4096,
+      "offset": 0,
+      "start": 16687708481,
+      "end": 19365751113,
+      "phases": {
+        "coarse_gemm": 0.312993,
+        "route_topk": 0.442818,
+        "prepare_chunks": 0.015776,
+        "scan_fused_distance_topk": 2675.456627,
+        "postprocess": 0.012064,
+        "other_kernels": 0.0
+      }
+    }
+  ],
+  "kernel_phase_mapping": {
+    "ampere_sgemm_64x32_sliced1x4_tn": "coarse_gemm",
+    "void raft::matrix::detail::select::warpsort::block_kernel<raft::matrix::detail::select::warpsort::warp_sort_immediate, (int)256, (bool)0, float, unsigned int>(const T4 *, const T5 *, const T5 *, unsigned long, T5, int, T4 *, T5 *)": "route_topk",
+    "void cuvs::neighbors::ivf::detail::calc_chunk_indices_kernel<(int)256>(unsigned int, const unsigned int *, const unsigned int *, unsigned int *, unsigned int *)": "prepare_chunks",
+    "void cuvs::neighbors::ivf_flat::detail::interleaved_scan_kernel<(int)16, (int)4, (bool)0, (bool)0, float, float, long, cuvs::neighbors::filtering::ivf_to_sample_filter<long, cuvs::neighbors::filtering::none_sample_filter>, cuvs::neighbors::ivf_flat::detail::inner_prod_dist<(int)4, float, float>, raft::identity_op>(T9, T10, unsigned int, const T5 *, const unsigned int *, const T5 *const *, const unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, T8, unsigned int *, float *)": "scan_fused_distance_topk",
+    "void raft::matrix::detail::select::warpsort::block_kernel<raft::matrix::detail::select::warpsort::warp_sort_immediate, (int)16, (bool)0, float, unsigned int>(const T4 *, const T5 *, const T5 *, unsigned long, T5, int, T4 *, T5 *)": "route_topk",
+    "void cuvs::neighbors::ivf::detail::postprocess_neighbors_kernel<(int)256, long, long>(T2 *, const unsigned int *, const T3 *const *, const unsigned int *, const unsigned int *, unsigned int, unsigned int, unsigned int)": "postprocess",
+    "ampere_sgemm_128x32_tn": "coarse_gemm",
+    "ampere_sgemm_32x128_tn": "coarse_gemm",
+    "void raft::matrix::detail::select::warpsort::block_kernel<raft::matrix::detail::select::warpsort::warp_sort_distributed_ext, (int)256, (bool)0, float, unsigned int>(const T4 *, const T5 *, const T5 *, unsigned long, T5, int, T4 *, T5 *)": "route_topk",
+    "void raft::matrix::detail::select::warpsort::block_kernel<raft::matrix::detail::select::warpsort::warp_sort_distributed_ext, (int)16, (bool)0, float, unsigned int>(const T4 *, const T5 *, const T5 *, unsigned long, T5, int, T4 *, T5 *)": "route_topk",
+    "ampere_sgemm_128x64_tn": "coarse_gemm"
+  }
+}

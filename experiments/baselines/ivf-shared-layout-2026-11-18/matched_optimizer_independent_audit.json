@@ -1,0 +1,116 @@
+{
+  "complete": true,
+  "source_sha256": "1a963effb0e911799fff508d8fb810a2ea8f72a2f883767548141f407eac5158",
+  "manifest_sha256": "3c93718289acae8146460a81ed862ae2b28928a3a7618bba8dd0c49a0238249f",
+  "optimizer_summary_sha256": "aa5ff89da4c2f75df26fcead51fd86547b1e6b514065a2d4d8995dc3e6f7e13d",
+  "checks": {
+    "initial_train1024": {
+      "mean_pages": 760.283203125,
+      "page_counts_sha256": "8031bf962457b872af099bbdfbc026b04a89755028e1faca2a03efb847bec230"
+    },
+    "initial_test1024": {
+      "mean_pages": 749.1513671875,
+      "page_counts_sha256": "e478f362373088f130540af1f127a7bf9203a3e19710293a8fe6bdf52390dcea"
+    },
+    "T_train1024": {
+      "mean_pages": 497.9638671875,
+      "page_counts_sha256": "ced4d47be0f0e66e91112ea8c066deeaf0ea1d84b107adf72b0158f0b8c2e3f5"
+    },
+    "T_test1024": {
+      "mean_pages": 773.806640625,
+      "page_counts_sha256": "90f33457c4be6ca5a283c0c948ba1dd4fba5b541e42b01e940ba99b5e204824d"
+    },
+    "O_train1024": {
+      "mean_pages": 783.4267578125,
+      "page_counts_sha256": "08835c551f804e7a2711c7fa6edaa58d5784aa6b99c3f482f6ea8ad87ef1cfc6"
+    },
+    "O_test1024": {
+      "mean_pages": 494.158203125,
+      "page_counts_sha256": "0f3ab0ad247e9300fd5b20ebe2076e501fe0960d5ec6b45355943da7a599d82f"
+    }
+  },
+  "latency_means_us": {
+    "initial_train1024": 11.838354166666676,
+    "initial_test1024": 20.375354166666664,
+    "T_train1024": 12.765875000000003,
+    "T_test1024": 21.43857291666666,
+    "O_train1024": 16.138593750000005,
+    "O_test1024": 16.224677083333333
+  },
+  "paired": [
+    {
+      "cohort": "train1024",
+      "meaning": "initial minus T service_us",
+      "mean_us": -0.9275208333333265,
+      "normal95": [
+        -1.0206206634393764,
+        -0.8344210032272766
+      ],
+      "positive": 306,
+      "negative": 607,
+      "equal": 111
+    },
+    {
+      "cohort": "train1024",
+      "meaning": "initial minus O service_us",
+      "mean_us": -4.300239583333324,
+      "normal95": [
+        -4.4333612255290165,
+        -4.167117941137632
+      ],
+      "positive": 3,
+      "negative": 1003,
+      "equal": 18
+    },
+    {
+      "cohort": "train1024",
+      "meaning": "T minus O service_us",
+      "mean_us": -3.3727187499999984,
+      "normal95": [
+        -3.5086280716879945,
+        -3.2368094283120024
+      ],
+      "positive": 21,
+      "negative": 961,
+      "equal": 42
+    },
+    {
+      "cohort": "test1024",
+      "meaning": "initial minus T service_us",
+      "mean_us": -1.0632187499999994,
+      "normal95": [
+        -1.2059841370668698,
+        -0.9204533629331292
+      ],
+      "positive": 138,
+      "negative": 493,
+      "equal": 393
+    },
+    {
+      "cohort": "test1024",
+      "meaning": "initial minus O service_us",
+      "mean_us": 4.150677083333331,
+      "normal95": [
+        3.961325816610785,
+        4.340028350055878
+      ],
+      "positive": 920,
+      "negative": 16,
+      "equal": 88
+    },
+    {
+      "cohort": "test1024",
+      "meaning": "T minus O service_us",
+      "mean_us": 5.21389583333333,
+      "normal95": [
+        5.019157099220133,
+        5.408634567446527
+      ],
+      "positive": 968,
+      "negative": 5,
+      "equal": 51
+    }
+  ],
+  "elapsed_s": 35.58506906684488,
+  "scope": "Independent sorting page objective, exact membership and10Mvector\u21922Mphysicalpage occupancy; frozen fullpage FIFO bank=page%256 channel=bank%16, no bankrefit. Same all-ready candidate order, tR2.72,channels16,slots2,outstanding32,24000B/us. Modeled service only, deliberate oracle test fit, no global optimum/deployable/fresh qualification."
+}

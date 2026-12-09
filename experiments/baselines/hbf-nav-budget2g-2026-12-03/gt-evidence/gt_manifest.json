@@ -1,0 +1,58 @@
+{
+  "complete": true,
+  "identity": {
+    "base": "/dev/shm/hbf-nav-budget2g-kec23008-20261203/laion32m.fbin",
+    "query": "/home/kec23008/docker-sys/OOD-ANNS/data/LAION10M/query.10k.fbin",
+    "base_sha256": "a2a7136cd2995ea58d3ee18c1e8dbf379e7300e373f2ea4731bab297803d7b4b",
+    "query_sha256": "03f309697b65be79f8bfd11433691ad5339d18f425ab3b06835101c98e70d16b",
+    "dataset_manifest": "/dev/shm/hbf-nav-budget2g-kec23008-20261203/dataset32m_manifest.json",
+    "dataset_manifest_sha256": "a6b1d47869dfd5a1f28862865f8a2db0c887efb336294a7133fab459f983ebce",
+    "N": 32000000,
+    "D": 512,
+    "split": {
+      "training": [
+        0,
+        4096
+      ],
+      "calibration": [
+        4096,
+        4608
+      ],
+      "test": [
+        4608,
+        8704
+      ]
+    },
+    "query_rows": [
+      0,
+      8704
+    ],
+    "metric": "raw squared L2, no normalization"
+  },
+  "strict_id_gt": true,
+  "full_corpus_fp64_all_queries": false,
+  "method": "All rows: exhaustive FP32 top100 and FP64 candidate rerank. Flagged rows only: full-corpus direct FP64 scan and (distance,ID) tie ordering.",
+  "limitation": "Unflagged rows are not full-FP64-certified; tolerance is an audit trigger, not a proven numerical error bound.",
+  "audited_rows": [
+    {
+      "query_row": 6851,
+      "full_corpus_fp64": true,
+      "changed_ids": false
+    },
+    {
+      "query_row": 7091,
+      "full_corpus_fp64": true,
+      "changed_ids": false
+    },
+    {
+      "query_row": 7967,
+      "full_corpus_fp64": true,
+      "changed_ids": false
+    }
+  ],
+  "build_manifest_sha256": "ccf19f1994a4e442194259cdcc489370568257394e5be14d35a96cf36aa650d3",
+  "strict_gt_ids_sha256": "06c07a418828042c98906f2fcb21234e505c16ced271ee2fef2077dff6b71599",
+  "strict_gt_distances_sha256": "326fd886c51979676fed60b9eddfa6f238e09d1816ba364b9a0c5a21cf8e3447",
+  "seconds": 406.68751406669617,
+  "script_sha256": "299e11c12420db4a717b5c657be58e766aae8a5b117cdc412a7ad909f9b67ad8"
+}

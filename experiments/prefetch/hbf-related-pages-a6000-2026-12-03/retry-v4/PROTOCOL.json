@@ -1,0 +1,44 @@
+{
+  "mode": "v4 exact-source A6000 rerun + archived broader policy sweep",
+  "data": "Text2Image first10M, D200 FP32 inner product, degree64, BFS layout",
+  "query_batch": 1,
+  "query_range": [
+    80,
+    176
+  ],
+  "tune": [
+    80,
+    112
+  ],
+  "test": [
+    112,
+    176
+  ],
+  "reuse_warning": "These are reused queries; this is reproduction, not new held-out algorithm validation.",
+  "timing_repeats": 9,
+  "profile_repeats": 3,
+  "source_parent": "../optimized-v4",
+  "read_tile_pages": [
+    0,
+    512,
+    1024
+  ],
+  "hbf_scenarios": {
+    "default": {
+      "latency_us": 20,
+      "payload_GBps": 3000,
+      "QD": 256,
+      "banks": 512
+    },
+    "high_parallel": {
+      "latency_us": 20,
+      "payload_GBps": 3000,
+      "QD": 16384,
+      "banks": 32768
+    }
+  },
+  "physical_hbf": false,
+  "simulator_core_modified": false,
+  "remote": "/dev/shm/hbf-related-pages-retry-v4-20261203",
+  "full_rules_evidence": "../native-v2 and ../attribution-v3; not rerun as new v4 rules"
+}

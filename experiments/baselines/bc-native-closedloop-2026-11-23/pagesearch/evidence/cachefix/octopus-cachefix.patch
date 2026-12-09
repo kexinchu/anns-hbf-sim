@@ -1,0 +1,62 @@
+--- a/src/page_search.cpp
++++ b/src/page_search.cpp
+@@ -300,8 +300,10 @@
+         if (this->count_visited_nodes) {
+ #pragma omp critical
+           {
+-            auto &cnt = this->node_visit_counter[retset[marker].id].second;
+-            ++cnt;
++            // Count the requested frontier nodes, not the cursor after selection.
++            for (const auto frontier_id : frontier) {
++              ++this->node_visit_counter.at(frontier_id).second;
++            }
+           }
+         }
+       }
+@@ -609,8 +611,10 @@
+         if (this->count_visited_nodes) {
+ #pragma omp critical
+           {
+-            auto &cnt = this->node_visit_counter[retset[marker].id].second;
+-            ++cnt;
++            // Count the requested frontier nodes, not the cursor after selection.
++            for (const auto frontier_id : frontier) {
++              ++this->node_visit_counter.at(frontier_id).second;
++            }
+           }
+         }
+       }
+@@ -994,8 +998,10 @@
+         if (this->count_visited_nodes) {
+ #pragma omp critical
+           {
+-            auto &cnt = this->node_visit_counter[retset[marker].id].second;
+-            ++cnt;
++            // Count the requested frontier nodes, not the cursor after selection.
++            for (const auto frontier_id : frontier) {
++              ++this->node_visit_counter.at(frontier_id).second;
++            }
+           }
+         }
+       }
+--- a/src/pq_flash_index.cpp
++++ b/src/pq_flash_index.cpp
+@@ -331,6 +331,18 @@
+       node_list.push_back(this->node_visit_counter[i].first);
+     }
+     this->count_visited_nodes = false;
++    // Optional training-only evidence; disabled in ordinary benchmark runs.
++    if (const char* audit_file = std::getenv("BC_CACHE_AUDIT_FILE")) {
++      std::ofstream audit(audit_file);
++      if (!audit) throw std::runtime_error("Cannot open BC_CACHE_AUDIT_FILE");
++      audit << "rank,node_id,visits,selected\n";
++      for (size_t rank = 0; rank < node_visit_counter.size(); ++rank) {
++        const auto& entry = node_visit_counter[rank];
++        if (entry.second || rank < num_nodes_to_cache)
++          audit << rank << "," << entry.first << "," << entry.second << ","
++                << (rank < num_nodes_to_cache) << "\n";
++      }
++    }
+ 
+     diskann::aligned_free(samples);
+   }

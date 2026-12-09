@@ -1,0 +1,78 @@
+{
+  "sizes": [
+    1024,
+    8192,
+    31744,
+    126976
+  ],
+  "policy_fingerprint": "9eab3d166dd18cce93d7e78048d5d3593a63be6f0dbaa7471a43e2196075ee99",
+  "files": {
+    "train": {
+      "path": "/home/kec23008/ivf-shared-layout-2026-11-18/t2i/bank_nested_scale_v1/assembled/train.u32",
+      "sha256": "e84853064835421c80187c9f37a61062e1f0d35fa412af6e474582cec117800d",
+      "shape": [
+        126976,
+        1024
+      ],
+      "dtype": "<u4"
+    },
+    "holdout": {
+      "path": "/home/kec23008/ivf-shared-layout-2026-11-18/t2i/bank_nested_scale_v1/assembled/holdout.u32",
+      "sha256": "e35641dff3de844f50ae10077a4099668c6a12071e3814de2a4fe112b37c792e",
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "<u4"
+    },
+    "base": {
+      "path": "/home/kec23008/ivf-shared-layout-2026-11-18/t2i/bank_nested_scale_v1/assembled/base.u32",
+      "sha256": "8d27f29fd88b5ecf87b6d383712f06e4ed0ea401eb7f28f6dc10c095821e27c6",
+      "shape": [
+        10000000
+      ],
+      "dtype": "<u4"
+    },
+    "train_query_ids": {
+      "path": "/home/kec23008/ivf-shared-layout-2026-11-18/t2i/bank_nested_scale_v1/assembled/train_query_ids.u64",
+      "sha256": "3593adb633653c69c09b15e70986500de13a7c4fe6225978d99237d98a9b1415",
+      "shape": [
+        126976
+      ],
+      "dtype": "<u8"
+    },
+    "holdout_query_ids": {
+      "path": "/home/kec23008/ivf-shared-layout-2026-11-18/t2i/bank_nested_scale_v1/assembled/holdout_query_ids.u64",
+      "sha256": "0eaeb238f72283ad9b51dcaa11e0cc84fb72bd4294e751e52efa1ffaa6005233",
+      "shape": [
+        1024
+      ],
+      "dtype": "<u8"
+    }
+  },
+  "prefix_query_id_sha256": {
+    "1024": "79e929129d3a82a2dfb7a1464dabd593b70a4a33094815416a88a3c85540d9fd",
+    "8192": "14c6ae22ec19ba795fda11f94d1ccb852f43090a493105289303f9dc7e383c77",
+    "31744": "d5db7909098c91600bd34da07226661667cdc6890cbd78507da210a2ab09c912",
+    "126976": "3593adb633653c69c09b15e70986500de13a7c4fe6225978d99237d98a9b1415"
+  },
+  "prior31744_sorted_query_id_sha256": "76950213fe0afe918cee116035a51ebd05acc22c1e0052ba654193c37d74627f",
+  "source_sha256": "375e6c0aeee5d6f90799bed9a4a5831577d2e213f484a462105365074aee4220",
+  "inputs": {
+    "/home/kec23008/ivf-shared-layout-2026-11-18/t2i/bank_nested_scale_v1/preparation_manifest.json": "28db6fe11a505472756f9e20a4cbec040450690f21a2c696b43ca06cb7ba928a",
+    "/home/kec23008/ivf-shared-layout-2026-11-18/t2i/bank_nested_scale_v1/native_complete.json": "2751e46a47d54e60816b365717a97148a18ff5b8413e0ba5ba7d1ff4f36d7cc5",
+    "/home/kec23008/ivf-shared-layout-2026-11-18/t2i/bank_nested_scale_v1/native_manifest.json": "9eab3d166dd18cce93d7e78048d5d3593a63be6f0dbaa7471a43e2196075ee99",
+    "/home/kec23008/ivf-shared-layout-2026-11-18/t2i/bank_nested_scale_v1/parity.json": "88c27033e2dafc299cb58bce953d655facfe673c8770d8fdb48375f3d8808f8b",
+    "/home/kec23008/ivf-shared-layout-2026-11-18/t2i/bank_nested_scale_v1/nested_membership.npz": "21353af007e4b2c99fc96ef8f72004568eb75782fc664478b638b6b8c4c4cf9d",
+    "/home/kec23008/ivf-shared-layout-2026-11-18/t2i/gpu_t2i_train_p256_r1024.npz": "e92f6ee15265f26b6422b2b202ffbbd782ada9fa12d08e8dbc65cd10f5c9f033",
+    "/home/kec23008/ivf-shared-layout-2026-11-18/t2i/base_pca_control/base_local_pca.npy": "f518ced28bf31c4d6365e7737566e09750dc22cf52f0a918378786923a6d8e23",
+    "/home/kec23008/ivf-shared-layout-2026-11-18/t2i/bank_nested_scale_v1/new_learn95232_candidates.npz": "637150fb3a18531d3bfbd2f14b35b38db0caec43acecc9014ec87bbe5673f6db"
+  },
+  "large_fit": {
+    "path": "/home/kec23008/ivf-shared-layout-2026-11-18/t2i/bank_nested_scale_v1/assembled/fit126976.npz",
+    "sha256": "4c7d16e9ed1009fb43972014ad5cdb3e7fb10e358f3cdec4e249c2d0b0f6e449",
+    "order": "original eligible31744 source rows then frozen new95232"
+  },
+  "counter_order": "seed20261126 shuffled eligible31744 then frozen new95232",
+  "scope": "Same training sets; counter prefixes preserve nested membership; no heldout fitting, reserved candidate access or evaluation"
+}

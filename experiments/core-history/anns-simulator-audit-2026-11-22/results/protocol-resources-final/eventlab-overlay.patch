@@ -1,0 +1,86 @@
+--- a/include/hbf_eventlab/architecture/execution_configuration.hpp
++++ b/include/hbf_eventlab/architecture/execution_configuration.hpp
+@@ -2,6 +2,7 @@
+ #include "hbf_eventlab/architecture/device_description.hpp"
+ #include "hbf_eventlab/architecture/ucie_profile.hpp"
+ #include <string>
++#include <functional>
+ namespace hbf_eventlab {
+ // Fixed execution time base, not an adjustable hardware parameter.
+ inline constexpr std::uint64_t picoseconds_per_tick=1;
+@@ -36,6 +37,10 @@
+     std::size_t threshold=32; // 0 disables count trigger; timer/Batch remain active
+ };
+ struct ExecutionConfiguration {
++    // Research overlay: 0 keeps donor ideal channel. Not OCP-mandated timings.
++    std::uint64_t core_bytes_per_ns=0;
++    Tick core_propagation{0};
++    std::function<void(ChannelId,std::uint32_t,Tick,Tick,Tick)> core_observer;
+     MediaTimingConfiguration media_timing;
+     UcieExecutionConfiguration ucie;
+     BufferConfiguration buffers;
+--- a/include/hbf_eventlab/runtime/device_driver.hpp
++++ b/include/hbf_eventlab/runtime/device_driver.hpp
+@@ -105,6 +105,17 @@
+         std::map<DluKey,std::uint64_t> programs;
+         std::map<CandidateId,std::uint64_t> erases;
+     };
++    std::map<std::pair<ChannelId,std::uint32_t>,Tick> core_available_;
++    Tick core_transfer(BankKey bank) {
++        if(!config_.core_bytes_per_ns) return events_.now();
++        auto& available=core_available_[{bank.channel,topology_.core_channel(bank.die)}];
++        const auto start=std::max(available.value,events_.now().value);
++        const auto numerator=checked_mul(dlu_bytes,1000);
++        const auto duration=numerator/config_.core_bytes_per_ns+(numerator%config_.core_bytes_per_ns!=0);
++        available=Tick{checked_add(start,duration)};
++        if(config_.core_observer) config_.core_observer(bank.channel,topology_.core_channel(bank.die),events_.now(),Tick{start},available);
++        return Tick{checked_add(available.value,config_.core_propagation.value)};
++    }
+     EventId schedule(Tick,EventPhase,std::function<void()>);
+     void pump(ChannelId);
+     void request_pump(ChannelId);
+--- a/src/configuration/simulation_configuration.cpp
++++ b/src/configuration/simulation_configuration.cpp
+@@ -121,6 +121,7 @@
+     add("host.recovery.max_replay_passes",h.max_replay_passes);
+     add("host.retry.max_pending_retries",h.max_pending_retries);add("host.retry.max_timeout_retries",h.max_timeout_retries);
+     add("host.retry.pending_delay_ps",h.pending_retry_delay);
++    add("execution.core_bytes_per_ns",e.core_bytes_per_ns);add("execution.core_propagation_ps",e.core_propagation);
+     add("execution.media_timing.sense_ps",e.media_timing.sense);add("execution.media_timing.program_ps",e.media_timing.program);
+     add("execution.media_timing.erase_ps",e.media_timing.erase);add("execution.media_timing.cache_access_ps",e.media_timing.cache_access);
+     add("execution.ucie.request_control_bytes",e.ucie.overhead.request_control_bytes);
+@@ -217,7 +218,7 @@
+        <<"# Derived max_ucie_modules = "<<speed.max_modules<<"; max_stack_height = "<<speed.max_stack_height<<"\n"
+        <<"# Derived channel_bytes = "<<g.channel_bytes()<<"; total_logical_bytes = "<<checked_mul(g.channel_bytes(),g.host_channels)<<"\n"
+        <<"# Derived assembly_payload_bytes_per_channel = "<<checked_mul(c.device.capabilities.max_pending_write_dlus,dlu_bytes)<<"\n"
+-       <<"# Fixed bank_operation_slots = 1; cache_pages_per_bank = 2; Core Channel = ideal\n";
++       <<"# Fixed bank_operation_slots = 1; cache_pages_per_bank = 2; Core Channel = overlay (0 rate: ideal; positive rate: finite shared half-duplex)\n";
+     std::string section;
+     for(const auto& f:fields(c)) {
+         const auto dot=f.first.rfind('.');const auto next=f.first.substr(0,dot);
+--- a/src/runtime/device_driver.cpp
++++ b/src/runtime/device_driver.cpp
+@@ -372,7 +372,7 @@
+             if(!operation) {runtime_.release(bank,ticket);throw std::logic_error("program readiness changed during commit");}
+             if(statistics_sink_)statistics_sink_->observe(StatBankOperationStarted{ticket,MediaOperationKind::Program,operation->physical,events_.now()});
+             ++stats_.programs; emit("program-issue",ch,ticket,operation->physical);
+-            schedule(after(events_.now(),config_.media_timing.program),EventPhase::Completion,[this,op=*operation,bank,ticket] {
++            schedule(after(core_transfer(bank),config_.media_timing.program),EventPhase::Completion,[this,op=*operation,bank,ticket] {
+                 const auto outcome=outcome_(op);
+                 // Actual media update invalidates tags, never protected response bytes.
+                 if(outcome==ProgramOutcome::Success) cache_.invalidate_page(op.physical);
+@@ -394,11 +394,14 @@
+             if(statistics_sink_)statistics_sink_->observe(StatReadServed{tx.id,ReadServiceKind::Sense,ticket,events_.now()});
+             ++stats_.senses; emit("sense-issue",ch,ticket,operation->physical);
+             schedule(after(events_.now(),config_.media_timing.sense),EventPhase::Completion,[this,op=*operation,fill=*fill,bank,ticket] {
++                // Reserve bus at sense completion, not at a future guessed arrival.
++                schedule(core_transfer(bank),EventPhase::Completion,[this,op,fill,bank,ticket] {
+                 cache_.finish_fill(fill); reads_.finish_read(op.id);
+                 runtime_.release(bank,ticket);
+                 if(statistics_sink_)statistics_sink_->observe(StatBankOperationFinished{ticket,events_.now()});
+                 notify_bank(bank); notify_cache(bank);
+                 emit("sense-finish",bank.channel,ticket,op.physical); request_pump(bank.channel);
++                });
+             });
+         }
+     }

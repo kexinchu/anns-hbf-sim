@@ -1,0 +1,47 @@
+{
+  "status": "SOFTWARE_VERIFIED_PERFORMANCE_BLOCKED",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "python": "3.14.2",
+  "compiler": "Apple clang version 15.0.0 (clang-1500.3.9.4)\nTarget: arm64-apple-darwin25.4.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "pins": {
+    "EventLab": {
+      "url": "https://github.com/sjtu-epcc/HBF-EventLab.git",
+      "commit": "be69dfa0d7e297e7081ad4d68b900bd9ca62dab5"
+    },
+    "HBXim": {
+      "url": "https://github.com/HBXim/HBFSim.git",
+      "commit": "5a35025738b48605d4949fd523ad16f57125005d"
+    },
+    "FlashLab": {
+      "url": "https://github.com/FlashLabAE/HBFSim.git",
+      "commit": "8ab183cc511770649c084eb58b048aabfc60afbc"
+    },
+    "SlugLab": {
+      "url": "https://github.com/SlugLab/HBFSim.git",
+      "commit": "696cc8418e2d2375cdfd249ca5833dfd97e1e0f2"
+    }
+  },
+  "source_and_config_sha256": {
+    "src/anns_loop.cpp": "093448767140b88d5dcfbc677ba789b4f99e9288acf8987f9ea9b0f2ee610b41",
+    "src/hbm_contract.cpp": "7c01c8feb69c70d7b43aeaf88bdc4f867e56b0e490172542287ea58d71e7b140",
+    "CMakeLists.txt": "ab06d8a6b874b1030fd7506fe29e0aa29250b287d03746ee77560634ff41172c",
+    "verify.py": "d3a975cd7f7d68979a97657b23530c439a352a3cfa07d8493357dd1c5fed5fe7",
+    "pins.json": "46653373c5d79cc059d964e81cfdbe3c7525d4458c87ba9d427bf59ee9fdc10c",
+    "bootstrap.py": "ee582e55963e18b817faff98ca199a91e3e8f4e5e0f216c1986e3f9cfcc557b1",
+    "results/default.ini": "de999cf9c80c2598760ff91c9ed26c6877eaee9ff6215d4ebc8bb4b8091ca9b7",
+    "results/late_producer.ini": "de999cf9c80c2598760ff91c9ed26c6877eaee9ff6215d4ebc8bb4b8091ca9b7",
+    "results/one_slot.ini": "de999cf9c80c2598760ff91c9ed26c6877eaee9ff6215d4ebc8bb4b8091ca9b7",
+    "results/slow_consumer.ini": "de999cf9c80c2598760ff91c9ed26c6877eaee9ff6215d4ebc8bb4b8091ca9b7",
+    "results/slow_media.ini": "d779b341e6ec7cbe4dc4d8f95acac6f102c43edf927b53ce973484b3a9c9b673"
+  },
+  "required_before_performance": [
+    "native_gpu_execution_and_coverage",
+    "shared_concurrent_hbm_model",
+    "finite_hbf_internal_transport",
+    "complete_device_memory_accounting",
+    "heldout_gpu_hbm_calibration",
+    "coherent_hardware_parameter_contract"
+  ],
+  "real_gpu_executed": false,
+  "hbf_hardware_calibrated": false
+}

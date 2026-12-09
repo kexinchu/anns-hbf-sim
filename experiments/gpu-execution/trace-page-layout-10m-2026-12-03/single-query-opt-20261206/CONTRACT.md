@@ -1,0 +1,12 @@
+# Single-query pilot
+Reuse frozen 10M index/layouts and width16/L configurations; optimize all A/Ac/B/C identically. No new graph, Tensor precision or navigation admission policy. Warp and CTA have identical FP32 accumulation order (--fmad=false), with CTA cooperating on products before canonical warp reduction.
+
+GPU experiment: real vectors and dynamic host navigation, GPU scoring. Resident demand-page superset is an explicitly preloaded backing fixture, not HBF. Include host controller, descriptor transfers, scoring synchronization and final response in wall latency. Report resident GPU-assisted query latency separately from conditional HBF event replay. Do not claim native all-GPU or measured HBF end-to-end.
+
+I/O experiment: existing EventLab/OnlineHbm; single query, 32 read/frame credits; coupled frames release at score completion; split frames release only after query-cache HBM visibility. Ready leases reserve capacity at issue until score completion; bounded128; descriptors charged equally to both.256MiB read-once query cache,16B/node state,8GiB device budget. No new future demands and identical epoch barrier. Tile32 pages for both. Costs from this GPU's measured warp/CTA, shared merge/control. All results conditional until physical HBF calibrated.
+
+Correctness first: bitwise warp/CTA scores, exact output/parent/page paths across kernels; scalar reference differences tracked. Buffer event invariants and mutation rejection before real replay. Frozen first two existing heldout query IDs, no test-driven tuning; report pilot recall separately from4096-query recall interpolation. Initially2nice19 CPU replay workers; revised to4 after confirming64CPUs, load~3 and733GiB available; no simulated-resource change, GPU0 only when no foreign compute PID, own tmpfs directory.
+
+Execution revision: reserve a page-aligned fixed mapping and page-aligned16B/node state plus1MiB control scratch; same policy in all cases.
+
+Additional compatible implementation: conventional CTA warp-partial/shared reduction, FP32 without FMA, allowed a different reduction order only after FP64 error-bound checks and identical answers/parents/pages/navigation on every pilot query. Retain the original order-preserving CTA as a separate control. Add16event cases with only score costs changed; share original merge/control costs. Extra replay waits for the first32cases to finish; maximum total CPU workers remains4. No global-recall generalization from the two-query pilot.

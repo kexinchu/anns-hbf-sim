@@ -1,0 +1,51 @@
+{
+  "index_sha256": {
+    "full_pq8x8_file0.bin": "9bce25ea385d682b7a0301fc9b226ff2f5cf64579f99612b481f45a45f7f8844",
+    "full_pq8x8_file1.bin": "1256a04d44c1419e7e1477a3bb90d72cf0d4dda668bb60b68ca4c9289eedbe6e"
+  },
+  "query_ids": [
+    4000,
+    8095
+  ],
+  "queries": 4096,
+  "R": 20000,
+  "raw_budget_bytes": 8589934592,
+  "cache_bytes": 7516192768,
+  "staging_bytes": 1073741824,
+  "total_gpu_cap_bytes": 34359738368,
+  "producer_method": "float_boundary",
+  "cpu_route_threads": 32,
+  "faiss": "1.15.0",
+  "simd": "AVX2",
+  "simd_level": 1,
+  "page_window": 65536,
+  "fragment_window": 1048576,
+  "scope": [
+    "A6000 real producer + GPU grouping/cache admission/gather/distance/top10; same exact candidates and answers checked.",
+    "Real HBF is absent. Recorded vector bytes reconstruct only demanded page fragments before timed kernels. Reconstruction, validation and cache perturbation are outside HBF model stages and retained as replay overhead.",
+    "Raw page cache and two staging allocations are physically allocated and sum to8GiB. Original uint8 vectors are not expanded into a larger corpus.",
+    "CUDA event spans include host launch gaps; are not exclusively SM-active time. CPU route/descriptor preparation recorded separately.",
+    "Actual full replay wall time includes offline reconstruction and is not HBF serving latency. End-to-end HBF numbers require separate dependency/resource model."
+  ],
+  "source_sha256": {
+    "producer_bench.py": "5351bd0874f98484c5918f62086579aad7358dfc00e5fa2d05dc50f8b346ed5e",
+    "page_engine.py": "3a3ae722f488d114b45da2109ee957746de1bcca2bd9be0733b2c29e77fbd4b3",
+    "page_kernels.cu": "c6173dc5275f7a5791a1a45c4e41e70bb8600d14f3e150ebc4782b9e9a4091c4",
+    "full_driver.py": "f1d6b3b955e5eacd6a166005238085e79469843895d7b262e021e52ef05d69e9",
+    "producer_api.cu": "a7559581a970c12d69e3d0cfe4ec98b3a70207355e7874625b74dfeca05b9c58",
+    "producer_lex.cu": "e90d5ef19b10d50887deab00fb063f8f1a029b84597987255f2ddc698b1d2ddd",
+    "select.cu": "802569f979c32e1a64762a4c60effce68513481567f0c1c506e7daed33ca9bf2",
+    "producer_strong.py": "df496cc598364a8e77d4e20bef154f3913332b71d315c5bd869e249c49a04edd",
+    "fast_engine.py": "076ace7ec4b6c187e50932b3453897403784aa66c6b903aaa73b4aa4c250fe54",
+    "fast_cache.cu": "fffcd438c04fb1352df5bfb80648520bf3ce9c10f821b75aea41f4ddd9537c20",
+    "full_driver_strong.py": "b197f8b5f53fdb29aee84abf5c18654238b3f4668a4737888f77e656fb451695",
+    "route_native.cpp": "e2726ef8733b7ae89089a4d44046d386850c7a90f54b46a558d2ed328cf2e1e5",
+    "libroute.so": "634fc6b1249a71569cb35307ff610ae3d5ef535a0a9cf97ac838feeb5fba3601"
+  },
+  "ordering": "Online candidate outputs are unordered. Offline page image reconstruction remaps recorded payload by actual candidate position; the online GPU path never reads this map.",
+  "cache_policies": {
+    "query": "epoch deduplication, pinned FIFO, no sorting",
+    "page": "batch page fanout, hits first, LRU"
+  },
+  "prefetch_ownership": "Query mode retains previous-unit pins until the next admission completes. Two slots cannot admit k+2 until consumer k has completed; therefore releasing k after admission k+1 cannot permit an overwrite before its consumption."
+}

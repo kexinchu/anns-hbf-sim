@@ -1,0 +1,66 @@
+{
+  "queries": 2000,
+  "config": {
+    "frozen_routes_sha256": "51fc77d15b64ff1029313934c7ddc69bd003c2363a8b315c6888488861317c08",
+    "source_sha256": "a5d0b1fef75fe4e4451c6927e52bd297394901c3ce9dff867d630e8026060df0",
+    "query_ids_sha256": "55f385cf2332d9056aaed6f496e7bebd2df52c6a9547ce2144b309432d4b0290",
+    "validation_query_bytes_sha256": "313a1e23e4b78e8ed965a48456e9352aec0ad23cb346a7febc90702bb58b0053",
+    "validation_gt_bytes_sha256": "678dd9d9fcebcfb4f50d175588cbd1c3da47711746454074cb20c452f0da0f64",
+    "complete_sha256": "664d1800489a837ee7c714b2876f924620a1a8626ab479211cfe518e8911422c",
+    "audit_sha256": "587266e14e29587d27f737c9fc2540e16c12108cf44919975869f0f66dbe8b63",
+    "canonical_centroid_sha256": "4fc468ad8a25aa7750226be721dce08930a9fb79fcaee5755fb93f29d1db8ef6",
+    "code_file_sha256": {
+      "full_pq8x8_file0.bin": "9bce25ea385d682b7a0301fc9b226ff2f5cf64579f99612b481f45a45f7f8844",
+      "full_pq8x8_file1.bin": "1256a04d44c1419e7e1477a3bb90d72cf0d4dda668bb60b68ca4c9289eedbe6e"
+    },
+    "widths": [
+      2000,
+      5000,
+      10000,
+      20000
+    ],
+    "nprobe": 317,
+    "candidate_tie_rule": "CPU FP32 ADC then routed position",
+    "exact_tie_rule": "integer L2 then original vector ID",
+    "cap": "min(requested,N)",
+    "quality_gate": {
+      "mean_recall": 0.95,
+      "fraction_recall_ge90": 0.9
+    },
+    "confirmation_access": false
+  },
+  "results": {
+    "2000": {
+      "strict_mean": 0.9328,
+      "strict_fraction_ge90": 0.841,
+      "distance_mean": 0.93305,
+      "distance_fraction_ge90": 0.841,
+      "passes_both": false,
+      "mean_raw_pages": 1603.7335
+    },
+    "5000": {
+      "strict_mean": 0.95225,
+      "strict_fraction_ge90": 0.887,
+      "distance_mean": 0.95245,
+      "distance_fraction_ge90": 0.887,
+      "passes_both": false,
+      "mean_raw_pages": 3516.047
+    },
+    "10000": {
+      "strict_mean": 0.9568000000000001,
+      "strict_fraction_ge90": 0.897,
+      "distance_mean": 0.957,
+      "distance_fraction_ge90": 0.897,
+      "passes_both": false,
+      "mean_raw_pages": 6164.1295
+    },
+    "20000": {
+      "strict_mean": 0.9591000000000002,
+      "strict_fraction_ge90": 0.901,
+      "distance_mean": 0.9593,
+      "distance_fraction_ge90": 0.901,
+      "passes_both": true,
+      "mean_raw_pages": 10404.23
+    }
+  }
+}

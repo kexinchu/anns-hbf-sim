@@ -1,0 +1,328 @@
+{
+  "complete": true,
+  "host": "kexin-server",
+  "prefix": "load8_v1",
+  "cases": 6,
+  "all_checks_pass": true,
+  "rows": [
+    {
+      "tag": "load8_v1_load10_seed20261119",
+      "result_sha256": "778cbd8f959ceae673bccca504a3ff30579c49d5c17c515fd347844afbfb6d22",
+      "manifest_sha256": "1f9c8118341b35b81d6027d52940d71ea1d488bc1252bddf85d19c0c04feb146",
+      "qps": 9.866666666666667,
+      "p99_ms": 322.4373520000003,
+      "mean_latency_ms": 92.88738275716696,
+      "recall": 0.9607082630691399,
+      "fraction_ge09": 0.9123102866779089,
+      "stage_mean_ms": {
+        "admission": 3.807434483979764,
+        "producer_queue": 0.001341239460370995,
+        "route": 0.76788960539629,
+        "producer": 1.3251180016863406,
+        "export": 0.3762207453625633,
+        "descriptor": 5.084003441821248,
+        "submit_bridge": 0.16523557841483982,
+        "io_wait": 0.10226926812816188,
+        "io": 78.54923792580101,
+        "gather": 1.4722154249578414,
+        "consumer_queue": 0.4326037622259697,
+        "consumer": 0.8023607993254638
+      },
+      "cuda_mean_ms": {
+        "producer_cuda_ms": 1.275244894005597,
+        "h2d_cuda_ms": 0.5789997437450576,
+        "consumer_cuda_ms": 0.0434289646239144
+      },
+      "config": {
+        "tag": "load8_v1_load10_seed20261119",
+        "bits": 8,
+        "k": 20000,
+        "active": 4,
+        "workers": 16,
+        "cache_mb": 0,
+        "gap": 8,
+        "extent": 64,
+        "start": 2000,
+        "count": 1024,
+        "rate": 10.0,
+        "duration": 60.0,
+        "seed": 20261119,
+        "verify": 0,
+        "trace": false,
+        "trace_queries": 8
+      },
+      "io": {
+        "read_bytes": 48145518592,
+        "page_requests": 6172090,
+        "cache_hits": 0,
+        "extents": 654716
+      }
+    },
+    {
+      "tag": "load8_v1_load20_seed20261119",
+      "result_sha256": "0438952742d46dd90dc2761a88ccb5c583285076954e0719bc4c089f60c90f3d",
+      "manifest_sha256": "1c65732bb5aa7b36e2558aa5d3405ac15bc6004f75c3bbc0058f1b91b38fb633",
+      "qps": 20.166666666666668,
+      "p99_ms": 629.6342385199998,
+      "mean_latency_ms": 197.69841939406433,
+      "recall": 0.9619126133553173,
+      "fraction_ge09": 0.9126133553173948,
+      "stage_mean_ms": {
+        "admission": 69.08590992250619,
+        "producer_queue": 0.00099637427864798,
+        "route": 0.5744271739488871,
+        "producer": 1.1338502761747733,
+        "export": 0.30803979389942293,
+        "descriptor": 4.47527103215169,
+        "submit_bridge": 0.154140911788953,
+        "io_wait": 0.06121092910140148,
+        "io": 119.17931955812037,
+        "gather": 1.2662803206924977,
+        "consumer_queue": 0.7112718944765045,
+        "consumer": 0.7465345886232482
+      },
+      "cuda_mean_ms": {
+        "producer_cuda_ms": 1.0986688480776199,
+        "h2d_cuda_ms": 0.5461110758909192,
+        "consumer_cuda_ms": 0.043238647973129596
+      },
+      "config": {
+        "tag": "load8_v1_load20_seed20261119",
+        "bits": 8,
+        "k": 20000,
+        "active": 4,
+        "workers": 16,
+        "cache_mb": 0,
+        "gap": 8,
+        "extent": 64,
+        "start": 2000,
+        "count": 1024,
+        "rate": 20.0,
+        "duration": 60.0,
+        "seed": 20261119,
+        "verify": 0,
+        "trace": false,
+        "trace_queries": 8
+      },
+      "io": {
+        "read_bytes": 97230815232,
+        "page_requests": 12523356,
+        "cache_hits": 0,
+        "extents": 1328809
+      }
+    },
+    {
+      "tag": "load8_v1_load35_seed20261119",
+      "result_sha256": "e89d2b6d28ae16bf25ef77fad11ff862e841ce39e6ee9dfa2ec8b3a2030ae906",
+      "manifest_sha256": "bbf979814095d10fd618ddb3e43c4757ad6a55fdf732573f2ab1945f9a03aee2",
+      "qps": 24.55,
+      "p99_ms": 24384.695049960003,
+      "mean_latency_ms": 12829.066436244615,
+      "recall": 0.9602680708472955,
+      "fraction_ge09": 0.9085686931546194,
+      "stage_mean_ms": {
+        "admission": 12668.042797646722,
+        "producer_queue": 0.0007859540449976065,
+        "route": 0.4860664375299186,
+        "producer": 1.0217759612254667,
+        "export": 0.2679803647678315,
+        "descriptor": 4.1120421675442795,
+        "submit_bridge": 0.14484526711345141,
+        "io_wait": 0.04445231211105792,
+        "io": 152.3025678439445,
+        "gather": 1.2054693767352802,
+        "consumer_queue": 0.6969498003829584,
+        "consumer": 0.739560631881283
+      },
+      "cuda_mean_ms": {
+        "producer_cuda_ms": 0.9943434754560415,
+        "h2d_cuda_ms": 0.5403350579105193,
+        "consumer_cuda_ms": 0.04344058973387476
+      },
+      "config": {
+        "tag": "load8_v1_load35_seed20261119",
+        "bits": 8,
+        "k": 20000,
+        "active": 4,
+        "workers": 16,
+        "cache_mb": 0,
+        "gap": 8,
+        "extent": 64,
+        "start": 2000,
+        "count": 1024,
+        "rate": 35.0,
+        "duration": 60.0,
+        "seed": 20261119,
+        "verify": 0,
+        "trace": false,
+        "trace_queries": 8
+      },
+      "io": {
+        "read_bytes": 167196082176,
+        "page_requests": 21529873,
+        "cache_hits": 0,
+        "extents": 2278318
+      }
+    },
+    {
+      "tag": "load8_v1_load35_seed20261120",
+      "result_sha256": "7ececbe59ac712096255abed285db623f6eb1f93b2796444fbd4093c25beab51",
+      "manifest_sha256": "c011650362d93f61aa82edbc2cc70b2173934f13db5ba6cdd0b653a85dfd6946",
+      "qps": 6.85,
+      "p99_ms": 144947.5556046,
+      "mean_latency_ms": 107214.83925593195,
+      "recall": 0.9609103707179727,
+      "fraction_ge09": 0.9103707179727827,
+      "stage_mean_ms": {
+        "admission": 106830.17686150117,
+        "producer_queue": 0.0008031365556076959,
+        "route": 0.4994009042702957,
+        "producer": 1.028701992491788,
+        "export": 0.2742660553730643,
+        "descriptor": 4.2698334279680905,
+        "submit_bridge": 0.1483162623181605,
+        "io_wait": 0.050634143125293296,
+        "io": 375.7293347320507,
+        "gather": 1.2423078338808071,
+        "consumer_queue": 0.6712382885969029,
+        "consumer": 0.7463903486625997
+      },
+      "cuda_mean_ms": {
+        "producer_cuda_ms": 1.0011889260735998,
+        "h2d_cuda_ms": 0.5423138955147375,
+        "consumer_cuda_ms": 0.04337342466646827
+      },
+      "config": {
+        "tag": "load8_v1_load35_seed20261120",
+        "bits": 8,
+        "k": 20000,
+        "active": 4,
+        "workers": 16,
+        "cache_mb": 0,
+        "gap": 8,
+        "extent": 64,
+        "start": 2000,
+        "count": 1024,
+        "rate": 35.0,
+        "duration": 60.0,
+        "seed": 20261120,
+        "verify": 0,
+        "trace": false,
+        "trace_queries": 8
+      },
+      "io": {
+        "read_bytes": 170498125824,
+        "page_requests": 21957158,
+        "cache_hits": 0,
+        "extents": 2327481
+      }
+    },
+    {
+      "tag": "load8_v1_load20_seed20261120",
+      "result_sha256": "6f6b0f57c2c0e60fb5716eb3bb54205003285549a87f204d7e02f1e998729904",
+      "manifest_sha256": "90497d84b784fd35da5602c5d01dd6913b5961ec909d22fd00cef07be9063dc4",
+      "qps": 6.95,
+      "p99_ms": 148534.1530775,
+      "mean_latency_ms": 89107.37334875595,
+      "recall": 0.9602891156462585,
+      "fraction_ge09": 0.9081632653061225,
+      "stage_mean_ms": {
+        "admission": 88441.43402858674,
+        "producer_queue": 0.0008940714285714286,
+        "route": 0.53696031207483,
+        "producer": 1.0629685833333333,
+        "export": 0.2883214200680272,
+        "descriptor": 4.475614321428572,
+        "submit_bridge": 0.15610434523809524,
+        "io_wait": 0.06623765051020408,
+        "io": 656.5760781615647,
+        "gather": 1.3266581105442177,
+        "consumer_queue": 0.6908737151360544,
+        "consumer": 0.7573644710884354
+      },
+      "cuda_mean_ms": {
+        "producer_cuda_ms": 1.033126530598621,
+        "h2d_cuda_ms": 0.5480538772887924,
+        "consumer_cuda_ms": 0.043452108906087826
+      },
+      "config": {
+        "tag": "load8_v1_load20_seed20261120",
+        "bits": 8,
+        "k": 20000,
+        "active": 4,
+        "workers": 16,
+        "cache_mb": 0,
+        "gap": 8,
+        "extent": 64,
+        "start": 2000,
+        "count": 1024,
+        "rate": 20.0,
+        "duration": 60.0,
+        "seed": 20261120,
+        "verify": 0,
+        "trace": false,
+        "trace_queries": 8
+      },
+      "io": {
+        "read_bytes": 93987897344,
+        "page_requests": 12115037,
+        "cache_hits": 0,
+        "extents": 1287086
+      }
+    },
+    {
+      "tag": "load8_v1_load10_seed20261120",
+      "result_sha256": "276ecb438e32031e20946d2e58a314b06749c9c9d12094a21abfa36ba4cfdc72",
+      "manifest_sha256": "0a4f43efb141288803e54bb604dd81242e66af409d10a312d7a7388b452b1ca1",
+      "qps": 9.716666666666667,
+      "p99_ms": 243.5654155599975,
+      "mean_latency_ms": 83.78323437221269,
+      "recall": 0.9639794168096054,
+      "fraction_ge09": 0.9108061749571184,
+      "stage_mean_ms": {
+        "admission": 1.4775671200686107,
+        "producer_queue": 0.0013915849056603774,
+        "route": 0.7953493379073757,
+        "producer": 1.317276590051458,
+        "export": 0.3817731372212693,
+        "descriptor": 5.127345056603773,
+        "submit_bridge": 0.1621944219554031,
+        "io_wait": 0.1016650154373928,
+        "io": 71.85609322984563,
+        "gather": 1.393773463121784,
+        "consumer_queue": 0.37721581646655233,
+        "consumer": 0.7903380600343053
+      },
+      "cuda_mean_ms": {
+        "producer_cuda_ms": 1.2645705624980337,
+        "h2d_cuda_ms": 0.572363800393165,
+        "consumer_cuda_ms": 0.04338837738307017
+      },
+      "config": {
+        "tag": "load8_v1_load10_seed20261120",
+        "bits": 8,
+        "k": 20000,
+        "active": 4,
+        "workers": 16,
+        "cache_mb": 0,
+        "gap": 8,
+        "extent": 64,
+        "start": 2000,
+        "count": 1024,
+        "rate": 10.0,
+        "duration": 60.0,
+        "seed": 20261120,
+        "verify": 0,
+        "trace": false,
+        "trace_queries": 8
+      },
+      "io": {
+        "read_bytes": 46442205184,
+        "page_requests": 5975054,
+        "cache_hits": 0,
+        "extents": 636629
+      }
+    }
+  ],
+  "scope": "Independent artifact recomputation, not another native search execution. Screen/trace same-codec output and demand identity checked. No quality qualification inferred from completion alone."
+}

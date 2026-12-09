@@ -1,0 +1,8 @@
+# Primary sources and implementation mapping
+
+- CAGRA original paper: https://arxiv.org/abs/2308.15136v2 . Search has bounded internal top-M, parallel candidate distances, bitonic/radix candidate maintenance; small B needs explicit consideration of multi-CTA versus single-CTA.
+- NVIDIA cuVS source inspected 2026-12-03: https://raw.githubusercontent.com/NVIDIA/cuvs/main/cpp/src/neighbors/detail/cagra/search_single_cta.cuh . `result_buffer_size = itopk_size + search_width * graph_degree`; selection resource path switches for larger candidate counts. Main branch is mutable; these statements refer to the inspected source, not a pinned binary.
+- Used official Faiss BlockSelect: https://github.com/facebookresearch/faiss/blob/6ccfd5f9be2283ebc037564bb45c6ba63b71e96a/faiss/gpu/utils/Select.cuh . Source SHA256 d3a3eddea60629e32f9107a065ac3e093bc025b4c7060d8293145bfaf8f4baa6; compiled from existing remote checkout. This is an official bounded-selection primitive, not a claim that the whole new search is native CAGRA.
+- CUDA graph external timing events: https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__EVENT.html . External timing nodes and internal dependency events are kept separate; failed captures are preserved.
+
+The implementation uses one warp per distance, parallel prefix scan to choose unexpanded frontier nodes, GPU page dedup/voting, warp-normalized votes, and bounded GPU selection. No online Python graph/selection work. C++ host termination/launch bridge remains measured. Static page directory construction and graph capture/setup are excluded from per-query service time.

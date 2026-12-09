@@ -1,0 +1,1 @@
+The first ranking artifacts misinterpreted slice-local query IDs as absolute. Source coupled_path4096 runs query offset512. These artifacts included source4096:4608 calibration rows and omitted512:1024. They are INVALID and must not be used. Found before any new GPU experiment or new-test evaluation. Corrected artifacts use source query0:4096 only.

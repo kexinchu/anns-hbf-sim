@@ -1,0 +1,485 @@
+{
+  "host": "cloudsys01.engr.uconn.edu",
+  "source_sha256": "dd1bcce6cd63b2778d9c35a6c9ecec70f2ac2b24fc3a3920255948b3bd8bac69",
+  "engine_sha256": "b836057242e8cfcb8bb23a62bc0702ae20181e27a22f8fd6549d40e1d0cfe55f",
+  "profile_sha256": "1a83046a03990c3e171aae272420be57b9398aa444aae00ca4a5178edfc75b1d",
+  "purpose": "counterexample to treating a work-conserving fixed-scheduler zero-I/O replay as an optimal latency bound",
+  "real_profile_exact_batch_us": {
+    "1": 9.900129195161288,
+    "2": 11.585806454467741,
+    "4": 12.981161494693547,
+    "8": 12.964645362951611,
+    "16": 12.558193691532257,
+    "32": 12.618322726451611
+  },
+  "toy_HBF": "one page q0, sense .5us plus transfer .5us; q1 arrives at1us and needs no HBF; no CPU timing or local execution",
+  "original": {
+    "requests": [
+      {
+        "query_index": 0,
+        "request_id": 0,
+        "arrival_us": 0.0,
+        "query_id": 0,
+        "waves": 1,
+        "hbf_demand_wait_us": 1.0,
+        "gpu_queue_wait_us": 0.0,
+        "gpu_service_us": 11.585806454467741,
+        "gpu_exact_queue_wait_us": 0.0,
+        "gpu_exact_service_us": 11.585806454467741,
+        "foreign_spec_inservice_bank_block_us": 0.0,
+        "globally_unused_foreign_spec_bank_block_us": 0.0,
+        "foreign_spec_inservice_link_block_us": 0.0,
+        "globally_unused_foreign_spec_link_block_us": 0.0,
+        "admission_us": 0.0,
+        "completion_us": 12.585806454467741,
+        "response_us": 12.585806454467741,
+        "service_response_us": 12.585806454467741,
+        "admission_wait_us": 0.0,
+        "host_hits": 0.0,
+        "shared_host_hits": 0.0,
+        "cross_query_inflight_merges": 0.0
+      },
+      {
+        "query_index": 1,
+        "request_id": 1,
+        "arrival_us": 1.0,
+        "query_id": 1,
+        "waves": 1,
+        "hbf_demand_wait_us": 0.0,
+        "gpu_queue_wait_us": 0.0,
+        "gpu_service_us": 11.585806454467741,
+        "gpu_exact_queue_wait_us": 0.0,
+        "gpu_exact_service_us": 11.585806454467741,
+        "foreign_spec_inservice_bank_block_us": 0.0,
+        "globally_unused_foreign_spec_bank_block_us": 0.0,
+        "foreign_spec_inservice_link_block_us": 0.0,
+        "globally_unused_foreign_spec_link_block_us": 0.0,
+        "admission_us": 1.0,
+        "completion_us": 12.585806454467741,
+        "response_us": 11.585806454467741,
+        "service_response_us": 11.585806454467741,
+        "admission_wait_us": 0.0,
+        "host_hits": 0.0,
+        "shared_host_hits": 0.0,
+        "cross_query_inflight_merges": 0.0
+      }
+    ],
+    "global_stats": {
+      "arrived": 2,
+      "admitted": 2,
+      "max_active": 2,
+      "max_inflight": 1,
+      "max_spec_inflight": 0,
+      "senses": 1,
+      "prefetch_senses": 0,
+      "busy_sense_us": 0.5,
+      "measurement_busy_sense_us": 0.0,
+      "measurement_sense_starts": 0,
+      "busy_link_us": 0.5,
+      "measurement_busy_link_us": 0.0,
+      "page_outputs": 1,
+      "output_bytes": 1000,
+      "measurement_page_outputs": 0,
+      "measurement_output_bytes": 0,
+      "prefetch_outputs": 0,
+      "max_source_references": 1,
+      "max_gpu_queue": 2,
+      "gpu_busy_us": 11.585806454467741,
+      "measurement_gpu_busy_us": 0.0,
+      "completed": 2,
+      "last_completion_us": 12.585806454467741,
+      "drain_end_us": 12.585806454467741,
+      "events": 9,
+      "physical_prefetch_reads": 0,
+      "owner_unused_prefetch": 0,
+      "other_query_used_prefetch": 0,
+      "owner_unused_but_other_used_prefetch": 0,
+      "globally_unused_prefetch": 0,
+      "globally_unused_prefetch_senses": 0,
+      "globally_unused_prefetch_bytes": 0,
+      "globally_unused_spec_sense_us": 0.0,
+      "globally_unused_spec_link_us": 0.0,
+      "measurement_globally_unused_spec_sense_us": 0,
+      "measurement_globally_unused_spec_link_us": 0
+    },
+    "timeline": [
+      {
+        "time_us": 0.0,
+        "arrived": 1,
+        "admitted": 1,
+        "completed": 0,
+        "pending": 0,
+        "active": 1,
+        "inflight": 1,
+        "gpu_queue_len": 0
+      },
+      {
+        "time_us": 1.0,
+        "arrived": 2,
+        "admitted": 2,
+        "completed": 0,
+        "pending": 0,
+        "active": 2,
+        "inflight": 0,
+        "gpu_queue_len": 2
+      },
+      {
+        "time_us": 12.585806454467741,
+        "arrived": 2,
+        "admitted": 2,
+        "completed": 1,
+        "pending": 0,
+        "active": 1,
+        "inflight": 0,
+        "gpu_queue_len": 0
+      },
+      {
+        "time_us": 12.585806454467741,
+        "arrived": 2,
+        "admitted": 2,
+        "completed": 2,
+        "pending": 0,
+        "active": 0,
+        "inflight": 0,
+        "gpu_queue_len": 0
+      }
+    ],
+    "config": {
+      "banks": 1,
+      "channels": 1,
+      "slots": 2,
+      "credits": 2,
+      "sense_us": 0.5,
+      "page_bytes": 1000,
+      "channel_bytes_per_us": 2000.0,
+      "host_cache_pages": 8,
+      "max_active": 2,
+      "global_spec_window": 2,
+      "per_query_spec_window": 2,
+      "exact_cost_by_count": null,
+      "exact_intercept_us": 0.0,
+      "exact_per_vector_us": 0.0,
+      "gpu_mode": "dispatch_microbatch_max32",
+      "gpu_max_batch": 32,
+      "gpu_lanes": 1,
+      "coalesce_same_time": true,
+      "measurement_start_us": null,
+      "measurement_end_us": null,
+      "record_operations": true,
+      "record_gpu_batches": true,
+      "record_timeline": true,
+      "max_events": 100000000
+    },
+    "gpu_kind_tasks": {
+      "exact": 2
+    },
+    "gpu_kind_busy_us": {
+      "exact": 11.585806454467741
+    },
+    "gpu_batch_histogram": {
+      "exact:2": 1
+    },
+    "gpu_batches": [
+      {
+        "start_us": 1.0,
+        "end_us": 12.585806454467741,
+        "kind": "exact",
+        "request_ids": [
+          0,
+          1
+        ],
+        "counts": [
+          1,
+          1
+        ]
+      }
+    ],
+    "host": "cloudsys01.engr.uconn.edu",
+    "global": {
+      "arrived": 2,
+      "admitted": 2,
+      "max_active": 2,
+      "max_inflight": 1,
+      "max_spec_inflight": 0,
+      "senses": 1,
+      "prefetch_senses": 0,
+      "busy_sense_us": 0.5,
+      "measurement_busy_sense_us": 0.0,
+      "measurement_sense_starts": 0,
+      "busy_link_us": 0.5,
+      "measurement_busy_link_us": 0.0,
+      "page_outputs": 1,
+      "output_bytes": 1000,
+      "measurement_page_outputs": 0,
+      "measurement_output_bytes": 0,
+      "prefetch_outputs": 0,
+      "max_source_references": 1,
+      "max_gpu_queue": 2,
+      "gpu_busy_us": 11.585806454467741,
+      "measurement_gpu_busy_us": 0.0,
+      "completed": 2,
+      "last_completion_us": 12.585806454467741,
+      "drain_end_us": 12.585806454467741,
+      "events": 9,
+      "physical_prefetch_reads": 0,
+      "owner_unused_prefetch": 0,
+      "other_query_used_prefetch": 0,
+      "owner_unused_but_other_used_prefetch": 0,
+      "globally_unused_prefetch": 0,
+      "globally_unused_prefetch_senses": 0,
+      "globally_unused_prefetch_bytes": 0,
+      "globally_unused_spec_sense_us": 0.0,
+      "globally_unused_spec_link_us": 0.0,
+      "measurement_globally_unused_spec_sense_us": 0,
+      "measurement_globally_unused_spec_link_us": 0
+    },
+    "operations": [
+      {
+        "page": 0,
+        "bank": 0,
+        "seq": 0,
+        "state": "done",
+        "prefetch": false,
+        "owner": 0,
+        "waiters": [
+          0
+        ],
+        "users": [
+          0
+        ],
+        "demand_time": 0.0,
+        "issue": 0.0,
+        "version": 2,
+        "sense": true,
+        "hit": false,
+        "sense_start_us": 0.0,
+        "ready_order": 0,
+        "transfer_start_us": 0.5,
+        "done": 1.0,
+        "source_refs": 0,
+        "last_source_release_us": 12.585806454467741
+      }
+    ],
+    "source_events": [
+      {
+        "time_us": 1.0,
+        "event": "hold",
+        "request_id": 0,
+        "allocation_id": 0,
+        "page": 0
+      },
+      {
+        "time_us": 12.585806454467741,
+        "event": "release",
+        "request_id": 0,
+        "allocation_id": 0,
+        "page": 0
+      }
+    ]
+  },
+  "zero_io": {
+    "requests": [
+      {
+        "query_index": 0,
+        "request_id": 0,
+        "arrival_us": 0.0,
+        "query_id": 0,
+        "waves": 1,
+        "hbf_demand_wait_us": 0.0,
+        "gpu_queue_wait_us": 0.0,
+        "gpu_service_us": 9.900129195161288,
+        "gpu_exact_queue_wait_us": 0.0,
+        "gpu_exact_service_us": 9.900129195161288,
+        "foreign_spec_inservice_bank_block_us": 0.0,
+        "globally_unused_foreign_spec_bank_block_us": 0.0,
+        "foreign_spec_inservice_link_block_us": 0.0,
+        "globally_unused_foreign_spec_link_block_us": 0.0,
+        "admission_us": 0.0,
+        "completion_us": 9.900129195161288,
+        "response_us": 9.900129195161288,
+        "service_response_us": 9.900129195161288,
+        "admission_wait_us": 0.0,
+        "host_hits": 0.0,
+        "shared_host_hits": 0.0,
+        "cross_query_inflight_merges": 0.0
+      },
+      {
+        "query_index": 1,
+        "request_id": 1,
+        "arrival_us": 1.0,
+        "query_id": 1,
+        "waves": 1,
+        "hbf_demand_wait_us": 0.0,
+        "gpu_queue_wait_us": 8.900129195161288,
+        "gpu_service_us": 9.900129195161288,
+        "gpu_exact_queue_wait_us": 8.900129195161288,
+        "gpu_exact_service_us": 9.900129195161288,
+        "foreign_spec_inservice_bank_block_us": 0.0,
+        "globally_unused_foreign_spec_bank_block_us": 0.0,
+        "foreign_spec_inservice_link_block_us": 0.0,
+        "globally_unused_foreign_spec_link_block_us": 0.0,
+        "admission_us": 1.0,
+        "completion_us": 19.800258390322576,
+        "response_us": 18.800258390322576,
+        "service_response_us": 18.800258390322576,
+        "admission_wait_us": 0.0,
+        "host_hits": 0.0,
+        "shared_host_hits": 0.0,
+        "cross_query_inflight_merges": 0.0
+      }
+    ],
+    "global_stats": {
+      "arrived": 2,
+      "admitted": 2,
+      "max_active": 2,
+      "max_gpu_queue": 1,
+      "gpu_busy_us": 19.800258390322576,
+      "measurement_gpu_busy_us": 0.0,
+      "completed": 2,
+      "last_completion_us": 19.800258390322576,
+      "drain_end_us": 19.800258390322576,
+      "events": 6,
+      "physical_prefetch_reads": 0,
+      "owner_unused_prefetch": 0,
+      "other_query_used_prefetch": 0,
+      "owner_unused_but_other_used_prefetch": 0,
+      "globally_unused_prefetch": 0,
+      "globally_unused_prefetch_senses": 0,
+      "globally_unused_prefetch_bytes": 0,
+      "globally_unused_spec_sense_us": 0.0,
+      "globally_unused_spec_link_us": 0.0,
+      "measurement_globally_unused_spec_sense_us": 0,
+      "measurement_globally_unused_spec_link_us": 0
+    },
+    "timeline": [
+      {
+        "time_us": 0.0,
+        "arrived": 1,
+        "admitted": 1,
+        "completed": 0,
+        "pending": 0,
+        "active": 1,
+        "inflight": 0,
+        "gpu_queue_len": 1
+      },
+      {
+        "time_us": 1.0,
+        "arrived": 2,
+        "admitted": 2,
+        "completed": 0,
+        "pending": 0,
+        "active": 2,
+        "inflight": 0,
+        "gpu_queue_len": 1
+      },
+      {
+        "time_us": 9.900129195161288,
+        "arrived": 2,
+        "admitted": 2,
+        "completed": 1,
+        "pending": 0,
+        "active": 1,
+        "inflight": 0,
+        "gpu_queue_len": 1
+      },
+      {
+        "time_us": 19.800258390322576,
+        "arrived": 2,
+        "admitted": 2,
+        "completed": 2,
+        "pending": 0,
+        "active": 0,
+        "inflight": 0,
+        "gpu_queue_len": 0
+      }
+    ],
+    "config": {
+      "banks": 1,
+      "channels": 1,
+      "slots": 2,
+      "credits": 2,
+      "sense_us": 0.5,
+      "page_bytes": 1000,
+      "channel_bytes_per_us": 2000.0,
+      "host_cache_pages": 8,
+      "max_active": 2,
+      "global_spec_window": 2,
+      "per_query_spec_window": 2,
+      "exact_cost_by_count": null,
+      "exact_intercept_us": 0.0,
+      "exact_per_vector_us": 0.0,
+      "gpu_mode": "dispatch_microbatch_max32",
+      "gpu_max_batch": 32,
+      "gpu_lanes": 1,
+      "coalesce_same_time": true,
+      "measurement_start_us": null,
+      "measurement_end_us": null,
+      "record_operations": true,
+      "record_gpu_batches": true,
+      "record_timeline": true,
+      "max_events": 100000000
+    },
+    "gpu_kind_tasks": {
+      "exact": 2
+    },
+    "gpu_kind_busy_us": {
+      "exact": 19.800258390322576
+    },
+    "gpu_batch_histogram": {
+      "exact:1": 2
+    },
+    "gpu_batches": [
+      {
+        "start_us": 0.0,
+        "end_us": 9.900129195161288,
+        "kind": "exact",
+        "request_ids": [
+          0
+        ],
+        "counts": [
+          1
+        ]
+      },
+      {
+        "start_us": 9.900129195161288,
+        "end_us": 19.800258390322576,
+        "kind": "exact",
+        "request_ids": [
+          1
+        ],
+        "counts": [
+          1
+        ]
+      }
+    ],
+    "host": "cloudsys01.engr.uconn.edu",
+    "global": {
+      "arrived": 2,
+      "admitted": 2,
+      "max_active": 2,
+      "max_gpu_queue": 1,
+      "gpu_busy_us": 19.800258390322576,
+      "measurement_gpu_busy_us": 0.0,
+      "completed": 2,
+      "last_completion_us": 19.800258390322576,
+      "drain_end_us": 19.800258390322576,
+      "events": 6,
+      "physical_prefetch_reads": 0,
+      "owner_unused_prefetch": 0,
+      "other_query_used_prefetch": 0,
+      "owner_unused_but_other_used_prefetch": 0,
+      "globally_unused_prefetch": 0,
+      "globally_unused_prefetch_senses": 0,
+      "globally_unused_prefetch_bytes": 0,
+      "globally_unused_spec_sense_us": 0.0,
+      "globally_unused_spec_link_us": 0.0,
+      "measurement_globally_unused_spec_sense_us": 0,
+      "measurement_globally_unused_spec_link_us": 0
+    },
+    "operations": [],
+    "source_events": []
+  },
+  "verdict": "PASS: removing all HBF I/O worsens q1 response and empirical p99 through batch splitting; optimal relaxed oracle may instead idle, so greedy replay is a witness not an optimum",
+  "q1_response_original_us": 11.585806454467741,
+  "q1_response_zero_io_us": 18.800258390322576
+}

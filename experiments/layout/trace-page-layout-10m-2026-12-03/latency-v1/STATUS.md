@@ -1,0 +1,11 @@
+# Status — completed conditional pilot
+
+- Simulator adapter complete: reuse existing EventLab + OnlineHbm; preserve physical page addresses, search decision barriers, page readiness, finite frames, GPU scoring/merge/control and overlap.
+- Correctness:9 independent small traces;18 event configurations;10 rejected mutations; independent chain/parallel timing fixtures; initial-image differential/high-page probes; merge-size boundary;2 rejected full-filesystem faults.96 real10M traces independently audited. All25 completed timing cases passed full ledger checks.
+-10M corpus timing pilot complete: fixed8-query bursts, single-query checks, overlap-off andGPU-cost×4 checks.4096-query recall evaluation;95.5% mean-curve interpolation.256 traces/variant were exported, but256-query latency and matched-recall width16 concurrency evaluation remain undone.
+- Results: conditional8-query mean response A20.067ms/B15.866ms/C14.804ms;C/B−6.69%. This is not hardware performance evidence or a statistically significant result. The current profile is GPU-service dominated; it does not establish a residualHBF critical-chain improvement against a fully optimized baseline.
+- Hardware acceptance=false. Existing demonstratorHBF profile andA6000 stage prototypes are uncalibrated as a whole. Page parsing/membership/native-controller costs are not fully calibrated. A's compatible full-page prescoring-without-navigation-expansion baseline has not been evaluated.
+- Root filesystem filled during execution. Incomplete outputs were excluded; only owned artifacts moved to/dev/shm/trace-page-layout-latency-20261203. Outputs now fail loudly onI/O errors. Root filled again later; all final result/archive writes stayed on tmpfs.
+- All owned replay/driver processes have finished. No other tasks were killed or changed. Execution briefly reached9 low-priority workers during adoption, then6nice19 workers; modeled budgets were unchanged.
+- Local durable copies: evidence/data_snapshot.tgz (SHA2565c1bcf2c3f3536dc4cdee16284f9e3ce345c5f34a3df455d633d7e888fc1a89b); evidence/event_evidence.tgz (SHA256476cc8da6547d4f8553c4c9deab50eb9e32e8611bead01512f0e1d4481dc9831). Remote tmpfs is volatile, not the sole archive.
+- See REPORT.md, REPORT_METHODS.md, PROTOCOL.md, analysis/results.json, analysis/endpoints.csv, and evidence/checks.json.

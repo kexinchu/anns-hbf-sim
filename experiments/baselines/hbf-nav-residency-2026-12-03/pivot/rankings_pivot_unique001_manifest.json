@@ -1,0 +1,97 @@
+{
+  "complete": true,
+  "identity": {
+    "driver_sha256": "e961f1d76715c90e2beaf76eb5a84809d8833b44a60d25699961e2241109895c",
+    "index": {
+      "path": "/dev/shm/hbf-diskann-kec23008-20261123/laion_unique_disk.index",
+      "bytes": 40978354176,
+      "mtime_ns": 1795473030302298563
+    },
+    "query": {
+      "path": "/home/kec23008/ANNS-Data/LAION10M/query.10k.fbin",
+      "bytes": 20480008,
+      "mtime_ns": 1773172815197229026
+    },
+    "pq_prefix": "/home/kec23008/hbf-diskann-2026-11-23/laion256_pq",
+    "pq_files": [
+      {
+        "path": "/home/kec23008/hbf-diskann-2026-11-23/laion256_pq_compressed.bin",
+        "bytes": 2561146888,
+        "mtime_ns": 1795473059303566775
+      },
+      {
+        "path": "/home/kec23008/hbf-diskann-2026-11-23/laion256_pq_pivots.bin",
+        "bytes": 531484,
+        "mtime_ns": 1795472875887551173
+      }
+    ]
+  },
+  "pivot_identity": {
+    "nav_index": "441584d4738141b9670034d3e89fe64e4c88fc8eb900eed1938bb57fb6b8433a",
+    "nav_index.data": "6b42674061c0013f4e18dd70102305c65d88d87930aa71486d669da4c728257d",
+    "map.txt": "2ec7a406a289599759b240ba0bb47de5e89f63aadabb59e18c00281f29cca869"
+  },
+  "pivot_prefix": "/home/kec23008/hbf-nav-residency-2026-12-03/pivot/pivot_100000",
+  "source_sha256": "04c938bc40df169630aed3393b7d7d1e0dcd1648a4eff7ba4249851f1ee0cd62",
+  "runner_sha256": "004e0b2cbdc6bb79f6951213c89843b0728210eb22d4ce81a7d2a3579332246a",
+  "semantic_report": "/home/kec23008/hbf-nav-residency-2026-12-03/native/semantic-unique-001/semantic_audit.json",
+  "semantic_report_sha256": "b6db1842613e26915d6893b7493f6446f96bc9b99d10457762a8eb36929ba3ce",
+  "pivot_semantic_report": "/home/kec23008/hbf-nav-residency-2026-12-03/native/pivot-semantic-unique-001/pivot_semantic_audit.json",
+  "pivot_semantic_report_sha256": "8df0c72582ca40e925f2a8fd5bbb9e413ec90dd2b9d9f5119884f3e43c0112b7",
+  "train_rows": [
+    0,
+    4096
+  ],
+  "validation_rows": [
+    4096,
+    4608
+  ],
+  "test_rows": [
+    4608,
+    8704
+  ],
+  "training_entry_kind": "pivot_per_query",
+  "training_entry_node": null,
+  "initial_entry_chargeable": true,
+  "first_chargeable_step": 0,
+  "paths_include_initial_entry": true,
+  "source_step0_provenance": [
+    {
+      "rows": [
+        0,
+        4096
+      ],
+      "source": "train_pivot_deferred_4g/expanded.bin",
+      "action": "first node matches logged pivot local/global translation; original graph entry fetched through submit_ssd and IS chargeable"
+    }
+  ],
+  "query_identity_rule": "driver offset0; trace-local query IDs equal source rows0:4096",
+  "navigation": {
+    "L": 768,
+    "batch": 32,
+    "contexts": 4,
+    "terminal_R": 128,
+    "cache": "none",
+    "pivot": "/home/kec23008/hbf-nav-residency-2026-12-03/pivot/pivot_100000",
+    "budget_bytes": 4294967296
+  },
+  "train_paths_sha256": "45028370aab2c2a6d51c396038f502c77e2d822bf600cdebbaabf120a8288b98",
+  "expanded_sha256": "37625ab499aead1fef8fd93c8140fef64d72899e0b41fe2ae77b2c02c3e85fac",
+  "entry_ids_sha256": "9981051a924d356fa431684612c466d5ed6d516b6cc62d2c947069079952883e",
+  "pivot_local_entry_ids_sha256": "02cff30b1d1704246f794809f356a75363e9f8acfd3a455352219fc0c0e0a639",
+  "total_visits": 3145705,
+  "scope": "Pivot-specific training only; train frequency, page cache, and conditional adjacency from this source. Charge step0; no fixed uncharged starter. Instrumented timing is not endpoint performance.",
+  "entry_ids_path": "/home/kec23008/hbf-nav-residency-2026-12-03/rankings_pivot_unique001/entry_ids.npy",
+  "artifact_status": "corrected_fresh_native_single_source",
+  "source_training_manifest": "/home/kec23008/hbf-nav-residency-2026-12-03/native/pivot-training-unique-001/training_manifest.json",
+  "source_training_manifest_sha256": "ccc74ac551727248810f91adc5b0042e434b4c4ec8decc2f20f49418b166f596",
+  "preparation_script_sha256": "3b550dd3c5abf2761b80d55b4239e983d81addc5fdad6c759833c968dc30f1f9",
+  "files": {
+    "frequency_tie_onehop.u32": "09ddfcaa4d15528d643075ba4e8ebf9add725f7c35424de7e4a9b0cc7865efda",
+    "frequency.u32": "2372c725b2871fc6a4c6a3164143d17b3930a057253a8de7a6d02231f4e9d35f",
+    "frequency_onehop.u32": "a221c511bbc0bae946c730c55557a8dec11cb44cae6671fce1eca08059ce2be3"
+  },
+  "ranking_rule": "visit frequency including resident entry; onehop score=freq+0.1 neighbor-distributed freq; strong-hot frequency primary, onehop rank then ID ties",
+  "numerical_execution": "remote CPU only; no calibration or test reads",
+  "unique_visited": 2411245
+}

@@ -1,0 +1,56 @@
+{
+  "selection": {
+    "gorder": {
+      "ordinary": "policy=ordinary_candidate_k=8_budget=128",
+      "proposed": "policy=rank_budget=64"
+    },
+    "porder": {
+      "ordinary": "policy=ordinary_candidate_k=8_budget=128",
+      "proposed": "policy=rank_budget=128"
+    }
+  },
+  "selection_split": "validation256",
+  "test_split": "holdout1024",
+  "screening": "first64 validation queries for all configs; top4 each family reranked on full256",
+  "simulator_sha256": "164532494029f365cee6b3be4b08860c111388767b8f7abcc6b9029fcfcba4b7",
+  "config": {
+    "banks": 256,
+    "channels": 16,
+    "slots": 2,
+    "credits": 32,
+    "sense_us": 2.72,
+    "page_bytes": 4096,
+    "channel_bytes_per_us": 24000.0,
+    "host_cache_pages": 256,
+    "compute_us_per_wave": 0.0,
+    "compute_us_per_vector": 0.0,
+    "policy_overhead_us": 0.0
+  },
+  "no_test_tuning": true,
+  "specifications": {
+    "gorder": {
+      "ordinary": {
+        "policy": "ordinary",
+        "candidate_k": 8,
+        "budget": 128
+      },
+      "proposed": {
+        "policy": "rank",
+        "budget": 64
+      }
+    },
+    "porder": {
+      "ordinary": {
+        "policy": "ordinary",
+        "candidate_k": 8,
+        "budget": 128
+      },
+      "proposed": {
+        "policy": "rank",
+        "budget": 128
+      }
+    }
+  },
+  "metric_extended_source_sha256": "08b1bef6a691700ccf255e0f33f354b58b66cdbcd51212b77a649d001eaf598f",
+  "source_provenance_note": "Primary process imported simulator_before_posthoc.py content; current simulator adds posthoc metrics only, old metric and time parity verified in posthoc_metric_parity.json. Policy selection unchanged."
+}

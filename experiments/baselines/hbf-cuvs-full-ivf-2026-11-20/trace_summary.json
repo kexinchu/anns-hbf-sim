@@ -1,0 +1,326 @@
+[
+  {
+    "name": "composed_B2048_0",
+    "wall_ms": 53.510698,
+    "kernels": [
+      {
+        "name": "void cutlass_grouped<(int)64, (int)128, (int)32, (int)64, (bool)0>(Args)",
+        "ms": 33.053893,
+        "count": 1
+      },
+      {
+        "name": "void official_select<(int)2, (int)32, (int)2>(Args, int)",
+        "ms": 10.160402,
+        "count": 1
+      },
+      {
+        "name": "pack_queries",
+        "ms": 0.818757,
+        "count": 1
+      },
+      {
+        "name": "void faiss::gpu::blockSelect<float, long, (bool)1, (int)256, (int)4, (int)128>(faiss::gpu::Tensor<T1, (int)2, (bool)1, long, faiss::gpu::traits::DefaultPtrTraits>, faiss::gpu::Tensor<T1, (int)2, (bool)1, long, faiss::gpu::traits::DefaultPtrTraits>, faiss::gpu::Tensor<T2, (int)2, (bool)1, long, faiss::gpu::traits::DefaultPtrTraits>, T1, T2, int)",
+        "ms": 0.7201310000000001,
+        "count": 4
+      },
+      {
+        "name": "merge",
+        "ms": 0.649091,
+        "count": 2
+      },
+      {
+        "name": "ampere_sgemm_128x64_tn",
+        "ms": 0.30256,
+        "count": 4
+      },
+      {
+        "name": "group",
+        "ms": 0.042912,
+        "count": 1
+      },
+      {
+        "name": "cupy_take",
+        "ms": 0.024992,
+        "count": 2
+      },
+      {
+        "name": "void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::scan::DeviceScanKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::scan::policy_hub<long, long, long, unsigned int, cuda::std::__4::plus<void>>::Policy1000, long *, long *, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::ScanTileState<long, (bool)1>, cuda::std::__4::plus<void>, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::NullType, unsigned int, long, (bool)0, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::NullType>(T2, T3, T4, int, T5, T6, T7)",
+        "ms": 0.019072,
+        "count": 5
+      },
+      {
+        "name": "cupy_copy__int64_int64",
+        "ms": 0.013249,
+        "count": 4
+      },
+      {
+        "name": "void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::scan::DeviceScanInitKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::ScanTileState<long, (bool)1>>(T1, int)",
+        "ms": 0.005856,
+        "count": 5
+      },
+      {
+        "name": "void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::DeviceReduceKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::policy_hub<long, unsigned int, cuda::std::__4::plus<void>>::Policy1000, long *, unsigned int, cuda::std::__4::plus<void>, long, cuda::std::__4::identity>(T2, T5 *, T3, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::GridEvenShare<T3>, T4, T6)",
+        "ms": 0.004832,
+        "count": 1
+      },
+      {
+        "name": "cupy_add__int32_int_int32",
+        "ms": 0.004255,
+        "count": 3
+      },
+      {
+        "name": "cupy_copy__int32_int64",
+        "ms": 0.004128,
+        "count": 3
+      },
+      {
+        "name": "cupy_floor_divide__int32_int_int32",
+        "ms": 0.004098,
+        "count": 3
+      },
+      {
+        "name": "cupy_subtract__int32_int_int32",
+        "ms": 0.0038720000000000004,
+        "count": 3
+      },
+      {
+        "name": "cupy_multiply__int64_int_int64",
+        "ms": 0.002752,
+        "count": 2
+      },
+      {
+        "name": "cupy_multiply__int64_int32_int64",
+        "ms": 0.0026880000000000003,
+        "count": 2
+      },
+      {
+        "name": "void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::DeviceReduceSingleTileKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::policy_hub<long, unsigned int, cuda::std::__4::plus<void>>::Policy1000, long *, long *, int, cuda::std::__4::plus<void>, long, long, cuda::std::__4::identity>(T2, T3, T4, T5, T6, T8)",
+        "ms": 0.002304,
+        "count": 1
+      },
+      {
+        "name": "void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::DeviceReduceSingleTileKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::policy_hub<long, unsigned int, cuda::__4::maximum<void>>::Policy1000, long *, long *, unsigned int, cuda::__4::maximum<void>, long, long, cuda::std::__4::identity>(T2, T3, T4, T5, T6, T8)",
+        "ms": 0.002176,
+        "count": 1
+      },
+      {
+        "name": "cupy_copy__int64_int32",
+        "ms": 0.001824,
+        "count": 1
+      },
+      {
+        "name": "cupy_fill",
+        "ms": 0.001728,
+        "count": 1
+      },
+      {
+        "name": "cupy_multiply__int32_int64_int64",
+        "ms": 0.0016,
+        "count": 1
+      },
+      {
+        "name": "cupy_subtract__int64_int64_int64",
+        "ms": 0.001408,
+        "count": 1
+      },
+      {
+        "name": "cupy_arange__int_int_int64",
+        "ms": 0.001119,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "name": "cuvs_full_B2048_0",
+    "wall_ms": 1350.0245,
+    "kernels": [
+      {
+        "name": "void cuvs::neighbors::ivf_flat::detail::interleaved_scan_kernel<(int)16, (int)4, (bool)0, (bool)0, float, float, long, cuvs::neighbors::filtering::ivf_to_sample_filter<long, cuvs::neighbors::filtering::none_sample_filter>, cuvs::neighbors::ivf_flat::detail::inner_prod_dist<(int)4, float, float>, raft::identity_op>(T9, T10, unsigned int, const T5 *, const unsigned int *, const T5 *const *, const unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, T8, unsigned int *, float *)",
+        "ms": 1348.409295,
+        "count": 1
+      },
+      {
+        "name": "void raft::matrix::detail::select::warpsort::block_kernel<raft::matrix::detail::select::warpsort::warp_sort_distributed_ext, (int)256, (bool)0, float, unsigned int>(const T4 *, const T5 *, const T5 *, unsigned long, T5, int, T4 *, T5 *)",
+        "ms": 0.278817,
+        "count": 1
+      },
+      {
+        "name": "ampere_sgemm_128x64_tn",
+        "ms": 0.187233,
+        "count": 1
+      },
+      {
+        "name": "void cuvs::neighbors::ivf::detail::postprocess_neighbors_kernel<(int)256, long, long>(T2 *, const unsigned int *, const T3 *const *, const unsigned int *, const unsigned int *, unsigned int, unsigned int, unsigned int)",
+        "ms": 0.0088,
+        "count": 1
+      },
+      {
+        "name": "void cuvs::neighbors::ivf::detail::calc_chunk_indices_kernel<(int)256>(unsigned int, const unsigned int *, const unsigned int *, unsigned int *, unsigned int *)",
+        "ms": 0.008481,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "name": "composed_B2048_1",
+    "wall_ms": 48.540681,
+    "kernels": [
+      {
+        "name": "void cutlass_grouped<(int)64, (int)128, (int)32, (int)64, (bool)0>(Args)",
+        "ms": 34.055339,
+        "count": 1
+      },
+      {
+        "name": "void official_select<(int)2, (int)32, (int)2>(Args, int)",
+        "ms": 10.194963,
+        "count": 1
+      },
+      {
+        "name": "pack_queries",
+        "ms": 0.812069,
+        "count": 1
+      },
+      {
+        "name": "void faiss::gpu::blockSelect<float, long, (bool)1, (int)256, (int)4, (int)128>(faiss::gpu::Tensor<T1, (int)2, (bool)1, long, faiss::gpu::traits::DefaultPtrTraits>, faiss::gpu::Tensor<T1, (int)2, (bool)1, long, faiss::gpu::traits::DefaultPtrTraits>, faiss::gpu::Tensor<T2, (int)2, (bool)1, long, faiss::gpu::traits::DefaultPtrTraits>, T1, T2, int)",
+        "ms": 0.768067,
+        "count": 4
+      },
+      {
+        "name": "merge",
+        "ms": 0.6385000000000001,
+        "count": 2
+      },
+      {
+        "name": "ampere_sgemm_128x64_tn",
+        "ms": 0.276323,
+        "count": 4
+      },
+      {
+        "name": "group",
+        "ms": 0.041376,
+        "count": 1
+      },
+      {
+        "name": "cupy_take",
+        "ms": 0.025312,
+        "count": 2
+      },
+      {
+        "name": "void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::scan::DeviceScanKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::scan::policy_hub<long, long, long, unsigned int, cuda::std::__4::plus<void>>::Policy1000, long *, long *, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::ScanTileState<long, (bool)1>, cuda::std::__4::plus<void>, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::NullType, unsigned int, long, (bool)0, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::NullType>(T2, T3, T4, int, T5, T6, T7)",
+        "ms": 0.018109999999999998,
+        "count": 5
+      },
+      {
+        "name": "cupy_copy__int64_int64",
+        "ms": 0.012222,
+        "count": 4
+      },
+      {
+        "name": "void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::scan::DeviceScanInitKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::ScanTileState<long, (bool)1>>(T1, int)",
+        "ms": 0.005631000000000001,
+        "count": 5
+      },
+      {
+        "name": "void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::DeviceReduceKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::policy_hub<long, unsigned int, cuda::std::__4::plus<void>>::Policy1000, long *, unsigned int, cuda::std::__4::plus<void>, long, cuda::std::__4::identity>(T2, T5 *, T3, cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::GridEvenShare<T3>, T4, T6)",
+        "ms": 0.0048,
+        "count": 1
+      },
+      {
+        "name": "cupy_add__int32_int_int32",
+        "ms": 0.004,
+        "count": 3
+      },
+      {
+        "name": "cupy_copy__int32_int64",
+        "ms": 0.003936,
+        "count": 3
+      },
+      {
+        "name": "cupy_floor_divide__int32_int_int32",
+        "ms": 0.0038729999999999997,
+        "count": 3
+      },
+      {
+        "name": "cupy_subtract__int32_int_int32",
+        "ms": 0.0036160000000000003,
+        "count": 3
+      },
+      {
+        "name": "cupy_multiply__int64_int_int64",
+        "ms": 0.002657,
+        "count": 2
+      },
+      {
+        "name": "cupy_multiply__int64_int32_int64",
+        "ms": 0.002592,
+        "count": 2
+      },
+      {
+        "name": "void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::DeviceReduceSingleTileKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::policy_hub<long, unsigned int, cuda::std::__4::plus<void>>::Policy1000, long *, long *, int, cuda::std::__4::plus<void>, long, long, cuda::std::__4::identity>(T2, T3, T4, T5, T6, T8)",
+        "ms": 0.002273,
+        "count": 1
+      },
+      {
+        "name": "void cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::DeviceReduceSingleTileKernel<cub::CUB_300102_SM_500_520_600_610_700_750_800_860_890_900_1000_1200::detail::reduce::policy_hub<long, unsigned int, cuda::__4::maximum<void>>::Policy1000, long *, long *, unsigned int, cuda::__4::maximum<void>, long, long, cuda::std::__4::identity>(T2, T3, T4, T5, T6, T8)",
+        "ms": 0.002112,
+        "count": 1
+      },
+      {
+        "name": "cupy_copy__int64_int32",
+        "ms": 0.001984,
+        "count": 1
+      },
+      {
+        "name": "cupy_fill",
+        "ms": 0.001728,
+        "count": 1
+      },
+      {
+        "name": "cupy_multiply__int32_int64_int64",
+        "ms": 0.001664,
+        "count": 1
+      },
+      {
+        "name": "cupy_subtract__int64_int64_int64",
+        "ms": 0.001344,
+        "count": 1
+      },
+      {
+        "name": "cupy_arange__int_int_int64",
+        "ms": 0.00112,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "name": "cuvs_full_B2048_1",
+    "wall_ms": 1347.765298,
+    "kernels": [
+      {
+        "name": "void cuvs::neighbors::ivf_flat::detail::interleaved_scan_kernel<(int)16, (int)4, (bool)0, (bool)0, float, float, long, cuvs::neighbors::filtering::ivf_to_sample_filter<long, cuvs::neighbors::filtering::none_sample_filter>, cuvs::neighbors::ivf_flat::detail::inner_prod_dist<(int)4, float, float>, raft::identity_op>(T9, T10, unsigned int, const T5 *, const unsigned int *, const T5 *const *, const unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, unsigned int, T8, unsigned int *, float *)",
+        "ms": 1346.672274,
+        "count": 1
+      },
+      {
+        "name": "void raft::matrix::detail::select::warpsort::block_kernel<raft::matrix::detail::select::warpsort::warp_sort_distributed_ext, (int)256, (bool)0, float, unsigned int>(const T4 *, const T5 *, const T5 *, unsigned long, T5, int, T4 *, T5 *)",
+        "ms": 0.298337,
+        "count": 1
+      },
+      {
+        "name": "ampere_sgemm_128x64_tn",
+        "ms": 0.203297,
+        "count": 1
+      },
+      {
+        "name": "void cuvs::neighbors::ivf::detail::calc_chunk_indices_kernel<(int)256>(unsigned int, const unsigned int *, const unsigned int *, unsigned int *, unsigned int *)",
+        "ms": 0.009248,
+        "count": 1
+      },
+      {
+        "name": "void cuvs::neighbors::ivf::detail::postprocess_neighbors_kernel<(int)256, long, long>(T2 *, const unsigned int *, const T3 *const *, const unsigned int *, const unsigned int *, unsigned int, unsigned int, unsigned int)",
+        "ms": 0.008641,
+        "count": 1
+      }
+    ]
+  }
+]

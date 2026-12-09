@@ -1,0 +1,134 @@
+{
+  "timestamp_utc": "2026-11-16T15:32:09.871718+00:00",
+  "host": "cloudsys01.engr.uconn.edu",
+  "phase": "after",
+  "checks": {
+    "module": {
+      "path": "/home/kec23008/hbf-pq-prefetch-remote/hnsw-cheap-prefetch/candidate_twophase_experiment.py",
+      "expected": "5d12d3397d4687c82d89446d1baf9d031e5f38cb36d8efe4824535ebeb7bdcfb",
+      "actual": "5d12d3397d4687c82d89446d1baf9d031e5f38cb36d8efe4824535ebeb7bdcfb"
+    },
+    "simulator": {
+      "path": "/home/kec23008/hbf-pq-prefetch-remote/hnsw-cheap-prefetch/twophase_scenario_simulator.py",
+      "expected": "1df991cc5313aec0423f61c025289d82fe7e53b8b9f86b40c89b7ad0b239ed91",
+      "actual": "1df991cc5313aec0423f61c025289d82fe7e53b8b9f86b40c89b7ad0b239ed91"
+    },
+    "/home/kec23008/hbf-pq-prefetch-remote/hnsw-cheap-prefetch/gpu_candidate_gate_wide_extended_profile.json": {
+      "expected": "070161097a89a831f916ce58bd7f2cc07b43267d28d37b29b73b86032a9cb60d",
+      "actual": "070161097a89a831f916ce58bd7f2cc07b43267d28d37b29b73b86032a9cb60d"
+    },
+    "/home/kec23008/hbf-pq-prefetch-remote/hnsw-cheap-prefetch/gpu_candidate_no_gate_profile.json": {
+      "expected": "82e4968a3485656e089071e8c6b3628f2f3011a91ae043cd34ffadffcdb5b19a",
+      "actual": "82e4968a3485656e089071e8c6b3628f2f3011a91ae043cd34ffadffcdb5b19a"
+    },
+    "config_gorder": {
+      "candidate_no_gate": true,
+      "pre_queue_k": 4,
+      "window": 128
+    },
+    "config_porder": {
+      "candidate_no_gate": true,
+      "pre_queue_k": 4,
+      "window": 128
+    }
+  },
+  "score_domain": {
+    "frontier_all_finite": true,
+    "queue_all_finite": true,
+    "ids_equal_reservation": true
+  },
+  "ledgers": {
+    "gorder": {
+      "ordinary": {
+        "pool_mib": 16,
+        "pool_bytes": 16777216,
+        "concurrency": 1,
+        "code_bytes": 0,
+        "asset_bytes": 0,
+        "query_scratch_bytes": 0,
+        "ranking_scratch_bytes_per_query": 0,
+        "cache_directory_bytes": 500000,
+        "cache_metadata_bytes_per_page": 16,
+        "cache_pages": 3958,
+        "cache_payload_bytes": 16211968,
+        "cache_entry_metadata_bytes": 63328,
+        "feasible": true,
+        "accounted_bytes": 16775296,
+        "unused_bytes": 1920,
+        "common_graph_upper_vectors_maps_search_state": "same for both; excluded from incremental pool"
+      },
+      "candidate": {
+        "pool_mib": 16,
+        "pool_bytes": 16777216,
+        "concurrency": 1,
+        "code_bytes": 8000000,
+        "asset_bytes": 139276,
+        "query_scratch_bytes": 9216,
+        "ranking_scratch_bytes_per_query": 1024,
+        "cache_directory_bytes": 500000,
+        "cache_metadata_bytes_per_page": 16,
+        "cache_pages": 1976,
+        "cache_payload_bytes": 8093696,
+        "cache_entry_metadata_bytes": 31616,
+        "feasible": true,
+        "accounted_bytes": 16773804,
+        "unused_bytes": 3412,
+        "common_graph_upper_vectors_maps_search_state": "same for both; excluded from incremental pool"
+      }
+    },
+    "porder": {
+      "ordinary": {
+        "pool_mib": 16,
+        "pool_bytes": 16777216,
+        "concurrency": 1,
+        "code_bytes": 0,
+        "asset_bytes": 0,
+        "query_scratch_bytes": 0,
+        "ranking_scratch_bytes_per_query": 0,
+        "cache_directory_bytes": 500000,
+        "cache_metadata_bytes_per_page": 16,
+        "cache_pages": 3958,
+        "cache_payload_bytes": 16211968,
+        "cache_entry_metadata_bytes": 63328,
+        "feasible": true,
+        "accounted_bytes": 16775296,
+        "unused_bytes": 1920,
+        "common_graph_upper_vectors_maps_search_state": "same for both; excluded from incremental pool"
+      },
+      "candidate": {
+        "pool_mib": 16,
+        "pool_bytes": 16777216,
+        "concurrency": 1,
+        "code_bytes": 8000000,
+        "asset_bytes": 139276,
+        "query_scratch_bytes": 9216,
+        "ranking_scratch_bytes_per_query": 1024,
+        "cache_directory_bytes": 500000,
+        "cache_metadata_bytes_per_page": 16,
+        "cache_pages": 1976,
+        "cache_payload_bytes": 8093696,
+        "cache_entry_metadata_bytes": 31616,
+        "feasible": true,
+        "accounted_bytes": 16773804,
+        "unused_bytes": 3412,
+        "common_graph_upper_vectors_maps_search_state": "same for both; excluded from incremental pool"
+      }
+    }
+  },
+  "source_hashes": {
+    "residual_analysis/prepare_confirmation.py": "74a99e4fb7847f369b78ac0a384e6f4f0a9fa916969c32d500b27faba93810b2",
+    "residual_analysis/run_confirmation.py": "f51a0eaa39122ca2c44864f71396f05550924823f70158490a540c1c4ed37138",
+    "candidate_twophase_experiment.py": "5d12d3397d4687c82d89446d1baf9d031e5f38cb36d8efe4824535ebeb7bdcfb",
+    "twophase_scenario_simulator.py": "1df991cc5313aec0423f61c025289d82fe7e53b8b9f86b40c89b7ad0b239ed91",
+    "remote_oracle_controls.py": "46f734fe9504106dedf4c06efbd96bd4b0ca8e39f434c35a6aa5ac37ac678cae",
+    "remote_oracle_simulator.py": "fbc1d43c0c9d0d0b7a0bef419e65fb5fec4fcfc03d363a65f6b0262d69cca0dd"
+  },
+  "freeze_sha256": "2d1dd4157a135cd3c07fc676c130ae90d2a87991f504e4407a64f240963cdab2",
+  "native_frontier_top2_parity_validation_waves": 17044,
+  "native_frontier_top2_mismatches": 0,
+  "notes": [
+    "No replay, scoring, or selection run by this audit.",
+    "Native kernel uses isfinite output sentinel; current confirmation and validation score domain is finite. The synthetic infinity policy test is not a native parity claim.",
+    "Run script records hashes but does not enforce frozen source hashes; this independent audit enforces them."
+  ]
+}

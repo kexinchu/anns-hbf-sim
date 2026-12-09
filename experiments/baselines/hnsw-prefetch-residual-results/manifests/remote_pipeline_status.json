@@ -1,0 +1,148 @@
+{
+  "host": "cloudsys01.engr.uconn.edu",
+  "python": "/home/kec23008/hbf-pq-prefetch-remote/.venv/bin/python",
+  "versions": {
+    "python": "3.13.12",
+    "numpy": "2.4.3",
+    "faiss": "1.13.2",
+    "h5py": "3.16.0"
+  },
+  "seeds": {
+    "database_code_training": 20261117,
+    "query_calibration": 20261118,
+    "fresh_query_selection": 20261118
+  },
+  "pid": 2351711,
+  "started_unix": 1794803060.6842544,
+  "steps": [
+    {
+      "script": "prepare_codes.py",
+      "log": "/home/kec23008/hbf-pq-prefetch-remote/hnsw-cheap-prefetch/remote_prepare_codes.log",
+      "started_unix": 1794802831.0756104,
+      "pid": 2349022,
+      "returncode": 0,
+      "seconds": 18.50816583633423
+    },
+    {
+      "script": "build_traces.py",
+      "log": "/home/kec23008/hbf-pq-prefetch-remote/hnsw-cheap-prefetch/remote_build_traces.log",
+      "started_unix": 1794802849.780185,
+      "pid": 2349214,
+      "returncode": 1,
+      "seconds": 0.9619948863983154
+    },
+    {
+      "script": "build_traces.py",
+      "source_sha256": "f6ebabee4c96d2fa15daaf224cd1cb0e3bf62b1b6afc1b1d14b2537df258f5d6",
+      "log": "/home/kec23008/hbf-pq-prefetch-remote/hnsw-cheap-prefetch/remote_build_traces.log",
+      "started_unix": 1794803060.6846488,
+      "pid": 2351776,
+      "returncode": 0,
+      "seconds": 57.76631498336792
+    },
+    {
+      "script": "pq_residual_calibration.py",
+      "source_sha256": "cb8e318c5b0ca4d7bd8c179b3af7a2137e262bc4e846218a23667ad42d402eeb",
+      "log": "/home/kec23008/hbf-pq-prefetch-remote/hnsw-cheap-prefetch/remote_pq_residual_calibration.log",
+      "started_unix": 1794803118.4521177,
+      "pid": 2352344,
+      "returncode": 0,
+      "seconds": 3.25386118888855
+    },
+    {
+      "script": "fit_query_calibration.py",
+      "source_sha256": "cb6fb9922976ad9055b3826bc314c994e8196233be311da6598ebecf6adb2d7e",
+      "log": "/home/kec23008/hbf-pq-prefetch-remote/hnsw-cheap-prefetch/remote_fit_query_calibration.log",
+      "started_unix": 1794803121.7337568,
+      "pid": 2352435,
+      "returncode": 0,
+      "seconds": 2.807894706726074
+    },
+    {
+      "script": "export_gated_exact.py",
+      "source_sha256": "522d5f7cec9d24d2da53f6ceba444e781196cc237bc1106ae4ee8089f30f6c48",
+      "log": "/home/kec23008/hbf-pq-prefetch-remote/hnsw-cheap-prefetch/remote_export_gated_exact.log",
+      "started_unix": 1794803124.558285,
+      "pid": 2352441,
+      "returncode": 0,
+      "seconds": 8.434596300125122
+    },
+    {
+      "script": "precompute_scores.py",
+      "source_sha256": "972ef7617fa8380ae2399541cbbafd864e81245b8ec115e736fde2aaec5e6dc2",
+      "log": "/home/kec23008/hbf-pq-prefetch-remote/hnsw-cheap-prefetch/remote_precompute_scores.log",
+      "started_unix": 1794803132.9943285,
+      "pid": 2352460,
+      "returncode": 0,
+      "seconds": 8.61380124092102
+    },
+    {
+      "script": "diagnose_predictors.py",
+      "source_sha256": "88b5dfb48275cf8cb77c5c4a6f418d2edf7ebfef58e2ce408245c6cedd1ab039",
+      "log": "/home/kec23008/hbf-pq-prefetch-remote/hnsw-cheap-prefetch/remote_diagnose_predictors.log",
+      "started_unix": 1794803141.6209002,
+      "pid": 2352483,
+      "returncode": 0,
+      "seconds": 4.548581838607788
+    },
+    {
+      "script": "diagnose_gates.py",
+      "source_sha256": "6773d298c0629d122d9d4f778c806268061f893bfd8287ba13f3b8f97272e7f1",
+      "log": "/home/kec23008/hbf-pq-prefetch-remote/hnsw-cheap-prefetch/remote_diagnose_gates.log",
+      "started_unix": 1794803146.186495,
+      "pid": 2352499,
+      "returncode": 0,
+      "seconds": 7.123679161071777
+    },
+    {
+      "script": "budget.py",
+      "source_sha256": "e13b1e69fbe3865daca271eede9b047d41d5e2d8aa1ebeb3d39cb554c2b59bd9",
+      "log": "/home/kec23008/hbf-pq-prefetch-remote/hnsw-cheap-prefetch/remote_budget.log",
+      "started_unix": 1794803153.3114107,
+      "pid": 2352507,
+      "returncode": 0,
+      "seconds": 0.25981903076171875
+    }
+  ],
+  "assets_ready": true,
+  "resumed_from_pid": 2349021,
+  "active_step": null,
+  "finished_unix": 1794803153.5721047,
+  "source_sha256": {
+    "gpu_prepare_inputs.py": "6e7e56cb6dbaaa10c20d17dfd7466d02c2b516d17a0c07312edbdd37e3c2bb7c",
+    "precompute_scores.py": "972ef7617fa8380ae2399541cbbafd864e81245b8ec115e736fde2aaec5e6dc2",
+    "test_simulator.py": "e78c1470b2929ed3d8b0617c1bf8f3d30adeefd5914282bf62a7c6e2abb32dd0",
+    "remote_experiment.py": "291951bfa4859957ec74771313fe63569c38e44f585caef47485297abb4f9bf9",
+    "native_fast_control.py": "1aee90dbee47ff399a11f89f68ee86e96ef875ce5e239b2218de687c334ea7a7",
+    "prepare_codes.py": "c851235d4539737eba06d5a331856d40bea7ce5e4cd09d4b9cafcce6e766cdec",
+    "remote_pipeline.py": "595fe299d4f1ed699d0143ba34b6b5e94bad82a094161b673ec74695aeb31858",
+    "run_streaming_refill.py": "9ca2a157b0dedc5a0c49b9a275f2b823f1997b3e41497a5e0494cffb63124305",
+    "experiment.py": "d13c1dd90181c95d8c5d042f5bf3e583595f87779a6611f710f8c1f5c6975715",
+    "run_experiments.py": "0e6ecb5d1e506d65e9f36d7e21504efe4de7e6e570fb55874fb543fc593164f7",
+    "update_cost_profile.py": "cc8ed608c3dd57048c831cb0ceda1945985aae79253d9e14e41950200dced97a",
+    "test_streaming.py": "21515a0ba3890b6b29529833b32bd657af84056c47b592caf93dfbdd5dc67564",
+    "check_native_scores.py": "ba46c1565d5e9a5563d3c6f9c80e8d3dc76b76a8884c5984a002c54be542add7",
+    "fit_query_calibration.py": "cb6fb9922976ad9055b3826bc314c994e8196233be311da6598ebecf6adb2d7e",
+    "budget.py": "e13b1e69fbe3865daca271eede9b047d41d5e2d8aa1ebeb3d39cb554c2b59bd9",
+    "native_exact_benchmark.py": "ce02be4495f56f37f8a472fc2eb3ca5f4783b059997c51356e18cf84a16405ac",
+    "run_oracle_controls.py": "91f9f6085aa0e3c1f5c687036f4adfdabb9183c3ce061119a9bec5f8c3f4c5d2",
+    "diagnose_predictors.py": "88b5dfb48275cf8cb77c5c4a6f418d2edf7ebfef58e2ce408245c6cedd1ab039",
+    "scenario_experiment.py": "079213df3e5a46bbd1f48ad5db37b3ae8d961aa1b8710466a137c389ee5593c8",
+    "streaming_policy.py": "569b750623d459ce27cae4048cd742ed6384562f6a9add0fbfc99ba07347bb8f",
+    "export_gated_exact.py": "522d5f7cec9d24d2da53f6ceba444e781196cc237bc1106ae4ee8089f30f6c48",
+    "build_traces.py": "f6ebabee4c96d2fa15daaf224cd1cb0e3bf62b1b6afc1b1d14b2537df258f5d6",
+    "diagnose_gates.py": "6773d298c0629d122d9d4f778c806268061f893bfd8287ba13f3b8f97272e7f1",
+    "native_benchmark.py": "e2726fb80738609f34e7c0d36e42960bf1b2fe71603b978d7293f81b565f40b8",
+    "native_neon_control.py": "49a80c6a85d31cd4c7d065ea419a6ef3fbc9527efcb6f7064ea96ca1dfdd0c56",
+    "streaming_simulator.py": "95d41fe9eddc5075f7e8d0d81af62d1b64f14b15d2b2b172d32a398d9028e514",
+    "surrogates.py": "78cafe67a13e79b48c3d593ef44c0bd82d957fc46d43ddb285d6112ad203bccf",
+    "test_remote_policy.py": "18ba1503fcb555e1e74ab2e42295e9ee86f9455411d15f35d574039e3e6fcef3",
+    "pq_residual_calibration.py": "cb8e318c5b0ca4d7bd8c179b3af7a2137e262bc4e846218a23667ad42d402eeb",
+    "simulator.py": "56620e28d36226b53589f3a44212ac7e93491d0f4a0f4b9c7c39d50752709b24",
+    "scenario_simulator.py": "50418cbb5e5671a2f3dd2bd3bf50213a1ea6387a1a7e4a19f2c1154e606b826e",
+    "run_streaming.py": "b8b8939b85016ab0ed8b7b4ca9b84281c8439a1699ca420ad71e28d6eef6d3ed",
+    "test_policy.py": "79fa17a93cf9f3b3fe80d9d2dfeeda5defa50ebcc21474796194ed7f78e96d78",
+    "remote_run_experiments.py": "358815c55ecb2e5d20696f0c3d88999f72303658185b75c31634cde940841107",
+    "gpu_prepare_inputs_remote.py": "e5539fdfaf32efa9697fdf6a0e963b69218051bb84ce17bfc879291722d1961b"
+  }
+}

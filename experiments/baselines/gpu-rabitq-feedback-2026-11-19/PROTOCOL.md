@@ -1,0 +1,15 @@
+# GPU IVF-RaBitQ feedback gate — 2026-11-19
+
+Question: after native ordering, seeding, and atomic threshold updates, is there significant refinement work avoidable with already-published information, or net gain from paying to produce feedback earlier?
+
+Host: kexin-server RTX 4060 8GB. Upstream VectorDB-NTU/cuvs_rabitq commit 33d1de70fba2bd86390ea5915c62917c3a85c2ff, confirmed against remote branch. Do not change original checkout. Isolated source build links installed cuVS general primitives. Align kmeans public header with installed general clustering library ABI; all RaBitQ source objects compiled locally. Preserve errors.
+
+Data: first1M DEEP10M vectors, D96 explicitly zero-padded to128. 512 real heldout queries at source positions200:712. Ground truth exhaustive GPU float32 L2 over1M, followed by float64 rerank of top100. First64 development; remaining448 evaluation, not virgin data from previous research. Native1024-list,7-bit index. Freeze nprobe64 after development recall96.25%. Serialize and load using native load_transposed path: build-in-memory direct-search path failed quality gate, preserved separately. All comparisons use the same persisted index.
+
+Variants: original unmodified search binary; control instrument-capable binary with trace and recheck off; recheck fresh atomic threshold read+parallel stable compaction before refinement; wave enforce completion of existing nearest-cluster prefix before remaining tasks using two ordered kernel launches; both. Keep native seeding, pair ordering, query quantization, candidate layout, dynamic-block and split-cluster mechanisms. No new algorithm claim.
+
+Wall time covers complete native search API for device-resident query batches, including rotation, coarse selection, ordering, kernels, allocation and merge, plus device sync per batch. Excludes index load/build, host transfer and result validation; not network service latency. Batch1/8/32/128,3 shuffled process repeats,5 timed sweeps after warmup,448queries/sweep. Final batch can be partial. Save full output IDs/distances. Quality required>=94% for all points; compare actual recall and output sets, not only threshold.
+
+Trace: separate from performance. Globaltimer across SMs; effective resolution must be measured. Record block threshold at start, filter-end fresh atomic snapshot, candidate bounds, IP2 complete, candidate queue filled, usable local kth produced, atomic begin/end. Known-available counts use only publications whose end precedes consumption start; final published threshold is hindsight only. No claim of cancellation of issued hardware loads. Atomic brackets are bounds at timer resolution, not exact cache visibility latency. Trace itself perturbs scheduling; original/control and trace-on overhead must be reported.
+
+Continue mechanism direction only if untraced whole-search gain is stable (~5% or more), without material recall degradation, across a meaningful tested regime. Fewer refinements alone is insufficient. Negative result stops this narrow mechanism on this workload; it does not prove all GPUs/datasets have no opportunity.

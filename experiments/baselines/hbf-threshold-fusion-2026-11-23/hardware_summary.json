@@ -1,0 +1,44 @@
+[
+  {
+    "kernel": "void cutlass_grouped<(int)64, (int)128, (int)32, (int)64, (bool)0>(Args)",
+    "dram__bytes_read.sum": 590118000.0,
+    "dram__bytes_write.sum": 72882176.0,
+    "launch__registers_per_thread": 128.0,
+    "sm__warps_active.avg.pct_of_peak_sustained_active": 33.104542
+  },
+  {
+    "kernel": "void official_select<(int)2, (int)32, (int)2>(Args, int)",
+    "dram__bytes_read.sum": 86292000.0,
+    "dram__bytes_write.sum": 83825664.0,
+    "launch__registers_per_thread": 47.0,
+    "sm__warps_active.avg.pct_of_peak_sustained_active": 80.532056
+  },
+  {
+    "kernel": "merge",
+    "dram__bytes_read.sum": 69248000.0,
+    "dram__bytes_write.sum": 2831104.0,
+    "launch__registers_per_thread": 48.0,
+    "sm__warps_active.avg.pct_of_peak_sustained_active": 81.470941
+  },
+  {
+    "kernel": "merge",
+    "dram__bytes_read.sum": 766000.0,
+    "dram__bytes_write.sum": 23680.0,
+    "launch__registers_per_thread": 48.0,
+    "sm__warps_active.avg.pct_of_peak_sustained_active": 79.997873
+  },
+  {
+    "kernel": "void cutlass_filter<(int)64, (int)128, (int)32, (int)64, (bool)1>(Args)",
+    "dram__bytes_read.sum": 10082506000.0,
+    "dram__bytes_write.sum": 30456832.0,
+    "launch__registers_per_thread": 128.0,
+    "sm__warps_active.avg.pct_of_peak_sustained_active": 33.233901
+  },
+  {
+    "kernel": "final_select(const float *, const long long *, const int *, int, float *, long long *)",
+    "dram__bytes_read.sum": 7051000.0,
+    "dram__bytes_write.sum": 1940608.0,
+    "launch__registers_per_thread": 41.0,
+    "sm__warps_active.avg.pct_of_peak_sustained_active": 33.693571
+  }
+]

@@ -1,0 +1,830 @@
+{
+  "timing": [
+    {
+      "batch": 32,
+      "variant": "raw",
+      "ms448": 19.8749,
+      "run_medians": [
+        19.8749,
+        19.9866,
+        19.7351
+      ],
+      "recall_min": 0.971652,
+      "recall_max": 0.971652
+    },
+    {
+      "batch": 32,
+      "variant": "pool",
+      "ms448": 17.8399,
+      "run_medians": [
+        17.7696,
+        17.6834,
+        17.8739
+      ],
+      "recall_min": 0.971652,
+      "recall_max": 0.971652
+    },
+    {
+      "batch": 32,
+      "variant": "cached",
+      "ms448": 5.18587,
+      "run_medians": [
+        5.17995,
+        5.18273,
+        5.26765
+      ],
+      "recall_min": 0.971652,
+      "recall_max": 0.971652
+    },
+    {
+      "batch": 32,
+      "variant": "cached_wave",
+      "ms448": 5.93878,
+      "run_medians": [
+        5.9699,
+        5.93878,
+        5.8379
+      ],
+      "recall_min": 0.971652,
+      "recall_max": 0.971652
+    },
+    {
+      "batch": 128,
+      "variant": "raw",
+      "ms448": 8.24591,
+      "run_medians": [
+        8.25435,
+        8.24591,
+        8.20324
+      ],
+      "recall_min": 0.971652,
+      "recall_max": 0.971652
+    },
+    {
+      "batch": 128,
+      "variant": "pool",
+      "ms448": 7.57156,
+      "run_medians": [
+        7.88845,
+        7.52331,
+        7.52257
+      ],
+      "recall_min": 0.971652,
+      "recall_max": 0.971652
+    },
+    {
+      "batch": 128,
+      "variant": "cached",
+      "ms448": 3.89397,
+      "run_medians": [
+        3.89335,
+        3.89397,
+        3.8967
+      ],
+      "recall_min": 0.971652,
+      "recall_max": 0.971652
+    },
+    {
+      "batch": 128,
+      "variant": "cached_wave",
+      "ms448": 4.27868,
+      "run_medians": [
+        4.28274,
+        4.27713,
+        4.27275
+      ],
+      "recall_min": 0.971652,
+      "recall_max": 0.971652
+    }
+  ],
+  "stages": {
+    "stages_32_cached_wave.log": {
+      "stages": {
+        "rotation": {
+          "stream_ms": 0.007978666666666663,
+          "host_ms": 0.00426106775
+        },
+        "search_context": {
+          "stream_ms": 0.00128,
+          "host_ms": 0.0021880085
+        },
+        "centroid_distances": {
+          "stream_ms": 0.011202666666666666,
+          "host_ms": 0.006286092
+        },
+        "centroid_selection": {
+          "stream_ms": 0.009533333333333333,
+          "host_ms": 0.0036019185
+        },
+        "pair_ordering": {
+          "stream_ms": 0.018090667333333334,
+          "host_ms": 0.0069439085833333325
+        },
+        "input_prep_cleanup": {
+          "stream_ms": 0.0030746666666666665,
+          "host_ms": 0.0028306681666666667
+        },
+        "query_quantization": {
+          "stream_ms": 0.019605333416666666,
+          "host_ms": 0.04485715758333333
+        },
+        "reorder_allocations": {
+          "stream_ms": 0.0029866666666666665,
+          "host_ms": 0.003225748833333333
+        },
+        "seed_kernels": {
+          "stream_ms": 0.010685333333333333,
+          "host_ms": 0.0032795919166666667
+        },
+        "mark_tasks": {
+          "stream_ms": 0.0029946666666666663,
+          "host_ms": 0.0019324950833333335
+        },
+        "compact_workspace": {
+          "stream_ms": 0.0011866666666666668,
+          "host_ms": 0.001276591
+        },
+        "compact_kernel": {
+          "stream_ms": 0.005669333333333333,
+          "host_ms": 0.003290730833333333
+        },
+        "concat_and_finish_reorder": {
+          "stream_ms": 0.002893333333333333,
+          "host_ms": 0.001921274666666667
+        },
+        "get_device": {
+          "stream_ms": 0.0015919999999999999,
+          "host_ms": 0.0008661702500000001
+        },
+        "device_properties": {
+          "stream_ms": 0.0011946666666666666,
+          "host_ms": 0.0007680663333333335
+        },
+        "kernel_attributes": {
+          "stream_ms": 0.0013653333333333336,
+          "host_ms": 0.00102493275
+        },
+        "scan_workspace": {
+          "stream_ms": 0.010551999999999999,
+          "host_ms": 0.0235245055
+        },
+        "diagnostic_setup": {
+          "stream_ms": 0.0017360000000000003,
+          "host_ms": 0.001507721
+        },
+        "fused_search": {
+          "stream_ms": 0.31095467016666667,
+          "host_ms": 0.0031043294999999996
+        },
+        "merge": {
+          "stream_ms": 0.010410666666666667,
+          "host_ms": 0.004495778416666666
+        },
+        "api_return_cleanup": {
+          "stream_ms": 0.0029013333333333326,
+          "host_ms": 0.006768656333333332
+        }
+      },
+      "wall_ms_per_batch": 0.4529275,
+      "sum_stream_ms": 0.43788800425
+    },
+    "stages_32_pool.log": {
+      "stages": {
+        "rotation": {
+          "stream_ms": 0.008557333333333332,
+          "host_ms": 0.004768687083333333
+        },
+        "search_context": {
+          "stream_ms": 0.0013493333333333332,
+          "host_ms": 0.0022556559166666663
+        },
+        "centroid_distances": {
+          "stream_ms": 0.011453333333333331,
+          "host_ms": 0.006662668833333333
+        },
+        "centroid_selection": {
+          "stream_ms": 0.009640000000000001,
+          "host_ms": 0.0037370910833333334
+        },
+        "pair_ordering": {
+          "stream_ms": 0.018016000583333334,
+          "host_ms": 0.007231058666666666
+        },
+        "input_prep_cleanup": {
+          "stream_ms": 0.0030453333333333326,
+          "host_ms": 0.002871927833333333
+        },
+        "query_quantization": {
+          "stream_ms": 0.020629333250000003,
+          "host_ms": 0.04555767808333333
+        },
+        "reorder_allocations": {
+          "stream_ms": 0.003088,
+          "host_ms": 0.0032879129166666667
+        },
+        "seed_kernels": {
+          "stream_ms": 0.010706666666666668,
+          "host_ms": 0.0032590840833333335
+        },
+        "mark_tasks": {
+          "stream_ms": 0.003061333333333333,
+          "host_ms": 0.0019265748333333332
+        },
+        "compact_workspace": {
+          "stream_ms": 0.0013413333333333335,
+          "host_ms": 0.0012833455000000001
+        },
+        "compact_kernel": {
+          "stream_ms": 0.005637333333333334,
+          "host_ms": 0.0033057354166666666
+        },
+        "concat_and_finish_reorder": {
+          "stream_ms": 0.002818666666666666,
+          "host_ms": 0.0018914387499999999
+        },
+        "get_device": {
+          "stream_ms": 0.0013573333333333334,
+          "host_ms": 0.0008366698333333333
+        },
+        "device_properties": {
+          "stream_ms": 0.8776799985833335,
+          "host_ms": 0.8900595398333332
+        },
+        "kernel_attributes": {
+          "stream_ms": 0.0014240000000000001,
+          "host_ms": 0.0013883564166666665
+        },
+        "scan_workspace": {
+          "stream_ms": 0.010805333333333333,
+          "host_ms": 0.010806508333333334
+        },
+        "diagnostic_setup": {
+          "stream_ms": 0.0013973333333333335,
+          "host_ms": 0.0015721639166666665
+        },
+        "fused_search": {
+          "stream_ms": 0.2646186650833333,
+          "host_ms": 0.0020253296666666665
+        },
+        "merge": {
+          "stream_ms": 0.010752,
+          "host_ms": 0.0045783285
+        },
+        "api_return_cleanup": {
+          "stream_ms": 0.0029226666666666667,
+          "host_ms": 0.006935913000000001
+        }
+      },
+      "wall_ms_per_batch": 1.284225,
+      "sum_stream_ms": 1.2703013308333335
+    },
+    "stages_32_raw.log": {
+      "stages": {
+        "rotation": {
+          "stream_ms": 0.012541333333333335,
+          "host_ms": 0.008287190833333334
+        },
+        "search_context": {
+          "stream_ms": 0.03272266683333334,
+          "host_ms": 0.03700300083333333
+        },
+        "centroid_distances": {
+          "stream_ms": 0.014586666666666666,
+          "host_ms": 0.008954050666666668
+        },
+        "centroid_selection": {
+          "stream_ms": 0.014407999999999997,
+          "host_ms": 0.020282623166666666
+        },
+        "pair_ordering": {
+          "stream_ms": 0.0325866665,
+          "host_ms": 0.03241664616666667
+        },
+        "input_prep_cleanup": {
+          "stream_ms": 0.009621333333333332,
+          "host_ms": 0.009580251
+        },
+        "query_quantization": {
+          "stream_ms": 0.02625866641666667,
+          "host_ms": 0.026466918833333335
+        },
+        "reorder_allocations": {
+          "stream_ms": 0.010469333333333332,
+          "host_ms": 0.010595916749999998
+        },
+        "seed_kernels": {
+          "stream_ms": 0.010736,
+          "host_ms": 0.004242096
+        },
+        "mark_tasks": {
+          "stream_ms": 0.003082666666666667,
+          "host_ms": 0.0022888184166666666
+        },
+        "compact_workspace": {
+          "stream_ms": 0.0015813333333333332,
+          "host_ms": 0.0028252664999999996
+        },
+        "compact_kernel": {
+          "stream_ms": 0.005464,
+          "host_ms": 0.004085632333333333
+        },
+        "concat_and_finish_reorder": {
+          "stream_ms": 0.0029146666666666665,
+          "host_ms": 0.0022776793333333335
+        },
+        "get_device": {
+          "stream_ms": 0.0016053333333333334,
+          "host_ms": 0.0010327656666666667
+        },
+        "device_properties": {
+          "stream_ms": 0.9833173355000001,
+          "host_ms": 0.9918209228333333
+        },
+        "kernel_attributes": {
+          "stream_ms": 0.0016,
+          "host_ms": 0.0018572387500000002
+        },
+        "scan_workspace": {
+          "stream_ms": 0.015722666666666666,
+          "host_ms": 0.015340677916666668
+        },
+        "diagnostic_setup": {
+          "stream_ms": 0.0016853333333333336,
+          "host_ms": 0.0018266499999999998
+        },
+        "fused_search": {
+          "stream_ms": 0.26504533,
+          "host_ms": 0.0023943279166666665
+        },
+        "merge": {
+          "stream_ms": 0.015829333333333334,
+          "host_ms": 0.27822542308333337
+        },
+        "api_return_cleanup": {
+          "stream_ms": 0.05809866691666667,
+          "host_ms": 0.058125589916666665
+        }
+      },
+      "wall_ms_per_batch": 1.5348991666666667,
+      "sum_stream_ms": 1.5198773321666668
+    },
+    "stages_32_cached.log": {
+      "stages": {
+        "rotation": {
+          "stream_ms": 0.008074666666666666,
+          "host_ms": 0.004241679000000001
+        },
+        "search_context": {
+          "stream_ms": 0.0014373333333333336,
+          "host_ms": 0.0021595765
+        },
+        "centroid_distances": {
+          "stream_ms": 0.01136,
+          "host_ms": 0.006383839916666666
+        },
+        "centroid_selection": {
+          "stream_ms": 0.009632,
+          "host_ms": 0.0036600646666666674
+        },
+        "pair_ordering": {
+          "stream_ms": 0.01817600075,
+          "host_ms": 0.006959340416666667
+        },
+        "input_prep_cleanup": {
+          "stream_ms": 0.0030799999999999994,
+          "host_ms": 0.002881429
+        },
+        "query_quantization": {
+          "stream_ms": 0.01975200016666667,
+          "host_ms": 0.04555982466666666
+        },
+        "reorder_allocations": {
+          "stream_ms": 0.003029333333333333,
+          "host_ms": 0.0032246907500000006
+        },
+        "seed_kernels": {
+          "stream_ms": 0.010602666666666668,
+          "host_ms": 0.0032303771666666666
+        },
+        "mark_tasks": {
+          "stream_ms": 0.0031413333333333332,
+          "host_ms": 0.00207651775
+        },
+        "compact_workspace": {
+          "stream_ms": 0.0016106666666666665,
+          "host_ms": 0.0012444966666666668
+        },
+        "compact_kernel": {
+          "stream_ms": 0.005397333333333334,
+          "host_ms": 0.003226318416666667
+        },
+        "concat_and_finish_reorder": {
+          "stream_ms": 0.003058666666666666,
+          "host_ms": 0.001906016
+        },
+        "get_device": {
+          "stream_ms": 0.0011013333333333335,
+          "host_ms": 0.0008349913333333333
+        },
+        "device_properties": {
+          "stream_ms": 0.0016213333333333334,
+          "host_ms": 0.0007688294166666667
+        },
+        "kernel_attributes": {
+          "stream_ms": 0.0013653333333333336,
+          "host_ms": 0.001063263
+        },
+        "scan_workspace": {
+          "stream_ms": 0.010506666666666666,
+          "host_ms": 0.023704488083333336
+        },
+        "diagnostic_setup": {
+          "stream_ms": 0.0012693333333333335,
+          "host_ms": 0.0014936726666666669
+        },
+        "fused_search": {
+          "stream_ms": 0.2646613296666667,
+          "host_ms": 0.001955932666666667
+        },
+        "merge": {
+          "stream_ms": 0.010624,
+          "host_ms": 0.004425730250000001
+        },
+        "api_return_cleanup": {
+          "stream_ms": 0.0029146666666666665,
+          "host_ms": 0.00668326825
+        }
+      },
+      "wall_ms_per_batch": 0.40628916666666665,
+      "sum_stream_ms": 0.39241599725000004
+    },
+    "stages_128_raw.log": {
+      "stages": {
+        "rotation": {
+          "stream_ms": 0.019285333666666665,
+          "host_ms": 0.015332967000000001
+        },
+        "search_context": {
+          "stream_ms": 0.053706665666666674,
+          "host_ms": 0.058010009666666675
+        },
+        "centroid_distances": {
+          "stream_ms": 0.022069333,
+          "host_ms": 0.011006021999999999
+        },
+        "centroid_selection": {
+          "stream_ms": 0.024586666999999996,
+          "host_ms": 0.035774007000000003
+        },
+        "pair_ordering": {
+          "stream_ms": 0.067018668,
+          "host_ms": 0.06701668300000001
+        },
+        "input_prep_cleanup": {
+          "stream_ms": 0.009770666666666667,
+          "host_ms": 0.009588623333333332
+        },
+        "query_quantization": {
+          "stream_ms": 0.024074666666666664,
+          "host_ms": 0.024361653333333334
+        },
+        "reorder_allocations": {
+          "stream_ms": 0.010186666666666665,
+          "host_ms": 0.010316650333333333
+        },
+        "seed_kernels": {
+          "stream_ms": 0.012234666666666666,
+          "host_ms": 0.004186360666666666
+        },
+        "mark_tasks": {
+          "stream_ms": 0.002997333333333333,
+          "host_ms": 0.0023466389999999998
+        },
+        "compact_workspace": {
+          "stream_ms": 0.0013653333333333332,
+          "host_ms": 0.0035687256666666668
+        },
+        "compact_kernel": {
+          "stream_ms": 0.005802666666666667,
+          "host_ms": 0.004147623333333334
+        },
+        "concat_and_finish_reorder": {
+          "stream_ms": 0.0028266666666666666,
+          "host_ms": 0.002293986333333333
+        },
+        "get_device": {
+          "stream_ms": 0.0012693333333333333,
+          "host_ms": 0.0008993326666666667
+        },
+        "device_properties": {
+          "stream_ms": 0.9209173323333332,
+          "host_ms": 0.9297470296666667
+        },
+        "kernel_attributes": {
+          "stream_ms": 0.0017279999999999997,
+          "host_ms": 0.0020310056666666665
+        },
+        "scan_workspace": {
+          "stream_ms": 0.01684266633333333,
+          "host_ms": 0.016769327666666667
+        },
+        "diagnostic_setup": {
+          "stream_ms": 0.001568,
+          "host_ms": 0.0017573646666666665
+        },
+        "fused_search": {
+          "stream_ms": 0.9144319893333334,
+          "host_ms": 0.002383951666666667
+        },
+        "merge": {
+          "stream_ms": 0.020138665666666666,
+          "host_ms": 0.9313880206666667
+        },
+        "api_return_cleanup": {
+          "stream_ms": 0.067679999,
+          "host_ms": 0.06787634266666666
+        }
+      },
+      "wall_ms_per_batch": 2.216013333333333,
+      "sum_stream_ms": 2.20050132
+    },
+    "stages_128_cached.log": {
+      "stages": {
+        "rotation": {
+          "stream_ms": 0.014336000000000002,
+          "host_ms": 0.010342326
+        },
+        "search_context": {
+          "stream_ms": 0.001024,
+          "host_ms": 0.002915039
+        },
+        "centroid_distances": {
+          "stream_ms": 0.018143999666666667,
+          "host_ms": 0.008811970666666667
+        },
+        "centroid_selection": {
+          "stream_ms": 0.019061333333333336,
+          "host_ms": 0.005451334333333333
+        },
+        "pair_ordering": {
+          "stream_ms": 0.047530667,
+          "host_ms": 0.02107731133333333
+        },
+        "input_prep_cleanup": {
+          "stream_ms": 0.003061333333333334,
+          "host_ms": 0.003359375
+        },
+        "query_quantization": {
+          "stream_ms": 0.019061334000000003,
+          "host_ms": 0.071047648
+        },
+        "reorder_allocations": {
+          "stream_ms": 0.003328,
+          "host_ms": 0.0036033120000000004
+        },
+        "seed_kernels": {
+          "stream_ms": 0.011701333333333333,
+          "host_ms": 0.0037919919999999997
+        },
+        "mark_tasks": {
+          "stream_ms": 0.0030933333333333334,
+          "host_ms": 0.0021923830000000004
+        },
+        "compact_workspace": {
+          "stream_ms": 0.001312,
+          "host_ms": 0.0017563066666666665
+        },
+        "compact_kernel": {
+          "stream_ms": 0.005802666666666667,
+          "host_ms": 0.004079996666666666
+        },
+        "concat_and_finish_reorder": {
+          "stream_ms": 0.003072,
+          "host_ms": 0.0020006510000000004
+        },
+        "get_device": {
+          "stream_ms": 0.001024,
+          "host_ms": 0.0009076743333333334
+        },
+        "device_properties": {
+          "stream_ms": 0.0017066666666666664,
+          "host_ms": 0.001011678
+        },
+        "kernel_attributes": {
+          "stream_ms": 0.0013653333333333332,
+          "host_ms": 0.001360677
+        },
+        "scan_workspace": {
+          "stream_ms": 0.011648,
+          "host_ms": 0.023165649333333333
+        },
+        "diagnostic_setup": {
+          "stream_ms": 0.0013866666666666665,
+          "host_ms": 0.0018693440000000002
+        },
+        "fused_search": {
+          "stream_ms": 0.9167573453333332,
+          "host_ms": 0.0023303223333333333
+        },
+        "merge": {
+          "stream_ms": 0.014719999999999999,
+          "host_ms": 0.003917317666666667
+        },
+        "api_return_cleanup": {
+          "stream_ms": 0.003072,
+          "host_ms": 0.008345051666666667
+        }
+      },
+      "wall_ms_per_batch": 1.1167933333333333,
+      "sum_stream_ms": 1.1022080126666665
+    },
+    "stages_128_pool.log": {
+      "stages": {
+        "rotation": {
+          "stream_ms": 0.015701333333333335,
+          "host_ms": 0.011722656333333333
+        },
+        "search_context": {
+          "stream_ms": 0.001024,
+          "host_ms": 0.002915649333333334
+        },
+        "centroid_distances": {
+          "stream_ms": 0.018773333333333333,
+          "host_ms": 0.009705729
+        },
+        "centroid_selection": {
+          "stream_ms": 0.018773333666666666,
+          "host_ms": 0.005343994
+        },
+        "pair_ordering": {
+          "stream_ms": 0.04714666833333333,
+          "host_ms": 0.021919311666666667
+        },
+        "input_prep_cleanup": {
+          "stream_ms": 0.0030826666666666663,
+          "host_ms": 0.003385661
+        },
+        "query_quantization": {
+          "stream_ms": 0.017706666333333333,
+          "host_ms": 0.06800764966666667
+        },
+        "reorder_allocations": {
+          "stream_ms": 0.003637333333333333,
+          "host_ms": 0.0037640380000000004
+        },
+        "seed_kernels": {
+          "stream_ms": 0.012106666666666668,
+          "host_ms": 0.003955037333333334
+        },
+        "mark_tasks": {
+          "stream_ms": 0.003050666666666667,
+          "host_ms": 0.0022549233333333334
+        },
+        "compact_workspace": {
+          "stream_ms": 0.0013333333333333333,
+          "host_ms": 0.0016800536666666665
+        },
+        "compact_kernel": {
+          "stream_ms": 0.005802666666666667,
+          "host_ms": 0.003938639333333334
+        },
+        "concat_and_finish_reorder": {
+          "stream_ms": 0.002389333333333333,
+          "host_ms": 0.0019773353333333334
+        },
+        "get_device": {
+          "stream_ms": 0.002048,
+          "host_ms": 0.0008743083333333333
+        },
+        "device_properties": {
+          "stream_ms": 0.9022506673333334,
+          "host_ms": 0.9142290446666665
+        },
+        "kernel_attributes": {
+          "stream_ms": 0.001632,
+          "host_ms": 0.0017836506666666667
+        },
+        "scan_workspace": {
+          "stream_ms": 0.014303999999999999,
+          "host_ms": 0.012597005333333333
+        },
+        "diagnostic_setup": {
+          "stream_ms": 0.001024,
+          "host_ms": 0.0029799806666666664
+        },
+        "fused_search": {
+          "stream_ms": 0.9181866843333334,
+          "host_ms": 0.002419718333333333
+        },
+        "merge": {
+          "stream_ms": 0.014677333333333334,
+          "host_ms": 0.004556966
+        },
+        "api_return_cleanup": {
+          "stream_ms": 0.003072,
+          "host_ms": 0.007397298000000001
+        }
+      },
+      "wall_ms_per_batch": 2.022743333333333,
+      "sum_stream_ms": 2.007722686666667
+    },
+    "stages_128_cached_wave.log": {
+      "stages": {
+        "rotation": {
+          "stream_ms": 0.014581333333333333,
+          "host_ms": 0.010678385666666667
+        },
+        "search_context": {
+          "stream_ms": 0.0013653333333333332,
+          "host_ms": 0.0029283043333333332
+        },
+        "centroid_distances": {
+          "stream_ms": 0.018431999666666667,
+          "host_ms": 0.008921305
+        },
+        "centroid_selection": {
+          "stream_ms": 0.019455999,
+          "host_ms": 0.005227986666666667
+        },
+        "pair_ordering": {
+          "stream_ms": 0.047104001,
+          "host_ms": 0.020614013666666667
+        },
+        "input_prep_cleanup": {
+          "stream_ms": 0.003072,
+          "host_ms": 0.0032543539999999997
+        },
+        "query_quantization": {
+          "stream_ms": 0.017802666666666665,
+          "host_ms": 0.070361328
+        },
+        "reorder_allocations": {
+          "stream_ms": 0.003498666666666667,
+          "host_ms": 0.004189656666666666
+        },
+        "seed_kernels": {
+          "stream_ms": 0.012266666666666667,
+          "host_ms": 0.0038270263333333335
+        },
+        "mark_tasks": {
+          "stream_ms": 0.002709333333333333,
+          "host_ms": 0.0020593263333333334
+        },
+        "compact_workspace": {
+          "stream_ms": 0.0016106666666666665,
+          "host_ms": 0.001824015
+        },
+        "compact_kernel": {
+          "stream_ms": 0.005802666666666667,
+          "host_ms": 0.004025960333333333
+        },
+        "concat_and_finish_reorder": {
+          "stream_ms": 0.0027306666666666664,
+          "host_ms": 0.002075358
+        },
+        "get_device": {
+          "stream_ms": 0.0013653333333333332,
+          "host_ms": 0.0008887123333333334
+        },
+        "device_properties": {
+          "stream_ms": 0.0017066666666666664,
+          "host_ms": 0.0009626056666666667
+        },
+        "kernel_attributes": {
+          "stream_ms": 0.001024,
+          "host_ms": 0.001383667
+        },
+        "scan_workspace": {
+          "stream_ms": 0.011946666666666666,
+          "host_ms": 0.02362597666666667
+        },
+        "diagnostic_setup": {
+          "stream_ms": 0.0011413333333333334,
+          "host_ms": 0.0017530516666666666
+        },
+        "fused_search": {
+          "stream_ms": 1.0136426686666666,
+          "host_ms": 0.003555298
+        },
+        "merge": {
+          "stream_ms": 0.014677333333333334,
+          "host_ms": 0.0045963946666666665
+        },
+        "api_return_cleanup": {
+          "stream_ms": 0.003072,
+          "host_ms": 0.007157999666666667
+        }
+      },
+      "wall_ms_per_batch": 1.2136766666666665,
+      "sum_stream_ms": 1.1990080016666667
+    }
+  },
+  "output_set_match": {
+    "32_pool": 1.0,
+    "32_cached": 1.0,
+    "32_cached_wave": 0.9977678571428571,
+    "128_pool": 1.0,
+    "128_cached": 1.0,
+    "128_cached_wave": 0.9977678571428571
+  }
+}

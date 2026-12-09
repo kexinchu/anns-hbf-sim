@@ -1,0 +1,162 @@
+{
+  "rows": [
+    {
+      "batch": 8,
+      "graph_us": 259.48160886764526,
+      "ordinary_wall_ms": 3.919077193452381,
+      "mean_union_candidates": 159986.5892857143,
+      "mean_extra_pairs": 1119892.7142857143,
+      "mean_score_bytes": 5119570.857142857,
+      "confirmed_query_instances": 2688,
+      "diagnostics": [
+        {
+          "row_begin": 128,
+          "row_end": 136,
+          "batch": 8,
+          "wall_ms": 4.793126,
+          "stage_gpu_event_envelope_ms": {
+            "host_copy_h2d": 3.7832961082458496,
+            "gpu_unique_allocate": 0.6277120113372803,
+            "gather_fp16_norm": 0.15667200088500977,
+            "dense_gemm": 0.10239999741315842,
+            "eligible_keys_top10": 0.07475200295448303,
+            "d2h": 0.033215999603271484
+          },
+          "cuda_event_instrumentation": true,
+          "host_phase_wall_ms": {
+            "host_copy_h2d": 3.806978,
+            "gpu_unique_allocate": 0.6272,
+            "gather_fp16_norm": 0.155576,
+            "dense_gemm": 0.102687,
+            "eligible_keys_top10": 0.074732,
+            "d2h": 0.025953
+          },
+          "host_phase_wall_scope": "synchronized actual completion stages",
+          "host_stage_end_ms": {
+            "host_copy_h2d": 3.806978,
+            "gpu_unique_allocate": 4.434178,
+            "gather_fp16_norm": 4.589754,
+            "dense_gemm": 4.692441,
+            "eligible_keys_top10": 4.767173
+          },
+          "sync_stages": true,
+          "union_candidates": 160000,
+          "useful_pairs": 160000,
+          "dense_pairs": 1280000,
+          "score_bytes": 5120000,
+          "pool_live_bytes": 72375296,
+          "pool_reserved_bytes": 163378688,
+          "device_allocated_delta_bytes": 174063616,
+          "output_sha256": "462ac6fb646159178539b1452fc5563a0f9ce389c28d1c7247a87b9e6a1fec48",
+          "scope": "separate_synchronized_stage_diagnostic"
+        }
+      ]
+    },
+    {
+      "batch": 32,
+      "graph_us": 1179.852843284607,
+      "ordinary_wall_ms": 13.286559285714283,
+      "mean_union_candidates": 639555.25,
+      "mean_extra_pairs": 19825768.0,
+      "mean_score_bytes": 81863072.0,
+      "confirmed_query_instances": 2688,
+      "diagnostics": [
+        {
+          "row_begin": 128,
+          "row_end": 160,
+          "batch": 32,
+          "wall_ms": 14.299054,
+          "stage_gpu_event_envelope_ms": {
+            "host_copy_h2d": 11.44092845916748,
+            "gpu_unique_allocate": 0.717631995677948,
+            "gather_fp16_norm": 0.6318079829216003,
+            "dense_gemm": 1.2072960138320923,
+            "eligible_keys_top10": 0.2457599937915802,
+            "d2h": 0.04057599976658821
+          },
+          "cuda_event_instrumentation": true,
+          "host_phase_wall_ms": {
+            "host_copy_h2d": 11.465746,
+            "gpu_unique_allocate": 0.717005,
+            "gather_fp16_norm": 0.631429,
+            "dense_gemm": 1.208388,
+            "eligible_keys_top10": 0.244158,
+            "d2h": 0.032328
+          },
+          "host_phase_wall_scope": "synchronized actual completion stages",
+          "host_stage_end_ms": {
+            "host_copy_h2d": 11.465746,
+            "gpu_unique_allocate": 12.182751,
+            "gather_fp16_norm": 12.81418,
+            "dense_gemm": 14.022568,
+            "eligible_keys_top10": 14.266726
+          },
+          "sync_stages": true,
+          "union_candidates": 639970,
+          "useful_pairs": 640000,
+          "dense_pairs": 20479040,
+          "score_bytes": 81916160,
+          "pool_live_bytes": 350926336,
+          "pool_reserved_bytes": 878414336,
+          "device_allocated_delta_bytes": 905969664,
+          "output_sha256": "35e37fb188a1d97be09c64836a48c7b79b18012a7fbb4734bcba8c65a18fb80b",
+          "scope": "separate_synchronized_stage_diagnostic"
+        }
+      ]
+    },
+    {
+      "batch": 128,
+      "graph_us": 6593.484783172607,
+      "ordinary_wall_ms": 56.025879809523815,
+      "mean_union_candidates": 2555983.285714286,
+      "mean_extra_pairs": 324605860.5714286,
+      "mean_score_bytes": 1308663442.2857144,
+      "confirmed_query_instances": 2688,
+      "diagnostics": [
+        {
+          "row_begin": 128,
+          "row_end": 256,
+          "batch": 128,
+          "wall_ms": 126.009426,
+          "stage_gpu_event_envelope_ms": {
+            "host_copy_h2d": 70.49356842041016,
+            "gpu_unique_allocate": 2.466399908065796,
+            "gather_fp16_norm": 2.654207944869995,
+            "dense_gemm": 49.142784118652344,
+            "eligible_keys_top10": 1.1192320585250854,
+            "d2h": 0.10835199803113937
+          },
+          "cuda_event_instrumentation": true,
+          "host_phase_wall_ms": {
+            "host_copy_h2d": 70.53745,
+            "gpu_unique_allocate": 2.465957,
+            "gather_fp16_norm": 2.65153,
+            "dense_gemm": 49.146876,
+            "eligible_keys_top10": 1.116574,
+            "d2h": 0.091039
+          },
+          "host_phase_wall_scope": "synchronized actual completion stages",
+          "host_stage_end_ms": {
+            "host_copy_h2d": 70.53745,
+            "gpu_unique_allocate": 73.003407,
+            "gather_fp16_norm": 75.654937,
+            "dense_gemm": 124.801813,
+            "eligible_keys_top10": 125.918387
+          },
+          "sync_stages": true,
+          "union_candidates": 2557734,
+          "useful_pairs": 2560000,
+          "dense_pairs": 327389952,
+          "score_bytes": 1309559808,
+          "pool_live_bytes": 2385013248,
+          "pool_reserved_bytes": 4492955648,
+          "device_allocated_delta_bytes": 4506779648,
+          "output_sha256": "e93fded6378f895d7f10809ee99c41acc8f6bd0e3115b419b18d6c077d63ad11",
+          "scope": "separate_synchronized_stage_diagnostic"
+        }
+      ]
+    }
+  ],
+  "scope": "Fixed real candidates, host payload through returned exact top10. No candidate generation, NVMe supply or arrival-batching delay. Dense-union extra candidates are masked by original membership before selection.",
+  "graph_scope": "Fixed device input and preconstructed GPU unique/index/inverse metadata; graph includes GPU gather/FP16 conversion/norm, all dense GEMM pairs, eligible-only distance reconstruction, local/global selection. Excludes unique, allocations, H2D and D2H. GPU graph span is not profiler kernel-time sum."
+}

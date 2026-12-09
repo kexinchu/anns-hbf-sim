@@ -1,0 +1,24 @@
+{
+  "scope": "Read-only kexin-server file-stat inventory; no raw vectors read, fit, allocation or device execution",
+  "paths": [
+    "/data/bigann1b-gate/imi-runs/cells.bin",
+    "/home/kexin/bigann1b-imi-runs/cells.bin"
+  ],
+  "file_bytes": [67383877632, 66833600512],
+  "file_pages": [16451142, 16316797],
+  "file0_pages_mod256": 70,
+  "total_slots": 32767939,
+  "u32_directory_bytes": 131071756,
+  "all_files_page_aligned": true,
+  "u32_representable": true,
+  "extent_audit": {
+    "complete": true,
+    "layout_sha256": "f8edc5d3e0b3eed3af6a2124960dfa880564e25b2b0e2d055ab942277e92b51c",
+    "cells_per_file": [524288, 524288],
+    "vectors_per_file": [502101594, 497898406],
+    "all_offsets_equal_prefix_sum_of_ceiling_record_pages": true,
+    "all_file_sizes_equal_total_cell_page_extents": true,
+    "scope": "Remote metadata-only checks over every cell; no raw reads, placement or GPU allocation"
+  },
+  "limitations": "Does not verify actual GPU allocation or raw payload contents. Decoder metadata and alignment are additional. Dense slot modulo256 is not the physical bank function."
+}

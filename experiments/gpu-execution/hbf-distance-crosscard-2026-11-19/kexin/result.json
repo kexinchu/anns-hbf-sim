@@ -1,0 +1,107 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "B": 64,
+  "K": 16384,
+  "D": 96,
+  "seed": 20261119,
+  "warmup": 10,
+  "repeats": 30,
+  "rounds": 3,
+  "cupy": "14.2.0",
+  "cuda_runtime": 12090,
+  "source_sha256": "67ba141a10e787ff89408deb4129592c7fb8ff1259728da9e29d393b881a1cfd",
+  "kernel_sha256": "8a5878292c243a52847463cd14476096520ca4f9dbfd59e4ce6062816b739681",
+  "input_sha256": {
+    "fp32": "2de4e13f456a5333a63ffa04ad423ecf1f5b9f48c077f030041723ec8a768ae6",
+    "bf16": "75308d0e8f80d0465d80f74552da148971923609b24370948a9080612f121bdd",
+    "fp8": "2afaecddef1abe03cce7807913cdb2eafa47bcb80797a182efb28f1df60cf785",
+    "q": "01df05e8e91bc7cb3c25d085ba4b39d548156f3b5b0015d9c72b28c8eae0e659"
+  },
+  "compute_capability": "89",
+  "rows": [
+    {
+      "round": 0,
+      "format": "fp32",
+      "mean_ms": 1.819921112060547,
+      "effective_candidate_GBs": 221.24760316896865,
+      "screenshot_convention_TFLOPs": 0.11062380158448433
+    },
+    {
+      "round": 0,
+      "format": "bf16",
+      "mean_ms": 1.0893994649251302,
+      "effective_candidate_GBs": 184.80511371816795,
+      "screenshot_convention_TFLOPs": 0.18480511371816796
+    },
+    {
+      "round": 0,
+      "format": "fp8",
+      "mean_ms": 0.5317621231079102,
+      "effective_candidate_GBs": 189.30136545203402,
+      "screenshot_convention_TFLOPs": 0.37860273090406804
+    },
+    {
+      "round": 1,
+      "format": "bf16",
+      "mean_ms": 1.0907647450764975,
+      "effective_candidate_GBs": 184.57379825370185,
+      "screenshot_convention_TFLOPs": 0.18457379825370185
+    },
+    {
+      "round": 1,
+      "format": "fp8",
+      "mean_ms": 0.5341557184855144,
+      "effective_candidate_GBs": 188.45309058079448,
+      "screenshot_convention_TFLOPs": 0.37690618116158897
+    },
+    {
+      "round": 1,
+      "format": "fp32",
+      "mean_ms": 1.7749407450358072,
+      "effective_candidate_GBs": 226.85443732482292,
+      "screenshot_convention_TFLOPs": 0.11342721866241146
+    },
+    {
+      "round": 2,
+      "format": "fp8",
+      "mean_ms": 0.4975242614746094,
+      "effective_candidate_GBs": 202.3284165110755,
+      "screenshot_convention_TFLOPs": 0.404656833022151
+    },
+    {
+      "round": 2,
+      "format": "fp32",
+      "mean_ms": 1.7022635142008464,
+      "effective_candidate_GBs": 236.53986626684627,
+      "screenshot_convention_TFLOPs": 0.11826993313342314
+    },
+    {
+      "round": 2,
+      "format": "bf16",
+      "mean_ms": 1.0189823786417642,
+      "effective_candidate_GBs": 197.57612714397965,
+      "screenshot_convention_TFLOPs": 0.19757612714397965
+    }
+  ],
+  "quality_first_query_first1024": {
+    "fp32": {
+      "median_relative_error": 0.0,
+      "top32_overlap": 32
+    },
+    "bf16": {
+      "median_relative_error": 0.00027038343250751495,
+      "top32_overlap": 32
+    },
+    "fp8": {
+      "median_relative_error": 0.004453438334167004,
+      "top32_overlap": 31
+    }
+  },
+  "notes": [
+    "Reconstructed low-precision variants of recovered original FP32 kernel.",
+    "FP32 query and arithmetic; storage conversion excluded; no Tensor Cores.",
+    "TFLOP/s follows screenshot 2D convention; subtraction makes full operation count 3D.",
+    "Candidate bytes/time is effective bandwidth, not measured DRAM traffic."
+  ],
+  "nvidia_smi": "Thu Nov 19 19:06:52 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 4060 ...    Off |   00000000:01:00.0 Off |                  N/A |\n| N/A   46C    P0             35W /  115W |     790MiB /   8188MiB |     11%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A         1172795      C   ...GPU-CPU-ANNS/.venv/bin/python        780MiB |\n+-----------------------------------------------------------------------------------------+\n"
+}

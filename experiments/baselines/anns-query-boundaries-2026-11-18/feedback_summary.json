@@ -1,0 +1,629 @@
+{
+  "scope": "work-count trace replay; offline exact labels; no end-to-end timing claim",
+  "split": {
+    "train": [
+      0,
+      95
+    ],
+    "calibration": [
+      96,
+      127
+    ],
+    "test": [
+      128,
+      255
+    ]
+  },
+  "model": "multioutput ridge alpha10 fixed, no heldout fitting",
+  "actions": [
+    [
+      8,
+      32
+    ],
+    [
+      8,
+      64
+    ],
+    [
+      8,
+      128
+    ],
+    [
+      8,
+      256
+    ],
+    [
+      8,
+      512
+    ],
+    [
+      8,
+      1024
+    ],
+    [
+      16,
+      32
+    ],
+    [
+      16,
+      64
+    ],
+    [
+      16,
+      128
+    ],
+    [
+      16,
+      256
+    ],
+    [
+      16,
+      512
+    ],
+    [
+      16,
+      1024
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      32,
+      64
+    ],
+    [
+      32,
+      128
+    ],
+    [
+      32,
+      256
+    ],
+    [
+      32,
+      512
+    ],
+    [
+      32,
+      1024
+    ],
+    [
+      64,
+      32
+    ],
+    [
+      64,
+      64
+    ],
+    [
+      64,
+      128
+    ],
+    [
+      64,
+      256
+    ],
+    [
+      64,
+      512
+    ],
+    [
+      64,
+      1024
+    ]
+  ],
+  "raw_layout": "8-byte header; 512-byte float32 records; count both pages of straddling records",
+  "runs": [
+    {
+      "name": "no_feedback",
+      "codes_per_page_cost": 16,
+      "calibration_feasible": true,
+      "threshold": 0.9200000000000002,
+      "calibration": {
+        "recall": 0.953125,
+        "mean_scanned": 20224.71875,
+        "mean_pages": 136.75,
+        "cost": 1400.794921875,
+        "fraction_query_recall_ge95": 0.6875
+      },
+      "heldout": {
+        "recall": 0.9359375000000001,
+        "mean_scanned": 22855.9921875,
+        "mean_pages": 150.375,
+        "cost": 1578.87451171875,
+        "fraction_query_recall_ge95": 0.6015625
+      }
+    },
+    {
+      "name": "exact_feedback32",
+      "codes_per_page_cost": 16,
+      "calibration_feasible": true,
+      "threshold": 0.9400000000000002,
+      "calibration": {
+        "recall": 0.95,
+        "mean_scanned": 22805.28125,
+        "mean_pages": 127.8125,
+        "cost": 1553.142578125,
+        "fraction_query_recall_ge95": 0.65625
+      },
+      "heldout": {
+        "recall": 0.9515625000000001,
+        "mean_scanned": 26055.84375,
+        "mean_pages": 186.921875,
+        "cost": 1815.412109375,
+        "fraction_query_recall_ge95": 0.6875
+      }
+    },
+    {
+      "name": "calibrated_static",
+      "codes_per_page_cost": 16,
+      "action": [
+        32,
+        128
+      ],
+      "calibration_feasible": true,
+      "heldout": {
+        "recall": 0.9578125000000001,
+        "mean_scanned": 32651.9375,
+        "mean_pages": 143.6796875,
+        "cost": 2184.42578125,
+        "fraction_query_recall_ge95": 0.71875
+      }
+    },
+    {
+      "name": "hindsight_same_or_better_per_query_static_recall",
+      "codes_per_page_cost": 16,
+      "heldout": {
+        "recall": 0.9578125000000001,
+        "mean_scanned": 20204.9296875,
+        "mean_pages": 84.3046875,
+        "cost": 1347.11279296875,
+        "fraction_query_recall_ge95": 0.71875
+      }
+    },
+    {
+      "name": "no_feedback",
+      "codes_per_page_cost": 64,
+      "calibration_feasible": true,
+      "threshold": 0.9200000000000002,
+      "calibration": {
+        "recall": 0.95,
+        "mean_scanned": 21212.09375,
+        "mean_pages": 108.03125,
+        "cost": 439.47021484375,
+        "fraction_query_recall_ge95": 0.65625
+      },
+      "heldout": {
+        "recall": 0.93671875,
+        "mean_scanned": 23460.8125,
+        "mean_pages": 134.3203125,
+        "cost": 500.8955078125,
+        "fraction_query_recall_ge95": 0.6015625
+      }
+    },
+    {
+      "name": "exact_feedback32",
+      "codes_per_page_cost": 64,
+      "calibration_feasible": true,
+      "threshold": 0.9400000000000002,
+      "calibration": {
+        "recall": 0.95,
+        "mean_scanned": 23016.6875,
+        "mean_pages": 123.1875,
+        "cost": 482.8232421875,
+        "fraction_query_recall_ge95": 0.65625
+      },
+      "heldout": {
+        "recall": 0.9531250000000001,
+        "mean_scanned": 27335.1953125,
+        "mean_pages": 157.890625,
+        "cost": 585.0030517578125,
+        "fraction_query_recall_ge95": 0.6875
+      }
+    },
+    {
+      "name": "calibrated_static",
+      "codes_per_page_cost": 64,
+      "action": [
+        32,
+        128
+      ],
+      "calibration_feasible": true,
+      "heldout": {
+        "recall": 0.9578125000000001,
+        "mean_scanned": 32651.9375,
+        "mean_pages": 143.6796875,
+        "cost": 653.8662109375,
+        "fraction_query_recall_ge95": 0.71875
+      }
+    },
+    {
+      "name": "hindsight_same_or_better_per_query_static_recall",
+      "codes_per_page_cost": 64,
+      "heldout": {
+        "recall": 0.9578125000000001,
+        "mean_scanned": 20204.9296875,
+        "mean_pages": 84.3046875,
+        "cost": 400.0067138671875,
+        "fraction_query_recall_ge95": 0.71875
+      }
+    },
+    {
+      "name": "no_feedback",
+      "codes_per_page_cost": 256,
+      "calibration_feasible": true,
+      "threshold": 0.9400000000000002,
+      "calibration": {
+        "recall": 0.95,
+        "mean_scanned": 24212.875,
+        "mean_pages": 101.625,
+        "cost": 196.20654296875,
+        "fraction_query_recall_ge95": 0.65625
+      },
+      "heldout": {
+        "recall": 0.95625,
+        "mean_scanned": 30002.546875,
+        "mean_pages": 126.515625,
+        "cost": 243.71307373046875,
+        "fraction_query_recall_ge95": 0.7109375
+      }
+    },
+    {
+      "name": "exact_feedback32",
+      "codes_per_page_cost": 256,
+      "calibration_feasible": true,
+      "threshold": 0.9350000000000002,
+      "calibration": {
+        "recall": 0.95,
+        "mean_scanned": 24912.125,
+        "mean_pages": 96.09375,
+        "cost": 193.40673828125,
+        "fraction_query_recall_ge95": 0.65625
+      },
+      "heldout": {
+        "recall": 0.95234375,
+        "mean_scanned": 29810.7109375,
+        "mean_pages": 118.34375,
+        "cost": 234.79183959960938,
+        "fraction_query_recall_ge95": 0.6796875
+      }
+    },
+    {
+      "name": "calibrated_static",
+      "codes_per_page_cost": 256,
+      "action": [
+        32,
+        128
+      ],
+      "calibration_feasible": true,
+      "heldout": {
+        "recall": 0.9578125000000001,
+        "mean_scanned": 32651.9375,
+        "mean_pages": 143.6796875,
+        "cost": 271.226318359375,
+        "fraction_query_recall_ge95": 0.71875
+      }
+    },
+    {
+      "name": "hindsight_same_or_better_per_query_static_recall",
+      "codes_per_page_cost": 256,
+      "heldout": {
+        "recall": 0.9578125000000001,
+        "mean_scanned": 20564.71875,
+        "mean_pages": 81.2109375,
+        "cost": 161.5418701171875,
+        "fraction_query_recall_ge95": 0.71875
+      }
+    },
+    {
+      "name": "no_feedback",
+      "codes_per_page_cost": 1024,
+      "calibration_feasible": true,
+      "threshold": 0.9450000000000002,
+      "calibration": {
+        "recall": 0.95,
+        "mean_scanned": 30591.875,
+        "mean_pages": 93.84375,
+        "cost": 123.7186279296875,
+        "fraction_query_recall_ge95": 0.6875
+      },
+      "heldout": {
+        "recall": 0.9585937500000001,
+        "mean_scanned": 37592.75,
+        "mean_pages": 119.984375,
+        "cost": 156.696044921875,
+        "fraction_query_recall_ge95": 0.71875
+      }
+    },
+    {
+      "name": "exact_feedback32",
+      "codes_per_page_cost": 1024,
+      "calibration_feasible": true,
+      "threshold": 0.9400000000000002,
+      "calibration": {
+        "recall": 0.953125,
+        "mean_scanned": 29152.9375,
+        "mean_pages": 94.0625,
+        "cost": 122.53216552734375,
+        "fraction_query_recall_ge95": 0.6875
+      },
+      "heldout": {
+        "recall": 0.9546875000000001,
+        "mean_scanned": 36784.515625,
+        "mean_pages": 112.5,
+        "cost": 148.42237854003906,
+        "fraction_query_recall_ge95": 0.6875
+      }
+    },
+    {
+      "name": "calibrated_static",
+      "codes_per_page_cost": 1024,
+      "action": [
+        32,
+        128
+      ],
+      "calibration_feasible": true,
+      "heldout": {
+        "recall": 0.9578125000000001,
+        "mean_scanned": 32651.9375,
+        "mean_pages": 143.6796875,
+        "cost": 175.56634521484375,
+        "fraction_query_recall_ge95": 0.71875
+      }
+    },
+    {
+      "name": "hindsight_same_or_better_per_query_static_recall",
+      "codes_per_page_cost": 1024,
+      "heldout": {
+        "recall": 0.9593750000000001,
+        "mean_scanned": 22484.3515625,
+        "mean_pages": 76.8984375,
+        "cost": 98.8558120727539,
+        "fraction_query_recall_ge95": 0.71875
+      }
+    }
+  ],
+  "static_surface": [
+    {
+      "action": [
+        8,
+        32
+      ],
+      "dev_recall": 0.7992187500000001,
+      "test_recall": 0.7,
+      "mean_pages": 35.9296875,
+      "mean_scanned": 8451.640625
+    },
+    {
+      "action": [
+        8,
+        64
+      ],
+      "dev_recall": 0.85703125,
+      "test_recall": 0.75625,
+      "mean_pages": 71.75,
+      "mean_scanned": 8451.640625
+    },
+    {
+      "action": [
+        8,
+        128
+      ],
+      "dev_recall": 0.8765625,
+      "test_recall": 0.775,
+      "mean_pages": 143.6171875,
+      "mean_scanned": 8451.640625
+    },
+    {
+      "action": [
+        8,
+        256
+      ],
+      "dev_recall": 0.88046875,
+      "test_recall": 0.7781250000000001,
+      "mean_pages": 286.9375,
+      "mean_scanned": 8451.640625
+    },
+    {
+      "action": [
+        8,
+        512
+      ],
+      "dev_recall": 0.8828125,
+      "test_recall": 0.7781250000000001,
+      "mean_pages": 571.84375,
+      "mean_scanned": 8451.640625
+    },
+    {
+      "action": [
+        8,
+        1024
+      ],
+      "dev_recall": 0.8828125,
+      "test_recall": 0.7781250000000001,
+      "mean_pages": 1138.4140625,
+      "mean_scanned": 8451.640625
+    },
+    {
+      "action": [
+        16,
+        32
+      ],
+      "dev_recall": 0.83984375,
+      "test_recall": 0.7750000000000001,
+      "mean_pages": 35.734375,
+      "mean_scanned": 16602.7421875
+    },
+    {
+      "action": [
+        16,
+        64
+      ],
+      "dev_recall": 0.91328125,
+      "test_recall": 0.8484375,
+      "mean_pages": 71.703125,
+      "mean_scanned": 16602.7421875
+    },
+    {
+      "action": [
+        16,
+        128
+      ],
+      "dev_recall": 0.9382812500000001,
+      "test_recall": 0.87890625,
+      "mean_pages": 143.5859375,
+      "mean_scanned": 16602.7421875
+    },
+    {
+      "action": [
+        16,
+        256
+      ],
+      "dev_recall": 0.94453125,
+      "test_recall": 0.8859375,
+      "mean_pages": 286.6484375,
+      "mean_scanned": 16602.7421875
+    },
+    {
+      "action": [
+        16,
+        512
+      ],
+      "dev_recall": 0.946875,
+      "test_recall": 0.8859375,
+      "mean_pages": 571.3515625,
+      "mean_scanned": 16602.7421875
+    },
+    {
+      "action": [
+        16,
+        1024
+      ],
+      "dev_recall": 0.946875,
+      "test_recall": 0.8859375,
+      "mean_pages": 1137.671875,
+      "mean_scanned": 16602.7421875
+    },
+    {
+      "action": [
+        32,
+        32
+      ],
+      "dev_recall": 0.8570312500000001,
+      "test_recall": 0.8265625000000001,
+      "mean_pages": 35.734375,
+      "mean_scanned": 32651.9375
+    },
+    {
+      "action": [
+        32,
+        64
+      ],
+      "dev_recall": 0.94453125,
+      "test_recall": 0.9195312500000001,
+      "mean_pages": 71.859375,
+      "mean_scanned": 32651.9375
+    },
+    {
+      "action": [
+        32,
+        128
+      ],
+      "dev_recall": 0.97421875,
+      "test_recall": 0.9578125000000001,
+      "mean_pages": 143.6796875,
+      "mean_scanned": 32651.9375
+    },
+    {
+      "action": [
+        32,
+        256
+      ],
+      "dev_recall": 0.98125,
+      "test_recall": 0.96640625,
+      "mean_pages": 286.7578125,
+      "mean_scanned": 32651.9375
+    },
+    {
+      "action": [
+        32,
+        512
+      ],
+      "dev_recall": 0.98359375,
+      "test_recall": 0.96796875,
+      "mean_pages": 571.8125,
+      "mean_scanned": 32651.9375
+    },
+    {
+      "action": [
+        32,
+        1024
+      ],
+      "dev_recall": 0.98359375,
+      "test_recall": 0.96796875,
+      "mean_pages": 1137.6875,
+      "mean_scanned": 32651.9375
+    },
+    {
+      "action": [
+        64,
+        32
+      ],
+      "dev_recall": 0.859375,
+      "test_recall": 0.83671875,
+      "mean_pages": 35.71875,
+      "mean_scanned": 63894.8671875
+    },
+    {
+      "action": [
+        64,
+        64
+      ],
+      "dev_recall": 0.9515625000000001,
+      "test_recall": 0.93515625,
+      "mean_pages": 71.8046875,
+      "mean_scanned": 63894.8671875
+    },
+    {
+      "action": [
+        64,
+        128
+      ],
+      "dev_recall": 0.9828125000000001,
+      "test_recall": 0.978125,
+      "mean_pages": 143.6171875,
+      "mean_scanned": 63894.8671875
+    },
+    {
+      "action": [
+        64,
+        256
+      ],
+      "dev_recall": 0.98984375,
+      "test_recall": 0.9921875,
+      "mean_pages": 286.5625,
+      "mean_scanned": 63894.8671875
+    },
+    {
+      "action": [
+        64,
+        512
+      ],
+      "dev_recall": 0.9921875,
+      "test_recall": 0.99375,
+      "mean_pages": 571.7421875,
+      "mean_scanned": 63894.8671875
+    },
+    {
+      "action": [
+        64,
+        1024
+      ],
+      "dev_recall": 0.9921875,
+      "test_recall": 0.9953125,
+      "mean_pages": 1137.7734375,
+      "mean_scanned": 63894.8671875
+    }
+  ]
+}

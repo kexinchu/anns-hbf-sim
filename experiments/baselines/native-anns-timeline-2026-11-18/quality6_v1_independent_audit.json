@@ -1,0 +1,63 @@
+{
+  "complete": true,
+  "host": "kexin-server",
+  "prefix": "quality6_v1",
+  "cases": 1,
+  "all_checks_pass": true,
+  "rows": [
+    {
+      "tag": "quality6_v1_quality",
+      "result_sha256": "07b7883dedeb0c2c55c1c77fb4e018141a0909d87be3a76f9c99a95e2f03c0ce",
+      "manifest_sha256": "35c4afe97777d9fd15b7434072edc61b137a3afef3fb13e5e2667740637ac409",
+      "qps": 18.75360768830751,
+      "p99_ms": 698.7038464899999,
+      "mean_latency_ms": 212.10767354101563,
+      "recall": 0.95966796875,
+      "fraction_ge09": 0.908203125,
+      "stage_mean_ms": {
+        "admission": 0.0,
+        "producer_queue": 0.0038553007812500003,
+        "route": 0.42342250097656253,
+        "producer": 0.8814094179687499,
+        "export": 0.47606219238281244,
+        "descriptor": 6.1981998583984375,
+        "submit_bridge": 0.217085625,
+        "io_wait": 0.042086646484375004,
+        "io": 198.74276729003907,
+        "gather": 2.7153554531250004,
+        "consumer_queue": 1.053500078125,
+        "consumer": 1.3524255400390626
+      },
+      "cuda_mean_ms": {
+        "producer_cuda_ms": 0.8588079686742276,
+        "h2d_cuda_ms": 1.1229577202466317,
+        "consumer_cuda_ms": 0.07578684385225642
+      },
+      "config": {
+        "tag": "quality6_v1_quality",
+        "bits": 6,
+        "k": 50000,
+        "active": 4,
+        "workers": 16,
+        "cache_mb": 0,
+        "gap": 8,
+        "extent": 64,
+        "start": 2000,
+        "count": 1024,
+        "rate": 0,
+        "duration": 15,
+        "seed": 20261118,
+        "verify": 0,
+        "trace": false,
+        "trace_queries": 8
+      },
+      "io": {
+        "read_bytes": 119079669760,
+        "page_requests": 18208117,
+        "cache_hits": 0,
+        "extents": 1165646
+      }
+    }
+  ],
+  "scope": "Independent artifact recomputation, not another native search execution. Screen/trace same-codec output and demand identity checked. No quality qualification inferred from completion alone."
+}

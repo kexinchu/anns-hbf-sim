@@ -1,0 +1,49 @@
+# 2 GiB navigation residency: prior art and falsification
+
+Checked primary web sources on 2026-12-03. This is a design screen, not an experimental result. Previous experiment directories remain immutable. Numerical experiments run remotely only.
+
+Installed-code cross-check from agent nav_assets: remote cuVS is26.02; its CAGRA CompressionParams source documents pq_bits4..8 but runtime kernel support still needs verification. The installed `tiered_index` combines an ANN index with an incremental brute-force delta, and is not GPU/HBF storage tiering. A real LAION25M source was located on cloudsys01 under `/home/kec23008/docker-sys/OOD-ANNS/data/LAION25M/`, with `img_emb/img_emb_n.npy` and independent `text_emb/text_emb_26.npy` queries. These are asset findings, not proof of completed index construction, available ground truth or achieved recall.
+
+## Strong prior capabilities and boundaries
+
+NVIDIA documents CAGRA search as requiring the graph and searchable dataset resident on GPU; CAGRA-Q permits the original raw dataset on host. Compression is of vector data, not evidence of a compressed adjacency representation. Its ordinary graph storage is N×degree×index-byte-width. Thus reducing PQ bytes alone does not remove adjacency capacity. [Official CAGRA guide](https://docs.nvidia.com/cuvs/user-guide/api-guides/indexing-guide/cagra).
+
+ACE partitions construction with host data and explicit host/device construction limits. This does **not** establish that the resulting graph supports single-GPU out-of-core search. NVIDIA's large-batch out-of-core CAGRA search issue remains open/Todo in the retrieved page. [ACE API](https://docs.nvidia.com/cuvs/api-reference/python-api-neighbors-cagra), [upstream issue2667](https://github.com/NVIDIA/cuvs/issues/2667).
+
+Official multi-GPU CAGRA shards across GPUs and merges shard answers. A single GPU that sequentially swaps CPU-resident shards is a distinct orchestration baseline; call it cuVS-backed shard search, account transfer/merge/workspace, and do not claim it is a supported native out-of-core search API. [Official multi-GPU guide](https://docs.nvidia.com/cuvs/user-guide/api-guides/indexing-guide/multi-gpu).
+
+The current C API documents PQ bit widths4–8 and configurable PQ dimension, with a divisibility condition. Installed headers/binaries may differ from current web docs; agent assets is auditing actual available paths. A calibration sweep must find the smallest representation meeting recall@10>=0.96 with exact terminal refinement, not assume the historical256-byte code is necessary. [CAGRA compression API](https://docs.nvidia.com/cuvs/api-reference/c-api-neighbors-cagra).
+
+BANG already keeps compressed vectors on GPU and the graph on CPU, overlaps phases, prefetches candidates, and reranks. GustANN adds memory-efficient traversal and GPU pivot navigation with external graph/raw data. Resident PQ plus external adjacency, prefetch, overlap, pivot, and terminal refinement are established compatible capabilities. [BANG paper](https://arxiv.org/html/2401.11324v4), [GustANN author paper](https://minhui-xie.github.io/papers/sigmod26-GustANN.pdf), [author implementation](https://github.com/thustorage/GustANN).
+
+Starling combines a small memory navigation graph, reordered external graph and block search. OctopusANN explicitly studies combinations and reports memory navigation/dynamic width as strong standalone components. A cache-vs-pivot experiment must permit both together; it must not defeat a baseline by prohibiting an established compatible component. [Starling](https://arxiv.org/abs/2401.02116), [OctopusANN](https://arxiv.org/abs/2602.21514).
+
+## The capacity question comes before a new mechanism
+
+For each valid representation record measured peak device allocation, including codes, graph IDs/degree/offsets, codebooks, caches, page maps, query LUTs/frontiers, staging and results. Algorithmic budget is2GiB; report CUDA context/library overhead separately and physical peak too. A6000 provides GDDR6 device memory, not HBM; do not relabel measured A6000 memory latency as HBM latency.
+
+Define c_min as the smallest calibrated code representation passing recall>=0.96 under a bounded, declared search-work sweep. Define g_min similarly for a quality-qualified graph; no unvalidated tiny-degree graph is a fair bound. The relevant test is N*(c_min+g_min)+measured workspace >2GiB, not N*256>2GiB. Also distinguish codes alone fitting from complete navigation fitting. If smaller codes and a full graph fit and win, the proposed allocation problem disappears at this scale. If only larger search work restores recall, its compute/read cost must be included.
+
+Do not fabricate larger data by replication. Use genuinely larger available vectors and matching ground truth. If data cannot be obtained, report a capacity boundary for the existing data rather than a completed large-scale result.
+
+## Three mutually exclusive marginal predictions
+
+These are competing predictions for the **next equal byte increment** at the same calibrated recall and total budget. They are not mutually exclusive whole-system components. Reserve the same minimum query workspace; begin with the strongest feasible mixed allocation and compare equal-size reallocations. A tie or interior optimum falsifies the claim that one class universally deserves priority.
+
+1. **Codes-first:** moving bytes from adjacency/pages to candidate codes minimizes end-to-end latency, because one adjacency expansion fans out into many candidate-score requests. Prediction: newly issued code-page requests and score-dependent waves fall sufficiently to outweigh extra adjacency misses. Falsified if code misses are already hidden/shared, if lower code precision plus larger search reaches recall cheaper, or if graph-first wins under the same total budget.
+2. **Navigation-first:** moving bytes from codes/pages to useful adjacency or a navigable coarse graph wins, because obtaining the next candidate addresses is the serial dependency. Prediction: externally exposed address-resolution waves decrease enough to offset code misses and extra graph hops. Falsified if each newly discovered candidate must synchronously fetch its code, if the small graph only improves entry without reducing later waves, or if ordinary hot pages cover the same paths more cheaply.
+3. **Ordinary pages-first:** retaining full/co-packed hot pages with a trained frequency baseline wins, because useful code and adjacency accesses co-occur and generic reuse dominates. Prediction: typed-cache benefits vanish after equal-byte page locality, deduplication and overlap are enabled. Falsified by a held-out latency improvement from codes-first or navigation-first beyond measurement variation and across the declared sense/bank envelope.
+
+All three need some scoring representation, an address source and exact refinement. A graph-only arm without a way to score discovered neighbors is incomplete. A codes-only arm without external adjacency accounting is incomplete. A pivot plus page cache must remain eligible. Dense mapping arrays also consume the budget; do not give typed caches free O(N) metadata.
+
+The narrow residual worth testing is complementary residency: an adjacency hit reveals addresses but cannot advance the frontier if the corresponding candidate scores still await external codes. Conversely, resident codes cannot reveal unknown neighbor IDs. A minimal counterexample would use the same graph, codes and budget, where a placement with fewer cold pages has more exposed dependency waves and worse held-out latency than another placement. This alone remains a general hierarchical-memory phenomenon. It becomes an HBF-specific applicability argument only if it persists under3TB/s transfer and realistic sense/bank limits after the strongest compatible low-precision codes, navigation and page-cache baseline. Do not claim this as established novelty before that test.
+
+## Minimal executable experiment
+
+First use installed official cuVS to establish quality/capacity: CAGRA-Q where supported and cuVS IVF-PQ plus exact refinement; sweep compression/search parameters on calibration only. An official algorithm-family baseline may use its own index but must share dataset, metric, recall, memory and end-to-end boundaries. Causal cache ablations hold one graph and one code representation fixed. Clearly distinguish these two comparisons.
+
+For the single-graph experiment, instrument real address dependencies, separate adjacency-page fetches, candidate-code fetches and terminal raw pages. Keep fixed page IDs/bank mapping and record actual accesses, request issue/ready times and GPU-ready computation. Use a small allocation simplex (codes-heavy, navigation-heavy, page-heavy, plus their calibrated best mixture), not a novel scheduler. Train hot selections using training queries only; tune beam/refinement on calibration; freeze before independent test.
+
+The decisive first test is one equal-byte reallocation around the best mixed baseline, with no oracle query knowledge. For every test batch report recall, actual cold pages by type, nonempty external dependency waves, duplicate/coalesced requests, GPU-ready compute, CPU/control cost, measured CPU-backed endpoint, and separate modeled HBF endpoint. Model HBF3TB/s plus an explicit sense/bank envelope; preserve causal dependencies and resource contention instead of replacing end-to-end time with max(totalGPU,totalIO). PCIe host-backed measurements are not HBF measurements.
+
+Stop conditions: the smallest quality-qualified full navigation state fits; an ordinary compatible combination matches the best allocation; or allocation gains disappear when complete CPU/control/transfer costs are counted. Any result is evidence about an applicability boundary. Merely making a memory budget small enough to require tiering is not HBF novelty.

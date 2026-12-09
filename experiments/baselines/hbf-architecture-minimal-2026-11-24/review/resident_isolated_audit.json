@@ -1,0 +1,221 @@
+{
+  "ninebit": {
+    "last_pass_recall": 0.9744384765625,
+    "timed_qps": [
+      2792.857457969234,
+      2806.6901736105065
+    ],
+    "algorithm_peak_bytes": 6121777411,
+    "tune4_freeze_verified": true,
+    "monitor_samples": 199,
+    "unexpected_same_GPU_observed": [],
+    "source_sha": "10f4cb5085bf5e66b4e3e356bd524c20a5492cb1ad664b678f978f98d6d64ed5",
+    "limit": "Only final-pass IDs archived; per-pass timing separately verified. Monitoring is sampled, not uninterrupted ownership proof."
+  },
+  "cagra": [
+    {
+      "case": "trained",
+      "rows": [
+        {
+          "rep": 0,
+          "recall": 0.965283203125,
+          "loop_qps": 11708.550207951255,
+          "actual_outer_bytes": 888864768,
+          "algorithm_peak_bytes": 8478052864,
+          "initial_context_bytes": 394067968
+        },
+        {
+          "rep": 1,
+          "recall": 0.9651611328125,
+          "loop_qps": 11913.209361304518,
+          "actual_outer_bytes": 888844288,
+          "algorithm_peak_bytes": 8478052864,
+          "initial_context_bytes": 394067968
+        },
+        {
+          "rep": 2,
+          "recall": 0.965283203125,
+          "loop_qps": 11888.001661951921,
+          "actual_outer_bytes": 888922112,
+          "algorithm_peak_bytes": 8478052864,
+          "initial_context_bytes": 394067968
+        }
+      ],
+      "candidates_request_hashes_verified": true
+    },
+    {
+      "case": "no_device_cache",
+      "rows": [
+        {
+          "rep": 0,
+          "recall": 0.9653076171875,
+          "loop_qps": 11327.210404586993,
+          "actual_outer_bytes": 1069195264,
+          "algorithm_peak_bytes": 5410435584,
+          "initial_context_bytes": 394067968
+        },
+        {
+          "rep": 1,
+          "recall": 0.965185546875,
+          "loop_qps": 11335.19544728738,
+          "actual_outer_bytes": 1069174784,
+          "algorithm_peak_bytes": 5410435584,
+          "initial_context_bytes": 394067968
+        },
+        {
+          "rep": 2,
+          "recall": 0.9651611328125,
+          "loop_qps": 11410.421217927857,
+          "actual_outer_bytes": 1069178880,
+          "algorithm_peak_bytes": 5410435584,
+          "initial_context_bytes": 394067968
+        }
+      ],
+      "candidates_request_hashes_verified": true
+    },
+    {
+      "case": "rate500MBps",
+      "rows": [
+        {
+          "rep": 0,
+          "recall": 0.9650878906250001,
+          "loop_qps": 1806.54108665372,
+          "actual_outer_bytes": 888868864,
+          "algorithm_peak_bytes": 8478052864,
+          "initial_context_bytes": 394067968
+        },
+        {
+          "rep": 1,
+          "recall": 0.9653564453125001,
+          "loop_qps": 1801.1329008098533,
+          "actual_outer_bytes": 888926208,
+          "algorithm_peak_bytes": 8478052864,
+          "initial_context_bytes": 394067968
+        },
+        {
+          "rep": 2,
+          "recall": 0.9650390625,
+          "loop_qps": 1804.9582484227572,
+          "actual_outer_bytes": 888885248,
+          "algorithm_peak_bytes": 8478052864,
+          "initial_context_bytes": 394067968
+        }
+      ],
+      "candidates_request_hashes_verified": true
+    },
+    {
+      "case": "qualityR128",
+      "rows": [
+        {
+          "rep": 0,
+          "recall": 0.9743408203125,
+          "loop_qps": 6233.2191290208775,
+          "actual_outer_bytes": 1764220928,
+          "algorithm_peak_bytes": 8495365632,
+          "initial_context_bytes": 394067968
+        },
+        {
+          "rep": 1,
+          "recall": 0.974365234375,
+          "loop_qps": 8557.532502024485,
+          "actual_outer_bytes": 1764315136,
+          "algorithm_peak_bytes": 8495365632,
+          "initial_context_bytes": 394067968
+        },
+        {
+          "rep": 2,
+          "recall": 0.9742919921875,
+          "loop_qps": 8538.229687875717,
+          "actual_outer_bytes": 1764265984,
+          "algorithm_peak_bytes": 8495365632,
+          "initial_context_bytes": 394067968
+        }
+      ],
+      "candidates_request_hashes_verified": true
+    }
+  ],
+  "cagra_gate": {
+    "chunks": 96,
+    "all_integer_500MBps_deadlines_satisfied": true,
+    "minimum_grant_slack_ns": 84129
+  },
+  "isolated_monitor": {
+    "samples": 188,
+    "gpu1_processes": {
+      "1799371": {
+        "uuid": "GPU-474505f8-4b3d-0ba7-65de-8014425baee0",
+        "samples": 21,
+        "parents": [
+          "Name:\tpython",
+          "PPid:\t1799369"
+        ],
+        "first_ns": 1795554263331601548,
+        "last_ns": 1795554269752736818
+      },
+      "1800156": {
+        "uuid": "GPU-474505f8-4b3d-0ba7-65de-8014425baee0",
+        "samples": 22,
+        "parents": [
+          "Name:\tpython",
+          "PPid:\t1799369"
+        ],
+        "first_ns": 1795554270865419517,
+        "last_ns": 1795554277735537621
+      },
+      "1801054": {
+        "uuid": "GPU-474505f8-4b3d-0ba7-65de-8014425baee0",
+        "samples": 40,
+        "parents": [
+          "Name:\tpython",
+          "PPid:\t1799369"
+        ],
+        "first_ns": 1795554278513747756,
+        "last_ns": 1795554291143498921
+      },
+      "1801832": {
+        "uuid": "GPU-474505f8-4b3d-0ba7-65de-8014425baee0",
+        "samples": 25,
+        "parents": [
+          "Name:\tpython",
+          "PPid:\t1799369"
+        ],
+        "first_ns": 1795554292103887966,
+        "last_ns": 1795554300117067131
+      },
+      "1803009": {
+        "uuid": "GPU-474505f8-4b3d-0ba7-65de-8014425baee0",
+        "samples": 34,
+        "parents": [
+          "Name:\tpython",
+          "PPid:\t1803008"
+        ],
+        "first_ns": 1795554302062027664,
+        "last_ns": 1795554313543912682
+      },
+      "1803552": {
+        "uuid": "GPU-474505f8-4b3d-0ba7-65de-8014425baee0",
+        "samples": 29,
+        "parents": [
+          "Name:\tpython",
+          "PPid:\t1803544"
+        ],
+        "first_ns": 1795554315814278072,
+        "last_ns": 1795554325861841535
+      }
+    },
+    "other_GPU_processes": {
+      "1802190": {
+        "uuid": "GPU-513bd779-a9a3-bcfc-e831-b41f91b87b80",
+        "samples": 6,
+        "parents": [
+          "Name:\tpython",
+          "PPid:\t1802189"
+        ],
+        "first_ns": 1795554297852449375,
+        "last_ns": 1795554299392791497
+      }
+    },
+    "primary4_direct_children_verified": true,
+    "scope": "Six observed GPU1 workloads map to sequential four endpoint children then two profiler children. Other GPU activity overlaps qualityR128; do not claim whole-host exclusivity. Sampling cannot exclude short unsampled activity."
+  }
+}

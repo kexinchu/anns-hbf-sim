@@ -1,0 +1,46 @@
+--- a/src/page_search.cpp
++++ b/src/page_search.cpp
+@@ -1,3 +1,4 @@
++#include <unordered_set>
+ #include <chrono>
+ #include <immintrin.h>
+ #include <cstdlib>
+@@ -395,9 +396,11 @@
+               });
+ 
+     // copy k_search values
++    std::unordered_set<_u64> bc_emitted_ids;
++    bc_emitted_ids.reserve(k_search);
+     _u64 t = 0;
+     for (_u64 i = 0; i < full_retset.size() && t < k_search; i++) {
+-      if(i > 0 && full_retset[i].id == full_retset[i-1].id){
++      if (!bc_emitted_ids.insert(full_retset[i].id).second) {
+         continue;
+       }
+       indices[t] = full_retset[i].id;
+@@ -701,9 +704,11 @@
+               });
+ 
+     // copy k_search values
++    std::unordered_set<_u64> bc_emitted_ids;
++    bc_emitted_ids.reserve(k_search);
+     _u64 t = 0;
+     for (_u64 i = 0; i < full_retset.size() && t < k_search; i++) {
+-      if(i > 0 && full_retset[i].id == full_retset[i-1].id){
++      if (!bc_emitted_ids.insert(full_retset[i].id).second) {
+         std::cout << "has replica" << std::endl;
+         continue;
+       }
+@@ -1088,9 +1093,11 @@
+               });
+ 
+     // copy k_search values
++    std::unordered_set<_u64> bc_emitted_ids;
++    bc_emitted_ids.reserve(k_search);
+     _u64 t = 0;
+     for (_u64 i = 0; i < full_retset.size() && t < k_search; i++) {
+-      if(i > 0 && full_retset[i].id == full_retset[i-1].id){
++      if (!bc_emitted_ids.insert(full_retset[i].id).second) {
+         continue;
+       }
+       indices[t] = full_retset[i].id;

@@ -1,0 +1,36 @@
+{
+  "N": 10000000,
+  "D": 200,
+  "degree": 64,
+  "metric": "inner_product",
+  "base": "/dev/shm/hbf_gemm25m_base.f32",
+  "base_scope": "first10M of verified archived official25M prefix",
+  "graph": "/home/kec23008/hbf-blockgraph-2026-11-24/graph.u32",
+  "graph_sha256": "485a596441eaa1f517b64472cc7822076937f4b2a939db8c0c84d43e01f17d22",
+  "splits": {
+    "train": {
+      "source": "/home/kec23008/ANNS-Data/Text2Image10M/query.train.2M.fbin",
+      "first_row": 0,
+      "last_row": 99999,
+      "count": 100000,
+      "sha256": "be8b014e35d816514fedcb36916cfddea7e9710bfe0bb02bf9be49193bbf7b39"
+    },
+    "validation": {
+      "source": "/home/kec23008/ANNS-Data/Text2Image10M/query.test.8M.fbin",
+      "first_row": 100000,
+      "last_row": 100511,
+      "count": 512,
+      "sha256": "84935db2829fdbfc717ca0a5429974b4e90a174ecd3464c7092df507eb881ac3"
+    },
+    "test": {
+      "source": "/home/kec23008/ANNS-Data/Text2Image10M/query.test.8M.fbin",
+      "first_row": 100512,
+      "last_row": 102559,
+      "count": 2048,
+      "sha256": "caa7694092fb11a733adb9a458f5ab29c76ba6068d78fdd782794cdaaba35088"
+    }
+  },
+  "disjoint_unique_query_hashes": 102560,
+  "query_provenance": "archived split files, not newly certified official query distribution",
+  "new_graph_build": false
+}

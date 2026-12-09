@@ -1,0 +1,106 @@
+{
+  "metadata": [
+    {
+      "type": "metadata",
+      "compile_cupti_api": 22,
+      "runtime_cupti_api": 22,
+      "kernel_layout": "CUpti_ActivityKernel9",
+      "memcpy_layout": "CUpti_ActivityMemcpy5",
+      "scope": "CUPTI activity timestamps/launch metadata only; no performance counters, DRAM traffic or achieved utilization"
+    }
+  ],
+  "summary": {
+    "type": "summary",
+    "kernel_records": 2,
+    "memcpy_records": 0,
+    "dropped_records": 0,
+    "invalid_timestamps": 0,
+    "errors": 0,
+    "complete": true
+  },
+  "kernels": {
+    "count": 2,
+    "duration_sum_ns": 836513,
+    "active_union_ns": 836513
+  },
+  "first_to_last_kernel_envelope_ns": 4498918,
+  "within_envelope_no_kernel_active_ns": 3662405,
+  "by_name": {
+    "fuseddp256": {
+      "count": 1,
+      "duration_sum_ns": 811137,
+      "active_union_ns": 811137,
+      "grid_block_register_variants": [
+        [
+          [
+            79,
+            128,
+            1
+          ],
+          [
+            128,
+            1,
+            1
+          ],
+          39
+        ]
+      ]
+    },
+    "merge1024": {
+      "count": 1,
+      "duration_sum_ns": 25376,
+      "active_union_ns": 25376,
+      "grid_block_register_variants": [
+        [
+          [
+            1,
+            128,
+            1
+          ],
+          [
+            256,
+            1,
+            1
+          ],
+          47
+        ]
+      ]
+    }
+  },
+  "heuristic_categories": {
+    "fused_matrix_and_local_selection": {
+      "count": 1,
+      "duration_sum_ns": 811137,
+      "active_union_ns": 811137
+    },
+    "global_merge": {
+      "count": 1,
+      "duration_sum_ns": 25376,
+      "active_union_ns": 25376
+    }
+  },
+  "memcpy_records": [],
+  "host_markers": [
+    {
+      "type": "host_marker",
+      "label": "layout_begin",
+      "timestamp_ns": 1795141334876136506
+    },
+    {
+      "type": "host_marker",
+      "label": "distance_begin",
+      "timestamp_ns": 1795141334876169638
+    },
+    {
+      "type": "host_marker",
+      "label": "selection_begin",
+      "timestamp_ns": 1795141334880648174
+    },
+    {
+      "type": "host_marker",
+      "label": "selected_path_complete",
+      "timestamp_ns": 1795141334880728345
+    }
+  ],
+  "scope": "Actual CUPTI kernel activities, instrumentation overhead applies. Sums can overlap; union separately reported. Name categories are heuristic, not Tensor Core/FMA instruction counters. No DRAM/SM utilization counters and no CPU API trace."
+}

@@ -1,0 +1,11 @@
+# v20 frozen protocol
+
+Parent v18 GPU binary and v19 scheduling hypothesis. No parameter sweep. Modes0/8/10: no prefetch, fused/global demand priority, fused/query-local demand priority. Orthogonal PRESSURE_NORMAL_FIRST=0/1 applies equally to every mode, including no prefetch. Existing fusion, distance, candidate merge and trigger unchanged.
+
+New rule only applies when all staging frames are allocated and neither HBF nor HBM writes are in flight. If any demand query has a normal full batch (ready>=1024) or complete tail (ready==remaining), submit only normally eligible jobs. Otherwise retain partial pressure flush as a progress fallback. Existing control/merge priority and query cursor remain unchanged. There is no removal of measured kernel duration or change of candidate semantics. Same8192 frames,64 predictions/query and original physical model.
+
+Formal: B1/B8, q144..175, two repeats, six conditions (3modes x2rules),768 full searches. Each run rotates/reverses modes as before. Rule order is reversed between repeats; B8 before B1. FULL_WARM before each run. TRACE_ALL records all formal bursts for resource-wait reconstruction. GPU1 A6000 guard; no concurrent timing jobs. All original exclusion boundaries remain: functional gather/setup and host simulator bookkeeping are excluded; every GPU job is measured afresh; HBF/HBM paths physically simulated. Results are co-simulation response, not deployed HBF hardware wall clock.
+
+Correctness before formal: B1/B8 smoke under both rules; new-rule tiny frames B1/B8, tiny score batch, delayed prefetch, with CPU exact replay and physical audit. Fallback must be exercised without deadlock. Exact paths must agree across all six conditions. Formal CPU audits and all-burst event audits run after GPU timing. Record pressure snapshots and validate normal eligibility independent of the scheduler.
+
+Primary comparisons: new vs old rule within modes0/8/10; new prefetch vs new-rule no-prefetch baseline. B1 is largely a negative control for pressure. Resource waiting is measured from full event timelines, not inferred by subtracting kernel costs. 32 historical queries, two repeats; B8 uncertainty clustered by four arrival groups. Do not claim a universal optimum or interpret small timing noise as an algorithmic improvement.

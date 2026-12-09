@@ -1,0 +1,248 @@
+{
+  "profiled_range_ms": 41.550137,
+  "kernel_union_ms": 21.793791,
+  "gpu_active_union_ms": 21.931647,
+  "groups": {
+    "candidate_select": {
+      "count": 32,
+      "sum_ms": 12.907842,
+      "union_ms": 6.787027
+    },
+    "pq_lut_build": {
+      "count": 16,
+      "sum_ms": 15.841593,
+      "union_ms": 9.14586
+    },
+    "coarse_distance": {
+      "count": 1,
+      "sum_ms": 0.019583,
+      "union_ms": 0.019583
+    },
+    "other": {
+      "count": 48,
+      "sum_ms": 0.104,
+      "union_ms": 0.104
+    },
+    "pq_scan": {
+      "count": 16,
+      "sum_ms": 8.014589,
+      "union_ms": 7.48588
+    },
+    "coarse_select": {
+      "count": 1,
+      "sum_ms": 0.05264,
+      "union_ms": 0.05264
+    }
+  },
+  "streams": [
+    15,
+    16
+  ],
+  "note": "Group durations overlap and must not be added to wall time; CPU synchronize calls overlap GPU work. NCU capped first64 kernels, representative counters not whole search totals.",
+  "counters": {
+    "candidate_select": {
+      "gpu__time_duration.sum": {
+        "mean": 0.5030814117647059,
+        "unit": "msecond"
+      },
+      "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "mean": 2.269809764705882,
+        "unit": "%"
+      },
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "mean": 9.263833176470587,
+        "unit": "%"
+      },
+      "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+        "mean": 27.82977911764706,
+        "unit": "%"
+      },
+      "smsp__warp_issue_stalled_barrier_per_warp_active.pct": {
+        "mean": 1.1008284705882352,
+        "unit": "%"
+      },
+      "dram__bytes_read.sum": {
+        "mean": 10.461974588235295,
+        "unit": "Mbyte"
+      },
+      "dram__bytes_write.sum": {
+        "mean": 1.102795294117647,
+        "unit": "Mbyte"
+      },
+      "lts__t_bytes.sum": {
+        "mean": 18.268231529411764,
+        "unit": "Mbyte"
+      }
+    },
+    "pq_lut_build": {
+      "gpu__time_duration.sum": {
+        "mean": 1.1856,
+        "unit": "msecond"
+      },
+      "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "mean": 9.820409444444444,
+        "unit": "%"
+      },
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "mean": 7.855414333333333,
+        "unit": "%"
+      },
+      "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+        "mean": 6.868882444444444,
+        "unit": "%"
+      },
+      "smsp__warp_issue_stalled_barrier_per_warp_active.pct": {
+        "mean": 64.07055877777778,
+        "unit": "%"
+      },
+      "dram__bytes_read.sum": {
+        "mean": 1.8619733333333333,
+        "unit": "Mbyte"
+      },
+      "dram__bytes_write.sum": {
+        "mean": 83.00731733333333,
+        "unit": "Mbyte"
+      },
+      "lts__t_bytes.sum": {
+        "mean": 99.61394133333333,
+        "unit": "Mbyte"
+      }
+    },
+    "coarse_distance": {
+      "gpu__time_duration.sum": {
+        "mean": 0.025824,
+        "unit": "msecond"
+      },
+      "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "mean": 24.989092,
+        "unit": "%"
+      },
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "mean": 51.099306,
+        "unit": "%"
+      },
+      "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+        "mean": 26.663205,
+        "unit": "%"
+      },
+      "smsp__warp_issue_stalled_barrier_per_warp_active.pct": {
+        "mean": 5.281349,
+        "unit": "%"
+      },
+      "dram__bytes_read.sum": {
+        "mean": 3.39328,
+        "unit": "Mbyte"
+      },
+      "dram__bytes_write.sum": {
+        "mean": 1.298688,
+        "unit": "Mbyte"
+      },
+      "lts__t_bytes.sum": {
+        "mean": 21.855776,
+        "unit": "Mbyte"
+      }
+    },
+    "other": {
+      "gpu__time_duration.sum": {
+        "mean": 0.004118518518518519,
+        "unit": "msecond"
+      },
+      "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "mean": 0.9333732592592593,
+        "unit": "%"
+      },
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "mean": 0.19396107407407406,
+        "unit": "%"
+      },
+      "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+        "mean": 23.454114925925925,
+        "unit": "%"
+      },
+      "smsp__warp_issue_stalled_barrier_per_warp_active.pct": {
+        "mean": 6.854327481481481,
+        "unit": "%"
+      },
+      "dram__bytes_read.sum": {
+        "mean": 0.03137896296296296,
+        "unit": "Mbyte"
+      },
+      "dram__bytes_write.sum": {
+        "mean": 0.0007822222222222222,
+        "unit": "Mbyte"
+      },
+      "lts__t_bytes.sum": {
+        "mean": 0.1620634074074074,
+        "unit": "Mbyte"
+      }
+    },
+    "pq_scan": {
+      "gpu__time_duration.sum": {
+        "mean": 0.4369351111111111,
+        "unit": "msecond"
+      },
+      "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "mean": 91.22739588888889,
+        "unit": "%"
+      },
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "mean": 28.472838111111113,
+        "unit": "%"
+      },
+      "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+        "mean": 80.76640055555556,
+        "unit": "%"
+      },
+      "smsp__warp_issue_stalled_barrier_per_warp_active.pct": {
+        "mean": 3.2838025555555554,
+        "unit": "%"
+      },
+      "dram__bytes_read.sum": {
+        "mean": 271.2551253333333,
+        "unit": "Mbyte"
+      },
+      "dram__bytes_write.sum": {
+        "mean": 19.257642666666666,
+        "unit": "Mbyte"
+      },
+      "lts__t_bytes.sum": {
+        "mean": 294.6893724444444,
+        "unit": "Mbyte"
+      }
+    },
+    "coarse_select": {
+      "gpu__time_duration.sum": {
+        "mean": 0.076064,
+        "unit": "msecond"
+      },
+      "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "mean": 4.01291,
+        "unit": "%"
+      },
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+        "mean": 51.475162,
+        "unit": "%"
+      },
+      "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+        "mean": 17.584928,
+        "unit": "%"
+      },
+      "smsp__warp_issue_stalled_barrier_per_warp_active.pct": {
+        "mean": 2.657105,
+        "unit": "%"
+      },
+      "dram__bytes_read.sum": {
+        "mean": 2.184064,
+        "unit": "Mbyte"
+      },
+      "dram__bytes_write.sum": {
+        "mean": 0.040832,
+        "unit": "Mbyte"
+      },
+      "lts__t_bytes.sum": {
+        "mean": 3.293952,
+        "unit": "Mbyte"
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "scope": "Tile geometry only, not issued FMA or hardware utilization. Stage CUDA event envelopes include stream execution and any submission gaps, not CUPTI kernel-only sums.",
+  "rows": [
+    {
+      "group": [
+        128,
+        "cut_sep"
+      ],
+      "spec": [
+        2,
+        false,
+        512,
+        1
+      ],
+      "shape": [
+        32,
+        128,
+        16,
+        64
+      ],
+      "K_tile": 8,
+      "K_geometry": 200,
+      "selector_tile": 512,
+      "useful_pair_fraction_of_tile_capacity": 0.23171450069826202,
+      "mean_score_bytes": 297300930.5,
+      "max_device_allocated_bytes": 10181476352,
+      "mean_stage_event_envelopes_ms": {
+        "matrix_or_fused_local": 14.072149991989136,
+        "local_top10": 0.8776453311244646,
+        "global_merge": 0.18769133339325586,
+        "result_copy": 0.006603999946188803
+      },
+      "mean_wall_ms": 16.4755829375
+    },
+    {
+      "group": [
+        128,
+        "cut_fused"
+      ],
+      "spec": [
+        4,
+        true,
+        0,
+        0
+      ],
+      "shape": [
+        32,
+        256,
+        16,
+        64
+      ],
+      "K_tile": 8,
+      "K_geometry": 200,
+      "selector_tile": 256,
+      "useful_pair_fraction_of_tile_capacity": 0.22592877859889177,
+      "mean_score_bytes": 0,
+      "max_device_allocated_bytes": 10181476352,
+      "mean_stage_event_envelopes_ms": {
+        "matrix_or_fused_local": 13.571982642014822,
+        "global_merge": 0.3214966660986344,
+        "result_copy": 0.007301999915701647
+      },
+      "mean_wall_ms": 15.184415625
+    },
+    {
+      "group": [
+        1024,
+        "cut_sep"
+      ],
+      "spec": [
+        3,
+        false,
+        1024,
+        0
+      ],
+      "shape": [
+        64,
+        128,
+        32,
+        64
+      ],
+      "K_tile": 8,
+      "K_geometry": 200,
+      "selector_tile": 1024,
+      "useful_pair_fraction_of_tile_capacity": 0.6289381400044327,
+      "mean_score_bytes": 2378407444,
+      "max_device_allocated_bytes": 24911872000,
+      "mean_stage_event_envelopes_ms": {
+        "matrix_or_fused_local": 21.93781852722168,
+        "local_top10": 6.906202634175618,
+        "global_merge": 0.7845493257045746,
+        "result_copy": 0.010421333368867636
+      },
+      "mean_wall_ms": 31.781639166666665
+    },
+    {
+      "group": [
+        1024,
+        "cut_fused"
+      ],
+      "spec": [
+        5,
+        true,
+        0,
+        1
+      ],
+      "shape": [
+        64,
+        256,
+        32,
+        64
+      ],
+      "K_tile": 8,
+      "K_geometry": 200,
+      "selector_tile": 256,
+      "useful_pair_fraction_of_tile_capacity": 0.612687372731238,
+      "mean_score_bytes": 0,
+      "max_device_allocated_bytes": 24911872000,
+      "mean_stage_event_envelopes_ms": {
+        "matrix_or_fused_local": 31.59892813364665,
+        "global_merge": 2.519381324450175,
+        "result_copy": 0.011237333218256632
+      },
+      "mean_wall_ms": 36.034822166666665
+    }
+  ]
+}

@@ -1,0 +1,500 @@
+{
+  "summary": [
+    {
+      "batch": 128,
+      "method": "bucketed_1024",
+      "n_calls": 32,
+      "coverage_queries": {
+        "0": 2048,
+        "1": 2048
+      },
+      "wall_ms_mean": 25.69695675,
+      "wall_ms_range": [
+        24.650229,
+        27.067599
+      ],
+      "qps": 4981.134585129424,
+      "recall": 0.993798828125,
+      "mismatch_queries": 0,
+      "graph_gpu_span_ms_mean": 24.080729365348816,
+      "stages_gpu_event_envelope_ms": {
+        "input_transfer": 0.10442500002682209,
+        "coarse_route": 0.17212399933487177,
+        "gpu_group_prepare": 0.8765920028090477,
+        "scan_local_top10": 24.38413417339325,
+        "global_merge": 0.1215030001476407,
+        "result_transfer": 0.02016599985654466
+      },
+      "metadata_host_ms": 0.0,
+      "metadata_device_ms": 0.0,
+      "score_bytes_mean": 447287808.0,
+      "max_live_bytes": 8584470528,
+      "max_device_allocated_bytes": 13801160704,
+      "useful_pairs_mean": 74325232.625,
+      "weighted_real_reuse_mean": 7.627034533631761,
+      "uniondense_useful_pair_fraction": 0.05958187879852628,
+      "pair_padding": 1.5044951499067036,
+      "K_executed": 200,
+      "combined_flops_padding": 1.5044951499067036,
+      "useful_wall_TFLOPs": 1.156949958675554,
+      "geometry_metric_scope": "Static arithmetic geometry, not measured issued instructions or utilization"
+    },
+    {
+      "batch": 128,
+      "method": "exactbucketed",
+      "n_calls": 32,
+      "coverage_queries": {
+        "0": 2048,
+        "1": 2048
+      },
+      "wall_ms_mean": 158.67200728125,
+      "wall_ms_range": [
+        129.407423,
+        240.519572
+      ],
+      "qps": 806.6955362398415,
+      "recall": 0.993798828125,
+      "mismatch_queries": 0,
+      "graph_gpu_span_ms_mean": 32.71895448366801,
+      "stages_gpu_event_envelope_ms": {
+        "input_transfer": 0.1128900006879121,
+        "coarse_route": 0.16755100106820464,
+        "gpu_group_prepare": 102.48600387573242,
+        "scan_local_top10": 55.2918963432312,
+        "global_merge": 0.5716449990868568,
+        "result_transfer": 0.021582000161288306
+      },
+      "metadata_host_ms": 49.28258634375,
+      "metadata_device_ms": 0.08620384375000001,
+      "score_bytes_mean": 297300930.5,
+      "max_live_bytes": 8485612032,
+      "max_device_allocated_bytes": 13801160704,
+      "useful_pairs_mean": 74325232.625,
+      "weighted_real_reuse_mean": 7.627034533631761,
+      "uniondense_useful_pair_fraction": 0.05958187879852628,
+      "pair_padding": 1.0,
+      "K_executed": 200,
+      "combined_flops_padding": 1.0,
+      "useful_wall_TFLOPs": 0.18736822933929795,
+      "geometry_metric_scope": "Static arithmetic geometry, not measured issued instructions or utilization"
+    },
+    {
+      "batch": 128,
+      "method": "fused16",
+      "n_calls": 32,
+      "coverage_queries": {
+        "0": 2048,
+        "1": 2048
+      },
+      "wall_ms_mean": 22.84178153125,
+      "wall_ms_range": [
+        22.119031,
+        24.096652
+      ],
+      "qps": 5603.766055851743,
+      "recall": 0.993798828125,
+      "mismatch_queries": 0,
+      "graph_gpu_span_ms_mean": 22.678610801696777,
+      "stages_gpu_event_envelope_ms": {
+        "input_transfer": 0.12716100178658962,
+        "coarse_route": 0.17970800027251244,
+        "gpu_group_prepare": 0.7007569968700409,
+        "scan_local_top10": 21.22135704755783,
+        "global_merge": 0.5741099994629622,
+        "result_transfer": 0.018792000191751868
+      },
+      "metadata_host_ms": 0.0,
+      "metadata_device_ms": 0.0,
+      "score_bytes_mean": 0.0,
+      "max_live_bytes": 8157290496,
+      "max_device_allocated_bytes": 13801160704,
+      "useful_pairs_mean": 74325232.625,
+      "weighted_real_reuse_mean": 7.627034533631761,
+      "uniondense_useful_pair_fraction": 0.05958187879852628,
+      "pair_padding": 2.320971571933913,
+      "K_executed": 208,
+      "combined_flops_padding": 2.4138104348112694,
+      "useful_wall_TFLOPs": 1.301566298991436,
+      "geometry_metric_scope": "Static arithmetic geometry, not measured issued instructions or utilization"
+    },
+    {
+      "batch": 128,
+      "method": "grouped_1024",
+      "n_calls": 32,
+      "coverage_queries": {
+        "0": 2048,
+        "1": 2048
+      },
+      "wall_ms_mean": 124.6536291875,
+      "wall_ms_range": [
+        103.912005,
+        191.719619
+      ],
+      "qps": 1026.8453540768273,
+      "recall": 0.993798828125,
+      "mismatch_queries": 0,
+      "graph_gpu_span_ms_mean": 28.701781312624615,
+      "stages_gpu_event_envelope_ms": {
+        "input_transfer": 0.1065189999062568,
+        "coarse_route": 0.16062300000339746,
+        "gpu_group_prepare": 98.9908242225647,
+        "scan_local_top10": 25.238139927387238,
+        "global_merge": 0.11830000136978924,
+        "result_transfer": 0.020426000031875446
+      },
+      "metadata_host_ms": 49.267191125,
+      "metadata_device_ms": 0.0755755625,
+      "score_bytes_mean": 297300930.5,
+      "max_live_bytes": 8422745088,
+      "max_device_allocated_bytes": 13801160704,
+      "useful_pairs_mean": 74325232.625,
+      "weighted_real_reuse_mean": 7.627034533631761,
+      "uniondense_useful_pair_fraction": 0.05958187879852628,
+      "pair_padding": 1.0,
+      "K_executed": 200,
+      "combined_flops_padding": 1.0,
+      "useful_wall_TFLOPs": 0.23850162441143968,
+      "geometry_metric_scope": "Static arithmetic geometry, not measured issued instructions or utilization"
+    },
+    {
+      "batch": 128,
+      "method": "grouped_fast_1024",
+      "n_calls": 32,
+      "coverage_queries": {
+        "0": 2048,
+        "1": 2048
+      },
+      "wall_ms_mean": 29.112698031249998,
+      "wall_ms_range": [
+        27.736832,
+        30.28886
+      ],
+      "qps": 4396.706889296311,
+      "recall": 0.993798828125,
+      "mismatch_queries": 0,
+      "graph_gpu_span_ms_mean": 28.428437391916912,
+      "stages_gpu_event_envelope_ms": {
+        "input_transfer": 0.0904959999024868,
+        "coarse_route": 0.15365800075232983,
+        "gpu_group_prepare": 1.0620330050587654,
+        "scan_local_top10": 27.643886923789978,
+        "global_merge": 0.12782700080424547,
+        "result_transfer": 0.018846000137273222
+      },
+      "metadata_host_ms": 0.18242696875,
+      "metadata_device_ms": 0.069656125,
+      "score_bytes_mean": 297300930.5,
+      "max_live_bytes": 8422745088,
+      "max_device_allocated_bytes": 12125536256,
+      "useful_pairs_mean": 74325232.625,
+      "weighted_real_reuse_mean": 7.627034533631761,
+      "uniondense_useful_pair_fraction": 0.05958187879852628,
+      "pair_padding": 1.0,
+      "K_executed": 200,
+      "combined_flops_padding": 1.0,
+      "useful_wall_TFLOPs": 1.0212070697840263,
+      "geometry_metric_scope": "Static arithmetic geometry, not measured issued instructions or utilization"
+    },
+    {
+      "batch": 128,
+      "method": "scan128",
+      "n_calls": 32,
+      "coverage_queries": {
+        "0": 2048,
+        "1": 2048
+      },
+      "wall_ms_mean": 85.9593463125,
+      "wall_ms_range": [
+        84.553815,
+        87.325065
+      ],
+      "qps": 1489.0760050066428,
+      "recall": 0.993798828125,
+      "mismatch_queries": 0,
+      "graph_gpu_span_ms_mean": 85.05010890960693,
+      "stages_gpu_event_envelope_ms": {
+        "input_transfer": 0.11956900055520236,
+        "coarse_route": 0.1691190004348755,
+        "gpu_group_prepare": 0.5714880023151636,
+        "scan_local_top10": 84.47495937347412,
+        "global_merge": 0.5849600024521351,
+        "result_transfer": 0.019417000032262877
+      },
+      "metadata_host_ms": 0.0,
+      "metadata_device_ms": 0.0,
+      "score_bytes_mean": 0.0,
+      "max_live_bytes": 8176653824,
+      "max_device_allocated_bytes": 13801160704,
+      "useful_pairs_mean": 74325232.625,
+      "weighted_real_reuse_mean": 7.627034533631761,
+      "uniondense_useful_pair_fraction": 0.05958187879852628,
+      "pair_padding": 1.0,
+      "K_executed": 200,
+      "combined_flops_padding": 1.0,
+      "useful_wall_TFLOPs": 0.34586225146382626,
+      "geometry_metric_scope": "Static arithmetic geometry, not measured issued instructions or utilization",
+      "tile_capacity_padding": 1.0282879891625498,
+      "active_FMA_pairs_mean": 74325232.625,
+      "tail_guard_note": "Raw executed_tile_pairs describes capacity; tail rows skip dot loops."
+    },
+    {
+      "batch": 1024,
+      "method": "bucketed_1024",
+      "n_calls": 4,
+      "coverage_queries": {
+        "0": 2048,
+        "1": 2048
+      },
+      "wall_ms_mean": 51.05506375,
+      "wall_ms_range": [
+        50.622256,
+        51.608198
+      ],
+      "qps": 20056.776444628373,
+      "recall": 0.993798828125,
+      "mismatch_queries": 0,
+      "graph_gpu_span_ms_mean": 51.506582260131836,
+      "stages_gpu_event_envelope_ms": {
+        "input_transfer": 0.22334399819374084,
+        "coarse_route": 0.4565040022134781,
+        "gpu_group_prepare": 1.3639279901981354,
+        "scan_local_top10": 48.121087074279785,
+        "global_merge": 0.8378880023956299,
+        "result_transfer": 0.03503999998793006
+      },
+      "metadata_host_ms": 0.0,
+      "metadata_device_ms": 0.0,
+      "score_bytes_mean": 3797663744.0,
+      "max_live_bytes": 12294467072,
+      "max_device_allocated_bytes": 21399142400,
+      "useful_pairs_mean": 594601861.0,
+      "weighted_real_reuse_mean": 59.46379975573639,
+      "uniondense_useful_pair_fraction": 0.05807010994044914,
+      "pair_padding": 1.59672547005365,
+      "K_executed": 200,
+      "combined_flops_padding": 1.59672547005365,
+      "useful_wall_TFLOPs": 4.658514296733201,
+      "geometry_metric_scope": "Static arithmetic geometry, not measured issued instructions or utilization"
+    },
+    {
+      "batch": 1024,
+      "method": "exactbucketed_1024",
+      "n_calls": 4,
+      "coverage_queries": {
+        "0": 2048,
+        "1": 2048
+      },
+      "wall_ms_mean": 164.0567405,
+      "wall_ms_range": [
+        161.653971,
+        165.239464
+      ],
+      "qps": 6241.742929178823,
+      "recall": 0.993798828125,
+      "mismatch_queries": 0,
+      "graph_gpu_span_ms_mean": 67.2158711751302,
+      "stages_gpu_event_envelope_ms": {
+        "input_transfer": 0.23150400072336197,
+        "coarse_route": 0.4521759897470474,
+        "gpu_group_prepare": 91.73346328735352,
+        "scan_local_top10": 70.85619354248047,
+        "global_merge": 0.722463995218277,
+        "result_transfer": 0.04063999932259321
+      },
+      "metadata_host_ms": 44.523180249999996,
+      "metadata_device_ms": 0.06746475,
+      "score_bytes_mean": 2378407444.0,
+      "max_live_bytes": 10783454208,
+      "max_device_allocated_bytes": 21399142400,
+      "useful_pairs_mean": 594601861.0,
+      "weighted_real_reuse_mean": 59.46379975573639,
+      "uniondense_useful_pair_fraction": 0.05807010994044914,
+      "pair_padding": 1.0,
+      "K_executed": 200,
+      "combined_flops_padding": 1.0,
+      "useful_wall_TFLOPs": 1.449746859989578,
+      "geometry_metric_scope": "Static arithmetic geometry, not measured issued instructions or utilization"
+    },
+    {
+      "batch": 1024,
+      "method": "fused32",
+      "n_calls": 4,
+      "coverage_queries": {
+        "0": 2048,
+        "1": 2048
+      },
+      "wall_ms_mean": 78.65209525,
+      "wall_ms_range": [
+        77.960223,
+        79.397591
+      ],
+      "qps": 13019.360727074845,
+      "recall": 0.993798828125,
+      "mismatch_queries": 0,
+      "graph_gpu_span_ms_mean": 78.22472508748373,
+      "stages_gpu_event_envelope_ms": {
+        "input_transfer": 0.26582400500774384,
+        "coarse_route": 0.5139279961585999,
+        "gpu_group_prepare": 0.5524799898266792,
+        "scan_local_top10": 72.46669578552246,
+        "global_merge": 4.798464059829712,
+        "result_transfer": 0.031047999393194914
+      },
+      "metadata_host_ms": 0.0,
+      "metadata_device_ms": 0.0,
+      "score_bytes_mean": 0.0,
+      "max_live_bytes": 8687172096,
+      "max_device_allocated_bytes": 21399142400,
+      "useful_pairs_mean": 594601861.0,
+      "weighted_real_reuse_mean": 59.46379975573639,
+      "uniondense_useful_pair_fraction": 0.05807010994044914,
+      "pair_padding": 1.2910178227646012,
+      "K_executed": 208,
+      "combined_flops_padding": 1.3426585356751852,
+      "useful_wall_TFLOPs": 3.0239594208394593,
+      "geometry_metric_scope": "Static arithmetic geometry, not measured issued instructions or utilization"
+    },
+    {
+      "batch": 1024,
+      "method": "grouped",
+      "n_calls": 4,
+      "coverage_queries": {
+        "0": 2048,
+        "1": 2048
+      },
+      "wall_ms_mean": 161.57320675,
+      "wall_ms_range": [
+        151.595407,
+        172.235404
+      ],
+      "qps": 6337.684450271641,
+      "recall": 0.993798828125,
+      "mismatch_queries": 0,
+      "graph_gpu_span_ms_mean": 62.12829907735189,
+      "stages_gpu_event_envelope_ms": {
+        "input_transfer": 0.2210399992763996,
+        "coarse_route": 0.46514400094747543,
+        "gpu_group_prepare": 100.14810371398926,
+        "scan_local_top10": 55.4967041015625,
+        "global_merge": 5.187583923339844,
+        "result_transfer": 0.03383199963718653
+      },
+      "metadata_host_ms": 48.15847975,
+      "metadata_device_ms": 0.07779275,
+      "score_bytes_mean": 2378407444.0,
+      "max_live_bytes": 11280048128,
+      "max_device_allocated_bytes": 21399142400,
+      "useful_pairs_mean": 594601861.0,
+      "weighted_real_reuse_mean": 59.46379975573639,
+      "uniondense_useful_pair_fraction": 0.05807010994044914,
+      "pair_padding": 1.0,
+      "K_executed": 200,
+      "combined_flops_padding": 1.0,
+      "useful_wall_TFLOPs": 1.4720308470946406,
+      "geometry_metric_scope": "Static arithmetic geometry, not measured issued instructions or utilization"
+    },
+    {
+      "batch": 1024,
+      "method": "grouped_fast_1024",
+      "n_calls": 4,
+      "coverage_queries": {
+        "0": 2048,
+        "1": 2048
+      },
+      "wall_ms_mean": 51.577396750000005,
+      "wall_ms_range": [
+        50.978027,
+        52.427937
+      ],
+      "qps": 19853.658085215397,
+      "recall": 0.993798828125,
+      "mismatch_queries": 0,
+      "graph_gpu_span_ms_mean": 51.294207890828446,
+      "stages_gpu_event_envelope_ms": {
+        "input_transfer": 0.19654400274157524,
+        "coarse_route": 0.4635680019855499,
+        "gpu_group_prepare": 1.4102399945259094,
+        "scan_local_top10": 48.60646438598633,
+        "global_merge": 0.8491680026054382,
+        "result_transfer": 0.03441599989309907
+      },
+      "metadata_host_ms": 0.1818195,
+      "metadata_device_ms": 0.07227800000000001,
+      "score_bytes_mean": 2378407444.0,
+      "max_live_bytes": 10783454208,
+      "max_device_allocated_bytes": 16883974144,
+      "useful_pairs_mean": 594601861.0,
+      "weighted_real_reuse_mean": 59.46379975573639,
+      "uniondense_useful_pair_fraction": 0.05807010994044914,
+      "pair_padding": 1.0,
+      "K_executed": 200,
+      "combined_flops_padding": 1.0,
+      "useful_wall_TFLOPs": 4.6113367363776465,
+      "geometry_metric_scope": "Static arithmetic geometry, not measured issued instructions or utilization"
+    },
+    {
+      "batch": 1024,
+      "method": "scan128",
+      "n_calls": 4,
+      "coverage_queries": {
+        "0": 2048,
+        "1": 2048
+      },
+      "wall_ms_mean": 681.48921275,
+      "wall_ms_range": [
+        680.084263,
+        683.008228
+      ],
+      "qps": 1502.5916490561501,
+      "recall": 0.993798828125,
+      "mismatch_queries": 0,
+      "graph_gpu_span_ms_mean": 680.2778116861979,
+      "stages_gpu_event_envelope_ms": {
+        "input_transfer": 0.19600800052285194,
+        "coarse_route": 0.4294240027666092,
+        "gpu_group_prepare": 0.5670560002326965,
+        "scan_local_top10": 675.6182403564453,
+        "global_merge": 4.6095359325408936,
+        "result_transfer": 0.046232000924646854
+      },
+      "metadata_host_ms": 0.0,
+      "metadata_device_ms": 0.0,
+      "score_bytes_mean": 0.0,
+      "max_live_bytes": 8840284160,
+      "max_device_allocated_bytes": 21399142400,
+      "useful_pairs_mean": 594601861.0,
+      "weighted_real_reuse_mean": 59.46379975573639,
+      "uniondense_useful_pair_fraction": 0.05807010994044914,
+      "pair_padding": 1.0,
+      "K_executed": 200,
+      "combined_flops_padding": 1.0,
+      "useful_wall_TFLOPs": 0.34900148080150223,
+      "geometry_metric_scope": "Static arithmetic geometry, not measured issued instructions or utilization",
+      "tile_capacity_padding": 1.0282879891625498,
+      "active_FMA_pairs_mean": 594601861.0,
+      "tail_guard_note": "Raw executed_tile_pairs describes capacity; tail rows skip dot loops."
+    }
+  ],
+  "routes_sha256": {
+    "routes_b1024_1024.npy": "060609e52254c1c5668bac9967f77f5021c84dba701ae65afd7c318e8d85b1d5",
+    "routes_b1024_0.npy": "70255f7daa3db925924d4ce816c9de71c5056918eefdc5d76352464bb64d536a",
+    "routes_b128_1920.npy": "1f70c53902ba36adfb2eeaa03bb7d0474fb2812e6c834b06eb150e2587a4335b",
+    "routes_b128_1792.npy": "ff87748a06655ef2dc5fa7f8221b9b9019026cd877e9925728532363e86477e4",
+    "routes_b128_1664.npy": "10f2536cac06c65e234d59bafd49dc6eb349e01275de9405184992da653d16c2",
+    "routes_b128_1536.npy": "814eeb1b87b9d66a1be26c3ae4e4b5d749399958c7aefb8e97c93daf469722a4",
+    "routes_b128_1408.npy": "1e00f859f00ac7e80095ed65efebaa870a23a2239a325eb2defff20beae6e20c",
+    "routes_b128_1280.npy": "38116f317eb05b4a8bcc4bbdb5e745f4e452b53f0e14dd9daf400ce855fd72bc",
+    "routes_b128_1152.npy": "e18bb9a2ccab64df1060876998398d6454327bed64665d2af1efb07cdf017995",
+    "routes_b128_1024.npy": "ff43d39a84b57bcfb0c4b2fcfddf43913cc9fa60a79082e6ca0888e2d5adb8c8",
+    "routes_b128_896.npy": "4c23eb17d5818c9840723305d056b58aa6cf63b869df6066a9ea41858e50e757",
+    "routes_b128_768.npy": "f02c95c227f7fdb97d8a90a1dcf85d016fc92017b0306be3d8a4e0dd45dcbf59",
+    "routes_b128_640.npy": "f5d8c0db4db3f5d11ccffc2132a1d1ec664e30ae778fe30c699db234548214ba",
+    "routes_b128_512.npy": "75ae7b237a550b4c7c2d22defc9b25bb67379a43ec9835a062da5bb2d4649b81",
+    "routes_b128_384.npy": "aab7a8c32860354f829f680a0bed29bb26d638400abf84e4a5bc5b4e92583bc1",
+    "routes_b128_256.npy": "2c1ff113eca4bac15ea1deba3090a57546e36a1d5b0ab677c6abf5b27071697a",
+    "routes_b128_128.npy": "33e471328ca6a319c65f1ca6c6007c530e8b77151837b711116c5866604b2296",
+    "routes_b128_0.npy": "e267be32b870416cb4e72ceb759571a268846fbedda537e40355ca79a21473ee"
+  },
+  "scope": "GPU-resident 10M packed index. Supply-removal upper bound only, not HBF hardware measurement.",
+  "graph_scope": "Pre-grouped graph includes scan, local top10 and global merge, device scheduling/gaps. Setup, routes, metadata, packing excluded; not kernel-only."
+}

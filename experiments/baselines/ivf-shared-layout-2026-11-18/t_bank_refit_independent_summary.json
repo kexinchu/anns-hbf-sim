@@ -1,0 +1,118 @@
+{
+  "complete": true,
+  "source_sha256": "f4941696994df3904e53dadcf9c85dcb434c0be596f64a23b98341e389fbfb60",
+  "manifest_sha256": "f52ea3933b705e913aba1210205f3f22ad26218758567033234d40246734c9b3",
+  "output_sha256": "9fe19ffffb50ff6e8c45707a83114012bb79c585bb33a26cb426804bbdb50e37",
+  "trace_sha256": "b092035de1c0423f7f7201f1cfe7aa5a4c962501f7ac93ad22c17f60fbc14738",
+  "checks": {
+    "occupancy5": true,
+    "whole_page_permutation": true,
+    "all_vector_groupings_preserved": true,
+    "untouched_slots_fixed": true,
+    "exact_touched_bank_quotas": true,
+    "touched_pages": 1945914,
+    "test_page_counts_exact_equal": true
+  },
+  "means": {
+    "PCA": {
+      "uncoalesced_pages": 749.1513671875,
+      "service_us": 20.375354166666664,
+      "p50_completion_us": 20.375354166666664,
+      "p99_completion_us": 20.375354166666664,
+      "lb_us": 20.171562499999997,
+      "pages": 749.1513671875,
+      "bytes": 3068524.0,
+      "max_bank": 7.416015625,
+      "imbalance": 2.531984632956224,
+      "senses": 749.1513671875
+    },
+    "SET": {
+      "uncoalesced_pages": 759.2177734375,
+      "service_us": 20.846270833333328,
+      "p50_completion_us": 20.846270833333328,
+      "p99_completion_us": 20.846270833333328,
+      "lb_us": 20.6496875,
+      "pages": 759.2177734375,
+      "bytes": 3109756.0,
+      "max_bank": 7.591796875,
+      "imbalance": 2.5576243689463865,
+      "senses": 759.2177734375
+    },
+    "metric": {
+      "uncoalesced_pages": 763.5166015625,
+      "service_us": 20.60639583333333,
+      "p50_completion_us": 20.60639583333333,
+      "p99_completion_us": 20.60639583333333,
+      "lb_us": 20.4053125,
+      "pages": 763.5166015625,
+      "bytes": 3127364.0,
+      "max_bank": 7.501953125,
+      "imbalance": 2.509844760673867,
+      "senses": 763.5166015625
+    },
+    "Told": {
+      "uncoalesced_pages": 773.806640625,
+      "service_us": 21.43857291666666,
+      "p50_completion_us": 21.43857291666666,
+      "p99_completion_us": 21.43857291666666,
+      "lb_us": 21.242031249999997,
+      "pages": 773.806640625,
+      "bytes": 3169512.0,
+      "max_bank": 7.8095703125,
+      "imbalance": 2.5823298698515584,
+      "senses": 773.806640625
+    },
+    "Trefit": {
+      "uncoalesced_pages": 773.806640625,
+      "service_us": 20.983135416666663,
+      "p50_completion_us": 20.983135416666663,
+      "p99_completion_us": 20.983135416666663,
+      "lb_us": 20.7825,
+      "pages": 773.806640625,
+      "bytes": 3169512.0,
+      "max_bank": 7.640625,
+      "imbalance": 2.525925761017273,
+      "senses": 773.806640625
+    }
+  },
+  "comparisons": {
+    "PCA": {
+      "meaning": "PCA minus Trefit service_us",
+      "mean_saving_us": -0.6077812499999997,
+      "normal95": [
+        -0.7976553857924802,
+        -0.41790711420751925
+      ],
+      "relative_to_reference_percent": -2.9829236097123046
+    },
+    "SET": {
+      "meaning": "SET minus Trefit service_us",
+      "mean_saving_us": -0.13686458333333323,
+      "normal95": [
+        -0.3409349626426979,
+        0.06720579597603143
+      ],
+      "relative_to_reference_percent": -0.6565422872396239
+    },
+    "metric": {
+      "meaning": "metric minus Trefit service_us",
+      "mean_saving_us": -0.37673958333333313,
+      "normal95": [
+        -0.5658538028695693,
+        -0.18762536379709693
+      ],
+      "relative_to_reference_percent": -1.8282652938458621
+    },
+    "Told": {
+      "meaning": "Told minus Trefit service_us",
+      "mean_saving_us": 0.45543749999999983,
+      "normal95": [
+        0.25860368585000104,
+        0.6522713141499986
+      ],
+      "relative_to_reference_percent": 2.1243834735190608
+    }
+  },
+  "elapsed_s": 31.20069234352559,
+  "scope": "Existing exposed test1024, actual frozen GPUbatch128 candidates, all-ready batch1 cold fullpage HBF model. Ordinary full32768train-only bank refit; no regrouping/testfit/newconfirmation/E2E claim."
+}

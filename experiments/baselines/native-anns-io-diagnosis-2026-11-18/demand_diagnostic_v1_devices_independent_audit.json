@@ -1,0 +1,6781 @@
+{
+  "complete": true,
+  "prefix": "demand_diagnostic_v1",
+  "samples": 58,
+  "collector_duration_ms": {
+    "min": 8.258457,
+    "mean": 22.895220034482758,
+    "max": 361.323511
+  },
+  "process_io_denied_range": [
+    280,
+    284
+  ],
+  "temperature_summary": {
+    "/sys/class/nvme/nvme1/hwmon4/temp3_input": {
+      "samples": 11,
+      "min": 42850,
+      "max": 48850,
+      "max_read_duration_ms": 343.660404
+    },
+    "/sys/class/nvme/nvme1/hwmon4/temp1_input": {
+      "samples": 11,
+      "min": 39850,
+      "max": 46850,
+      "max_read_duration_ms": 18.022215
+    },
+    "/sys/class/nvme/nvme1/hwmon4/temp2_input": {
+      "samples": 11,
+      "min": 39850,
+      "max": 46850,
+      "max_read_duration_ms": 10.578087
+    },
+    "/sys/class/nvme/nvme1/hwmon4/temp1_alarm": {
+      "samples": 11,
+      "min": 0,
+      "max": 0,
+      "max_read_duration_ms": 11.690991
+    }
+  },
+  "states": {
+    "/sys/class/nvme/nvme1/state": [
+      "live"
+    ],
+    "/sys/class/nvme/nvme0/state": [
+      "live"
+    ],
+    "/sys/class/nvme/nvme1/device/current_link_width": [
+      "4"
+    ],
+    "/sys/class/nvme/nvme1/device/current_link_speed": [
+      "16.0 GT/s PCIe"
+    ],
+    "/sys/class/nvme/nvme0/device/current_link_width": [
+      "4"
+    ],
+    "/sys/class/nvme/nvme0/device/current_link_speed": [
+      "8.0 GT/s PCIe"
+    ],
+    "/sys/class/nvme/nvme1/device/power/runtime_status": [
+      "active"
+    ],
+    "/sys/class/nvme/nvme0/device/power/runtime_status": [
+      "active"
+    ],
+    "/sys/class/nvme/nvme1/device/power/runtime_suspended_time": [
+      "0"
+    ],
+    "/sys/class/nvme/nvme0/device/power/runtime_suspended_time": [
+      "0"
+    ],
+    "/sys/class/nvme/nvme1/device/aer_dev_nonfatal": [
+      "Undefined 0\nDLP 0\nSDES 0\nTLP 0\nFCP 0\nCmpltTO 0\nCmpltAbrt 0\nUnxCmplt 0\nRxOF 0\nMalfTLP 0\nECRC 0\nUnsupReq 0\nACSViol 0\nUncorrIntErr 0\nBlockedTLP 0\nAtomicOpBlocked 0\nTLPBlockedErr 0\nPoisonTLPBlocked 0\nDMWrReqBlocked 0\nIDECheck 0\nMisIDETLP 0\nPCRC_CHECK 0\nTLPXlatBlocked 0\nTOTAL_ERR_NONFATAL 0"
+    ],
+    "/sys/class/nvme/nvme1/device/aer_dev_correctable": [
+      "RxErr 0\nBadTLP 0\nBadDLLP 0\nRollover 0\nTimeout 0\nNonFatalErr 0\nCorrIntErr 0\nHeaderOF 0\nTOTAL_ERR_COR 0"
+    ],
+    "/sys/class/nvme/nvme1/device/aer_dev_fatal": [
+      "Undefined 0\nDLP 0\nSDES 0\nTLP 0\nFCP 0\nCmpltTO 0\nCmpltAbrt 0\nUnxCmplt 0\nRxOF 0\nMalfTLP 0\nECRC 0\nUnsupReq 0\nACSViol 0\nUncorrIntErr 0\nBlockedTLP 0\nAtomicOpBlocked 0\nTLPBlockedErr 0\nPoisonTLPBlocked 0\nDMWrReqBlocked 0\nIDECheck 0\nMisIDETLP 0\nPCRC_CHECK 0\nTLPXlatBlocked 0\nTOTAL_ERR_FATAL 0"
+    ],
+    "/sys/class/nvme/nvme0/device/aer_dev_nonfatal": [
+      "Undefined 0\nDLP 0\nSDES 0\nTLP 0\nFCP 0\nCmpltTO 0\nCmpltAbrt 0\nUnxCmplt 0\nRxOF 0\nMalfTLP 0\nECRC 0\nUnsupReq 0\nACSViol 0\nUncorrIntErr 0\nBlockedTLP 0\nAtomicOpBlocked 0\nTLPBlockedErr 0\nPoisonTLPBlocked 0\nDMWrReqBlocked 0\nIDECheck 0\nMisIDETLP 0\nPCRC_CHECK 0\nTLPXlatBlocked 0\nTOTAL_ERR_NONFATAL 0"
+    ],
+    "/sys/class/nvme/nvme0/device/aer_dev_correctable": [
+      "RxErr 0\nBadTLP 0\nBadDLLP 0\nRollover 0\nTimeout 0\nNonFatalErr 0\nCorrIntErr 0\nHeaderOF 0\nTOTAL_ERR_COR 0"
+    ],
+    "/sys/class/nvme/nvme0/device/aer_dev_fatal": [
+      "Undefined 0\nDLP 0\nSDES 0\nTLP 0\nFCP 0\nCmpltTO 0\nCmpltAbrt 0\nUnxCmplt 0\nRxOF 0\nMalfTLP 0\nECRC 0\nUnsupReq 0\nACSViol 0\nUncorrIntErr 0\nBlockedTLP 0\nAtomicOpBlocked 0\nTLPBlockedErr 0\nPoisonTLPBlocked 0\nDMWrReqBlocked 0\nIDECheck 0\nMisIDETLP 0\nPCRC_CHECK 0\nTLPXlatBlocked 0\nTOTAL_ERR_FATAL 0"
+    ]
+  },
+  "read_errors": [],
+  "slow_read_interval_count": 1,
+  "slow_read_intervals": [
+    {
+      "start_ns": 467390615414919,
+      "end_ns": 467391615662161,
+      "duration_s": 1.000247242,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 3.999011276453987,
+          "read_await_ms": 8.0,
+          "read_ios": 1,
+          "write_KiBs": 5182.7186142843675,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.07498146143351227,
+          "util_pct": 1.8995303563156438,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.06489292667099286,
+      "cpu_busy_pct": 6.813757300454251,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9997528191134968,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 23927778.048299786,
+          "wchar_per_s": 40037.10114703821
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.029992584573404903,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617793.2555599089,
+          "wchar_per_s": 75808.25701491912
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.019995056382269935,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99184303074539
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.019995056382269935,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77804.76339468878,
+          "rchar_per_s": 66627.52687699988,
+          "wchar_per_s": 78818.51275326987
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    }
+  ],
+  "temperature_samples": {
+    "/sys/class/nvme/nvme1/hwmon4/temp3_input": [
+      {
+        "start_ns": 467390622884521,
+        "end_ns": 467390637340772,
+        "value": 43850,
+        "duration_ms": 14.456251
+      },
+      {
+        "start_ns": 467395622565681,
+        "end_ns": 467395636958296,
+        "value": 42850,
+        "duration_ms": 14.392615
+      },
+      {
+        "start_ns": 467401625722270,
+        "end_ns": 467401638258306,
+        "value": 43850,
+        "duration_ms": 12.536036
+      },
+      {
+        "start_ns": 467406627545414,
+        "end_ns": 467406632306768,
+        "value": 46850,
+        "duration_ms": 4.761354
+      },
+      {
+        "start_ns": 467412625363570,
+        "end_ns": 467412969023974,
+        "value": 46850,
+        "duration_ms": 343.660404
+      },
+      {
+        "start_ns": 467417627150690,
+        "end_ns": 467417628700571,
+        "value": 47850,
+        "duration_ms": 1.549881
+      },
+      {
+        "start_ns": 467422623941003,
+        "end_ns": 467422630961009,
+        "value": 48850,
+        "duration_ms": 7.020006
+      },
+      {
+        "start_ns": 467428625470065,
+        "end_ns": 467428632081554,
+        "value": 48850,
+        "duration_ms": 6.611489
+      },
+      {
+        "start_ns": 467434623073577,
+        "end_ns": 467434637503183,
+        "value": 45850,
+        "duration_ms": 14.429606
+      },
+      {
+        "start_ns": 467440622670383,
+        "end_ns": 467440660377317,
+        "value": 44850,
+        "duration_ms": 37.706934
+      },
+      {
+        "start_ns": 467446622655517,
+        "end_ns": 467446637516739,
+        "value": 43850,
+        "duration_ms": 14.861222
+      }
+    ],
+    "/sys/class/nvme/nvme1/hwmon4/temp1_input": [
+      {
+        "start_ns": 467390637342257,
+        "end_ns": 467390642971699,
+        "value": 39850,
+        "duration_ms": 5.629442
+      },
+      {
+        "start_ns": 467395636959353,
+        "end_ns": 467395643654858,
+        "value": 39850,
+        "duration_ms": 6.695505
+      },
+      {
+        "start_ns": 467401638259699,
+        "end_ns": 467401651334126,
+        "value": 44850,
+        "duration_ms": 13.074427
+      },
+      {
+        "start_ns": 467406632307945,
+        "end_ns": 467406650330160,
+        "value": 45850,
+        "duration_ms": 18.022215
+      },
+      {
+        "start_ns": 467412969026270,
+        "end_ns": 467412971463057,
+        "value": 45850,
+        "duration_ms": 2.436787
+      },
+      {
+        "start_ns": 467417628701816,
+        "end_ns": 467417633536357,
+        "value": 45850,
+        "duration_ms": 4.834541
+      },
+      {
+        "start_ns": 467422630962588,
+        "end_ns": 467422635024217,
+        "value": 46850,
+        "duration_ms": 4.061629
+      },
+      {
+        "start_ns": 467428632083058,
+        "end_ns": 467428638377062,
+        "value": 45850,
+        "duration_ms": 6.294004
+      },
+      {
+        "start_ns": 467434637504252,
+        "end_ns": 467434643094391,
+        "value": 39850,
+        "duration_ms": 5.590139
+      },
+      {
+        "start_ns": 467440660378295,
+        "end_ns": 467440671753643,
+        "value": 43850,
+        "duration_ms": 11.375348
+      },
+      {
+        "start_ns": 467446637517745,
+        "end_ns": 467446643507149,
+        "value": 39850,
+        "duration_ms": 5.989404
+      }
+    ],
+    "/sys/class/nvme/nvme1/hwmon4/temp2_input": [
+      {
+        "start_ns": 467390642972756,
+        "end_ns": 467390649163152,
+        "value": 39850,
+        "duration_ms": 6.190396
+      },
+      {
+        "start_ns": 467395643655879,
+        "end_ns": 467395649247615,
+        "value": 39850,
+        "duration_ms": 5.591736
+      },
+      {
+        "start_ns": 467401651334941,
+        "end_ns": 467401657320925,
+        "value": 44850,
+        "duration_ms": 5.985984
+      },
+      {
+        "start_ns": 467406650331340,
+        "end_ns": 467406660909427,
+        "value": 45850,
+        "duration_ms": 10.578087
+      },
+      {
+        "start_ns": 467412971464499,
+        "end_ns": 467412973759133,
+        "value": 45850,
+        "duration_ms": 2.294634
+      },
+      {
+        "start_ns": 467417633537547,
+        "end_ns": 467417639159127,
+        "value": 45850,
+        "duration_ms": 5.62158
+      },
+      {
+        "start_ns": 467422635025340,
+        "end_ns": 467422641295056,
+        "value": 46850,
+        "duration_ms": 6.269716
+      },
+      {
+        "start_ns": 467428638378913,
+        "end_ns": 467428645599545,
+        "value": 45850,
+        "duration_ms": 7.220632
+      },
+      {
+        "start_ns": 467434643095438,
+        "end_ns": 467434649287443,
+        "value": 39850,
+        "duration_ms": 6.192005
+      },
+      {
+        "start_ns": 467440671754626,
+        "end_ns": 467440681269884,
+        "value": 43850,
+        "duration_ms": 9.515258
+      },
+      {
+        "start_ns": 467446643508151,
+        "end_ns": 467446649528222,
+        "value": 39850,
+        "duration_ms": 6.020071
+      }
+    ],
+    "/sys/class/nvme/nvme1/hwmon4/temp1_alarm": [
+      {
+        "start_ns": 467390649164232,
+        "end_ns": 467390654755839,
+        "value": 0,
+        "duration_ms": 5.591607
+      },
+      {
+        "start_ns": 467395649248735,
+        "end_ns": 467395655427801,
+        "value": 0,
+        "duration_ms": 6.179066
+      },
+      {
+        "start_ns": 467401657321289,
+        "end_ns": 467401668372019,
+        "value": 0,
+        "duration_ms": 11.05073
+      },
+      {
+        "start_ns": 467406660910575,
+        "end_ns": 467406672601566,
+        "value": 0,
+        "duration_ms": 11.690991
+      },
+      {
+        "start_ns": 467412973760599,
+        "end_ns": 467412976196513,
+        "value": 0,
+        "duration_ms": 2.435914
+      },
+      {
+        "start_ns": 467417639161516,
+        "end_ns": 467417645519359,
+        "value": 0,
+        "duration_ms": 6.357843
+      },
+      {
+        "start_ns": 467422641296176,
+        "end_ns": 467422645387419,
+        "value": 0,
+        "duration_ms": 4.091243
+      },
+      {
+        "start_ns": 467428645601071,
+        "end_ns": 467428652075976,
+        "value": 0,
+        "duration_ms": 6.474905
+      },
+      {
+        "start_ns": 467434649288491,
+        "end_ns": 467434654888625,
+        "value": 0,
+        "duration_ms": 5.600134
+      },
+      {
+        "start_ns": 467440681270868,
+        "end_ns": 467440689578948,
+        "value": 0,
+        "duration_ms": 8.30808
+      },
+      {
+        "start_ns": 467446649529236,
+        "end_ns": 467446655297682,
+        "value": 0,
+        "duration_ms": 5.768446
+      }
+    ]
+  },
+  "intervals": [
+    {
+      "start_ns": 467390615414919,
+      "end_ns": 467391615662161,
+      "duration_s": 1.000247242,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 3.999011276453987,
+          "read_await_ms": 8.0,
+          "read_ios": 1,
+          "write_KiBs": 5182.7186142843675,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.07498146143351227,
+          "util_pct": 1.8995303563156438,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.06489292667099286,
+      "cpu_busy_pct": 6.813757300454251,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9997528191134968,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 23927778.048299786,
+          "wchar_per_s": 40037.10114703821
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.029992584573404903,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617793.2555599089,
+          "wchar_per_s": 75808.25701491912
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.019995056382269935,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99184303074539
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.019995056382269935,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77804.76339468878,
+          "rchar_per_s": 66627.52687699988,
+          "wchar_per_s": 78818.51275326987
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467391615662161,
+      "end_ns": 467392615628309,
+      "duration_s": 0.999966148,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 128.00433320268758,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.016000541650335945,
+          "util_pct": 1.200040623775196,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.12562814070351758,
+      "cpu_busy_pct": 6.407035175879397,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.0000338531459967,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.020000677062919935,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 306.010359062675,
+          "wchar_per_s": 109.00368999291364
+        },
+        {
+          "pid": 34008,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.010000338531459967,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 81529.75994543367,
+          "wchar_per_s": 8.000270825167973
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000338531459967,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00111715381789
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467392615628309,
+      "end_ns": 467393615635329,
+      "duration_s": 1.00000702,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 779.9945244384385,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.08099943138399168,
+          "util_pct": 0.9999929800492801,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.12547051442910917,
+      "cpu_busy_pct": 6.71267252195734,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9999929800492801,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.0299997894014784,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617691.6638045202,
+          "wchar_per_s": 75584.46939702483
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999929800492802,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99976834162624
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.009999929800492802,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77823.45367935517,
+          "rchar_per_s": 66492.53322241678,
+          "wchar_per_s": 78951.44576085077
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467393615635329,
+      "end_ns": 467394615631385,
+      "duration_s": 0.999996056,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.0,
+      "cpu_busy_pct": 6.508135168961202,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.0000039440155553,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.020000078880311106,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81920.32309375428,
+          "rchar_per_s": 67323.26552295922,
+          "wchar_per_s": 78921.31126565163
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000039440155553,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00013015251332
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467394615631385,
+      "end_ns": 467395615634590,
+      "duration_s": 1.000003205,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 75.99975642078067,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.013999955130143807,
+          "util_pct": 0.7999974360082175,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.24316109422492402,
+      "cpu_busy_pct": 6.62613981762918,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9999967950102719,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.029999903850308155,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617813.0199092712,
+          "wchar_per_s": 75703.75736945763
+        },
+        {
+          "pid": 104749,
+          "comm": "systemd-journal",
+          "uid": 0,
+          "cpu_cores": 0.009999967950102719
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999967950102719,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99989423533897
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.009999967950102719,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77823.7505748794,
+          "rchar_per_s": 67302.78429457633,
+          "wchar_per_s": 78941.74699170089
+        }
+      ]
+    },
+    {
+      "start_ns": 467395615634590,
+      "end_ns": 467396615653605,
+      "duration_s": 1.000019015,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 11.999771824338762,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.007999847882892508,
+          "util_pct": 0.7999847882892508,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.0,
+      "cpu_busy_pct": 6.464124111182935,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9999809853615634,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 34132,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.009999809853615635,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 897.982924854684,
+          "wchar_per_s": 7.9998478828925075
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999809853615635,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.999372516931594
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467396615653605,
+      "end_ns": 467397615613588,
+      "duration_s": 0.999959983,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 295583.8283780602,
+          "read_await_ms": 1.3406505687487527,
+          "read_ios": 5011,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 6.718268844964369,
+          "util_pct": 30.201208561763018,
+          "inflight": 24
+        },
+        "nvme1n1": {
+          "read_KiBs": 568330.7428913383,
+          "read_await_ms": 0.7804100227790433,
+          "read_ios": 8780,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 6.8522742074569605,
+          "util_pct": 27.601104513399314,
+          "inflight": 17
+        }
+      },
+      "cpu_iowait_pct": 3.211586901763224,
+      "cpu_busy_pct": 6.234256926952141,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9200368171133104,
+          "read_bytes_per_s": 916135733.0036277,
+          "write_bytes_per_s": 208904.35972576315,
+          "rchar_per_s": 18068372.042044006,
+          "wchar_per_s": 177548.1049425155
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9200368171133104,
+          "read_bytes_per_s": 916135733.0036277,
+          "write_bytes_per_s": 208904.35972576315,
+          "rchar_per_s": 18068372.042044006,
+          "wchar_per_s": 177548.1049425155
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.06000240111608546,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617676.717569207,
+          "wchar_per_s": 75638.02680691873
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.020000800372028487,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81923.27832382868,
+          "rchar_per_s": 67327.6942523409,
+          "wchar_per_s": 78938.15886830344
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000400186014244,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00132061384701
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467397615613588,
+      "end_ns": 467398615589636,
+      "duration_s": 0.999976048,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1043865.0026545436,
+          "read_await_ms": 1.1031043911854592,
+          "read_ios": 18651,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.57449280025155,
+          "util_pct": 85.00203596876553,
+          "inflight": 19
+        },
+        "nvme1n1": {
+          "read_KiBs": 982699.5376193251,
+          "read_await_ms": 0.7151706474477336,
+          "read_ios": 16789,
+          "write_KiBs": 104.00249106766606,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 12.009287646457707,
+          "util_pct": 48.101152118795554,
+          "inflight": 18
+        }
+      },
+      "cpu_iowait_pct": 7.215836526181354,
+      "cpu_busy_pct": 5.683269476372924,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9400225154192893,
+          "read_bytes_per_s": 2067231082.318884,
+          "write_bytes_per_s": 4096.098109741924,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.000191620589696
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9400225154192893,
+          "read_bytes_per_s": 2067231082.318884,
+          "write_bytes_per_s": 4096.098109741924,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.000191620589696
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.020000479051474243,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.0007904349325
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.010000239525737122,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 433.01037146441735,
+          "wchar_per_s": 845.0202399247867
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010000239525737122,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77825.86408509657,
+          "rchar_per_s": 67375.61378070129,
+          "wchar_per_s": 78957.89119941
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467398615589636,
+      "end_ns": 467399615554330,
+      "duration_s": 0.999964694,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1078954.093553227,
+          "read_await_ms": 1.1947886508396062,
+          "read_ios": 17270,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.63472852972547,
+          "util_pct": 83.90296227798619,
+          "inflight": 21
+        },
+        "nvme1n1": {
+          "read_KiBs": 1001143.3463669869,
+          "read_await_ms": 0.7028371199276591,
+          "read_ios": 17694,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 12.436439080918191,
+          "util_pct": 51.90183244609634,
+          "inflight": 18
+        }
+      },
+      "cpu_iowait_pct": 7.471264367816092,
+      "cpu_busy_pct": 5.236270753512133,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8700307173045052,
+          "read_bytes_per_s": 2132317715.6092672,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8700307173045052,
+          "read_bytes_per_s": 2132317715.6092672,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.04000141228986231,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 2488361.854103621,
+          "wchar_per_s": 195735.9106520615
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000353072465577,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.001165139136404
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467399615554330,
+      "end_ns": 467400615698530,
+      "duration_s": 1.0001442,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1146202.7175681267,
+          "read_await_ms": 1.2546516287857101,
+          "read_ios": 17467,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 21.911840312626918,
+          "util_pct": 86.48752849839053,
+          "inflight": 16
+        },
+        "nvme1n1": {
+          "read_KiBs": 962277.2396220465,
+          "read_await_ms": 0.7429573056216352,
+          "read_ios": 15974,
+          "write_KiBs": 67.99019581376365,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 11.87128816024729,
+          "util_pct": 47.293180323397365,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 7.255520504731861,
+      "cpu_busy_pct": 5.615141955835962,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8698745640878585,
+          "read_bytes_per_s": 2147767859.874606,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 7.998846566325136
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8698745640878585,
+          "read_bytes_per_s": 2147767859.874606,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 7.998846566325136
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.019997116415812838,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77812.77939721092,
+          "rchar_per_s": 66936.34777865032,
+          "wchar_per_s": 78968.6127260449
+        },
+        {
+          "pid": 414,
+          "comm": "jbd2/dm-0-8",
+          "uid": 0,
+          "cpu_cores": 0.009998558207906419
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.009998558207906419,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 375.9457886172814,
+          "wchar_per_s": 282.9591972837517
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009998558207906419,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99524208609118
+        }
+      ]
+    },
+    {
+      "start_ns": 467400615698530,
+      "end_ns": 467401615656633,
+      "duration_s": 0.999958103,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1102878.2072882508,
+          "read_await_ms": 1.05359565807327,
+          "read_ios": 19162,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.190845935872176,
+          "util_pct": 84.0035194954563,
+          "inflight": 21
+        },
+        "nvme1n1": {
+          "read_KiBs": 1003714.0526076622,
+          "read_await_ms": 0.7093356745683348,
+          "read_ios": 17085,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 12.119507771017084,
+          "util_pct": 49.80208655802052,
+          "inflight": 19
+        }
+      },
+      "cpu_iowait_pct": 7.791411042944786,
+      "cpu_busy_pct": 5.705521472392638,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.900037708879889,
+          "read_bytes_per_s": 2176566327.599427,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.000335190043458
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.900037708879889,
+          "read_bytes_per_s": 2176566327.599427,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.000335190043458
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.04000167595021729,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617825.885051106,
+          "wchar_per_s": 75926.18107920868
+        },
+        {
+          "pid": 17,
+          "comm": "rcu_preempt",
+          "uid": 0,
+          "cpu_cores": 0.010000418987554322
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000418987554322,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00138265892926
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010000418987554322,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81923.43234604501,
+          "rchar_per_s": 67347.82167168458,
+          "wchar_per_s": 78974.30878661523
+        }
+      ]
+    },
+    {
+      "start_ns": 467401615656633,
+      "end_ns": 467402615728763,
+      "duration_s": 1.00007213,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1139801.786097169,
+          "read_await_ms": 1.0719288379939675,
+          "read_ios": 19561,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.965487759367917,
+          "util_pct": 83.29399200435674,
+          "inflight": 18
+        },
+        "nvme1n1": {
+          "read_KiBs": 922057.4919931026,
+          "read_await_ms": 0.6537481172517668,
+          "read_ios": 17262,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 11.284186071658652,
+          "util_pct": 46.896617346990766,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 6.992084432717678,
+      "cpu_busy_pct": 5.474934036939314,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8899358089301019,
+          "read_bytes_per_s": 2096116071.1477883,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999350876821255
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8899358089301019,
+          "read_bytes_per_s": 2096116071.1477883,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999350876821255
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.02999783625607085,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77818.3869597486,
+          "rchar_per_s": 67382.13972626155,
+          "wchar_per_s": 79467.2680259573
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.009999278752023617,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 305.9779298119227,
+          "wchar_per_s": 108.99213839705743
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999278752023617,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.997619881677934
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467402615728763,
+      "end_ns": 467403615626945,
+      "duration_s": 0.999898182,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1176767.8161455044,
+          "read_await_ms": 1.107707824609831,
+          "read_ios": 18838,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.870124954382604,
+          "util_pct": 83.70852303439831,
+          "inflight": 24
+        },
+        "nvme1n1": {
+          "read_KiBs": 1137447.8126613896,
+          "read_await_ms": 0.7594412544169611,
+          "read_ios": 18112,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 13.755400547372933,
+          "util_pct": 55.20562092591143,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 7.677543186180422,
+      "cpu_busy_pct": 6.206014075495841,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9500967369495626,
+          "read_bytes_per_s": 2365283516.4370766,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000916455311646
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9500967369495626,
+          "read_bytes_per_s": 2365283516.4370766,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000916455311646
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.03000305485103882,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617743.8974481503,
+          "wchar_per_s": 75680.7056580887
+        },
+        {
+          "pid": 58428,
+          "comm": "bash",
+          "uid": 1000,
+          "cpu_cores": 0.010001018283679608,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 7088.721759472106,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010001018283679608,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.003360336142705
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010001018283679608,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77831.92469090817,
+          "rchar_per_s": 67359.85844606726,
+          "wchar_per_s": 78995.04311730011
+        }
+      ]
+    },
+    {
+      "start_ns": 467403615626945,
+      "end_ns": 467404615693757,
+      "duration_s": 1.000066812,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1108261.9548022756,
+          "read_await_ms": 1.0923036233800583,
+          "read_ios": 18905,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.648620424372208,
+          "util_pct": 87.19417438282113,
+          "inflight": 19
+        },
+        "nvme1n1": {
+          "read_KiBs": 1279582.5085334398,
+          "read_await_ms": 0.7177550169161607,
+          "read_ios": 21577,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 15.486965284875387,
+          "util_pct": 65.09565082937678,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 8.274534958306607,
+      "cpu_busy_pct": 5.067350865939705,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9199385370664616,
+          "read_bytes_per_s": 2440012593.8785777,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999398732171906
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9199385370664616,
+          "read_bytes_per_s": 2440012593.8785777,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999398732171906
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999331924635452,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.997795351296986
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.009999331924635452,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81914.52712661361,
+          "rchar_per_s": 67368.49897584642,
+          "wchar_per_s": 78970.72380800094
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467404615693757,
+      "end_ns": 467405615701670,
+      "duration_s": 1.000007913,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1056507.6398550458,
+          "read_await_ms": 0.971740621020668,
+          "read_ios": 20418,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 19.839843007322283,
+          "util_pct": 87.09931078315378,
+          "inflight": 29
+        },
+        "nvme1n1": {
+          "read_KiBs": 856429.2230755578,
+          "read_await_ms": 0.6533499532564662,
+          "read_ios": 16045,
+          "write_KiBs": 19.999841741252304,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 10.485917024938583,
+          "util_pct": 45.399640752642725,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 7.265774378585086,
+      "cpu_busy_pct": 4.780114722753346,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8099935905207183,
+          "read_bytes_per_s": 1967956779.5580034,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8099935905207183,
+          "read_bytes_per_s": 1967956779.5580034,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.03999968348250461,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617728.1119174504,
+          "wchar_per_s": 75682.4011251599
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999920870626152,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.9997388730663
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.009999920870626152,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77823.38418356096,
+          "rchar_per_s": 67359.46698453775,
+          "wchar_per_s": 78988.3749649889
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467405615701670,
+      "end_ns": 467406615642020,
+      "duration_s": 0.99994035,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1171313.8688722781,
+          "read_await_ms": 1.0869702387212115,
+          "read_ios": 19018,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.673233158357895,
+          "util_pct": 84.70505265639096,
+          "inflight": 25
+        },
+        "nvme1n1": {
+          "read_KiBs": 874608.170377363,
+          "read_await_ms": 0.7722816399286988,
+          "read_ios": 13464,
+          "write_KiBs": 52.0031019850334,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 10.40062039700668,
+          "util_pct": 41.70248755338256,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 7.312614259597806,
+      "cpu_busy_pct": 4.875076173065204,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8400501089890011,
+          "read_bytes_per_s": 2094225400.5451424,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000536882025013
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8400501089890011,
+          "read_bytes_per_s": 2094225400.5451424,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000536882025013
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.020001193071166695,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.001968567425045
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.020001193071166695,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77828.64247852383,
+          "rchar_per_s": 67361.01808472876,
+          "wchar_per_s": 78979.71113976948
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467406615642020,
+      "end_ns": 467407615711567,
+      "duration_s": 1.000069547,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1155391.6459771972,
+          "read_await_ms": 1.0702295664906134,
+          "read_ios": 19123,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.46457675008076,
+          "util_pct": 85.9940193739346,
+          "inflight": 18
+        },
+        "nvme1n1": {
+          "read_KiBs": 1185001.5866946501,
+          "read_await_ms": 0.7699299167761717,
+          "read_ios": 18264,
+          "write_KiBs": 1451.8990247785237,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 14.066021750385325,
+          "util_pct": 57.795980462946744,
+          "inflight": 15
+        }
+      },
+      "cpu_iowait_pct": 8.016032064128256,
+      "cpu_busy_pct": 5.143620574482298,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.819942975425888,
+          "read_bytes_per_s": 2411221234.7967834,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999374120528039
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.819942975425888,
+          "read_bytes_per_s": 2411221234.7967834,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999374120528039
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.049996522891822444,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617695.0411629722,
+          "wchar_per_s": 75913.72042848535
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999304578364489,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99770510860281
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.009999304578364489,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81914.30310596188,
+          "rchar_per_s": 67377.31410993559,
+          "wchar_per_s": 79473.47285838312
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467407615711567,
+      "end_ns": 467408615607529,
+      "duration_s": 0.999895962,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1088477.2429954067,
+          "read_await_ms": 1.0701782474116768,
+          "read_ios": 18738,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.05508649108836,
+          "util_pct": 84.50879212571519,
+          "inflight": 18
+        },
+        "nvme1n1": {
+          "read_KiBs": 949358.7693876496,
+          "read_await_ms": 0.740418118466899,
+          "read_ios": 16072,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 11.902238285066703,
+          "util_pct": 48.004994343601524,
+          "inflight": 18
+        }
+      },
+      "cpu_iowait_pct": 7.374443738080101,
+      "cpu_busy_pct": 5.149396058486968,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8600894819895273,
+          "read_bytes_per_s": 2084622127.9169443,
+          "write_bytes_per_s": 4096.42618398733,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000936439425285
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8600894819895273,
+          "read_bytes_per_s": 2084622127.9169443,
+          "write_bytes_per_s": 4096.42618398733,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000936439425285
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.020002080976500636,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00343361122604
+        },
+        {
+          "pid": 34008,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.010001040488250318,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 1197.1245464435628,
+          "wchar_per_s": 128.01331824960405
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010001040488250318,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81928.52367974659,
+          "rchar_per_s": 67173.9886474309,
+          "wchar_per_s": 78985.21746405453
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467408615607529,
+      "end_ns": 467409615578275,
+      "duration_s": 0.999970746,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1116884.673344234,
+          "read_await_ms": 1.0669866230981313,
+          "read_ios": 19586,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.898611367976958,
+          "util_pct": 85.90251299211508,
+          "inflight": 22
+        },
+        "nvme1n1": {
+          "read_KiBs": 1039406.4067950244,
+          "read_await_ms": 0.697911938266001,
+          "read_ios": 17624,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 12.300359834726605,
+          "util_pct": 52.80154465638738,
+          "inflight": 18
+        }
+      },
+      "cpu_iowait_pct": 7.506361323155216,
+      "cpu_busy_pct": 5.407124681933842,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8600251591760065,
+          "read_bytes_per_s": 2197695267.3773518,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000263293702394
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8600251591760065,
+          "read_bytes_per_s": 2197695267.3773518,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000263293702394
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.030000877645674644,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 616135.0244140042,
+          "wchar_per_s": 75408.20599165808
+        },
+        {
+          "pid": 59,
+          "comm": "migration/13",
+          "uid": 0,
+          "cpu_cores": 0.010000292548558215
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000292548558215,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00096541024211
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010000292548558215,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77826.27672989946,
+          "rchar_per_s": 67182.96537046894,
+          "wchar_per_s": 78737.30338107311
+        }
+      ]
+    },
+    {
+      "start_ns": 467409615578275,
+      "end_ns": 467410615599147,
+      "duration_s": 1.000020872,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1154423.904864258,
+          "read_await_ms": 1.1553827215756491,
+          "read_ios": 17872,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.648569023067353,
+          "util_pct": 84.79823009134154,
+          "inflight": 16
+        },
+        "nvme1n1": {
+          "read_KiBs": 833054.6124841283,
+          "read_await_ms": 0.7101328326031018,
+          "read_ios": 14379,
+          "write_KiBs": 51.99891467865283,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 10.21378681784154,
+          "util_pct": 44.299075389698466,
+          "inflight": 20
+        }
+      },
+      "cpu_iowait_pct": 7.147415443522655,
+      "cpu_busy_pct": 4.850031908104659,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.829982676601574,
+          "read_bytes_per_s": 2036906477.6879978,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999812155920683
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.829982676601574,
+          "read_bytes_per_s": 2036906477.6879978,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999812155920683
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.009999791284356314,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 305.9936133013032,
+          "wchar_per_s": 108.99772499948382
+        },
+        {
+          "pid": 987056,
+          "comm": "kworker/2:1-kdmflush/252:0",
+          "uid": 0,
+          "cpu_cores": 0.009999791284356314
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999791284356314,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99931123837584
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.009999791284356314,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77822.37569137457,
+          "rchar_per_s": 67180.59780656258,
+          "wchar_per_s": 78746.3564060491
+        }
+      ]
+    },
+    {
+      "start_ns": 467410615599147,
+      "end_ns": 467411615587696,
+      "duration_s": 0.999988549,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1106880.674890608,
+          "read_await_ms": 1.0834241245136187,
+          "read_ios": 19275,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.884239145422452,
+          "util_pct": 87.20099853863427,
+          "inflight": 22
+        },
+        "nvme1n1": {
+          "read_KiBs": 1165001.3404303493,
+          "read_await_ms": 0.7120519250626937,
+          "read_ios": 20337,
+          "write_KiBs": 4.0000458045245075,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 14.769169121755613,
+          "util_pct": 60.500692793433174,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 9.700063816209317,
+      "cpu_busy_pct": 5.55201021059349,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9200105350406368,
+          "read_bytes_per_s": 2318448564.5545125,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000103060180143
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9200105350406368,
+          "read_bytes_per_s": 2318448564.5545125,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000103060180143
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.030000343533933806,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 616055.0544464284,
+          "wchar_per_s": 75341.86273967024
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000114511311269,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00037788732719
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010000114511311269,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81920.93807666191,
+          "rchar_per_s": 67173.76920683119,
+          "wchar_per_s": 78749.9017651251
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467411615587696,
+      "end_ns": 467412615593235,
+      "duration_s": 1.000005539,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1125709.7646936134,
+          "read_await_ms": 1.148314981648315,
+          "read_ios": 17982,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.64888562582252,
+          "util_pct": 84.59953140319556,
+          "inflight": 24
+        },
+        "nvme1n1": {
+          "read_KiBs": 805435.5386925512,
+          "read_await_ms": 0.7511210762331838,
+          "read_ios": 13826,
+          "write_KiBs": 615.9965879948991,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 10.387942461186707,
+          "util_pct": 43.4997590548346,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 8.588957055214724,
+      "cpu_busy_pct": 4.9079754601226995,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8199954580451578,
+          "read_bytes_per_s": 1976337725.0653408,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8199954580451578,
+          "read_bytes_per_s": 1976337725.0653408,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 84521,
+          "comm": "codex",
+          "uid": 1000,
+          "cpu_cores": 0.02999983383092041,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 749563.848165845,
+          "rchar_per_s": 186001.96973508963,
+          "wchar_per_s": 722453.9983273032
+        },
+        {
+          "pid": 726,
+          "comm": "irq/164-iwlwifi:queue_1",
+          "uid": 0,
+          "cpu_cores": 0.009999944610306804
+        },
+        {
+          "pid": 34132,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.009999944610306804,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 897.9950260055509,
+          "wchar_per_s": 7.999955688245443
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.009999944610306804,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 421.9976625549471,
+          "wchar_per_s": 365.997972737229
+        }
+      ]
+    },
+    {
+      "start_ns": 467412615593235,
+      "end_ns": 467413615536526,
+      "duration_s": 0.999943291,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1177122.7534542256,
+          "read_await_ms": 1.1188430545920274,
+          "read_ios": 18739,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.967189028322608,
+          "util_pct": 85.50484889447596,
+          "inflight": 17
+        },
+        "nvme1n1": {
+          "read_KiBs": 1010657.3133655837,
+          "read_await_ms": 0.7207901710431222,
+          "read_ios": 16604,
+          "write_KiBs": 472.0267681659959,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 11.970678845226633,
+          "util_pct": 50.502863966912706,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 7.677165354330708,
+      "cpu_busy_pct": 5.019685039370079,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8100459368950355,
+          "read_bytes_per_s": 2232393348.794417,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000510409944837
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8100459368950355,
+          "read_bytes_per_s": 2232393348.794417,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000510409944837
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.05000283561080465,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 1887157.0187873784,
+          "wchar_per_s": 128472.2855348404
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.01000056712216093,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00187150313107
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.01000056712216093,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77828.41357150523,
+          "rchar_per_s": 67396.82200637915,
+          "wchar_per_s": 79503.50856446718
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467413615536526,
+      "end_ns": 467414615576106,
+      "duration_s": 1.00003958,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1173561.5504338339,
+          "read_await_ms": 1.0602583234703855,
+          "read_ios": 19433,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.603184525956465,
+          "util_pct": 84.29666353805716,
+          "inflight": 24
+        },
+        "nvme1n1": {
+          "read_KiBs": 1085597.0320694707,
+          "read_await_ms": 0.7118843683083512,
+          "read_ios": 18680,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 13.29747368599151,
+          "util_pct": 55.69779548125485,
+          "inflight": 16
+        }
+      },
+      "cpu_iowait_pct": 7.638446849140674,
+      "cpu_busy_pct": 5.9834500318268615,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.969961608919519,
+          "read_bytes_per_s": 2327357483.1908154,
+          "write_bytes_per_s": 4095.837886736443,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.99964379409863
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.969961608919519,
+          "read_bytes_per_s": 2327357483.1908154,
+          "write_bytes_per_s": 4095.837886736443,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.99964379409863
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999604215665144,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99869391169498
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.009999604215665144,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 86012.59562146531,
+          "rchar_per_s": 67348.33435292632,
+          "wchar_per_s": 78979.87397658802
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467414615576106,
+      "end_ns": 467415615676673,
+      "duration_s": 1.000100567,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1151140.2332801598,
+          "read_await_ms": 1.101060979530597,
+          "read_ios": 18662,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.54493385763674,
+          "util_pct": 84.89146272026859,
+          "inflight": 19
+        },
+        "nvme1n1": {
+          "read_KiBs": 852102.3066273293,
+          "read_await_ms": 0.7173771440978505,
+          "read_ios": 13817,
+          "write_KiBs": 47.99517326940981,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 9.915002877905577,
+          "util_pct": 39.99597772450817,
+          "inflight": 21
+        }
+      },
+      "cpu_iowait_pct": 6.641366223908919,
+      "cpu_busy_pct": 5.629348513598988,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9199074876636881,
+          "read_bytes_per_s": 2070897272.0740392,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.99909498801434
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9199074876636881,
+          "read_bytes_per_s": 2070897272.0740392,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.99909498801434
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.009998994431127044,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 313.9684251373892,
+          "wchar_per_s": 116.98823484418642
+        },
+        {
+          "pid": 1004776,
+          "comm": "kworker/u32:6-events_power_efficient",
+          "uid": 0,
+          "cpu_cores": 0.009998994431127044
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009998994431127044,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.996681622719244
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.009998994431127044,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77816.1742608031,
+          "rchar_per_s": 67358.22598528734,
+          "wchar_per_s": 78970.05821815517
+        }
+      ]
+    },
+    {
+      "start_ns": 467415615676673,
+      "end_ns": 467416615753242,
+      "duration_s": 1.000076569,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1131565.3571721667,
+          "read_await_ms": 1.0360008124301818,
+          "read_ios": 19694,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.40143788230279,
+          "util_pct": 83.09363760326235,
+          "inflight": 16
+        },
+        "nvme1n1": {
+          "read_KiBs": 1295780.7833611988,
+          "read_await_ms": 0.7376546216031947,
+          "read_ios": 20534,
+          "write_KiBs": 67.99479370664068,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 15.160839149707147,
+          "util_pct": 62.69519949127015,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 7.9923273657289,
+      "cpu_busy_pct": 5.882352941176471,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9399280306506211,
+          "read_bytes_per_s": 2460585995.390919,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999310931761267
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9399280306506211,
+          "read_bytes_per_s": 2460585995.390919,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999310931761267
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.04999617184311815,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617705.7028920352,
+          "wchar_per_s": 75745.20026576085
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.019998468737247258,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99747341645798
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.019998468737247258,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77818.04155037653,
+          "rchar_per_s": 67341.84370236956,
+          "wchar_per_s": 78986.95204806863
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467416615753242,
+      "end_ns": 467417615658903,
+      "duration_s": 0.999905661,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1106856.4197277806,
+          "read_await_ms": 1.0531975687048678,
+          "read_ios": 19249,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.27491271499062,
+          "util_pct": 85.80809504987892,
+          "inflight": 26
+        },
+        "nvme1n1": {
+          "read_KiBs": 1055499.5747743847,
+          "read_await_ms": 0.6884018063663399,
+          "read_ios": 18158,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 12.502179443106483,
+          "util_pct": 51.704877786465495,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 7.402760351317441,
+      "cpu_busy_pct": 5.834378920953576,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.0000943479006865,
+          "read_bytes_per_s": 2219897358.896941,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000849131106179
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.0000943479006865,
+          "read_bytes_per_s": 2219897358.896941,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000849131106179
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.010000943479006865,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 383.03613524596295,
+          "wchar_per_s": 461.0434943822165
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000943479006865,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00311348072266
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010000943479006865,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77831.34253102304,
+          "rchar_per_s": 67394.35791633147,
+          "wchar_per_s": 78977.45065371723
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467417615658903,
+      "end_ns": 467418615598005,
+      "duration_s": 0.999939102,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1198476.9848514234,
+          "read_await_ms": 1.0551681706316653,
+          "read_ios": 19504,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.582253418068653,
+          "util_pct": 81.40495739909568,
+          "inflight": 20
+        },
+        "nvme1n1": {
+          "read_KiBs": 1051872.0569045213,
+          "read_await_ms": 0.8043206793206793,
+          "read_ios": 16016,
+          "write_KiBs": 116.0070645982199,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 12.882784535812661,
+          "util_pct": 51.40313034783192,
+          "inflight": 20
+        }
+      },
+      "cpu_iowait_pct": 7.460732984293194,
+      "cpu_busy_pct": 6.348167539267016,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.020062119742968,
+          "read_bytes_per_s": 2313516632.535888,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.00054811537913
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.020062119742968,
+          "read_bytes_per_s": 2313516632.535888,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.00054811537913
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.05000304508543962,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617838.6251365936,
+          "wchar_per_s": 75735.61214730855
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000609017087922,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.002009756390144
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010000609017087922,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81924.98906798426,
+          "rchar_per_s": 67399.10447066405,
+          "wchar_per_s": 79524.84290388315
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467418615598005,
+      "end_ns": 467419615696025,
+      "duration_s": 1.00009802,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1143403.923547414,
+          "read_await_ms": 1.077508073757683,
+          "read_ios": 19198,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.682972655020354,
+          "util_pct": 83.79178672906481,
+          "inflight": 27
+        },
+        "nvme1n1": {
+          "read_KiBs": 1348179.8514109647,
+          "read_await_ms": 0.6575336717996055,
+          "read_ios": 23833,
+          "write_KiBs": 475.95334705292186,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 15.669464079130963,
+          "util_pct": 64.09371753380734,
+          "inflight": 16
+        }
+      },
+      "cpu_iowait_pct": 8.173690932311622,
+      "cpu_busy_pct": 6.130268199233717,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.0199000293991183,
+          "read_bytes_per_s": 2555239839.390943,
+          "write_bytes_per_s": 4095.598549430185,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999117906462809
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.0199000293991183,
+          "read_bytes_per_s": 2555239839.390943,
+          "write_bytes_per_s": 4095.598549430185,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999117906462809
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.019998039792139575,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.996765657030295
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.019998039792139575,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77816.37243917352,
+          "rchar_per_s": 67365.39684380137,
+          "wchar_per_s": 78988.2575709929
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467419615696025,
+      "end_ns": 467420615583425,
+      "duration_s": 0.9998874,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1161098.7397180924,
+          "read_await_ms": 0.9897647344166869,
+          "read_ios": 20615,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.40629774912655,
+          "util_pct": 84.10947072640379,
+          "inflight": 21
+        },
+        "nvme1n1": {
+          "read_KiBs": 999104.4991666062,
+          "read_await_ms": 0.6647317311343786,
+          "read_ios": 18433,
+          "write_KiBs": 48.00540540864902,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 12.258380293621062,
+          "util_pct": 52.00585585936976,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 7.530312699425654,
+      "cpu_busy_pct": 5.488194001276324,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8901002252853671,
+          "read_bytes_per_s": 2194679120.86901,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.00101351412169
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8901002252853671,
+          "read_bytes_per_s": 2194679120.86901,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.00101351412169
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.030003378380405635,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617684.5512804742,
+          "wchar_per_s": 75631.51610871384
+        },
+        {
+          "pid": 1004804,
+          "comm": "kworker/u32:20-events_power_efficient",
+          "uid": 0,
+          "cpu_cores": 0.010001126126801879
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010001126126801879,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.0037162184462
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010001126126801879,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81929.22523076099,
+          "rchar_per_s": 67382.58727932765,
+          "wchar_per_s": 79000.8955008334
+        }
+      ]
+    },
+    {
+      "start_ns": 467420615583425,
+      "end_ns": 467421615688405,
+      "duration_s": 1.00010498,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1155906.6529195765,
+          "read_await_ms": 1.004887923373161,
+          "read_ios": 20254,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.350863566342806,
+          "util_pct": 85.49102515217953,
+          "inflight": 25
+        },
+        "nvme1n1": {
+          "read_KiBs": 1126881.6999591384,
+          "read_await_ms": 0.7372551084895723,
+          "read_ios": 18988,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 13.99653064421297,
+          "util_pct": 59.79372285497469,
+          "inflight": 18
+        }
+      },
+      "cpu_iowait_pct": 8.05626598465473,
+      "cpu_busy_pct": 5.690537084398977,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9299023788482687,
+          "read_bytes_per_s": 2346950033.1855164,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999055279176792
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9299023788482687,
+          "read_bytes_per_s": 2346950033.1855164,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999055279176792
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.009998950310196436,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 281.9703987475395,
+          "wchar_per_s": 84.99107763666971
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009998950310196436,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99653602364824
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.009998950310196436,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81911.4009411292,
+          "rchar_per_s": 67359.92855470034,
+          "wchar_per_s": 78988.70776545879
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467421615688405,
+      "end_ns": 467422615666851,
+      "duration_s": 0.999978446,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1093763.5749800953,
+          "read_await_ms": 0.9966316623736874,
+          "read_ios": 20188,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.121433697381914,
+          "util_pct": 86.70186877207952,
+          "inflight": 27
+        },
+        "nvme1n1": {
+          "read_KiBs": 1347381.0414509675,
+          "read_await_ms": 0.7179842810910773,
+          "read_ios": 23793,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 17.08436823647297,
+          "util_pct": 71.20153467787846,
+          "inflight": 22
+        }
+      },
+      "cpu_iowait_pct": 8.851224105461393,
+      "cpu_busy_pct": 6.151914626490898,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.0200219855538766,
+          "read_bytes_per_s": 2499904122.933466,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000193990181264
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.0200219855538766,
+          "read_bytes_per_s": 2499904122.933466,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000193990181264
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.030000646633937547,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617679.3134599223,
+          "wchar_per_s": 75797.63374219768
+        },
+        {
+          "pid": 34008,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.020000431089291698,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 81525.75720617082,
+          "wchar_per_s": 8.00017243571668
+        },
+        {
+          "pid": 216742,
+          "comm": "tailscaled",
+          "uid": 0,
+          "cpu_cores": 0.010000215544645849
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000215544645849,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00071129733131
+        }
+      ]
+    },
+    {
+      "start_ns": 467422615666851,
+      "end_ns": 467423615643749,
+      "duration_s": 0.999976898,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1223844.2732504006,
+          "read_await_ms": 1.1566035683202784,
+          "read_ios": 18384,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 21.263491229174377,
+          "util_pct": 83.50192906156518,
+          "inflight": 23
+        },
+        "nvme1n1": {
+          "read_KiBs": 999027.0795235912,
+          "read_await_ms": 0.7838471023427867,
+          "read_ios": 16220,
+          "write_KiBs": 112.00258748377605,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 12.715293748716183,
+          "util_pct": 55.50128219062116,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 7.538659793814433,
+      "cpu_busy_pct": 5.47680412371134,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.880020330229669,
+          "read_bytes_per_s": 2273537323.259242,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.880020330229669,
+          "read_bytes_per_s": 2273537323.259242,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.020000462050674295,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77825.79793158382,
+          "rchar_per_s": 67377.55655631157,
+          "wchar_per_s": 79491.83642040499
+        },
+        {
+          "pid": 107,
+          "comm": "migration/11",
+          "uid": 0,
+          "cpu_cores": 0.010000231025337147
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.010000231025337147,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 335.0077393487944,
+          "wchar_per_s": 125.00288781671433
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000231025337147,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00076238361259
+        }
+      ]
+    },
+    {
+      "start_ns": 467423615643749,
+      "end_ns": 467424615589992,
+      "duration_s": 0.999946243,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1049068.3947696977,
+          "read_await_ms": 0.9292843691148776,
+          "read_ios": 21240,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 19.738061058948347,
+          "util_pct": 84.00451583075751,
+          "inflight": 18
+        },
+        "nvme1n1": {
+          "read_KiBs": 1074933.785215492,
+          "read_await_ms": 0.7459515332491099,
+          "read_ios": 17414,
+          "write_KiBs": 400.0215039559882,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 12.992698448490495,
+          "util_pct": 52.30281164224545,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 7.707129094412331,
+      "cpu_busy_pct": 5.394990366088632,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8800473087031739,
+          "read_bytes_per_s": 2173569132.5558586,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000483839009734
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8800473087031739,
+          "read_bytes_per_s": 2173569132.5558586,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000483839009734
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.05000268799449852,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 618255.2355466973,
+          "wchar_per_s": 75741.07161278669
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000537598899704,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.001774076369024
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010000537598899704,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81924.40401018638,
+          "rchar_per_s": 67370.62164250764,
+          "wchar_per_s": 78981.24579483019
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467424615589992,
+      "end_ns": 467425615564442,
+      "duration_s": 0.99997445,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1183330.234087481,
+          "read_await_ms": 1.0774443869632695,
+          "read_ios": 19330,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.827532143446266,
+          "util_pct": 85.60218713588132,
+          "inflight": 17
+        },
+        "nvme1n1": {
+          "read_KiBs": 1252375.9982067542,
+          "read_await_ms": 0.7740729812137307,
+          "read_ios": 20334,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 15.740402167275375,
+          "util_pct": 65.90168378802078,
+          "inflight": 16
+        }
+      },
+      "cpu_iowait_pct": 8.296107211231654,
+      "cpu_busy_pct": 5.807275047862157,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9700247841332346,
+          "read_bytes_per_s": 2492963023.205243,
+          "write_bytes_per_s": 4096.104655473948,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000229955875373
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9700247841332346,
+          "read_bytes_per_s": 2492963023.205243,
+          "write_bytes_per_s": 4096.104655473948,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.000229955875373
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000255506528192,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00084317154303
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010000255506528192,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81922.09310947896,
+          "rchar_per_s": 67369.72129637912,
+          "wchar_per_s": 78997.01837381946
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467425615564442,
+      "end_ns": 467426615599514,
+      "duration_s": 1.000035072,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1123592.5933605656,
+          "read_await_ms": 1.028677429058458,
+          "read_ios": 19946,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.517280417941183,
+          "util_pct": 84.69702950578117,
+          "inflight": 17
+        },
+        "nvme1n1": {
+          "read_KiBs": 971665.921732793,
+          "read_await_ms": 0.6863989093959731,
+          "read_ios": 19072,
+          "write_KiBs": 107.99621235684022,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 13.169538117959126,
+          "util_pct": 56.99800096611012,
+          "inflight": 21
+        }
+      },
+      "cpu_iowait_pct": 8.343949044585987,
+      "cpu_busy_pct": 5.6050955414012735,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8999684363070019,
+          "read_bytes_per_s": 2155452595.966554,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999684363070019
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8999684363070019,
+          "read_bytes_per_s": 2155452595.966554,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999684363070019
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.03999859716920008,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617941.3275617597,
+          "wchar_per_s": 75900.33802334484
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.00999964929230002,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99884266459007
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.00999964929230002,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77821.27065239569,
+          "rchar_per_s": 67363.63742250831,
+          "wchar_per_s": 78992.22958452402
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467426615599514,
+      "end_ns": 467427615657107,
+      "duration_s": 1.000057593,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1111144.0058832692,
+          "read_await_ms": 1.0416666666666667,
+          "read_ios": 19512,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.3238294896882,
+          "util_pct": 85.29508760001985,
+          "inflight": 18
+        },
+        "nvme1n1": {
+          "read_KiBs": 1406195.0130106157,
+          "read_await_ms": 0.7134592338526385,
+          "read_ios": 24199,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 17.26300577170859,
+          "util_pct": 71.5958765786802,
+          "inflight": 19
+        }
+      },
+      "cpu_iowait_pct": 8.853503184713375,
+      "cpu_busy_pct": 5.732484076433121,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9699441380072598,
+          "read_bytes_per_s": 2581617460.9055743,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999481692850864
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9699441380072598,
+          "read_bytes_per_s": 2581617460.9055743,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999481692850864
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.019998848206335254,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 1870765.2570165526,
+          "wchar_per_s": 120491.06055834927
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.019998848206335254,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81915.2822531492,
+          "rchar_per_s": 67386.11903124664,
+          "wchar_per_s": 78987.45087574172
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999424103167627,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99809954045317
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467427615657107,
+      "end_ns": 467428615720767,
+      "duration_s": 1.00006366,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1074851.5749487388,
+          "read_await_ms": 0.9980321913315505,
+          "read_ios": 19819,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 19.77874088535524,
+          "util_pct": 84.89459561004347,
+          "inflight": 22
+        },
+        "nvme1n1": {
+          "read_KiBs": 871044.5493039914,
+          "read_await_ms": 0.7262853470437018,
+          "read_ios": 15560,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 11.300280624135468,
+          "util_pct": 48.39691905213314,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 7.49063670411985,
+      "cpu_busy_pct": 5.305867665418227,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.849945892444487,
+          "read_bytes_per_s": 1972999518.85063,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.99942709647104
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.849945892444487,
+          "read_bytes_per_s": 1972999518.85063,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.99942709647104
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.06999554408366365,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 12287.217795715125,
+          "rchar_per_s": 624898.2189793799,
+          "wchar_per_s": 77611.05927996624
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999363440523377,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99789935372714
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467428615720767,
+      "end_ns": 467429615607258,
+      "duration_s": 0.999886491,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1143845.8367970889,
+          "read_await_ms": 1.0495136136702867,
+          "read_ios": 19429,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.393314824772443,
+          "util_pct": 85.20967206466639,
+          "inflight": 20
+        },
+        "nvme1n1": {
+          "read_KiBs": 812600.2374403516,
+          "read_await_ms": 0.7326232796182308,
+          "read_ios": 14459,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 10.594202537335809,
+          "util_pct": 45.905210654556186,
+          "inflight": 17
+        }
+      },
+      "cpu_iowait_pct": 7.072691552062868,
+      "cpu_busy_pct": 5.370006548788474,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9501078457914679,
+          "read_bytes_per_s": 2023788886.2526896,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.0010216969718
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9501078457914679,
+          "read_bytes_per_s": 2023788886.2526896,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.0010216969718
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.020002270437715113,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.003746222229935
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.020002270437715113,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77832.83472723704,
+          "rchar_per_s": 67386.64899114033,
+          "wchar_per_s": 79490.02283300174
+        },
+        {
+          "pid": 17,
+          "comm": "rcu_preempt",
+          "uid": 0,
+          "cpu_cores": 0.010001135218857557
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.010001135218857557,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 765.0868442426031,
+          "wchar_per_s": 225.02554242429503
+        }
+      ]
+    },
+    {
+      "start_ns": 467429615607258,
+      "end_ns": 467430615755433,
+      "duration_s": 1.000148175,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1128388.8009894134,
+          "read_await_ms": 1.0393612693246541,
+          "read_ios": 19664,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.435971899863738,
+          "util_pct": 82.8877181123687,
+          "inflight": 16
+        },
+        "nvme1n1": {
+          "read_KiBs": 643584.6368464353,
+          "read_await_ms": 0.7110579698194113,
+          "read_ios": 12127,
+          "write_KiBs": 471.93007176161666,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 8.62272232811903,
+          "util_pct": 36.894533152550125,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 6.594110115236876,
+      "cpu_busy_pct": 5.185659411011524,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8398755514401652,
+          "read_bytes_per_s": 1795793044.365651,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8398755514401652,
+          "read_bytes_per_s": 1795793044.365651,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.03999407387810311,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617595.4877885969,
+          "wchar_per_s": 75647.79088858508
+        },
+        {
+          "pid": 34132,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.009998518469525777,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 889.8681437877942,
+          "wchar_per_s": 0.0
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009998518469525777,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.995110949435066
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.009998518469525777,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77812.47013723741,
+          "rchar_per_s": 67337.02233671525,
+          "wchar_per_s": 78973.29813154935
+        }
+      ]
+    },
+    {
+      "start_ns": 467430615755433,
+      "end_ns": 467431615573896,
+      "duration_s": 0.999818463,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1138290.6418682528,
+          "read_await_ms": 1.0119823523513487,
+          "read_ios": 19946,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.188664989676234,
+          "util_pct": 83.51516109179911,
+          "inflight": 25
+        },
+        "nvme1n1": {
+          "read_KiBs": 1126060.4216307616,
+          "read_await_ms": 0.7137319758127035,
+          "read_ios": 19349,
+          "write_KiBs": 32.005810238773314,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 13.893522188337505,
+          "util_pct": 56.3102223888418,
+          "inflight": 16
+        }
+      },
+      "cpu_iowait_pct": 8.073744437380801,
+      "cpu_busy_pct": 6.230133502860776,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9901797542620495,
+          "read_bytes_per_s": 2340867065.9845576,
+          "write_bytes_per_s": 4096.743710562984,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.001634129654995
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9901797542620495,
+          "read_bytes_per_s": 2340867065.9845576,
+          "write_bytes_per_s": 4096.743710562984,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.001634129654995
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.010001815699616662,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 337.0611890770815,
+          "wchar_per_s": 125.02269624520827
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010001815699616662,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00599180873498
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010001815699616662,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 86031.61792182268,
+          "rchar_per_s": 67369.23000790794,
+          "wchar_per_s": 78987.33912458266
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467431615573896,
+      "end_ns": 467432615644974,
+      "duration_s": 1.000071078,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1139986.9720060038,
+          "read_await_ms": 1.0143713761831608,
+          "read_ios": 20179,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 20.466545278894667,
+          "util_pct": 83.69405119422923,
+          "inflight": 14
+        },
+        "nvme1n1": {
+          "read_KiBs": 982206.1867486583,
+          "read_await_ms": 0.7320621556367238,
+          "read_ios": 16153,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 11.824159562386626,
+          "util_pct": 49.396488996355124,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 7.188295165394402,
+      "cpu_busy_pct": 5.534351145038168,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8999360343465508,
+          "read_bytes_per_s": 2149415735.828329,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999360343465508
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.8999360343465508,
+          "read_bytes_per_s": 2149415735.828329,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8.999360343465508
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.02999786781155169,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617655.0983109223,
+          "wchar_per_s": 75621.62496614066
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.019998578541034463,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77818.4688188733,
+          "rchar_per_s": 67367.21167332868,
+          "wchar_per_s": 78970.38694283688
+        },
+        {
+          "pid": 1007483,
+          "comm": "kworker/12:1-mm_percpu_wq",
+          "uid": 0,
+          "cpu_cores": 0.009999289270517232
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999289270517232,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99765459270686
+        }
+      ]
+    },
+    {
+      "start_ns": 467432615644974,
+      "end_ns": 467433615599128,
+      "duration_s": 0.999954154,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 1112447.001245219,
+          "read_await_ms": 0.9582991060642667,
+          "read_ios": 20695,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 19.832909259557912,
+          "util_pct": 85.20390625828632,
+          "inflight": 16
+        },
+        "nvme1n1": {
+          "read_KiBs": 1105954.7035993412,
+          "read_await_ms": 0.7646708531831962,
+          "read_ios": 18472,
+          "write_KiBs": 12.000550177223426,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 14.126647650288175,
+          "util_pct": 57.002613341811276,
+          "inflight": 16
+        }
+      },
+      "cpu_iowait_pct": 7.971938775510204,
+      "cpu_busy_pct": 5.548469387755102,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9000412632917569,
+          "read_bytes_per_s": 2282481858.6632924,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.00041263291757
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9000412632917569,
+          "read_bytes_per_s": 2282481858.6632924,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 9.00041263291757
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000458481019521,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00151298736442
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010000458481019521,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77827.56808268632,
+          "rchar_per_s": 67356.08800721078,
+          "wchar_per_s": 78994.6215874213
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467433615599128,
+      "end_ns": 467434615664969,
+      "duration_s": 1.000065841,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 714396.9633895335,
+          "read_await_ms": 0.9301259189169517,
+          "read_ios": 13739,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 12.779158607418127,
+          "util_pct": 53.1964974894088,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 547067.9804970961,
+          "read_await_ms": 0.7085351089588378,
+          "read_ios": 9912,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 7.021537694936627,
+          "util_pct": 31.297939312377736,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 4.411764705882353,
+      "cpu_busy_pct": 6.372549019607843,
+      "top_processes_by_read": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9199394302679718,
+          "read_bytes_per_s": 1268218323.2373796,
+          "write_bytes_per_s": 5783171.230223031,
+          "rchar_per_s": 156621.68787144884,
+          "wchar_per_s": 5757851.897273231
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9199394302679718,
+          "read_bytes_per_s": 1268218323.2373796,
+          "write_bytes_per_s": 5783171.230223031,
+          "rchar_per_s": 156621.68787144884,
+          "wchar_per_s": 5757851.897273231
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.059996049800085105,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617870.3188003398,
+          "wchar_per_s": 75640.0197854573
+        },
+        {
+          "pid": 41,
+          "comm": "migration/8",
+          "uid": 0,
+          "cpu_cores": 0.009999341633347519
+        },
+        {
+          "pid": 847943,
+          "comm": "kworker/5:2-events",
+          "uid": 0,
+          "cpu_cores": 0.009999341633347519
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999341633347519,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99782739004681
+        }
+      ]
+    },
+    {
+      "start_ns": 467434615664969,
+      "end_ns": 467435615607452,
+      "duration_s": 0.999942483,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.0,
+      "cpu_busy_pct": 6.459948320413437,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.0000575203083957,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 8593902.295478329,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8461255.666042143
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000575203083955,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00189817017706
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010000575203083955,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77828.47646048058,
+          "rchar_per_s": 67373.87514317661,
+          "wchar_per_s": 79492.57217427375
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467435615607452,
+      "end_ns": 467436615531024,
+      "duration_s": 0.999923572,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 40.00305735366742,
+          "read_await_ms": 1.3,
+          "read_ios": 10,
+          "write_KiBs": 18909.445211078593,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.13000993639941913,
+          "util_pct": 3.1002369449092257,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.2503128911138924,
+      "cpu_busy_pct": 6.633291614518147,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.0000764338416857,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 8458886.495777098,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8352018.328056776
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.04000305735366742,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617538.1972093363,
+          "wchar_per_s": 75660.78260229272
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.02000152867683371,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.002522316775625
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.02000152867683371,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77829.94838729534,
+          "rchar_per_s": 67367.14873644363,
+          "wchar_per_s": 78971.0355983087
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467436615531024,
+      "end_ns": 467437615617190,
+      "duration_s": 1.000086166,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 223.98070047896252,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.3719679490097056,
+          "util_pct": 0.7999310731391519,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.06261740763932373,
+      "cpu_busy_pct": 6.386975579211021,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9999138414239399,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 8559902.427447436,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8425508.007677011
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.0099991384142394,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99715676699002
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467437615617190,
+      "end_ns": 467438615663249,
+      "duration_s": 1.000046059,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.0,
+      "cpu_busy_pct": 6.641604010025063,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9999539431213338,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 8515191.79878094,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8385023.794189064
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.019999078862426675,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617546.5564231577,
+          "wchar_per_s": 76088.49543998853
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.019999078862426675,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77820.41566947468,
+          "rchar_per_s": 67362.89733231177,
+          "wchar_per_s": 78973.36256589358
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999539431213338,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.998480123004015
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467438615663249,
+      "end_ns": 467439615509353,
+      "duration_s": 0.999846104,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.0,
+      "cpu_busy_pct": 6.4455569461827285,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.0001539196876243,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 8553764.390124584,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8413552.812123574
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.010001539196876243,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 314.04833078191405,
+          "wchar_per_s": 127.01954780032828
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010001539196876243,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.0050793496916
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467439615509353,
+      "end_ns": 467440615690369,
+      "duration_s": 1.000181016,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.352112676056338,
+      "cpu_busy_pct": 6.631455399061033,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.999819016760862,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 8489471.269868614,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8366555.519586067
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.02999457050282586,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617348.2500891619,
+          "wchar_per_s": 76304.18772115547
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.00999819016760862,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.994027553108445
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.00999819016760862,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77809.91516039733,
+          "rchar_per_s": 67353.80788311223,
+          "wchar_per_s": 78959.70702967233
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467440615690369,
+      "end_ns": 467441615544645,
+      "duration_s": 0.999854276,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 180.02623414294425,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.08401224260004064,
+          "util_pct": 4.200612130002033,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.3342245989304813,
+      "cpu_busy_pct": 14.906417112299465,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 1.300189468810153,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 2265170.089646144,
+          "wchar_per_s": 514323.9493431941
+        },
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9701413728814218,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 7869562.78416716,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 7770893.405670648
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.020002914904771584,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.004809592873116
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.020002914904771584,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81931.9394499444,
+          "rchar_per_s": 67386.81987693974,
+          "wchar_per_s": 79496.58456028847
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467441615544645,
+      "end_ns": 467442615567097,
+      "duration_s": 1.000022452,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.0,
+      "cpu_busy_pct": 6.716886377903327,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9899777730190401,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 8478529.640052522,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8359846.3047307655
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.03999910194016324,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617273.1409834386,
+          "wchar_per_s": 75687.30066872538
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.01999955097008162,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77822.25273478159,
+          "rchar_per_s": 67403.48665691758,
+          "wchar_per_s": 78967.22702781876
+        },
+        {
+          "pid": 34008,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.00999977548504081,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 81558.16885599284,
+          "wchar_per_s": 7.9998203880326475
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.00999977548504081,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99925910063467
+        }
+      ]
+    },
+    {
+      "start_ns": 467442615567097,
+      "end_ns": 467443615671709,
+      "duration_s": 1.000104612,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.0,
+      "cpu_busy_pct": 6.4455569461827285,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9998953989425259,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 8637560.407530649,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8504077.371458018
+        },
+        {
+          "pid": 84074,
+          "comm": "sshd",
+          "uid": 1000,
+          "cpu_cores": 0.00999895398942526
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.00999895398942526,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.996548165103356
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467443615671709,
+      "end_ns": 467444615689514,
+      "duration_s": 1.000017805,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.0,
+      "cpu_busy_pct": 6.6958698372966206,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9999821953170125,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 8580967.215878721,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8455324.452948116
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.0399992878126805,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617879.9986466242,
+          "wchar_per_s": 75825.6499243031
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.009999821953170125,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 32.99941244546141
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.009999821953170125,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81918.54144036966,
+          "rchar_per_s": 67403.79987534322,
+          "wchar_per_s": 79005.59330541121
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467444615689514,
+      "end_ns": 467445615645669,
+      "duration_s": 0.999956155,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.0,
+      "cpu_busy_pct": 6.382978723404255,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.0100442853916929,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 8601977.153688304,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8465568.172836538
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000438469224684,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.001446948441455
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.010000438469224684,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77827.41234289417,
+          "rchar_per_s": 67403.95532642129,
+          "wchar_per_s": 79024.46482766037
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467445615645669,
+      "end_ns": 467446615640899,
+      "duration_s": 0.99999523,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 460.00219421046637,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.11200053424254834,
+          "util_pct": 4.6000219421046635,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.6067961165048543,
+      "cpu_busy_pct": 6.432038834951456,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 0.9600045792218428,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 8249383.349558577,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8133747.797976996
+        },
+        {
+          "pid": 84247,
+          "comm": "MainThread",
+          "uid": 1000,
+          "cpu_cores": 0.050000238501137655,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 617267.9443680947,
+          "wchar_per_s": 75731.3612385931
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.01000004770022753,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00015741075085
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.01000004770022753,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 77824.37122225073,
+          "rchar_per_s": 67381.32140890312,
+          "wchar_per_s": 79018.3769176579
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    },
+    {
+      "start_ns": 467446615640899,
+      "end_ns": 467447615623264,
+      "duration_s": 0.999982365,
+      "disks": {
+        "nvme0n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        },
+        "nvme1n1": {
+          "read_KiBs": 0.0,
+          "read_await_ms": null,
+          "read_ios": 0,
+          "write_KiBs": 0.0,
+          "discard_KiBs": 0.0,
+          "aqu_sz": 0.0,
+          "util_pct": 0.0,
+          "inflight": 0
+        }
+      },
+      "cpu_iowait_pct": 0.0,
+      "cpu_busy_pct": 6.399482870071106,
+      "top_processes_by_read": [
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 3,
+          "comm": "pool_workqueue_release",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 4,
+          "comm": "kworker/R-rcu_g",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 5,
+          "comm": "kworker/R-rcu_p",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ],
+      "top_processes_by_cpu": [
+        {
+          "pid": 1009327,
+          "comm": "python",
+          "uid": 1000,
+          "cpu_cores": 1.0000176353109986,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 8626328.125296488,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 8485557.642809032
+        },
+        {
+          "pid": 1009324,
+          "comm": "python3",
+          "uid": 1000,
+          "cpu_cores": 0.020000352706219974,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 81921.44468467702,
+          "rchar_per_s": 67398.18856705537,
+          "wchar_per_s": 79510.4021659422
+        },
+        {
+          "pid": 1007872,
+          "comm": "node",
+          "uid": 1000,
+          "cpu_cores": 0.010000176353109987,
+          "read_bytes_per_s": 0.0,
+          "write_bytes_per_s": 0.0,
+          "rchar_per_s": 0.0,
+          "wchar_per_s": 33.00058196526295
+        },
+        {
+          "pid": 1,
+          "comm": "systemd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        },
+        {
+          "pid": 2,
+          "comm": "kthreadd",
+          "uid": 0,
+          "cpu_cores": 0.0
+        }
+      ]
+    }
+  ],
+  "scope": "Counter deltas, exact sample time; r_await>=5ms is a declared screening threshold, not a causal classification. Temperature sample gaps not interpolated. Whole-device counters and permission-limited processes cannot prove exclusive attribution. Monitor itself may perturb device behavior."
+}

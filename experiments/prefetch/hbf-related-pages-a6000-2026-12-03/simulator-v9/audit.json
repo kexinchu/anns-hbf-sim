@@ -1,0 +1,66 @@
+{
+  "native_rows": 600,
+  "simulator_rows": 200,
+  "identical_search_results": true,
+  "aggregate_recall_gate": true,
+  "ledger": {
+    "file": "hbxim-ledger-q80-k0-r0.jsonl",
+    "pages": 9712,
+    "rounds": 8,
+    "peak_inflight_pages": 2048,
+    "peak_frames": 2048,
+    "overlap_ps": 257024003,
+    "latency_ps": 1264707002
+  },
+  "paired": [
+    {
+      "k": 1,
+      "latency_wins": 0,
+      "fewer_rounds": 22,
+      "fewer_demand_pages": 38
+    },
+    {
+      "k": 2,
+      "latency_wins": 0,
+      "fewer_rounds": 32,
+      "fewer_demand_pages": 39
+    },
+    {
+      "k": 3,
+      "latency_wins": 0,
+      "fewer_rounds": 36,
+      "fewer_demand_pages": 38
+    },
+    {
+      "k": 4,
+      "latency_wins": 0,
+      "fewer_rounds": 36,
+      "fewer_demand_pages": 37
+    }
+  ],
+  "negative_ledger_checks_rejected": [
+    "duplicate_read",
+    "score_before_HBM_visibility"
+  ],
+  "overlap_control": [
+    {
+      "k": 0,
+      "queries": 8,
+      "no_overlap_ms": 1.892079126625,
+      "overlap_enabled_ms": 1.387867126625,
+      "enabled_overlap_interval_ms": 0.357876541625
+    },
+    {
+      "k": 4,
+      "queries": 8,
+      "no_overlap_ms": 6.04555025275,
+      "overlap_enabled_ms": 3.244029627,
+      "enabled_overlap_interval_ms": 1.576103858875
+    }
+  ],
+  "GPU_guard": {
+    "samples": 1973,
+    "foreign_processes_detected": false,
+    "own_processes": 5
+  }
+}

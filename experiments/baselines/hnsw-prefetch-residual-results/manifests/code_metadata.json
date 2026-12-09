@@ -1,0 +1,160 @@
+{
+  "training": "database sample only; no query vectors or query labels",
+  "seed": 20261117,
+  "database_training_vectors": 50000,
+  "execution": {
+    "hostname": "cloudsys01.engr.uconn.edu",
+    "platform": "Linux-5.15.0-190-generic-x86_64-with-glibc2.35",
+    "python": "/home/kec23008/hbf-pq-prefetch-remote/.venv/bin/python",
+    "numpy": "2.4.3",
+    "faiss": "1.13.2"
+  },
+  "methods": {
+    "pca4": {
+      "kind": "pca_int8",
+      "dimension": 4,
+      "code_bytes": 4000000,
+      "model_bytes": 2576,
+      "query_scratch_bytes": 16,
+      "score": "squared distance in identical projected space for all queue and frontier candidates",
+      "seconds": 0.3012204309925437
+    },
+    "pca8": {
+      "kind": "pca_int8",
+      "dimension": 8,
+      "code_bytes": 8000000,
+      "model_bytes": 4640,
+      "query_scratch_bytes": 32,
+      "score": "squared distance in identical projected space for all queue and frontier candidates",
+      "seconds": 0.3816543621942401
+    },
+    "pca16": {
+      "kind": "pca_int8",
+      "dimension": 16,
+      "code_bytes": 16000000,
+      "model_bytes": 8768,
+      "query_scratch_bytes": 64,
+      "score": "squared distance in identical projected space for all queue and frontier candidates",
+      "seconds": 0.7346952706575394
+    },
+    "pq4": {
+      "kind": "pq8",
+      "subquantizers": 4,
+      "code_bytes": 4000000,
+      "model_bytes": 131072,
+      "query_scratch_bytes": 4096,
+      "score": "ADC to reconstructed centroid; identical surrogate for queue and frontier candidates",
+      "seconds": 5.784781428985298
+    },
+    "pq8": {
+      "kind": "pq8",
+      "subquantizers": 8,
+      "code_bytes": 8000000,
+      "model_bytes": 131072,
+      "query_scratch_bytes": 8192,
+      "score": "ADC to reconstructed centroid; identical surrogate for queue and frontier candidates",
+      "seconds": 8.415509138256311
+    },
+    "pq16": {
+      "kind": "pq8",
+      "subquantizers": 16,
+      "code_bytes": 16000000,
+      "model_bytes": 131072,
+      "query_scratch_bytes": 16384,
+      "score": "ADC to reconstructed centroid; identical surrogate for queue and frontier candidates",
+      "seconds": 2.3913056245073676
+    },
+    "pq4c": {
+      "kind": "pq8",
+      "subquantizers": 4,
+      "code_bytes": 4000000,
+      "model_bytes": 135168,
+      "query_scratch_bytes": 4096,
+      "score": "frontier ADC plus database-trained code-conditional residual energy, compared against exact known queue distances",
+      "seconds": 5.784781428985298,
+      "extra_residual_model_bytes": 4096,
+      "shared_code_asset": "codes_pq4.npy"
+    },
+    "pq8c": {
+      "kind": "pq8",
+      "subquantizers": 8,
+      "code_bytes": 8000000,
+      "model_bytes": 139264,
+      "query_scratch_bytes": 8192,
+      "score": "frontier ADC plus database-trained code-conditional residual energy, compared against exact known queue distances",
+      "seconds": 8.415509138256311,
+      "extra_residual_model_bytes": 8192,
+      "shared_code_asset": "codes_pq8.npy"
+    },
+    "pq16c": {
+      "kind": "pq8",
+      "subquantizers": 16,
+      "code_bytes": 16000000,
+      "model_bytes": 147456,
+      "query_scratch_bytes": 16384,
+      "score": "frontier ADC plus database-trained code-conditional residual energy, compared against exact known queue distances",
+      "seconds": 2.3913056245073676,
+      "extra_residual_model_bytes": 16384,
+      "shared_code_asset": "codes_pq16.npy"
+    },
+    "pq4t": {
+      "kind": "pq8",
+      "subquantizers": 4,
+      "code_bytes": 4000000,
+      "model_bytes": 135180,
+      "query_scratch_bytes": 4096,
+      "score": "frontier affine ADC/residual estimate fitted originaltrainingquery visited pairs, exactknownqueue",
+      "seconds": 5.784781428985298,
+      "extra_residual_model_bytes": 4096,
+      "shared_code_asset": "codes_pq4.npy"
+    },
+    "pq8t": {
+      "kind": "pq8",
+      "subquantizers": 8,
+      "code_bytes": 8000000,
+      "model_bytes": 139276,
+      "query_scratch_bytes": 8192,
+      "score": "frontier affine ADC/residual estimate fitted originaltrainingquery visited pairs, exactknownqueue",
+      "seconds": 8.415509138256311,
+      "extra_residual_model_bytes": 8192,
+      "shared_code_asset": "codes_pq8.npy"
+    },
+    "pq16t": {
+      "kind": "pq8",
+      "subquantizers": 16,
+      "code_bytes": 16000000,
+      "model_bytes": 147468,
+      "query_scratch_bytes": 16384,
+      "score": "frontier affine ADC/residual estimate fitted originaltrainingquery visited pairs, exactknownqueue",
+      "seconds": 2.3913056245073676,
+      "extra_residual_model_bytes": 16384,
+      "shared_code_asset": "codes_pq16.npy"
+    }
+  },
+  "sha256": {
+    "codes_pca4.npy": "ae48bd02fc9a0bf08de7728a631d279ad8341d8cf190270327dc9d4dcff0acf7",
+    "basis_pca16.npy": "f7ee637300fb10479cd0f0f2303f7f173ec15ac0e1ee256a19bbdf9932a04028",
+    "codes_pca16.npy": "a00046d78d2fa7c4095889920da5a36000d969b4a2b4ea14a8a18fc3b4c2e230",
+    "scales_pca4.npy": "791d3438fe1226514b80816204aea2b28f917e657ebd0db1b2b320b2b13eb3d3",
+    "scales_pca16.npy": "7713b615f28be5afc5618ff37a1b6ee507a6df3241e480c5bf164af550f1a9fc",
+    "basis_pca4.npy": "452800d75c7f827348a218ec6d7abd04d70aae4e0fa2108c00fcdc618bdac5d7",
+    "basis_pca8.npy": "2d0e6bd13db3bc6cf17f63b85c3b2e2a05435e7e6cf5994d15c83282920db07b",
+    "centroids_pq4.npy": "233f76cad02fabaeea043c033c7d8591e6c24eae2e08b42cf1086763bd010c68",
+    "centroids_pq8.npy": "a28738097f1202fef731de675d509544bf16537d4f7577940e8959fcccdb8afc",
+    "codes_pq8.npy": "4475cd69e0553cca7d3361cff98f72d4f31ea5775b78402541c9709cf94a1680",
+    "codes_pq4.npy": "efe1f04013c702f770708676eebb9eacc6097757f9a06927743f318e1822591e",
+    "mean_pca.npy": "25ca6032b5e97872afed51b621884aa6af52257f50ba24c59a7839d91dc1137f",
+    "scales_pca8.npy": "df6ae482f5dea5282acead02fb66b67fb72312cb54776ecaa7bcb8198c9f3900",
+    "codes_pca8.npy": "b036043c88fc7dfb469bac2384510b3e14f52413e5bc2b0b356232a25dc684eb",
+    "code_training_ids.npy": "a433cd5325cb5890cccdaff94dc00b2bdbcbddb5d8d946305846533c08c0a0d3",
+    "centroids_pq16.npy": "5d8ce9e9fcbe1437727d703a4687af436bf656a5fab803b1f1dd9210adeb7cbf",
+    "codes_pq16.npy": "682c8b3dbbea97c72a406bc433d108311283b3cfc7b9c81253595bc0193bc545",
+    "residual_energy_pq4.npy": "ae20385e4a0caa6f62cbae470b52b722a097d4652e9585cf557806b543db74f0",
+    "residual_energy_pq8.npy": "1dcde9d31bc588305804e94dba71475dab4ab569a22a7a4680aac949a118cc1b",
+    "residual_energy_pq16.npy": "31067880bbea356580dee1fe4148d47b06b1c672dce7a6440ed0801363a1febd",
+    "query_calibration_pq16.npy": "5a098dc49f7cb73ed63e97a859f7967e3eefb5acbd768660248275386ccfa3e8",
+    "query_calibration_pq4.npy": "c33746f6d4419fc335f0d1d41f6ee7c0393140f947021db2cc70cbd222f1c4a2",
+    "query_calibration_pq8.npy": "320035eb825cee69b5264bb8647abd999355271d63a0082c820b06b843242ec9",
+    "calibration_training_pairs.npy": "c8d66b7f2c9eefc7c6abf3581e42ee8f63e1ca39d83e4ca9ceb87e904c921486"
+  }
+}

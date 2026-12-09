@@ -1,0 +1,99 @@
+[3198937] python3.12@127.0.0.1
+  void cutlass_grouped<(int)64, (int)128, (int)32, (int)64, (bool)0>(Args) (188415, 1, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ------------- ------------
+    Metric Name               Metric Unit Metric Value
+    ----------------------- ------------- ------------
+    DRAM Frequency          cycle/nsecond         7.59
+    SM Frequency            cycle/nsecond         1.41
+    Elapsed Cycles                  cycle     55277879
+    Memory Throughput                   %        57.50
+    DRAM Throughput                     %        54.90
+    Duration                      msecond        39.22
+    L1/TEX Cache Throughput             %        57.58
+    L2 Cache Throughput                 %        42.41
+    SM Active Cycles                cycle  55095443.35
+    Compute (SM) Throughput             %        74.03
+    ----------------------- ------------- ------------
+
+    OPT   Compute is more heavily utilized than Memory: Look at the Compute Workload Analysis section to see what the   
+          compute pipelines are spending their time doing. Also, consider whether any computation is redundant and      
+          could be reduced or moved to look-up tables.                                                                  
+
+    Section: Compute Workload Analysis
+    -------------------- ----------- ------------
+    Metric Name          Metric Unit Metric Value
+    -------------------- ----------- ------------
+    Executed Ipc Active   inst/cycle         2.97
+    Executed Ipc Elapsed  inst/cycle         2.96
+    Issue Slots Busy               %        74.13
+    Issued Ipc Active     inst/cycle         2.97
+    SM Busy                        %        74.13
+    -------------------- ----------- ------------
+
+    INF   FMA is the highest-utilized pipeline (53.3%) based on active cycles, taking into account the rates of its     
+          different instructions. It executes 32-bit floating point (FADD, FMUL, FMAD, ...) and integer (IMUL, IMAD)    
+          operations. It is well-utilized, but should not be a bottleneck.                                              
+
+    Section: Memory Workload Analysis
+    --------------------------- ------------ ------------
+    Metric Name                  Metric Unit Metric Value
+    --------------------------- ------------ ------------
+    Memory Throughput           Gbyte/second       400.20
+    Mem Busy                               %        51.69
+    Max Bandwidth                          %        57.50
+    L1/TEX Hit Rate                        %        14.18
+    L2 Compression Success Rate            %            0
+    L2 Compression Ratio                                0
+    L2 Hit Rate                            %        91.52
+    Mem Pipes Busy                         %        57.50
+    --------------------------- ------------ ------------
+
+    Section: Scheduler Statistics
+    ---------------------------- ----------- ------------
+    Metric Name                  Metric Unit Metric Value
+    ---------------------------- ----------- ------------
+    One or More Eligible                   %        74.08
+    Issued Warp Per Scheduler                        0.74
+    No Eligible                            %        25.92
+    Active Warps Per Scheduler          warp         3.99
+    Eligible Warps Per Scheduler        warp         1.93
+    ---------------------------- ----------- ------------
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                 188415
+    Registers Per Thread             register/thread             128
+    Shared Memory Configuration Size           Kbyte          102.40
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block      Kbyte/block           12.80
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              84
+    Threads                                   thread        24117120
+    Uses Green Context                                             0
+    Waves Per SM                                              560.76
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            7
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33.33
+    Achieved Occupancy                        %        33.24
+    Achieved Active Warps Per SM           warp        15.96
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the number of required      
+          registers.                                                                                                    
+

@@ -1,0 +1,50 @@
+{
+  "verified": true,
+  "event_counts": {
+    "open_begin": 1,
+    "open_end": 1,
+    "build_begin": 1,
+    "build_end": 1,
+    "query_begin": 224,
+    "query_end": 224,
+    "snapshot": 8,
+    "insert_begin": 64,
+    "insert_ack": 64,
+    "delete_begin": 32,
+    "delete_ack": 32,
+    "update_begin": 32,
+    "update_ack": 32,
+    "flush_begin": 1,
+    "flush_end": 1,
+    "close_begin": 1,
+    "close_end": 1
+  },
+  "versions": 128,
+  "active_count": 20032,
+  "unique_evaluated_versions": 7,
+  "queries": 224,
+  "mean_recall10_fp64_truth": 0.9928571428571429,
+  "ground_truth_disagreements": [],
+  "peak_rss_kib_at_snapshots": 112180,
+  "initial_to_flushed_proc_io_delta": {
+    "rchar": 212579129,
+    "wchar": 391231,
+    "syscr": 51913,
+    "syscw": 972,
+    "read_bytes": 0,
+    "write_bytes": 385024,
+    "cancelled_write_bytes": 4096
+  },
+  "snapshot_file_totals": {
+    "initial": 8208495,
+    "epoch0_insert": 8260806,
+    "epoch0_delete": 8261286,
+    "epoch0_update": 8283652,
+    "epoch1_insert": 8336778,
+    "epoch1_delete": 8337258,
+    "epoch1_update": 8364138,
+    "flushed": 8364138
+  },
+  "archive_sha256": "fe361550f8ff0440c4624562984ced18f06b3fb1bbbc0799c9ff26a513cf7ee0",
+  "limitations": "proc IO includes logging/background work and is not per-record copy accounting, direct-media traffic, or NAND GC; wrapper version is not engine MVCC"
+}

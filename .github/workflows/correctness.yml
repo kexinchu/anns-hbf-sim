@@ -8,6 +8,10 @@ jobs:
     timeout-minutes: 60 # Includes full-library sanitizer online payload stress; host budget, not modeled time.
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python3 -m pip install -r requirements-cpu.txt
       - run: python3 bootstrap.py
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DANNS_FCFS_INDEX=CHECK -DANNS_DEVICE_INDEX=CHECK
       - run: cmake --build build -j 4

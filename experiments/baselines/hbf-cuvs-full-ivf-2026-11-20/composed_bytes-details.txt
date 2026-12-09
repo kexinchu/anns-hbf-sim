@@ -1,0 +1,21 @@
+[3804268] python3.12@127.0.0.1
+  void cutlass_grouped<(int)64, (int)128, (int)32, (int)64, (bool)0>(Args) (188415, 1, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes_read.sum         Gbyte        10.75
+    dram__bytes_write.sum        Gbyte         4.92
+    gpu__time_duration.sum     msecond        39.14
+    ---------------------- ----------- ------------
+
+  void official_select<(int)2, (int)32, (int)2>(Args, int) (132610, 1, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    dram__bytes_read.sum         Gbyte         4.84
+    dram__bytes_write.sum        Mbyte        86.30
+    gpu__time_duration.sum     msecond        10.53
+    ---------------------- ----------- ------------
+

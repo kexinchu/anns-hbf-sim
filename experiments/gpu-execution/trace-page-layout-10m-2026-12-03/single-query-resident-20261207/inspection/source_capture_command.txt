@@ -1,0 +1,5 @@
+# Original compiled kernel: nvcc -O3 -lineinfo -std=c++17 -arch=sm_86 --cubin resident.cu -o resident.cubin
+# In /dev/shm/single-query-resident-kec-20261207, GPU0 only, idle guard in run.py.
+sudo -n nice -n 19 /usr/local/bin/ncu --clock-control none --cache-control all --replay-mode kernel --kernel-name-base function --kernel-name resident --section SourceCounters --section WarpStateStats --import-source yes --source-folders /dev/shm/single-query-resident-kec-20261207 --export inspection/resident_source --force-overwrite /home/kec23008/miniconda3/envs/gpu-anns/bin/python run.py --profile --full-backing
+/usr/local/bin/ncu --import inspection/resident_source.ncu-rep --page source --print-source cuda,sass
+/usr/local/bin/ncu --import inspection/resident_source.ncu-rep --page source --print-source cuda,sass --metrics smsp__pcsamp_warps_issue_stalled_long_scoreboard,smsp__pcsamp_warps_issue_stalled_barrier

@@ -1,0 +1,31 @@
+# After fixed64 bank replay: next system discriminator
+
+Source/evidence discussion only. No new run or fit. Coordinator reports the completed fixed64 model evaluation: geometry stripe194.213us, fixed low-row XOR195.305167us, trained greedy199.086us; all geometry arms14330.25 senses. This memo uses those reported results, not an independent replay. Original stripe238.493us leaves44.28us geometry service reduction in this same development cohort. The trained directory is not promoted: it adds representation costs without a service win here. This is a result for the frozen learner/policy/cohort, not proof that learning cannot generalize.
+
+## Priority A: realize physical geometry and compare precision under the same budget
+
+The immediate unresolved system question is whether the same-query geometry service reduction survives native coorder/address/selection costs and remains valuable against a stronger precision choice. Complete the already prepared physical6B geometry path and its correctness/audit gates. Compare actual original6B and actual geometry6B with the frozen candidate width, query membership, native score semantics, explicit threshold-tie behavior and quality requirements. Keep the fixed low-row XOR/compact control visible as ordinary alternatives, but do not pay for the losing learned directory as the main deployment.
+
+Include the7B companion only through its own source/quality/memory qualification; it is the compatible precision control, not another reason to change the query set or relax recall. Freeze its code representation, refinement/candidate budget and memory lifetime before evaluation. Original8B remains relevant if it satisfies the same deployment constraints. A6B geometry win over original6B alone does not establish the best use of GPU memory.
+
+Measure phase boundaries on the same queries: native candidate production, physical address/descriptor generation, any required metadata lookup, and actual raw-score consumption. Preserve memory high-water marks and all required resident IDs/temporary buffers. Physical coordering removes the arbitrary per-vector relocation map only if native PQ/raw enumeration actually shares the new order; offline inverse files cannot silently become free serving metadata. Ordinary coorder/address arithmetic is the compatibility baseline, not a new mechanism.
+
+HBF transfer remains a model unless a physical endpoint exists. Report measured components and an explicitly conditional composition, with overlap/synchronization assumptions. Do not add44.28us to producer timings from another query distribution, nor describe the resulting sum as measured end-to-end. Under an unchanged serial composition the service-only contribution is44.28us; it can shrink with overlap, added overhead or a different response contract. Other physical-pipeline changes must be measured separately. The decisive outcome is quality/memory-feasible whole-path benefit over the precision control, not whether one modeled phase is positive.
+
+If the physical path qualifies but total advantage disappears, preserve this as the explanation of oracle/phase benefit failing to materialize; do not discard the experiment or rename ordinary layout as a new technique. If it wins, that establishes engineering value and an applicability boundary, not automatically a new OSDI-level mechanism.
+
+## Priority B: a conditional larger-training discriminator, not an immediate fit
+
+The actual1917-query metadata has27.802M incidences over17.581M pages and maximum frequency11. This makes sparse repeated coaccess a plausible limitation, but page occurrence counts are not pair recurrence and do not establish that more training will fix placement. The positive T2I training curve motivates a test; it does not transfer its gain to1B.
+
+A nested actual1B1917→8192 comparison is meaningful only with the same learner, address domain, candidate/quality contract, frozen model policy and evaluation membership. Its purpose would be distinguishing finite-sample support from persistent failure of this ordinary static learner. Do not change the learner and training size together. More training may improve its objective yet still fail policy service or E2E; all three layers must remain visible.
+
+Before proposing a run, reconcile exact public-query sets. Training8192 while preserving1024 held-out IDs and64 development IDs may fit the10000-ID universe numerically, but the original1917 must be a subset of the new training and other reserved sets/content duplicates also matter. In particular, the previously proposed6848-query complement cannot simultaneously remain held out if it supplies extra training. Do not silently consume it. Either retain that holdout and use another suitable training source, or explicitly version/revise the prospective membership protocol before opening its layout outcomes, keep the separately reserved1024/64 untouched by fitting, and disclose every prior benchmark exposure. The exact feasible size follows from membership audit, not from a desired power-of-two target.
+
+This is not authorized by the present memo. A positive larger-fit result would support data-dependent engineering generalization, not a new learner. A null result would limit this mapping family at that scale, not prove all shared-layout learning impossible.
+
+## Priority C: currently no demonstrated mechanism residual
+
+There is no existing evidence here of an ordinary geometry+compact+precision combination missing a specific causal opportunity that requires a new joint mechanism. Current IVF exposes an all-ready final raw candidate set; it has no raw-feedback frontier to exploit. Whole-page regrouping, bank coloring, finite credits and routine drain/refill are already ordinary controls. The bank result with unchanged senses is a placement/contention result, not bank-cache reuse.
+
+A new joint claim needs one replayable same-query counterexample with legal information, fixed output/quality/resource budget and an explicit decision that the strongest compatible combination cannot reproduce. Until such a residual exists, C is not the next experiment. Advancing A and preserving B's conditional falsifiable question continues the research goal while keeping mechanism novelty separate from measured value.

@@ -1,0 +1,50 @@
+{
+  "status": "input export only; no index execution or update trace generated",
+  "source": "/Users/kexin.chu/Github/paper-manager/Ongoing-Idea/hnsw-layout-generalization/data/sift-128-euclidean.hdf5",
+  "source_sha256": "dd6f0a6ed6b7ebb8934680f861a33ed01ff33991eaee4fd60914d854a0ca5984",
+  "dataset_shapes": {
+    "distances": [
+      10000,
+      100
+    ],
+    "neighbors": [
+      10000,
+      100
+    ],
+    "test": [
+      10000,
+      128
+    ],
+    "train": [
+      1000000,
+      128
+    ]
+  },
+  "selection": "train rows [0,150000), test rows [0,256), original order; no quality/performance selection",
+  "proposed_constructed_workload": {
+    "initial_base_rows": [
+      0,
+      100000
+    ],
+    "disjoint_pool_rows": [
+      100000,
+      150000
+    ]
+  },
+  "metric": "squared L2 on preserved float32 SIFT data",
+  "ground_truth": "not exported; full-1M neighbors invalid for changing subset. Recompute exact truth on each evaluated active set.",
+  "execution_events": null,
+  "updates": null,
+  "production_arrivals": null,
+  "outputs": {
+    "sift_query_first256.fbin": {
+      "bytes": 131080,
+      "sha256": "8a49a97365fbac977869be2bcbea667a3ecfd39674d7b869936674db9026e81a"
+    },
+    "sift_first150k.fbin": {
+      "bytes": 76800008,
+      "sha256": "6a5f4177c5036edb2afa347b4c4b0bdfec900d79f6b94ebe235a9d29a1ddc06c"
+    }
+  },
+  "exporter_sha256": "4bbc89c61a6fdd2eeaecf572c32f24418d24a686ff032199321f8019043c6826"
+}

@@ -1,0 +1,1466 @@
+{
+  "complete": true,
+  "scope": "Fixed contiguous batches of the 1024 actually executed query traces, in rid order. Global IDs decoded from raw records, namespace-preserving pages from trace. Geometry is arithmetic counts, not measured GPU throughput or actual in-flight reuse.",
+  "batches": {
+    "1": {
+      "groups": 1024,
+      "fields": {
+        "union_dense_work_multiplier": {
+          "mean": 1.0,
+          "p50": 1.0,
+          "p99": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "union_dense_useful_fraction": {
+          "mean": 1.0,
+          "p50": 1.0,
+          "p99": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "id_occurrence_reuse_fraction": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "page_occurrence_reuse_fraction": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "ids": {
+        "occurrences": {
+          "mean": 20000.0,
+          "p50": 20000.0,
+          "p99": 20000.0,
+          "min": 20000.0,
+          "max": 20000.0
+        },
+        "union": {
+          "mean": 20000.0,
+          "p50": 20000.0,
+          "p99": 20000.0,
+          "min": 20000.0,
+          "max": 20000.0
+        },
+        "duplicate_occurrences": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "duplicated_unique": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "all_queries_intersection": {
+          "mean": 20000.0,
+          "p50": 20000.0,
+          "p99": 20000.0,
+          "min": 20000.0,
+          "max": 20000.0
+        },
+        "pairwise_intersection_sum": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "max_query_multiplicity": {
+          "mean": 1.0,
+          "p50": 1.0,
+          "p99": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        }
+      },
+      "pages": {
+        "occurrences": {
+          "mean": 10306.3369140625,
+          "p50": 10246.0,
+          "p99": 16114.669999999998,
+          "min": 3586.0,
+          "max": 18299.0
+        },
+        "union": {
+          "mean": 10306.3369140625,
+          "p50": 10246.0,
+          "p99": 16114.669999999998,
+          "min": 3586.0,
+          "max": 18299.0
+        },
+        "duplicate_occurrences": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "duplicated_unique": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "all_queries_intersection": {
+          "mean": 10306.3369140625,
+          "p50": 10246.0,
+          "p99": 16114.669999999998,
+          "min": 3586.0,
+          "max": 18299.0
+        },
+        "pairwise_intersection_sum": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "max_query_multiplicity": {
+          "mean": 1.0,
+          "p50": 1.0,
+          "p99": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        }
+      },
+      "geometry": [
+        {
+          "tile_m": 16,
+          "tile_n": 16,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.0625,
+            "p50": 0.0625,
+            "p99": 0.0625,
+            "min": 0.0625,
+            "max": 0.0625
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.0625,
+            "p50": 0.0625,
+            "p99": 0.0625,
+            "min": 0.0625,
+            "max": 0.0625
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.0625
+        },
+        {
+          "tile_m": 16,
+          "tile_n": 32,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.0625,
+            "p50": 0.0625,
+            "p99": 0.0625,
+            "min": 0.0625,
+            "max": 0.0625
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.0625,
+            "p50": 0.0625,
+            "p99": 0.0625,
+            "min": 0.0625,
+            "max": 0.0625
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.0625
+        },
+        {
+          "tile_m": 16,
+          "tile_n": 64,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.06240015974440894,
+            "p50": 0.06240015974440895,
+            "p99": 0.06240015974440895,
+            "min": 0.06240015974440895,
+            "max": 0.06240015974440895
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.06240015974440894,
+            "p50": 0.06240015974440895,
+            "p99": 0.06240015974440895,
+            "min": 0.06240015974440895,
+            "max": 0.06240015974440895
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.06240015974440895
+        },
+        {
+          "tile_m": 16,
+          "tile_n": 128,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.062201433121019105,
+            "p50": 0.062201433121019105,
+            "p99": 0.062201433121019105,
+            "min": 0.062201433121019105,
+            "max": 0.062201433121019105
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.062201433121019105,
+            "p50": 0.062201433121019105,
+            "p99": 0.062201433121019105,
+            "min": 0.062201433121019105,
+            "max": 0.062201433121019105
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.062201433121019105
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 16,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.03125,
+            "p50": 0.03125,
+            "p99": 0.03125,
+            "min": 0.03125,
+            "max": 0.03125
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.03125,
+            "p50": 0.03125,
+            "p99": 0.03125,
+            "min": 0.03125,
+            "max": 0.03125
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.03125
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 32,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.03125,
+            "p50": 0.03125,
+            "p99": 0.03125,
+            "min": 0.03125,
+            "max": 0.03125
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.03125,
+            "p50": 0.03125,
+            "p99": 0.03125,
+            "min": 0.03125,
+            "max": 0.03125
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.03125
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 64,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.03120007987220447,
+            "p50": 0.031200079872204474,
+            "p99": 0.031200079872204474,
+            "min": 0.031200079872204474,
+            "max": 0.031200079872204474
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.03120007987220447,
+            "p50": 0.031200079872204474,
+            "p99": 0.031200079872204474,
+            "min": 0.031200079872204474,
+            "max": 0.031200079872204474
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.031200079872204474
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 128,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.031100716560509552,
+            "p50": 0.031100716560509552,
+            "p99": 0.031100716560509552,
+            "min": 0.031100716560509552,
+            "max": 0.031100716560509552
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.031100716560509552,
+            "p50": 0.031100716560509552,
+            "p99": 0.031100716560509552,
+            "min": 0.031100716560509552,
+            "max": 0.031100716560509552
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.031100716560509552
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 16,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.015625,
+            "p50": 0.015625,
+            "p99": 0.015625,
+            "min": 0.015625,
+            "max": 0.015625
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.015625,
+            "p50": 0.015625,
+            "p99": 0.015625,
+            "min": 0.015625,
+            "max": 0.015625
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015625
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 32,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.015625,
+            "p50": 0.015625,
+            "p99": 0.015625,
+            "min": 0.015625,
+            "max": 0.015625
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.015625,
+            "p50": 0.015625,
+            "p99": 0.015625,
+            "min": 0.015625,
+            "max": 0.015625
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015625
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 64,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.015600039936102235,
+            "p50": 0.015600039936102237,
+            "p99": 0.015600039936102237,
+            "min": 0.015600039936102237,
+            "max": 0.015600039936102237
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.015600039936102235,
+            "p50": 0.015600039936102237,
+            "p99": 0.015600039936102237,
+            "min": 0.015600039936102237,
+            "max": 0.015600039936102237
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015600039936102237
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 128,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.015550358280254776,
+            "p50": 0.015550358280254776,
+            "p99": 0.015550358280254776,
+            "min": 0.015550358280254776,
+            "max": 0.015550358280254776
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.015550358280254776,
+            "p50": 0.015550358280254776,
+            "p99": 0.015550358280254776,
+            "min": 0.015550358280254776,
+            "max": 0.015550358280254776
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015550358280254776
+        }
+      ]
+    },
+    "8": {
+      "groups": 128,
+      "fields": {
+        "union_dense_work_multiplier": {
+          "mean": 7.999262890624999,
+          "p50": 8.0,
+          "p99": 8.0,
+          "min": 7.9759,
+          "max": 8.0
+        },
+        "union_dense_useful_fraction": {
+          "mean": 0.125011535222172,
+          "p50": 0.125,
+          "p99": 0.1252471854680187,
+          "min": 0.125,
+          "max": 0.1253777003222207
+        },
+        "id_occurrence_reuse_fraction": {
+          "mean": 9.213867187499999e-05,
+          "p50": 0.0,
+          "p99": 0.0019735625000000014,
+          "min": 0.0,
+          "max": 0.0030125
+        },
+        "page_occurrence_reuse_fraction": {
+          "mean": 0.001447547112314606,
+          "p50": 0.0001482846057511607,
+          "p99": 0.013547953976272172,
+          "min": 0.0,
+          "max": 0.019218039108551976
+        }
+      },
+      "ids": {
+        "occurrences": {
+          "mean": 160000.0,
+          "p50": 160000.0,
+          "p99": 160000.0,
+          "min": 160000.0,
+          "max": 160000.0
+        },
+        "union": {
+          "mean": 159985.2578125,
+          "p50": 160000.0,
+          "p99": 160000.0,
+          "min": 159518.0,
+          "max": 160000.0
+        },
+        "duplicate_occurrences": {
+          "mean": 14.7421875,
+          "p50": 0.0,
+          "p99": 315.7700000000002,
+          "min": 0.0,
+          "max": 482.0
+        },
+        "duplicated_unique": {
+          "mean": 14.7421875,
+          "p50": 0.0,
+          "p99": 315.7700000000002,
+          "min": 0.0,
+          "max": 482.0
+        },
+        "all_queries_intersection": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "pairwise_intersection_sum": {
+          "mean": 14.7421875,
+          "p50": 0.0,
+          "p99": 315.7700000000002,
+          "min": 0.0,
+          "max": 482.0
+        },
+        "max_query_multiplicity": {
+          "mean": 1.3125,
+          "p50": 1.0,
+          "p99": 2.0,
+          "min": 1.0,
+          "max": 2.0
+        }
+      },
+      "pages": {
+        "occurrences": {
+          "mean": 82450.6953125,
+          "p50": 82166.0,
+          "p99": 98329.94,
+          "min": 68664.0,
+          "max": 99366.0
+        },
+        "union": {
+          "mean": 82327.8828125,
+          "p50": 81955.5,
+          "p99": 97779.31000000001,
+          "min": 68664.0,
+          "max": 99366.0
+        },
+        "duplicate_occurrences": {
+          "mean": 122.8125,
+          "p50": 11.5,
+          "p99": 1250.6400000000021,
+          "min": 0.0,
+          "max": 1829.0
+        },
+        "duplicated_unique": {
+          "mean": 122.8125,
+          "p50": 11.5,
+          "p99": 1250.6400000000021,
+          "min": 0.0,
+          "max": 1829.0
+        },
+        "all_queries_intersection": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "pairwise_intersection_sum": {
+          "mean": 122.8125,
+          "p50": 11.5,
+          "p99": 1250.6400000000021,
+          "min": 0.0,
+          "max": 1829.0
+        },
+        "max_query_multiplicity": {
+          "mean": 1.625,
+          "p50": 2.0,
+          "p99": 2.0,
+          "min": 1.0,
+          "max": 2.0
+        }
+      },
+      "geometry": [
+        {
+          "tile_m": 16,
+          "tile_n": 16,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.06250513546427303,
+            "p50": 0.0625,
+            "p99": 0.06262016921752951,
+            "min": 0.0625,
+            "max": 0.06268806419257773
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.4999949446828217,
+            "p50": 0.5,
+            "p99": 0.5,
+            "min": 0.49995621497197756,
+            "max": 0.5
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.0625
+        },
+        {
+          "tile_m": 16,
+          "tile_n": 32,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.06250459804682046,
+            "p50": 0.0625,
+            "p99": 0.06261847613496223,
+            "min": 0.0625,
+            "max": 0.06268806419257773
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.4999906469303458,
+            "p50": 0.5,
+            "p99": 0.5,
+            "min": 0.4999125,
+            "max": 0.5
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.0625
+        },
+        {
+          "tile_m": 16,
+          "tile_n": 64,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.06250391376697886,
+            "p50": 0.0625,
+            "p99": 0.06261847613496223,
+            "min": 0.0625,
+            "max": 0.06267549137585239
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.49998517633839135,
+            "p50": 0.5,
+            "p99": 0.5,
+            "min": 0.499840625,
+            "max": 0.5
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.06240015974440895
+        },
+        {
+          "tile_m": 16,
+          "tile_n": 128,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.06250313063602284,
+            "p50": 0.0625,
+            "p99": 0.06260016025641026,
+            "min": 0.0625,
+            "max": 0.06265036086607859
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.4999789208392694,
+            "p50": 0.5,
+            "p99": 0.5,
+            "min": 0.4996930132317562,
+            "max": 0.5
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.062201433121019105
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 16,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.03125256773213651,
+            "p50": 0.03125,
+            "p99": 0.031310084608764756,
+            "min": 0.03125,
+            "max": 0.03134403209628887
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.24999747234141084,
+            "p50": 0.25,
+            "p99": 0.25,
+            "min": 0.24997810748598878,
+            "max": 0.25
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.03125
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 32,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.03125229902341023,
+            "p50": 0.03125,
+            "p99": 0.031309238067481114,
+            "min": 0.03125,
+            "max": 0.03134403209628887
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.2499953234651729,
+            "p50": 0.25,
+            "p99": 0.25,
+            "min": 0.24995625,
+            "max": 0.25
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.03125
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 64,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.03125195688348943,
+            "p50": 0.03125,
+            "p99": 0.031309238067481114,
+            "min": 0.03125,
+            "max": 0.031337745687926195
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.24999258816919567,
+            "p50": 0.25,
+            "p99": 0.25,
+            "min": 0.2499203125,
+            "max": 0.25
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.031200079872204474
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 128,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.03125156531801142,
+            "p50": 0.03125,
+            "p99": 0.03130008012820513,
+            "min": 0.03125,
+            "max": 0.03132518043303929
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.2499894604196347,
+            "p50": 0.25,
+            "p99": 0.25,
+            "min": 0.2498465066158781,
+            "max": 0.25
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.031100716560509552
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 16,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.015626283866068257,
+            "p50": 0.015625,
+            "p99": 0.015655042304382378,
+            "min": 0.015625,
+            "max": 0.015672016048144433
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.12499873617070542,
+            "p50": 0.125,
+            "p99": 0.125,
+            "min": 0.12498905374299439,
+            "max": 0.125
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015625
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 32,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.015626149511705115,
+            "p50": 0.015625,
+            "p99": 0.015654619033740557,
+            "min": 0.015625,
+            "max": 0.015672016048144433
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.12499766173258645,
+            "p50": 0.125,
+            "p99": 0.125,
+            "min": 0.124978125,
+            "max": 0.125
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015625
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 64,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.015625978441744716,
+            "p50": 0.015625,
+            "p99": 0.015654619033740557,
+            "min": 0.015625,
+            "max": 0.015668872843963098
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.12499629408459784,
+            "p50": 0.125,
+            "p99": 0.125,
+            "min": 0.12496015625,
+            "max": 0.125
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015600039936102237
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 128,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.01562578265900571,
+            "p50": 0.015625,
+            "p99": 0.015650040064102564,
+            "min": 0.015625,
+            "max": 0.015662590216519647
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.12499473020981736,
+            "p50": 0.125,
+            "p99": 0.125,
+            "min": 0.12492325330793905,
+            "max": 0.125
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015550358280254776
+        }
+      ]
+    },
+    "32": {
+      "groups": 32,
+      "fields": {
+        "union_dense_work_multiplier": {
+          "mean": 31.97896875,
+          "p50": 31.99155,
+          "p99": 31.999669,
+          "min": 31.76255,
+          "max": 31.9997
+        },
+        "union_dense_useful_fraction": {
+          "mean": 0.03127061128753936,
+          "p50": 0.03125825414197081,
+          "p99": 0.031444886616648064,
+          "min": 0.031250292971496604,
+          "max": 0.03148361828631517
+        },
+        "id_occurrence_reuse_fraction": {
+          "mean": 0.0006572265625,
+          "p50": 0.0002640625,
+          "p99": 0.006194359375000005,
+          "min": 9.375e-06,
+          "max": 0.0074203125
+        },
+        "page_occurrence_reuse_fraction": {
+          "mean": 0.005552209624152107,
+          "p50": 0.005776408816011396,
+          "p99": 0.013316900988896012,
+          "min": 0.0011017976527484814,
+          "max": 0.014129104613526493
+        }
+      },
+      "ids": {
+        "occurrences": {
+          "mean": 640000.0,
+          "p50": 640000.0,
+          "p99": 640000.0,
+          "min": 640000.0,
+          "max": 640000.0
+        },
+        "union": {
+          "mean": 639579.375,
+          "p50": 639831.0,
+          "p99": 639993.38,
+          "min": 635251.0,
+          "max": 639994.0
+        },
+        "duplicate_occurrences": {
+          "mean": 420.625,
+          "p50": 169.0,
+          "p99": 3964.390000000003,
+          "min": 6.0,
+          "max": 4749.0
+        },
+        "duplicated_unique": {
+          "mean": 420.625,
+          "p50": 169.0,
+          "p99": 3964.390000000003,
+          "min": 6.0,
+          "max": 4749.0
+        },
+        "all_queries_intersection": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "pairwise_intersection_sum": {
+          "mean": 420.625,
+          "p50": 169.0,
+          "p99": 3964.390000000003,
+          "min": 6.0,
+          "max": 4749.0
+        },
+        "max_query_multiplicity": {
+          "mean": 2.0,
+          "p50": 2.0,
+          "p99": 2.0,
+          "min": 2.0,
+          "max": 2.0
+        }
+      },
+      "pages": {
+        "occurrences": {
+          "mean": 329802.78125,
+          "p50": 326552.5,
+          "p99": 361496.53,
+          "min": 307679.0,
+          "max": 364825.0
+        },
+        "union": {
+          "mean": 327973.125,
+          "p50": 324010.0,
+          "p99": 360781.19,
+          "min": 306901.0,
+          "max": 364114.0
+        },
+        "duplicate_occurrences": {
+          "mean": 1829.65625,
+          "p50": 1867.0,
+          "p99": 4230.420000000001,
+          "min": 339.0,
+          "max": 4422.0
+        },
+        "duplicated_unique": {
+          "mean": 1824.09375,
+          "p50": 1852.0,
+          "p99": 4230.420000000001,
+          "min": 339.0,
+          "max": 4422.0
+        },
+        "all_queries_intersection": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "pairwise_intersection_sum": {
+          "mean": 1835.21875,
+          "p50": 1882.0,
+          "p99": 4235.070000000001,
+          "min": 339.0,
+          "max": 4422.0
+        },
+        "max_query_multiplicity": {
+          "mean": 2.21875,
+          "p50": 2.0,
+          "p99": 3.0,
+          "min": 2.0,
+          "max": 3.0
+        }
+      },
+      "geometry": [
+        {
+          "tile_m": 16,
+          "tile_n": 16,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.03127026275276155,
+            "p50": 0.03125781447315931,
+            "p99": 0.031444289644932885,
+            "min": 0.03125,
+            "max": 0.03148297400765666
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9999888571448187,
+            "p50": 0.9999898403694576,
+            "p99": 1.0,
+            "min": 0.9999765607420557,
+            "max": 1.0
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.0625
+        },
+        {
+          "tile_m": 16,
+          "tile_n": 32,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.031269798600319296,
+            "p50": 0.031257032851931724,
+            "p99": 0.031444289644932885,
+            "min": 0.03125,
+            "max": 0.03148297400765666
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9999740091800238,
+            "p50": 0.9999710810823491,
+            "p99": 0.9999990308138662,
+            "min": 0.9999515600780039,
+            "max": 1.0
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.0625
+        },
+        {
+          "tile_m": 16,
+          "tile_n": 64,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.031269016655024406,
+            "p50": 0.03125625125025005,
+            "p99": 0.03144380193483959,
+            "min": 0.03125,
+            "max": 0.03148297400765666
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.999948999343551,
+            "p50": 0.9999515553113123,
+            "p99": 0.9999938590515302,
+            "min": 0.9999015625,
+            "max": 0.9999953120312031
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.06240015974440895
+        },
+        {
+          "tile_m": 16,
+          "tile_n": 128,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.031267452981643115,
+            "p50": 0.03125625125025005,
+            "p99": 0.03144380193483959,
+            "min": 0.03125,
+            "max": 0.03148297400765666
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9998989856736173,
+            "p50": 0.9998984375,
+            "p99": 0.99998965625,
+            "min": 0.9998045702421453,
+            "max": 0.999990625
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.062201433121019105
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 16,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.03127026275276155,
+            "p50": 0.03125781447315931,
+            "p99": 0.031444289644932885,
+            "min": 0.03125,
+            "max": 0.03148297400765666
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9999888571448187,
+            "p50": 0.9999898403694576,
+            "p99": 1.0,
+            "min": 0.9999765607420557,
+            "max": 1.0
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.03125
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 32,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.031269798600319296,
+            "p50": 0.031257032851931724,
+            "p99": 0.031444289644932885,
+            "min": 0.03125,
+            "max": 0.03148297400765666
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9999740091800238,
+            "p50": 0.9999710810823491,
+            "p99": 0.9999990308138662,
+            "min": 0.9999515600780039,
+            "max": 1.0
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.03125
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 64,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.031269016655024406,
+            "p50": 0.03125625125025005,
+            "p99": 0.03144380193483959,
+            "min": 0.03125,
+            "max": 0.03148297400765666
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.999948999343551,
+            "p50": 0.9999515553113123,
+            "p99": 0.9999938590515302,
+            "min": 0.9999015625,
+            "max": 0.9999953120312031
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.031200079872204474
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 128,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.031267452981643115,
+            "p50": 0.03125625125025005,
+            "p99": 0.03144380193483959,
+            "min": 0.03125,
+            "max": 0.03148297400765666
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9998989856736173,
+            "p50": 0.9998984375,
+            "p99": 0.99998965625,
+            "min": 0.9998045702421453,
+            "max": 0.999990625
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.031100716560509552
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 16,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.015635131376380774,
+            "p50": 0.015628907236579656,
+            "p99": 0.015722144822466443,
+            "min": 0.015625,
+            "max": 0.01574148700382833
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.49999442857240933,
+            "p50": 0.4999949201847288,
+            "p99": 0.5,
+            "min": 0.4999882803710278,
+            "max": 0.5
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015625
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 32,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.015634899300159648,
+            "p50": 0.015628516425965862,
+            "p99": 0.015722144822466443,
+            "min": 0.015625,
+            "max": 0.01574148700382833
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.4999870045900119,
+            "p50": 0.49998554054117456,
+            "p99": 0.4999995154069331,
+            "min": 0.49997578003900195,
+            "max": 0.5
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015625
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 64,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.015634508327512203,
+            "p50": 0.015628125625125024,
+            "p99": 0.015721900967419794,
+            "min": 0.015625,
+            "max": 0.01574148700382833
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.4999744996717755,
+            "p50": 0.49997577765565615,
+            "p99": 0.4999969295257651,
+            "min": 0.49995078125,
+            "max": 0.49999765601560153
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015600039936102237
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 128,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.015633726490821558,
+            "p50": 0.015628125625125024,
+            "p99": 0.015721900967419794,
+            "min": 0.015625,
+            "max": 0.01574148700382833
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.4999494928368087,
+            "p50": 0.49994921875,
+            "p99": 0.499994828125,
+            "min": 0.49990228512107265,
+            "max": 0.4999953125
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015550358280254776
+        }
+      ]
+    },
+    "128": {
+      "groups": 8,
+      "fields": {
+        "union_dense_work_multiplier": {
+          "mean": 127.7982875,
+          "p50": 127.8281,
+          "p99": 127.8944655,
+          "min": 127.52295,
+          "max": 127.89505
+        },
+        "union_dense_useful_fraction": {
+          "mean": 0.007824837045976824,
+          "p50": 0.00782300611542687,
+          "p99": 0.007840685173985186,
+          "min": 0.007818910896082373,
+          "max": 0.007841725744267992
+        },
+        "id_occurrence_reuse_fraction": {
+          "mean": 0.0015758789062500001,
+          "p50": 0.00134296875,
+          "p99": 0.003594499999999999,
+          "min": 0.000819921875,
+          "max": 0.003726953125
+        },
+        "page_occurrence_reuse_fraction": {
+          "mean": 0.022142576200888126,
+          "p50": 0.021346516371164668,
+          "p99": 0.03163322059049966,
+          "min": 0.01732906145904849,
+          "max": 0.03208828992494512
+        }
+      },
+      "ids": {
+        "occurrences": {
+          "mean": 2560000.0,
+          "p50": 2560000.0,
+          "p99": 2560000.0,
+          "min": 2560000.0,
+          "max": 2560000.0
+        },
+        "union": {
+          "mean": 2555965.75,
+          "p50": 2556562.0,
+          "p99": 2557889.31,
+          "min": 2550459.0,
+          "max": 2557901.0
+        },
+        "duplicate_occurrences": {
+          "mean": 4034.25,
+          "p50": 3438.0,
+          "p99": 9201.919999999998,
+          "min": 2099.0,
+          "max": 9541.0
+        },
+        "duplicated_unique": {
+          "mean": 4032.5,
+          "p50": 3434.0,
+          "p99": 9200.849999999999,
+          "min": 2098.0,
+          "max": 9540.0
+        },
+        "all_queries_intersection": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "pairwise_intersection_sum": {
+          "mean": 4036.0,
+          "p50": 3442.0,
+          "p99": 9202.989999999998,
+          "min": 2100.0,
+          "max": 9542.0
+        },
+        "max_query_multiplicity": {
+          "mean": 2.875,
+          "p50": 3.0,
+          "p99": 3.0,
+          "min": 2.0,
+          "max": 3.0
+        }
+      },
+      "pages": {
+        "occurrences": {
+          "mean": 1319211.125,
+          "p50": 1316908.0,
+          "p99": 1374092.61,
+          "min": 1243681.0,
+          "max": 1374105.0
+        },
+        "union": {
+          "mean": 1289923.5,
+          "p50": 1290535.0,
+          "p99": 1343183.71,
+          "min": 1217281.0,
+          "max": 1344188.0
+        },
+        "duplicate_occurrences": {
+          "mean": 29287.625,
+          "p50": 27770.0,
+          "p99": 43323.439999999995,
+          "min": 22395.0,
+          "max": 44087.0
+        },
+        "duplicated_unique": {
+          "mean": 28825.375,
+          "p50": 27492.5,
+          "p99": 42096.719999999994,
+          "min": 22155.0,
+          "max": 42811.0
+        },
+        "all_queries_intersection": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "pairwise_intersection_sum": {
+          "mean": 29756.0,
+          "p50": 28060.5,
+          "p99": 44588.5,
+          "min": 22635.0,
+          "max": 45404.0
+        },
+        "max_query_multiplicity": {
+          "mean": 3.375,
+          "p50": 3.0,
+          "p99": 4.0,
+          "min": 3.0,
+          "max": 4.0
+        }
+      },
+      "geometry": [
+        {
+          "tile_m": 16,
+          "tile_n": 16,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.00782481179442636,
+            "p50": 0.007822987757297721,
+            "p99": 0.007840668947293992,
+            "min": 0.007818901725787988,
+            "max": 0.007841710371132469
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9999967725834357,
+            "p50": 0.9999964789500846,
+            "p99": 0.9999988271143837,
+            "min": 0.9999945256387798,
+            "max": 0.9999988271647411
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.0625
+        },
+        {
+          "tile_m": 16,
+          "tile_n": 32,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.007824781196528456,
+            "p50": 0.007822963273352888,
+            "p99": 0.00784066551679394,
+            "min": 0.007818852817914555,
+            "max": 0.007841710371132469
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9999928612205322,
+            "p50": 0.9999925698117793,
+            "p99": 0.9999979304005865,
+            "min": 0.999988653578896,
+            "max": 0.9999980395724072
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.0625
+        },
+        {
+          "tile_m": 16,
+          "tile_n": 64,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.007824756723448512,
+            "p50": 0.007822963273352888,
+            "p99": 0.00784066551679394,
+            "min": 0.007818755004003202,
+            "max": 0.007841710371132469
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9999897324948976,
+            "p50": 0.9999913920269424,
+            "p99": 0.9999979304005865,
+            "min": 0.9999761336889023,
+            "max": 0.9999980395724072
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.06240015974440895
+        },
+        {
+          "tile_m": 16,
+          "tile_n": 128,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.007824634221306316,
+            "p50": 0.007822865340638346,
+            "p99": 0.00784046879836883,
+            "min": 0.007818755004003202,
+            "max": 0.007841513600321188
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.999974080195497,
+            "p50": 0.9999712237644148,
+            "p99": 0.9999953307289527,
+            "min": 0.9999648138417655,
+            "max": 0.9999964799749688
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.062201433121019105
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 16,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.00782481179442636,
+            "p50": 0.007822987757297721,
+            "p99": 0.007840668947293992,
+            "min": 0.007818901725787988,
+            "max": 0.007841710371132469
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9999967725834357,
+            "p50": 0.9999964789500846,
+            "p99": 0.9999988271143837,
+            "min": 0.9999945256387798,
+            "max": 0.9999988271647411
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.03125
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 32,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.007824781196528456,
+            "p50": 0.007822963273352888,
+            "p99": 0.00784066551679394,
+            "min": 0.007818852817914555,
+            "max": 0.007841710371132469
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9999928612205322,
+            "p50": 0.9999925698117793,
+            "p99": 0.9999979304005865,
+            "min": 0.999988653578896,
+            "max": 0.9999980395724072
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.03125
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 64,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.007824756723448512,
+            "p50": 0.007822963273352888,
+            "p99": 0.00784066551679394,
+            "min": 0.007818755004003202,
+            "max": 0.007841710371132469
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9999897324948976,
+            "p50": 0.9999913920269424,
+            "p99": 0.9999979304005865,
+            "min": 0.9999761336889023,
+            "max": 0.9999980395724072
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.031200079872204474
+        },
+        {
+          "tile_m": 32,
+          "tile_n": 128,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.007824634221306316,
+            "p50": 0.007822865340638346,
+            "p99": 0.00784046879836883,
+            "min": 0.007818755004003202,
+            "max": 0.007841513600321188
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.999974080195497,
+            "p50": 0.9999712237644148,
+            "p99": 0.9999953307289527,
+            "min": 0.9999648138417655,
+            "max": 0.9999964799749688
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.031100716560509552
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 16,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.00782481179442636,
+            "p50": 0.007822987757297721,
+            "p99": 0.007840668947293992,
+            "min": 0.007818901725787988,
+            "max": 0.007841710371132469
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9999967725834357,
+            "p50": 0.9999964789500846,
+            "p99": 0.9999988271143837,
+            "min": 0.9999945256387798,
+            "max": 0.9999988271647411
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015625
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 32,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.007824781196528456,
+            "p50": 0.007822963273352888,
+            "p99": 0.00784066551679394,
+            "min": 0.007818852817914555,
+            "max": 0.007841710371132469
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9999928612205322,
+            "p50": 0.9999925698117793,
+            "p99": 0.9999979304005865,
+            "min": 0.999988653578896,
+            "max": 0.9999980395724072
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015625
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 64,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.007824756723448512,
+            "p50": 0.007822963273352888,
+            "p99": 0.00784066551679394,
+            "min": 0.007818755004003202,
+            "max": 0.007841710371132469
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.9999897324948976,
+            "p50": 0.9999913920269424,
+            "p99": 0.9999979304005865,
+            "min": 0.9999761336889023,
+            "max": 0.9999980395724072
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015600039936102237
+        },
+        {
+          "tile_m": 64,
+          "tile_n": 128,
+          "union_gemm_useful_pair_efficiency": {
+            "mean": 0.007824634221306316,
+            "p50": 0.007822865340638346,
+            "p99": 0.00784046879836883,
+            "min": 0.007818755004003202,
+            "max": 0.007841513600321188
+          },
+          "union_gemm_padding_efficiency": {
+            "mean": 0.999974080195497,
+            "p50": 0.9999712237644148,
+            "p99": 0.9999953307289527,
+            "min": 0.9999648138417655,
+            "max": 0.9999964799749688
+          },
+          "per_query_gemm_useful_pair_efficiency": 0.015550358280254776
+        }
+      ]
+    }
+  }
+}

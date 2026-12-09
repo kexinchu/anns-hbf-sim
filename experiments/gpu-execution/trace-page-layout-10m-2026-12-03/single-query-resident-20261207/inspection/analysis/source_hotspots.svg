@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="680" viewBox="0 0 1080 680"><rect width="1080" height="680" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#172337} .small{font-size:13px}</style>
+<text x="30" y="32" font-size="21">B / query 0: source samples and separate device timing</text>
+<text x="30" y="58" class="small">Offline redraw of existing artifacts. Warp samples are NOT wall-time percentages.</text>
+<text x="30" y="110" font-size="14">Page copy: line 67</text>
+<rect x="325" y="98" width="476.4239761493802" height="17" fill="#2878b5"/>
+<text x="811.4239761493802" y="111" class="small">12,145 (31.76%)</text>
+<rect x="325" y="120" width="450.9951091956806" height="17" fill="#e87c24"/>
+<text x="785.9951091956806" y="133" class="small">12,418 (30.07%)</text>
+<text x="30" y="170" font-size="14">Worker epoch barrier: line 60</text>
+<rect x="325" y="158" width="407.81421622469793" height="17" fill="#2878b5"/>
+<text x="742.8142162246979" y="171" class="small">10,396 (27.19%)</text>
+<rect x="325" y="180" width="383.15335819088665" height="17" fill="#e87c24"/>
+<text x="718.1533581908866" y="193" class="small">10,550 (25.54%)</text>
+<text x="30" y="230" font-size="14">Controller wait barrier: line 42</text>
+<rect x="325" y="218" width="117.0171034049898" height="17" fill="#2878b5"/>
+<text x="452.0171034049898" y="231" class="small">2,983 (7.80%)</text>
+<rect x="325" y="240" width="119.9941891433829" height="17" fill="#e87c24"/>
+<text x="454.99418914338287" y="253" class="small">3,304 (8.00%)</text>
+<text x="30" y="290" font-size="14">FP32 to FP16: line 70</text>
+<rect x="325" y="278" width="91.04817197552174" height="17" fill="#2878b5"/>
+<text x="426.04817197552177" y="291" class="small">2,321 (6.07%)</text>
+<rect x="325" y="300" width="83.49474601714203" height="17" fill="#e87c24"/>
+<text x="418.494746017142" y="313" class="small">2,299 (5.57%)</text>
+<text x="30" y="350" font-size="14">Tensor matrix packing: line 76</text>
+<rect x="325" y="338" width="0.0" height="17" fill="#2878b5"/>
+<text x="335.0" y="351" class="small">0 (0.00%)</text>
+<rect x="325" y="360" width="108.44511161687086" height="17" fill="#e87c24"/>
+<text x="443.44511161687086" y="373" class="small">2,986 (7.23%)</text>
+<text x="30" y="410" font-size="14">SIMT scoring: line 82</text>
+<rect x="325" y="398" width="59.54809351953555" height="17" fill="#2878b5"/>
+<text x="394.54809351953554" y="411" class="small">1,518 (3.97%)</text>
+<rect x="325" y="420" width="0.1815892692847804" height="17" fill="#e87c24"/>
+<text x="335.18158926928476" y="433" class="small">5 (0.01%)</text>
+<text x="30" y="480" font-size="17">Separate instrumented correctness pass: sequential controller windows (us)</text>
+<text x="30" y="526" font-size="14">SIMT</text>
+<rect x="150" y="505" width="31.77472" height="32" fill="#93c5fd"/>
+<rect x="181.77472" y="505" width="504.53504" height="32" fill="#2878b5"/>
+<rect x="686.30976" y="505" width="127.39583999999999" height="32" fill="#e87c24"/>
+<text x="150" y="552" class="small">gather 109.6 / workers 1739.8 / merge 439.3; total 2424.8</text>
+<text x="30" y="581" font-size="14">TENSOR</text>
+<rect x="150" y="560" width="30.883839999999996" height="32" fill="#93c5fd"/>
+<rect x="180.88384" y="560" width="552.64256" height="32" fill="#2878b5"/>
+<rect x="733.5264" y="560" width="127.09888" height="32" fill="#e87c24"/>
+<text x="150" y="607" class="small">gather 106.5 / workers 1905.7 / merge 438.3; total 2588.7</text>
+<text x="30" y="652" class="small">Top: blue SIMT, orange Tensor. Bottom: worker window includes reads, conversion, scoring and waits; residual omitted.</text>
+</svg>

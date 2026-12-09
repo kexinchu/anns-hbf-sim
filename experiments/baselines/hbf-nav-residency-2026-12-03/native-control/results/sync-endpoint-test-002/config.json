@@ -1,0 +1,35 @@
+{
+  "identity": {
+    "source_sha256": "85d70bec22cd9f7d3d84cbcc0d539a86f11878987d640a2998402f23e30cb292",
+    "index_bytes": 3885936960,
+    "index_mtime_ns": 1796331291828959433
+  },
+  "phase": "test",
+  "prefault": {
+    "seconds": 1.283688218332827,
+    "checksum": 7346.09042596817,
+    "major_faults": 0,
+    "minor_faults": 312786
+  },
+  "batch": 128,
+  "search_k": 1024,
+  "refine_R": 512,
+  "pinned_bytes": 134752256,
+  "ready_memory": {
+    "rmm_current": 4020676608,
+    "rmm_peak": 4031687168,
+    "sampled_physical_algorithm_peak": 4062183424,
+    "context": 385679360,
+    "cap": 4294967296
+  },
+  "scope": "Actual host-RAM/PCIe endpoint; no HBF latency measurement",
+  "limitations": [
+    "Search timing is CPU dispatch through resource.sync, not GPU event time",
+    "Bidirectional synchronization adds overhead; safe baseline, not overlap-optimal",
+    "No raw-vector GPU cache",
+    "No page coalescing; duplicate candidate vectors transferred",
+    "GPU exact top-k uses CuPy argsort; not claimed globally strongest",
+    "RMM allocator peak is hard-capped; physical usage is sampled, so non-RMM transient peaks are not exhaustively tracked"
+  ],
+  "calibration_semantics": "search1024 -> sort approximate distance and ID -> prefix512 -> exact FP32 L2 -> top10"
+}

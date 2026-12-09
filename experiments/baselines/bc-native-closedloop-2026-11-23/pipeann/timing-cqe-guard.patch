@@ -1,0 +1,68 @@
+--- /home/kec23008/bc-native-closedloop-20261123/pipeann/timing/src/utils/linux_aligned_file_reader.cpp	2026-11-23 13:21:51.798576089 -0500
++++ /home/kec23008/bc-native-closedloop-20261123/pipeann/timing-cqe-guard/src/utils/linux_aligned_file_reader.cpp	2026-11-23 14:04:14.114507003 -0500
+@@ -554,13 +554,22 @@
+ #define MAX_EVENTS 256
+ 
+ namespace {
+-  constexpr uint64_t kNoUserData = 0;
++  // Every search read completion must match the exact submitted request.
++  // user_data associates blocking CQEs with requests independent of completion order.
++  inline void bc_require_full_completion(const IORequest *req, int result) {
++    if (unlikely(req == nullptr || result < 0 || static_cast<uint64_t>(result) != req->len)) {
++      LOG(ERROR) << "BC_CQE_LENGTH_FAILURE result=" << result
++                 << " expected=" << (req ? req->len : 0)
++                 << " offset=" << (req ? req->offset : 0);
++      crash();
++    }
++  }
+   void execute_io(void *context, int fd, std::vector<IORequest> &reqs, uint64_t n_retries = 0, bool write = false) {
+     io_uring *ring = (io_uring *) context;
+     while (true) {
+       for (uint64_t j = 0; j < reqs.size(); j++) {
+         auto sqe = io_uring_get_sqe(ring);
+-        sqe->user_data = kNoUserData;
++        sqe->user_data = reinterpret_cast<uint64_t>(&reqs[j]);
+         if (write) {
+           io_uring_prep_write(sqe, fd, reqs[j].buf, reqs[j].len, reqs[j].offset);
+         } else {
+@@ -577,12 +586,11 @@
+           ret = io_uring_wait_cqe(ring, &cqe);
+         } while (ret == -EINTR);
+ 
+-        if (ret < 0 || cqe->res < 0) {
+-          fail = true;
+-          LOG(ERROR) << "Failed " << strerror(-ret) << " " << ring << " " << j << " " << reqs[j].buf << " "
+-                     << reqs[j].len << " " << reqs[j].offset;
+-          break;  // CQE broken.
++        if (unlikely(ret < 0 || cqe == nullptr)) {
++          LOG(ERROR) << "BC_CQE_WAIT_FAILURE ret=" << ret;
++          crash();
+         }
++        bc_require_full_completion(reinterpret_cast<IORequest *>(cqe->user_data), cqe->res);
+         io_uring_cqe_seen(ring, cqe);
+       }
+       if (!fail) {  // repeat until no fails.
+@@ -755,10 +763,8 @@
+     return 0;  // not finished yet.
+   }
+   for (int i = 0; i < ret; i++) {
+-    if (cqes[i]->res < 0) {
+-      LOG(ERROR) << "Failed " << strerror(-cqes[i]->res);
+-    }
+     IORequest *req = (IORequest *) cqes[i]->user_data;
++    bc_require_full_completion(req, cqes[i]->res);
+     if (req != nullptr) {
+       req->finished = true;
+     }
+@@ -775,10 +781,8 @@
+     return;
+   }
+   for (int i = 0; i < ret; i++) {
+-    if (cqes[i]->res < 0) {
+-      LOG(ERROR) << "Failed " << strerror(-cqes[i]->res);
+-    }
+     IORequest *req = (IORequest *) cqes[i]->user_data;
++    bc_require_full_completion(req, cqes[i]->res);
+     if (req != nullptr) {
+       req->finished = true;
+       for (uint64_t i = 0; i < req->len / SECTOR_LEN; i++) {
