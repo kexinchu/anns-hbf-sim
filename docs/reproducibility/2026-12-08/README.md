@@ -82,3 +82,8 @@ After all 113 fresh-build CTests passed, 6,127 old source duplicates were remove
 ## 同级目录收尾
 
 随后完成 [63 个同级 HBF/ANNS 目录的清理](SIBLING_CLEANUP.md)：另去重 8,103 份归档副本，10,054 份其余文件及 29 个链接保留到本地待审区。当前同级只保留 anns-hbf-sim；没有删除独有普通文件。
+
+
+## 待审区复核完成
+
+以上为前一阶段历史记录。随后对待审区完成实际重建和逐文件清理：删除 7,361 个可重建/重复条目（2,793,690,361 逻辑字节），保留正式证据和构建记录，仅剩 149 个未解决条目。[处理结果与验证范围](residual-review/README.md)，[逐文件缺口](residual-review/UNRESOLVED.md)。
