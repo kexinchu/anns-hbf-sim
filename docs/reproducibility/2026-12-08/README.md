@@ -87,3 +87,8 @@ After all 113 fresh-build CTests passed, 6,127 old source duplicates were remove
 ## 待审区复核完成
 
 以上为前一阶段历史记录。随后对待审区完成实际重建和逐文件清理：删除 7,361 个可重建/重复条目（2,793,690,361 逻辑字节），保留正式证据和构建记录，仅剩 149 个未解决条目。[处理结果与验证范围](residual-review/README.md)，[逐文件缺口](residual-review/UNRESOLVED.md)。
+
+
+## 保留证据的远程恢复
+
+上一轮保留的原始证据、构建记录和验证日志现已打包至 GitHub Release；下载脚本逐文件校验并重建历史链接。[恢复方法与第二轮残留复核](residual-release/README.md)。
