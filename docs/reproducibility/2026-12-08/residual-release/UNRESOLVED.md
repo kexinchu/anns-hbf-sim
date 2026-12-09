@@ -1,5 +1,7 @@
 # 最新未解决条目（第二轮复核后）
 
+> 最新状态：用户要求清理本地残留后，以下 114 个工件的本地副本已删除，待审目录已移除。原始字节仍保存在已验证的 GitHub Release；“来源未解决”指历史源码依据未核实，不再表示本地保留。见 [清理结果](local-residual-removal.json) 和 [逐文件日志](local-residual-removal.jsonl)。
+
 共 114 个普通文件，48,325,263 逻辑字节。均已备份到 Release，仍在本地待审区；以下路径相对于 `artifacts/sibling-residuals-20261208/`。
 
 | 路径 | 原因与已核实信息 |

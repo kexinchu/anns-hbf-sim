@@ -94,3 +94,5 @@ After all 113 fresh-build CTests passed, 6,127 old source duplicates were remove
 上一轮保留的原始证据、构建记录和验证日志现已打包至 GitHub Release；下载脚本逐文件校验并重建历史链接。[恢复方法与第二轮残留复核](residual-release/README.md)。
 
 全新 GitHub clone 与 Release 下载恢复已经通过：2,743 文件、29 链接，11/11 完整性测试；后续清理 6 份缓存和 29 个待审链接，当前仍保留 114 个来源未闭合条目。[独立验证结果](residual-release/fresh-clone-result.json)，[当前逐文件缺口](residual-release/UNRESOLVED.md)。
+
+最终本地清理：按用户要求删除剩余 114 个 Release 已备份且逐文件哈希一致的本地副本（48,325,263 逻辑字节），并移除待审目录。历史来源缺口仍保留记录；原始文件可通过 Release 下载脚本恢复。[清理记录](residual-release/local-residual-removal.json)。

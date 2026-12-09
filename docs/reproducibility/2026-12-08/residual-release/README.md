@@ -1,5 +1,7 @@
 # 原始证据 Release 恢复与第二轮残留复核
 
+> 最新状态：用户要求清理本地残留后，以下 114 个工件的本地副本已删除，待审目录已移除。原始字节仍保存在已验证的 GitHub Release；“来源未解决”指历史源码依据未核实，不再表示本地保留。见 [清理结果](local-residual-removal.json) 和 [逐文件日志](local-residual-removal.jsonl)。
+
 本包覆盖上一轮待审区审查保留的全部 1,619 份实验证据、954 份构建记录，以及验证日志、29 个历史链接的实际目标和仍未解决的历史工件。它不是整个 `artifacts/research/` 的全量备份；其他已发布的冻结实验输入继续使用原下载脚本和清单。
 
 Release: https://github.com/kexinchu/anns-hbf-sim/releases/tag/repro-inputs-20261208
