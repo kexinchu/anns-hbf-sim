@@ -18,6 +18,10 @@ Local-only archives and binaries remain under `artifacts/research/`, and origina
 
 No replacement random dataset, rebuilt-but-different graph, fabricated zero-cost model, or current library was substituted to make a historical result pass. Further full-search recovery requires recovering these exact inputs, or explicitly defining a new experiment with new input identities.
 
-## Remote recovery attempt
+## Remote recovery update
 
-A read-only BatchMode SSH probe to the historical `cloudsys02` alias failed before connection: `Could not resolve hostname cloudsys02`. Therefore this audit cannot determine whether the listed remote graph/query/library files still exist. This is a local host-resolution/access gap, not evidence that the remote files were deleted. No remote files or GPU jobs were modified.
+After the initial short-name resolution failure, the user supplied the fully qualified host. SSH succeeded using existing authentication; no password was placed in files, commands or Git.
+
+The previously missing 10176-row query file, 2.56 GB frozen graph, order/inverse, blockgraph queries/GT, all five named layout train/split/layout files, and both historical libraries were found. Graph, query and library hashes match their old records. Ten query/layout input files and a 1,272-member licensed source/runtime snapshot were recovered, plus the graph in two 1.28 GB parts. The supported native_mips16 index, four PQ/BF16 input files, and the historical hash-matching gpu.cu were recovered in the same follow-up. See [remote-input recovery](REMOTE_RECOVERY.md) for actual download verification and precise remaining boundaries. The older rows above describe the initial clone gaps; they are not claims that these recovered files remain absent.
+
+The 20 GB vector backing also exists remotely. Its first 8 GB matches the historical 10M prefix SHA256. The official URL honors byte-range requests; a portable fetcher specifies bytes 8 through 8000000007 and verifies the whole prefix hash. This machine does not have enough free disk to retain and rerun that prefix, so no full local 10M/GPU reproduction is claimed.

@@ -2,6 +2,8 @@
 
 The starting point is merged GitHub main `e4da21dd22586028f4db8c204f2da564f5492e53`, cloned over HTTPS into a new directory. No original workspace data, vendor directories or build products were linked into it. EventLab and HBXim were fetched again by `bootstrap.py` at their pinned commits. Validation platform: macOS arm64, CMake-discovered Python 3.14.2 + NumPy 2.4.4 for CTest; explicit Python 3.13.12 + NumPy 2.4.3 for replay/layout; CMake 4.5.1, Apple C++ compiler. The Python environment/tool installation is reused; all project dependencies and binaries are newly fetched/built.
 
+[Remote recovery update](REMOTE_RECOVERY.md): the user supplied the reachable host after the first audit. Frozen graph/query/layout inputs, hash-matched runtime libraries and the original gpu.cu have now been recovered; full GPU/search execution remains a separate gate.
+
 ## What can be reproduced
 
 | Scope | Fresh clone status | Remaining requirement |
@@ -12,8 +14,8 @@ The starting point is merged GitHub main `e4da21dd22586028f4db8c204f2da564f5492e
 | Archived code/report integrity | 8,909/8,909 Git candidates verified | This is identity checking, not a rerun of historical experiments |
 | Addressed live-v1 ANNS trace replay | Input closure restored in this change; see validation.json for executed result | Download the 4 MB release bundle below; 320 query traces, frozen models and reference records |
 | Historical prefetch B1/B8 causal audit | 158-member input closure restored; see prefetch-validation.json for executed result | Download the second release bundle; this audits saved runs, not new GPU searches |
-| Full 10M layout/GT/training studies | Not directly reproducible | Frozen graph, vector prefix, query splits, train paths and layout state; original absolute paths need explicit mapping |
-| A6000 B1/B8 prefetch/full search and top8 studies | Not directly reproducible | Frozen CUDA/environment and EventLab/HBXim library source closure, base vectors/graph/order/GT and query inputs; some traces only exist in local archives or unverified remote tmpfs |
+| Full 10M layout/GT/training studies | Named frozen input files recovered; full study not rerun | Official 8 GB vector-prefix retrieval, path mapping and sufficient disk/compute; input identities and shapes checked |
+| A6000 B1/B8 prefetch/full search and top8 studies | Graph/query/layout and historical library identities recovered; no full GPU rerun | CUDA/Faiss environment and historical rebuild acceptance, base-prefix retrieval and explicit path mapping; some additional traces still local-only |
 | GPU execution, cache and large-scale baselines | Not directly reproducible | Dataset/index/model-specific dependencies and GPU environment; see linked workstream dependency files |
 | Physical HBF/HBM timing | Not accepted | Software correctness and CPU replay do not supply physical calibration |
 
