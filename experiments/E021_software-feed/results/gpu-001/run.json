@@ -1,0 +1,88 @@
+{
+  "run_id": "gpu-001",
+  "experiment_id": "E021",
+  "status": "completed",
+  "created_at": "2026-12-16T22:26:04.337693+00:00",
+  "started_at": "2026-12-16T22:26:06.255177+00:00",
+  "finished_at": "2026-12-16T22:26:19.175443+00:00",
+  "command": "bash experiments/E021_software-feed/code/reserve.sh gpu-001 gpu",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E021_software-feed/configs/grid.json": "2ae6c8ac37aa12c84cf0e16098933515b8efad238dafa4dfd79eef4239b9b0e4",
+      "experiments/E017_accelerator-scaling/configs/model.json": "f26512bdb108faf9cb72158b1737f32b163520be2b18c442e98a20b13e17111f",
+      "experiments/E016_batch-flow/configs/grid.json": "6bd28d6bb4cea8bcd51ba0fff306917e74be913d6b5c40229ea3f27567054e8c",
+      "experiments/E021_software-feed/code/run.py": "6ea6aeeff31575e349e7a334f12766a50f22c0bef568ebab1326350c2228e39a",
+      "experiments/E021_software-feed/code/reserve.sh": "ff2e5939854bf8ada9af8922fbe1a271039efc44f3c8414111be13ff54d2de06",
+      "experiments/E021_software-feed/code/test_service.py": "df7953108000938155e41f3083bef8e71759527600bce8c3ec582daf4456114f",
+      "experiments/E021_software-feed/code/front.cu": "abc16e69896d60f761c8d9d2de183627d3c155034f8f0cd79d65a2489a82767c",
+      "experiments/E021_software-feed/code/service.cpp": "915c2f6a22d35f9f0ccaa450d273faa4b62a6e6c7273bd410a5196a81652c110",
+      "experiments/E021_software-feed/code/gpu.py": "3461d06ce4bc3a3459db65493aa514cc11c64511b4a8b9c5eee36bc619fa5b29",
+      "experiments/E008_gpu-single-copy/code/layout.cu": "84d6e3bb06d9433056807283fb67121e2d37d513a01be84f88f0416b4322aeb3",
+      "experiments/E011_gpu-delivery/code/transport.cu": "80eccec955f865d8b820b671591c5617d3b4d1deb1042e99949a826c5c098a80",
+      "experiments/E013_selective-return/code/select.cu": "e770af4694633cc93e55c4937dee2b664db11b1aedc0ed940f8aa0e520faf172",
+      "experiments/E016_batch-flow/code/bench.py": "35721ee323d93c090350bd2b20267e4c4b4d3a8d5428638cd697d93dd26c5434",
+      "experiments/E016_batch-flow/code/append.cu": "a2e212371ae4c1a9e3ba76cd9073dc6e8cbefeec4970e4ec3439350d3ad8f4df",
+      "experiments/E017_accelerator-scaling/code/calibrate.py": "a9f7fc403869573c4bce8045db9d3ee2f565db385a9398f9229604a2b9049791",
+      "experiments/E018_streaming-slots/code/cost.py": "5ef5ddbb854bf04b2982674104e76e9ee986941d766446e1d4410e1ae0862ae9",
+      "experiments/E020_return-path/code/variable.hpp": "b71f25ea73c6cd361dba1150479213a5051829920008b288ae0c63cea0c82100",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.py": "6b421b70e214f486520252a1382bc94d4d60bc52ce13c7b1e78147854cb67b51",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.cu": "b3322e7d86556e54ec32edd57db98ee2d2c06e5af99727a89110cf6c61d3fcc7",
+      "experiments/laion-ivf-rabitq/tier-frontier/graph30/env.sh": "6a55ed9e5114737b5f362efc449c5f311b50217a8aaaad7de4547e249c9085fe"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "lock": "build/laion-ivf/scale/data/30m.gpu.lock",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "gpu_start": "name, driver_version, memory.total [MiB], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 8188 MiB, 7807 MiB, 2370 MHz, 8001 MHz, 40, 13 %",
+    "gpu_processes": "pid, used_gpu_memory [MiB]",
+    "fixture": [
+      "build/tier30/spann/posting.f16.img",
+      85067132928,
+      1797388633533957892
+    ],
+    "gpu_end": "name, driver_version, memory.total [MiB], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 8188 MiB, 7807 MiB, 2550 MHz, 8001 MHz, 43, 0 %"
+  },
+  "dataset": {
+    "name": "E016 LAION 30M SPANN p35 1024 paired queries",
+    "sha256": {
+      "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json": "71e5a5c50d003f1a8c113201d78d0a6086b31ec2e0fe3bfd8f343b3ec0331a79",
+      "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz": "01a3eff420bd07d66c9aa8937647d6444a4a6470af1412cde3851b5770fda56d",
+      "experiments/E016_batch-flow/results/gpu-001/raw/pages.i32": "f0c77b1ec726b829e29b4079a59e6537eaf60103c5e09bfd9f6997d67bcf1200",
+      "experiments/E017_accelerator-scaling/results/ticks-001/raw/projections.npz": "3a320f88b808e83be475b26189e03cb084c112f62347a26ff7bbb986480242f4",
+      "experiments/E018_streaming-slots/results/sim-001/raw/pieces.npz": "b9f29852d16d53e68aa04bd29b99e696659ee135e30d7b948b5101cd9eacaa83",
+      "experiments/E018_streaming-slots/results/gpu-001/raw/answers.npz": "ec9b27b239b9f76eedfcfce3b483228971cb044f7bacdd9778286b86bfbd2cdb",
+      "experiments/E019_continuous-feed/results/refs-001/run.json": "49304bd301e6c8186036c2a8f18639bc56467016f1c109a88ce75169a6f0580a",
+      "experiments/E020_return-path/results/owners-001/run.json": "3feb6ab5c1146276f322de620a509d573692b2b5e28b55ab8cc83799dcb68f1c",
+      "experiments/E020_return-path/results/owners-001/raw/summary.json": "f3054a8bda35d4bc6ffc87db81f6f0a4d7fcb8d68d0327958a7a03a8fabee889",
+      "experiments/E020_return-path/results/primary-001/raw/grid.csv": "599c0021cd79bd6f9d2ecd8a1d7e08534d50bff7febe279ea33520df46eb2223",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/tier30/spann/index/SPTAGHeadVectors.bin": "0e2ee7abc759a203d7170c6b28a06de372380cd3c01ca90852e1023f39c47b28",
+      "build/tier30/spann/index/HeadIndex/graph.bin": "a21b617a62c4d001e7ccd472ef65beacd8c44b9c40002a878139c4205d058145",
+      "build/tier30/spann/index/HeadIndex/tree.bin": "2ad91384433e730990b05525c0a164368e6a3c9513e9cf966864d8d52c1ad6e3",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f",
+      "build/laion-ivf/graph-v1/query.npy": "cdaa0e094121c3c296dcabcba6d99dfb381649a1590486ccc060fa805ba91dce"
+    }
+  },
+  "config_paths": [
+    "experiments/E021_software-feed/configs/grid.json",
+    "experiments/E017_accelerator-scaling/configs/model.json"
+  ],
+  "raw_paths": [
+    "experiments/E021_software-feed/results/gpu-001/raw/checks.npz",
+    "experiments/E021_software-feed/results/gpu-001/raw/stdout.log",
+    "experiments/E021_software-feed/results/gpu-001/raw/timing.csv"
+  ],
+  "notes": "Existing E016/17/18/19/20 immutable input archives. Conditional H200+HBF. Child command /home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E021_software-feed/code/gpu.py experiments/E021_software-feed/results/gpu-001/raw",
+  "raw_sha256": {
+    "experiments/E021_software-feed/results/gpu-001/raw/checks.npz": "1b33bd85738bf57fb3a0ec7f94dc4728d5186a5e7851f7a30550ce97c52a9d0c",
+    "experiments/E021_software-feed/results/gpu-001/raw/stdout.log": "6eeec9e19ab1e782f6880439c10f86e0e4a6814b2f062083bdf29b143b82ee78",
+    "experiments/E021_software-feed/results/gpu-001/raw/timing.csv": "2135264470fc8575014c4934fea5461bed2fa85eea9fc4fe1f0261617d8793a2"
+  }
+}

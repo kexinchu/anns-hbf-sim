@@ -1,0 +1,59 @@
+{
+  "run_id": "partial-001",
+  "experiment_id": "E010",
+  "status": "completed",
+  "created_at": "2026-12-16T05:06:10.587682+00:00",
+  "started_at": "2026-12-16T05:06:13.508605+00:00",
+  "finished_at": "2026-12-16T05:07:43.803096+00:00",
+  "command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 15 .venv/bin/python -B experiments/E010_partial-layout/code/measure.py experiments/E010_partial-layout/results/partial-001/raw",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "experiments/E010_partial-layout/configs/partial.json": "504e3b9c7be904596b4ed3320f30057afc8c16b0f525d5e608af18482ee83460",
+    "experiments/E010_partial-layout/code/partial.py": "7f22832c7b8d9dc47c8cda608f0c517f2fbd29b4789c65cfcf4c6f9fb7d3afb4",
+    "experiments/E010_partial-layout/code/run.py": "c2c9b70aae071ae5b1c10be8bdbb8233a57190e1d0b246d0c7348b0c67fbaa17",
+    "experiments/E010_partial-layout/code/measure.py": "0d4ea6b63bd7cbe1358d6d82c41196755ea9f9b51a2082cb9ab17fb9fe2cda67",
+    "experiments/E010_partial-layout/code/pages.py": "27d284e82f15d4f915d4797df0e198a16c0edba852bbaaa9e350c87cd889c9b6",
+    "experiments/E001_media-crossover/code/replay.py": "01a8340996f42168bf2964294feaf7f5805f5125ba69afeeeb15b671e64e65e8",
+    "experiments/E001_media-crossover/configs/grid.json": "f458e20c8d18ea33fb6ea50e76a26e2b07c785e81d6e9504e565aaab3583868f",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.cpp": "7b8b8857ee48f94305e1329abb248e57a95fd202713a49604e9c6a8632ae254d",
+    "repository": "c58dd196480cca6343c08d92487a59fa3953a584"
+  },
+  "environment": {
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "os": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "threads": 1,
+    "gpu": "CPU-only structure and HBF replay",
+    "nice": 15
+  },
+  "dataset": {
+    "name": "LAION 30M SPANN p35 from E009",
+    "version": "E004 layout-001 + E009 paired-001",
+    "manifest": "experiments/E010_partial-layout/results/partial-001/raw/manifest.json"
+  },
+  "config_paths": [
+    "experiments/E010_partial-layout/configs/partial.json"
+  ],
+  "raw_paths": [
+    "experiments/E010_partial-layout/results/partial-001/raw/addresses.z",
+    "experiments/E010_partial-layout/results/partial-001/raw/log.txt",
+    "experiments/E010_partial-layout/results/partial-001/raw/manifest.json",
+    "experiments/E010_partial-layout/results/partial-001/raw/mappings.json",
+    "experiments/E010_partial-layout/results/partial-001/raw/plans.json",
+    "experiments/E010_partial-layout/results/partial-001/raw/plans.npz",
+    "experiments/E010_partial-layout/results/partial-001/raw/replay.npz"
+  ],
+  "notes": "Real routed addresses, simulated waits. No new GPU performance result.",
+  "raw_sha256": {
+    "experiments/E010_partial-layout/results/partial-001/raw/addresses.z": "cbafa431c99d8b4fbdfab9c64e6b8750098c96cae7d0fbe717720f4e585a5e95",
+    "experiments/E010_partial-layout/results/partial-001/raw/log.txt": "91889c11e78dc7bc33673545881e7b0798a733178392292be90530f3d4709858",
+    "experiments/E010_partial-layout/results/partial-001/raw/manifest.json": "1d86ad1fecca42e76af76cb643ceed7576d4d84feab7eff080fd6981ca88cbd1",
+    "experiments/E010_partial-layout/results/partial-001/raw/mappings.json": "fdbc7977a91e3888e88d1fdcc0a9720786bec949ae013b17b4bd26c8a3b6ca62",
+    "experiments/E010_partial-layout/results/partial-001/raw/plans.json": "ed4c88f50c423af2b67a2ca23c82acd0ea6263746e4e6e134827414aac184778",
+    "experiments/E010_partial-layout/results/partial-001/raw/plans.npz": "03bbeabe3098a11450a228e9eccc9ca6ed3374fd271440a50911334b43ca402e",
+    "experiments/E010_partial-layout/results/partial-001/raw/replay.npz": "579885387a02bd7fc03d2055368dffeb1630a0f45722c7fbcefcc21e4679e853"
+  }
+}

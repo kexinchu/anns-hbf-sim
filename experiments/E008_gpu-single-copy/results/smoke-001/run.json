@@ -1,0 +1,71 @@
+{
+  "run_id": "smoke-001",
+  "experiment_id": "E008",
+  "status": "completed",
+  "created_at": "2026-12-16T04:33:49.639083+00:00",
+  "started_at": "2026-12-16T04:36:16.708629+00:00",
+  "finished_at": "2026-12-16T04:36:29.532290+00:00",
+  "command": "bash experiments/E008_gpu-single-copy/code/reserve.sh smoke-001 --smoke",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.py": "6b421b70e214f486520252a1382bc94d4d60bc52ce13c7b1e78147854cb67b51",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.cu": "b3322e7d86556e54ec32edd57db98ee2d2c06e5af99727a89110cf6c61d3fcc7",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_staged.py": "629bdd9a2764405dcc6426a7db78f9ff2eb67b295cf62b7ea02fc28cf02baf96",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.cpp": "7b8b8857ee48f94305e1329abb248e57a95fd202713a49604e9c6a8632ae254d",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.py": "cbf26612f68dddfe626996b1e80057c22492a26642f197a521a2aae0852ab14c",
+      "experiments/laion-ivf-rabitq/tier-frontier/graph30/env.sh": "6a55ed9e5114737b5f362efc449c5f311b50217a8aaaad7de4547e249c9085fe",
+      "experiments/laion-ivf-rabitq/tier-frontier/../scale256/strongdram/env.sh": "c08cfdb4f8ddf16d19f426279ca443183187b539652d98c9b1a6a73011a61557",
+      "experiments/E008_gpu-single-copy/code/run.py": "3bac1561e1d657d0016d65456a9936a36a5187f2b1d1b232b77f99d881458d0c",
+      "experiments/E008_gpu-single-copy/code/bench.py": "87f9d836211caebb1bbed139693c4482e771e7c07bde64d362a00b48015e3deb",
+      "experiments/E008_gpu-single-copy/code/layout.cu": "84d6e3bb06d9433056807283fb67121e2d37d513a01be84f88f0416b4322aeb3",
+      "experiments/E008_gpu-single-copy/code/reserve.sh": "9631cef671efdad04b094cd4ddd333b03aee3f2db6c03dd538945287d6d91f92",
+      "experiments/E008_gpu-single-copy/configs/paired.json": "610bff1b2c6e5764f39df2f1d0ad63fa458af40c7868ce8d95663cff3d8496f6"
+    }
+  },
+  "environment": {
+    "kernel": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "cpu": "i7-12650H",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "gpu_start": "timestamp, name, driver_version, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu\n2026/12/16 04:36:16.702, NVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 2 MiB, 13 %, 2370 MHz, 40",
+    "dependencies": "versions captured in stdout, existing project .venv",
+    "lock": "build/laion-ivf/scale/data/30m.gpu.lock",
+    "gpu_end": "timestamp, name, driver_version, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu\n2026/12/16 04:36:29.547, NVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 2 MiB, 1 %, 2370 MHz, 42"
+  },
+  "dataset": {
+    "name": "LAION 30M FP16 512-d SPANN, test q[:1024] gt[256:1280]",
+    "source": "local 30M fixed-tier benchmark",
+    "sha256": {
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/index.json": "484632bc088135de9ff15cc6e6cc542dd28b306fa08568c7d8f0c5b9c2f400cd",
+      "build/tier30/spann/index/HeadIndex/graph.bin": "a21b617a62c4d001e7ccd472ef65beacd8c44b9c40002a878139c4205d058145",
+      "build/tier30/spann/index/HeadIndex/tree.bin": "2ad91384433e730990b05525c0a164368e6a3c9513e9cf966864d8d52c1ad6e3",
+      "build/tier30/spann/index/SPTAGHeadVectors.bin": "0e2ee7abc759a203d7170c6b28a06de372380cd3c01ca90852e1023f39c47b28",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/laion-ivf/graph-v1/query.npy": "cdaa0e094121c3c296dcabcba6d99dfb381649a1590486ccc060fa805ba91dce",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f",
+      "experiments/E004_single-copy-layout/results/layout-001/raw/layout.npz": "33481f1a543e3317c8085827a27deda2925361d94fc1a6d2189c986f938e2a6f",
+      "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json": "71e5a5c50d003f1a8c113201d78d0a6086b31ec2e0fe3bfd8f343b3ec0331a79"
+    },
+    "page_image": {
+      "path": "build/tier30/spann/posting.f16.img",
+      "bytes": 85067132928,
+      "mtime_ns": 1797388633533957892
+    }
+  },
+  "config_paths": [
+    "experiments/E008_gpu-single-copy/configs/paired.json"
+  ],
+  "raw_paths": [
+    "experiments/E008_gpu-single-copy/results/smoke-001/raw/batches.npz",
+    "experiments/E008_gpu-single-copy/results/smoke-001/raw/stdout.log"
+  ],
+  "notes": "Logged batch-stage replay; warmups excluded.",
+  "raw_sha256": {
+    "experiments/E008_gpu-single-copy/results/smoke-001/raw/batches.npz": "e972c178797470f02f9e625a9858bf585526e4b70a591c7f95b9243ac3c4dc02",
+    "experiments/E008_gpu-single-copy/results/smoke-001/raw/stdout.log": "44d24b73e6b75b9f16028420e13691b85dd135a7163132208594be7c3e3b6ea2"
+  }
+}

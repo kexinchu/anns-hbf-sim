@@ -1,0 +1,62 @@
+{
+  "run_id": "oracle-001",
+  "experiment_id": "E026",
+  "status": "completed",
+  "created_at": "2026-12-17T03:49:26.147849+00:00",
+  "started_at": "2026-12-17T03:49:26.220447+00:00",
+  "finished_at": "2026-12-17T03:49:40.182765+00:00",
+  "command": ".venv/bin/python -B experiments/E026_route-gate/code/oracle.py oracle-001",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E026_route-gate/code/oracle.py": "61138db683dee0682d0bc9667ec86bb087aa0cd35394a93580c61fc533189fd4",
+      "experiments/E026_route-gate/configs/versions/oracle-001/oracle.py": "61138db683dee0682d0bc9667ec86bb087aa0cd35394a93580c61fc533189fd4",
+      "experiments/E023_page-prune/verification/ref.py": "b0fc842af69baa914e8d13f3edd6428271a88a8ecd861d2fbbb39fbebafda581"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "threads": 1,
+    "lock": "/tmp/anns-e026-oracle.lock"
+  },
+  "dataset": {
+    "name": "E016 SPANN p35 LAION 30M, E023 exact winner audit and E004 placement",
+    "sha256": {
+      "experiments/E023_page-prune/verification/oracle.npz": "607c7dab7d412f804036b2e17d5bfbf9d5aa97770ab9209c6e49823b60520973",
+      "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json": "71e5a5c50d003f1a8c113201d78d0a6086b31ec2e0fe3bfd8f343b3ec0331a79",
+      "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz": "01a3eff420bd07d66c9aa8937647d6444a4a6470af1412cde3851b5770fda56d",
+      "experiments/E016_batch-flow/results/gpu-001/raw/pages.i32": "f0c77b1ec726b829e29b4079a59e6537eaf60103c5e09bfd9f6997d67bcf1200",
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "build/laion-ivf/graph-v1/query.npy": "cdaa0e094121c3c296dcabcba6d99dfb381649a1590486ccc060fa805ba91dce",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f",
+      "experiments/E025_shared-page/results/ref-001/run.json": "a503750116da741c4aa02020c6c5a972e10f6b2c22441871075def625af15257",
+      "experiments/E026_route-gate/results/oracle-001/raw/settings.json": "7c8ef150dad0b2c8e42e52e43ecc0c8f4fee470f8beaf4c55c3b19ec3c131cde"
+    }
+  },
+  "config_paths": [
+    "experiments/E026_route-gate/results/oracle-001/raw/settings.json"
+  ],
+  "raw_paths": [
+    "experiments/E026_route-gate/results/oracle-001/raw/examples.json",
+    "experiments/E026_route-gate/results/oracle-001/raw/pages.csv",
+    "experiments/E026_route-gate/results/oracle-001/raw/queries.csv",
+    "experiments/E026_route-gate/results/oracle-001/raw/settings.json",
+    "experiments/E026_route-gate/results/oracle-001/raw/stdout.log",
+    "experiments/E026_route-gate/results/oracle-001/raw/summary.csv"
+  ],
+  "notes": "Static CPU diagnostic. No measured throughput, no recall claims for lossy prefixes.",
+  "raw_sha256": {
+    "experiments/E026_route-gate/results/oracle-001/raw/examples.json": "8338edc7e895fafa53e85bcfdebd9a7fff5109fb3255f29636fe32b71109855f",
+    "experiments/E026_route-gate/results/oracle-001/raw/pages.csv": "0b9d38b740186ee5121e91657b1ce05613887a0598ec1485f722372f0eb223de",
+    "experiments/E026_route-gate/results/oracle-001/raw/queries.csv": "64b8971058e81c48c920f33fdef45d6f2ed1ecfa087b623dce0dee8444d0b14c",
+    "experiments/E026_route-gate/results/oracle-001/raw/settings.json": "7c8ef150dad0b2c8e42e52e43ecc0c8f4fee470f8beaf4c55c3b19ec3c131cde",
+    "experiments/E026_route-gate/results/oracle-001/raw/stdout.log": "cc79b42a81baf303eaa1bdcadbfcdd2014abaa8f1ca5cfa76bebc81efb1b4817",
+    "experiments/E026_route-gate/results/oracle-001/raw/summary.csv": "712c76dc5ddfb9a66f368b805c8c933b45bf951fa67131cb93d5d08b8fde5792"
+  }
+}

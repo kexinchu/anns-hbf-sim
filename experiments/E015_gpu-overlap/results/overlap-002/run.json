@@ -1,0 +1,70 @@
+{
+  "run_id": "overlap-002",
+  "experiment_id": "E015",
+  "status": "completed",
+  "created_at": "2026-12-16T05:17:06.502332+00:00",
+  "started_at": "2026-12-16T05:17:08.436855+00:00",
+  "finished_at": "2026-12-16T05:17:13.691287+00:00",
+  "command": "bash experiments/E015_gpu-overlap/code/reserve.sh overlap-002",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.py": "6b421b70e214f486520252a1382bc94d4d60bc52ce13c7b1e78147854cb67b51",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.cu": "b3322e7d86556e54ec32edd57db98ee2d2c06e5af99727a89110cf6c61d3fcc7",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_staged.py": "629bdd9a2764405dcc6426a7db78f9ff2eb67b295cf62b7ea02fc28cf02baf96",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.cpp": "7b8b8857ee48f94305e1329abb248e57a95fd202713a49604e9c6a8632ae254d",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.py": "cbf26612f68dddfe626996b1e80057c22492a26642f197a521a2aae0852ab14c",
+      "experiments/laion-ivf-rabitq/tier-frontier/graph30/env.sh": "6a55ed9e5114737b5f362efc449c5f311b50217a8aaaad7de4547e249c9085fe",
+      "experiments/laion-ivf-rabitq/tier-frontier/../scale256/strongdram/env.sh": "c08cfdb4f8ddf16d19f426279ca443183187b539652d98c9b1a6a73011a61557",
+      "experiments/E015_gpu-overlap/code/run.py": "9a159cea33353e5a7c24d3fce3754d018d1769957b3340fa39cf7c41f221b957",
+      "experiments/E015_gpu-overlap/code/bench.py": "d60da810c1ad30593978445d2cb80cdb56f878d6a2ec67696c2f3f27300a9c45",
+      "experiments/E015_gpu-overlap/code/receive.cu": "08149064c1fbaca9fc5642748a52b70cf4e3adf6022b966c4c55fb525dba4413",
+      "experiments/E015_gpu-overlap/code/reserve.sh": "d4ef870ad02387586e82f03e59c2b9568f64296e636675ffb8f77555a0959181",
+      "experiments/E015_gpu-overlap/configs/paired.json": "4d95bb20894222831b8ddfe84da1048d8038d9c418144bd4ed564fc724c6633e"
+    }
+  },
+  "environment": {
+    "kernel": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "cpu": "i7-12650H",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "gpu_start": "timestamp, name, driver_version, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu\n2026/12/16 05:17:08.430, NVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 2 MiB, 14 %, 2370 MHz, 47",
+    "dependencies": "versions captured in stdout, existing project .venv",
+    "lock": "build/laion-ivf/scale/data/30m.gpu.lock",
+    "gpu_end": "timestamp, name, driver_version, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu\n2026/12/16 05:17:13.708, NVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 2 MiB, 1 %, 2550 MHz, 50"
+  },
+  "dataset": {
+    "name": "LAION 30M FP16 512-d SPANN, test q[:1024] gt[256:1280]",
+    "source": "local 30M fixed-tier benchmark",
+    "sha256": {
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/index.json": "484632bc088135de9ff15cc6e6cc542dd28b306fa08568c7d8f0c5b9c2f400cd",
+      "build/tier30/spann/index/HeadIndex/graph.bin": "a21b617a62c4d001e7ccd472ef65beacd8c44b9c40002a878139c4205d058145",
+      "build/tier30/spann/index/HeadIndex/tree.bin": "2ad91384433e730990b05525c0a164368e6a3c9513e9cf966864d8d52c1ad6e3",
+      "build/tier30/spann/index/SPTAGHeadVectors.bin": "0e2ee7abc759a203d7170c6b28a06de372380cd3c01ca90852e1023f39c47b28",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/laion-ivf/graph-v1/query.npy": "cdaa0e094121c3c296dcabcba6d99dfb381649a1590486ccc060fa805ba91dce",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f",
+      "experiments/E011_gpu-delivery/results/paired-001/raw/batches.npz": "446bd41cb4e7c79ae6153c23a9843d6fe50a9466fb60dec06ae202d6718bb378"
+    },
+    "page_image": {
+      "path": "build/tier30/spann/posting.f16.img",
+      "bytes": 85067132928,
+      "mtime_ns": 1797388633533957892
+    }
+  },
+  "config_paths": [
+    "experiments/E015_gpu-overlap/configs/paired.json"
+  ],
+  "raw_paths": [
+    "experiments/E015_gpu-overlap/results/overlap-002/raw/batches.npz",
+    "experiments/E015_gpu-overlap/results/overlap-002/raw/stdout.log"
+  ],
+  "notes": "Logged batch-stage replay; warmups excluded.",
+  "raw_sha256": {
+    "experiments/E015_gpu-overlap/results/overlap-002/raw/batches.npz": "8d6e776c557b0a509f13139e50bc6a17a95e775c851d82dc70fb0542fb740c4d",
+    "experiments/E015_gpu-overlap/results/overlap-002/raw/stdout.log": "9b5d667190b61a2e08661be8b47edb8aa42d197381a724b773a979a83c5c55fd"
+  }
+}

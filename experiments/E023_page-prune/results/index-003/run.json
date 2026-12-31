@@ -1,0 +1,67 @@
+{
+  "run_id": "index-003",
+  "experiment_id": "E023",
+  "status": "completed",
+  "created_at": "2026-12-17T01:48:07.966765+00:00",
+  "started_at": "2026-12-17T01:48:08.029129+00:00",
+  "finished_at": "2026-12-17T01:52:14.766333+00:00",
+  "command": ".venv/bin/python -B experiments/E023_page-prune/code/bounds.py index-003",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E023_page-prune/code/bounds.py": "2bc5d47567fdc192d3d172e4f0724c7a36de8cd82de389dfd15868db5aabd488"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "threads": 2,
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "lock": "/tmp/anns-e023-index.lock"
+  },
+  "dataset": {
+    "name": "LAION 30M original FP16, SPANN posting order",
+    "fixture": [
+      "build/tier30/spann/posting.f16.img",
+      85067132928,
+      1797388633533957892
+    ],
+    "db": [
+      "build/laion-ivf/scale/data/30m.f16",
+      30720000000,
+      1796948920720712555
+    ],
+    "sha256": {
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/tier30/spann/index/SPTAGHeadVectors.bin": "0e2ee7abc759a203d7170c6b28a06de372380cd3c01ca90852e1023f39c47b28",
+      "build/tier30/spann/index.json": "484632bc088135de9ff15cc6e6cc542dd28b306fa08568c7d8f0c5b9c2f400cd",
+      "build/laion-ivf/scale/data/30m.f16": "664085944aa5a204ef0211fc545c6fdb9d444a0483750cec7b3155071bc3c03d"
+    }
+  },
+  "config_paths": [
+    "experiments/E023_page-prune/results/index-003/raw/settings.json"
+  ],
+  "raw_paths": [
+    "experiments/E023_page-prune/results/index-003/raw/basis.npy",
+    "experiments/E023_page-prune/results/index-003/raw/index.bin",
+    "experiments/E023_page-prune/results/index-003/raw/projection.json",
+    "experiments/E023_page-prune/results/index-003/raw/radius.f16",
+    "experiments/E023_page-prune/results/index-003/raw/settings.json",
+    "experiments/E023_page-prune/results/index-003/raw/stdout.log",
+    "experiments/E023_page-prune/results/index-003/raw/summary.json"
+  ],
+  "notes": "Static query-independent build. Only the FP16 image uses stat + sampled values + full ID check.",
+  "raw_sha256": {
+    "experiments/E023_page-prune/results/index-003/raw/basis.npy": "50cdbc3113babb6da422c8964c53ec15a37a5ebe662d13dda6aedde39b9855b2",
+    "experiments/E023_page-prune/results/index-003/raw/index.bin": "237a64c1e0a73debd6eee963993f02e25e897dd6a69425be8d3546849e7a6429",
+    "experiments/E023_page-prune/results/index-003/raw/projection.json": "10165479854df7178740de6bca643bf7968b7ccf880e5325531d8d976e470a90",
+    "experiments/E023_page-prune/results/index-003/raw/radius.f16": "ed81a24042afc01f52ee76ff4e1cbf247621abca0f0a336cf4ca06c5b5e1e303",
+    "experiments/E023_page-prune/results/index-003/raw/settings.json": "6f391175762808969f4a7d38564a242f6d5af75f8a5ff24999bfd7e3146882a7",
+    "experiments/E023_page-prune/results/index-003/raw/stdout.log": "82d30a7b4e0ee65a0a057c0edc477171c1d4bcf9964748517e1c3e81560e8a18",
+    "experiments/E023_page-prune/results/index-003/raw/summary.json": "526a443b73fb35b6c74f7149f67f213ab656eb14e047b7362949aefb9eb25622"
+  }
+}

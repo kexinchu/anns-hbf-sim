@@ -1,0 +1,78 @@
+{
+  "run_id": "route-001",
+  "experiment_id": "E026",
+  "status": "completed",
+  "created_at": "2026-12-17T03:50:31.131971+00:00",
+  "started_at": "2026-12-17T03:50:31.200613+00:00",
+  "finished_at": "2026-12-17T03:51:15.399876+00:00",
+  "command": ".venv/bin/python -B experiments/E026_route-gate/code/route.py route-001",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E026_route-gate/code/route.py": "1419d72b53806b3f11924fd362bedba87dd1819b8f4dd2d2de6eb84fe53db044",
+      "experiments/E026_route-gate/code/route.cpp": "06a46f97f8a8c3dc5747843c89051928c1ffa8ac21df198f8f789b89a9cc2dd9",
+      "experiments/E026_route-gate/configs/grid.json": "8e15d47012365fb747ec6930ba53061bdbcc07542f7b6d353e39eded3b4ed298",
+      "experiments/E023_page-prune/verification/ref.py": "b0fc842af69baa914e8d13f3edd6428271a88a8ecd861d2fbbb39fbebafda581",
+      "experiments/E026_route-gate/configs/versions/route-001/grid.json": "8e15d47012365fb747ec6930ba53061bdbcc07542f7b6d353e39eded3b4ed298",
+      "experiments/E026_route-gate/configs/versions/route-001/route.cpp": "06a46f97f8a8c3dc5747843c89051928c1ffa8ac21df198f8f789b89a9cc2dd9",
+      "experiments/E026_route-gate/configs/versions/route-001/route.py": "1419d72b53806b3f11924fd362bedba87dd1819b8f4dd2d2de6eb84fe53db044"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "lock": "/tmp/anns-e026-route.lock",
+    "threads": 1,
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "build": [
+      "g++",
+      "-std=c++17",
+      "-O3",
+      "-march=native",
+      "-ffp-contract=off",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fPIC",
+      "-shared",
+      "experiments/E026_route-gate/code/route.cpp"
+    ]
+  },
+  "dataset": {
+    "name": "LAION 30M, SPANN p35 / E016, E023",
+    "sha256": {
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "experiments/E023_page-prune/verification/oracle.npz": "607c7dab7d412f804036b2e17d5bfbf9d5aa97770ab9209c6e49823b60520973",
+      "experiments/E023_page-prune/results/index-003/raw/basis.npy": "50cdbc3113babb6da422c8964c53ec15a37a5ebe662d13dda6aedde39b9855b2",
+      "experiments/E023_page-prune/results/index-003/raw/index.bin": "237a64c1e0a73debd6eee963993f02e25e897dd6a69425be8d3546849e7a6429",
+      "experiments/E023_page-prune/results/index-003/raw/radius.f16": "ed81a24042afc01f52ee76ff4e1cbf247621abca0f0a336cf4ca06c5b5e1e303",
+      "experiments/E023_page-prune/results/index-003/run.json": "06c4942cf7cb2bdbf61d15d7649be5be38a4402dea10a340e7a961430b7ea7cb",
+      "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz": "01a3eff420bd07d66c9aa8937647d6444a4a6470af1412cde3851b5770fda56d",
+      "experiments/E016_batch-flow/results/gpu-001/raw/pages.i32": "f0c77b1ec726b829e29b4079a59e6537eaf60103c5e09bfd9f6997d67bcf1200",
+      "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json": "71e5a5c50d003f1a8c113201d78d0a6086b31ec2e0fe3bfd8f343b3ec0331a79",
+      "build/laion-ivf/graph-v1/query.npy": "cdaa0e094121c3c296dcabcba6d99dfb381649a1590486ccc060fa805ba91dce",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f"
+    }
+  },
+  "config_paths": [
+    "experiments/E026_route-gate/configs/grid.json"
+  ],
+  "raw_paths": [
+    "experiments/E026_route-gate/results/route-001/raw/batches.csv",
+    "experiments/E026_route-gate/results/route-001/raw/decisions.npz",
+    "experiments/E026_route-gate/results/route-001/raw/stdout.log",
+    "experiments/E026_route-gate/results/route-001/raw/summary.csv"
+  ],
+  "notes": "CPU trace feasibility only. Threshold trigger is simulated using query-local retention levels. No performance timing.",
+  "raw_sha256": {
+    "experiments/E026_route-gate/results/route-001/raw/batches.csv": "f36e04cd94a3b9254a9f2711df04ecfa9c71fd4b8282eea210b140417bdecf29",
+    "experiments/E026_route-gate/results/route-001/raw/decisions.npz": "cbee6b1b36c8949ce99e5a85c8cc2e982fa0a53054012fd7d9461095ce399379",
+    "experiments/E026_route-gate/results/route-001/raw/stdout.log": "9e2f5b5dddd8b3570862ba354bd40bdffa556ddc38923f0e49df5a4c5f5cb69e",
+    "experiments/E026_route-gate/results/route-001/raw/summary.csv": "ba36b31a8d1e03408c3ac53aaa6b3a184463aed9062c3459821d43742a758529"
+  }
+}

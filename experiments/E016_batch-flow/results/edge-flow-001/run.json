@@ -1,0 +1,61 @@
+{
+  "run_id": "edge-flow-001",
+  "experiment_id": "E016",
+  "status": "completed",
+  "created_at": "2026-12-16T18:22:28.284391+00:00",
+  "started_at": "2026-12-16T18:22:28.355495+00:00",
+  "finished_at": "2026-12-16T18:25:05.727315+00:00",
+  "command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 12 .venv/bin/python -B experiments/E016_batch-flow/code/edge_model.py experiments/E016_batch-flow/results/edge-flow-001/raw edge-001",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E016_batch-flow/configs/border.json": "bb2f22e39ed2e4ad4c85d6c525c74ee508b91ae20215642455f1cdafb9906763",
+      "experiments/E016_batch-flow/code/bench.py": "35721ee323d93c090350bd2b20267e4c4b4d3a8d5428638cd697d93dd26c5434",
+      "experiments/E016_batch-flow/code/edge.py": "1af62f78dc2bb41467e7e44bb5e2a54c719d274f444946b0f98d914ad7b873d1",
+      "experiments/E016_batch-flow/code/edge_flow.py": "28b77545f2ec4b1dc611816c9c1c05b0bc17a9edaab1d2a798d6e9ba586a92a3",
+      "experiments/E016_batch-flow/code/edge_model.py": "e53231dc57e0272fa6c0f81ba917d4243015fc5bb46b327a737a8d6ff3b49ece",
+      "experiments/E016_batch-flow/code/edge_run.py": "59c2899a10ca60923c5a363e54edbb6f55c1009d1d3fa42dd3d93f75d38e9d5e",
+      "experiments/E016_batch-flow/code/flow.py": "9675fdf7a72bc3068a6c12a949582b76305f3ad2593d54ab77659ac2824b5469",
+      "experiments/E016_batch-flow/code/media_test.py": "aa0eef60cb83665fb1516424cf00d50f1db8dd80db3e667218a25abfa38cea56",
+      "experiments/E016_batch-flow/code/model.py": "ab5b4549d9c44f86fbd4a7a21968ea0ceb3111e704b73ee00d5a522b8ef1b06d",
+      "experiments/E016_batch-flow/code/run.py": "91325fa20daf8325ca78b7603219ef5a9d4ade2a40a7314b4e63562ccac72005",
+      "experiments/E016_batch-flow/code/media.cpp": "42ef67b8af5e6e05f6cc9aea026ba1aadf9b401543c06eb3ae0201bbaafe3849"
+    }
+  },
+  "environment": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "max_threads": 1,
+    "gpu": "CPU-only replay. Existing E016 RTX 4060 Laptop stage times."
+  },
+  "dataset": {
+    "name": "LAION 30M SPANN p35 E016 GPU timing edge-001",
+    "queries": 1024,
+    "passes": 2,
+    "truth": "30m.gt.npy[256:1280]",
+    "sha256_manifest": "experiments/E016_batch-flow/results/edge-flow-001/raw/inputs.json"
+  },
+  "config_paths": [
+    "experiments/E016_batch-flow/configs/border.json"
+  ],
+  "raw_paths": [
+    "experiments/E016_batch-flow/results/edge-flow-001/raw/inputs.json",
+    "experiments/E016_batch-flow/results/edge-flow-001/raw/policies.csv",
+    "experiments/E016_batch-flow/results/edge-flow-001/raw/stages.csv",
+    "experiments/E016_batch-flow/results/edge-flow-001/raw/stdout.log",
+    "experiments/E016_batch-flow/results/edge-flow-001/raw/timelines.npz"
+  ],
+  "notes": "No GPU used. Serialized host+GPU stages, simulated HBF, charged hypothetical extra costs. No real DMA.",
+  "raw_sha256": {
+    "experiments/E016_batch-flow/results/edge-flow-001/raw/inputs.json": "8d3fb50043fe26b6b64cd0a8b059a4c40a8734ccfe7ff5ea42a0bb5d46348c19",
+    "experiments/E016_batch-flow/results/edge-flow-001/raw/policies.csv": "c1cff49552a177418585e1efd62718235321d69139c90df09e43bc004b14eac5",
+    "experiments/E016_batch-flow/results/edge-flow-001/raw/stages.csv": "f23e0a67b9ad9680e6daebebf5856e74fd3d695a9ea914d6dc516061f9e51626",
+    "experiments/E016_batch-flow/results/edge-flow-001/raw/stdout.log": "f9e112aea3c498de41842557177f5c616a53364f7cc0950fccbd63d1067e64bd",
+    "experiments/E016_batch-flow/results/edge-flow-001/raw/timelines.npz": "02b1a8d7ded570556900e46be6a94059b06a90fb581fa24be43ed64d9e423e47"
+  }
+}

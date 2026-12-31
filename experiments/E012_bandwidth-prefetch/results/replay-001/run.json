@@ -1,0 +1,55 @@
+{
+  "run_id": "replay-001",
+  "experiment_id": "E012",
+  "status": "completed",
+  "created_at": "2026-12-16T05:06:42.793666+00:00",
+  "started_at": "2026-12-16T05:06:42.860258+00:00",
+  "finished_at": "2026-12-16T05:07:54.547331+00:00",
+  "command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 12 .venv/bin/python -B experiments/E012_bandwidth-prefetch/code/replay.py experiments/E012_bandwidth-prefetch/results/replay-001/raw",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E012_bandwidth-prefetch/configs/replay.json": "37cc870ddd21091d6eff927d2a47f427450c7c8677c175215a7986f1e3547c54",
+      "experiments/E012_bandwidth-prefetch/code/execute.py": "4081e72190670f2cad55823d41899ae00c407fcb30cdd7d177dcf0ff4f3eb65c",
+      "experiments/E012_bandwidth-prefetch/code/pipeline.py": "650eec39132280470af5269bb9f7d7e56dfd014a8898c608a4d34ccad064f954",
+      "experiments/E012_bandwidth-prefetch/code/replay.py": "3dd1c4d39433fc43cae7357dc3a6f73ed909357677c4091d20987792aec71b14",
+      "experiments/E012_bandwidth-prefetch/code/controller.cpp": "f66c334c1830a91f8ff8cb242092c703cfc5628cf4f88ba792a4218e22ee0a6e"
+    }
+  },
+  "environment": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "max_threads": 1,
+    "gpu": "CPU-only replay. Existing E009 RTX 4060 Laptop stage times."
+  },
+  "dataset": {
+    "name": "LAION 30M SPANN p35 B4 E009 paired-001",
+    "queries": 1024,
+    "passes": 2,
+    "truth": "30m.gt.npy[256:1280]",
+    "sha256_manifest": "experiments/E012_bandwidth-prefetch/results/replay-001/raw/inputs.json"
+  },
+  "config_paths": [
+    "experiments/E012_bandwidth-prefetch/configs/replay.json"
+  ],
+  "raw_paths": [
+    "experiments/E012_bandwidth-prefetch/results/replay-001/raw/inputs.json",
+    "experiments/E012_bandwidth-prefetch/results/replay-001/raw/pages.npz",
+    "experiments/E012_bandwidth-prefetch/results/replay-001/raw/service.npz",
+    "experiments/E012_bandwidth-prefetch/results/replay-001/raw/shared.npz",
+    "experiments/E012_bandwidth-prefetch/results/replay-001/raw/stdout.log"
+  ],
+  "notes": "No GPU used. Serialized host+GPU stages, simulated HBF, charged hypothetical extra costs. No real DMA.",
+  "raw_sha256": {
+    "experiments/E012_bandwidth-prefetch/results/replay-001/raw/inputs.json": "56944a523590896e42c8127d83fca6e3bcad19bac8378243ce9d9b79ee81ece3",
+    "experiments/E012_bandwidth-prefetch/results/replay-001/raw/pages.npz": "7e684787dfff05f3ea89f24eb96bf74d647705643d8ba35efa7b7a4b8953c17b",
+    "experiments/E012_bandwidth-prefetch/results/replay-001/raw/service.npz": "3574874348b82383ae3db6e6c7b082ae23177033e51ab6596272fe752e667785",
+    "experiments/E012_bandwidth-prefetch/results/replay-001/raw/shared.npz": "a0f4c4e56399d5070600d12d3bd9387b58e7d16975d6638077a07f69b9aa6dc3",
+    "experiments/E012_bandwidth-prefetch/results/replay-001/raw/stdout.log": "9e0c6d3a18cb416be9ffe924b62eb8c892ef56a7df09ba5bcbbf229dda5ae886"
+  }
+}

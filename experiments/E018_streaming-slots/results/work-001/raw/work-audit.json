@@ -1,0 +1,1433 @@
+{
+  "inputs": {
+    "experiments/E018_streaming-slots/configs/grid.json": "ba2db1c98106c842cd05a4a34d503c01be856ca87045fb3af113412829ab97a9",
+    "experiments/E018_streaming-slots/code/work.py": "8ed79b3e92f2d7d831598c368071fe4194aade1260914d7ea834d39ea1eaec2d",
+    "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json": "71e5a5c50d003f1a8c113201d78d0a6086b31ec2e0fe3bfd8f343b3ec0331a79",
+    "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+    "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+    "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+    "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f",
+    "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz": "01a3eff420bd07d66c9aa8937647d6444a4a6470af1412cde3851b5770fda56d",
+    "experiments/E016_batch-flow/results/gpu-001/raw/pages.i32": "f0c77b1ec726b829e29b4079a59e6537eaf60103c5e09bfd9f6997d67bcf1200",
+    "experiments/E016_batch-flow/results/edge-001/raw/trace.npz": "f0e1e72a1750dc52ae64f7575e7cf854aaa823d69031964d5032052dff01ebd0",
+    "experiments/E016_batch-flow/results/edge-001/raw/pages.i32": "2fb89a5b495ea41ab7a8b94514be24f456fd3eade95e4572ccb46b952faeb0f3"
+  },
+  "tuple_slot": "0a86cfd1e8cdbdde980df28f7293983ccd01eeb8a183c687b040bb1900b0fbcb",
+  "numpy": "2.4.3",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "groups": {
+    "geometric": {
+      "16": {
+        "batches": 128,
+        "hits": 19470,
+        "denominator": 20480,
+        "by_mib": {
+          "128": {
+            "segments": 1078,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 774,
+            "loss_ids_chunk": 1786,
+            "loss_queries_tile64": 56,
+            "loss_ids_tile64": 134,
+            "first_loss_chunk": {
+              "row": 3932,
+              "query": 1,
+              "rep": 0,
+              "ranks": [
+                8,
+                10
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3932,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "256": {
+            "segments": 572,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1074,
+            "loss_ids_chunk": 2631,
+            "loss_queries_tile64": 52,
+            "loss_ids_tile64": 126,
+            "first_loss_chunk": {
+              "row": 3932,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3932,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "512": {
+            "segments": 316,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1588,
+            "loss_ids_chunk": 4767,
+            "loss_queries_tile64": 48,
+            "loss_ids_tile64": 112,
+            "first_loss_chunk": {
+              "row": 3932,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3932,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "1024": {
+            "segments": 188,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1992,
+            "loss_ids_chunk": 9630,
+            "loss_queries_tile64": 56,
+            "loss_ids_tile64": 132,
+            "first_loss_chunk": {
+              "row": 3932,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3932,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "1536": {
+            "segments": 128,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 2016,
+            "loss_ids_chunk": 10192,
+            "loss_queries_tile64": 54,
+            "loss_ids_tile64": 130,
+            "first_loss_chunk": {
+              "row": 3932,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3932,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "2048": {
+            "segments": 128,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 2016,
+            "loss_ids_chunk": 10192,
+            "loss_queries_tile64": 54,
+            "loss_ids_tile64": 130,
+            "first_loss_chunk": {
+              "row": 3932,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3932,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          }
+        }
+      },
+      "32": {
+        "batches": 64,
+        "hits": 19470,
+        "denominator": 20480,
+        "by_mib": {
+          "128": {
+            "segments": 1024,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 590,
+            "loss_ids_chunk": 1380,
+            "loss_queries_tile64": 48,
+            "loss_ids_tile64": 114,
+            "first_loss_chunk": {
+              "row": 3928,
+              "query": 1,
+              "rep": 0,
+              "ranks": [
+                8,
+                10
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3928,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7
+              ]
+            }
+          },
+          "256": {
+            "segments": 530,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 764,
+            "loss_ids_chunk": 1824,
+            "loss_queries_tile64": 54,
+            "loss_ids_tile64": 128,
+            "first_loss_chunk": {
+              "row": 3928,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3928,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7
+              ]
+            }
+          },
+          "512": {
+            "segments": 278,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1094,
+            "loss_ids_chunk": 2656,
+            "loss_queries_tile64": 60,
+            "loss_ids_tile64": 132,
+            "first_loss_chunk": {
+              "row": 3928,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3928,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "1024": {
+            "segments": 150,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1644,
+            "loss_ids_chunk": 4932,
+            "loss_queries_tile64": 54,
+            "loss_ids_tile64": 118,
+            "first_loss_chunk": {
+              "row": 3928,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3928,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "1536": {
+            "segments": 128,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1840,
+            "loss_ids_chunk": 6868,
+            "loss_queries_tile64": 56,
+            "loss_ids_tile64": 132,
+            "first_loss_chunk": {
+              "row": 3928,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3928,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "2048": {
+            "segments": 86,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 2010,
+            "loss_ids_chunk": 9998,
+            "loss_queries_tile64": 54,
+            "loss_ids_tile64": 130,
+            "first_loss_chunk": {
+              "row": 3928,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3928,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          }
+        }
+      },
+      "64": {
+        "batches": 32,
+        "hits": 19470,
+        "denominator": 20480,
+        "by_mib": {
+          "128": {
+            "segments": 966,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 533,
+            "loss_ids_chunk": 1243,
+            "loss_queries_tile64": 49,
+            "loss_ids_tile64": 117,
+            "first_loss_chunk": {
+              "row": 3988,
+              "query": 1,
+              "rep": 0,
+              "ranks": [
+                8,
+                10
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3988,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          },
+          "256": {
+            "segments": 492,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 612,
+            "loss_ids_chunk": 1430,
+            "loss_queries_tile64": 53,
+            "loss_ids_tile64": 119,
+            "first_loss_chunk": {
+              "row": 3988,
+              "query": 1,
+              "rep": 0,
+              "ranks": [
+                8,
+                10
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3988,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          },
+          "512": {
+            "segments": 254,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 782,
+            "loss_ids_chunk": 1864,
+            "loss_queries_tile64": 58,
+            "loss_ids_tile64": 142,
+            "first_loss_chunk": {
+              "row": 3988,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3988,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          },
+          "1024": {
+            "segments": 128,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1108,
+            "loss_ids_chunk": 2744,
+            "loss_queries_tile64": 53,
+            "loss_ids_tile64": 131,
+            "first_loss_chunk": {
+              "row": 3988,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3988,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "1536": {
+            "segments": 96,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1374,
+            "loss_ids_chunk": 3775,
+            "loss_queries_tile64": 58,
+            "loss_ids_tile64": 138,
+            "first_loss_chunk": {
+              "row": 3988,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3988,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          },
+          "2048": {
+            "segments": 64,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1668,
+            "loss_ids_chunk": 5045,
+            "loss_queries_tile64": 52,
+            "loss_ids_tile64": 122,
+            "first_loss_chunk": {
+              "row": 3988,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 3988,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          }
+        }
+      }
+    },
+    "boundary": {
+      "32": {
+        "batches": 64,
+        "hits": 19470,
+        "denominator": 20480,
+        "by_mib": {
+          "128": {
+            "segments": 1024,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 590,
+            "loss_ids_chunk": 1380,
+            "loss_queries_tile64": 48,
+            "loss_ids_tile64": 114,
+            "first_loss_chunk": {
+              "row": 28,
+              "query": 1,
+              "rep": 0,
+              "ranks": [
+                8,
+                10
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 28,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7
+              ]
+            }
+          },
+          "256": {
+            "segments": 530,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 764,
+            "loss_ids_chunk": 1824,
+            "loss_queries_tile64": 54,
+            "loss_ids_tile64": 128,
+            "first_loss_chunk": {
+              "row": 28,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 28,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7
+              ]
+            }
+          },
+          "512": {
+            "segments": 278,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1094,
+            "loss_ids_chunk": 2656,
+            "loss_queries_tile64": 60,
+            "loss_ids_tile64": 132,
+            "first_loss_chunk": {
+              "row": 28,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 28,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "1024": {
+            "segments": 150,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1644,
+            "loss_ids_chunk": 4932,
+            "loss_queries_tile64": 54,
+            "loss_ids_tile64": 118,
+            "first_loss_chunk": {
+              "row": 28,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 28,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "1536": {
+            "segments": 128,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1840,
+            "loss_ids_chunk": 6868,
+            "loss_queries_tile64": 56,
+            "loss_ids_tile64": 132,
+            "first_loss_chunk": {
+              "row": 28,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 28,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "2048": {
+            "segments": 86,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 2010,
+            "loss_ids_chunk": 9998,
+            "loss_queries_tile64": 54,
+            "loss_ids_tile64": 130,
+            "first_loss_chunk": {
+              "row": 28,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 28,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          }
+        }
+      },
+      "40": {
+        "batches": 52,
+        "hits": 19470,
+        "denominator": 20480,
+        "by_mib": {
+          "128": {
+            "segments": 1010,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 582,
+            "loss_ids_chunk": 1360,
+            "loss_queries_tile64": 56,
+            "loss_ids_tile64": 129,
+            "first_loss_chunk": {
+              "row": 10,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 10,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "256": {
+            "segments": 518,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 719,
+            "loss_ids_chunk": 1711,
+            "loss_queries_tile64": 60,
+            "loss_ids_tile64": 139,
+            "first_loss_chunk": {
+              "row": 10,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 10,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "512": {
+            "segments": 268,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 966,
+            "loss_ids_chunk": 2333,
+            "loss_queries_tile64": 54,
+            "loss_ids_tile64": 119,
+            "first_loss_chunk": {
+              "row": 10,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 10,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          },
+          "1024": {
+            "segments": 154,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1428,
+            "loss_ids_chunk": 3927,
+            "loss_queries_tile64": 56,
+            "loss_ids_tile64": 119,
+            "first_loss_chunk": {
+              "row": 10,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 10,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "1536": {
+            "segments": 102,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1718,
+            "loss_ids_chunk": 5462,
+            "loss_queries_tile64": 54,
+            "loss_ids_tile64": 124,
+            "first_loss_chunk": {
+              "row": 10,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 10,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "2048": {
+            "segments": 102,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1906,
+            "loss_ids_chunk": 7697,
+            "loss_queries_tile64": 58,
+            "loss_ids_tile64": 134,
+            "first_loss_chunk": {
+              "row": 10,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 10,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          }
+        }
+      },
+      "44": {
+        "batches": 48,
+        "hits": 19470,
+        "denominator": 20480,
+        "by_mib": {
+          "128": {
+            "segments": 998,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 586,
+            "loss_ids_chunk": 1360,
+            "loss_queries_tile64": 48,
+            "loss_ids_tile64": 120,
+            "first_loss_chunk": {
+              "row": 8,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 8,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "256": {
+            "segments": 510,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 680,
+            "loss_ids_chunk": 1606,
+            "loss_queries_tile64": 56,
+            "loss_ids_tile64": 138,
+            "first_loss_chunk": {
+              "row": 8,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 8,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "512": {
+            "segments": 268,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 931,
+            "loss_ids_chunk": 2195,
+            "loss_queries_tile64": 52,
+            "loss_ids_tile64": 134,
+            "first_loss_chunk": {
+              "row": 8,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 8,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "1024": {
+            "segments": 140,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1379,
+            "loss_ids_chunk": 3710,
+            "loss_queries_tile64": 48,
+            "loss_ids_tile64": 122,
+            "first_loss_chunk": {
+              "row": 8,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 8,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "1536": {
+            "segments": 94,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1670,
+            "loss_ids_chunk": 5147,
+            "loss_queries_tile64": 50,
+            "loss_ids_tile64": 126,
+            "first_loss_chunk": {
+              "row": 8,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 8,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "2048": {
+            "segments": 94,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1830,
+            "loss_ids_chunk": 6745,
+            "loss_queries_tile64": 52,
+            "loss_ids_tile64": 128,
+            "first_loss_chunk": {
+              "row": 8,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 8,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          }
+        }
+      },
+      "48": {
+        "batches": 44,
+        "hits": 19470,
+        "denominator": 20480,
+        "by_mib": {
+          "128": {
+            "segments": 1000,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 556,
+            "loss_ids_chunk": 1298,
+            "loss_queries_tile64": 52,
+            "loss_ids_tile64": 114,
+            "first_loss_chunk": {
+              "row": 0,
+              "query": 1,
+              "rep": 0,
+              "ranks": [
+                8,
+                10
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 0,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          },
+          "256": {
+            "segments": 512,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 660,
+            "loss_ids_chunk": 1550,
+            "loss_queries_tile64": 49,
+            "loss_ids_tile64": 105,
+            "first_loss_chunk": {
+              "row": 0,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 0,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          },
+          "512": {
+            "segments": 266,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 930,
+            "loss_ids_chunk": 2162,
+            "loss_queries_tile64": 50,
+            "loss_ids_tile64": 120,
+            "first_loss_chunk": {
+              "row": 0,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 0,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          },
+          "1024": {
+            "segments": 138,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1316,
+            "loss_ids_chunk": 3487,
+            "loss_queries_tile64": 54,
+            "loss_ids_tile64": 130,
+            "first_loss_chunk": {
+              "row": 0,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 0,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          },
+          "1536": {
+            "segments": 94,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1672,
+            "loss_ids_chunk": 5117,
+            "loss_queries_tile64": 53,
+            "loss_ids_tile64": 113,
+            "first_loss_chunk": {
+              "row": 0,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 0,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "2048": {
+            "segments": 86,
+            "records": 80870579,
+            "query_count": 2048,
+            "queries_with_duplicates": 2034,
+            "duplicate_records": 9397576,
+            "loss_queries_chunk": 1760,
+            "loss_ids_chunk": 5993,
+            "loss_queries_tile64": 52,
+            "loss_ids_tile64": 124,
+            "first_loss_chunk": {
+              "row": 0,
+              "query": 0,
+              "rep": 0,
+              "ranks": [
+                7,
+                8,
+                9
+              ]
+            },
+            "first_loss_tile64": {
+              "row": 0,
+              "query": 14,
+              "rep": 0,
+              "ranks": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

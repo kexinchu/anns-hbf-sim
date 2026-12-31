@@ -1,0 +1,57 @@
+{
+  "run_id": "flow-001",
+  "experiment_id": "E016",
+  "status": "completed",
+  "created_at": "2026-12-16T18:07:39.483624+00:00",
+  "started_at": "2026-12-16T18:07:39.547191+00:00",
+  "finished_at": "2026-12-16T18:08:59.733840+00:00",
+  "command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 12 .venv/bin/python -B experiments/E016_batch-flow/code/model.py experiments/E016_batch-flow/results/flow-001/raw gpu-001",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E016_batch-flow/configs/grid.json": "6bd28d6bb4cea8bcd51ba0fff306917e74be913d6b5c40229ea3f27567054e8c",
+      "experiments/E016_batch-flow/code/bench.py": "35721ee323d93c090350bd2b20267e4c4b4d3a8d5428638cd697d93dd26c5434",
+      "experiments/E016_batch-flow/code/flow.py": "9675fdf7a72bc3068a6c12a949582b76305f3ad2593d54ab77659ac2824b5469",
+      "experiments/E016_batch-flow/code/media_test.py": "aa0eef60cb83665fb1516424cf00d50f1db8dd80db3e667218a25abfa38cea56",
+      "experiments/E016_batch-flow/code/model.py": "ab5b4549d9c44f86fbd4a7a21968ea0ceb3111e704b73ee00d5a522b8ef1b06d",
+      "experiments/E016_batch-flow/code/run.py": "91325fa20daf8325ca78b7603219ef5a9d4ade2a40a7314b4e63562ccac72005",
+      "experiments/E016_batch-flow/code/media.cpp": "42ef67b8af5e6e05f6cc9aea026ba1aadf9b401543c06eb3ae0201bbaafe3849"
+    }
+  },
+  "environment": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "max_threads": 1,
+    "gpu": "CPU-only replay. Existing E016 RTX 4060 Laptop stage times."
+  },
+  "dataset": {
+    "name": "LAION 30M SPANN p35 E016 GPU timing gpu-001",
+    "queries": 1024,
+    "passes": 2,
+    "truth": "30m.gt.npy[256:1280]",
+    "sha256_manifest": "experiments/E016_batch-flow/results/flow-001/raw/inputs.json"
+  },
+  "config_paths": [
+    "experiments/E016_batch-flow/configs/grid.json"
+  ],
+  "raw_paths": [
+    "experiments/E016_batch-flow/results/flow-001/raw/inputs.json",
+    "experiments/E016_batch-flow/results/flow-001/raw/policies.csv",
+    "experiments/E016_batch-flow/results/flow-001/raw/stages.csv",
+    "experiments/E016_batch-flow/results/flow-001/raw/stdout.log",
+    "experiments/E016_batch-flow/results/flow-001/raw/timelines.npz"
+  ],
+  "notes": "No GPU used. Serialized host+GPU stages, simulated HBF, charged hypothetical extra costs. No real DMA.",
+  "raw_sha256": {
+    "experiments/E016_batch-flow/results/flow-001/raw/inputs.json": "515dd2570d634c179991abb6a455568f0d41b9f05f0b16df2d3940fc14bc201b",
+    "experiments/E016_batch-flow/results/flow-001/raw/policies.csv": "4aa3c5933ca7dc8a0eee356d69f4d58fdc75dded6565be1802d40cb8c69302a7",
+    "experiments/E016_batch-flow/results/flow-001/raw/stages.csv": "1a166c861cc81ec953d1eff699fba01a1aba640ce6f0745a6672d89a5b73389b",
+    "experiments/E016_batch-flow/results/flow-001/raw/stdout.log": "be625b833decd0c21d87d03df4f4e02abf35aa88409cb9b01be1ec2bd01f56dc",
+    "experiments/E016_batch-flow/results/flow-001/raw/timelines.npz": "79a2bdb878c48c76e42950fb295233809a1aefc45894e3e5a84ae021158e39cd"
+  }
+}

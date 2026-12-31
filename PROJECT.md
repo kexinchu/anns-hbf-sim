@@ -2,6 +2,8 @@
 
 ## Current State
 
+2026-12-31 UTC。已提交模拟器源码、实验登记和论文设计章。`results/` 改为只跟踪小型 provenance；大数组留在本地，清单见 [experiment-raw-local.md](manifests/experiment-raw-local.md)。导航仍见 [地图](docs/MAP.md)。未改实验结论。G3 HOLD。
+
 2026-12-31 UTC。仓库导航已补：[地图](docs/MAP.md)、[设计谱系](docs/DESIGN_LINEAGE.md)、[src 分类](src/README.md)。实验目录、冻结源码和原始运行保持原位。主检出与 2b70 从 E028 起编号重叠，引用须写完整路径。未改模拟器、论文或实验结论。G3 HOLD。
 
 2026-12-29 UTC。[T237 设计细化计划](docs/research/fast28-design-details-20261229/README.md) 经 Designer 推演、Reviewer 三轮独审通过。沿 T236 三小节细化供数、刷新与回收。[两页示例](docs/research/fast28-design-details-20261229/walkthrough.pdf)已复算，未改正式稿。新联合对照、跨代安全与稳态服务尚待验证。G3 HOLD。
@@ -1067,3 +1069,4 @@ env OPENBLAS_NUM_THREADS=1 .venv/bin/python experiments/E013_selective-return/an
 - S153 2026-12-29 UTC，T236。沿用 T235 两句衔接，合并概览和设计为[第 4 章](paper/sections/design.tex)。独审和 make verify 通过，正式 PDF 的第 3–5 页与审阅版渲染一致。未运行实验。
 - S154 2026-12-29 UTC，T237。交付[第三版设计细化计划](docs/research/fast28-design-details-20261229/README.md)，核对批内合并与逐页额度反例、暂存交付及限时窗口。独审通过，T236 保持原样。未运行性能实验。
 - S155 2026-12-31 UTC。补仓库导航：[docs/MAP.md](docs/MAP.md)、[docs/DESIGN_LINEAGE.md](docs/DESIGN_LINEAGE.md)、[src/README.md](src/README.md)。标明当前模拟器、主检出设计版本、2b70 刷新旁支和编号冲突。未移动实验目录或冻结源码，未改论文与实验结论。
+- S156 2026-12-31 UTC。提交模拟器与实验登记；论文设计章提交到独立仓库。`results/` 取消全局忽略，只跟踪小型 provenance，大文件写入 [本地清单](manifests/experiment-raw-local.jsonl)。

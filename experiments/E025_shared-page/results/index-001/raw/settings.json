@@ -1,0 +1,15 @@
+{
+  "task": "T071",
+  "n": 30000000,
+  "features": 512,
+  "components": 96,
+  "page_rows": 4,
+  "projection_chunk": 16384,
+  "pack_pages": 65536,
+  "layout": "E004 tuple-slot, original ID stable within a tuple",
+  "page": "[N/4,4,14] little endian uint32, E023 index-003 row ABI in physical order",
+  "box": "[N/4,2,96] signed int8, min and max over 4 rows of clip(floor(256*P*x),-128,127), FP64 accumulation",
+  "decode": "lo == -128 ? -2 : lo/256, hi == 127 ? +2 : (hi+1)/256",
+  "inputs": "no query or answer inputs, only DB, layout and PCA metadata",
+  "criterion": "E004 placement and E023 input hashes match, permutation complete, intervals enclose all bins and sampled FP64 projections, sampled decoded row errors conservative"
+}

@@ -1,0 +1,53 @@
+{
+  "run_id": "whole-001",
+  "experiment_id": "E018",
+  "status": "completed",
+  "created_at": "2026-12-16T20:11:19.561453+00:00",
+  "started_at": "2026-12-16T20:11:19.590348+00:00",
+  "finished_at": "2026-12-16T20:11:42.847178+00:00",
+  "command": "bash experiments/E018_streaming-slots/code/reserve.sh whole-001 simwhole",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E018_streaming-slots/configs/grid.json": "ba2db1c98106c842cd05a4a34d503c01be856ca87045fb3af113412829ab97a9",
+      "experiments/E018_streaming-slots/code/run.py": "d2bd6200555077ae6e1135e2812c1d5e38eaef400cb55fe30fe5e4123f9ba6b4",
+      "experiments/E018_streaming-slots/code/reserve.sh": "462fc0fd54e240060cc853a7b11a7896ab2d6f4b97227f1b25c3594fc0616c93",
+      "experiments/E017_accelerator-scaling/configs/model.json": "f26512bdb108faf9cb72158b1737f32b163520be2b18c442e98a20b13e17111f",
+      "experiments/E018_streaming-slots/code/simwhole.py": "bd50431b8bb8876e8389600e0a23c2aa72d094d224988abee7df2c09ab84c333",
+      "experiments/E018_streaming-slots/code/slabs.py": "1843c30800ef1a992bcff466774a173eaf8b7a728819263fffd88cee53bce0c8",
+      "experiments/E018_streaming-slots/code/work.py": "8ed79b3e92f2d7d831598c368071fe4194aade1260914d7ea834d39ea1eaec2d"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "lock": null
+  },
+  "dataset": {
+    "name": "E016 LAION 30M SPANN p35 1024 paired queries",
+    "sha256": {
+      "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz": "01a3eff420bd07d66c9aa8937647d6444a4a6470af1412cde3851b5770fda56d",
+      "experiments/E016_batch-flow/results/edge-001/raw/trace.npz": "f0e1e72a1750dc52ae64f7575e7cf854aaa823d69031964d5032052dff01ebd0",
+      "experiments/E017_accelerator-scaling/results/ticks-001/raw/projections.npz": "3a320f88b808e83be475b26189e03cb084c112f62347a26ff7bbb986480242f4",
+      "experiments/E017_accelerator-scaling/analysis/primary.csv": "c44fad93ddcf9eb19ff302ac46d938557d4f47fbb2368ae5aff644a90612f3a8",
+      "experiments/E017_accelerator-scaling/results/ticks-001/raw/fit.csv": "db796829afde548d27ec34e7e244c07663d37e3f82b18ac42924aa1d66fa35f6"
+    }
+  },
+  "config_paths": [
+    "experiments/E018_streaming-slots/configs/grid.json",
+    "experiments/E017_accelerator-scaling/configs/model.json"
+  ],
+  "raw_paths": [
+    "experiments/E018_streaming-slots/results/whole-001/raw/slabs.json",
+    "experiments/E018_streaming-slots/results/whole-001/raw/slabs.npz",
+    "experiments/E018_streaming-slots/results/whole-001/raw/stdout.log"
+  ],
+  "notes": "Input provenance in E016 gpu-001 and edge-001. H200+HBF is simulated. Child command /home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E018_streaming-slots/code/simwhole.py experiments/E018_streaming-slots/results/whole-001/raw",
+  "raw_sha256": {
+    "experiments/E018_streaming-slots/results/whole-001/raw/slabs.json": "cee6d4f9a8cdd4e0240c57e30234b94cd2ab4bdea2b0b010808268f474687937",
+    "experiments/E018_streaming-slots/results/whole-001/raw/slabs.npz": "f652aff31c84e5fcdb2453312a69c388b42edf7c69d0dfce1d9187e7e9db795d",
+    "experiments/E018_streaming-slots/results/whole-001/raw/stdout.log": "eeab57803d059d1dc8bb1566c91a2268576b2c8699c153d8c3d57aeaa8f51ac1"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "rows": 30000000,
+  "postings": 82527928,
+  "batch": 64,
+  "window": 2,
+  "queries": 2048,
+  "unique_queries": 1024,
+  "layouts": [
+    "old",
+    "new"
+  ],
+  "pages": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "capacity": 1048576,
+  "slab": 524288,
+  "pivot_margin": 0.003,
+  "band_margin": 0.0001,
+  "eps2": 0.0001,
+  "seed_rank": 10,
+  "split": "one decision per query/list/physical block across both slabs. Group stats assigned to first slot",
+  "guard": "reject if max(sq full interval gap, sum of 8 sq subspace interval gaps) > kth squared distance + eps2",
+  "encoding": "layout.pages.i32, layout.mask.u8, layout.refs.u16 are sorted active slots in original batch order, little endian. delta.npz keys old_1, new_1 etc unsigned 64-bit global slot<<24 | refs<<8 | mask. Includes slots with changes in multiplicity only.",
+  "diagnostic": "ideal: retain a group iff any full distance <= current threshold. Does not affect decisions."
+}

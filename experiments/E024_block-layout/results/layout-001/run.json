@@ -1,0 +1,82 @@
+{
+  "run_id": "layout-001",
+  "experiment_id": "E024",
+  "status": "completed",
+  "created_at": "2026-12-17T02:26:56.702636+00:00",
+  "started_at": "2026-12-17T02:26:57.247495+00:00",
+  "finished_at": "2026-12-17T02:31:03.124190+00:00",
+  "command": ".venv/bin/python -B experiments/E024_block-layout/code/layout.py layout-001",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E024_block-layout/code/layout.py": "b35404086f191f822bac583ec3ead902697008f634f88f20f9df4dfcf9dcd745",
+      "experiments/E024_block-layout/code/layout.cpp": "6f3c733b0b3b315f81ca7d20e9c8d62674243da87eefae9a284b1fa52c004633"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "threads": 2,
+    "lock": "/tmp/anns-e024-layout.lock",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "compile_flags": [
+      "g++",
+      "-O3",
+      "-std=c++17",
+      "-mavx2",
+      "-mf16c",
+      "-mfma",
+      "-fopenmp",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fPIC",
+      "-shared",
+      "experiments/E024_block-layout/code/layout.cpp"
+    ]
+  },
+  "dataset": {
+    "name": "LAION 30M FP16, SPANN original posting order, E023 radii",
+    "db": [
+      "build/laion-ivf/scale/data/30m.f16",
+      30720000000,
+      1796948920720712555
+    ],
+    "fixture": [
+      "build/tier30/spann/posting.f16.img",
+      85067132928,
+      1797388633533957892
+    ],
+    "sha256": {
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/index/SPTAGHeadVectors.bin": "0e2ee7abc759a203d7170c6b28a06de372380cd3c01ca90852e1023f39c47b28",
+      "experiments/E023_page-prune/results/index-003/raw/radius.f16": "ed81a24042afc01f52ee76ff4e1cbf247621abca0f0a336cf4ca06c5b5e1e303",
+      "experiments/E023_page-prune/results/index-003/run.json": "06c4942cf7cb2bdbf61d15d7649be5be38a4402dea10a340e7a961430b7ea7cb",
+      "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json": "71e5a5c50d003f1a8c113201d78d0a6086b31ec2e0fe3bfd8f343b3ec0331a79"
+    }
+  },
+  "config_paths": [
+    "experiments/E024_block-layout/results/layout-001/raw/settings.json"
+  ],
+  "raw_paths": [
+    "experiments/E024_block-layout/results/layout-001/raw/bands.u8",
+    "experiments/E024_block-layout/results/layout-001/raw/groups.json",
+    "experiments/E024_block-layout/results/layout-001/raw/inverse.i32",
+    "experiments/E024_block-layout/results/layout-001/raw/settings.json",
+    "experiments/E024_block-layout/results/layout-001/raw/stdout.log",
+    "experiments/E024_block-layout/results/layout-001/raw/summary.json"
+  ],
+  "notes": "No query inputs. FP16 files by size and mtime, cross-check E023 manifest, every posting ID and sampled data rows. Full metadata file hashes.",
+  "raw_sha256": {
+    "experiments/E024_block-layout/results/layout-001/raw/bands.u8": "c4550ec007f595b9c3a8978a1f24b762a22c3d16309c1f0286328b2c1246417e",
+    "experiments/E024_block-layout/results/layout-001/raw/groups.json": "f6b9f88ad899f4d861d709781f4af992c11ea4419375ffd63d19efdba578892c",
+    "experiments/E024_block-layout/results/layout-001/raw/inverse.i32": "92d95d5f1dc1c117db8881d90bd05ae9d8918a90c5977e748ac0fd649a738f2d",
+    "experiments/E024_block-layout/results/layout-001/raw/settings.json": "a57cb72983f5caa671318f5b0c080d4dafe1dc0f3eca1d3cee190831573b0e83",
+    "experiments/E024_block-layout/results/layout-001/raw/stdout.log": "dd7d90bd092d918ff548094f9a0c0158cc401c7a3d3bcb60559c60220af0ce9d",
+    "experiments/E024_block-layout/results/layout-001/raw/summary.json": "c00cb248c495af34a8cfc3f5b376e7e2c9dbf2b10387a28560b2ac714f2ef211"
+  }
+}

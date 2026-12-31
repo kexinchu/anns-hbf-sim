@@ -1,0 +1,11 @@
+{
+  "task": "T075",
+  "workload": "E016 SPANN p35, frozen route, 2x1024",
+  "thresholds": [
+    "seed",
+    "first",
+    "final"
+  ],
+  "objective": "How many physical reads could any whole-list rule save while keeping EVERY row with d²<=threshold? All thresholds use hindsight, none are online estimates.",
+  "controls": "E025 per-cohort physical unions and all oracle-001 seed-empty list counts, threshold nesting."
+}

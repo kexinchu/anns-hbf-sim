@@ -1,0 +1,95 @@
+{
+  "run_id": "gpu-hot-001",
+  "experiment_id": "E028",
+  "status": "completed",
+  "created_at": "2026-12-17T23:53:26.235390+00:00",
+  "started_at": "2026-12-17T23:53:26.503112+00:00",
+  "finished_at": "2026-12-17T23:58:16.096538+00:00",
+  "command": "bash experiments/E028_bank-feedback/code/gpu-reserve.sh gpu-hot-001 hot",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E028_bank-feedback/configs/gpu.json": "a0f72dfaf880c49894e8fcd04b4a26ce957628f60b6ad89358f72ea246cc67cc",
+      "experiments/E016_batch-flow/configs/grid.json": "6bd28d6bb4cea8bcd51ba0fff306917e74be913d6b5c40229ea3f27567054e8c",
+      "experiments/E028_bank-feedback/code/gpu.py": "13a786a8362d2a65125119da7b3748ac557c4a368098c7cc37053294b74d7030",
+      "experiments/E028_bank-feedback/code/gpu-run.py": "86f3db44511605014fee72fa6a39bbf672278c8d70243b6bce01a5d6aa9799b9",
+      "experiments/E028_bank-feedback/code/gpu-reserve.sh": "4ddad3f1710600aad8a86ce9585bc54ba2e9c5b8fb9caeea5aca44b7f0c3937b",
+      "experiments/E028_bank-feedback/code/prefix.cu": "2d4d1139bad35c938b20f045f2357e550492bc1278afd188c53c0db60b2b0d28",
+      "experiments/E008_gpu-single-copy/code/layout.cu": "84d6e3bb06d9433056807283fb67121e2d37d513a01be84f88f0416b4322aeb3",
+      "experiments/E013_selective-return/code/select.cu": "e770af4694633cc93e55c4937dee2b664db11b1aedc0ed940f8aa0e520faf172",
+      "experiments/E016_batch-flow/code/bench.py": "35721ee323d93c090350bd2b20267e4c4b4d3a8d5428638cd697d93dd26c5434",
+      "experiments/E018_streaming-slots/code/stream.cu": "da78705267856ede4cbb31d7355d6ea26df1b6330dc2d05a48c9b85d8822864b",
+      "experiments/E021_software-feed/code/front.cu": "abc16e69896d60f761c8d9d2de183627d3c155034f8f0cd79d65a2489a82767c",
+      "experiments/E022_fused-pairs/code/fuse.cu": "03661b68ee92ed6e7c1e70a051226c308b42428499b3b19667a9a173d699fb9d",
+      "experiments/E022_fused-pairs/code/split.cu": "34cdbb5d8d45a49a0bbf8207f5deaf033d19c957d15058e6321369cf2837e898",
+      "experiments/E023_page-prune/code/filter.cu": "ecab28f6605ca91a06fad8c4dcc3001f3ca2c5a742b905315446c5b3ce01d9f5",
+      "experiments/E025_shared-page/code/shared.cu": "f6ac427e2c40cdc09ea4d3a0f62ad9e46c71ea11488c68c8cb44e41943b95f82",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.py": "6b421b70e214f486520252a1382bc94d4d60bc52ce13c7b1e78147854cb67b51",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.cu": "b3322e7d86556e54ec32edd57db98ee2d2c06e5af99727a89110cf6c61d3fcc7",
+      "experiments/laion-ivf-rabitq/tier-frontier/graph30/env.sh": "6a55ed9e5114737b5f362efc449c5f311b50217a8aaaad7de4547e249c9085fe",
+      "experiments/E028_bank-feedback/code/gpu-hot.py": "342544a6a86bca0e8e3cba2dc190e31c3405f9282fc3f0d20f5692c4356ca637",
+      "experiments/E028_bank-feedback/configs/gpu-versions/gpu-hot-001/gpu.json": "a0f72dfaf880c49894e8fcd04b4a26ce957628f60b6ad89358f72ea246cc67cc",
+      "experiments/E028_bank-feedback/configs/gpu-versions/gpu-hot-001/gpu.py": "13a786a8362d2a65125119da7b3748ac557c4a368098c7cc37053294b74d7030",
+      "experiments/E028_bank-feedback/configs/gpu-versions/gpu-hot-001/gpu-run.py": "86f3db44511605014fee72fa6a39bbf672278c8d70243b6bce01a5d6aa9799b9",
+      "experiments/E028_bank-feedback/configs/gpu-versions/gpu-hot-001/gpu-reserve.sh": "4ddad3f1710600aad8a86ce9585bc54ba2e9c5b8fb9caeea5aca44b7f0c3937b",
+      "experiments/E028_bank-feedback/configs/gpu-versions/gpu-hot-001/prefix.cu": "2d4d1139bad35c938b20f045f2357e550492bc1278afd188c53c0db60b2b0d28",
+      "experiments/E028_bank-feedback/configs/gpu-versions/gpu-hot-001/gpu-hot.py": "342544a6a86bca0e8e3cba2dc190e31c3405f9282fc3f0d20f5692c4356ca637"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "lock": "build/laion-ivf/scale/data/30m.gpu.lock",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "gpu_start": "name, driver_version, memory.total [MiB], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 8188 MiB, 7807 MiB, 2535 MHz, 8001 MHz, 52, 0 %",
+    "gpu_processes": "pid, used_gpu_memory [MiB]",
+    "fixture": [
+      "build/tier30/spann/posting.f16.img",
+      85067132928,
+      1797388633533957892
+    ],
+    "gpu_end": "name, driver_version, memory.total [MiB], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 8188 MiB, 7807 MiB, 2535 MHz, 8001 MHz, 55, 56 %"
+  },
+  "dataset": {
+    "name": "E016 LAION 30M SPANN p35 1024 paired queries",
+    "sha256": {
+      "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json": "71e5a5c50d003f1a8c113201d78d0a6086b31ec2e0fe3bfd8f343b3ec0331a79",
+      "experiments/E020_return-path/results/owners-001/raw/summary.json": "f3054a8bda35d4bc6ffc87db81f6f0a4d7fcb8d68d0327958a7a03a8fabee889",
+      "experiments/E025_shared-page/results/gpu-001/run.json": "ae6bce597f105634bcf631c643db81641823a99207e318fdb3377cab014fe9b7",
+      "experiments/E025_shared-page/results/gpu-001/raw/trace.npz": "d141612d14dab9dbd1a5310c0656491f5713515e59497fce1a5bb84458258f61",
+      "experiments/E025_shared-page/results/gpu-001/raw/old.pages.i32": "9a9e5b406e542774f2df77449d0fcc725a2ad48cffb2dddfddd07a80a7c97c2b",
+      "experiments/E025_shared-page/results/gpu-001/raw/masks.u8": "16a1db6f9e7601e9189468462177e807620d67f2b9c3017a2e3d61f2d23e5b10",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/tier30/spann/index/SPTAGHeadVectors.bin": "0e2ee7abc759a203d7170c6b28a06de372380cd3c01ca90852e1023f39c47b28",
+      "build/tier30/spann/index/HeadIndex/graph.bin": "a21b617a62c4d001e7ccd472ef65beacd8c44b9c40002a878139c4205d058145",
+      "build/tier30/spann/index/HeadIndex/tree.bin": "2ad91384433e730990b05525c0a164368e6a3c9513e9cf966864d8d52c1ad6e3",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f",
+      "build/laion-ivf/graph-v1/query.npy": "cdaa0e094121c3c296dcabcba6d99dfb381649a1590486ccc060fa805ba91dce",
+      "experiments/E028_bank-feedback/results/gpu-001/run.json": "e0c8f045703a5d2bcbb9011d7bab486771ca4ce84ed6a98c7565888850cd355a",
+      "experiments/E028_bank-feedback/results/gpu-001/raw/timing.csv": "69b132f8f93da23a5b6c9fe6d1c024a808de18c8ef417b45db24dbce877934d5",
+      "experiments/E028_bank-feedback/results/gpu-001/raw/p960.u8": "05c4a859089fcee27fb2d34a44e66bb8a6e7b2a8ce9d5b02f89bcdfea796290a",
+      "experiments/E028_bank-feedback/results/gpu-001/raw/p768.u8": "5cf974fa229178263b2d9883a9ddfd733d96d3de2c8f076850e353da82662a5e",
+      "experiments/E028_bank-feedback/results/gpu-001/raw/p640.u8": "e38b81c13844661cd9ac6abc94c1b817c28f36f1b3db527e269aad642a75b461",
+      "experiments/E028_bank-feedback/results/gpu-001/raw/p512.u8": "42230a481ced8cc90d7aa7ca3a56bf8838f5b06d9086efda9d79180f35d24513",
+      "experiments/E028_bank-feedback/results/gpu-001/raw/p256.u8": "d425c0bda871c067b22b40c99959efbace8b85dd907c0e1ef82d699b29dc2a05",
+      "experiments/E028_bank-feedback/results/gpu-001/raw/p64.u8": "2f6fbaa12a76732b494da8ac8caf184520d6627592690b36a58efbc5e5e45d68",
+      "experiments/E028_bank-feedback/results/gpu-001/raw/p384.u8": "634f7331d6864bea0e1a9ec792bae6e90763065a826f385e1c81a98945f1db65"
+    }
+  },
+  "config_paths": [
+    "experiments/E028_bank-feedback/configs/gpu.json"
+  ],
+  "raw_paths": [
+    "experiments/E028_bank-feedback/results/gpu-hot-001/raw/hot.csv",
+    "experiments/E028_bank-feedback/results/gpu-hot-001/raw/stdout.log"
+  ],
+  "notes": "Physical E004 pages, E025 routing and keys. Local RTX GPU only. Child command /home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E028_bank-feedback/code/gpu-hot.py experiments/E028_bank-feedback/results/gpu-hot-001/raw hot",
+  "raw_sha256": {
+    "experiments/E028_bank-feedback/results/gpu-hot-001/raw/hot.csv": "7f6d6a4c7bf6702ea51398a7680fc8a17969e55df7f0ae41d611e6596d2baeaf",
+    "experiments/E028_bank-feedback/results/gpu-hot-001/raw/stdout.log": "4ed6133268c1a648c47121c121c594ed3052cbab3125850fb2ee99439db5e7c6"
+  }
+}

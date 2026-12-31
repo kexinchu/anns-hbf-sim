@@ -1,0 +1,58 @@
+{
+  "run_id": "tighten-001",
+  "experiment_id": "E026",
+  "status": "completed",
+  "created_at": "2026-12-17T03:53:15.186174+00:00",
+  "started_at": "2026-12-17T03:53:15.252014+00:00",
+  "finished_at": "2026-12-17T03:53:27.196574+00:00",
+  "command": ".venv/bin/python -B experiments/E026_route-gate/code/tighten.py tighten-001",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E026_route-gate/code/tighten.py": "989b3dfc8a13e631a037a9a3778249eaf1e04b81c203527d59f72ef812e9f53c",
+      "experiments/E026_route-gate/configs/grid.json": "8e15d47012365fb747ec6930ba53061bdbcc07542f7b6d353e39eded3b4ed298",
+      "experiments/E023_page-prune/verification/ref.py": "b0fc842af69baa914e8d13f3edd6428271a88a8ecd861d2fbbb39fbebafda581",
+      "experiments/E026_route-gate/configs/versions/tighten-001/grid.json": "8e15d47012365fb747ec6930ba53061bdbcc07542f7b6d353e39eded3b4ed298",
+      "experiments/E026_route-gate/configs/versions/tighten-001/tighten.py": "989b3dfc8a13e631a037a9a3778249eaf1e04b81c203527d59f72ef812e9f53c"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "lock": "/tmp/anns-e026-tighten.lock",
+    "threads": 1
+  },
+  "dataset": {
+    "name": "LAION 30M, SPANN p35 / E016, E023",
+    "sha256": {
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "experiments/E023_page-prune/verification/oracle.npz": "607c7dab7d412f804036b2e17d5bfbf9d5aa97770ab9209c6e49823b60520973",
+      "experiments/E023_page-prune/results/index-003/raw/radius.f16": "ed81a24042afc01f52ee76ff4e1cbf247621abca0f0a336cf4ca06c5b5e1e303",
+      "experiments/E023_page-prune/results/index-003/run.json": "06c4942cf7cb2bdbf61d15d7649be5be38a4402dea10a340e7a961430b7ea7cb",
+      "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz": "01a3eff420bd07d66c9aa8937647d6444a4a6470af1412cde3851b5770fda56d",
+      "experiments/E016_batch-flow/results/gpu-001/raw/pages.i32": "f0c77b1ec726b829e29b4079a59e6537eaf60103c5e09bfd9f6997d67bcf1200",
+      "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json": "71e5a5c50d003f1a8c113201d78d0a6086b31ec2e0fe3bfd8f343b3ec0331a79",
+      "build/laion-ivf/graph-v1/query.npy": "cdaa0e094121c3c296dcabcba6d99dfb381649a1590486ccc060fa805ba91dce",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f"
+    }
+  },
+  "config_paths": [
+    "experiments/E026_route-gate/configs/grid.json"
+  ],
+  "raw_paths": [
+    "experiments/E026_route-gate/results/tighten-001/raw/stdout.log",
+    "experiments/E026_route-gate/results/tighten-001/raw/summary.csv",
+    "experiments/E026_route-gate/results/tighten-001/raw/tight.npz"
+  ],
+  "notes": "CPU trace feasibility only. Secondary diagnostic: tighten the threshold with ten static posting witnesses per head. No performance timing.",
+  "raw_sha256": {
+    "experiments/E026_route-gate/results/tighten-001/raw/stdout.log": "2d7dcffe5e803064f4264ffbd93851f060c0b424b13f416637a189b9558f193e",
+    "experiments/E026_route-gate/results/tighten-001/raw/summary.csv": "314053e0372d9e24d5d5fef032408d2aa117e10cae8e719482847902938b2fb1",
+    "experiments/E026_route-gate/results/tighten-001/raw/tight.npz": "9f11a6aba4ca08a93750336cf0ffda967cd80a51bf984e1b5387cb9dc8ffc7f2"
+  }
+}

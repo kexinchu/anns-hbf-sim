@@ -64,6 +64,8 @@ E036 是详细读路径的起点。E037 检查单栈 3 TB/s 假设。后续 ANNS
 
 每个编号实验目录保留自己的 `code/`、`configs/`、`results/`、`analysis/`、`verification/`。运行时会把当时的 `src/` 快照写进 `results/<run>/raw/source/`。这些副本是证据，不是待合并的重复代码。
 
+`results/` 里的 `run.json`、小 CSV/TXT 和源码快照进入 Git。`.npz`、`.bin`、`.i32` 等大数组留在本机，清单见 [manifests/experiment-raw-local.md](../manifests/experiment-raw-local.md)。
+
 复现时以该实验 README 和 `run.json` 记录的路径、哈希为准。不要用当前 `src/` 静默替换某次运行的源码。
 
 ### 4. 历史路径

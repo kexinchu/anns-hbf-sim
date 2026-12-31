@@ -1,0 +1,49 @@
+{
+  "run_id": "gpu-001",
+  "experiment_id": "E029",
+  "status": "failed",
+  "created_at": "2026-12-21T21:04:09.337801+00:00",
+  "started_at": "2026-12-21T21:04:09.348217+00:00",
+  "finished_at": "2026-12-21T21:15:25.917172+00:00",
+  "command": ".venv/bin/python -u -B experiments/E029_ivf-device-pages/code/live.py /home/kexin/anns-hbf-sim/experiments/E029_ivf-device-pages/results/gpu-001/raw --n 1024 --passes 2 --warmup 4",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": -15,
+  "source_versions": {
+    "experiments/E029_ivf-device-pages/code/live.py": "c63f2f24fffec3b07c6e6c9e14ddc797b7ece9063888b9c109d5b7b7892f70e4",
+    "experiments/E029_ivf-device-pages/code/live_host.cpp": "2b366563f14bb4180571136399826171d0910944b3f4008fdcf86c25afd5ad28",
+    "experiments/E029_ivf-device-pages/code/pages.cu": "a721046364e40a7a3c47e2381020b84a2bc0eb34dbf3164b941e72bc2f6bcb6b",
+    "experiments/E029_ivf-device-pages/code/pages.py": "2ca177dc3dca9f55f75ceb375555adb055e5bd4ce651b0c4244ca708b7642fbd",
+    "experiments/E029_ivf-device-pages/code/queue_test.py": "2847b25960d040d990f1b74c0fd0830966db18347ebe7cf879de54aab3b1e833",
+    "experiments/E029_ivf-device-pages/code/record.py": "b838b6fe24f1c8f6a355502d9ae55801b89fe5fc0eef6ec3e92a34344a3cb4ce",
+    "experiments/E029_ivf-device-pages/configs/paired.json": "ac2b8491c4fdedbebf78ea211b13d32c85fd47adcd57f76e90bbf48695317859",
+    "experiments/laion-ivf-rabitq/scale256/spill.py": "3c800f7184eb3be136519a09df71aa5ded3bee46fe601fe8bd8511f931be0c39",
+    "experiments/laion-ivf-rabitq/scale/bench.py": "605fbc9ecad4f1ad0d0e213545d390c434c0d2a6739601dd1b2f6a0a127f1e1e",
+    "experiments/laion-ivf-rabitq/scale256/stream30/media.cpp": "39c1e09aa0002cf436367c35e152d1ec1a2dbdd28d1ed1e7959db30892ea7d57",
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584"
+  },
+  "environment": {
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "lock": "/home/kexin/anns-hbf-sim/build/laion-ivf/scale/data/30m.gpu.lock",
+    "python": "3.12.3",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, GPU-c92e615d-4922-b2cd-79f0-68c00e6f81e4, 595.99.02, 2 MiB, 8188 MiB",
+    "other_gpu_apps": ""
+  },
+  "dataset": {
+    "name": "LAION 30M IVF-RaBitQ, nprobe=350",
+    "config": "configs/paired.json",
+    "archive": "build/tier-frontier/ivf/warm30m/30m.p350.w256.n1024.npz"
+  },
+  "config_paths": [
+    "experiments/E029_ivf-device-pages/configs/paired.json"
+  ],
+  "raw_paths": [
+    "experiments/E029_ivf-device-pages/results/gpu-001/raw/batches.csv",
+    "experiments/E029_ivf-device-pages/results/gpu-001/raw/live_host.so",
+    "experiments/E029_ivf-device-pages/results/gpu-001/raw/run.log",
+    "experiments/E029_ivf-device-pages/results/gpu-001/raw/sources.tar.gz"
+  ],
+  "notes": "See captured command and log. GPU calls run under the project device lock.",
+  "elapsed_s": 674.7342060268857
+}

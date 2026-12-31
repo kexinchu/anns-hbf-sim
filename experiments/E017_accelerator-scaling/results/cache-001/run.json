@@ -1,0 +1,53 @@
+{
+  "run_id": "cache-001",
+  "experiment_id": "E017",
+  "status": "completed",
+  "created_at": "2026-12-16T18:56:33.048228+00:00",
+  "started_at": "2026-12-16T18:56:33.077049+00:00",
+  "finished_at": "2026-12-16T18:56:53.074397+00:00",
+  "command": "bash experiments/E017_accelerator-scaling/code/reserve.sh cache-001 cache",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E017_accelerator-scaling/configs/model.json": "f26512bdb108faf9cb72158b1737f32b163520be2b18c442e98a20b13e17111f",
+      "experiments/E017_accelerator-scaling/code/run.py": "d6be1dbf94af45429675c46b19eca65e95e3236e709fc6a1a70a92ab1be5cc6a",
+      "experiments/E017_accelerator-scaling/code/reserve.sh": "e052d6a3e94913a8a8d076de681a436ff98a19e1d21a13150c0ab53d7f7b4138",
+      "experiments/E017_accelerator-scaling/code/media_cache.py": "262d765677f54dd7c479a2a3165e7138290b7255dff6c656655ca1e4d5ae6b03",
+      "experiments/E016_batch-flow/code/media.cpp": "42ef67b8af5e6e05f6cc9aea026ba1aadf9b401543c06eb3ae0201bbaafe3849"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "lock": null
+  },
+  "dataset": {
+    "name": "E016 LAION 30M SPANN p35 1024 queries, paired",
+    "sha256": {
+      "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz": "01a3eff420bd07d66c9aa8937647d6444a4a6470af1412cde3851b5770fda56d",
+      "experiments/E016_batch-flow/results/edge-001/raw/trace.npz": "f0e1e72a1750dc52ae64f7575e7cf854aaa823d69031964d5032052dff01ebd0",
+      "experiments/E016_batch-flow/results/gpu-001/raw/pages.i32": "f0c77b1ec726b829e29b4079a59e6537eaf60103c5e09bfd9f6997d67bcf1200",
+      "experiments/E016_batch-flow/results/edge-001/raw/pages.i32": "2fb89a5b495ea41ab7a8b94514be24f456fd3eade95e4572ccb46b952faeb0f3",
+      "experiments/E016_batch-flow/results/flow-001/raw/timelines.npz": "79a2bdb878c48c76e42950fb295233809a1aefc45894e3e5a84ae021158e39cd",
+      "experiments/E016_batch-flow/results/edge-flow-001/raw/timelines.npz": "02b1a8d7ded570556900e46be6a94059b06a90fb581fa24be43ed64d9e423e47"
+    }
+  },
+  "config_paths": [
+    "experiments/E017_accelerator-scaling/configs/model.json"
+  ],
+  "raw_paths": [
+    "experiments/E017_accelerator-scaling/results/cache-001/raw/edge-001.npz",
+    "experiments/E017_accelerator-scaling/results/cache-001/raw/gpu-001.npz",
+    "experiments/E017_accelerator-scaling/results/cache-001/raw/media-cache.json",
+    "experiments/E017_accelerator-scaling/results/cache-001/raw/stdout.log"
+  ],
+  "notes": "Raw E016 workload provenance in E016 gpu-001, edge-001. H200 is simulated. Child command: /home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E017_accelerator-scaling/code/media_cache.py experiments/E017_accelerator-scaling/results/cache-001/raw --workers 2",
+  "raw_sha256": {
+    "experiments/E017_accelerator-scaling/results/cache-001/raw/edge-001.npz": "8349f7bcadbee4b45d35801ecf9ca9cc9510864c52819ff5b792330caa114f32",
+    "experiments/E017_accelerator-scaling/results/cache-001/raw/gpu-001.npz": "cc5d59c7dd3f40b2bb9019a20cf2521c708627e26bbb23a90c604da720ef661c",
+    "experiments/E017_accelerator-scaling/results/cache-001/raw/media-cache.json": "36c600f581576d2c56c54336cf652ce30b66e7b7ce5db2b5866434d18472d16b",
+    "experiments/E017_accelerator-scaling/results/cache-001/raw/stdout.log": "58a14af460407c55bc2e791597e22d39f7644b9e2641a2db6d46503deeb4455c"
+  }
+}

@@ -5,8 +5,29 @@ build*/
 __pycache__/
 *.pyc
 *.log
-results/
 .DS_Store
+
+# Experiment run payloads stay local. Small provenance under
+# experiments/*/results/ is tracked. Bulky arrays are listed in
+# manifests/experiment-raw-local.jsonl.
+experiments/**/results/**/*.npz
+experiments/**/results/**/*.bin
+experiments/**/results/**/*.i32
+experiments/**/results/**/*.u32
+experiments/**/results/**/*.u16
+experiments/**/results/**/*.u8
+experiments/**/results/**/*.i8
+experiments/**/results/**/*.u64
+experiments/**/results/**/*.i64
+experiments/**/results/**/*.f16
+experiments/**/results/**/*.npy
+experiments/**/results/**/*.gz
+experiments/**/results/**/*.z
+experiments/**/results/**/*.sqlite
+experiments/**/results/**/*.nsys-rep
+experiments/**/results/**/*.so
+experiments/**/results/**/*.o
+experiments/**/results/**/*.cubin
 calibration/paper-curves/**/probe.bin
 
 calibration/fcfs-index/**/probe.bin

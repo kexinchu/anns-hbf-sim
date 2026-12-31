@@ -1,0 +1,82 @@
+{
+  "run_id": "edge-001",
+  "experiment_id": "E016",
+  "status": "completed",
+  "created_at": "2026-12-16T18:10:29.415945+00:00",
+  "started_at": "2026-12-16T18:10:31.300272+00:00",
+  "finished_at": "2026-12-16T18:22:22.421757+00:00",
+  "command": "bash experiments/E016_batch-flow/code/edge.sh edge-001",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.py": "6b421b70e214f486520252a1382bc94d4d60bc52ce13c7b1e78147854cb67b51",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.cu": "b3322e7d86556e54ec32edd57db98ee2d2c06e5af99727a89110cf6c61d3fcc7",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_staged.py": "629bdd9a2764405dcc6426a7db78f9ff2eb67b295cf62b7ea02fc28cf02baf96",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.cpp": "7b8b8857ee48f94305e1329abb248e57a95fd202713a49604e9c6a8632ae254d",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.py": "cbf26612f68dddfe626996b1e80057c22492a26642f197a521a2aae0852ab14c",
+      "experiments/laion-ivf-rabitq/tier-frontier/graph30/env.sh": "6a55ed9e5114737b5f362efc449c5f311b50217a8aaaad7de4547e249c9085fe",
+      "experiments/laion-ivf-rabitq/tier-frontier/../scale256/strongdram/env.sh": "c08cfdb4f8ddf16d19f426279ca443183187b539652d98c9b1a6a73011a61557",
+      "experiments/E016_batch-flow/code/edge_run.py": "59c2899a10ca60923c5a363e54edbb6f55c1009d1d3fa42dd3d93f75d38e9d5e",
+      "experiments/E016_batch-flow/code/run.py": "91325fa20daf8325ca78b7603219ef5a9d4ade2a40a7314b4e63562ccac72005",
+      "experiments/E016_batch-flow/code/flow.py": "9675fdf7a72bc3068a6c12a949582b76305f3ad2593d54ab77659ac2824b5469",
+      "experiments/E016_batch-flow/code/bench.py": "35721ee323d93c090350bd2b20267e4c4b4d3a8d5428638cd697d93dd26c5434",
+      "experiments/E016_batch-flow/code/model.py": "ab5b4549d9c44f86fbd4a7a21968ea0ceb3111e704b73ee00d5a522b8ef1b06d",
+      "experiments/E016_batch-flow/code/media_test.py": "aa0eef60cb83665fb1516424cf00d50f1db8dd80db3e667218a25abfa38cea56",
+      "experiments/E016_batch-flow/code/edge.py": "1af62f78dc2bb41467e7e44bb5e2a54c719d274f444946b0f98d914ad7b873d1",
+      "experiments/E011_gpu-delivery/code/transport.cu": "80eccec955f865d8b820b671591c5617d3b4d1deb1042e99949a826c5c098a80",
+      "experiments/E008_gpu-single-copy/code/layout.cu": "84d6e3bb06d9433056807283fb67121e2d37d513a01be84f88f0416b4322aeb3",
+      "experiments/E016_batch-flow/code/edge.sh": "3d2573dc0a526533379c4f59e2032aa79942ff4efa2f40d89c620d0b04bf2224",
+      "experiments/E016_batch-flow/code/append.cu": "a2e212371ae4c1a9e3ba76cd9073dc6e8cbefeec4970e4ec3439350d3ad8f4df",
+      "experiments/E016_batch-flow/configs/border.json": "bb2f22e39ed2e4ad4c85d6c525c74ee508b91ae20215642455f1cdafb9906763"
+    }
+  },
+  "environment": {
+    "kernel": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "cpu": "i7-12650H",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "gpu_start": "timestamp, name, driver_version, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu\n2026/12/16 18:10:31.294, NVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 2 MiB, 13 %, 2370 MHz, 41",
+    "dependencies": "versions captured in stdout, existing project .venv",
+    "lock": "build/laion-ivf/scale/data/30m.gpu.lock",
+    "gpu_end": "timestamp, name, driver_version, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu\n2026/12/16 18:22:22.451, NVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 2 MiB, 2 %, 2550 MHz, 47"
+  },
+  "dataset": {
+    "name": "LAION 30M FP16 512-d SPANN, test q[:1024] gt[256:1280]",
+    "source": "local 30M fixed-tier benchmark",
+    "sha256": {
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/index.json": "484632bc088135de9ff15cc6e6cc542dd28b306fa08568c7d8f0c5b9c2f400cd",
+      "build/tier30/spann/index/HeadIndex/graph.bin": "a21b617a62c4d001e7ccd472ef65beacd8c44b9c40002a878139c4205d058145",
+      "build/tier30/spann/index/HeadIndex/tree.bin": "2ad91384433e730990b05525c0a164368e6a3c9513e9cf966864d8d52c1ad6e3",
+      "build/tier30/spann/index/SPTAGHeadVectors.bin": "0e2ee7abc759a203d7170c6b28a06de372380cd3c01ca90852e1023f39c47b28",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/laion-ivf/graph-v1/query.npy": "cdaa0e094121c3c296dcabcba6d99dfb381649a1590486ccc060fa805ba91dce",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f",
+      "experiments/E004_single-copy-layout/results/layout-001/raw/layout.npz": "33481f1a543e3317c8085827a27deda2925361d94fc1a6d2189c986f938e2a6f",
+      "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json": "71e5a5c50d003f1a8c113201d78d0a6086b31ec2e0fe3bfd8f343b3ec0331a79",
+      "experiments/E009_aligned-replica/results/paired-001/raw/aligned.npz": "55cb897684fc9b4327ac6e83ac8e647f925c2ffc620807d0fba279039ee59e4a",
+      "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz": "01a3eff420bd07d66c9aa8937647d6444a4a6470af1412cde3851b5770fda56d"
+    },
+    "page_image": {
+      "path": "build/tier30/spann/posting.f16.img",
+      "bytes": 85067132928,
+      "mtime_ns": 1797388633533957892
+    }
+  },
+  "config_paths": [
+    "experiments/E016_batch-flow/configs/border.json"
+  ],
+  "raw_paths": [
+    "experiments/E016_batch-flow/results/edge-001/raw/pages.i32",
+    "experiments/E016_batch-flow/results/edge-001/raw/stdout.log",
+    "experiments/E016_batch-flow/results/edge-001/raw/trace.npz"
+  ],
+  "notes": "Logged batch-stage replay; warmups excluded.",
+  "raw_sha256": {
+    "experiments/E016_batch-flow/results/edge-001/raw/pages.i32": "2fb89a5b495ea41ab7a8b94514be24f456fd3eade95e4572ccb46b952faeb0f3",
+    "experiments/E016_batch-flow/results/edge-001/raw/stdout.log": "8a43a0547b96c4ffec5bb7935f86a53c33ffae319034ef979a1b86b74fb26c2a",
+    "experiments/E016_batch-flow/results/edge-001/raw/trace.npz": "f0e1e72a1750dc52ae64f7575e7cf854aaa823d69031964d5032052dff01ebd0"
+  }
+}

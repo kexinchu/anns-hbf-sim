@@ -1,0 +1,79 @@
+{
+  "run_id": "paired-001",
+  "experiment_id": "E013",
+  "status": "completed",
+  "created_at": "2026-12-16T05:10:39.505229+00:00",
+  "started_at": "2026-12-16T05:10:41.406781+00:00",
+  "finished_at": "2026-12-16T05:16:18.979061+00:00",
+  "command": "bash experiments/E013_selective-return/code/reserve.sh paired-001",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.py": "6b421b70e214f486520252a1382bc94d4d60bc52ce13c7b1e78147854cb67b51",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.cu": "b3322e7d86556e54ec32edd57db98ee2d2c06e5af99727a89110cf6c61d3fcc7",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_staged.py": "629bdd9a2764405dcc6426a7db78f9ff2eb67b295cf62b7ea02fc28cf02baf96",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.cpp": "7b8b8857ee48f94305e1329abb248e57a95fd202713a49604e9c6a8632ae254d",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.py": "cbf26612f68dddfe626996b1e80057c22492a26642f197a521a2aae0852ab14c",
+      "experiments/laion-ivf-rabitq/tier-frontier/graph30/env.sh": "6a55ed9e5114737b5f362efc449c5f311b50217a8aaaad7de4547e249c9085fe",
+      "experiments/laion-ivf-rabitq/tier-frontier/../scale256/strongdram/env.sh": "c08cfdb4f8ddf16d19f426279ca443183187b539652d98c9b1a6a73011a61557",
+      "experiments/E013_selective-return/code/run.py": "b4b36d6b1dc0a9b47e8c01f4dbb6e93ec1b604006d0aa33b3f7049f1e887dbbd",
+      "experiments/E013_selective-return/code/bench.py": "41184469e8d26e283c76ed0847bbcfc55075053bc8a72d06e0190f91cf1ad54b",
+      "experiments/E009_aligned-replica/code/align.cu": "78fcd2d67b5884e3fa5bbce2e55937d6f7bb926487dc06b727f904cca30dfd85",
+      "experiments/E013_selective-return/code/select.cu": "e770af4694633cc93e55c4937dee2b664db11b1aedc0ed940f8aa0e520faf172",
+      "experiments/E011_gpu-delivery/code/transport.cu": "80eccec955f865d8b820b671591c5617d3b4d1deb1042e99949a826c5c098a80",
+      "experiments/E013_selective-return/code/sink.cpp": "160b978121cc299507e951f0d5d2d5db8b0d4657ff5685f7ff1e6309c3543bec",
+      "experiments/E010_partial-layout/code/partial.py": "7f22832c7b8d9dc47c8cda608f0c517f2fbd29b4789c65cfcf4c6f9fb7d3afb4",
+      "experiments/E008_gpu-single-copy/code/layout.cu": "84d6e3bb06d9433056807283fb67121e2d37d513a01be84f88f0416b4322aeb3",
+      "experiments/E001_media-crossover/code/replay.py": "01a8340996f42168bf2964294feaf7f5805f5125ba69afeeeb15b671e64e65e8",
+      "experiments/E001_media-crossover/configs/grid.json": "f458e20c8d18ea33fb6ea50e76a26e2b07c785e81d6e9504e565aaab3583868f",
+      "experiments/E013_selective-return/code/reserve.sh": "c742ea45413ebf7feb1d920cc6337795cb1ec79457f9f10854db1034bee751ee",
+      "experiments/E013_selective-return/configs/paired.json": "4e62a55781fd3626c71e209bfa200e0de4bef9e736e64d4237b99929e704acc7"
+    }
+  },
+  "environment": {
+    "kernel": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "cpu": "i7-12650H",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "gpu_start": "timestamp, name, driver_version, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu\n2026/12/16 05:10:41.400, NVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 2 MiB, 13 %, 2370 MHz, 45",
+    "dependencies": "versions captured in stdout, existing project .venv",
+    "lock": "build/laion-ivf/scale/data/30m.gpu.lock",
+    "gpu_end": "timestamp, name, driver_version, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu\n2026/12/16 05:16:18.996, NVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 2 MiB, 52 %, 2370 MHz, 51"
+  },
+  "dataset": {
+    "name": "LAION 30M FP16 512-d SPANN, test q[:1024] gt[256:1280]",
+    "source": "local 30M fixed-tier benchmark",
+    "sha256": {
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/index.json": "484632bc088135de9ff15cc6e6cc542dd28b306fa08568c7d8f0c5b9c2f400cd",
+      "build/tier30/spann/index/HeadIndex/graph.bin": "a21b617a62c4d001e7ccd472ef65beacd8c44b9c40002a878139c4205d058145",
+      "build/tier30/spann/index/HeadIndex/tree.bin": "2ad91384433e730990b05525c0a164368e6a3c9513e9cf966864d8d52c1ad6e3",
+      "build/tier30/spann/index/SPTAGHeadVectors.bin": "0e2ee7abc759a203d7170c6b28a06de372380cd3c01ca90852e1023f39c47b28",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/laion-ivf/graph-v1/query.npy": "cdaa0e094121c3c296dcabcba6d99dfb381649a1590486ccc060fa805ba91dce",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f",
+      "experiments/E004_single-copy-layout/results/layout-001/raw/layout.npz": "33481f1a543e3317c8085827a27deda2925361d94fc1a6d2189c986f938e2a6f",
+      "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json": "71e5a5c50d003f1a8c113201d78d0a6086b31ec2e0fe3bfd8f343b3ec0331a79",
+      "experiments/E009_aligned-replica/results/paired-001/raw/aligned.npz": "55cb897684fc9b4327ac6e83ac8e647f925c2ffc620807d0fba279039ee59e4a"
+    },
+    "page_image": {
+      "path": "build/tier30/spann/posting.f16.img",
+      "bytes": 85067132928,
+      "mtime_ns": 1797388633533957892
+    }
+  },
+  "config_paths": [
+    "experiments/E013_selective-return/configs/paired.json"
+  ],
+  "raw_paths": [
+    "experiments/E013_selective-return/results/paired-001/raw/batches.npz",
+    "experiments/E013_selective-return/results/paired-001/raw/stdout.log"
+  ],
+  "notes": "Logged batch-stage replay; warmups excluded.",
+  "raw_sha256": {
+    "experiments/E013_selective-return/results/paired-001/raw/batches.npz": "556a6d4ddadd773b67fcc337ba30faea8e9f7ea1470e648a52a1acad4a05d3d6",
+    "experiments/E013_selective-return/results/paired-001/raw/stdout.log": "ecf16d12e7a11e83ff8f0b58d37a2bc0a45c017d9c7eae538f5042535137d831"
+  }
+}

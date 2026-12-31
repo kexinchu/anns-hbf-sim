@@ -1,0 +1,56 @@
+{
+  "run_id": "index-002",
+  "experiment_id": "E023",
+  "status": "failed",
+  "created_at": "2026-12-17T01:47:41.511676+00:00",
+  "started_at": "2026-12-17T01:47:41.572726+00:00",
+  "finished_at": "2026-12-17T01:47:42.919008+00:00",
+  "command": ".venv/bin/python -B experiments/E023_page-prune/code/bounds.py index-002",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 1,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E023_page-prune/code/bounds.py": "5cadf75d10ab50120a4c58a91931a2d816b3b46f502bab4a480429bc6270f9ad"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "threads": 2,
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "lock": "/tmp/anns-e023-index.lock"
+  },
+  "dataset": {
+    "name": "LAION 30M original FP16, SPANN posting order",
+    "fixture": [
+      "build/tier30/spann/posting.f16.img",
+      85067132928,
+      1797388633533957892
+    ],
+    "db": [
+      "build/laion-ivf/scale/data/30m.f16",
+      30720000000,
+      1796948920720712555
+    ],
+    "sha256": {
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/tier30/spann/index/SPTAGHeadVectors.bin": "0e2ee7abc759a203d7170c6b28a06de372380cd3c01ca90852e1023f39c47b28",
+      "build/tier30/spann/index.json": "484632bc088135de9ff15cc6e6cc542dd28b306fa08568c7d8f0c5b9c2f400cd"
+    }
+  },
+  "config_paths": [
+    "experiments/E023_page-prune/results/index-002/raw/settings.json"
+  ],
+  "raw_paths": [
+    "experiments/E023_page-prune/results/index-002/raw/settings.json",
+    "experiments/E023_page-prune/results/index-002/raw/stdout.log"
+  ],
+  "notes": "Static query-independent build. Only the FP16 image uses stat + sampled values + full ID check.",
+  "raw_sha256": {
+    "experiments/E023_page-prune/results/index-002/raw/settings.json": "6f391175762808969f4a7d38564a242f6d5af75f8a5ff24999bfd7e3146882a7",
+    "experiments/E023_page-prune/results/index-002/raw/stdout.log": "12c78422275e649a54b0f0291e9ac7127774b0ec32be5d5555b0e2533d962fb9"
+  }
+}

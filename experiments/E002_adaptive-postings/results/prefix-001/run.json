@@ -1,0 +1,47 @@
+{
+  "run_id": "prefix-001",
+  "experiment_id": "E002",
+  "status": "completed",
+  "created_at": "2026-12-16T04:12:18.046281+00:00",
+  "started_at": "2026-12-16T04:14:04.382999+00:00",
+  "finished_at": "2026-12-16T04:14:07.927329+00:00",
+  "command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python experiments/E002_adaptive-postings/code/prefix.py experiments/E002_adaptive-postings/results/prefix-001/raw",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "base": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "SPTAG": "6529a77c3875d325d55e6812f57ab5dd6116e49a",
+    "experiments/E002_adaptive-postings/code/prefix.py": "3c3304390ac88b0f21527e181a84ac453f847614580099022c7caa69e9b82939",
+    "experiments/E002_adaptive-postings/code/run.py": "519594c5e3d77b0917bdb4dd610dc30df2a77be8756723c1c9cf615f9710d8fa",
+    "experiments/E002_adaptive-postings/configs/preregistered.json": "f9219cc2334537bcd9fa95290ab691600a1047fef9fe3d305b6f5e6f7be301e7",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.py": "6b421b70e214f486520252a1382bc94d4d60bc52ce13c7b1e78147854cb67b51",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_calibrate.py": "e045586ef399564f7176e39cfff9407e652cf87231d404fca0983d945f77f41b",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_materialize.py": "4b3c6b62691060352af1a2773f38c47723dd03e2d55fa1c673e73da6336a8709",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_staged.py": "629bdd9a2764405dcc6426a7db78f9ff2eb67b295cf62b7ea02fc28cf02baf96"
+  },
+  "environment": {
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "os": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "cpu_threads": 1,
+    "gpu": "offline saved routes only"
+  },
+  "dataset": {
+    "name": "LAION 30M",
+    "split": "256 calibration, 1024 evaluation",
+    "version": "manifest contains input SHA-256",
+    "manifest": "experiments/E002_adaptive-postings/results/prefix-001/raw/manifest.json"
+  },
+  "config_paths": [
+    "experiments/E002_adaptive-postings/configs/preregistered.json"
+  ],
+  "raw_paths": [
+    "experiments/E002_adaptive-postings/results/prefix-001/raw/frozen.json",
+    "experiments/E002_adaptive-postings/results/prefix-001/raw/log.txt",
+    "experiments/E002_adaptive-postings/results/prefix-001/raw/manifest.json",
+    "experiments/E002_adaptive-postings/results/prefix-001/raw/p64.npz",
+    "experiments/E002_adaptive-postings/results/prefix-001/raw/p96.npz"
+  ],
+  "notes": "Offline analysis, no GPU work. Full archived route coverage audited per query."
+}

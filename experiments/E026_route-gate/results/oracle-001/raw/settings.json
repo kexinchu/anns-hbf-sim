@@ -1,0 +1,18 @@
+{
+  "task": "T075",
+  "thresholds_squared_l2": [
+    0,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "head_prefix": [
+    0,
+    10
+  ],
+  "workload": "E016 SPANN p35 frozen routes 2x1024, 64 per batch, E004 physical order",
+  "criterion": "Preserve every final ID in retained lists or seed. A missing ID definitively changes the ordered result. No recall estimates for invalid modes.",
+  "rules": "If threshold gate fires, read only active heads within the fixed prefix and retain all ten seed keys. If not, run p35.",
+  "oracle": "Hindsight shortest head-rank prefix covering all frozen final IDs, accounting for repeated list owners. Not deployable.",
+  "metrics": "Query count triggered and changed, removed active references, physical page unions by cohort within original batches. Heads are one-based, query indices zero-based."
+}

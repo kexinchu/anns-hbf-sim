@@ -1,0 +1,65 @@
+{
+  "run_id": "layout-001",
+  "experiment_id": "E004",
+  "status": "completed",
+  "created_at": "2026-12-16T04:19:14.383038+00:00",
+  "started_at": "2026-12-16T04:24:15.682555+00:00",
+  "finished_at": "2026-12-16T04:25:06.321101+00:00",
+  "command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 12 .venv/bin/python -B experiments/E004_single-copy-layout/code/layout.py experiments/E004_single-copy-layout/results/layout-001/raw",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "experiments/E004_single-copy-layout/configs/layout.json": "6ff0f70e0e7ea310b20be445e0b169ca614142f1ec660787c9c428f19a64c1b3",
+    "experiments/E001_media-crossover/code/replay.py": "01a8340996f42168bf2964294feaf7f5805f5125ba69afeeeb15b671e64e65e8",
+    "experiments/E001_media-crossover/configs/grid.json": "f458e20c8d18ea33fb6ea50e76a26e2b07c785e81d6e9504e565aaab3583868f",
+    "experiments/E004_single-copy-layout/code/execute.py": "3691c20d5e412204ffd11b59b33927b0c870167074b53632329a4b32cbefe79e",
+    "experiments/E004_single-copy-layout/code/layout.py": "7e0c57a0268721e055ee8369f54e5a1a81ab4c97af9896041930a7abde8b7f11",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.cpp": "7b8b8857ee48f94305e1329abb248e57a95fd202713a49604e9c6a8632ae254d",
+    "experiments/laion-ivf-rabitq/scale256/stream30/media.cpp": "39c1e09aa0002cf436367c35e152d1ec1a2dbdd28d1ed1e7959db30892ea7d57",
+    "experiments/laion-ivf-rabitq/scale256/stream30/media.py": "6ecb86db14d666ab4049796ac78c2830ccccb5177827afa1f1a60b095f7ee39e",
+    "git_head": "c58dd196480cca6343c08d92487a59fa3953a584"
+  },
+  "environment": {
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "gpu": "CPU only, imported RTX 4060 Laptop GPU and control times",
+    "threads": 1,
+    "tmpdir": "experiments/E004_single-copy-layout/results/layout-001/raw",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "dataset": {
+    "name": "LAION 30M GPU answer traces",
+    "queries": 1024,
+    "truth": "30m.gt.npy[256:1280]",
+    "version": "See raw/input-sha256.json for per-input SHA-256, exact slices and shared code."
+  },
+  "config_paths": [
+    "experiments/E004_single-copy-layout/configs/layout.json"
+  ],
+  "raw_paths": [
+    "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json",
+    "experiments/E004_single-copy-layout/results/layout-001/raw/layout.npz",
+    "experiments/E004_single-copy-layout/results/layout-001/raw/stdout.log"
+  ],
+  "notes": "Layout projection only, no new GPU measurement. Repeated queries are dependent. No host runtime used as media timing."
+}

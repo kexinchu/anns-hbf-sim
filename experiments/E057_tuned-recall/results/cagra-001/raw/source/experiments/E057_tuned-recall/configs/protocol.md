@@ -1,0 +1,7 @@
+# E057 · H087 · 独立选批宽
+
+LAION-30M 512-D FP16 L2, held-out queries 0:1024 against exact truth 256:1280. Rebuild L0 per-query private page rounds from the E055 search settings. Independent closed-loop batches W1, no overlap, refresh or cross-query software deduplication. Use the E047 SG3 clock and E050 tariff for all methods. Same 16 channels at 192 GB/s each, 4 KiB pages, 2 µs sense. H200 application projection, not measured H200 performance. One deterministic replay per feasible candidate. Keep capacity failures and slow configurations.
+
+BANG B=160 only. SPANN 16/32/64/96/112/128/144/160/256. RUMMY 4/8/16/32/64. IVF and Fusion 4/8/16/32/64/96/112/120/128/256. CAGRA 4/8/16/24/32/48/64/96/128/160. Additional probes allowed to check grid boundaries. Include partial batches. Gate by peak memory including SQ/CQ ≤7 GiB and unrounded query-weighted mean ≤10 ms. Maximize simulated QPS per fixed search setting, prefer smaller B on ties. Plot observed nondominated recall–throughput pairs and retain all settings. At 95% take fastest eligible observed recall ≥0.95. Disclose in-sample selection and calibrated cost projection.
+
+Check H087 by reproducing raw E050 L0 SPANN p35 B160, RUMMY p300 B16, IVF p350 B120, Fusion p350 B96 and E052 BANG PQ128 L77 B160 at their original parameters, and requiring at least three distinct feasible recall values and a point at or above 95% for each method. Never require those five settings to win. Reject inconsistent answers, arithmetic or trace accounting. Preserve E055 fixed-B4 artifacts separately.

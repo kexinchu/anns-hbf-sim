@@ -1,0 +1,64 @@
+{
+  "run_id": "work-001",
+  "experiment_id": "E018",
+  "status": "completed",
+  "created_at": "2026-12-16T20:09:21.027844+00:00",
+  "started_at": "2026-12-16T20:09:21.056352+00:00",
+  "finished_at": "2026-12-16T20:12:37.269438+00:00",
+  "command": "bash experiments/E018_streaming-slots/code/reserve.sh work-001 work",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E018_streaming-slots/configs/grid.json": "ba2db1c98106c842cd05a4a34d503c01be856ca87045fb3af113412829ab97a9",
+      "experiments/E018_streaming-slots/code/run.py": "d2bd6200555077ae6e1135e2812c1d5e38eaef400cb55fe30fe5e4123f9ba6b4",
+      "experiments/E018_streaming-slots/code/reserve.sh": "462fc0fd54e240060cc853a7b11a7896ab2d6f4b97227f1b25c3594fc0616c93",
+      "experiments/E017_accelerator-scaling/configs/model.json": "f26512bdb108faf9cb72158b1737f32b163520be2b18c442e98a20b13e17111f",
+      "experiments/E018_streaming-slots/code/work.py": "8ed79b3e92f2d7d831598c368071fe4194aade1260914d7ea834d39ea1eaec2d",
+      "experiments/E016_batch-flow/code/media.cpp": "42ef67b8af5e6e05f6cc9aea026ba1aadf9b401543c06eb3ae0201bbaafe3849",
+      "experiments/E017_accelerator-scaling/code/landing.py": "90f0fae3b6e3cdfbcccaae7fa17ee4607a8f97d95a249ba893bc1bc2c6cc8695",
+      "experiments/E017_accelerator-scaling/code/media_cache.py": "262d765677f54dd7c479a2a3165e7138290b7255dff6c656655ca1e4d5ae6b03",
+      "experiments/E017_accelerator-scaling/code/scale.py": "e84f1a8a7eeba47448e20d9886489b5ae8ae054c4b798cc5ad78422945668e37",
+      "experiments/E017_accelerator-scaling/code/calibrate.py": "a9f7fc403869573c4bce8045db9d3ee2f565db385a9398f9229604a2b9049791"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "lock": null
+  },
+  "dataset": {
+    "name": "E016 LAION 30M SPANN p35 1024 paired queries",
+    "sha256": {
+      "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz": "01a3eff420bd07d66c9aa8937647d6444a4a6470af1412cde3851b5770fda56d",
+      "experiments/E016_batch-flow/results/edge-001/raw/trace.npz": "f0e1e72a1750dc52ae64f7575e7cf854aaa823d69031964d5032052dff01ebd0",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/tier30/spann/heads.npy": "cfc687379b1aedb6b3eb1323328ed82a846566d73de16e9935ad4060cc3d48e5",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f",
+      "build/laion-ivf/graph-v1/query.npy": "cdaa0e094121c3c296dcabcba6d99dfb381649a1590486ccc060fa805ba91dce",
+      "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json": "71e5a5c50d003f1a8c113201d78d0a6086b31ec2e0fe3bfd8f343b3ec0331a79",
+      "experiments/E016_batch-flow/results/gpu-001/raw/pages.i32": "f0c77b1ec726b829e29b4079a59e6537eaf60103c5e09bfd9f6997d67bcf1200",
+      "experiments/E016_batch-flow/results/edge-001/raw/pages.i32": "2fb89a5b495ea41ab7a8b94514be24f456fd3eade95e4572ccb46b952faeb0f3"
+    }
+  },
+  "config_paths": [
+    "experiments/E018_streaming-slots/configs/grid.json",
+    "experiments/E017_accelerator-scaling/configs/model.json"
+  ],
+  "raw_paths": [
+    "experiments/E018_streaming-slots/results/work-001/raw/stdout.log",
+    "experiments/E018_streaming-slots/results/work-001/raw/work-audit.json",
+    "experiments/E018_streaming-slots/results/work-001/raw/work-boundary.npz",
+    "experiments/E018_streaming-slots/results/work-001/raw/work-geometric.npz"
+  ],
+  "notes": "Input provenance in E016 gpu-001 and edge-001. H200+HBF is simulated. Child command /home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E018_streaming-slots/code/work.py experiments/E018_streaming-slots/results/work-001/raw",
+  "raw_sha256": {
+    "experiments/E018_streaming-slots/results/work-001/raw/stdout.log": "b6b9f973a8b6e3f9f5eacab3f67053809016b2cae634bd506075e81336a3dacf",
+    "experiments/E018_streaming-slots/results/work-001/raw/work-audit.json": "80bbd48a12745d1c3ccd8d16208d8222c22ce89fce1bd67472dd8972eea55a3d",
+    "experiments/E018_streaming-slots/results/work-001/raw/work-boundary.npz": "9497bc3294bdb26eef4499dcec801db87c4e02b5349ee4eaf3e172a61f1a5036",
+    "experiments/E018_streaming-slots/results/work-001/raw/work-geometric.npz": "87446087cc54b3ed9d2aa38e7ced6b02ceaf96f49c72992e46f263af8f4dfc42"
+  }
+}

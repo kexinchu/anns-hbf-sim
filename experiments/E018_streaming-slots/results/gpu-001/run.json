@@ -1,0 +1,72 @@
+{
+  "run_id": "gpu-001",
+  "experiment_id": "E018",
+  "status": "completed",
+  "created_at": "2026-12-16T20:10:37.222060+00:00",
+  "started_at": "2026-12-16T20:10:37.314087+00:00",
+  "finished_at": "2026-12-16T20:17:49.255385+00:00",
+  "command": "bash experiments/E018_streaming-slots/code/reserve.sh gpu-001 gpu",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E018_streaming-slots/configs/grid.json": "ba2db1c98106c842cd05a4a34d503c01be856ca87045fb3af113412829ab97a9",
+      "experiments/E018_streaming-slots/code/run.py": "d2bd6200555077ae6e1135e2812c1d5e38eaef400cb55fe30fe5e4123f9ba6b4",
+      "experiments/E018_streaming-slots/code/reserve.sh": "462fc0fd54e240060cc853a7b11a7896ab2d6f4b97227f1b25c3594fc0616c93",
+      "experiments/E017_accelerator-scaling/configs/model.json": "f26512bdb108faf9cb72158b1737f32b163520be2b18c442e98a20b13e17111f",
+      "experiments/E018_streaming-slots/code/gpu.py": "a87a42168a903f7c07f3325a6b5152711cf4f7875bd7fdbb52e14433a2c5cb54",
+      "experiments/E018_streaming-slots/code/stream.cu": "da78705267856ede4cbb31d7355d6ea26df1b6330dc2d05a48c9b85d8822864b",
+      "experiments/E016_batch-flow/code/bench.py": "35721ee323d93c090350bd2b20267e4c4b4d3a8d5428638cd697d93dd26c5434",
+      "experiments/E016_batch-flow/code/append.cu": "a2e212371ae4c1a9e3ba76cd9073dc6e8cbefeec4970e4ec3439350d3ad8f4df",
+      "experiments/E016_batch-flow/configs/grid.json": "6bd28d6bb4cea8bcd51ba0fff306917e74be913d6b5c40229ea3f27567054e8c",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.py": "6b421b70e214f486520252a1382bc94d4d60bc52ce13c7b1e78147854cb67b51",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.cu": "b3322e7d86556e54ec32edd57db98ee2d2c06e5af99727a89110cf6c61d3fcc7",
+      "experiments/laion-ivf-rabitq/tier-frontier/graph30/env.sh": "6a55ed9e5114737b5f362efc449c5f311b50217a8aaaad7de4547e249c9085fe",
+      "experiments/E008_gpu-single-copy/code/layout.cu": "84d6e3bb06d9433056807283fb67121e2d37d513a01be84f88f0416b4322aeb3",
+      "experiments/E011_gpu-delivery/code/transport.cu": "80eccec955f865d8b820b671591c5617d3b4d1deb1042e99949a826c5c098a80"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "lock": "build/laion-ivf/scale/data/30m.gpu.lock",
+    "gpu_start": "name, driver_version, memory.total [MiB], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu\nNVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 8188 MiB, 7807 MiB, 300 MHz, 6001 MHz, 41",
+    "fixture": [
+      "build/tier30/spann/posting.f16.img",
+      85067132928,
+      1797388633533957892
+    ],
+    "gpu_end": "name, driver_version, memory.total [MiB], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu\nNVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 8188 MiB, 7807 MiB, 2550 MHz, 8001 MHz, 48"
+  },
+  "dataset": {
+    "name": "E016 LAION 30M SPANN p35 1024 paired queries",
+    "sha256": {
+      "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz": "01a3eff420bd07d66c9aa8937647d6444a4a6470af1412cde3851b5770fda56d",
+      "experiments/E016_batch-flow/results/edge-001/raw/trace.npz": "f0e1e72a1750dc52ae64f7575e7cf854aaa823d69031964d5032052dff01ebd0",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/tier30/spann/heads.npy": "cfc687379b1aedb6b3eb1323328ed82a846566d73de16e9935ad4060cc3d48e5",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f",
+      "build/laion-ivf/graph-v1/query.npy": "cdaa0e094121c3c296dcabcba6d99dfb381649a1590486ccc060fa805ba91dce",
+      "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json": "71e5a5c50d003f1a8c113201d78d0a6086b31ec2e0fe3bfd8f343b3ec0331a79",
+      "experiments/E016_batch-flow/results/gpu-001/run.json": "ccb8d511fcc6d3c47428875c57fbebd967f1c95ad7bfeb93ecd444d2f9d25212"
+    }
+  },
+  "config_paths": [
+    "experiments/E018_streaming-slots/configs/grid.json",
+    "experiments/E017_accelerator-scaling/configs/model.json"
+  ],
+  "raw_paths": [
+    "experiments/E018_streaming-slots/results/gpu-001/raw/answers.npz",
+    "experiments/E018_streaming-slots/results/gpu-001/raw/cost.csv",
+    "experiments/E018_streaming-slots/results/gpu-001/raw/stdout.log"
+  ],
+  "notes": "Input provenance in E016 gpu-001 and edge-001. H200+HBF is simulated. Child command /home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E018_streaming-slots/code/gpu.py experiments/E018_streaming-slots/results/gpu-001/raw",
+  "raw_sha256": {
+    "experiments/E018_streaming-slots/results/gpu-001/raw/answers.npz": "ec9b27b239b9f76eedfcfce3b483228971cb044f7bacdd9778286b86bfbd2cdb",
+    "experiments/E018_streaming-slots/results/gpu-001/raw/cost.csv": "4fcd2773d69bbad509d03d2c3c4a9eb47dcc069fcc815c9f9db7aad5a5c3a366",
+    "experiments/E018_streaming-slots/results/gpu-001/raw/stdout.log": "2e89389fa1ba041022fc41e68fc117d768e97a99fce6ec1b0e6c33d464066aee"
+  }
+}

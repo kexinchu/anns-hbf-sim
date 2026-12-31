@@ -1,0 +1,73 @@
+{
+  "run_id": "roof-001",
+  "experiment_id": "E019",
+  "status": "completed",
+  "created_at": "2026-12-16T20:56:39.387100+00:00",
+  "started_at": "2026-12-16T20:57:25.863047+00:00",
+  "finished_at": "2026-12-16T20:57:37.112395+00:00",
+  "command": "bash experiments/E019_continuous-feed/code/reserve.sh roof-001 roof refs-001",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E019_continuous-feed/configs/grid.json": "867dfee367fbf00822194be5e59bb3c513c35de8de5d485aeeef7b58a0cf21da",
+      "experiments/E019_continuous-feed/code/run.py": "74a6877881b5b55ed2f7e827683f17bfc23eca1d6bd031c793dc82b10297e4ce",
+      "experiments/E019_continuous-feed/code/reserve.sh": "f7acefc9de3a0ec0f5684eb24a6006c5c860420e8f0393ed30ec0aeccdd9efe9",
+      "experiments/E017_accelerator-scaling/configs/model.json": "f26512bdb108faf9cb72158b1737f32b163520be2b18c442e98a20b13e17111f",
+      "experiments/E019_continuous-feed/code/roof.py": "7f1c916b9e2a986f14177de43cc39d99e6c8e5bcce8f07e7936ae88f49cd4804",
+      "experiments/E018_streaming-slots/code/work.py": "8ed79b3e92f2d7d831598c368071fe4194aade1260914d7ea834d39ea1eaec2d",
+      "experiments/E018_streaming-slots/code/cost.py": "5ef5ddbb854bf04b2982674104e76e9ee986941d766446e1d4410e1ae0862ae9",
+      "experiments/E016_batch-flow/code/media.cpp": "42ef67b8af5e6e05f6cc9aea026ba1aadf9b401543c06eb3ae0201bbaafe3849",
+      "experiments/E019_continuous-feed/code/controller.hpp": "d24aa6d7a506bc393dbc953c7d3a1a46b62c0ae7bcdb6b7bda8600e3376e650b",
+      "experiments/E019_continuous-feed/code/dispatch.cu": "70c58ce6d81d5ab676b5e9e8aac9a740c72c22087c62147ede2993941f5955ce",
+      "experiments/E019_continuous-feed/code/refs.py": "77c4a5b8d755d81a0b5a30827c3a9a891863fd23cc8bfb44c6f6486f190a25ad",
+      "experiments/E019_continuous-feed/code/order.py": "e0ed31408a9ab7e260f68b9358a0dc1024f987d030c7ef34da9bcfa269227244",
+      "experiments/E019_continuous-feed/code/sweep.py": "e6a0f10adbebdf7f7ae2c108682fe0e9e1ea070dd2a1d82459f1c1f3fd67c7f7",
+      "experiments/E019_continuous-feed/code/order.cpp": "bc89b8c1ff9c49cd16601e19103fdd264fb4abe9e59a48084a2fab8359c46e6e",
+      "experiments/E019_continuous-feed/code/controller_test.cpp": "40b603dcd6aa5d19cce9316fcef07330fa6aff5730f56c68d11ed987efdd6c1b",
+      "experiments/E019_continuous-feed/code/engine.cpp": "947ef880a55c4d472309b686b3bd730465aa88b029b5ee5be276da09715c5181",
+      "experiments/E019_continuous-feed/code/fit.py": "40b4bacffe8d05fc994036f5099eb2a8d464a577bb16cc96bc7889ea6ea16c19",
+      "experiments/E019_continuous-feed/code/gpu.py": "23bda94745fa61ee75db2edfd664cda03b3108b4d213b931ab88f17569cc6a2b"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "lock": "/tmp/anns-hbf-e019-cpu.lock",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+  },
+  "dataset": {
+    "name": "E016 LAION 30M SPANN p35 1024 paired queries",
+    "sha256": {
+      "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz": "01a3eff420bd07d66c9aa8937647d6444a4a6470af1412cde3851b5770fda56d",
+      "experiments/E016_batch-flow/results/edge-001/raw/trace.npz": "f0e1e72a1750dc52ae64f7575e7cf854aaa823d69031964d5032052dff01ebd0",
+      "experiments/E016_batch-flow/results/gpu-001/raw/pages.i32": "f0c77b1ec726b829e29b4079a59e6537eaf60103c5e09bfd9f6997d67bcf1200",
+      "experiments/E016_batch-flow/results/edge-001/raw/pages.i32": "2fb89a5b495ea41ab7a8b94514be24f456fd3eade95e4572ccb46b952faeb0f3",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/tier30/spann/heads.npy": "cfc687379b1aedb6b3eb1323328ed82a846566d73de16e9935ad4060cc3d48e5",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f",
+      "experiments/E018_streaming-slots/results/sim-001/raw/pieces.npz": "b9f29852d16d53e68aa04bd29b99e696659ee135e30d7b948b5101cd9eacaa83",
+      "experiments/E017_accelerator-scaling/results/ticks-001/raw/projections.npz": "3a320f88b808e83be475b26189e03cb084c112f62347a26ff7bbb986480242f4",
+      "experiments/E018_streaming-slots/analysis/paired.csv": "0028e43ffa53808f27a02029d65ddbc6773aa0aa2814bcb36542bc7e9920894d",
+      "experiments/E019_continuous-feed/results/refs-001/run.json": "49304bd301e6c8186036c2a8f18639bc56467016f1c109a88ce75169a6f0580a"
+    }
+  },
+  "config_paths": [
+    "experiments/E019_continuous-feed/configs/grid.json",
+    "experiments/E017_accelerator-scaling/configs/model.json"
+  ],
+  "raw_paths": [
+    "experiments/E019_continuous-feed/results/roof-001/raw/roof.csv",
+    "experiments/E019_continuous-feed/results/roof-001/raw/roof.so",
+    "experiments/E019_continuous-feed/results/roof-001/raw/stdout.log"
+  ],
+  "notes": "Input provenance in E016 gpu-001 and edge-001. H200+HBF is simulated. Child command /home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E019_continuous-feed/code/roof.py experiments/E019_continuous-feed/results/roof-001/raw refs-001",
+  "raw_sha256": {
+    "experiments/E019_continuous-feed/results/roof-001/raw/roof.csv": "bb98c9b7d8faafd851d9d5157e878d34d7d1684ecb437b8191e876a64d3be002",
+    "experiments/E019_continuous-feed/results/roof-001/raw/roof.so": "3d43d8e3b740bddf2c13669996a7fca658db0e432fe1a84075629e0b2ec00ded",
+    "experiments/E019_continuous-feed/results/roof-001/raw/stdout.log": "27138a135ba209ccbc5a6cb401127c5cc177e1d7edf4d1b56dbb686345dff9e8"
+  }
+}

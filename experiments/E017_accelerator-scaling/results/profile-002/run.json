@@ -1,0 +1,67 @@
+{
+  "run_id": "profile-002",
+  "experiment_id": "E017",
+  "status": "completed",
+  "created_at": "2026-12-16T18:55:56.812538+00:00",
+  "started_at": "2026-12-16T18:55:58.742860+00:00",
+  "finished_at": "2026-12-16T18:56:26.503848+00:00",
+  "command": "bash experiments/E017_accelerator-scaling/code/replicate.sh profile-002 profile",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E017_accelerator-scaling/configs/model.json": "f26512bdb108faf9cb72158b1737f32b163520be2b18c442e98a20b13e17111f",
+      "experiments/E017_accelerator-scaling/code/replicate_run.py": "840baed4a8aeb1bd7dc0dd62e056804c64066a8c996041f00f25841a119189f9",
+      "experiments/E017_accelerator-scaling/code/replicate.sh": "0a400e6592a2b51876d1cc257bc72c4eb98edf116dd6e5aa793cb095dd7b17ea",
+      "experiments/E017_accelerator-scaling/code/replicate.py": "e1011397992962285e2f73cbcb4c72afd4dcc0e2d144b4fa7074be542ac27b18",
+      "experiments/E017_accelerator-scaling/code/throughput.cu": "80efd9e88cad0253c6ad67fba79b26aa9eb5e017705f8a9c459d39797c785f37",
+      "experiments/E016_batch-flow/code/bench.py": "35721ee323d93c090350bd2b20267e4c4b4d3a8d5428638cd697d93dd26c5434",
+      "experiments/E016_batch-flow/code/append.cu": "a2e212371ae4c1a9e3ba76cd9073dc6e8cbefeec4970e4ec3439350d3ad8f4df",
+      "experiments/E016_batch-flow/configs/grid.json": "6bd28d6bb4cea8bcd51ba0fff306917e74be913d6b5c40229ea3f27567054e8c",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.py": "6b421b70e214f486520252a1382bc94d4d60bc52ce13c7b1e78147854cb67b51",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.cu": "b3322e7d86556e54ec32edd57db98ee2d2c06e5af99727a89110cf6c61d3fcc7",
+      "experiments/laion-ivf-rabitq/tier-frontier/graph30/env.sh": "6a55ed9e5114737b5f362efc449c5f311b50217a8aaaad7de4547e249c9085fe",
+      "experiments/E008_gpu-single-copy/code/layout.cu": "84d6e3bb06d9433056807283fb67121e2d37d513a01be84f88f0416b4322aeb3",
+      "experiments/E011_gpu-delivery/code/transport.cu": "80eccec955f865d8b820b671591c5617d3b4d1deb1042e99949a826c5c098a80",
+      "experiments/E017_accelerator-scaling/code/instrument.py": "8b292c2f01191437c6d7d6dab321646ab9da3db02a32460d3bfc4b3dba5b78e7",
+      "experiments/E017_accelerator-scaling/code/marked.py": "c54725d09c246d335a997e51b09fe1c61edb31cf3eab234248668076cbee6388"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "lock": "build/laion-ivf/scale/data/30m.gpu.lock",
+    "gpu_start": "name, driver_version, memory.total [MiB], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], clocks.max.sm [MHz], clocks.max.memory [MHz], temperature.gpu\nNVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 8188 MiB, 7807 MiB, 2370 MHz, 8001 MHz, 3105 MHz, 8001 MHz, 38",
+    "profiling_tool": "NVIDIA Nsight Systems version 2026.5.2.448-265239295993v0",
+    "gpu_end": "name, driver_version, memory.total [MiB], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], clocks.max.sm [MHz], clocks.max.memory [MHz], temperature.gpu\nNVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 8188 MiB, 7807 MiB, 2550 MHz, 8001 MHz, 3105 MHz, 8001 MHz, 42"
+  },
+  "dataset": {
+    "name": "E016 LAION 30M SPANN p35 1024 queries, paired",
+    "sha256": {
+      "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz": "01a3eff420bd07d66c9aa8937647d6444a4a6470af1412cde3851b5770fda56d",
+      "experiments/E016_batch-flow/results/edge-001/raw/trace.npz": "f0e1e72a1750dc52ae64f7575e7cf854aaa823d69031964d5032052dff01ebd0",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f",
+      "experiments/E016_batch-flow/results/gpu-001/run.json": "ccb8d511fcc6d3c47428875c57fbebd967f1c95ad7bfeb93ecd444d2f9d25212"
+    }
+  },
+  "config_paths": [
+    "experiments/E017_accelerator-scaling/configs/model.json"
+  ],
+  "raw_paths": [
+    "experiments/E017_accelerator-scaling/results/profile-002/raw/cost.npz",
+    "experiments/E017_accelerator-scaling/results/profile-002/raw/device.json",
+    "experiments/E017_accelerator-scaling/results/profile-002/raw/gpu.nsys-rep",
+    "experiments/E017_accelerator-scaling/results/profile-002/raw/gpu.sqlite",
+    "experiments/E017_accelerator-scaling/results/profile-002/raw/stdout.log"
+  ],
+  "notes": "Raw E016 workload provenance in E016 gpu-001, edge-001. H200 is simulated. Child command: build/laion-ivf/tools/nsight/opt/nvidia/nsight-systems/2026.5.2/bin/nsys profile --sample=none --cpuctxsw=none --trace=cuda,nvtx --cuda-graph-trace=node --export=sqlite --stats=false -o experiments/E017_accelerator-scaling/results/profile-002/raw/gpu /home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E017_accelerator-scaling/code/replicate.py experiments/E017_accelerator-scaling/results/profile-002/raw profile",
+  "raw_sha256": {
+    "experiments/E017_accelerator-scaling/results/profile-002/raw/cost.npz": "77ffd196d81fc916742855f63764764d4e2fc1bc6641b45dfa129138e5d33d15",
+    "experiments/E017_accelerator-scaling/results/profile-002/raw/device.json": "52cae3613e90ea044072b9457d5ff5e1cf23d483961a70ecf01b4d470e1104b7",
+    "experiments/E017_accelerator-scaling/results/profile-002/raw/gpu.nsys-rep": "8fd2828a55bd597c14c3198116c49b25ced4180902b36ce4bf4ae9ce174da9a7",
+    "experiments/E017_accelerator-scaling/results/profile-002/raw/gpu.sqlite": "0154709b382081887ebe71065e73fa015ce55ee804445da7e904d638f72682fe",
+    "experiments/E017_accelerator-scaling/results/profile-002/raw/stdout.log": "d4266a34acc42f5b2b06096d56fa6815682393a679ad74f60a02e83d3b31997b"
+  }
+}

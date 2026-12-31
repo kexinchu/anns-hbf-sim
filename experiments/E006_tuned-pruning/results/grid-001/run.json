@@ -1,0 +1,50 @@
+{
+  "run_id": "grid-001",
+  "experiment_id": "E006",
+  "status": "completed",
+  "created_at": "2026-12-16T04:23:49.524780+00:00",
+  "started_at": "2026-12-16T04:24:58.540708+00:00",
+  "finished_at": "2026-12-16T04:25:00.173515+00:00",
+  "command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 nice -n 15 .venv/bin/python -B experiments/E006_tuned-pruning/code/tune.py experiments/E006_tuned-pruning/results/grid-001/raw",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "experiments/E006_tuned-pruning/configs/grid.json": "b6c88c64148d92078420f696b50ce93dfaf5d0d9ac11ca63ac1e098dffe7ad54",
+    "experiments/E006_tuned-pruning/code/tune.py": "a70844f17b00363d5444c5aa72bcf57566d7e98e5cb9909d9fd1665cb50ca107",
+    "experiments/E006_tuned-pruning/code/run.py": "65537664b95d2c0681eebff67333b57d9634172a5c36bc85a4b106109cf41d2a",
+    "experiments/E002_adaptive-postings/code/online.py": "10848e764676d3d21f72a5948c5796517a1d48bae0aa2910dddd33850c2a484b",
+    "experiments/E002_adaptive-postings/code/prefix.py": "3c3304390ac88b0f21527e181a84ac453f847614580099022c7caa69e9b82939",
+    "experiments/E002_adaptive-postings/configs/preregistered.json": "f9219cc2334537bcd9fa95290ab691600a1047fef9fe3d305b6f5e6f7be301e7",
+    "build/tier-frontier/upstream/SPANN-2022/AnnService/src/Core/SPANN/SPANNIndex.cpp": "57de1cef30d99cc57e6aec35d140386f77b4abcd55801db8947723f2dac15873",
+    "build/tier-frontier/upstream/SPANN-2022/AnnService/inc/Core/SPANN/ParameterDefinitionList.h": "a181f705c4182e3d0c016d86e28d4bfc381dc5d5a0b159861c286f2ef3adff9b",
+    "repository": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "SPTAG": "6529a77c3875d325d55e6812f57ab5dd6116e49a"
+  },
+  "environment": {
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "os": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "threads": 1,
+    "gpu": "CPU-only saved routes",
+    "nice": 15
+  },
+  "dataset": {
+    "name": "LAION 30M held-out p64 routes",
+    "version": "E002 prefix-001 fingerprinted inputs",
+    "manifest": "experiments/E006_tuned-pruning/results/grid-001/raw/manifest.json"
+  },
+  "config_paths": [
+    "experiments/E006_tuned-pruning/configs/grid.json"
+  ],
+  "raw_paths": [
+    "experiments/E006_tuned-pruning/results/grid-001/raw/calibration.npz",
+    "experiments/E006_tuned-pruning/results/grid-001/raw/comparators.json",
+    "experiments/E006_tuned-pruning/results/grid-001/raw/frozen-native.json",
+    "experiments/E006_tuned-pruning/results/grid-001/raw/heldout.npz",
+    "experiments/E006_tuned-pruning/results/grid-001/raw/log.txt",
+    "experiments/E006_tuned-pruning/results/grid-001/raw/manifest.json",
+    "experiments/E006_tuned-pruning/results/grid-001/raw/points.npz"
+  ],
+  "notes": "Offline native rule comparison only. No reranking run or hardware speed claim."
+}

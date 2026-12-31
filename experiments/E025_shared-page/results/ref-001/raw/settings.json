@@ -1,0 +1,33 @@
+{
+  "rows": 30000000,
+  "postings": 82527928,
+  "batch": 64,
+  "window": 2,
+  "records": 2048,
+  "queries_per_pass": 1024,
+  "modes": [
+    "base",
+    "owners",
+    "box",
+    "fine",
+    "box_normal",
+    "fine_normal"
+  ],
+  "cohorts": [
+    "all",
+    "ordinary",
+    "zero"
+  ],
+  "layout": "E004 tuple-slot",
+  "capacity": 1048576,
+  "slab": 524288,
+  "guard": 0.0001,
+  "eps2": 0.0001,
+  "gram": 1.0001,
+  "seed_rank": 10,
+  "logic": "Keep unless max(0,sqrt(sum)-error-guard)^2 > (tau+eps2)*gram. No zero-threshold test in _normal modes. No final answer or exact distance input to decisions.",
+  "box": "physical 4-row PCA96 envelope with floor bins, signed, /256, low -128 maps to -2, high 127 maps to 2, otherwise upper edge +1 bin. FP32 FMA reduction over 32 lanes.",
+  "fine": "physical 4-row PCA96 E023 INT4 codes with per-row error. FP32 FMA, each lane d mod 8.",
+  "cohorts_definition": "Positive initial tau => ordinary, tau == 0 => zero. Per-cohort unions retain the original B64 batch boundaries. overlap_pages counts surviving pages shared by both cohorts. shared_lists counts pages with >=2 distinct head IDs. query_list_pages counts distinct (query,head ID,page) tuples.",
+  "encoding": "counts.csv covers all queries, SHA-256 over original ascending active slots per slab including zeros. Page ID i32, physical row mask u8, surviving posting count u16, little endian. Per-query q is offset over two 1024-entry passes."
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "smoke": false,
+  "ticks_per_ms": 3000000000,
+  "bin_ticks": 750000,
+  "write_ticks": 4096,
+  "group_order": [
+    "geometric",
+    "boundary"
+  ],
+  "grid_sha256": "ba2db1c98106c842cd05a4a34d503c01be856ca87045fb3af113412829ab97a9",
+  "workers": 1,
+  "groups": {
+    "geometric": {
+      "rows": 224,
+      "keys": 224,
+      "references": 224,
+      "pages_per_size": 97073435
+    },
+    "boundary": {
+      "rows": 208,
+      "keys": 208,
+      "references": 208,
+      "pages_per_size": 128692251
+    }
+  },
+  "inputs": {
+    "experiments/E018_streaming-slots/code/slabs.py": "1843c30800ef1a992bcff466774a173eaf8b7a728819263fffd88cee53bce0c8",
+    "experiments/E016_batch-flow/code/media.cpp": "42ef67b8af5e6e05f6cc9aea026ba1aadf9b401543c06eb3ae0201bbaafe3849",
+    "experiments/E017_accelerator-scaling/code/landing.py": "90f0fae3b6e3cdfbcccaae7fa17ee4607a8f97d95a249ba893bc1bc2c6cc8695",
+    "experiments/E017_accelerator-scaling/code/media_cache.py": "262d765677f54dd7c479a2a3165e7138290b7255dff6c656655ca1e4d5ae6b03",
+    "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz": "01a3eff420bd07d66c9aa8937647d6444a4a6470af1412cde3851b5770fda56d",
+    "experiments/E016_batch-flow/results/gpu-001/raw/pages.i32": "f0c77b1ec726b829e29b4079a59e6537eaf60103c5e09bfd9f6997d67bcf1200",
+    "experiments/E016_batch-flow/results/edge-001/raw/trace.npz": "f0e1e72a1750dc52ae64f7575e7cf854aaa823d69031964d5032052dff01ebd0",
+    "experiments/E016_batch-flow/results/edge-001/raw/pages.i32": "2fb89a5b495ea41ab7a8b94514be24f456fd3eade95e4572ccb46b952faeb0f3"
+  },
+  "unique_segments": 219,
+  "unique_replay_pages": 119687249,
+  "references": 432,
+  "slabs_sha256": "f652aff31c84e5fcdb2453312a69c388b42edf7c69d0dfce1d9187e7e9db795d",
+  "samples": 939756
+}

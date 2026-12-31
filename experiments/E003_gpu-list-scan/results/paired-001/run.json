@@ -1,0 +1,67 @@
+{
+  "run_id": "paired-001",
+  "experiment_id": "E003",
+  "status": "completed",
+  "created_at": "2026-12-16T04:13:56.880002+00:00",
+  "started_at": "2026-12-16T04:13:56.977661+00:00",
+  "finished_at": "2026-12-16T04:15:37.232002+00:00",
+  "command": "bash experiments/E003_gpu-list-scan/code/reserve.sh paired-001",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.py": "6b421b70e214f486520252a1382bc94d4d60bc52ce13c7b1e78147854cb67b51",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.cu": "b3322e7d86556e54ec32edd57db98ee2d2c06e5af99727a89110cf6c61d3fcc7",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_staged.py": "629bdd9a2764405dcc6426a7db78f9ff2eb67b295cf62b7ea02fc28cf02baf96",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.cpp": "7b8b8857ee48f94305e1329abb248e57a95fd202713a49604e9c6a8632ae254d",
+      "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.py": "cbf26612f68dddfe626996b1e80057c22492a26642f197a521a2aae0852ab14c",
+      "experiments/laion-ivf-rabitq/tier-frontier/graph30/env.sh": "6a55ed9e5114737b5f362efc449c5f311b50217a8aaaad7de4547e249c9085fe",
+      "experiments/laion-ivf-rabitq/tier-frontier/../scale256/strongdram/env.sh": "c08cfdb4f8ddf16d19f426279ca443183187b539652d98c9b1a6a73011a61557",
+      "experiments/E003_gpu-list-scan/code/run.py": "87b12e5bf45a40493915b8860f1173b21c595a654b7728aea757f5fd11a6991c",
+      "experiments/E003_gpu-list-scan/code/bench.py": "4529a81660722403fd5cecb6663f49da37b9afd40c52796b57417f757d048277",
+      "experiments/E003_gpu-list-scan/code/warp.cu": "018c2c950435f09af10c1b07f4dd6f06b87f8a780284716b82fd822d96e1a805",
+      "experiments/E003_gpu-list-scan/configs/paired.json": "949b04ca8c85f2fd844020e6e5f21ce207579c90dd7965255f3c19046fca5d85"
+    }
+  },
+  "environment": {
+    "kernel": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "cpu": "i7-12650H",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "gpu_start": "timestamp, name, driver_version, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu\n2026/12/16 04:13:56.971, NVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 106 MiB, 22 %, 2385 MHz, 44",
+    "dependencies": "versions captured in stdout, existing project .venv",
+    "lock": "build/laion-ivf/scale/data/30m.gpu.lock",
+    "gpu_end": "timestamp, name, driver_version, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu\n2026/12/16 04:15:37.269, NVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 2 MiB, 0 %, 2550 MHz, 48"
+  },
+  "dataset": {
+    "name": "LAION 30M FP16 512-d SPANN, test q[:1024] gt[256:1280]",
+    "source": "local 30M fixed-tier benchmark",
+    "sha256": {
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/index.json": "484632bc088135de9ff15cc6e6cc542dd28b306fa08568c7d8f0c5b9c2f400cd",
+      "build/tier30/spann/index/HeadIndex/graph.bin": "a21b617a62c4d001e7ccd472ef65beacd8c44b9c40002a878139c4205d058145",
+      "build/tier30/spann/index/HeadIndex/tree.bin": "2ad91384433e730990b05525c0a164368e6a3c9513e9cf966864d8d52c1ad6e3",
+      "build/tier30/spann/index/SPTAGHeadVectors.bin": "0e2ee7abc759a203d7170c6b28a06de372380cd3c01ca90852e1023f39c47b28",
+      "build/tier30/spann/p35.npz": "c6d7efb7af79995b75043d19e9c240f07e42e41ee0240076e61f3a13faabc883",
+      "build/laion-ivf/graph-v1/query.npy": "cdaa0e094121c3c296dcabcba6d99dfb381649a1590486ccc060fa805ba91dce",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f"
+    },
+    "page_image": {
+      "path": "build/tier30/spann/posting.f16.img",
+      "bytes": 85067132928,
+      "mtime_ns": 1797388633533957892
+    }
+  },
+  "config_paths": [
+    "experiments/E003_gpu-list-scan/configs/paired.json"
+  ],
+  "raw_paths": [
+    "experiments/E003_gpu-list-scan/results/paired-001/raw/batches.npz",
+    "experiments/E003_gpu-list-scan/results/paired-001/raw/stdout.log"
+  ],
+  "notes": "Logged batch-stage replay; warmups excluded.",
+  "raw_sha256": {
+    "experiments/E003_gpu-list-scan/results/paired-001/raw/batches.npz": "c5281ce70e2f5d1773cab9802480ad261363e69934180c27cd63ac7179e53d2e",
+    "experiments/E003_gpu-list-scan/results/paired-001/raw/stdout.log": "ddb66f98a94457c5d6ee39036141d5d1b8f0cbbca6f35203606401715805b336"
+  }
+}

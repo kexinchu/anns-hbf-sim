@@ -1,0 +1,49 @@
+{
+  "run_id": "smoke-001",
+  "experiment_id": "E029",
+  "status": "completed",
+  "created_at": "2026-12-21T20:59:55.304425+00:00",
+  "started_at": "2026-12-21T20:59:55.316365+00:00",
+  "finished_at": "2026-12-21T21:00:11.226744+00:00",
+  "command": ".venv/bin/python -u -B experiments/E029_ivf-device-pages/code/live.py /home/kexin/anns-hbf-sim/experiments/E029_ivf-device-pages/results/smoke-001/raw --n 8 --passes 1 --warmup 1",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "experiments/E029_ivf-device-pages/code/live.py": "f28aeb19a4dc9bb508c71da302ba8b7ea25857868fc4dfa79b117c505bf32ae7",
+    "experiments/E029_ivf-device-pages/code/pages.cu": "46291f58156d8473e346aac0208855778395641536140686b9aad42643d393f2",
+    "experiments/E029_ivf-device-pages/code/pages.py": "261c4be4f15d937b55ed786eb6fc454b378733ce86530f9af33e6f055e6eb9f3",
+    "experiments/E029_ivf-device-pages/code/record.py": "b838b6fe24f1c8f6a355502d9ae55801b89fe5fc0eef6ec3e92a34344a3cb4ce",
+    "experiments/E029_ivf-device-pages/configs/paired.json": "8794e7aa8b3e11e15606c514a05d09f7de927e6783a44bb3db7ee47fc48c6e4e",
+    "experiments/laion-ivf-rabitq/scale256/spill.py": "3c800f7184eb3be136519a09df71aa5ded3bee46fe601fe8bd8511f931be0c39",
+    "experiments/laion-ivf-rabitq/scale/bench.py": "605fbc9ecad4f1ad0d0e213545d390c434c0d2a6739601dd1b2f6a0a127f1e1e",
+    "experiments/laion-ivf-rabitq/scale256/stream30/media.cpp": "39c1e09aa0002cf436367c35e152d1ec1a2dbdd28d1ed1e7959db30892ea7d57",
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584"
+  },
+  "environment": {
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "lock": "/home/kexin/anns-hbf-sim/build/laion-ivf/scale/data/30m.gpu.lock",
+    "python": "3.12.3",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, GPU-c92e615d-4922-b2cd-79f0-68c00e6f81e4, 595.99.02, 2 MiB, 8188 MiB",
+    "other_gpu_apps": ""
+  },
+  "dataset": {
+    "name": "LAION 30M IVF-RaBitQ, nprobe=350",
+    "config": "configs/paired.json",
+    "archive": "build/tier-frontier/ivf/warm30m/30m.p350.w256.n1024.npz"
+  },
+  "config_paths": [
+    "experiments/E029_ivf-device-pages/configs/paired.json"
+  ],
+  "raw_paths": [
+    "experiments/E029_ivf-device-pages/results/smoke-001/raw/batches.csv",
+    "experiments/E029_ivf-device-pages/results/smoke-001/raw/outputs.npz",
+    "experiments/E029_ivf-device-pages/results/smoke-001/raw/pages.npz",
+    "experiments/E029_ivf-device-pages/results/smoke-001/raw/run.log",
+    "experiments/E029_ivf-device-pages/results/smoke-001/raw/sources.tar.gz",
+    "experiments/E029_ivf-device-pages/results/smoke-001/raw/summary.json"
+  ],
+  "notes": "See captured command and log. GPU calls run under the project device lock.",
+  "elapsed_s": 14.070296249818057
+}

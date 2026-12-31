@@ -1,0 +1,27 @@
+{
+  "rows": 30000000,
+  "postings": 82527928,
+  "block_pages": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "bands": 8,
+  "dim_per_band": 64,
+  "storage": "eight uint8 in original posting order, min(255,floor(256*d)), upper at 255 is infinity",
+  "sort": [
+    "ascending 3-head tuple, missing=131071",
+    "FP16 radius to lowest head or +infinity",
+    "ascending ID"
+  ],
+  "pages": [
+    "lowest head of first row",
+    "FP16 primary radius of first row",
+    "ascending previous page ID"
+  ],
+  "abi": "little-endian"
+}

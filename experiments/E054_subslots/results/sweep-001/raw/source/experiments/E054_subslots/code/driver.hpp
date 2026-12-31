@@ -1,0 +1,159 @@
+// One flow of ordered GPU calls. A different engine publishes groups only
+// after front completion and physical slot reuse, in SQ order. All public
+// timestamps are 1/3 ps. SG3 events are integral ps.
+struct Part {
+    U batch,group,count,front_fee,pre,free,busy,post,publish_fee;
+    U offset=0,left=0,issued=0,visible=0,first=0,last=0,ready=0,end=0;
+};
+struct Batch {U admit=0,front=0,publish=0,begin=0;};
+template <typename Media> int run(char** argv) {
+    U k=std::stoul(argv[2]),lead=std::stoul(argv[3]),rep=std::stoul(argv[4]);
+    require(k>=2 && k<=32 && lead<=k && lead>0 && rep<2,"parameters");
+    const U gate=std::stoul(argv[8]);
+    const U grain=1048576/k,qd=gpu_ftl::credit_limit,nb=16;
+    auto out=fs::path(argv[7]);require(fs::create_directory(out),"output exists");
+    std::vector<Part> g;
+    std::vector<Batch> b(nb);
+    std::ifstream fsin(argv[6]);std::string line;
+    std::getline(fsin,line);
+    U total=0;
+    while(std::getline(fsin,line)) {
+        std::replace(line.begin(),line.end(),',',' ');std::istringstream is(line);
+        Part p{};U r;
+        require(bool(is>>r>>p.batch>>p.group>>p.count>>p.front_fee>>p.pre>>p.free>>p.busy>>p.post>>p.publish_fee),"fees");
+        if(rep!=r)continue;
+        require(p.batch<nb && p.count>0 && p.count<=grain && p.busy>=p.free && p.free,"group bounds");
+        if(!p.group)b[p.batch].begin=g.size();
+        p.offset=total;p.left=p.count;total+=p.count;g.push_back(p);
+    }
+    U ng=g.size();require(total==11559448 && g.back().batch==nb-1,"page count");
+    std::ifstream sq(argv[5],std::ios::binary);
+    std::vector<gpu_ftl::PageCommand> commands(total);
+    require(bool(sq.read(reinterpret_cast<char*>(commands.data()),total*sizeof(commands[0]))) && sq.peek()==EOF,"SQ length");
+    std::vector<gpu_ftl::Slot> state(k);
+    gpu_ftl::Window window{};
+    std::vector<std::uint32_t> order;order.reserve(total);
+    std::vector<bool> landed(total);
+    std::ofstream bell,log;
+    log.exceptions(std::ios::failbit|std::ios::badbit);
+    bell.exceptions(std::ios::failbit|std::ios::badbit);
+    log.open(out/"groups.csv");bell.open(out/"bells.csv");
+    bell<<"epoch,first_ordinal,count,visible_ticks,consume_ticks\n";
+    log<<"batch,group,pages,admit,front,publish,first,last,ready,start,core,done,end,wait,overlap,slots,live,slot,epoch,offset,dest,visible\n";
+    U now=0,port=0,live=0,peak_qd=0,slots=0,peak_slots=0,tail=0,rx_ticks=0,bells=0;
+    U issue=0,published=0,finished=0,peak_sink=0,consumed=0;
+    std::deque<std::pair<U,Packet>> acks;
+    Media media([&](Packet p,U ps) {
+        tail=std::max(tail,ps*3)+4096;
+        rx_ticks+=4096;acks.emplace_back(tail,p);
+        peak_sink=std::max<U>(peak_sink,acks.size());
+    });
+    auto busy=[&]{return rx_ticks-(tail>now?tail-now:0);};
+    auto eligible=[&]{
+        auto& a=g[issue];
+        return a.batch==finished || !gate || a.group<gate;
+    };
+    auto available=[&]{
+        return issue<ng && g[issue].batch<published && eligible() && live<qd && (g[issue].issued || slots<lead);
+    };
+    auto visible=[&]{
+        auto& a=g[issue];
+        if(!a.issued) {
+            U base=b[a.batch].publish;
+            if(gate && a.group>=gate && a.batch>0)base=std::max(base,g[b[a.batch].begin-1].end);
+            if(issue>=lead)base=std::max(base,g[issue-lead].end);
+            if(issue)base=std::max(base,g[issue-1].visible);
+            a.visible=base+a.publish_fee;
+        }
+        return a.visible;
+    };
+    auto fill=[&]{
+        if(!available() || now<port || now<visible())return;
+        auto& a=g[issue];U slot=issue%k,dest=slot*grain;
+        auto& s=state[slot];
+        if(!a.issued){
+            require(s.open(issue+1,a.count),"slot reused");
+            a.first=now;peak_slots=std::max(peak_slots,++slots);
+        }
+        U ordinal=a.offset+a.issued;
+        if(a.issued%gpu_ftl::bell_pages==0){
+            auto span=std::min<U>(a.count-a.issued,gpu_ftl::bell_pages);
+            require(s.publish(span),"SQ overflow");++bells;
+            bell<<issue+1<<','<<ordinal<<','<<span<<','<<a.visible<<','<<now<<'\n';
+        }
+        auto c=commands[ordinal];
+        require(c.epoch==issue+1 && c.destination==dest+a.issued && c.local64%64==0 &&
+                (c.channel_width>>4)==4 && c.page()<gpu_ftl::stack_pages && window.issue(1),"SQ command");
+        media.offer(Packet{ordinal+1,issue,c.local64|(c.channel_width&15)},sg3::ps_ceil(now));
+        port=now+3000;peak_qd=std::max(peak_qd,++live);a.last=now;
+        if(++a.issued==a.count)++issue;
+    };
+    auto advance=[&](U end) {
+        for(;;){
+            U hw=media.next(),ack=acks.empty()?INF:acks.front().first;
+            U send=available()?std::max({now,port,visible()}):INF;
+            U t=std::min({hw,ack,send});
+            if(t>end || t==INF)break;
+            require(t>=now,"time reversal");now=t;
+            if(t==hw){media.step();continue;}
+            if(t==ack){
+                auto p=acks.front().second;acks.pop_front();
+                U i=p.round,ordinal=p.id-1;
+                auto& a=g[i];auto& c=commands.at(ordinal);
+                require(c.epoch==i+1 && p.encoded==(c.local64|(c.channel_width&15)) &&
+                    ordinal>=a.offset && ordinal<a.offset+a.count && !landed[ordinal] &&
+                    c.destination==i%k*grain+(ordinal-a.offset) &&
+                    window.retire(1) && state[i%k].acknowledge(c.epoch,1),"stale or duplicate CQ");
+                landed[ordinal]=true;order.push_back(ordinal);
+                --live;if(!--a.left)a.ready=now;
+            }
+            fill();
+            if(end==INF && g.at(consumed).ready)return;
+        }
+        require(end!=INF && end>=now,"GPU blocked");now=end;
+    };
+    while(finished<nb){
+        if(published<std::min(nb,finished+2)){
+            auto& x=b[published];x.front=now;
+            advance(now+g[x.begin].front_fee);x.publish=now;++published;fill();continue;
+        }
+        auto i=consumed;auto& a=g.at(i);auto& x=b[a.batch];
+        U wait_begin=now;if(!a.ready)advance(INF);
+        require(state[i%k].score(i+1) && a.batch==finished,"scoring before landed");
+        U start=now;advance(now+a.pre);
+        U core=now,base=busy(),end=core+a.free;
+        double loss=1.-double(a.free)/a.busy;
+        do {advance(end);end=core+a.free+std::llround(loss*(busy()-base));}while(end>now);
+        require(now>=core+a.free && now<=core+a.busy+1,"GPU overlap");
+        U done=now,overlap=busy()-base;advance(now+a.post);
+        log<<a.batch<<','<<a.group<<','<<a.count<<','<<x.admit<<','<<x.front<<','<<x.publish<<','
+           <<a.first<<','<<a.last<<','<<a.ready<<','<<start<<','<<core<<','<<done<<','<<now<<','
+           <<start-wait_begin<<','<<overlap<<','<<slots<<','<<live<<','<<i%k<<','<<i+1<<','
+           <<a.offset<<','<<i%k*grain<<','<<a.visible<<'\n';
+        require(state[i%k].release(i+1),"incorrect score release");
+        a.end=now;--slots;++consumed;fill();
+        if(consumed==ng || a.batch!=g[consumed].batch){
+            if(finished+2<nb)b[finished+2].admit=now;
+            ++finished;
+        }
+    }
+    log.close();bell.close();
+    require(window.issued==total && window.returned==total && !slots && !live && order.size()==total,"not drained");
+    auto o=media.check(total);
+    std::ofstream ack(out/"ack.u32",std::ios::binary);
+    ack.write(reinterpret_cast<char*>(order.data()),order.size()*sizeof(order[0]));ack.close();require(bool(ack),"ack write");
+    std::ofstream stats(out/"stats.json");
+    stats<<"{\"rep\":"<<rep<<",\"tr_us\":2,\"pages\":"<<total<<",\"wall_ticks\":"<<now
+         <<",\"rx_ticks\":"<<rx_ticks<<",\"peak_qd\":"<<peak_qd<<",\"peak_sink\":"<<peak_sink
+         <<",\"peak_slots\":"<<peak_slots<<",\"bells\":"<<bells<<",\"cq_retired\":"<<order.size()
+         <<",\"wire_any_ps\":"<<o.any<<",\"link_busy_ps\":"<<o.wire<<",\"senses\":"<<o.sense
+         <<",\"cache_hits\":"<<o.hits<<",\"delivered\":"<<o.received<<",\"drained\":true}\n";
+    stats.close();require(bool(stats),"stats write");return 0;
+}
+} // namespace
+int main(int argc,char** argv) {
+    if(argc!=9)return 2;
+    try {using namespace hbf_eventlab;
+        return std::string(argv[1])=="detailed"?run<Detailed>(argv):run<Calendar>(argv);
+    }catch(std::exception& e){std::cerr<<e.what()<<'\n';return 1;}
+}

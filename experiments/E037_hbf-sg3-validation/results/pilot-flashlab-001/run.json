@@ -1,0 +1,88 @@
+{
+  "experiment_id": "E037",
+  "run_id": "pilot-flashlab-001",
+  "created_at": "2026-12-23T23:52:21.284555+00:00",
+  "status": "failed",
+  "command": "/usr/bin/python3 -B -S experiments/E037_hbf-sg3-validation/coordinator/pilot.py pilot-flashlab-001 flashlab",
+  "engine_command": [
+    "/home/kexin/anns-hbf-sim/build/hbf-ftl-audit/external-reference/HBFSim-8ab183cc511770649c084eb58b048aabfc60afbc/build/hbfsim",
+    "--system-config",
+    "/home/kexin/anns-hbf-sim/build/hbf-ftl-audit/external-reference/HBFSim-8ab183cc511770649c084eb58b048aabfc60afbc/configs/systems/4hbm-4hbf.cfg",
+    "--enable-hbm",
+    "false",
+    "--enable-hbf",
+    "true",
+    "--enable-external",
+    "false",
+    "--static-hbf-blocks-per-plane",
+    "1",
+    "--hbf-wear-output-prefix",
+    "wear",
+    "--hbf-stacks",
+    "1",
+    "--hbf-channels",
+    "16",
+    "--hbf-dies-per-channel",
+    "1",
+    "--hbf-planes-per-die",
+    "16",
+    "--hbf-pages-per-block",
+    "256",
+    "--hbf-blocks-per-plane",
+    "2048",
+    "--hbf-speed-grade",
+    "3",
+    "--hbf-read-ns",
+    "2000",
+    "--hbf-gc-low-watermark-pages",
+    "0",
+    "--hbf-thermal-enable",
+    "false",
+    "--hbf-channel-bw",
+    "128"
+  ],
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "binary": "6c907ba20639d73dbd1e8a3e0b5d640fc10adc74a75d02f057f31d14aa3d22a5",
+    "files": {
+      "experiments/E037_hbf-sg3-validation/coordinator/pilot.py": "ab9497ab9e2d51b5cf8954b715d1eb03efe1293dc01496732d0145a5276a2add",
+      "experiments/E037_hbf-sg3-validation/coordinator/offers.py": "f4cebd863bc6284b6f8acafffa1d993233c63db4d4cc74532af6d3bf12509cd5",
+      "experiments/E037_hbf-sg3-validation/coordinator/pilot.json": "58d56587420f65fb16d06d2501d42c6a5bca507bdfc50e031fb8bb5662b2cd64",
+      "experiments/E037_hbf-sg3-validation/coordinator/frozen.json": "aacf769c4626cfcb02a118211d46c18083005a2931d91ff6b6a273a784b5f6be"
+    },
+    "donor": "8ab183cc511770649c084eb58b048aabfc60afbc"
+  },
+  "environment": {
+    "os": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "python": "3.12.3",
+    "lock": "/tmp/anns-hbf-e031-cpu.lock",
+    "threads": 1,
+    "gpu_ids": []
+  },
+  "dataset": {
+    "offers": "aacf769c4626cfcb02a118211d46c18083005a2931d91ff6b6a273a784b5f6be",
+    "source": "Synthetic, 512 unique physical pages per case. Fixed before either run."
+  },
+  "config_paths": [
+    "experiments/E037_hbf-sg3-validation/coordinator/pilot.json",
+    "experiments/E037_hbf-sg3-validation/coordinator/design.md",
+    "experiments/E037_hbf-sg3-validation/coordinator/frozen.json",
+    "experiments/E037_hbf-sg3-validation/coordinator/freeze.sha256"
+  ],
+  "raw_paths": [
+    "experiments/E037_hbf-sg3-validation/results/pilot-flashlab-001/raw/balanced-98439.input.gz",
+    "experiments/E037_hbf-sg3-validation/results/pilot-flashlab-001/raw/balanced-98439.jsonl.gz",
+    "experiments/E037_hbf-sg3-validation/results/pilot-flashlab-001/raw/balanced-98439.stderr.gz"
+  ],
+  "started_at": "2026-12-23T23:52:21.289605+00:00",
+  "exit_code": 1,
+  "notes": "Traceback (most recent call last):\n  File \"/home/kexin/anns-hbf-sim/experiments/E037_hbf-sg3-validation/coordinator/pilot.py\", line 150, in run\n    raise ValueError(f'{label} exited {child.returncode}: {child.stderr[-600:]}')\nValueError: balanced-98439 exited 1: b'error: HBF controller buffers require HBM; this topology has no HBM\\n'\n",
+  "finished_at": "2026-12-23T23:52:21.350752+00:00",
+  "raw_sha256": {
+    "experiments/E037_hbf-sg3-validation/results/pilot-flashlab-001/raw/balanced-98439.input.gz": "ac559210fe60e56030f90c931cbb60c9d0c2dc8e8f7f4a1a7b33904d64732f1a",
+    "experiments/E037_hbf-sg3-validation/results/pilot-flashlab-001/raw/balanced-98439.jsonl.gz": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2",
+    "experiments/E037_hbf-sg3-validation/results/pilot-flashlab-001/raw/balanced-98439.stderr.gz": "e4c666cce47223da23237f251c42c36c7c26c0f2a20da513fb9c0cd1aed7d589"
+  }
+}

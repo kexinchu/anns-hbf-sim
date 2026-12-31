@@ -1,0 +1,87 @@
+{
+  "run_id": "ref-001",
+  "experiment_id": "E025",
+  "status": "completed",
+  "created_at": "2026-12-17T03:34:40.971916+00:00",
+  "started_at": "2026-12-17T03:35:05.065342+00:00",
+  "finished_at": "2026-12-17T03:35:35.205755+00:00",
+  "command": ".venv/bin/python -B experiments/E025_shared-page/code/reference.py ref-001 index-001",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E025_shared-page/code/reference.py": "edf6da4a2c16856bc7408fc92dbee6f0a795053e66a3c2dd72258056af6b470a",
+      "experiments/E025_shared-page/code/reference.cpp": "f6aa4e7fa634f5b99d71b3c78b32feb7dbd1fb52877a06acc690b1f8bc3e365b",
+      "experiments/E023_page-prune/verification/ref.py": "b0fc842af69baa914e8d13f3edd6428271a88a8ecd861d2fbbb39fbebafda581",
+      "experiments/E025_shared-page/code/ref_unit.py": "f651971bf68abceeec1b952cf69ee68edf521397a6ab5861484ab694d898427f",
+      "experiments/E025_shared-page/configs/versions/ref-001/reference.py": "edf6da4a2c16856bc7408fc92dbee6f0a795053e66a3c2dd72258056af6b470a",
+      "experiments/E025_shared-page/configs/versions/ref-001/reference.cpp": "f6aa4e7fa634f5b99d71b3c78b32feb7dbd1fb52877a06acc690b1f8bc3e365b",
+      "experiments/E025_shared-page/configs/versions/ref-001/ref_unit.py": "f651971bf68abceeec1b952cf69ee68edf521397a6ab5861484ab694d898427f"
+    }
+  },
+  "environment": {
+    "host": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "threads": 2,
+    "lock": "/tmp/anns-e025-ref.lock",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "build": [
+      "g++",
+      "-std=c++17",
+      "-O3",
+      "-march=native",
+      "-ffp-contract=off",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fPIC",
+      "-shared",
+      "experiments/E025_shared-page/code/reference.cpp"
+    ]
+  },
+  "dataset": {
+    "name": "LAION 30M p35 E023 seed and packed full-distance oracle, E004 physical pages",
+    "sha256": {
+      "experiments/E025_shared-page/results/ref-001/raw/settings.json": "4d5cbddcce660737feebec699a969f59b684dcbc52baa9e59b2ac5f607131bdf",
+      "experiments/E024_block-layout/results/ref-001/run.json": "3379e661719c6895e24b24c867b5006a0b0f09c993bc09caf5444b7e9125f1f1",
+      "experiments/E025_shared-page/results/index-001/run.json": "67725630e42c3571c5624736dafb6a0657dff02ae8212de48c39203809b5ceae",
+      "experiments/E025_shared-page/results/index-001/raw/page.bin": "aab10cdc1b994255b836e625c8a1439dad3a137a81c73f42c239e5822bd03e7d",
+      "experiments/E025_shared-page/results/index-001/raw/box.i8": "23f174edc470fe9e45d4f59f6299dc516620207520a8e8e1125445ed364e0e08",
+      "experiments/E025_shared-page/results/index-001/raw/summary.json": "7d0d22a26dacae346976907622ddcffc8ad32c2c7f66a3f63c83b71b1703626c",
+      "experiments/E023_page-prune/results/index-003/raw/basis.npy": "50cdbc3113babb6da422c8964c53ec15a37a5ebe662d13dda6aedde39b9855b2",
+      "experiments/E023_page-prune/verification/oracle.npz": "607c7dab7d412f804036b2e17d5bfbf9d5aa97770ab9209c6e49823b60520973",
+      "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json": "71e5a5c50d003f1a8c113201d78d0a6086b31ec2e0fe3bfd8f343b3ec0331a79",
+      "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz": "01a3eff420bd07d66c9aa8937647d6444a4a6470af1412cde3851b5770fda56d",
+      "experiments/E016_batch-flow/results/gpu-001/raw/pages.i32": "f0c77b1ec726b829e29b4079a59e6537eaf60103c5e09bfd9f6997d67bcf1200",
+      "build/tier30/spann/directory.npz": "3b21ebc1647a7d64eb96f7dc3ee921adee6a0c8c070be9d7c3161a960c559c24",
+      "build/tier30/spann/posting_ids.i32": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "build/laion-ivf/graph-v1/query.npy": "cdaa0e094121c3c296dcabcba6d99dfb381649a1590486ccc060fa805ba91dce",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f"
+    }
+  },
+  "config_paths": [
+    "experiments/E025_shared-page/results/ref-001/raw/settings.json"
+  ],
+  "raw_paths": [
+    "experiments/E025_shared-page/results/ref-001/raw/cohorts.csv",
+    "experiments/E025_shared-page/results/ref-001/raw/counts.csv",
+    "experiments/E025_shared-page/results/ref-001/raw/queries.csv",
+    "experiments/E025_shared-page/results/ref-001/raw/settings.json",
+    "experiments/E025_shared-page/results/ref-001/raw/stdout.log",
+    "experiments/E025_shared-page/results/ref-001/raw/summary.json",
+    "experiments/E025_shared-page/results/ref-001/raw/totals.csv"
+  ],
+  "notes": "CPU only, no timing claims. E023 winning bits and final keys validate survival only. Both repeats have the same 1024 query inputs.",
+  "raw_sha256": {
+    "experiments/E025_shared-page/results/ref-001/raw/cohorts.csv": "881b82f834447b2a452018dadf6763f1d90de8b513420dfd2914783a98753b4a",
+    "experiments/E025_shared-page/results/ref-001/raw/counts.csv": "ef3268cbd1a24f5a613eea83ee74a1ea8bc1c97ad0949c3b1b187087856064c4",
+    "experiments/E025_shared-page/results/ref-001/raw/queries.csv": "4bdb9dd877cd7d95fa8b0a544844f2502c63ae309def6a1d6e2873fad66d4702",
+    "experiments/E025_shared-page/results/ref-001/raw/settings.json": "4d5cbddcce660737feebec699a969f59b684dcbc52baa9e59b2ac5f607131bdf",
+    "experiments/E025_shared-page/results/ref-001/raw/stdout.log": "d48ba66bd5b095de03e9fb7da2c3340cf62df6db251f4a0a9ad089817633b614",
+    "experiments/E025_shared-page/results/ref-001/raw/summary.json": "a877f62db886f5cf56fa58021b2e73aaeae3ca1a0463846d163515e8b82c6809",
+    "experiments/E025_shared-page/results/ref-001/raw/totals.csv": "45b4d0f7a32938429822fdfd461c269103b8c282dcf24f97a010b7fe9616cea3"
+  }
+}

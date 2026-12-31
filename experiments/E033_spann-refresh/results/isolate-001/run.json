@@ -1,0 +1,70 @@
+{
+  "run_id": "isolate-001",
+  "experiment_id": "E033",
+  "status": "completed",
+  "created_at": "2026-12-22T01:03:12.090561+00:00",
+  "started_at": "2026-12-22T01:03:41.930642+00:00",
+  "finished_at": "2026-12-22T01:04:04.646141+00:00",
+  "command": ".venv/bin/python -B experiments/E033_spann-refresh/code/record.py isolate-001 isolate",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {
+      "experiments/E033_spann-refresh/configs/grid.json": "8446fe330ec944b72873918daa152fc298b16f3fef6ef3bf07794ee4355c08b7",
+      "experiments/E033_spann-refresh/code/clock.cpp": "51ad5294f4a8df5f4fc4471d30308d93b62b4d6a28ca9446f7f0338ed42947c8",
+      "experiments/E033_spann-refresh/code/controller.hpp": "1e53981dc69d0b90eb7d320ff9b2d28718fd1e6f67e0060c593b05850737695c",
+      "experiments/E033_spann-refresh/code/record.py": "f5d5ed8acf7ce422a740e768ce1807269d093c61a32b75cf2ad30aaf9d4d33b1",
+      "experiments/E033_spann-refresh/code/run.py": "2d575b4d6eacbd252ccbb60db97ea11c916cd3f884246b41109711817a678e7a",
+      "experiments/E033_spann-refresh/configs/versions/isolate-001/clock.cpp": "51ad5294f4a8df5f4fc4471d30308d93b62b4d6a28ca9446f7f0338ed42947c8",
+      "experiments/E033_spann-refresh/configs/versions/isolate-001/controller.hpp": "1e53981dc69d0b90eb7d320ff9b2d28718fd1e6f67e0060c593b05850737695c",
+      "experiments/E033_spann-refresh/configs/versions/isolate-001/grid.json": "8446fe330ec944b72873918daa152fc298b16f3fef6ef3bf07794ee4355c08b7",
+      "experiments/E033_spann-refresh/configs/versions/isolate-001/record.py": "f5d5ed8acf7ce422a740e768ce1807269d093c61a32b75cf2ad30aaf9d4d33b1",
+      "experiments/E033_spann-refresh/configs/versions/isolate-001/run.py": "2d575b4d6eacbd252ccbb60db97ea11c916cd3f884246b41109711817a678e7a"
+    }
+  },
+  "environment": {
+    "os": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+  },
+  "dataset": {
+    "name": "LAION 30M E025 p35 E031 early-262144",
+    "sha256": {
+      "experiments/E025_shared-page/results/gpu-001/run.json": "ae6bce597f105634bcf631c643db81641823a99207e318fdb3377cab014fe9b7",
+      "experiments/E025_shared-page/results/gpu-001/raw/old.pages.i32": "9a9e5b406e542774f2df77449d0fcc725a2ad48cffb2dddfddd07a80a7c97c2b",
+      "experiments/E025_shared-page/results/gpu-001/raw/refs.u16": "e50e2359167ae5ec6831e68aa235c14d7ebdfcf6f9ac2566954093613c69ca4d",
+      "experiments/E025_shared-page/results/gpu-001/raw/masks.u8": "16a1db6f9e7601e9189468462177e807620d67f2b9c3017a2e3d61f2d23e5b10",
+      "experiments/E025_shared-page/results/gpu-001/raw/trace.npz": "d141612d14dab9dbd1a5310c0656491f5713515e59497fce1a5bb84458258f61",
+      "experiments/E031_spann-segment-submit/results/replay-confirm-001/run.json": "6034241b286664293f5a85eef5a8b7af6b65ce449c9be718aa6f69ffe18b7842",
+      "experiments/E031_spann-segment-submit/results/replay-confirm-001/raw/gates.csv": "44361de666ce3a4fb864b98a0139a1d386a17b6b0a98550d197ebeb7c349af8f",
+      "experiments/E031_spann-segment-submit/results/replay-confirm-001/raw/timeline.npz": "0ebed7be4194582ff39f54fd670900b1e1593bc8f5e0b3bc6f485d3d324efd1b",
+      "build/tier30/spann/staged/p35.npz": "d700d219f2f14fedea05bee38f5dab5028cd92271df67307712d5310a52fd916",
+      "build/laion-ivf/scale/data/30m.gt.npy": "be156f16b737cf5d72ff20fbf5d4ced7c662b915711e5ad7da8b38f4b43dd63f"
+    }
+  },
+  "config_paths": [
+    "experiments/E033_spann-refresh/configs/grid.json"
+  ],
+  "raw_paths": [
+    "experiments/E033_spann-refresh/results/isolate-001/raw/batches.csv",
+    "experiments/E033_spann-refresh/results/isolate-001/raw/block_reads.npy",
+    "experiments/E033_spann-refresh/results/isolate-001/raw/cases.csv",
+    "experiments/E033_spann-refresh/results/isolate-001/raw/clock.so",
+    "experiments/E033_spann-refresh/results/isolate-001/raw/events.csv",
+    "experiments/E033_spann-refresh/results/isolate-001/raw/passes.csv",
+    "experiments/E033_spann-refresh/results/isolate-001/raw/run.log"
+  ],
+  "notes": "CPU replay only. Individual physical sense counters, same-die exclusion. No lifetime model.",
+  "raw_sha256": {
+    "experiments/E033_spann-refresh/results/isolate-001/raw/batches.csv": "c9f38f8ab1ba62de709faf9cedaf4b36108742628eca8429e166debc782c98a3",
+    "experiments/E033_spann-refresh/results/isolate-001/raw/block_reads.npy": "183a4c58ef8301507da1d7fed7a73bed2079cc023eb43e75409c01a4ca779be4",
+    "experiments/E033_spann-refresh/results/isolate-001/raw/cases.csv": "3c9552a76675ab1d97c084aa61c262d106f411b5963b5134a6ee41f5926adf85",
+    "experiments/E033_spann-refresh/results/isolate-001/raw/clock.so": "af0a6b82bf838c92bbbfb2ee5acbfcb9083651cf262b14baf489f221f6b4345d",
+    "experiments/E033_spann-refresh/results/isolate-001/raw/events.csv": "f237060c1bb75d37853aee65146a2402a9a0231fce649ee7b7f8e0c3a046d4b7",
+    "experiments/E033_spann-refresh/results/isolate-001/raw/passes.csv": "320d08993006e51360366d018b2f9435d799eef1e31f8583737bd501568db488",
+    "experiments/E033_spann-refresh/results/isolate-001/raw/run.log": "c744724c6f78690ad63241b1d144421934e0af07f07d2336e01ba704aa8e7709"
+  }
+}

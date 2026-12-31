@@ -1,0 +1,43 @@
+{
+  "run_id": "media-001",
+  "experiment_id": "E002",
+  "status": "completed",
+  "created_at": "2026-12-16T04:15:56.425950+00:00",
+  "started_at": "2026-12-16T04:16:31.103174+00:00",
+  "finished_at": "2026-12-16T04:16:34.274560+00:00",
+  "command": "env PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python experiments/E002_adaptive-postings/code/media_check.py media-001",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 0,
+  "source_versions": {
+    "experiments/E002_adaptive-postings/code/media_check.py": "77081f8537576dabd3acd9027e5380825c738362a4274eb188e92ff39dd7f122",
+    "experiments/E002_adaptive-postings/code/online.py": "10848e764676d3d21f72a5948c5796517a1d48bae0aa2910dddd33850c2a484b",
+    "experiments/E002_adaptive-postings/code/prefix.py": "3c3304390ac88b0f21527e181a84ac453f847614580099022c7caa69e9b82939",
+    "experiments/E002_adaptive-postings/code/run.py": "519594c5e3d77b0917bdb4dd610dc30df2a77be8756723c1c9cf615f9710d8fa",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.cpp": "7b8b8857ee48f94305e1329abb248e57a95fd202713a49604e9c6a8632ae254d",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.py": "cbf26612f68dddfe626996b1e80057c22492a26642f197a521a2aae0852ab14c",
+    "experiments/E002_adaptive-postings/configs/media.json": "16500a5550330e5ccbd22f48c4d9c251d3fd142d68335e18c4e51ea8224d28f1",
+    "base": "c58dd196480cca6343c08d92487a59fa3953a584"
+  },
+  "environment": {
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.3",
+    "os": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "cpu_threads": 1,
+    "gpu": "offline saved routes only",
+    "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+  },
+  "dataset": {
+    "source": "prefix-001",
+    "manifest": "experiments/E002_adaptive-postings/results/media-001/raw/inputs.json"
+  },
+  "config_paths": [
+    "experiments/E002_adaptive-postings/configs/media.json"
+  ],
+  "raw_paths": [
+    "experiments/E002_adaptive-postings/results/media-001/raw/batches.csv",
+    "experiments/E002_adaptive-postings/results/media-001/raw/checks.json",
+    "experiments/E002_adaptive-postings/results/media-001/raw/inputs.json"
+  ],
+  "notes": "Post-hoc replay only. No GPU work or latency extrapolation."
+}

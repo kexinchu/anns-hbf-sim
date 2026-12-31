@@ -1,0 +1,35 @@
+{
+  "run_id": "live-001",
+  "experiment_id": "E039",
+  "status": "failed",
+  "created_at": "2026-12-24T02:34:49.189709+00:00",
+  "command": "/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E039_gpu-ftl-sg3/code/record.py live-001 gpu .venv/bin/python -u -B experiments/E039_gpu-ftl-sg3/code/live.py '{raw}' 0 experiments/E038_anns-sg3-replay/results/input-001/raw experiments/E039_gpu-ftl-sg3/gpu/reference-001",
+  "working_directory": "/home/kexin/anns-hbf-sim",
+  "exit_code": 1,
+  "environment": {
+    "resource": "gpu",
+    "lock": "/home/kexin/anns-hbf-sim/build/laion-ivf/scale/data/30m.gpu.lock",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu_threads": 1,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, 8188 MiB, 248 MiB, 49, 0 %",
+    "processes": "2833233, 238 MiB"
+  },
+  "dataset": {
+    "name": "LAION 30M, E038 input-001",
+    "queries": 1024,
+    "passes": 2
+  },
+  "source_versions": {
+    "git": "c58dd196480cca6343c08d92487a59fa3953a584",
+    "sha256": {}
+  },
+  "config_paths": [
+    "experiments/E039_gpu-ftl-sg3/configs/protocol.md"
+  ],
+  "raw_paths": [],
+  "started_at": "2026-12-24T02:35:27.493082+00:00",
+  "notes": "RuntimeError('GPU occupied')",
+  "finished_at": "2026-12-24T02:35:27.544737+00:00",
+  "raw_sha256": {}
+}
