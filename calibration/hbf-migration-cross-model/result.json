@@ -1,0 +1,1792 @@
+{
+  "units": "ns",
+  "flashlab_commit": "8ab183cc511770649c084eb58b048aabfc60afbc",
+  "flashlab_binary_sha256": "6c907ba20639d73dbd1e8a3e0b5d640fc10adc74a75d02f057f31d14aa3d22a5",
+  "eventlab_library_sha256": "bac7129998e85e65d4c62c84c1c22150f2b0084274b324f785fcf8e22409aa4a",
+  "local_server_sha256": "15821431c116b0379d43f7fe37008adf472d554769d7afd603c5f526e629a01d",
+  "eventlab_probe_source_sha256": "679ffe8a43887f6e59bd8f14718538194a0589b45fd6099f9f5fffef342c4859",
+  "geometry": {
+    "hbf-stacks": 1,
+    "hbf-channels": 2,
+    "hbf-dies-per-channel": 2,
+    "hbf-planes-per-die": 16,
+    "hbf-blocks-per-plane": 64,
+    "hbf-pages-per-block": 256,
+    "hbf-speed-grade": 1,
+    "hbf-gc-low-watermark-pages": 0,
+    "hbf-thermal-enable": false
+  },
+  "parameters_ns": {
+    "baseline": [
+      4000,
+      75000,
+      2000000
+    ],
+    "longer_read": [
+      8000,
+      75000,
+      2000000
+    ],
+    "longer_program": [
+      4000,
+      100000,
+      2000000
+    ],
+    "shorter_erase": [
+      4000,
+      75000,
+      1000000
+    ]
+  },
+  "request": "Serialized read from source block 0 then write to destination block 32, page i. All in channel 0/die 0/bank 0. Warm arms pre-read source page zero only.",
+  "scenarios": {
+    "1p-cold": {
+      "expected_slopes": [
+        1,
+        1,
+        1
+      ],
+      "measured_slopes": {
+        "eventlab": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "flashlab": [
+          1.0,
+          1.0000000000000093,
+          0.9999999999999998
+        ],
+        "eventlab_retention": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "points": {
+        "baseline": {
+          "eventlab": {
+            "ns": 2079683.6099999999,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 2079722.820642403,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 4400.850848765432,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075321.9697936377,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 2079921.25,
+            "copy_read_requests": 1,
+            "copy_programs": 1,
+            "physical_erases": 1,
+            "physical_senses": 1,
+            "final_mapped_block": 32
+          }
+        },
+        "longer_read": {
+          "eventlab": {
+            "ns": 2083683.6099999999,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 8341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 2083722.820642403,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 8400.850848765434,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075321.9697936377,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 2083921.25,
+            "copy_read_requests": 1,
+            "copy_programs": 1,
+            "physical_erases": 1,
+            "physical_senses": 1,
+            "final_mapped_block": 32
+          }
+        },
+        "longer_program": {
+          "eventlab": {
+            "ns": 2104683.61,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2100341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 2104722.8206424033,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 4400.850848765432,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2100321.9697936377,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 2104921.25,
+            "copy_read_requests": 1,
+            "copy_programs": 1,
+            "physical_erases": 1,
+            "physical_senses": 1,
+            "final_mapped_block": 32
+          }
+        },
+        "shorter_erase": {
+          "eventlab": {
+            "ns": 1079683.6099999999,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 1075341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 1079722.8206424033,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 4400.850848765432,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 1075321.969793638,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 1079921.25,
+            "copy_read_requests": 1,
+            "copy_programs": 1,
+            "physical_erases": 1,
+            "physical_senses": 1,
+            "final_mapped_block": 32
+          }
+        }
+      }
+    },
+    "1p-warm_first": {
+      "expected_slopes": [
+        0,
+        1,
+        1
+      ],
+      "measured_slopes": {
+        "eventlab": [
+          0.0,
+          1.0,
+          1.0
+        ],
+        "flashlab": [
+          0.0,
+          0.9999999999999907,
+          0.9999999999999998
+        ],
+        "eventlab_retention": [
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "points": {
+        "baseline": {
+          "eventlab": {
+            "ns": 2075427.71,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 85.926,
+                "senses": 0,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 2075412.6364603045,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 90.66666666666606,
+                "senses": 0,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075321.9697936377,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 2075651.25,
+            "copy_read_requests": 1,
+            "copy_programs": 1,
+            "physical_erases": 1,
+            "physical_senses": 0,
+            "final_mapped_block": 32
+          }
+        },
+        "longer_read": {
+          "eventlab": {
+            "ns": 2075427.71,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 85.926,
+                "senses": 0,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 2075412.6364603045,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 90.66666666666788,
+                "senses": 0,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075321.9697936377,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 2075651.25,
+            "copy_read_requests": 1,
+            "copy_programs": 1,
+            "physical_erases": 1,
+            "physical_senses": 0,
+            "final_mapped_block": 32
+          }
+        },
+        "longer_program": {
+          "eventlab": {
+            "ns": 2100427.71,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 85.926,
+                "senses": 0,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2100341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 2100412.6364603043,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 90.66666666666606,
+                "senses": 0,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2100321.9697936377,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 2100651.25,
+            "copy_read_requests": 1,
+            "copy_programs": 1,
+            "physical_erases": 1,
+            "physical_senses": 0,
+            "final_mapped_block": 32
+          }
+        },
+        "shorter_erase": {
+          "eventlab": {
+            "ns": 1075427.71,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 85.926,
+                "senses": 0,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 1075341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 1075412.6364603047,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 90.66666666666606,
+                "senses": 0,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 1075321.969793638,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 1075651.25,
+            "copy_read_requests": 1,
+            "copy_programs": 1,
+            "physical_erases": 1,
+            "physical_senses": 0,
+            "final_mapped_block": 32
+          }
+        }
+      }
+    },
+    "4p-cold": {
+      "expected_slopes": [
+        4,
+        4,
+        1
+      ],
+      "measured_slopes": {
+        "eventlab": [
+          4.0,
+          4.0,
+          1.0
+        ],
+        "flashlab": [
+          4.0,
+          4.000000000000075,
+          1.0000000000000038
+        ],
+        "eventlab_retention": [
+          4.0,
+          4.0,
+          1.0
+        ]
+      },
+      "points": {
+        "baseline": {
+          "eventlab": {
+            "ns": 2318734.44,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 2319121.2694849977,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 4400.850848765432,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075321.9697936377,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 4400.8508487651125,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 75398.63209876535,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 4400.850848766044,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 75398.63209876604,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 4400.850848766044,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 75398.63209876604,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 2319642.145,
+            "copy_read_requests": 4,
+            "copy_programs": 4,
+            "physical_erases": 1,
+            "physical_senses": 4,
+            "final_mapped_block": 32
+          }
+        },
+        "longer_read": {
+          "eventlab": {
+            "ns": 2334734.44,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 8341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 8341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 8341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 8341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 2335121.2694849977,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 8400.850848765434,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075321.9697936377,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 8400.850848765112,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 75398.63209876535,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 8400.850848766044,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 75398.63209876604,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 8400.850848766044,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 75398.63209876604,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 2335642.145,
+            "copy_read_requests": 4,
+            "copy_programs": 4,
+            "physical_erases": 1,
+            "physical_senses": 4,
+            "final_mapped_block": 32
+          }
+        },
+        "longer_program": {
+          "eventlab": {
+            "ns": 2418734.44,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2100341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 100341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 100341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 100341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 2419121.2694849996,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 4400.850848765432,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2100321.9697936377,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 4400.850848766044,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 100398.63209876604,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 4400.850848766044,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 100398.63209876604,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 4400.850848766044,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 100398.63209876604,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 2419642.145,
+            "copy_read_requests": 4,
+            "copy_programs": 4,
+            "physical_erases": 1,
+            "physical_senses": 4,
+            "final_mapped_block": 32
+          }
+        },
+        "shorter_erase": {
+          "eventlab": {
+            "ns": 1318734.44,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 1075341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 1319121.269484994,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 4400.850848765432,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 1075321.969793638,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 4400.8508487651125,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 75398.63209876511,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 4400.8508487651125,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 75398.63209876511,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 4400.8508487651125,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 75398.63209876511,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 1319642.145,
+            "copy_read_requests": 4,
+            "copy_programs": 4,
+            "physical_erases": 1,
+            "physical_senses": 4,
+            "final_mapped_block": 32
+          }
+        }
+      }
+    },
+    "4p-warm_first": {
+      "expected_slopes": [
+        3,
+        4,
+        1
+      ],
+      "measured_slopes": {
+        "eventlab": [
+          3.0,
+          4.0,
+          1.0
+        ],
+        "flashlab": [
+          3.0,
+          4.000000000000075,
+          1.0000000000000033
+        ],
+        "eventlab_retention": [
+          3.0,
+          4.0,
+          1.0
+        ]
+      },
+      "points": {
+        "baseline": {
+          "eventlab": {
+            "ns": 2314478.54,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 85.926,
+                "senses": 0,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 2314811.0853028987,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 90.66666666666606,
+                "senses": 0,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075321.9697936377,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 4400.8508487651125,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 75398.63209876511,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 4400.850848766044,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 75398.63209876604,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 4400.850848766044,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 75398.63209876604,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 2315371.52,
+            "copy_read_requests": 4,
+            "copy_programs": 4,
+            "physical_erases": 1,
+            "physical_senses": 3,
+            "final_mapped_block": 32
+          }
+        },
+        "longer_read": {
+          "eventlab": {
+            "ns": 2326478.54,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 85.926,
+                "senses": 0,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 8341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 8341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 8341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 2326811.0853028987,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 90.66666666666788,
+                "senses": 0,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2075321.9697936377,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 8400.850848765112,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 75398.63209876511,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 8400.850848766044,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 75398.63209876604,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 8400.850848766044,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 75398.63209876604,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 2327371.52,
+            "copy_read_requests": 4,
+            "copy_programs": 4,
+            "physical_erases": 1,
+            "physical_senses": 3,
+            "final_mapped_block": 32
+          }
+        },
+        "longer_program": {
+          "eventlab": {
+            "ns": 2414478.54,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 85.926,
+                "senses": 0,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2100341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 100341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 100341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 100341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 2414811.0853029005,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 90.66666666666606,
+                "senses": 0,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 2100321.9697936377,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 4400.850848766044,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 100398.63209876604,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 4400.850848766044,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 100398.63209876604,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 4400.850848766044,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 100398.63209876604,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 2415371.52,
+            "copy_read_requests": 4,
+            "copy_programs": 4,
+            "physical_erases": 1,
+            "physical_senses": 3,
+            "final_mapped_block": 32
+          }
+        },
+        "shorter_erase": {
+          "eventlab": {
+            "ns": 1314478.54,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 85.926,
+                "senses": 0,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 1075341.784,
+                "senses": 0,
+                "erases": 1,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 4341.826,
+                "senses": 1,
+                "erases": 0,
+                "programs": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 75341.784,
+                "senses": 0,
+                "erases": 0,
+                "programs": 1
+              }
+            ]
+          },
+          "flashlab": {
+            "ns": 1314811.0853028954,
+            "ops": [
+              {
+                "op": "R",
+                "row": 0,
+                "ns": 90.66666666666606,
+                "senses": 0,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 0,
+                "ns": 1075321.969793638,
+                "senses": 0,
+                "programs": 1,
+                "erases": 1
+              },
+              {
+                "op": "R",
+                "row": 1,
+                "ns": 4400.8508487651125,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 1,
+                "ns": 75398.63209876511,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 2,
+                "ns": 4400.8508487651125,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 2,
+                "ns": 75398.63209876511,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              },
+              {
+                "op": "R",
+                "row": 3,
+                "ns": 4400.8508487651125,
+                "senses": 1,
+                "programs": 0,
+                "erases": 0
+              },
+              {
+                "op": "W",
+                "row": 3,
+                "ns": 75398.63209876511,
+                "senses": 0,
+                "programs": 1,
+                "erases": 0
+              }
+            ]
+          },
+          "eventlab_retention": {
+            "ns": 1315371.52,
+            "copy_read_requests": 4,
+            "copy_programs": 4,
+            "physical_erases": 1,
+            "physical_senses": 3,
+            "final_mapped_block": 32
+          }
+        }
+      }
+    }
+  },
+  "flashlab_only_preerased_destination": {
+    "baseline": {
+      "ns": 79799.48294753087,
+      "ops": [
+        {
+          "op": "R",
+          "row": 0,
+          "ns": 4400.850848765432,
+          "senses": 1,
+          "programs": 0,
+          "erases": 0
+        },
+        {
+          "op": "W",
+          "row": 0,
+          "ns": 75398.63209876543,
+          "senses": 0,
+          "programs": 1,
+          "erases": 0
+        }
+      ]
+    },
+    "shorter_erase": {
+      "ns": 79799.48294753087,
+      "ops": [
+        {
+          "op": "R",
+          "row": 0,
+          "ns": 4400.850848765432,
+          "senses": 1,
+          "programs": 0,
+          "erases": 0
+        },
+        {
+          "op": "W",
+          "row": 0,
+          "ns": 75398.63209876543,
+          "senses": 0,
+          "programs": 1,
+          "erases": 0
+        }
+      ]
+    }
+  }
+}

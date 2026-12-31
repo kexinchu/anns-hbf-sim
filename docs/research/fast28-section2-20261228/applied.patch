@@ -1,0 +1,251 @@
+diff --git a/paper/sections/background.tex b/paper/sections/background.tex
+--- a/paper/sections/background.tex
++++ b/paper/sections/background.tex
+@@ -1,19 +1,14 @@
+-% T199, approved for the internal draft. Chinese translations are author notes.
++% Chinese translations are author notes.
+ \subsection{Limits on Parallel Reads}
+-% T199.06
+-Graph search can limit parallel reads because the GPU often needs the neighbors on one page to decide which pages to fetch next~\cite{bang}.
+-% 图检索中，GPU 往往要先读出一页中的邻居，才能决定接下来要取哪些页，这限制了可并行发起的读取数量。
+-% T199.07
+-List search~\cite{spann} exposes many page addresses at once, but buffering a whole batch in HBM can limit the batch size.
+-% 列表检索可以一次确定许多页的地址，但如果要在 HBM 中缓存整批返回的页面，接收空间就会限制批量大小。
+-For 256 queries, our list implementation would need 9.56~GiB of HBM in total, exceeding the 7~GiB budget.
+-% 每批 256 条查询时，我们的列表检索实现总共需要 9.56 GiB 的 HBM，超过了 7 GiB 的配额。
+-
+-% T199.08
+-RUMMY transfers data from host memory in groups so that the GPU can process one group while the next arrives~\cite{rummy}.
+-% RUMMY 分组传输主存中的数据，让 GPU 在处理一组数据时接收下一组。
+-Ko et al.\ studied how read dependencies and query batching affect retrieval on HBF~\cite{retrieval}.
+-% Ko 等人研究了读取依赖和查询组批如何影响 HBF 上的检索。
++% 并行读取的限制
++To use HBF's parallel channels, the GPU needs many independent page addresses and space in HBM for the returning data.
++% 要利用 HBF 的并行通道，GPU 需要同时知道许多可独立读取的页地址，还要在 HBM 中留出接收数据的空间。
++In graph search, the GPU often needs the neighbors on one page to decide which pages to fetch next~\cite{bang}.
++% 图检索时，GPU 往往要先读出一页中的邻居，才能决定接下来要取哪些页。
++List search exposes many addresses at once~\cite{spann}, but the selected lists can fill the available buffers.
++% 列表检索能一次确定许多页地址，但选中的列表可能占满可用缓冲区。
++Ko et al.\ studied how read dependencies and batching affect retrieval on HBF~\cite{retrieval}.
++% Ko 等人研究了读取依赖和组批如何影响 HBF 上的检索。
+ HAVEN moves reranking near HBF to avoid sending the original vectors back to HBM~\cite{haven}.
+ % HAVEN 将精排移到 HBF 附近，从而省去将原始向量传回 HBM 的开销。
+ 
+@@ -50,70 +45,151 @@
+   \end{tabular*}
+ \end{table}
+ 
+-\noindent\textbf{Observation 1.} In our simulations without overlap between HBF reads and GPU computation, all five adaptations received data for less than half the execution time at the settings in Table~\ref{tab:hbf-transfer}.
+-% 观察 1。在 HBF 读取与 GPU 计算不重叠的模拟中，按表中各自的配置，五种适配方法接收数据的时间均不足总执行时间的一半。
++When the GPU reranks candidates, what fraction of execution time does HBF spend returning data?
++% 当 GPU 负责精排时，HBF 回传数据的时间占总执行时间的多大比例？
++Figure~\ref{fig:recall-qps} compares five HBF adaptations using the same 1,024 held-out queries against LAION-30M.
++% 图中使用同一组 1,024 条留出查询，比较五种 HBF 适配方法在 LAION-30M 上的表现。
++BANG follows a graph, while SPANN reads selected lists.
++% BANG 沿图检索，SPANN 读取选中的列表。
++IVF--RaBitQ filters candidates using compressed codes~\cite{exrabitq}.
++% IVF–RaBitQ 使用压缩码筛选候选。
++We also tested IVF--RaBitQ with only the stopping rule for reranking from FusionANNS~\cite{fusionanns}.
++% 我们还测试了一种 IVF–RaBitQ 变体，其中只引入了 FusionANNS 的精排停止规则。
++RUMMY overlaps transfers from host memory with GPU scoring~\cite{rummy}, and our HBF adaptation retains only its grouping strategy.
++% RUMMY 让从主存传输数据与 GPU 评分重叠进行，我们的 HBF 适配版仅保留其分组策略。
++
++We simulated an H200-class GPU with a 7~GiB HBM budget and an HBF page sensing time of $2\,\mu$s.
++% 我们模拟了 H200 级 GPU，将 HBM 配额设为 7 GiB，HBF 每页感测时间设为 2 微秒。
++The GPU could receive up to 3~TB/s from HBF.
++% GPU 从 HBF 接收数据的速率上限为 3 TB/s。
++
++We processed one batch at a time, issued separate reads for each query, and disabled refresh.
++% 我们一次处理一批查询，为每条查询单独发起读取，并关闭刷新。
++We computed QPS over the full run and kept settings with a query-weighted mean batch service time of at most 10~ms.
++% 我们按整次运行的总时长计算 QPS，保留按查询数加权的平均批次服务时间不超过 10 ms 的配置。
++Table~\ref{tab:hbf-transfer} reports each method's highest QPS at or above 95\% Recall@10.
++% 表中列出各方法在 Recall@10 至少为 95\% 时达到的最高 QPS。
++
++\noindent\textbf{Observation 1.} Without overlap between HBF reads and GPU computation, HBF returned data for less than half the execution time in all five cases.
++% 观察 1。在 HBF 读取与 GPU 计算不重叠的条件下，表中五种配置的 HBF 供数时间均不到总执行时间的一半。
+ We counted an interval as HBF transfer time whenever at least one of the 16 channels returned data.
+ % 只要 16 个通道中至少有一个在回传数据，我们就将这段时间计入 HBF 供数时间。
+ SPANN had the highest share at 41.23\% of total execution time.
+ % SPANN 的供数时间占比最高，为总执行时间的 41.23\%。
+-For BANG, IVF--RaBitQ~\cite{exrabitq}, and FusionANNS~\cite{fusionanns}, the share was at most 1.45\%.
++For BANG, IVF--RaBitQ, and FusionANNS, the share was at most 1.45\%.
+ % BANG、IVF–RaBitQ 和 FusionANNS 的供数时间占比均不超过 1.45\%。
+ With one batch in flight, QPS depends on both transfer speed and the time between transfers.
+ % 一次只处理一批查询时，QPS 既取决于数据传输速度，也取决于传输之间的时间间隔。
+ 
+-Figure~\ref{fig:recall-qps} compares the methods on the same 1,024 queries with a 10~ms limit on query-weighted mean latency.
+-% 图中各方法使用相同的 1,024 条查询，按查询数加权的平均延迟上限为 10 ms。
+-We simulated an H200-class GPU with a 7~GiB HBM limit and a 3~TB/s limit on incoming HBF data.
+-% 我们模拟了 H200 级 GPU，将 HBM 用量限制为 7 GiB，HBF 数据接收速率上限为 3 TB/s。
+-We processed one batch at a time with refresh disabled and issued separate read requests for each query.
+-% 我们关闭刷新，一次处理一批查询，并为每条查询单独发起读请求。
+-We used only RUMMY's grouping strategy and only FusionANNS's stopping rule for reranking.
+-% 我们仅采用了 RUMMY 的分组策略和 FusionANNS 的精排停止规则。
+-
++Throughput also depends on how much vector data the GPU scores per query.
++% 吞吐量还取决于 GPU 为每条查询评分的向量数据量。
+ Effective bandwidth measures the bytes of original vectors scored per second, counting each vector ID once per batch.
+ % 有效带宽衡量平均每秒参与评分的原始向量字节数，同一向量 ID 在每批内只计一次。
+ RUMMY achieved 89\% of SPANN's effective bandwidth but scored $9.0\times$ as much vector data per query, yielding only 9.9\% of SPANN's throughput.
+ % RUMMY 的有效带宽达到 SPANN 的 89\%，但每条查询参与评分的向量数据量是 SPANN 的 9.0 倍，因此吞吐量只有 SPANN 的 9.9\%。
+-To sustain parallel transfers, the GPU needs independent reads ready to issue and free HBM to receive the pages.
+-% 为了持续并行传输，GPU 需要有可立即发起的独立读请求，还需要有空闲 HBM 来接收页面。
+ 
+ \subsection{Index Size and Read Concurrency}
+-% T199.09
+-When the GPU reranks candidates, a larger filtering index can reduce page reads but leaves less HBM to receive the remaining pages.
+-% 由 GPU 精排时，扩大筛选索引有机会减少读页数，也会挤占接收其余页面所需的 HBM 空间。
+-% T199.10
+-In our design, the GPU reserves a buffer before issuing a read and can reuse it only after scoring finishes for every query that uses the data.
+-% 在我们的设计中，GPU 要在发起读取前预留接收缓冲区，直到所有用到这批数据的查询都完成相应评分，才能复用该缓冲区。
++% 索引大小与读取并发度
++A larger filtering index can reduce the number of pages the GPU needs to read, but it leaves less HBM to receive pages in parallel.
++% 扩大筛选索引可能减少 GPU 所需读取的页面数，但也会挤占并行接收页面所需的 HBM 空间。
++Consider a separate SPANN configuration that probes up to 35 cluster heads per query and combines requests for the same page across queries in a batch.
++% 另一个 SPANN 配置每条查询最多探测 35 个聚类中心，并在批内合并不同查询对同一页的请求。
++Even with this sharing, buffering all the pages for a batch of 256 queries would bring total HBM use to 9.56~GiB, above our 7~GiB budget.
++% 即使有这种共享机制，若一次缓存 256 条查询所需的全部页面，HBM 总用量仍会达到 9.56 GiB，超过 7 GiB 的配额。
+ 
+-% T199.11
+-HBF channels can remain idle even when the GPU knows which pages to read next but has no free buffer.
+-% 即使 GPU 已经知道下一步要读哪些页，如果没有空闲缓冲区，HBF 通道仍可能闲置。
+-% T199.12
+-In a separate simulation with two receive buffers, waiting for the GPU to finish scoring and free a buffer accounted for 21.69\% of total execution time.
+-% 在另一组使用两个接收缓冲区的模拟中，等待 GPU 完成评分并释放缓冲区的时间占总执行时间的 21.69%。
++Grouping the pages that hold a batch's candidates lets the GPU score one group while HBF delivers the next.
++% 将一批查询的候选向量所在的页面分组后，GPU 可以为一组候选打分，同时由 HBF 传回下一组页面。
++The GPU reserves an HBM buffer before requesting a group and releases it only after scoring its candidates for every query that needs them.
++% GPU 请求一组页面前先预留一块 HBM 缓冲区，直到为所有相关查询完成该组候选的评分后才释放。
++In a separate simulation of list search on LAION-30M, we used two 2~GiB buffers and kept up to two batches of 64 queries in flight.
++% 在另一项 LAION-30M 列表检索模拟中，我们使用两个各 2 GiB 的缓冲区，最多同时处理两批查询，每批 64 条。
++Between batches, the GPU had already identified the next pages, yet both buffers remained occupied while it scored the previous batch.
++% 在批次之间，GPU 已确定接下来要读取的页面，但上一批的评分仍在进行，两个缓冲区都被占用。
++These gaps in HBF transfers accounted for 21.69\% of total execution time.
++% 这些 HBF 供数空档占总执行时间的 21.69\%。
+ 
+-% T199.13
+ The system must decide how much HBM to allocate to the filtering index and how many pages to read in parallel.
+ % 系统需要决定为筛选索引分配多少 HBM，以及同时读取多少页。
+ With the same HBM budget and the same recall and tail latency targets, can tuning these decisions together sustain higher throughput than tuning them separately?
+ % 在相同的 HBM 配额、召回率目标和尾延迟上限下，联合调优这两项决策能否比分别调优获得更高的持续吞吐？
+ 
+-\subsection{Query Reads During Refresh}
+-% T199.14
+-Repeated reads of popular vectors can cause errors in the same NAND block even in a read-only service~\cite{readdisturb}.
+-% 即使检索服务只读，反复读取热门向量也可能使同一 NAND 块中的数据出错。
+-To protect against this read disturb, the host must schedule a refresh as the block approaches the device’s read limit~\cite{ocphbf}.
+-% 为防止这种读干扰损坏数据，主机需要在该块的读取次数接近设备规定的上限时安排刷新。
+-% T199.15
+-In our model, the host refreshes a block by reading its valid pages and copying them to a new block.
+-% 在我们的模型中，主机通过读出一个块中的有效页并将其复制到新块来刷新数据。
+-If the host serves a query from that same block first, it may have too few reads left to finish the move.
+-% 如果先从同一个块读取查询所需的页面，该块剩余的可读次数就可能不足以完成迁移。
++\subsection{Read Refresh and Query Latency}
++% 读刷新与查询延迟
++\noindent\textbf{Observation 2.} A refresh on one NAND die can delay scoring for an entire group and keep its HBM buffer occupied.
++% 观察 2。单个 NAND 裸片上的刷新就可能延迟整组候选的评分，使其继续占用 HBM 缓冲区。
++Each die contains many blocks of flash pages.
++% 每个裸片包含多个闪存块，每块由多个页面组成。
++Repeated reads of popular vectors can cause errors in other pages of the same block, an effect called read disturb~\cite{readdisturb}.
++% 反复读取热门向量可能使同一块中的其他页面出错，这种现象称为读干扰。
+ 
+-% T199.16
+-The Open Compute Project’s HBF specification v0.7.0 prohibits the host from issuing refresh and read commands to the same NAND die at the same time~\cite{ocphbf}.
+-% 开放计算项目的 HBF 规范 v0.7.0 禁止主机同时向同一颗 NAND 裸片发出刷新命令和读取命令。
+-Issuing a refresh command can therefore delay a query read on that die.
+-% 因此，刷新命令可能让访问同一颗裸片的查询多等一段时间。
+-How can the host deliver the requested pages promptly while reserving enough reads to finish the move?
+-% 主机如何在为迁移留足读取次数的同时，尽快交付查询所需的页面？
++\begin{samepage}
++Under the Open Compute Project's HBF specification v0.7.0, the host schedules refreshes based on a device-specific read threshold for each block~\cite{ocphbf}.
++% 根据开放计算项目的 HBF 规范 v0.7.0，主机依据设备规定的块读取次数阈值安排刷新。
++The host must avoid issuing refresh and read commands to the same die at the same time.
++% 主机不得同时向同一裸片发出刷新和读取命令。
++\par\end{samepage}
++
++In our SPANN implementation, the GPU starts scoring a group only after its last page arrives.
++% 在我们的 SPANN 实现中，一组候选的最后一页到达后，GPU 才能开始给这组候选打分。
++If a refresh blocks the read for that page, the group must wait even as other dies return data.
++% 如果刷新阻止了对最后一页的读取，其他裸片即使仍在回传数据，这一组也得等待。
++
++\begin{table}[t]
++  \centering
++  \caption{Simulated SPANN performance as we vary how long each refresh blocks new reads on one die.
++  We time the pause only after all reads in progress on that die finish sensing.
++  GPU wait is the average time per batch that the GPU spends idle waiting for pages.
++  Query latency runs from batch admission to result delivery.}
++  % 每次刷新在单个裸片上阻止新读取的时长不同时，SPANN 的模拟表现。
++  % 我们从该裸片上所有在途读取完成感测后开始计算暂停时长。
++  % GPU 等待时间为平均每批中 GPU 因等页而空闲的时间。
++  % 查询延迟从批次准入计至结果返回。
++  \label{tab:refresh}
++  \small
++  \setlength{\tabcolsep}{3pt}
++  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
++    \toprule
++    & & & \multicolumn{2}{c@{}}{Query latency (ms)}\\
++    \cmidrule(l){4-5}
++    Pause (ms) & GPU wait (ms) & QPS & Mean & P99 \\
++    % 禁读时间、GPU 等待时间、每秒完成的查询数、查询延迟均值及第 99 百分位。
++    \midrule
++    Off & 0.104 & 35,295 & 3.53 & 4.66 \\
++    1 & 0.566 & 28,726 & 4.34 & 6.28 \\
++    2 & 1.148 & 22,863 & 5.45 & 8.40 \\
++    4 & 2.282 & 16,270 & 7.65 & 12.40 \\
++    \bottomrule
++  \end{tabular*}
++\end{table}
++
++We tested this dependency in a separate SPANN simulation on LAION-30M with up to 35 cluster heads per query and at most two batches of 64 queries in flight.
++% 我们在另一项 LAION-30M 的 SPANN 模拟中检验这一依赖，每条查询最多探测 35 个聚类中心，允许最多两批查询同时在途，每批 64 条。
++We modeled a $20\,\mu$s page sensing time and replayed 1,024 queries twice at 95.068\% Recall@10.
++% 模型将每页感测时间设为 20 微秒，同一组 1,024 条查询重放两遍，Recall@10 为 95.068\%。
++All 64 groups needed pages from all 64 simulated dies.
++% 64 个精排组中的每一组都需要从全部 64 个模拟裸片读取页面。
++
++In this model, a physical block triggers refresh after $10^6$ foreground page reads, counted once per NAND sensing operation.
++% 在这一模型中，每个物理块每累计 $10^6$ 次前台页面读取就触发一次刷新，每次 NAND 感测只计一次。
++Each refresh blocks new reads on the affected die until the write finishes.
++% 每次刷新都会阻止该裸片发起新的读取，直至刷新写入结束。
++For each nonzero pause in Table~\ref{tab:refresh}, we pooled runs with eight random initializations of the block counters.
++% 对表中每种非零暂停时长，我们合并了八组随机初始化块读计数的结果。
++
++With 2~ms pauses, the 256 batch instances took 716.61~ms in total.
++% 每次暂停 2 ms 时，累计重放的 256 批查询共用时 716.61 ms。
++The 237 pauses totaled 474~ms across dies, just 1.03\% of the 64 dies' combined time.
++% 237 个暂停时段共计 474 ms，仅占 64 个裸片累计时间的 1.03\%。
++Compared with refresh disabled, GPU wait rose from 0.104 to 1.148~ms per batch and throughput fell by 35.22\%.
++% 与关闭刷新时相比，GPU 每批平均等页时间从 0.104 ms 增至 1.148 ms，吞吐量下降了 35.22\%。
++Of the 95 batch instances that triggered no refresh, 45 took over 1~ms longer than their counterparts with refresh disabled.
++% 在自身未触发刷新的 95 批查询中，45 批相较关闭刷新时对应批次的延迟增幅超过 1 ms。
++With a 4~ms pause, mean query latency was 7.65~ms and the 99th percentile reached 12.40~ms.
++% 每次暂停 4 ms 时，查询延迟均值为 7.65 ms，第 99 百分位达到 12.40 ms。
++
++To reduce refresh interference during inference, FLINT adds a plane to each die to handle refresh writes~\cite{flint}.
++% 为减少刷新对推理的干扰，FLINT 为每个裸片增加一个平面，用于执行刷新写入。
++HBFresh selectively rewrites pages, schedules garbage collection, and spreads writes across dies to preserve read parallelism~\cite{hbfresh}.
++% HBFresh 选择性地重写页面，安排垃圾回收，并将写入分散到多个裸片，以保留读取并行性。
++For ANNS, how can the host complete every required refresh while delivering each group's pages in time for the GPU to score its candidates and reuse the HBM buffer?
++% 在 ANNS 中，主机如何在完成所有必要刷新的同时，及时交付每组页面，让 GPU 为该组候选打分并复用 HBM 缓冲区？
+diff --git a/paper/references.bib b/paper/references.bib
+--- a/paper/references.bib
++++ b/paper/references.bib
+@@ -86,3 +86,17 @@
+   howpublished = {\href{https://arxiv.org/abs/2409.09913}{arXiv:2409.09913}},
+   year = {2024}
+ }
++
++@misc{flint,
++  author = {Geraldo F. Oliveira and Arash Tavakkol and Xiangyu Zhu and Ahmet Caner Y{\"u}z{\"u}g{\"u}ler and Vamanan Arulchelvan and Lukas Cavigelli and Renzo Andri and Mohammad Sadrosadati and Jia Xinglei and Onur Mutlu and Zhou Ke and Shai Bergman and Ji Zhang},
++  title = {{FLINT}: Efficiently Leveraging High Bandwidth Flash for Capacity-Scalable {LLM} Inference Acceleration},
++  howpublished = {\href{https://arxiv.org/abs/2608.25062v1}{arXiv:2608.25062v1}},
++  year = {2026}
++}
++
++@misc{hbfresh,
++  author = {Yuanwu Zhu and Yanpeng Hu and Jingwei Sun and Guangzhong Sun},
++  title = {{HBFresh}: Selective Refresh Management for {LLM} Inference on High-Bandwidth Flash},
++  howpublished = {\href{https://arxiv.org/abs/2611.36929v1}{arXiv:2611.36929v1}},
++  year = {2026}
++}

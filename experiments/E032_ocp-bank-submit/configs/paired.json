@@ -1,0 +1,30 @@
+{
+  "hypothesis": "H046 同一 LAION 30M 回放中，显式 bank 串行感测会缩小分段发页相对整批的端到端收益。按配对的每批周期与 P99 分别检验。",
+  "grains": [
+    0,
+    262144
+  ],
+  "gpu_repeats": 7,
+  "warmup": 2,
+  "gpu_lock": "build/laion-ivf/scale/data/30m.gpu.lock",
+  "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock",
+  "batch": 64,
+  "queries_per_pass": 1024,
+  "passes": 2,
+  "window": 2,
+  "score_slab_pages": 524288,
+  "qd": 20000,
+  "sense_us": 20,
+  "channel_GBps": 192,
+  "channels": 16,
+  "dies_per_channel": 4,
+  "banks_per_die": 16,
+  "pages_per_bank_block": 256,
+  "page_bytes": 4096,
+  "budget_GiB": 7,
+  "rate": 0.21733253731343283,
+  "comparison": "2 × 2, immediately publish both arms, toggling ONLY same-bank sense serialization in the two device clocks; two fresh RTX 4060 collections with the same static index; primary is the second collection.",
+  "metrics": "Wall gain=(whole minus segment) us/batch; P99 gain=whole minus segment. Cost attributable to queueing is gain[no queue] minus gain[serialized]. From publication to first actual NAND sense report SQ acceptance, first sense and first return separately when available. Raw within-device wait is not an end-to-end penalty.",
+  "geometry_source": "OCP v0.7.0 §§4.4,4.6,5.4.1. Block depth 256 is a model choice. Fixed independent 20 us bank service is a timing assumption.",
+  "correctness": "32 batches × both arms, every FP32 distance bit and ordered top-10 against prior archive plus address trace and lane checks"
+}

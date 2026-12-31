@@ -1,0 +1,11 @@
+task_id: T183
+experiment_id: E050
+owner: coordinator
+objective: 在同一无流水 SG3 时钟下重新生成两级 GPU 命令与批宽扫描，计算吞吐、带宽、供数时间和条件敏感性
+inputs: [PROJECT.md, experiments/E050_serial-sharing/configs/protocol.md, experiments/E050_serial-sharing/configs/interface.md]
+write_scope: [PROJECT.md, experiments/E050_serial-sharing/, tasks/T183.yaml]
+status: completed
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+report: experiments/E050_serial-sharing/README.md
+checks: [H080, T180, T181, T182, T184, parity-001]
+log: experiments/E050_serial-sharing/analysis/runs.csv

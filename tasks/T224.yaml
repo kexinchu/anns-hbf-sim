@@ -1,0 +1,28 @@
+task_id: T224
+owner: coordinator
+role: synthesis
+objective: "从当前主稿重写第二节，围绕并行读、HBM 接收空间和精排等待说明持续吞吐的限制"
+dependencies: [T214, T223]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+inputs:
+  - docs/research/fast28-section2-20261228/paper-before.sha256
+  - docs/research/fast28-obs1-20261228/metrics.csv
+  - experiments/E050_serial-sharing/README.md
+  - experiments/E039_gpu-ftl-sg3/analysis/slot-gaps.md
+  - experiments/E033_spann-refresh/analysis/closed.csv
+  - docs/research/fast28-refresh-20261228/paired.csv
+write_scope: [paper/sections/background.tex, paper/references.bib, paper/main.pdf, paper/build/, paper/README.md, docs/research/fast28-section2-20261228/, tasks/T224.yaml, PROJECT.md]
+resources: {gpu_ids: [], max_gpu_hours: 0, network_allowed: true}
+acceptance_criteria:
+  - "主稿和中英校读稿通过独立审阅，保留图 1、表 1 和表 2，按原始模拟核对新增表 3"
+  - "区分感测时间、同页共享、在途批数与刷新假设，不将尚未验证的设计收益写成结论"
+on_failure: "若原稿有并发修改则保留用户改动，重新核对双语稿与图表后再合并"
+deliverables: [paper/main.pdf, paper/sections/background.tex, paper/references.bib, docs/research/fast28-section2-20261228/bilingual.pdf, docs/research/fast28-section2-20261228/changes.md]
+report: docs/research/fast28-section2-20261228/README.md
+handoff: docs/research/fast28-section2-20261228/README.md
+checks:
+  evidence: "核对 E057 的 82 个点、5 个选点，E039 的 30 个空档，E033 四档、64 组及 256 个批次实例"
+  content: "三轮修改后通过独立终审，六维最低分 8/10，63 组双语对应"
+  build: "主稿强制重建、make verify 和四页渲染比对通过，独立证据页无改动"
+next_actions: ["在系统模型中区分迁出读额度与前台感测阈值，在相同维护量下验证调度效果"]
+status: completed

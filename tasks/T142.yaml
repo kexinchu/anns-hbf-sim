@@ -1,0 +1,62 @@
+{
+  "task_id": "T142",
+  "role": "worker",
+  "owner": "online_a",
+  "objective": "GPU 在线读侧 FTL 实现、验证及配对计时",
+  "hypothesis_ids": [
+    "H058",
+    "H059",
+    "H060"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "docs/research/hbf-gpu-ftl-audit-20261224/README.md",
+    "experiments/E039_gpu-ftl-sg3/configs/protocol.md"
+  ],
+  "dependencies": [
+    "T139",
+    "T140",
+    "T141"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "src/gpu_ftl*",
+    "tests/gpu_ftl*",
+    "experiments/E039_gpu-ftl-sg3/gpu"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [
+      0
+    ],
+    "max_gpu_hours": 1,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock",
+    "gpu_lock": "build/laion-ivf/scale/data/30m.gpu.lock"
+  },
+  "deliverables": [
+    "experiments/E039_gpu-ftl-sg3/gpu/README.md"
+  ],
+  "acceptance_criteria": [
+    "连续两批以上，冻结序逐页比对、计数常驻、环回与异常"
+  ],
+  "on_failure": "保留失败记录和触发条件，修复后新建运行再审。",
+  "handoff": "experiments/E039_gpu-ftl-sg3/gpu/README.md",
+  "status": "completed",
+  "report": "experiments/E039_gpu-ftl-sg3/gpu/README.md",
+  "review_date": "2026-12-24",
+  "verification": [
+    "原序和无侧表逐页核对，8 个 GPU 异常用例，完整矩阵、两组敏感性及实载荷 ACK 复审通过。"
+  ]
+}

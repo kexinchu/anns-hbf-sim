@@ -1,0 +1,11 @@
+{
+  "stage": "post-hoc check of the frozen policy, no refit",
+  "source_run": "prefix-001",
+  "width": 64,
+  "policies": ["fixed_34", "price_0.953", "oracle", "fixed_64"],
+  "simulator": "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.cpp",
+  "model": "16 channels, 1250 units each, 20us sense, global QD 20000, 4KiB, 192GB/s per channel",
+  "tests": ["frozen online agreement per mask bit", "unique physical pages per batch", "full p64 archived wait"],
+  "metrics": ["mean, p95 and p99 HBF wait per B4", "counterexamples", "FP32 and FP64 active masks"],
+  "timing_scope": "media replay only, excludes CPU/GPU control costs"
+}

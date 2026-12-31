@@ -1,0 +1,36 @@
+{
+  "batch": 64,
+  "window": 2,
+  "qd": 20000,
+  "sense_us": 20,
+  "channels": 16,
+  "dies_per_channel": 4,
+  "banks_per_die": 16,
+  "pages_per_bank_block": 256,
+  "page_bytes": 4096,
+  "budget_GiB": 7,
+  "gpu_lock": "build/laion-ivf/scale/data/30m.gpu.lock",
+  "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock",
+  "score_slab_pages": 524288,
+  "queries_per_pass": 1024,
+  "passes": 2,
+  "hypothesis": "H049 覆盖范围且仍在途或驻留的跨批复用，在两组 E032 计时上均减少 NAND 感测、提高 QPS 并降低 P99。",
+  "submit_grain": 262144,
+  "bank_policy": "fifo",
+  "arms": [
+    "off",
+    "issue",
+    "publish"
+  ],
+  "collections": [
+    "first",
+    "confirm"
+  ],
+  "primary": "confirm",
+  "lookup": "FIFO admission of each logical demand after its prefix is published and receive group has a reservation. Same immutable address, previous batch still live, physical root covers the entire contiguous requested interval. No retention past the last referencing score release; unchanged producer and score/group ordering.",
+  "compare": "Report all 30 within-pass adjacent boundaries plus the 16 fixed nonoverlapping pairs (0->1,2->3,...). Fixed-pair opportunity=1,200,132 of 31,143,678. No pass carry-over. Positive H049 requires fewer senses, higher QPS, lower P99 for both complete collections.",
+  "calibration": "Reuse both E032 measured producer traces and relative ready delays; dynamic admission/service/score on each arm. Lookup, scatter/indirection implementation penalty not calibrated. Frozen two-pass queries.",
+  "score_gate": "Materialize live decisions first; reconstruct and compare actual FP32 squared L2 distances and ordered keys from FP16 payloads for off and both on schedules before reporting latency. Repeat sim and compare exact bindings.",
+  "timeout_s": 2400,
+  "amendment": "Initial issue-time binding preflight empty in both frozen clocks. Before real scores and performance comparisons, add publication-time early capture as separately labeled comparison. Inspect only already-issued still-live physical sources on each actual prefix doorbell, fall back to FIFO lookup. Provisional pins can be cancelled before use under physical slot pressure; same 2-slab cap. Report primary issue-only separately from publish-enabled. Classify successful source as inflight or resident at causal lookup; model lookup/indirection/control overhead uncalibrated."
+}

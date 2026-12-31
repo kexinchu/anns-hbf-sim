@@ -1,0 +1,64 @@
+{
+  "task_id": "T138",
+  "role": "coordinator",
+  "owner": "coordinator",
+  "objective": "完整闭环服务集成与实际双遍测量",
+  "hypothesis_ids": [
+    "H056",
+    "H057"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E037_hbf-sg3-validation/README.md",
+    "experiments/E038_anns-sg3-replay/configs/protocol.md"
+  ],
+  "dependencies": [
+    "T134"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "CMakeLists.txt",
+    "src/",
+    "tests/",
+    "experiments/E038_anns-sg3-replay",
+    "PROJECT.md",
+    "README.md",
+    "experiments/README.md",
+    "docs/ACCEPTANCE.md",
+    "tasks/T135–138.yaml"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock"
+  },
+  "deliverables": [
+    "experiments/E038_anns-sg3-replay/README.md"
+  ],
+  "acceptance_criteria": [
+    "保留 38k 原设计和两遍完整输入",
+    "通道、仲裁、回传和 GPU 账目分开，独立复核，拒绝前缀外推"
+  ],
+  "on_failure": "保留失败记录和触发条件，修复后新建运行再审。",
+  "handoff": "experiments/E038_anns-sg3-replay/README.md",
+  "status": "completed",
+  "review_date": "2026-12-24",
+  "report": "experiments/E038_anns-sg3-replay/README.md",
+  "verification": [
+    "完成 12 遍重放与 145 项 CPU 回归，离线复算相同，逐遍门槛未通过。",
+    "补测 deep-001 通用入口 20,000 条预登记超时。deep-002 将通用端预登记限为 256 条，应用端保持 20,000 页，21,504 次单通道读的交接至交付和 ID 回绕核对通过。"
+  ]
+}

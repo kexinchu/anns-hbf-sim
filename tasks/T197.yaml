@@ -1,0 +1,22 @@
+task_id: T197
+experiment_id: E054
+role: independent-verification
+owner: reviewer
+objective: 独立复核多槽回收是否在同一质量和完整计价下越过 E053 fit320
+hypothesis_ids: [H084]
+inputs: [PROJECT.md, experiments/E053_slot-flow/README.md, experiments/E053_slot-flow/verification/review.md, experiments/E054_subslots/configs/protocol.md, experiments/E054_subslots/configs/pricing.md]
+dependencies: [T196]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+write_scope: [experiments/E054_subslots/verification/, tasks/T197.yaml]
+status: completed
+verification: pass
+report: experiments/E054_subslots/verification/review.md
+resources:
+  gpu_ids: []
+  max_gpu_hours: 0
+  network_allowed: false
+log: experiments/E054_subslots/verification/full.log
+checks: [H084, F415, F416, F417, baseline, ownership, rating, dual-pass, remap, slots, gate, accounting, report]
+command: env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 11 .venv/bin/python -B -u experiments/E054_subslots/verification/replay_review.py
+exit_code: 0
+handoff: 独立核对 14 份清单、26 档主表、56 遍重放、6 组真实 GPU 答案与定价、缩池地址探针和中文报告。主价最佳 +0.383%，高价转负，2 TB/s 未达。

@@ -1,0 +1,163 @@
+{
+  "id": "E033",
+  "slug": "spann-refresh",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H047 在每块一百万次读、每次连续排他 1 ms 的假设下，带随机初始读计数的配对实验会降低 QPS 并抬高 P99。逐指标检查相对零刷新差值，另报不同初相位范围。H048 短时间的同 die 排他，可能在 GPU 及其他 die 工作中隐去。以 100 µs 时 QPS 损失是否小于 5% 为判据。阈值和时长仅供敏感性分析。",
+  "code_paths": [
+    "experiments/E033_spann-refresh/code/clock.cpp",
+    "experiments/E033_spann-refresh/code/controller.hpp",
+    "experiments/E033_spann-refresh/code/record.py",
+    "experiments/E033_spann-refresh/code/run.py"
+  ],
+  "config_paths": [
+    "experiments/E033_spann-refresh/configs/grid.json"
+  ],
+  "analysis_paths": [
+    "experiments/E033_spann-refresh/analysis/closed.csv",
+    "experiments/E033_spann-refresh/analysis/coverage.csv",
+    "experiments/E033_spann-refresh/analysis/coverage.py",
+    "experiments/E033_spann-refresh/analysis/figure.py",
+    "experiments/E033_spann-refresh/analysis/open.csv",
+    "experiments/E033_spann-refresh/analysis/phases.csv",
+    "experiments/E033_spann-refresh/analysis/phases.py",
+    "experiments/E033_spann-refresh/analysis/report.py",
+    "experiments/E033_spann-refresh/analysis/scope.csv",
+    "experiments/E033_spann-refresh/analysis/threshold.csv",
+    "experiments/E033_spann-refresh/figures/refresh.pdf",
+    "experiments/E033_spann-refresh/figures/refresh.png",
+    "experiments/E033_spann-refresh/verification/audit.py",
+    "experiments/E033_spann-refresh/verification/audit_controller.py",
+    "experiments/E033_spann-refresh/verification/audit_expected.csv",
+    "experiments/E033_spann-refresh/verification/audit_expected.py",
+    "experiments/E033_spann-refresh/verification/audit_runs.py",
+    "experiments/E033_spann-refresh/verification/audit_tables.py",
+    "experiments/E033_spann-refresh/verification/review.md",
+    "experiments/E033_spann-refresh/handoff.md",
+    "experiments/E033_spann-refresh/handoff-sources.md",
+    "experiments/E033_spann-refresh/analysis/refresh-latency.md",
+    "docs/research/fast28-refresh-20261228/README.md",
+    "docs/research/fast28-refresh-20261228/compare.py",
+    "docs/research/fast28-refresh-20261228/paired.csv",
+    "docs/research/fast28-refresh-20261228/refresh.pdf",
+    "docs/research/fast28-refresh-20261228/refresh.png"
+  ],
+  "evidence": [
+    {
+      "id": "F309",
+      "kind": "literature",
+      "claim": "规范按块计读并要求避免同 die 冲突，阈值由产品规定。每块百万次采用 HBFresh 论文对照。",
+      "scope": "OCP HBF v0.7.0 §11.5、表33 与 HBFresh §5.1。排他时长另作敏感性。",
+      "paths": [
+        "experiments/E033_spann-refresh/handoff-sources.md",
+        "experiments/E033_spann-refresh/configs/grid.json"
+      ]
+    },
+    {
+      "id": "F310",
+      "kind": "derived",
+      "claim": "全零初值时最热块 1,348 次感测，无触发。关闭刷新和十万阈值全零组均复现 35,295.09 QPS 及 P99 4.660 ms。",
+      "scope": "LAION 30M SPANN p35 B64/W2，7 GiB，E031 确认轮，H200 + HBF 条件时钟，20,000 个等效读单元，固定 95.06836% 召回。两遍固定 1,024 查询。",
+      "paths": [
+        "experiments/E033_spann-refresh/results/check-001/raw/cases.csv",
+        "experiments/E033_spann-refresh/results/check-001/raw/block_reads.npy",
+        "experiments/E033_spann-refresh/code/run.py",
+        "experiments/E033_spann-refresh/verification/audit.py"
+      ]
+    },
+    {
+      "id": "F311",
+      "kind": "derived",
+      "claim": "主表 237 次刷新。100 µs 损失 0.33%，1 ms 降至 28,726 QPS，均值 4.342、P99 6.280 ms。后者写时占比 0.649%，暴露等待增加 462.37 µs/批。",
+      "scope": "LAION 30M SPANN p35 B64/W2，7 GiB，E031 确认轮，H200 + HBF 条件时钟，20,000 个等效读单元，固定 95.06836% 召回。闭环，百万阈值，64 域，八组均匀初始计数。",
+      "paths": [
+        "experiments/E033_spann-refresh/results/sweep-002/raw/events.csv",
+        "experiments/E033_spann-refresh/results/sweep-002/raw/batches.csv",
+        "experiments/E033_spann-refresh/analysis/report.py",
+        "experiments/E033_spann-refresh/analysis/closed.csv",
+        "experiments/E033_spann-refresh/code/controller.hpp"
+      ]
+    },
+    {
+      "id": "F312",
+      "kind": "derived",
+      "claim": "64 个精排段均触及所有读单元。1 ms 挡一个单元、同 die、整个通道分别为 30,421、28,401、26,518 QPS。",
+      "scope": "LAION 30M SPANN p35 B64/W2，7 GiB，E031 确认轮，H200 + HBF 条件时钟，20,000 个等效读单元，固定 95.06836% 召回。阈值百万，前四组初始计数。",
+      "paths": [
+        "experiments/E033_spann-refresh/results/isolate-001/raw/cases.csv",
+        "experiments/E033_spann-refresh/results/sweep-002/raw/cases.csv",
+        "experiments/E033_spann-refresh/analysis/coverage.py",
+        "experiments/E033_spann-refresh/analysis/coverage.csv",
+        "experiments/E033_spann-refresh/analysis/scope.csv"
+      ]
+    },
+    {
+      "id": "F313",
+      "kind": "derived",
+      "claim": "百万次阈值下，250、350 µs 分别有八组、两组超过 34k，合并 P99 在 2 至 4 ms 间跨过 10 ms。排他 1 ms，十万与千万阈值对照为 19,387 和 34,291 QPS。",
+      "scope": "LAION 30M SPANN p35 B64/W2，7 GiB，E031 确认轮，H200 + HBF 条件时钟，20,000 个等效读单元，固定 95.06836% 召回。主表八组，阈值敏感性只用前四组。",
+      "paths": [
+        "experiments/E033_spann-refresh/results/refine-001/raw/cases.csv",
+        "experiments/E033_spann-refresh/results/sweep-002/raw/cases.csv",
+        "experiments/E033_spann-refresh/analysis/closed.csv",
+        "experiments/E033_spann-refresh/analysis/threshold.csv",
+        "experiments/E033_spann-refresh/analysis/phases.py",
+        "experiments/E033_spann-refresh/analysis/phases.csv"
+      ]
+    },
+    {
+      "id": "F314",
+      "kind": "derived",
+      "claim": "每秒 34,000 输入，百万阈值，1 ms 时平均排队 8.634 ms，服务 4.325 ms，P99 24.495 ms。队列增长。",
+      "scope": "LAION 30M SPANN p35 B64/W2，7 GiB，E031 确认轮，H200 + HBF 条件时钟，20,000 个等效读单元，固定 95.06836% 召回。每轮 64 个定速完整批，两个刷新初值，过载窗口不是稳态。",
+      "paths": [
+        "experiments/E033_spann-refresh/results/open-001/raw/batches.csv",
+        "experiments/E033_spann-refresh/results/open-001/raw/events.csv",
+        "experiments/E033_spann-refresh/analysis/open.csv",
+        "experiments/E033_spann-refresh/analysis/report.py",
+        "experiments/E033_spann-refresh/figures/refresh.png"
+      ]
+    },
+    {
+      "id": "F318",
+      "kind": "literature",
+      "scope": "Vigil-KV §2.2 与 PAHT §3.2。前台 SSD 读尖峰，未标定 HBF 实物。",
+      "claim": "读回收期间 NVMe 读峰值 2.5 ms，约为典型值的 32 倍。另一项商用 SSD 实验观察到与读刷新有关的超过 4 ms 波动。",
+      "paths": [
+        "experiments/E033_spann-refresh/analysis/refresh-latency.md"
+      ]
+    },
+    {
+      "id": "F319",
+      "kind": "derived",
+      "scope": "FLINT 与 HBF 离散事件框架的两套假设，换算至 256 页、20 µs 感测。闭环分摊另用 E033 百万次阈值与 1 ms 排他。",
+      "claim": "全串行读写擦工作量分别为 20.92 与 31.72 ms。E033 的 1 ms 阻塞假设下，每次触发分摊 447.91 µs 墙钟增量。",
+      "paths": [
+        "experiments/E033_spann-refresh/analysis/refresh-latency.md",
+        "experiments/E033_spann-refresh/analysis/closed.csv",
+        "experiments/E033_spann-refresh/configs/grid.json"
+      ]
+    },
+    {
+      "id": "F432",
+      "kind": "derived",
+      "claim": "未触发刷新的 95 个批次实例中，45 个准入后延迟比对应无刷新批次多出 1 ms 以上。",
+      "scope": "E033 SPANN p35 B64 W2 闭环，每物理块一百万次前台感测，2 ms 同域排他，八个计数初相。描述性配对。",
+      "paths": [
+        "docs/research/fast28-refresh-20261228/README.md",
+        "docs/research/fast28-refresh-20261228/compare.py",
+        "docs/research/fast28-refresh-20261228/paired.csv",
+        "docs/research/fast28-refresh-20261228/refresh.pdf",
+        "docs/research/fast28-refresh-20261228/refresh.png",
+        "experiments/E033_spann-refresh/results/check-001/raw/batches.csv",
+        "experiments/E033_spann-refresh/results/refine-001/raw/batches.csv",
+        "experiments/E033_spann-refresh/results/refine-001/raw/events.csv"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E033_spann-refresh/verification/review.md"
+  }
+}

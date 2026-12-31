@@ -1,0 +1,85 @@
+{
+  "id": "E030",
+  "slug": "spann-fused-submit",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H044 同一 LAION 30M SPANN p35 B64/W2 路由、页序、回传与打分下，融合按行标记、页表与 SQ 发布可比 E022 默认路径降低两遍的 GPU 时间并提高两遍模型 QPS，在 7 GiB 以内。",
+  "code_paths": [
+    "experiments/E030_spann-fused-submit/code/check_scores.py",
+    "experiments/E030_spann-fused-submit/code/gpu.py",
+    "experiments/E030_spann-fused-submit/code/live.py",
+    "experiments/E030_spann-fused-submit/code/record.py",
+    "experiments/E030_spann-fused-submit/code/replay.py",
+    "experiments/E030_spann-fused-submit/code/submit.cu",
+    "experiments/E030_spann-fused-submit/code/submit.py",
+    "experiments/E030_spann-fused-submit/code/test_replay.py",
+    "experiments/E030_spann-fused-submit/code/test_submit.py",
+    "experiments/E030_spann-fused-submit/code/word_index.cu",
+    "experiments/E030_spann-fused-submit/code/word_index.py"
+  ],
+  "config_paths": [
+    "experiments/E030_spann-fused-submit/configs/inputs.json",
+    "experiments/E030_spann-fused-submit/configs/paired.json"
+  ],
+  "analysis_paths": [
+    "experiments/E030_spann-fused-submit/analysis/free_builder.py",
+    "experiments/E030_spann-fused-submit/analysis/pair.py",
+    "experiments/E030_spann-fused-submit/analysis/results.csv",
+    "experiments/E030_spann-fused-submit/analysis/tables.py",
+    "experiments/E030_spann-fused-submit/handoff-gpu.md",
+    "experiments/E030_spann-fused-submit/handoff-replay.md",
+    "experiments/E030_spann-fused-submit/handoff-review.md",
+    "experiments/E030_spann-fused-submit/handoff.md",
+    "experiments/E030_spann-fused-submit/verification/clock-metrics.json",
+    "experiments/E030_spann-fused-submit/verification/contracts.py",
+    "experiments/E030_spann-fused-submit/verification/diagnostics.json",
+    "experiments/E030_spann-fused-submit/verification/diagnostics.py",
+    "experiments/E030_spann-fused-submit/verification/prior.json",
+    "experiments/E030_spann-fused-submit/verification/review.md",
+    "experiments/E030_spann-fused-submit/verification/verify_gpu.py",
+    "experiments/E030_spann-fused-submit/verification/verify_replay.py"
+  ],
+  "evidence": [
+    {
+      "id": "F299",
+      "kind": "measured",
+      "scope": "RTX 4060 Laptop；LAION 30M、SPANN p35，冻结两遍 B64，三臂同布局；另有两批实时 CAGRA 和四条定点查询。",
+      "claim": "两轮每臂全 32 批的页、槽、范围与命令一致。索引版确认轮 GPU 建表 466.97→313.17 µs；四条查询每臂 99,047 个距离及有序 Top-10 相符。",
+      "paths": [
+        "experiments/E030_spann-fused-submit/results/confirm-001/raw/timing.csv",
+        "experiments/E030_spann-fused-submit/results/confirm-001/raw/checks.csv",
+        "experiments/E030_spann-fused-submit/results/scores-001/raw/scores.json",
+        "experiments/E030_spann-fused-submit/results/live-001/raw/live.json",
+        "experiments/E030_spann-fused-submit/results/verify-gpu-001/raw/run.log"
+      ]
+    },
+    {
+      "id": "F300",
+      "kind": "derived",
+      "scope": "B64/W2，H200 + HBF 条件时钟、20 µs/QD 20,000；相同页序、有效行及评分。",
+      "claim": "对默认基线，融合/索引融合确认轮 34,942→35,104/35,237 QPS，两遍均提高；索引版 1,198.21 GB/s、3.540/4.730 ms 均值/P99、5.412 GiB。",
+      "paths": [
+        "experiments/E030_spann-fused-submit/results/confirm-indexed-001/raw/passes.csv",
+        "experiments/E030_spann-fused-submit/results/confirm-fused-001/raw/passes.csv",
+        "experiments/E030_spann-fused-submit/analysis/results.csv",
+        "experiments/E030_spann-fused-submit/verification/review.md"
+      ]
+    },
+    {
+      "id": "F301",
+      "kind": "derived",
+      "scope": "B64/W2，H200 + HBF 条件时钟、20 µs/QD 20,000；相同页序、有效行及评分。",
+      "claim": "固定其余时钟，将账上六个可替换 GPU 核费用全免后的反事实为 35,742 QPS，相对基线 +2.29%。",
+      "paths": [
+        "experiments/E030_spann-fused-submit/results/free-builder-001/raw/bills.csv",
+        "experiments/E030_spann-fused-submit/results/free-builder-001/raw/passes.csv",
+        "experiments/E030_spann-fused-submit/verification/diagnostics.json"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E030_spann-fused-submit/verification/review.md"
+  }
+}

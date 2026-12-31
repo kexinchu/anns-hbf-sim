@@ -1,0 +1,393 @@
+{
+  "source": "Same seeded MovieLens graph split, query templates, catalog vectors and 8-bit reconstruction as movielens.py / causal_blocks.py.",
+  "inputs_sha256": {
+    "ml1m_zip": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "float32_catalog_npy": "13d1ef50709d3e75062830213275fdef75778210e96fe4e0408cce0066118621",
+    "regional_reference_json": "74a3ca47b260ed3b136af271a37e31b29fda8488a593f548411d2f2d6d49ca40"
+  },
+  "algorithm": "Apply cheap seed and candidate degree >=m bounds; remove anchor and seed. Pay for all remaining 384-byte codes, 4-byte per-row residuals, and one query-code dot each. Sort all remaining row IDs by decreasing certified upper cosine. Check membership only until next upper is strictly below the current exact legal 10th. Use the original nonzero-word bitmap AND/popcount implementation with early success/impossibility; compute only successful point checks' FP32-vector inner products. Keep a sorted 10-row buffer, retaining lower original movie ID on equal scores.",
+  "validation": {
+    "tested_templates_times_thresholds": 1024,
+    "all_full_and_short_rows_equal_independent_sparse_counts_and_dense_top10": true,
+    "ordered_results_sha256_threshold_then_query_original_movie_ids": "7381746ba877cd450a66dc967433a9e0dfb533cd3579f049540871f67c24b525"
+  },
+  "ledger": "The same catalog 384D FP32 embeddings are renormalized and scored in double for auditing; the initial FP32 ordered gold was also verified. The replay precomputes full exact/summarized scores as an oracle, but the planner only accesses exact scores after the predicate has succeeded; the retained top10 scores are cached. Total code scans, rows sorted (stable global sort), sequential bitmap-word-ID visits (one per nonzero-word intersection), 64-bit AND pairs, logical FP32 scores, and code/norm payload bytes are distinct units. No elapsed timing, sorted-order oracle, free query-specific code order, or cached relation materialization. Word-array payloads, bitmap word reads, depth checks, sorting memory and compute, 1536-byte shared scale table, and top10 maintenance have no assigned byte/time price. The optional uncached vector payload sum excludes relationship operations and sorting.",
+  "code_layout": {
+    "bits": 8,
+    "code_bytes_per_row": 384,
+    "norm_bytes_per_row": 4,
+    "scale_table_bytes": 1536,
+    "min_mean_max_stored_residual_l2": [
+      0.006605413742363453,
+      0.00734705151990056,
+      0.007909701205790043
+    ]
+  },
+  "membership_index_bytes": {
+    "bitmap": 2951080,
+    "nonzero_word_ids": 602920,
+    "nonzero_word_offsets": 31072
+  },
+  "by_threshold": {
+    "2": {
+      "all": {
+        "cases": 256,
+        "totals": {
+          "summary_rows": 853995,
+          "code_bytes": 327934080,
+          "residual_bytes": 3415980,
+          "rows_sorted": 853995,
+          "membership_tests": 7289,
+          "bitmap_word_intersections": 40714,
+          "exact_scores": 3264,
+          "summary_bytes": 331350060
+        },
+        "per_query_means": {
+          "summary_rows": 3335.91796875,
+          "code_bytes": 1280992.5,
+          "residual_bytes": 13343.671875,
+          "rows_sorted": 3335.91796875,
+          "membership_tests": 28.47265625,
+          "bitmap_word_intersections": 159.0390625,
+          "exact_scores": 12.75,
+          "summary_bytes": 1294336.171875
+        },
+        "regional_updated_totals_same_cases": {
+          "summary_total_bytes": 287560768,
+          "exact_vectors": 117259,
+          "user_to_movie_posting_visits": 4554877,
+          "seed_id_visits": 718486,
+          "bucket_lookups": 718486,
+          "logical_adjacency_entries": 5273363
+        },
+        "regional_updated_per_query_means": {
+          "summary_total_bytes": 1123284.25,
+          "exact_vectors": 458.04296875,
+          "user_to_movie_posting_visits": 17792.48828125,
+          "seed_id_visits": 2806.5859375,
+          "bucket_lookups": 2806.5859375,
+          "logical_adjacency_entries": 20599.07421875
+        },
+        "regional_minus_this_per_query": {
+          "logical_summary_bytes": -171051.921875,
+          "exact_scores": 445.29296875,
+          "uncached_code_norm_plus_fp32_payload_bytes": 512918.078125
+        }
+      },
+      "full_top10_only": {
+        "cases": 255,
+        "totals": {
+          "summary_rows": 853995,
+          "code_bytes": 327934080,
+          "residual_bytes": 3415980,
+          "rows_sorted": 853995,
+          "membership_tests": 7289,
+          "bitmap_word_intersections": 40714,
+          "exact_scores": 3264,
+          "summary_bytes": 331350060
+        },
+        "per_query_means": {
+          "summary_rows": 3349.0,
+          "code_bytes": 1286016.0,
+          "residual_bytes": 13396.0,
+          "rows_sorted": 3349.0,
+          "membership_tests": 28.584313725490198,
+          "bitmap_word_intersections": 159.6627450980392,
+          "exact_scores": 12.8,
+          "summary_bytes": 1299412.0
+        },
+        "regional_updated_totals_same_cases": {
+          "summary_total_bytes": 287560768,
+          "exact_vectors": 117259,
+          "user_to_movie_posting_visits": 4554877,
+          "seed_id_visits": 718486,
+          "bucket_lookups": 718486,
+          "logical_adjacency_entries": 5273363
+        },
+        "regional_updated_per_query_means": {
+          "summary_total_bytes": 1127689.2862745097,
+          "exact_vectors": 459.8392156862745,
+          "user_to_movie_posting_visits": 17862.26274509804,
+          "seed_id_visits": 2817.592156862745,
+          "bucket_lookups": 2817.592156862745,
+          "logical_adjacency_entries": 20679.854901960785
+        },
+        "regional_minus_this_per_query": {
+          "logical_summary_bytes": -171722.7137254902,
+          "exact_scores": 447.03921568627453,
+          "uncached_code_norm_plus_fp32_payload_bytes": 514929.52156862745
+        }
+      }
+    },
+    "8": {
+      "all": {
+        "cases": 256,
+        "totals": {
+          "summary_rows": 723244,
+          "code_bytes": 277725696,
+          "residual_bytes": 2892976,
+          "rows_sorted": 723244,
+          "membership_tests": 26269,
+          "bitmap_word_intersections": 330840,
+          "exact_scores": 3095,
+          "summary_bytes": 280618672
+        },
+        "per_query_means": {
+          "summary_rows": 2825.171875,
+          "code_bytes": 1084866.0,
+          "residual_bytes": 11300.6875,
+          "rows_sorted": 2825.171875,
+          "membership_tests": 102.61328125,
+          "bitmap_word_intersections": 1292.34375,
+          "exact_scores": 12.08984375,
+          "summary_bytes": 1096166.6875
+        },
+        "regional_updated_totals_same_cases": {
+          "summary_total_bytes": 228730656,
+          "exact_vectors": 86301,
+          "user_to_movie_posting_visits": 5057398,
+          "seed_id_visits": 790865,
+          "bucket_lookups": 790865,
+          "logical_adjacency_entries": 5848263
+        },
+        "regional_updated_per_query_means": {
+          "summary_total_bytes": 893479.125,
+          "exact_vectors": 337.11328125,
+          "user_to_movie_posting_visits": 19755.4609375,
+          "seed_id_visits": 3089.31640625,
+          "bucket_lookups": 3089.31640625,
+          "logical_adjacency_entries": 22844.77734375
+        },
+        "regional_minus_this_per_query": {
+          "logical_summary_bytes": -202687.5625,
+          "exact_scores": 325.0234375,
+          "uncached_code_norm_plus_fp32_payload_bytes": 296548.4375
+        }
+      },
+      "full_top10_only": {
+        "cases": 246,
+        "totals": {
+          "summary_rows": 706024,
+          "code_bytes": 271113216,
+          "residual_bytes": 2824096,
+          "rows_sorted": 706024,
+          "membership_tests": 9049,
+          "bitmap_word_intersections": 171513,
+          "exact_scores": 3074,
+          "summary_bytes": 273937312
+        },
+        "per_query_means": {
+          "summary_rows": 2870.0162601626016,
+          "code_bytes": 1102086.243902439,
+          "residual_bytes": 11480.065040650406,
+          "rows_sorted": 2870.0162601626016,
+          "membership_tests": 36.78455284552845,
+          "bitmap_word_intersections": 697.2073170731708,
+          "exact_scores": 12.495934959349594,
+          "summary_bytes": 1113566.3089430893
+        },
+        "regional_updated_totals_same_cases": {
+          "summary_total_bytes": 228730656,
+          "exact_vectors": 86280,
+          "user_to_movie_posting_visits": 5040228,
+          "seed_id_visits": 788977,
+          "bucket_lookups": 788977,
+          "logical_adjacency_entries": 5829205
+        },
+        "regional_updated_per_query_means": {
+          "summary_total_bytes": 929799.4146341464,
+          "exact_vectors": 350.7317073170732,
+          "user_to_movie_posting_visits": 20488.731707317074,
+          "seed_id_visits": 3207.223577235772,
+          "bucket_lookups": 3207.223577235772,
+          "logical_adjacency_entries": 23695.955284552845
+        },
+        "regional_minus_this_per_query": {
+          "logical_summary_bytes": -183766.8943089431,
+          "exact_scores": 338.2357723577236,
+          "uncached_code_norm_plus_fp32_payload_bytes": 335763.2520325203
+        }
+      }
+    },
+    "32": {
+      "all": {
+        "cases": 256,
+        "totals": {
+          "summary_rows": 470590,
+          "code_bytes": 180706560,
+          "residual_bytes": 1882360,
+          "rows_sorted": 470590,
+          "membership_tests": 31381,
+          "bitmap_word_intersections": 1234020,
+          "exact_scores": 2855,
+          "summary_bytes": 182588920
+        },
+        "per_query_means": {
+          "summary_rows": 1838.2421875,
+          "code_bytes": 705885.0,
+          "residual_bytes": 7352.96875,
+          "rows_sorted": 1838.2421875,
+          "membership_tests": 122.58203125,
+          "bitmap_word_intersections": 4820.390625,
+          "exact_scores": 11.15234375,
+          "summary_bytes": 713237.96875
+        },
+        "regional_updated_totals_same_cases": {
+          "summary_total_bytes": 134270892,
+          "exact_vectors": 49397,
+          "user_to_movie_posting_visits": 6402256,
+          "seed_id_visits": 987428,
+          "bucket_lookups": 987428,
+          "logical_adjacency_entries": 7389684
+        },
+        "regional_updated_per_query_means": {
+          "summary_total_bytes": 524495.671875,
+          "exact_vectors": 192.95703125,
+          "user_to_movie_posting_visits": 25008.8125,
+          "seed_id_visits": 3857.140625,
+          "bucket_lookups": 3857.140625,
+          "logical_adjacency_entries": 28865.953125
+        },
+        "regional_minus_this_per_query": {
+          "logical_summary_bytes": -188742.296875,
+          "exact_scores": 181.8046875,
+          "uncached_code_norm_plus_fp32_payload_bytes": 90509.703125
+        }
+      },
+      "full_top10_only": {
+        "cases": 227,
+        "totals": {
+          "summary_rows": 452643,
+          "code_bytes": 173814912,
+          "residual_bytes": 1810572,
+          "rows_sorted": 452643,
+          "membership_tests": 13434,
+          "bitmap_word_intersections": 630108,
+          "exact_scores": 2836,
+          "summary_bytes": 175625484
+        },
+        "per_query_means": {
+          "summary_rows": 1994.0220264317181,
+          "code_bytes": 765704.4581497797,
+          "residual_bytes": 7976.0881057268725,
+          "rows_sorted": 1994.0220264317181,
+          "membership_tests": 59.180616740088105,
+          "bitmap_word_intersections": 2775.806167400881,
+          "exact_scores": 12.493392070484582,
+          "summary_bytes": 773680.5462555066
+        },
+        "regional_updated_totals_same_cases": {
+          "summary_total_bytes": 134270892,
+          "exact_vectors": 49378,
+          "user_to_movie_posting_visits": 6300579,
+          "seed_id_visits": 975204,
+          "bucket_lookups": 975204,
+          "logical_adjacency_entries": 7275783
+        },
+        "regional_updated_per_query_means": {
+          "summary_total_bytes": 591501.7268722467,
+          "exact_vectors": 217.52422907488986,
+          "user_to_movie_posting_visits": 27755.854625550663,
+          "seed_id_visits": 4296.0528634361235,
+          "bucket_lookups": 4296.0528634361235,
+          "logical_adjacency_entries": 32051.907488986784
+        },
+        "regional_minus_this_per_query": {
+          "logical_summary_bytes": -182178.81938325992,
+          "exact_scores": 205.0308370044053,
+          "uncached_code_norm_plus_fp32_payload_bytes": 132748.5462555066
+        }
+      }
+    },
+    "128": {
+      "all": {
+        "cases": 256,
+        "totals": {
+          "summary_rows": 209632,
+          "code_bytes": 80498688,
+          "residual_bytes": 838528,
+          "rows_sorted": 209632,
+          "membership_tests": 53070,
+          "bitmap_word_intersections": 4023702,
+          "exact_scores": 2065,
+          "summary_bytes": 81337216
+        },
+        "per_query_means": {
+          "summary_rows": 818.875,
+          "code_bytes": 314448.0,
+          "residual_bytes": 3275.5,
+          "rows_sorted": 818.875,
+          "membership_tests": 207.3046875,
+          "bitmap_word_intersections": 15717.5859375,
+          "exact_scores": 8.06640625,
+          "summary_bytes": 317723.5
+        },
+        "regional_updated_totals_same_cases": {
+          "summary_total_bytes": 41240132,
+          "exact_vectors": 15469,
+          "user_to_movie_posting_visits": 10298786,
+          "seed_id_visits": 1590801,
+          "bucket_lookups": 1590801,
+          "logical_adjacency_entries": 11889587
+        },
+        "regional_updated_per_query_means": {
+          "summary_total_bytes": 161094.265625,
+          "exact_vectors": 60.42578125,
+          "user_to_movie_posting_visits": 40229.6328125,
+          "seed_id_visits": 6214.06640625,
+          "bucket_lookups": 6214.06640625,
+          "logical_adjacency_entries": 46443.69921875
+        },
+        "regional_minus_this_per_query": {
+          "logical_summary_bytes": -156629.234375,
+          "exact_scores": 52.359375,
+          "uncached_code_norm_plus_fp32_payload_bytes": -76205.234375
+        }
+      },
+      "full_top10_only": {
+        "cases": 171,
+        "totals": {
+          "summary_rows": 179228,
+          "code_bytes": 68823552,
+          "residual_bytes": 716912,
+          "rows_sorted": 179228,
+          "membership_tests": 22666,
+          "bitmap_word_intersections": 1789914,
+          "exact_scores": 2023,
+          "summary_bytes": 69540464
+        },
+        "per_query_means": {
+          "summary_rows": 1048.1169590643274,
+          "code_bytes": 402476.91228070174,
+          "residual_bytes": 4192.4678362573095,
+          "rows_sorted": 1048.1169590643274,
+          "membership_tests": 132.54970760233917,
+          "bitmap_word_intersections": 10467.333333333334,
+          "exact_scores": 11.830409356725147,
+          "summary_bytes": 406669.38011695904
+        },
+        "regional_updated_totals_same_cases": {
+          "summary_total_bytes": 41240132,
+          "exact_vectors": 15427,
+          "user_to_movie_posting_visits": 9212664,
+          "seed_id_visits": 1436273,
+          "bucket_lookups": 1436273,
+          "logical_adjacency_entries": 10648937
+        },
+        "regional_updated_per_query_means": {
+          "summary_total_bytes": 241170.3625730994,
+          "exact_vectors": 90.21637426900585,
+          "user_to_movie_posting_visits": 53875.228070175435,
+          "seed_id_visits": 8399.25730994152,
+          "bucket_lookups": 8399.25730994152,
+          "logical_adjacency_entries": 62274.48538011696
+        },
+        "regional_minus_this_per_query": {
+          "logical_summary_bytes": -165499.01754385966,
+          "exact_scores": 78.3859649122807,
+          "uncached_code_norm_plus_fp32_payload_bytes": -45098.17543859649
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+task_id: T187
+experiment_id: E052
+owner: coordinator
+objective: 按 E050 统一口径补测 BANG B160 两级，核对 SPANN B160 及尾批效应
+hypothesis_ids: [H082]
+inputs: [PROJECT.md, experiments/E052_bang-b160/configs/protocol.md, experiments/E050_serial-sharing/analysis/grid.csv]
+write_scope: [PROJECT.md, experiments/E052_bang-b160/, tasks/T187.yaml]
+status: completed
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+report: experiments/E052_bang-b160/README.md
+checks: [H082, T188, full-001]
+log: experiments/E052_bang-b160/analysis/runs.csv
+handoff: 已核对相同批宽的完整批、尾批和三次标定。T188 通过，H082 否决。

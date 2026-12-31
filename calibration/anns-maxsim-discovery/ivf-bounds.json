@@ -1,0 +1,6935 @@
+{
+  "dataset": "https://huggingface.co/datasets/robro612/scifact_answerai_colbert_small/tree/56439c5e5429f6ac5357786db850a257ef4a771f",
+  "model": "lightonai/answerai-colbert-small-v1",
+  "input_hashes": {
+    "documents.npy": "0c82ef835daefda0cb84cd73e5f7636f28e6c843c95df4ce807a1bd239ea7844",
+    "doclens.npy": "fe01f3517524a13429e6ebfb1b5d11b81495e6b5d9bd5f24da11fe14d261da86",
+    "queries.npy": "4a70900bf6161faaa18df01e06d6bafcd6801ed829f32bd2a61c690c41c0e180",
+    "query_lens.npy": "c7f830627ccd39f7987d8c435950860708a9190a04be25d4a488b0a6e698adeb",
+    "queries_ids.npy": "5fe31500eee1e214e318d00506f2e95867a513ac25ee328c5ba726cb968f4f8f",
+    "gt_top100.tsv": "1969be28f2bfd3b0ba9e033564ef5a979595dd6e3d0f90641b1763b1aa35d5ee",
+    "query_token_ids.npy": "18c58dc54643aea995567aa8df21619ac63b1b52edd286bd3210364ba100c655",
+    "token_ids.npy": "55fc64c584590a7d71b093402a33a685362580249f2fff2a1279fc68a3262caa",
+    "tokenizer-vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "corpus_documents": 5183,
+  "corpus_tokens": 1221388,
+  "sampled_queries": 32,
+  "sample_seed": 20261212,
+  "cells": 256,
+  "training_tokens": 16384,
+  "iterations": 8,
+  "training_seed": 20261213,
+  "cell_sizes": {
+    "min": 9.0,
+    "median": 2896.0,
+    "mean": 4771.046875,
+    "p90": 11650.0,
+    "max": 27061.0
+  },
+  "max_residual": {
+    "min": 0.58633990274924,
+    "median": 0.7839445082528651,
+    "mean": 0.7819211728219501,
+    "p90": 0.8766718140845624,
+    "max": 1.0267403247989983
+  },
+  "index_summary_bytes": {
+    "fp32_centers": 98304,
+    "fp64_per_cell_max_residual": 2048,
+    "fp64_per_cell_max_norm": 2048,
+    "optional_fp64_per_cell_min_cos": 2048
+  },
+  "layout": "Each physical posting is one complete token row. Uniformly sample tokens without replacement, spherical Lloyd fit, assign every stored token to its maximum-dot center. Every query token ranks the same 256 centers by its unnormalized dot with the stored center. Opening depth r reads the union of the first r cells per query token; all query tokens may exploit each open cell. Unique token rows read exclude postings metadata, and do not count dot products.",
+  "bound": "For an unseen document every token lies in the closed cells. Sum over i of max over closed cells of the per-cell upper bound. Compare strictly below the exact 10th MaxSim score supplied by an oracle. The geometric bound is min(||q|| maxnorm, q.c+||q|| maxresidual); its tighter variant also intersects the angular envelope. The per-cell exact maxima comparison is a second oracle; obtaining them used every raw token.",
+  "mandatory": "Any single unopened cell whose sum across query tokens meets the threshold prevents this certificate, independent of probe order. Report counts and enclosed token rows to separate bound looseness from routing order.",
+  "rounding": "Geometric bounds calculated in float64 and widened by 2e-5 per query-token term for float32 dot product rounding; all 32x32x256 actual cell maxima checked. Exact here means exhaustively scored using the benchmark precision.",
+  "routing_controls": "All 32 query tokens, including model expansions, always contribute to the MaxSim score and all bounds. The content-first route puts lexical positions before the original remaining positions at each probe round. The content-only route retrieves cells using only positions with vocabulary IDs outside [0,1,2,100,101,102,103] whose WordPiece is not pure punctuation. This retains function words. Shared cells are read once, in first-occurrence order. Candidate coverage can stop in the middle of a physical list; afterward seen-but-unscored documents still need ranking.",
+  "first_query_position": "[CLS] (101) in all sampled queries",
+  "first_cell_token_histograms_top5": {
+    "137": {
+      "[CLS]": 5183,
+      "[SEP]": 5183,
+      "and": 67,
+      "the": 31,
+      "pol": 30
+    }
+  },
+  "coverage_summaries": {
+    "as_encoded": {
+      "first_complete_coverage": {
+        "depth": {
+          "min": 1.0,
+          "median": 1.0,
+          "mean": 1.0,
+          "p90": 1.0,
+          "max": 1.0
+        },
+        "open_cells": {
+          "min": 1.0,
+          "median": 1.0,
+          "mean": 1.0,
+          "p90": 1.0,
+          "max": 1.0
+        },
+        "token_rows": {
+          "min": 11011.0,
+          "median": 11011.0,
+          "mean": 11011.0,
+          "p90": 11011.0,
+          "max": 11011.0
+        },
+        "whole_cell_rows": {
+          "min": 11012.0,
+          "median": 11012.0,
+          "mean": 11012.0,
+          "p90": 11012.0,
+          "max": 11012.0
+        }
+      },
+      "unseen_after_round": {
+        "1": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        },
+        "4": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        },
+        "8": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "first_either": {
+        "residual_and_norm": {
+          "cells": {
+            "min": 1.0,
+            "median": 1.0,
+            "mean": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "token_rows": {
+            "min": 11011.0,
+            "median": 11011.0,
+            "mean": 11011.0,
+            "p90": 11011.0,
+            "max": 11011.0
+          },
+          "coverage_won": 32
+        },
+        "plus_angular_cap": {
+          "cells": {
+            "min": 1.0,
+            "median": 1.0,
+            "mean": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "token_rows": {
+            "min": 11011.0,
+            "median": 11011.0,
+            "mean": 11011.0,
+            "p90": 11011.0,
+            "max": 11011.0
+          },
+          "coverage_won": 32
+        },
+        "oracle_per_cell_token_max": {
+          "cells": {
+            "min": 1.0,
+            "median": 1.0,
+            "mean": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "token_rows": {
+            "min": 11011.0,
+            "median": 11011.0,
+            "mean": 11011.0,
+            "p90": 11011.0,
+            "max": 11011.0
+          },
+          "coverage_won": 32
+        }
+      }
+    },
+    "content_first": {
+      "first_complete_coverage": {
+        "depth": {
+          "min": 1.0,
+          "median": 1.0,
+          "mean": 1.0,
+          "p90": 1.0,
+          "max": 1.0
+        },
+        "open_cells": {
+          "min": 3.0,
+          "median": 15.5,
+          "mean": 15.34375,
+          "p90": 21.0,
+          "max": 26.0
+        },
+        "token_rows": {
+          "min": 26290.0,
+          "median": 110372.0,
+          "mean": 116185.0625,
+          "p90": 191766.6,
+          "max": 213674.0
+        },
+        "whole_cell_rows": {
+          "min": 26291.0,
+          "median": 110579.5,
+          "mean": 116414.75,
+          "p90": 193685.4,
+          "max": 214113.0
+        }
+      },
+      "unseen_after_round": {
+        "1": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        },
+        "4": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        },
+        "8": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "first_either": {
+        "residual_and_norm": {
+          "cells": {
+            "min": 3.0,
+            "median": 15.5,
+            "mean": 15.34375,
+            "p90": 21.0,
+            "max": 26.0
+          },
+          "token_rows": {
+            "min": 26290.0,
+            "median": 110372.0,
+            "mean": 116185.0625,
+            "p90": 191766.6,
+            "max": 213674.0
+          },
+          "coverage_won": 32
+        },
+        "plus_angular_cap": {
+          "cells": {
+            "min": 3.0,
+            "median": 15.5,
+            "mean": 15.34375,
+            "p90": 21.0,
+            "max": 26.0
+          },
+          "token_rows": {
+            "min": 26290.0,
+            "median": 110372.0,
+            "mean": 116185.0625,
+            "p90": 191766.6,
+            "max": 213674.0
+          },
+          "coverage_won": 32
+        },
+        "oracle_per_cell_token_max": {
+          "cells": {
+            "min": 3.0,
+            "median": 15.5,
+            "mean": 15.28125,
+            "p90": 21.0,
+            "max": 26.0
+          },
+          "token_rows": {
+            "min": 26290.0,
+            "median": 110372.0,
+            "mean": 115721.59375,
+            "p90": 191766.6,
+            "max": 213674.0
+          },
+          "coverage_won": 31
+        }
+      }
+    },
+    "only_content_routes": {
+      "first_complete_coverage": {
+        "depth": {
+          "min": 1.0,
+          "median": 3.0,
+          "mean": 3.03125,
+          "p90": 5.0,
+          "max": 5.0
+        },
+        "open_cells": {
+          "min": 3.0,
+          "median": 28.0,
+          "mean": 30.71875,
+          "p90": 46.800000000000004,
+          "max": 59.0
+        },
+        "token_rows": {
+          "min": 26290.0,
+          "median": 240920.0,
+          "mean": 233057.5625,
+          "p90": 328171.8,
+          "max": 404655.0
+        },
+        "whole_cell_rows": {
+          "min": 26291.0,
+          "median": 241426.5,
+          "mean": 236652.28125,
+          "p90": 328352.8,
+          "max": 416744.0
+        }
+      },
+      "unseen_after_round": {
+        "1": {
+          "min": 0.0,
+          "median": 68.0,
+          "mean": 138.09375,
+          "p90": 323.90000000000003,
+          "max": 679.0
+        },
+        "4": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.65625,
+          "p90": 2.0,
+          "max": 8.0
+        },
+        "8": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "max": 0.0
+        }
+      },
+      "first_either": {
+        "residual_and_norm": {
+          "cells": {
+            "min": 3.0,
+            "median": 28.0,
+            "mean": 30.71875,
+            "p90": 46.800000000000004,
+            "max": 59.0
+          },
+          "token_rows": {
+            "min": 26290.0,
+            "median": 240920.0,
+            "mean": 233057.5625,
+            "p90": 328171.8,
+            "max": 404655.0
+          },
+          "coverage_won": 32
+        },
+        "plus_angular_cap": {
+          "cells": {
+            "min": 3.0,
+            "median": 28.0,
+            "mean": 30.71875,
+            "p90": 46.800000000000004,
+            "max": 59.0
+          },
+          "token_rows": {
+            "min": 26290.0,
+            "median": 240920.0,
+            "mean": 233057.5625,
+            "p90": 328171.8,
+            "max": 404655.0
+          },
+          "coverage_won": 32
+        },
+        "oracle_per_cell_token_max": {
+          "cells": {
+            "min": 3.0,
+            "median": 27.5,
+            "mean": 30.09375,
+            "p90": 46.800000000000004,
+            "max": 59.0
+          },
+          "token_rows": {
+            "min": 26290.0,
+            "median": 232633.5,
+            "mean": 228746.40625,
+            "p90": 328171.8,
+            "max": 404655.0
+          },
+          "coverage_won": 31
+        }
+      }
+    }
+  },
+  "stop_summaries": {
+    "residual_and_norm": {
+      "depth_per_query_token": {
+        "min": 234.0,
+        "median": 247.5,
+        "mean": 247.0,
+        "p90": 253.0,
+        "max": 254.0
+      },
+      "open_cells": {
+        "min": 256.0,
+        "median": 256.0,
+        "mean": 256.0,
+        "p90": 256.0,
+        "max": 256.0
+      },
+      "open_tokens": {
+        "min": 1221388.0,
+        "median": 1221388.0,
+        "mean": 1221388.0,
+        "p90": 1221388.0,
+        "max": 1221388.0
+      }
+    },
+    "plus_angular_cap": {
+      "depth_per_query_token": {
+        "min": 234.0,
+        "median": 247.5,
+        "mean": 247.0,
+        "p90": 253.0,
+        "max": 254.0
+      },
+      "open_cells": {
+        "min": 256.0,
+        "median": 256.0,
+        "mean": 256.0,
+        "p90": 256.0,
+        "max": 256.0
+      },
+      "open_tokens": {
+        "min": 1221388.0,
+        "median": 1221388.0,
+        "mean": 1221388.0,
+        "p90": 1221388.0,
+        "max": 1221388.0
+      }
+    },
+    "oracle_per_cell_token_max": {
+      "depth_per_query_token": {
+        "min": 1.0,
+        "median": 10.0,
+        "mean": 10.125,
+        "p90": 18.900000000000002,
+        "max": 26.0
+      },
+      "open_cells": {
+        "min": 9.0,
+        "median": 75.5,
+        "mean": 74.8125,
+        "p90": 127.9,
+        "max": 143.0
+      },
+      "open_tokens": {
+        "min": 77983.0,
+        "median": 598272.0,
+        "mean": 577221.8125,
+        "p90": 877937.9,
+        "max": 933397.0
+      }
+    }
+  },
+  "mandatory_summaries": {
+    "residual_and_norm": {
+      "cells": {
+        "min": 256.0,
+        "median": 256.0,
+        "mean": 256.0,
+        "p90": 256.0,
+        "max": 256.0
+      },
+      "tokens": {
+        "min": 1221388.0,
+        "median": 1221388.0,
+        "mean": 1221388.0,
+        "p90": 1221388.0,
+        "max": 1221388.0
+      }
+    },
+    "plus_angular_cap": {
+      "cells": {
+        "min": 256.0,
+        "median": 256.0,
+        "mean": 256.0,
+        "p90": 256.0,
+        "max": 256.0
+      },
+      "tokens": {
+        "min": 1221388.0,
+        "median": 1221388.0,
+        "mean": 1221388.0,
+        "p90": 1221388.0,
+        "max": 1221388.0
+      }
+    },
+    "oracle_per_cell_token_max": {
+      "cells": {
+        "min": 0.0,
+        "median": 0.0,
+        "mean": 0.46875,
+        "p90": 0.9000000000000021,
+        "max": 7.0
+      },
+      "tokens": {
+        "min": 0.0,
+        "median": 0.0,
+        "mean": 7282.5,
+        "p90": 5084.100000000012,
+        "max": 112027.0
+      }
+    }
+  },
+  "probe_grid": [
+    {
+      "probes_per_token": 1,
+      "median_cells": 18.0,
+      "median_tokens": 137738.0,
+      "queries_certified": {
+        "residual_and_norm": 0,
+        "plus_angular_cap": 0,
+        "oracle_per_cell_token_max": 3
+      }
+    },
+    {
+      "probes_per_token": 2,
+      "median_cells": 31.0,
+      "median_tokens": 247909.0,
+      "queries_certified": {
+        "residual_and_norm": 0,
+        "plus_angular_cap": 0,
+        "oracle_per_cell_token_max": 4
+      }
+    },
+    {
+      "probes_per_token": 4,
+      "median_cells": 48.5,
+      "median_tokens": 409278.5,
+      "queries_certified": {
+        "residual_and_norm": 0,
+        "plus_angular_cap": 0,
+        "oracle_per_cell_token_max": 7
+      }
+    },
+    {
+      "probes_per_token": 8,
+      "median_cells": 73.5,
+      "median_tokens": 593044.5,
+      "queries_certified": {
+        "residual_and_norm": 0,
+        "plus_angular_cap": 0,
+        "oracle_per_cell_token_max": 13
+      }
+    },
+    {
+      "probes_per_token": 16,
+      "median_cells": 101.5,
+      "median_tokens": 763136.5,
+      "queries_certified": {
+        "residual_and_norm": 0,
+        "plus_angular_cap": 0,
+        "oracle_per_cell_token_max": 26
+      }
+    },
+    {
+      "probes_per_token": 32,
+      "median_cells": 137.0,
+      "median_tokens": 938558.0,
+      "queries_certified": {
+        "residual_and_norm": 0,
+        "plus_angular_cap": 0,
+        "oracle_per_cell_token_max": 32
+      }
+    },
+    {
+      "probes_per_token": 64,
+      "median_cells": 191.0,
+      "median_tokens": 1093766.5,
+      "queries_certified": {
+        "residual_and_norm": 0,
+        "plus_angular_cap": 0,
+        "oracle_per_cell_token_max": 32
+      }
+    },
+    {
+      "probes_per_token": 128,
+      "median_cells": 233.0,
+      "median_tokens": 1198037.0,
+      "queries_certified": {
+        "residual_and_norm": 0,
+        "plus_angular_cap": 0,
+        "oracle_per_cell_token_max": 32
+      }
+    },
+    {
+      "probes_per_token": 256,
+      "median_cells": 256.0,
+      "median_tokens": 1221388.0,
+      "queries_certified": {
+        "residual_and_norm": 32,
+        "plus_angular_cap": 32,
+        "oracle_per_cell_token_max": 32
+      }
+    }
+  ],
+  "trials": [
+    {
+      "query_index": 231,
+      "oracle_tenth": 30.238085329532623,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          7,
+          49,
+          445454
+        ],
+        "residual_and_norm": [
+          251,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          251,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 13,
+          "open_tokens": 105300,
+          "residual_and_norm": 32.01878523026007,
+          "plus_angular_cap": 32.018717303518756,
+          "oracle_per_cell_token_max": 30.627535462379456
+        },
+        "2": {
+          "open_cells": 23,
+          "open_tokens": 177696,
+          "residual_and_norm": 32.01878523026007,
+          "plus_angular_cap": 32.018717303518756,
+          "oracle_per_cell_token_max": 30.409741461277008
+        },
+        "4": {
+          "open_cells": 36,
+          "open_tokens": 309461,
+          "residual_and_norm": 32.01878523026007,
+          "plus_angular_cap": 32.01871009844261,
+          "oracle_per_cell_token_max": 30.358242392539978
+        },
+        "8": {
+          "open_cells": 54,
+          "open_tokens": 489818,
+          "residual_and_norm": 32.01878523026007,
+          "plus_angular_cap": 32.01871009844261,
+          "oracle_per_cell_token_max": 30.215620636940002
+        },
+        "16": {
+          "open_cells": 80,
+          "open_tokens": 669163,
+          "residual_and_norm": 32.01878523026007,
+          "plus_angular_cap": 32.01870930484376,
+          "oracle_per_cell_token_max": 30.018961012363434
+        },
+        "32": {
+          "open_cells": 113,
+          "open_tokens": 835853,
+          "residual_and_norm": 32.01878523026007,
+          "plus_angular_cap": 32.018690378628904,
+          "oracle_per_cell_token_max": 29.504007399082184
+        },
+        "64": {
+          "open_cells": 171,
+          "open_tokens": 1053192,
+          "residual_and_norm": 32.01878523026007,
+          "plus_angular_cap": 32.018690378628904,
+          "oracle_per_cell_token_max": 28.892854750156403
+        },
+        "128": {
+          "open_cells": 228,
+          "open_tokens": 1183876,
+          "residual_and_norm": 32.01878523026007,
+          "plus_angular_cap": 32.018624534447696,
+          "oracle_per_cell_token_max": 28.270310938358307
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 12,
+            "token_rows": 89477,
+            "whole_cell_rows": 90033
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              12,
+              89477,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              12,
+              89477,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              12,
+              89477,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 2,
+            "token_position": 12,
+            "last_cell": 137,
+            "open_cells": 20,
+            "token_rows": 139838,
+            "whole_cell_rows": 140394
+          },
+          "unseen_after_round": {
+            "1": 32,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              20,
+              139838,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              20,
+              139838,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              20,
+              139838,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 229,
+      "oracle_tenth": 29.332730889320374,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          9,
+          73,
+          554354
+        ],
+        "residual_and_norm": [
+          253,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          253,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 18,
+          "open_tokens": 125920,
+          "residual_and_norm": 32.01878542577292,
+          "plus_angular_cap": 32.01869192198887,
+          "oracle_per_cell_token_max": 30.40458482503891
+        },
+        "2": {
+          "open_cells": 31,
+          "open_tokens": 203065,
+          "residual_and_norm": 32.01878542577292,
+          "plus_angular_cap": 32.0186879794753,
+          "oracle_per_cell_token_max": 30.070499420166016
+        },
+        "4": {
+          "open_cells": 45,
+          "open_tokens": 314685,
+          "residual_and_norm": 32.01878542577292,
+          "plus_angular_cap": 32.018681474548025,
+          "oracle_per_cell_token_max": 29.674766957759857
+        },
+        "8": {
+          "open_cells": 65,
+          "open_tokens": 498240,
+          "residual_and_norm": 32.01878542577292,
+          "plus_angular_cap": 32.018681474548025,
+          "oracle_per_cell_token_max": 29.367013037204742
+        },
+        "16": {
+          "open_cells": 91,
+          "open_tokens": 672847,
+          "residual_and_norm": 32.01878542577292,
+          "plus_angular_cap": 32.018681474548025,
+          "oracle_per_cell_token_max": 28.984552323818207
+        },
+        "32": {
+          "open_cells": 128,
+          "open_tokens": 882748,
+          "residual_and_norm": 32.01878542577292,
+          "plus_angular_cap": 32.01867183849387,
+          "oracle_per_cell_token_max": 28.387426912784576
+        },
+        "64": {
+          "open_cells": 191,
+          "open_tokens": 1091379,
+          "residual_and_norm": 32.01878542577292,
+          "plus_angular_cap": 32.018632756478084,
+          "oracle_per_cell_token_max": 27.833462417125702
+        },
+        "128": {
+          "open_cells": 235,
+          "open_tokens": 1194827,
+          "residual_and_norm": 32.01708222265344,
+          "plus_angular_cap": 32.01700312638087,
+          "oracle_per_cell_token_max": 26.834040641784668
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 18,
+            "token_rows": 125915,
+            "whole_cell_rows": 125920
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              18,
+              125915,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              18,
+              125915,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              18,
+              125915,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 4,
+            "token_position": 28,
+            "last_cell": 137,
+            "open_cells": 44,
+            "token_rows": 297224,
+            "whole_cell_rows": 299418
+          },
+          "unseen_after_round": {
+            "1": 227,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              44,
+              297224,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              44,
+              297224,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              44,
+              297224,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 221,
+      "oracle_tenth": 30.297819674015045,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          1,
+          18,
+          142332
+        ],
+        "residual_and_norm": [
+          249,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          249,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 18,
+          "open_tokens": 142332,
+          "residual_and_norm": 32.01878506562676,
+          "plus_angular_cap": 32.01875704582149,
+          "oracle_per_cell_token_max": 30.235399425029755
+        },
+        "2": {
+          "open_cells": 36,
+          "open_tokens": 274308,
+          "residual_and_norm": 32.01878506562676,
+          "plus_angular_cap": 32.01875704582149,
+          "oracle_per_cell_token_max": 30.009186029434204
+        },
+        "4": {
+          "open_cells": 52,
+          "open_tokens": 366488,
+          "residual_and_norm": 32.01878506562676,
+          "plus_angular_cap": 32.01875704582149,
+          "oracle_per_cell_token_max": 29.776252269744873
+        },
+        "8": {
+          "open_cells": 87,
+          "open_tokens": 647641,
+          "residual_and_norm": 32.01878506562676,
+          "plus_angular_cap": 32.01875704582149,
+          "oracle_per_cell_token_max": 29.488948822021484
+        },
+        "16": {
+          "open_cells": 120,
+          "open_tokens": 883511,
+          "residual_and_norm": 32.01878506562676,
+          "plus_angular_cap": 32.01875704582149,
+          "oracle_per_cell_token_max": 29.176377296447754
+        },
+        "32": {
+          "open_cells": 149,
+          "open_tokens": 989398,
+          "residual_and_norm": 32.01878506562676,
+          "plus_angular_cap": 32.018743047750085,
+          "oracle_per_cell_token_max": 28.81611829996109
+        },
+        "64": {
+          "open_cells": 193,
+          "open_tokens": 1125568,
+          "residual_and_norm": 32.01878506562676,
+          "plus_angular_cap": 32.01872574719093,
+          "oracle_per_cell_token_max": 28.248149156570435
+        },
+        "128": {
+          "open_cells": 235,
+          "open_tokens": 1203980,
+          "residual_and_norm": 32.017292768025094,
+          "plus_angular_cap": 32.017269016044864,
+          "oracle_per_cell_token_max": 27.253056049346924
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 18,
+            "token_rows": 142250,
+            "whole_cell_rows": 142332
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "oracle_per_cell_token_max": [
+              16,
+              127419,
+              "score_bound"
+            ],
+            "residual_and_norm": [
+              18,
+              142250,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              18,
+              142250,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 3,
+            "token_position": 4,
+            "last_cell": 137,
+            "open_cells": 36,
+            "token_rows": 265376,
+            "whole_cell_rows": 265863
+          },
+          "unseen_after_round": {
+            "1": 120,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "oracle_per_cell_token_max": [
+              16,
+              127419,
+              "score_bound"
+            ],
+            "residual_and_norm": [
+              36,
+              265376,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              36,
+              265376,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 173,
+      "oracle_tenth": 30.265603959560394,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          5,
+          50,
+          425946
+        ],
+        "residual_and_norm": [
+          253,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          253,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 16,
+          "open_tokens": 111782,
+          "residual_and_norm": 32.0187852014195,
+          "plus_angular_cap": 32.01876894874179,
+          "oracle_per_cell_token_max": 30.7333225607872
+        },
+        "2": {
+          "open_cells": 27,
+          "open_tokens": 211967,
+          "residual_and_norm": 32.0187852014195,
+          "plus_angular_cap": 32.01876894874179,
+          "oracle_per_cell_token_max": 30.4731405377388
+        },
+        "4": {
+          "open_cells": 43,
+          "open_tokens": 343665,
+          "residual_and_norm": 32.0187852014195,
+          "plus_angular_cap": 32.01876894874179,
+          "oracle_per_cell_token_max": 30.282360553741455
+        },
+        "8": {
+          "open_cells": 64,
+          "open_tokens": 521375,
+          "residual_and_norm": 32.0187852014195,
+          "plus_angular_cap": 32.01875926078913,
+          "oracle_per_cell_token_max": 30.069146871566772
+        },
+        "16": {
+          "open_cells": 91,
+          "open_tokens": 662497,
+          "residual_and_norm": 32.0187852014195,
+          "plus_angular_cap": 32.01874749366062,
+          "oracle_per_cell_token_max": 29.932698905467987
+        },
+        "32": {
+          "open_cells": 139,
+          "open_tokens": 942947,
+          "residual_and_norm": 32.0187852014195,
+          "plus_angular_cap": 32.01873779217975,
+          "oracle_per_cell_token_max": 29.36214542388916
+        },
+        "64": {
+          "open_cells": 191,
+          "open_tokens": 1110542,
+          "residual_and_norm": 32.0187852014195,
+          "plus_angular_cap": 32.01873237609578,
+          "oracle_per_cell_token_max": 28.68910300731659
+        },
+        "128": {
+          "open_cells": 235,
+          "open_tokens": 1202670,
+          "residual_and_norm": 32.0187852014195,
+          "plus_angular_cap": 32.01867090087329,
+          "oracle_per_cell_token_max": 28.007543861865997
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 14,
+            "token_rows": 87056,
+            "whole_cell_rows": 87059
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              14,
+              87056,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              14,
+              87056,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              14,
+              87056,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 5,
+            "token_position": 2,
+            "last_cell": 137,
+            "open_cells": 42,
+            "token_rows": 328258,
+            "whole_cell_rows": 328398
+          },
+          "unseen_after_round": {
+            "1": 179,
+            "4": 8,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              42,
+              328258,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              42,
+              328258,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              42,
+              328258,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 217,
+      "oracle_tenth": 29.12559735774994,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          10,
+          106,
+          768247
+        ],
+        "residual_and_norm": [
+          247,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          247,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 27,
+          "open_tokens": 208825,
+          "residual_and_norm": 32.01878541845888,
+          "plus_angular_cap": 32.018698788710594,
+          "oracle_per_cell_token_max": 30.155933141708374
+        },
+        "2": {
+          "open_cells": 39,
+          "open_tokens": 287922,
+          "residual_and_norm": 32.01878541845888,
+          "plus_angular_cap": 32.01868804008886,
+          "oracle_per_cell_token_max": 29.9550262093544
+        },
+        "4": {
+          "open_cells": 60,
+          "open_tokens": 426054,
+          "residual_and_norm": 32.01878541845888,
+          "plus_angular_cap": 32.01868187687824,
+          "oracle_per_cell_token_max": 29.65262085199356
+        },
+        "8": {
+          "open_cells": 90,
+          "open_tokens": 650173,
+          "residual_and_norm": 32.01878541845888,
+          "plus_angular_cap": 32.01866734588583,
+          "oracle_per_cell_token_max": 29.17273783683777
+        },
+        "16": {
+          "open_cells": 128,
+          "open_tokens": 876767,
+          "residual_and_norm": 32.01878541845888,
+          "plus_angular_cap": 32.01865657216763,
+          "oracle_per_cell_token_max": 28.927802741527557
+        },
+        "32": {
+          "open_cells": 170,
+          "open_tokens": 1030684,
+          "residual_and_norm": 32.01878541845888,
+          "plus_angular_cap": 32.01865657216763,
+          "oracle_per_cell_token_max": 28.52555340528488
+        },
+        "64": {
+          "open_cells": 214,
+          "open_tokens": 1164140,
+          "residual_and_norm": 32.01859618764439,
+          "plus_angular_cap": 32.01845015278541,
+          "oracle_per_cell_token_max": 27.736773669719696
+        },
+        "128": {
+          "open_cells": 240,
+          "open_tokens": 1212770,
+          "residual_and_norm": 32.017084608947634,
+          "plus_angular_cap": 32.00463214825699,
+          "oracle_per_cell_token_max": 27.171857357025146
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 26,
+            "token_rows": 191903,
+            "whole_cell_rows": 193997
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              26,
+              191903,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              26,
+              191903,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              26,
+              191903,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 2,
+            "token_position": 21,
+            "last_cell": 187,
+            "open_cells": 34,
+            "token_rows": 245554,
+            "whole_cell_rows": 248029
+          },
+          "unseen_after_round": {
+            "1": 3,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              34,
+              245554,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              34,
+              245554,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              34,
+              245554,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 9,
+      "oracle_tenth": 30.393068850040436,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          4,
+          40,
+          406662
+        ],
+        "residual_and_norm": [
+          252,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          252,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 11,
+          "open_tokens": 65387,
+          "residual_and_norm": 32.018785251336155,
+          "plus_angular_cap": 32.01873041588094,
+          "oracle_per_cell_token_max": 30.61316877603531
+        },
+        "2": {
+          "open_cells": 22,
+          "open_tokens": 232874,
+          "residual_and_norm": 32.018785251336155,
+          "plus_angular_cap": 32.01873041588094,
+          "oracle_per_cell_token_max": 30.4260795712471
+        },
+        "4": {
+          "open_cells": 40,
+          "open_tokens": 406662,
+          "residual_and_norm": 32.018785251336155,
+          "plus_angular_cap": 32.01873041588094,
+          "oracle_per_cell_token_max": 30.280552804470062
+        },
+        "8": {
+          "open_cells": 62,
+          "open_tokens": 550612,
+          "residual_and_norm": 32.018785251336155,
+          "plus_angular_cap": 32.01873041588094,
+          "oracle_per_cell_token_max": 30.002724528312683
+        },
+        "16": {
+          "open_cells": 92,
+          "open_tokens": 752929,
+          "residual_and_norm": 32.018785251336155,
+          "plus_angular_cap": 32.01873041588094,
+          "oracle_per_cell_token_max": 29.770477890968323
+        },
+        "32": {
+          "open_cells": 122,
+          "open_tokens": 891953,
+          "residual_and_norm": 32.018785251336155,
+          "plus_angular_cap": 32.018708037228535,
+          "oracle_per_cell_token_max": 29.538109600543976
+        },
+        "64": {
+          "open_cells": 181,
+          "open_tokens": 1081845,
+          "residual_and_norm": 32.018785251336155,
+          "plus_angular_cap": 32.01866125106562,
+          "oracle_per_cell_token_max": 29.230606138706207
+        },
+        "128": {
+          "open_cells": 232,
+          "open_tokens": 1201808,
+          "residual_and_norm": 32.01711106927619,
+          "plus_angular_cap": 32.01581899034547,
+          "oracle_per_cell_token_max": 28.265002846717834
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 11,
+            "token_rows": 65382,
+            "whole_cell_rows": 65387
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              11,
+              65382,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              11,
+              65382,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              11,
+              65382,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 4,
+            "token_position": 2,
+            "last_cell": 172,
+            "open_cells": 28,
+            "token_rows": 228623,
+            "whole_cell_rows": 228660
+          },
+          "unseen_after_round": {
+            "1": 305,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              28,
+              228623,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              28,
+              228623,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              28,
+              228623,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 214,
+      "oracle_tenth": 29.381755650043488,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          7,
+          106868
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          26,
+          143,
+          933397
+        ],
+        "residual_and_norm": [
+          237,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          237,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 18,
+          "open_tokens": 135574,
+          "residual_and_norm": 32.018785613549525,
+          "plus_angular_cap": 32.018733907719614,
+          "oracle_per_cell_token_max": 30.972374081611633
+        },
+        "2": {
+          "open_cells": 31,
+          "open_tokens": 228674,
+          "residual_and_norm": 32.018785613549525,
+          "plus_angular_cap": 32.018733907719614,
+          "oracle_per_cell_token_max": 30.81771284341812
+        },
+        "4": {
+          "open_cells": 49,
+          "open_tokens": 379092,
+          "residual_and_norm": 32.018785613549525,
+          "plus_angular_cap": 32.018733907719614,
+          "oracle_per_cell_token_max": 30.775468230247498
+        },
+        "8": {
+          "open_cells": 84,
+          "open_tokens": 651740,
+          "residual_and_norm": 32.018785613549525,
+          "plus_angular_cap": 32.018733907719614,
+          "oracle_per_cell_token_max": 30.016378939151764
+        },
+        "16": {
+          "open_cells": 117,
+          "open_tokens": 817673,
+          "residual_and_norm": 32.018785613549525,
+          "plus_angular_cap": 32.01872109014608,
+          "oracle_per_cell_token_max": 29.72330802679062
+        },
+        "32": {
+          "open_cells": 154,
+          "open_tokens": 972191,
+          "residual_and_norm": 32.018785613549525,
+          "plus_angular_cap": 32.01872109014608,
+          "oracle_per_cell_token_max": 29.22144591808319
+        },
+        "64": {
+          "open_cells": 192,
+          "open_tokens": 1096008,
+          "residual_and_norm": 32.018785613549525,
+          "plus_angular_cap": 32.01871490437355,
+          "oracle_per_cell_token_max": 28.590549767017365
+        },
+        "128": {
+          "open_cells": 240,
+          "open_tokens": 1207611,
+          "residual_and_norm": 32.01689018366681,
+          "plus_angular_cap": 32.016123271913074,
+          "oracle_per_cell_token_max": 27.69305193424225
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 16,
+            "token_rows": 103735,
+            "whole_cell_rows": 104129
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              16,
+              103735,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              16,
+              103735,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              16,
+              103735,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 2,
+            "token_position": 6,
+            "last_cell": 179,
+            "open_cells": 19,
+            "token_rows": 115695,
+            "whole_cell_rows": 122829
+          },
+          "unseen_after_round": {
+            "1": 7,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              19,
+              115695,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              19,
+              115695,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              19,
+              115695,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 44,
+      "oracle_tenth": 30.72020137310028,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          2,
+          19,
+          201633
+        ],
+        "residual_and_norm": [
+          246,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          246,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 9,
+          "open_tokens": 91475,
+          "residual_and_norm": 32.01878541655947,
+          "plus_angular_cap": 32.018213296859,
+          "oracle_per_cell_token_max": 30.733169674873352
+        },
+        "2": {
+          "open_cells": 19,
+          "open_tokens": 201633,
+          "residual_and_norm": 32.01878541655947,
+          "plus_angular_cap": 32.018213296859,
+          "oracle_per_cell_token_max": 30.639537513256073
+        },
+        "4": {
+          "open_cells": 34,
+          "open_tokens": 329111,
+          "residual_and_norm": 32.01878541655947,
+          "plus_angular_cap": 32.01819707594704,
+          "oracle_per_cell_token_max": 30.548701226711273
+        },
+        "8": {
+          "open_cells": 53,
+          "open_tokens": 507627,
+          "residual_and_norm": 32.01878541655947,
+          "plus_angular_cap": 32.01819707594704,
+          "oracle_per_cell_token_max": 30.42925488948822
+        },
+        "16": {
+          "open_cells": 79,
+          "open_tokens": 682400,
+          "residual_and_norm": 32.01878541655947,
+          "plus_angular_cap": 32.01819707594704,
+          "oracle_per_cell_token_max": 30.15996164083481
+        },
+        "32": {
+          "open_cells": 109,
+          "open_tokens": 825135,
+          "residual_and_norm": 32.01878541655947,
+          "plus_angular_cap": 32.01819224379363,
+          "oracle_per_cell_token_max": 29.82208812236786
+        },
+        "64": {
+          "open_cells": 156,
+          "open_tokens": 996663,
+          "residual_and_norm": 32.01878541655947,
+          "plus_angular_cap": 32.01819224379363,
+          "oracle_per_cell_token_max": 29.461451172828674
+        },
+        "128": {
+          "open_cells": 219,
+          "open_tokens": 1171055,
+          "residual_and_norm": 32.0180780135687,
+          "plus_angular_cap": 32.00299849284095,
+          "oracle_per_cell_token_max": 29.04769891500473
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 8,
+            "token_rows": 64403,
+            "whole_cell_rows": 64414
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              8,
+              64403,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              8,
+              64403,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              8,
+              64403,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 4,
+            "token_position": 6,
+            "last_cell": 110,
+            "open_cells": 25,
+            "token_rows": 211152,
+            "whole_cell_rows": 213235
+          },
+          "unseen_after_round": {
+            "1": 110,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              25,
+              211152,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              25,
+              211152,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              25,
+              211152,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 248,
+      "oracle_tenth": 29.971595764160156,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          1,
+          5649
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          10,
+          50,
+          445403
+        ],
+        "residual_and_norm": [
+          251,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          251,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 9,
+          "open_tokens": 66616,
+          "residual_and_norm": 32.018785284086576,
+          "plus_angular_cap": 32.01866354322298,
+          "oracle_per_cell_token_max": 30.65414923429489
+        },
+        "2": {
+          "open_cells": 19,
+          "open_tokens": 178997,
+          "residual_and_norm": 32.018785284086576,
+          "plus_angular_cap": 32.01866354322298,
+          "oracle_per_cell_token_max": 30.417304277420044
+        },
+        "4": {
+          "open_cells": 29,
+          "open_tokens": 262440,
+          "residual_and_norm": 32.018785284086576,
+          "plus_angular_cap": 32.01866354322298,
+          "oracle_per_cell_token_max": 30.26729816198349
+        },
+        "8": {
+          "open_cells": 44,
+          "open_tokens": 409546,
+          "residual_and_norm": 32.018785284086576,
+          "plus_angular_cap": 32.01866354322298,
+          "oracle_per_cell_token_max": 30.09355467557907
+        },
+        "16": {
+          "open_cells": 70,
+          "open_tokens": 571031,
+          "residual_and_norm": 32.018785284086576,
+          "plus_angular_cap": 32.01866354322298,
+          "oracle_per_cell_token_max": 29.771109521389008
+        },
+        "32": {
+          "open_cells": 115,
+          "open_tokens": 833789,
+          "residual_and_norm": 32.018785284086576,
+          "plus_angular_cap": 32.01866354322298,
+          "oracle_per_cell_token_max": 29.202900528907776
+        },
+        "64": {
+          "open_cells": 168,
+          "open_tokens": 1002169,
+          "residual_and_norm": 32.018596053272866,
+          "plus_angular_cap": 32.0184667221756,
+          "oracle_per_cell_token_max": 28.687397956848145
+        },
+        "128": {
+          "open_cells": 225,
+          "open_tokens": 1175135,
+          "residual_and_norm": 32.0171111020249,
+          "plus_angular_cap": 32.01273386960868,
+          "oracle_per_cell_token_max": 27.961043000221252
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 6,
+            "last_cell": 137,
+            "open_cells": 4,
+            "token_rows": 26290,
+            "whole_cell_rows": 26291
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              4,
+              26290,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              4,
+              26290,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              4,
+              26290,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 6,
+            "last_cell": 137,
+            "open_cells": 4,
+            "token_rows": 26290,
+            "whole_cell_rows": 26291
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              4,
+              26290,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              4,
+              26290,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              4,
+              26290,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 136,
+      "oracle_tenth": 29.39069366455078,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          13,
+          102,
+          701100
+        ],
+        "residual_and_norm": [
+          246,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          246,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 22,
+          "open_tokens": 138696,
+          "residual_and_norm": 32.018785436892,
+          "plus_angular_cap": 32.0187795234291,
+          "oracle_per_cell_token_max": 30.36602908372879
+        },
+        "2": {
+          "open_cells": 40,
+          "open_tokens": 301830,
+          "residual_and_norm": 32.018785436892,
+          "plus_angular_cap": 32.0187795234291,
+          "oracle_per_cell_token_max": 30.024830281734467
+        },
+        "4": {
+          "open_cells": 58,
+          "open_tokens": 443091,
+          "residual_and_norm": 32.018785436892,
+          "plus_angular_cap": 32.0187795234291,
+          "oracle_per_cell_token_max": 29.81408679485321
+        },
+        "8": {
+          "open_cells": 81,
+          "open_tokens": 591958,
+          "residual_and_norm": 32.018785436892,
+          "plus_angular_cap": 32.0187795234291,
+          "oracle_per_cell_token_max": 29.544100880622864
+        },
+        "16": {
+          "open_cells": 111,
+          "open_tokens": 761584,
+          "residual_and_norm": 32.018785436892,
+          "plus_angular_cap": 32.0187795234291,
+          "oracle_per_cell_token_max": 29.27621465921402
+        },
+        "32": {
+          "open_cells": 156,
+          "open_tokens": 984307,
+          "residual_and_norm": 32.018785436892,
+          "plus_angular_cap": 32.0187795234291,
+          "oracle_per_cell_token_max": 28.85918289422989
+        },
+        "64": {
+          "open_cells": 201,
+          "open_tokens": 1127293,
+          "residual_and_norm": 32.01845458201423,
+          "plus_angular_cap": 32.01840196000507,
+          "oracle_per_cell_token_max": 28.157586634159088
+        },
+        "128": {
+          "open_cells": 235,
+          "open_tokens": 1197517,
+          "residual_and_norm": 32.01845458201423,
+          "plus_angular_cap": 32.0178451434345,
+          "oracle_per_cell_token_max": 27.340375542640686
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 20,
+            "token_rows": 92585,
+            "whole_cell_rows": 92594
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              20,
+              92585,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              20,
+              92585,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              20,
+              92585,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 4,
+            "token_position": 2,
+            "last_cell": 137,
+            "open_cells": 47,
+            "token_rows": 321996,
+            "whole_cell_rows": 323020
+          },
+          "unseen_after_round": {
+            "1": 65,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              47,
+              321996,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              47,
+              321996,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              47,
+              321996,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 172,
+      "oracle_tenth": 30.43648660182953,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          3,
+          42,
+          391461
+        ],
+        "residual_and_norm": [
+          254,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          254,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 20,
+          "open_tokens": 206563,
+          "residual_and_norm": 32.018785157319165,
+          "plus_angular_cap": 32.018785157319165,
+          "oracle_per_cell_token_max": 30.89778959751129
+        },
+        "2": {
+          "open_cells": 35,
+          "open_tokens": 324354,
+          "residual_and_norm": 32.018785157319165,
+          "plus_angular_cap": 32.018785157319165,
+          "oracle_per_cell_token_max": 30.453943729400635
+        },
+        "4": {
+          "open_cells": 51,
+          "open_tokens": 470030,
+          "residual_and_norm": 32.018785157319165,
+          "plus_angular_cap": 32.018785157319165,
+          "oracle_per_cell_token_max": 30.26998883485794
+        },
+        "8": {
+          "open_cells": 74,
+          "open_tokens": 688940,
+          "residual_and_norm": 32.018785157319165,
+          "plus_angular_cap": 32.018785157319165,
+          "oracle_per_cell_token_max": 30.09365075826645
+        },
+        "16": {
+          "open_cells": 103,
+          "open_tokens": 825943,
+          "residual_and_norm": 32.018785157319165,
+          "plus_angular_cap": 32.018785157319165,
+          "oracle_per_cell_token_max": 29.711629152297974
+        },
+        "32": {
+          "open_cells": 132,
+          "open_tokens": 941694,
+          "residual_and_norm": 32.018785157319165,
+          "plus_angular_cap": 32.018785157319165,
+          "oracle_per_cell_token_max": 29.290910720825195
+        },
+        "64": {
+          "open_cells": 173,
+          "open_tokens": 1072121,
+          "residual_and_norm": 32.0184543024443,
+          "plus_angular_cap": 32.018384693084904,
+          "oracle_per_cell_token_max": 29.001832723617554
+        },
+        "128": {
+          "open_cells": 219,
+          "open_tokens": 1190901,
+          "residual_and_norm": 32.01729285971323,
+          "plus_angular_cap": 32.01726910773277,
+          "oracle_per_cell_token_max": 28.247177302837372
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 19,
+            "token_rows": 186784,
+            "whole_cell_rows": 186813
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              19,
+              186784,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              19,
+              186784,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              19,
+              186784,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 2,
+            "token_position": 10,
+            "last_cell": 56,
+            "open_cells": 25,
+            "token_rows": 228981,
+            "whole_cell_rows": 229039
+          },
+          "unseen_after_round": {
+            "1": 2,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              25,
+              228981,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              25,
+              228981,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              25,
+              228981,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 0,
+      "oracle_tenth": 30.244999408721924,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          13,
+          78,
+          653734
+        ],
+        "residual_and_norm": [
+          249,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          249,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 15,
+          "open_tokens": 136477,
+          "residual_and_norm": 32.01878546439793,
+          "plus_angular_cap": 32.01876986298151,
+          "oracle_per_cell_token_max": 30.843682050704956
+        },
+        "2": {
+          "open_cells": 25,
+          "open_tokens": 238147,
+          "residual_and_norm": 32.01878546439793,
+          "plus_angular_cap": 32.01876986298151,
+          "oracle_per_cell_token_max": 30.715735852718353
+        },
+        "4": {
+          "open_cells": 42,
+          "open_tokens": 389110,
+          "residual_and_norm": 32.01878546439793,
+          "plus_angular_cap": 32.01874880991388,
+          "oracle_per_cell_token_max": 30.658190310001373
+        },
+        "8": {
+          "open_cells": 61,
+          "open_tokens": 541262,
+          "residual_and_norm": 32.01878546439793,
+          "plus_angular_cap": 32.01874880991388,
+          "oracle_per_cell_token_max": 30.519854307174683
+        },
+        "16": {
+          "open_cells": 85,
+          "open_tokens": 685111,
+          "residual_and_norm": 32.01878546439793,
+          "plus_angular_cap": 32.01874880991388,
+          "oracle_per_cell_token_max": 30.078571617603302
+        },
+        "32": {
+          "open_cells": 118,
+          "open_tokens": 842428,
+          "residual_and_norm": 32.01878546439793,
+          "plus_angular_cap": 32.01874880991388,
+          "oracle_per_cell_token_max": 29.82531636953354
+        },
+        "64": {
+          "open_cells": 169,
+          "open_tokens": 1050209,
+          "residual_and_norm": 32.01859623358317,
+          "plus_angular_cap": 32.018533612691684,
+          "oracle_per_cell_token_max": 29.237722754478455
+        },
+        "128": {
+          "open_cells": 225,
+          "open_tokens": 1185226,
+          "residual_and_norm": 32.017767614017345,
+          "plus_angular_cap": 32.01771959697863,
+          "oracle_per_cell_token_max": 28.650797426700592
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 11,
+            "token_rows": 60046,
+            "whole_cell_rows": 60132
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              11,
+              60046,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              11,
+              60046,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              11,
+              60046,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 3,
+            "token_position": 6,
+            "last_cell": 137,
+            "open_cells": 23,
+            "token_rows": 141997,
+            "whole_cell_rows": 152221
+          },
+          "unseen_after_round": {
+            "1": 148,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              23,
+              141997,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              23,
+              141997,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              23,
+              141997,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 2,
+      "oracle_tenth": 30.05383676290512,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          12,
+          58,
+          485244
+        ],
+        "residual_and_norm": [
+          247,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          247,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 12,
+          "open_tokens": 84808,
+          "residual_and_norm": 32.01878522686092,
+          "plus_angular_cap": 32.01874751910238,
+          "oracle_per_cell_token_max": 30.513546764850616
+        },
+        "2": {
+          "open_cells": 23,
+          "open_tokens": 218127,
+          "residual_and_norm": 32.01878522686092,
+          "plus_angular_cap": 32.01874751910238,
+          "oracle_per_cell_token_max": 30.413804948329926
+        },
+        "4": {
+          "open_cells": 34,
+          "open_tokens": 305763,
+          "residual_and_norm": 32.01878522686092,
+          "plus_angular_cap": 32.01874751910238,
+          "oracle_per_cell_token_max": 30.203243851661682
+        },
+        "8": {
+          "open_cells": 49,
+          "open_tokens": 393000,
+          "residual_and_norm": 32.01878522686092,
+          "plus_angular_cap": 32.01874751910238,
+          "oracle_per_cell_token_max": 30.08863240480423
+        },
+        "16": {
+          "open_cells": 66,
+          "open_tokens": 540140,
+          "residual_and_norm": 32.01878522686092,
+          "plus_angular_cap": 32.01874751910238,
+          "oracle_per_cell_token_max": 29.861499786376953
+        },
+        "32": {
+          "open_cells": 110,
+          "open_tokens": 808085,
+          "residual_and_norm": 32.01878522686092,
+          "plus_angular_cap": 32.0187335210305,
+          "oracle_per_cell_token_max": 29.47129124403
+        },
+        "64": {
+          "open_cells": 167,
+          "open_tokens": 1019970,
+          "residual_and_norm": 32.01859599604756,
+          "plus_angular_cap": 32.018539229456806,
+          "oracle_per_cell_token_max": 29.04782384634018
+        },
+        "128": {
+          "open_cells": 227,
+          "open_tokens": 1189125,
+          "residual_and_norm": 32.017084417359854,
+          "plus_angular_cap": 32.01708159690546,
+          "oracle_per_cell_token_max": 28.44176608324051
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 10,
+            "token_rows": 67580,
+            "whole_cell_rows": 67585
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              10,
+              67580,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              10,
+              67580,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              10,
+              67580,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 2,
+            "token_position": 2,
+            "last_cell": 137,
+            "open_cells": 10,
+            "token_rows": 67580,
+            "whole_cell_rows": 67585
+          },
+          "unseen_after_round": {
+            "1": 532,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              10,
+              67580,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              10,
+              67580,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              10,
+              67580,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 211,
+      "oracle_tenth": 30.18164825439453,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          6,
+          62,
+          582304
+        ],
+        "residual_and_norm": [
+          240,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          240,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 22,
+          "open_tokens": 233415,
+          "residual_and_norm": 32.01878464994067,
+          "plus_angular_cap": 32.01878464994067,
+          "oracle_per_cell_token_max": 30.578134417533875
+        },
+        "2": {
+          "open_cells": 34,
+          "open_tokens": 353182,
+          "residual_and_norm": 32.01878464994067,
+          "plus_angular_cap": 32.01878464994067,
+          "oracle_per_cell_token_max": 30.544294834136963
+        },
+        "4": {
+          "open_cells": 48,
+          "open_tokens": 475560,
+          "residual_and_norm": 32.01878464994067,
+          "plus_angular_cap": 32.01878464994067,
+          "oracle_per_cell_token_max": 30.355036556720734
+        },
+        "8": {
+          "open_cells": 73,
+          "open_tokens": 646813,
+          "residual_and_norm": 32.01878464994067,
+          "plus_angular_cap": 32.01878464994067,
+          "oracle_per_cell_token_max": 30.130298733711243
+        },
+        "16": {
+          "open_cells": 98,
+          "open_tokens": 813926,
+          "residual_and_norm": 32.01878464994067,
+          "plus_angular_cap": 32.01878464994067,
+          "oracle_per_cell_token_max": 29.733479380607605
+        },
+        "32": {
+          "open_cells": 131,
+          "open_tokens": 929433,
+          "residual_and_norm": 32.01878464994067,
+          "plus_angular_cap": 32.01878464994067,
+          "oracle_per_cell_token_max": 29.4953693151474
+        },
+        "64": {
+          "open_cells": 177,
+          "open_tokens": 1074101,
+          "residual_and_norm": 32.01776679958597,
+          "plus_angular_cap": 32.017765727348504,
+          "oracle_per_cell_token_max": 29.068442821502686
+        },
+        "128": {
+          "open_cells": 228,
+          "open_tokens": 1198557,
+          "residual_and_norm": 32.01711046791215,
+          "plus_angular_cap": 32.01709239982069,
+          "oracle_per_cell_token_max": 28.227221131324768
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 21,
+            "token_rows": 211707,
+            "whole_cell_rows": 213665
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              21,
+              211707,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              21,
+              211707,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              21,
+              211707,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 2,
+            "token_position": 11,
+            "last_cell": 136,
+            "open_cells": 27,
+            "token_rows": 273511,
+            "whole_cell_rows": 281966
+          },
+          "unseen_after_round": {
+            "1": 3,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              27,
+              273511,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              27,
+              273511,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              27,
+              273511,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 228,
+      "oracle_tenth": 30.953023672103882,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          1,
+          9,
+          94206
+        ],
+        "residual_and_norm": [
+          253,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          253,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 9,
+          "open_tokens": 94206,
+          "residual_and_norm": 32.018785184605555,
+          "plus_angular_cap": 32.018735679935716,
+          "oracle_per_cell_token_max": 30.836313009262085
+        },
+        "2": {
+          "open_cells": 15,
+          "open_tokens": 157199,
+          "residual_and_norm": 32.018785184605555,
+          "plus_angular_cap": 32.018735679935716,
+          "oracle_per_cell_token_max": 30.77140772342682
+        },
+        "4": {
+          "open_cells": 27,
+          "open_tokens": 275387,
+          "residual_and_norm": 32.018785184605555,
+          "plus_angular_cap": 32.018735679935716,
+          "oracle_per_cell_token_max": 30.701041340827942
+        },
+        "8": {
+          "open_cells": 41,
+          "open_tokens": 424382,
+          "residual_and_norm": 32.018785184605555,
+          "plus_angular_cap": 32.018735679935716,
+          "oracle_per_cell_token_max": 30.6046142578125
+        },
+        "16": {
+          "open_cells": 66,
+          "open_tokens": 615804,
+          "residual_and_norm": 32.018785184605555,
+          "plus_angular_cap": 32.018735679935716,
+          "oracle_per_cell_token_max": 30.230181097984314
+        },
+        "32": {
+          "open_cells": 97,
+          "open_tokens": 785786,
+          "residual_and_norm": 32.018785184605555,
+          "plus_angular_cap": 32.018718510249336,
+          "oracle_per_cell_token_max": 29.72824388742447
+        },
+        "64": {
+          "open_cells": 157,
+          "open_tokens": 992435,
+          "residual_and_norm": 32.018785184605555,
+          "plus_angular_cap": 32.018718510249336,
+          "oracle_per_cell_token_max": 29.27621215581894
+        },
+        "128": {
+          "open_cells": 218,
+          "open_tokens": 1158664,
+          "residual_and_norm": 32.01845432973039,
+          "plus_angular_cap": 32.01820463257619,
+          "oracle_per_cell_token_max": 28.866153717041016
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 7,
+            "token_rows": 65460,
+            "whole_cell_rows": 65489
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              7,
+              65460,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              7,
+              65460,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              7,
+              65460,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 4,
+            "token_position": 2,
+            "last_cell": 137,
+            "open_cells": 16,
+            "token_rows": 124730,
+            "whole_cell_rows": 124812
+          },
+          "unseen_after_round": {
+            "1": 679,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              16,
+              124730,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              16,
+              124730,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              16,
+              124730,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 247,
+      "oracle_tenth": 29.045132637023926,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          19,
+          138,
+          918931
+        ],
+        "residual_and_norm": [
+          248,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          248,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 22,
+          "open_tokens": 241174,
+          "residual_and_norm": 32.018596322392206,
+          "plus_angular_cap": 32.018514330997874,
+          "oracle_per_cell_token_max": 30.239314436912537
+        },
+        "2": {
+          "open_cells": 37,
+          "open_tokens": 343541,
+          "residual_and_norm": 32.018596322392206,
+          "plus_angular_cap": 32.01851199813524,
+          "oracle_per_cell_token_max": 29.967741012573242
+        },
+        "4": {
+          "open_cells": 56,
+          "open_tokens": 439213,
+          "residual_and_norm": 32.018596322392206,
+          "plus_angular_cap": 32.01851199813524,
+          "oracle_per_cell_token_max": 29.665488839149475
+        },
+        "8": {
+          "open_cells": 87,
+          "open_tokens": 655308,
+          "residual_and_norm": 32.018596322392206,
+          "plus_angular_cap": 32.01846547542516,
+          "oracle_per_cell_token_max": 29.37266719341278
+        },
+        "16": {
+          "open_cells": 127,
+          "open_tokens": 865588,
+          "residual_and_norm": 32.018596322392206,
+          "plus_angular_cap": 32.01846547542516,
+          "oracle_per_cell_token_max": 29.15125662088394
+        },
+        "32": {
+          "open_cells": 159,
+          "open_tokens": 986953,
+          "residual_and_norm": 32.018596322392206,
+          "plus_angular_cap": 32.018450119888925,
+          "oracle_per_cell_token_max": 28.644975006580353
+        },
+        "64": {
+          "open_cells": 208,
+          "open_tokens": 1137848,
+          "residual_and_norm": 32.018596322392206,
+          "plus_angular_cap": 32.01828218799898,
+          "oracle_per_cell_token_max": 27.987262666225433
+        },
+        "128": {
+          "open_cells": 233,
+          "open_tokens": 1195383,
+          "residual_and_norm": 32.0173829432095,
+          "plus_angular_cap": 32.01722256357867,
+          "oracle_per_cell_token_max": 27.58413392305374
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 21,
+            "token_rows": 213674,
+            "whole_cell_rows": 214113
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              21,
+              213674,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              21,
+              213674,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              21,
+              213674,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 3,
+            "token_position": 7,
+            "last_cell": 137,
+            "open_cells": 38,
+            "token_rows": 310013,
+            "whole_cell_rows": 312116
+          },
+          "unseen_after_round": {
+            "1": 27,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              38,
+              310013,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              38,
+              310013,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              38,
+              310013,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 26,
+      "oracle_tenth": 30.034232318401337,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          6,
+          112027
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          21,
+          78,
+          634387
+        ],
+        "residual_and_norm": [
+          253,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          253,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 14,
+          "open_tokens": 129365,
+          "residual_and_norm": 32.01878534557657,
+          "plus_angular_cap": 32.01878534557657,
+          "oracle_per_cell_token_max": 31.011999249458313
+        },
+        "2": {
+          "open_cells": 22,
+          "open_tokens": 232805,
+          "residual_and_norm": 32.01878534557657,
+          "plus_angular_cap": 32.01878534557657,
+          "oracle_per_cell_token_max": 30.777768313884735
+        },
+        "4": {
+          "open_cells": 34,
+          "open_tokens": 323770,
+          "residual_and_norm": 32.01878534557657,
+          "plus_angular_cap": 32.01878534557657,
+          "oracle_per_cell_token_max": 30.443708300590515
+        },
+        "8": {
+          "open_cells": 45,
+          "open_tokens": 414814,
+          "residual_and_norm": 32.01878534557657,
+          "plus_angular_cap": 32.01878534557657,
+          "oracle_per_cell_token_max": 30.32563227415085
+        },
+        "16": {
+          "open_cells": 66,
+          "open_tokens": 559792,
+          "residual_and_norm": 32.01878534557657,
+          "plus_angular_cap": 32.01878534557657,
+          "oracle_per_cell_token_max": 30.08177775144577
+        },
+        "32": {
+          "open_cells": 107,
+          "open_tokens": 823971,
+          "residual_and_norm": 32.01878534557657,
+          "plus_angular_cap": 32.01878534557657,
+          "oracle_per_cell_token_max": 29.6721271276474
+        },
+        "64": {
+          "open_cells": 162,
+          "open_tokens": 1013847,
+          "residual_and_norm": 32.0185961147625,
+          "plus_angular_cap": 32.01855402752182,
+          "oracle_per_cell_token_max": 28.884495317935944
+        },
+        "128": {
+          "open_cells": 225,
+          "open_tokens": 1179809,
+          "residual_and_norm": 32.018454490699746,
+          "plus_angular_cap": 32.01831028573642,
+          "oracle_per_cell_token_max": 28.242433190345764
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 13,
+            "token_rows": 120621,
+            "whole_cell_rows": 120869
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              13,
+              120621,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              13,
+              120621,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              13,
+              120621,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 3,
+            "token_position": 5,
+            "last_cell": 137,
+            "open_cells": 20,
+            "token_rows": 189226,
+            "whole_cell_rows": 195556
+          },
+          "unseen_after_round": {
+            "1": 15,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              20,
+              189226,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              20,
+              189226,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              20,
+              189226,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 71,
+      "oracle_tenth": 29.257437705993652,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          20,
+          127,
+          878781
+        ],
+        "residual_and_norm": [
+          234,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          234,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 25,
+          "open_tokens": 243019,
+          "residual_and_norm": 32.01878500615457,
+          "plus_angular_cap": 32.018737294735374,
+          "oracle_per_cell_token_max": 30.76379042863846
+        },
+        "2": {
+          "open_cells": 38,
+          "open_tokens": 346066,
+          "residual_and_norm": 32.01878500615457,
+          "plus_angular_cap": 32.018737294735374,
+          "oracle_per_cell_token_max": 30.253694653511047
+        },
+        "4": {
+          "open_cells": 60,
+          "open_tokens": 523756,
+          "residual_and_norm": 32.01878500615457,
+          "plus_angular_cap": 32.018737294735374,
+          "oracle_per_cell_token_max": 29.86622178554535
+        },
+        "8": {
+          "open_cells": 81,
+          "open_tokens": 627976,
+          "residual_and_norm": 32.01878500615457,
+          "plus_angular_cap": 32.01873335222161,
+          "oracle_per_cell_token_max": 29.659605741500854
+        },
+        "16": {
+          "open_cells": 113,
+          "open_tokens": 786274,
+          "residual_and_norm": 32.01878500615457,
+          "plus_angular_cap": 32.018725687715815,
+          "oracle_per_cell_token_max": 29.455509185791016
+        },
+        "32": {
+          "open_cells": 161,
+          "open_tokens": 1014722,
+          "residual_and_norm": 32.01878500615457,
+          "plus_angular_cap": 32.01869840191446,
+          "oracle_per_cell_token_max": 28.852510929107666
+        },
+        "64": {
+          "open_cells": 203,
+          "open_tokens": 1140887,
+          "residual_and_norm": 32.01878500615457,
+          "plus_angular_cap": 32.01867742236877,
+          "oracle_per_cell_token_max": 28.1885604262352
+        },
+        "128": {
+          "open_cells": 242,
+          "open_tokens": 1213779,
+          "residual_and_norm": 32.017056581021635,
+          "plus_angular_cap": 32.015876481087446,
+          "oracle_per_cell_token_max": 27.459038138389587
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 25,
+            "last_cell": 137,
+            "open_cells": 21,
+            "token_rows": 200450,
+            "whole_cell_rows": 200590
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              21,
+              200450,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              21,
+              200450,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              21,
+              200450,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 25,
+            "last_cell": 137,
+            "open_cells": 21,
+            "token_rows": 200450,
+            "whole_cell_rows": 200590
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              21,
+              200450,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              21,
+              200450,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              21,
+              200450,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 269,
+      "oracle_tenth": 29.722201585769653,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          14,
+          107,
+          731566
+        ],
+        "residual_and_norm": [
+          244,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          244,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 18,
+          "open_tokens": 148556,
+          "residual_and_norm": 32.01878535027181,
+          "plus_angular_cap": 32.01872437029736,
+          "oracle_per_cell_token_max": 30.828933238983154
+        },
+        "2": {
+          "open_cells": 32,
+          "open_tokens": 241577,
+          "residual_and_norm": 32.01878535027181,
+          "plus_angular_cap": 32.01872437029736,
+          "oracle_per_cell_token_max": 30.59920084476471
+        },
+        "4": {
+          "open_cells": 53,
+          "open_tokens": 411895,
+          "residual_and_norm": 32.01878535027181,
+          "plus_angular_cap": 32.01868678447724,
+          "oracle_per_cell_token_max": 30.193861544132233
+        },
+        "8": {
+          "open_cells": 81,
+          "open_tokens": 594131,
+          "residual_and_norm": 32.01878535027181,
+          "plus_angular_cap": 32.01868678447724,
+          "oracle_per_cell_token_max": 29.95653063058853
+        },
+        "16": {
+          "open_cells": 110,
+          "open_tokens": 736512,
+          "residual_and_norm": 32.01878535027181,
+          "plus_angular_cap": 32.01868360125498,
+          "oracle_per_cell_token_max": 29.67277491092682
+        },
+        "32": {
+          "open_cells": 160,
+          "open_tokens": 995365,
+          "residual_and_norm": 32.01845449539495,
+          "plus_angular_cap": 32.018217770996294,
+          "oracle_per_cell_token_max": 28.913670361042023
+        },
+        "64": {
+          "open_cells": 207,
+          "open_tokens": 1125050,
+          "residual_and_norm": 32.01845449539495,
+          "plus_angular_cap": 32.01814926876665,
+          "oracle_per_cell_token_max": 28.50558090209961
+        },
+        "128": {
+          "open_cells": 238,
+          "open_tokens": 1201345,
+          "residual_and_norm": 32.01845449539495,
+          "plus_angular_cap": 32.01785719624371,
+          "oracle_per_cell_token_max": 27.388209521770477
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 16,
+            "token_rows": 101736,
+            "whole_cell_rows": 101745
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              16,
+              101736,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              16,
+              101736,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              16,
+              101736,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 3,
+            "token_position": 7,
+            "last_cell": 137,
+            "open_cells": 33,
+            "token_rows": 236286,
+            "whole_cell_rows": 236295
+          },
+          "unseen_after_round": {
+            "1": 326,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              33,
+              236286,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              33,
+              236286,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              33,
+              236286,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 120,
+      "oracle_tenth": 29.183696925640106,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          18,
+          137,
+          904597
+        ],
+        "residual_and_norm": [
+          246,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          246,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 22,
+          "open_tokens": 156891,
+          "residual_and_norm": 32.01878536702861,
+          "plus_angular_cap": 32.01876385215046,
+          "oracle_per_cell_token_max": 30.469380915164948
+        },
+        "2": {
+          "open_cells": 40,
+          "open_tokens": 293984,
+          "residual_and_norm": 32.01878536702861,
+          "plus_angular_cap": 32.01876385215046,
+          "oracle_per_cell_token_max": 30.22874116897583
+        },
+        "4": {
+          "open_cells": 64,
+          "open_tokens": 437023,
+          "residual_and_norm": 32.01878536702861,
+          "plus_angular_cap": 32.01876385215046,
+          "oracle_per_cell_token_max": 29.95742279291153
+        },
+        "8": {
+          "open_cells": 103,
+          "open_tokens": 714269,
+          "residual_and_norm": 32.01878536702861,
+          "plus_angular_cap": 32.01876385215046,
+          "oracle_per_cell_token_max": 29.60948997735977
+        },
+        "16": {
+          "open_cells": 131,
+          "open_tokens": 859431,
+          "residual_and_norm": 32.01878536702861,
+          "plus_angular_cap": 32.01876385215046,
+          "oracle_per_cell_token_max": 29.271129190921783
+        },
+        "32": {
+          "open_cells": 177,
+          "open_tokens": 1028309,
+          "residual_and_norm": 32.018454512151564,
+          "plus_angular_cap": 32.018410541374315,
+          "oracle_per_cell_token_max": 28.78527021408081
+        },
+        "64": {
+          "open_cells": 219,
+          "open_tokens": 1160020,
+          "residual_and_norm": 32.018454512151564,
+          "plus_angular_cap": 32.0182424301553,
+          "oracle_per_cell_token_max": 27.86426419019699
+        },
+        "128": {
+          "open_cells": 245,
+          "open_tokens": 1215695,
+          "residual_and_norm": 32.0172930694129,
+          "plus_angular_cap": 32.017252463854824,
+          "oracle_per_cell_token_max": 26.803557217121124
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 22,
+            "token_rows": 156756,
+            "whole_cell_rows": 156891
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              22,
+              156756,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              22,
+              156756,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              22,
+              156756,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 3,
+            "token_position": 23,
+            "last_cell": 101,
+            "open_cells": 50,
+            "token_rows": 322038,
+            "whole_cell_rows": 323850
+          },
+          "unseen_after_round": {
+            "1": 49,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              50,
+              322038,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              50,
+              322038,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              50,
+              322038,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 84,
+      "oracle_tenth": 30.29409658908844,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          1,
+          8496
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          12,
+          51,
+          484388
+        ],
+        "residual_and_norm": [
+          252,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          252,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 10,
+          "open_tokens": 81662,
+          "residual_and_norm": 32.01878507039842,
+          "plus_angular_cap": 32.01614367568308,
+          "oracle_per_cell_token_max": 31.119124114513397
+        },
+        "2": {
+          "open_cells": 19,
+          "open_tokens": 159180,
+          "residual_and_norm": 32.01878507039842,
+          "plus_angular_cap": 32.01614367568308,
+          "oracle_per_cell_token_max": 30.92099940776825
+        },
+        "4": {
+          "open_cells": 28,
+          "open_tokens": 283892,
+          "residual_and_norm": 32.01878507039842,
+          "plus_angular_cap": 32.01614367568308,
+          "oracle_per_cell_token_max": 30.693576991558075
+        },
+        "8": {
+          "open_cells": 36,
+          "open_tokens": 370309,
+          "residual_and_norm": 32.01878507039842,
+          "plus_angular_cap": 32.01614367568308,
+          "oracle_per_cell_token_max": 30.474085092544556
+        },
+        "16": {
+          "open_cells": 58,
+          "open_tokens": 544145,
+          "residual_and_norm": 32.01878507039842,
+          "plus_angular_cap": 32.01614367568308,
+          "oracle_per_cell_token_max": 30.186519026756287
+        },
+        "32": {
+          "open_cells": 85,
+          "open_tokens": 727064,
+          "residual_and_norm": 32.01845421552444,
+          "plus_angular_cap": 32.01369611838919,
+          "oracle_per_cell_token_max": 29.60540944337845
+        },
+        "64": {
+          "open_cells": 154,
+          "open_tokens": 985931,
+          "residual_and_norm": 32.01828582509671,
+          "plus_angular_cap": 32.01355403896571,
+          "oracle_per_cell_token_max": 28.89367574453354
+        },
+        "128": {
+          "open_cells": 226,
+          "open_tokens": 1177930,
+          "residual_and_norm": 32.01738246042157,
+          "plus_angular_cap": 31.98207985780757,
+          "oracle_per_cell_token_max": 28.35500568151474
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 4,
+            "last_cell": 137,
+            "open_cells": 3,
+            "token_rows": 30135,
+            "whole_cell_rows": 30140
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              3,
+              30135,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              3,
+              30135,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              3,
+              30135,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 4,
+            "last_cell": 137,
+            "open_cells": 3,
+            "token_rows": 30135,
+            "whole_cell_rows": 30140
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              3,
+              30135,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              3,
+              30135,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              3,
+              30135,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 38,
+      "oracle_tenth": 30.83073741197586,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          1,
+          10,
+          77983
+        ],
+        "residual_and_norm": [
+          237,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          237,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 10,
+          "open_tokens": 77983,
+          "residual_and_norm": 32.01878546049019,
+          "plus_angular_cap": 32.018677106899084,
+          "oracle_per_cell_token_max": 30.81112414598465
+        },
+        "2": {
+          "open_cells": 18,
+          "open_tokens": 175564,
+          "residual_and_norm": 32.01878546049019,
+          "plus_angular_cap": 32.018677106899084,
+          "oracle_per_cell_token_max": 30.589958429336548
+        },
+        "4": {
+          "open_cells": 33,
+          "open_tokens": 306029,
+          "residual_and_norm": 32.01878546049019,
+          "plus_angular_cap": 32.018677106899084,
+          "oracle_per_cell_token_max": 30.43729132413864
+        },
+        "8": {
+          "open_cells": 54,
+          "open_tokens": 485995,
+          "residual_and_norm": 32.01878546049019,
+          "plus_angular_cap": 32.018677106899084,
+          "oracle_per_cell_token_max": 30.25778216123581
+        },
+        "16": {
+          "open_cells": 81,
+          "open_tokens": 640758,
+          "residual_and_norm": 32.01878546049019,
+          "plus_angular_cap": 32.0186680378418,
+          "oracle_per_cell_token_max": 30.16244286298752
+        },
+        "32": {
+          "open_cells": 119,
+          "open_tokens": 858748,
+          "residual_and_norm": 32.01878546049019,
+          "plus_angular_cap": 32.018639135030604,
+          "oracle_per_cell_token_max": 29.496713995933533
+        },
+        "64": {
+          "open_cells": 171,
+          "open_tokens": 1042938,
+          "residual_and_norm": 32.0182862151824,
+          "plus_angular_cap": 32.018184205679155,
+          "oracle_per_cell_token_max": 29.218304812908173
+        },
+        "128": {
+          "open_cells": 230,
+          "open_tokens": 1190079,
+          "residual_and_norm": 32.01711127841929,
+          "plus_angular_cap": 32.01594921341676,
+          "oracle_per_cell_token_max": 28.43972933292389
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 8,
+            "token_rows": 57258,
+            "whole_cell_rows": 57263
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              8,
+              57258,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              8,
+              57258,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              8,
+              57258,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 5,
+            "token_position": 6,
+            "last_cell": 192,
+            "open_cells": 28,
+            "token_rows": 216590,
+            "whole_cell_rows": 216708
+          },
+          "unseen_after_round": {
+            "1": 399,
+            "4": 6,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              28,
+              216590,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              28,
+              216590,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              28,
+              216590,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 119,
+      "oracle_tenth": 29.608282446861267,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          10,
+          104,
+          725569
+        ],
+        "residual_and_norm": [
+          250,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          250,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 21,
+          "open_tokens": 136780,
+          "residual_and_norm": 32.018785308324226,
+          "plus_angular_cap": 32.01874818410532,
+          "oracle_per_cell_token_max": 30.557692050933838
+        },
+        "2": {
+          "open_cells": 36,
+          "open_tokens": 253585,
+          "residual_and_norm": 32.018785308324226,
+          "plus_angular_cap": 32.01874818410532,
+          "oracle_per_cell_token_max": 30.212232172489166
+        },
+        "4": {
+          "open_cells": 60,
+          "open_tokens": 442204,
+          "residual_and_norm": 32.018785308324226,
+          "plus_angular_cap": 32.01874818410532,
+          "oracle_per_cell_token_max": 29.919257640838623
+        },
+        "8": {
+          "open_cells": 92,
+          "open_tokens": 655868,
+          "residual_and_norm": 32.018785308324226,
+          "plus_angular_cap": 32.018747064612754,
+          "oracle_per_cell_token_max": 29.681545317173004
+        },
+        "16": {
+          "open_cells": 125,
+          "open_tokens": 823109,
+          "residual_and_norm": 32.018785308324226,
+          "plus_angular_cap": 32.018747064612754,
+          "oracle_per_cell_token_max": 29.278894186019897
+        },
+        "32": {
+          "open_cells": 163,
+          "open_tokens": 1027950,
+          "residual_and_norm": 32.01859607751038,
+          "plus_angular_cap": 32.01849962865631,
+          "oracle_per_cell_token_max": 28.69801425933838
+        },
+        "64": {
+          "open_cells": 208,
+          "open_tokens": 1128848,
+          "residual_and_norm": 32.01859607751038,
+          "plus_angular_cap": 32.01847379800264,
+          "oracle_per_cell_token_max": 28.31818985939026
+        },
+        "128": {
+          "open_cells": 236,
+          "open_tokens": 1205405,
+          "residual_and_norm": 32.018454453447795,
+          "plus_angular_cap": 32.01794820176226,
+          "oracle_per_cell_token_max": 27.34196138381958
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 20,
+            "token_rows": 117009,
+            "whole_cell_rows": 117030
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              20,
+              117009,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              20,
+              117009,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              20,
+              117009,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 5,
+            "token_position": 13,
+            "last_cell": 178,
+            "open_cells": 59,
+            "token_rows": 377130,
+            "whole_cell_rows": 386174
+          },
+          "unseen_after_round": {
+            "1": 200,
+            "4": 2,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              59,
+              377130,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              59,
+              377130,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              59,
+              377130,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 88,
+      "oracle_tenth": 29.765899419784546,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          10,
+          91,
+          772227
+        ],
+        "residual_and_norm": [
+          250,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          250,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 18,
+          "open_tokens": 143289,
+          "residual_and_norm": 32.0187851731645,
+          "plus_angular_cap": 32.01874363111749,
+          "oracle_per_cell_token_max": 30.78257018327713
+        },
+        "2": {
+          "open_cells": 34,
+          "open_tokens": 305996,
+          "residual_and_norm": 32.0187851731645,
+          "plus_angular_cap": 32.01874363111749,
+          "oracle_per_cell_token_max": 30.573034524917603
+        },
+        "4": {
+          "open_cells": 56,
+          "open_tokens": 501730,
+          "residual_and_norm": 32.0187851731645,
+          "plus_angular_cap": 32.01874363111749,
+          "oracle_per_cell_token_max": 30.39758849143982
+        },
+        "8": {
+          "open_cells": 82,
+          "open_tokens": 701881,
+          "residual_and_norm": 32.0187851731645,
+          "plus_angular_cap": 32.018720905276425,
+          "oracle_per_cell_token_max": 30.06208997964859
+        },
+        "16": {
+          "open_cells": 106,
+          "open_tokens": 826940,
+          "residual_and_norm": 32.0187851731645,
+          "plus_angular_cap": 32.01870197994023,
+          "oracle_per_cell_token_max": 29.712575614452362
+        },
+        "32": {
+          "open_cells": 147,
+          "open_tokens": 981462,
+          "residual_and_norm": 32.0187851731645,
+          "plus_angular_cap": 32.01870197994023,
+          "oracle_per_cell_token_max": 29.375145196914673
+        },
+        "64": {
+          "open_cells": 193,
+          "open_tokens": 1118222,
+          "residual_and_norm": 32.0187851731645,
+          "plus_angular_cap": 32.01869765098395,
+          "oracle_per_cell_token_max": 28.66450983285904
+        },
+        "128": {
+          "open_cells": 232,
+          "open_tokens": 1198894,
+          "residual_and_norm": 32.01738256318315,
+          "plus_angular_cap": 32.01730060439015,
+          "oracle_per_cell_token_max": 27.927149832248688
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 17,
+            "token_rows": 130600,
+            "whole_cell_rows": 130765
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              17,
+              130600,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              17,
+              130600,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              17,
+              130600,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 2,
+            "token_position": 10,
+            "last_cell": 50,
+            "open_cells": 24,
+            "token_rows": 167753,
+            "whole_cell_rows": 192052
+          },
+          "unseen_after_round": {
+            "1": 9,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              24,
+              167753,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              24,
+              167753,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              24,
+              167753,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 126,
+      "oracle_tenth": 29.38053959608078,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          16,
+          128,
+          870350
+        ],
+        "residual_and_norm": [
+          247,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          247,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 22,
+          "open_tokens": 139744,
+          "residual_and_norm": 32.018785174766336,
+          "plus_angular_cap": 32.018785174766336,
+          "oracle_per_cell_token_max": 30.389751613140106
+        },
+        "2": {
+          "open_cells": 41,
+          "open_tokens": 305642,
+          "residual_and_norm": 32.018785174766336,
+          "plus_angular_cap": 32.018785174766336,
+          "oracle_per_cell_token_max": 30.223336338996887
+        },
+        "4": {
+          "open_cells": 66,
+          "open_tokens": 494900,
+          "residual_and_norm": 32.018785174766336,
+          "plus_angular_cap": 32.018785174766336,
+          "oracle_per_cell_token_max": 30.1055508852005
+        },
+        "8": {
+          "open_cells": 89,
+          "open_tokens": 624182,
+          "residual_and_norm": 32.018785174766336,
+          "plus_angular_cap": 32.018785174766336,
+          "oracle_per_cell_token_max": 29.98021101951599
+        },
+        "16": {
+          "open_cells": 128,
+          "open_tokens": 870350,
+          "residual_and_norm": 32.018785174766336,
+          "plus_angular_cap": 32.018785174766336,
+          "oracle_per_cell_token_max": 29.37936919927597
+        },
+        "32": {
+          "open_cells": 167,
+          "open_tokens": 1019526,
+          "residual_and_norm": 32.018785174766336,
+          "plus_angular_cap": 32.018785174766336,
+          "oracle_per_cell_token_max": 28.974489569664
+        },
+        "64": {
+          "open_cells": 214,
+          "open_tokens": 1154981,
+          "residual_and_norm": 32.018785174766336,
+          "plus_angular_cap": 32.018785174766336,
+          "oracle_per_cell_token_max": 28.33187621831894
+        },
+        "128": {
+          "open_cells": 237,
+          "open_tokens": 1210028,
+          "residual_and_norm": 32.018454319891276,
+          "plus_angular_cap": 32.017827373774395,
+          "oracle_per_cell_token_max": 27.192074060440063
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 21,
+            "token_rows": 119856,
+            "whole_cell_rows": 119994
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              21,
+              119856,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              21,
+              119856,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              21,
+              119856,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 3,
+            "token_position": 23,
+            "last_cell": 201,
+            "open_cells": 49,
+            "token_rows": 365773,
+            "whole_cell_rows": 366036
+          },
+          "unseen_after_round": {
+            "1": 69,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              49,
+              365773,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              49,
+              365773,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              49,
+              365773,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 257,
+      "oracle_tenth": 30.093675196170807,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          12,
+          95,
+          765622
+        ],
+        "residual_and_norm": [
+          250,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          250,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 20,
+          "open_tokens": 203080,
+          "residual_and_norm": 32.01878533568303,
+          "plus_angular_cap": 32.01877199217178,
+          "oracle_per_cell_token_max": 30.893049001693726
+        },
+        "2": {
+          "open_cells": 34,
+          "open_tokens": 341585,
+          "residual_and_norm": 32.01878533568303,
+          "plus_angular_cap": 32.01877199217178,
+          "oracle_per_cell_token_max": 30.738606214523315
+        },
+        "4": {
+          "open_cells": 57,
+          "open_tokens": 527836,
+          "residual_and_norm": 32.01878533568303,
+          "plus_angular_cap": 32.01877199217178,
+          "oracle_per_cell_token_max": 30.41673356294632
+        },
+        "8": {
+          "open_cells": 79,
+          "open_tokens": 702301,
+          "residual_and_norm": 32.01878533568303,
+          "plus_angular_cap": 32.01877199217178,
+          "oracle_per_cell_token_max": 30.15134572982788
+        },
+        "16": {
+          "open_cells": 110,
+          "open_tokens": 835489,
+          "residual_and_norm": 32.01878533568303,
+          "plus_angular_cap": 32.01876672997089,
+          "oracle_per_cell_token_max": 29.807714760303497
+        },
+        "32": {
+          "open_cells": 140,
+          "open_tokens": 954678,
+          "residual_and_norm": 32.01878533568303,
+          "plus_angular_cap": 32.01876672997089,
+          "oracle_per_cell_token_max": 29.34123396873474
+        },
+        "64": {
+          "open_cells": 180,
+          "open_tokens": 1084507,
+          "residual_and_norm": 32.01773317370567,
+          "plus_angular_cap": 32.01772163073089,
+          "oracle_per_cell_token_max": 28.933752238750458
+        },
+        "128": {
+          "open_cells": 234,
+          "open_tokens": 1197260,
+          "residual_and_norm": 32.01738272569455,
+          "plus_angular_cap": 32.01670643056433,
+          "oracle_per_cell_token_max": 28.18066531419754
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 19,
+            "token_rows": 190539,
+            "whole_cell_rows": 190881
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              19,
+              190539,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              19,
+              190539,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              19,
+              190539,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 2,
+            "token_position": 13,
+            "last_cell": 247,
+            "open_cells": 26,
+            "token_rows": 246197,
+            "whole_cell_rows": 246558
+          },
+          "unseen_after_round": {
+            "1": 2,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              26,
+              246197,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              26,
+              246197,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              26,
+              246197,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 94,
+      "oracle_tenth": 30.481765151023865,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          5,
+          50,
+          479434
+        ],
+        "residual_and_norm": [
+          239,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          239,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 15,
+          "open_tokens": 139536,
+          "residual_and_norm": 32.01878516513703,
+          "plus_angular_cap": 32.018783731875395,
+          "oracle_per_cell_token_max": 30.90944403409958
+        },
+        "2": {
+          "open_cells": 25,
+          "open_tokens": 228404,
+          "residual_and_norm": 32.01878516513703,
+          "plus_angular_cap": 32.018783731875395,
+          "oracle_per_cell_token_max": 30.574650287628174
+        },
+        "4": {
+          "open_cells": 44,
+          "open_tokens": 431624,
+          "residual_and_norm": 32.01878516513703,
+          "plus_angular_cap": 32.018783731875395,
+          "oracle_per_cell_token_max": 30.49300068616867
+        },
+        "8": {
+          "open_cells": 66,
+          "open_tokens": 573013,
+          "residual_and_norm": 32.01878516513703,
+          "plus_angular_cap": 32.018783731875395,
+          "oracle_per_cell_token_max": 30.207548677921295
+        },
+        "16": {
+          "open_cells": 97,
+          "open_tokens": 764689,
+          "residual_and_norm": 32.01878516513703,
+          "plus_angular_cap": 32.018783731875395,
+          "oracle_per_cell_token_max": 29.91218501329422
+        },
+        "32": {
+          "open_cells": 137,
+          "open_tokens": 935422,
+          "residual_and_norm": 32.01845431026207,
+          "plus_angular_cap": 32.018365247531605,
+          "oracle_per_cell_token_max": 29.431002736091614
+        },
+        "64": {
+          "open_cells": 191,
+          "open_tokens": 1113725,
+          "residual_and_norm": 32.01845431026207,
+          "plus_angular_cap": 32.01832976164896,
+          "oracle_per_cell_token_max": 28.917450189590454
+        },
+        "128": {
+          "open_cells": 236,
+          "open_tokens": 1207732,
+          "residual_and_norm": 32.0170567399955,
+          "plus_angular_cap": 32.01701554676157,
+          "oracle_per_cell_token_max": 28.231305956840515
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 14,
+            "token_rows": 127328,
+            "whole_cell_rows": 127337
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              14,
+              127328,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              14,
+              127328,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              14,
+              127328,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 5,
+            "token_position": 7,
+            "last_cell": 39,
+            "open_cells": 45,
+            "token_rows": 404655,
+            "whole_cell_rows": 416744
+          },
+          "unseen_after_round": {
+            "1": 235,
+            "4": 2,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              45,
+              404655,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              45,
+              404655,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              45,
+              404655,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 179,
+      "oracle_tenth": 29.80524504184723,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          17,
+          99,
+          754450
+        ],
+        "residual_and_norm": [
+          252,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          252,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 18,
+          "open_tokens": 136440,
+          "residual_and_norm": 32.01878482637446,
+          "plus_angular_cap": 32.01873151720096,
+          "oracle_per_cell_token_max": 30.79312801361084
+        },
+        "2": {
+          "open_cells": 32,
+          "open_tokens": 267984,
+          "residual_and_norm": 32.01878482637446,
+          "plus_angular_cap": 32.01873151720096,
+          "oracle_per_cell_token_max": 30.652540862560272
+        },
+        "4": {
+          "open_cells": 52,
+          "open_tokens": 420249,
+          "residual_and_norm": 32.018595595563454,
+          "plus_angular_cap": 32.01856002677835,
+          "oracle_per_cell_token_max": 30.47082370519638
+        },
+        "8": {
+          "open_cells": 69,
+          "open_tokens": 565243,
+          "residual_and_norm": 32.018595595563454,
+          "plus_angular_cap": 32.018542356242406,
+          "oracle_per_cell_token_max": 30.378267765045166
+        },
+        "16": {
+          "open_cells": 96,
+          "open_tokens": 718123,
+          "residual_and_norm": 32.018595595563454,
+          "plus_angular_cap": 32.018542356242406,
+          "oracle_per_cell_token_max": 29.98358541727066
+        },
+        "32": {
+          "open_cells": 121,
+          "open_tokens": 884396,
+          "residual_and_norm": 32.018595595563454,
+          "plus_angular_cap": 32.018542356242406,
+          "oracle_per_cell_token_max": 29.353830814361572
+        },
+        "64": {
+          "open_cells": 195,
+          "open_tokens": 1123005,
+          "residual_and_norm": 32.018595595563454,
+          "plus_angular_cap": 32.01845164881965,
+          "oracle_per_cell_token_max": 28.73897510766983
+        },
+        "128": {
+          "open_cells": 231,
+          "open_tokens": 1199738,
+          "residual_and_norm": 32.01738221640829,
+          "plus_angular_cap": 32.0173270903437,
+          "oracle_per_cell_token_max": 27.940454065799713
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 15,
+            "token_rows": 74835,
+            "whole_cell_rows": 74909
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              15,
+              74835,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              15,
+              74835,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              15,
+              74835,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 3,
+            "token_position": 16,
+            "last_cell": 119,
+            "open_cells": 39,
+            "token_rows": 282322,
+            "whole_cell_rows": 293554
+          },
+          "unseen_after_round": {
+            "1": 206,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              39,
+              282322,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              39,
+              282322,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              39,
+              282322,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 184,
+      "oracle_tenth": 30.220524668693542,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          5,
+          55,
+          475633
+        ],
+        "residual_and_norm": [
+          246,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          246,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 16,
+          "open_tokens": 140955,
+          "residual_and_norm": 32.018785627266965,
+          "plus_angular_cap": 32.018743829308164,
+          "oracle_per_cell_token_max": 30.716350078582764
+        },
+        "2": {
+          "open_cells": 31,
+          "open_tokens": 293472,
+          "residual_and_norm": 32.018785627266965,
+          "plus_angular_cap": 32.018743829308164,
+          "oracle_per_cell_token_max": 30.33230572938919
+        },
+        "4": {
+          "open_cells": 48,
+          "open_tokens": 435701,
+          "residual_and_norm": 32.018785627266965,
+          "plus_angular_cap": 32.018743829308164,
+          "oracle_per_cell_token_max": 30.248302817344666
+        },
+        "8": {
+          "open_cells": 77,
+          "open_tokens": 676598,
+          "residual_and_norm": 32.018785627266965,
+          "plus_angular_cap": 32.01872623823833,
+          "oracle_per_cell_token_max": 29.961386919021606
+        },
+        "16": {
+          "open_cells": 104,
+          "open_tokens": 802601,
+          "residual_and_norm": 32.018785627266965,
+          "plus_angular_cap": 32.01872623823833,
+          "oracle_per_cell_token_max": 29.709171056747437
+        },
+        "32": {
+          "open_cells": 150,
+          "open_tokens": 966099,
+          "residual_and_norm": 32.018785627266965,
+          "plus_angular_cap": 32.01871895290405,
+          "oracle_per_cell_token_max": 29.29543626308441
+        },
+        "64": {
+          "open_cells": 200,
+          "open_tokens": 1126439,
+          "residual_and_norm": 32.0177677768812,
+          "plus_angular_cap": 32.01772812618357,
+          "oracle_per_cell_token_max": 28.913155496120453
+        },
+        "128": {
+          "open_cells": 234,
+          "open_tokens": 1201991,
+          "residual_and_norm": 32.01739972350899,
+          "plus_angular_cap": 32.01532706185405,
+          "oracle_per_cell_token_max": 28.239958226680756
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 13,
+            "token_rows": 91433,
+            "whole_cell_rows": 91543
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              13,
+              91433,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              13,
+              91433,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              13,
+              91433,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 4,
+            "token_position": 3,
+            "last_cell": 24,
+            "open_cells": 37,
+            "token_rows": 278833,
+            "whole_cell_rows": 283436
+          },
+          "unseen_after_round": {
+            "1": 147,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              37,
+              278833,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              37,
+              278833,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              37,
+              278833,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 117,
+      "oracle_tenth": 29.97193169593811,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          10,
+          79,
+          614240
+        ],
+        "residual_and_norm": [
+          245,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          245,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 16,
+          "open_tokens": 135634,
+          "residual_and_norm": 32.018785156609596,
+          "plus_angular_cap": 32.01875713680298,
+          "oracle_per_cell_token_max": 30.517731845378876
+        },
+        "2": {
+          "open_cells": 29,
+          "open_tokens": 271525,
+          "residual_and_norm": 32.018785156609596,
+          "plus_angular_cap": 32.01875713680298,
+          "oracle_per_cell_token_max": 30.4748854637146
+        },
+        "4": {
+          "open_cells": 46,
+          "open_tokens": 390633,
+          "residual_and_norm": 32.018785156609596,
+          "plus_angular_cap": 32.01875713680298,
+          "oracle_per_cell_token_max": 30.22512912750244
+        },
+        "8": {
+          "open_cells": 67,
+          "open_tokens": 511491,
+          "residual_and_norm": 32.018785156609596,
+          "plus_angular_cap": 32.01875713680298,
+          "oracle_per_cell_token_max": 30.065264105796814
+        },
+        "16": {
+          "open_cells": 100,
+          "open_tokens": 761483,
+          "residual_and_norm": 32.018785156609596,
+          "plus_angular_cap": 32.01875713680298,
+          "oracle_per_cell_token_max": 29.695308923721313
+        },
+        "32": {
+          "open_cells": 132,
+          "open_tokens": 922007,
+          "residual_and_norm": 32.018785156609596,
+          "plus_angular_cap": 32.01875713680298,
+          "oracle_per_cell_token_max": 29.06358277797699
+        },
+        "64": {
+          "open_cells": 185,
+          "open_tokens": 1091525,
+          "residual_and_norm": 32.018595925796646,
+          "plus_angular_cap": 32.01852882253529,
+          "oracle_per_cell_token_max": 28.811301112174988
+        },
+        "128": {
+          "open_cells": 233,
+          "open_tokens": 1194882,
+          "residual_and_norm": 32.01729285900369,
+          "plus_angular_cap": 32.0172542436869,
+          "oracle_per_cell_token_max": 27.97988510131836
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 14,
+            "token_rows": 96026,
+            "whole_cell_rows": 96049
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              14,
+              96026,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              14,
+              96026,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              14,
+              96026,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 5,
+            "token_position": 3,
+            "last_cell": 137,
+            "open_cells": 42,
+            "token_rows": 305820,
+            "whole_cell_rows": 312596
+          },
+          "unseen_after_round": {
+            "1": 246,
+            "4": 3,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              42,
+              305820,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              42,
+              305820,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              42,
+              305820,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 215,
+      "oracle_tenth": 30.232763588428497,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          4,
+          50,
+          405290
+        ],
+        "residual_and_norm": [
+          242,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          242,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 16,
+          "open_tokens": 147382,
+          "residual_and_norm": 32.01878538215576,
+          "plus_angular_cap": 32.01876365491846,
+          "oracle_per_cell_token_max": 30.641673386096954
+        },
+        "2": {
+          "open_cells": 28,
+          "open_tokens": 242233,
+          "residual_and_norm": 32.01878538215576,
+          "plus_angular_cap": 32.01876365491846,
+          "oracle_per_cell_token_max": 30.37900573015213
+        },
+        "4": {
+          "open_cells": 50,
+          "open_tokens": 405290,
+          "residual_and_norm": 32.01878538215576,
+          "plus_angular_cap": 32.01876365491846,
+          "oracle_per_cell_token_max": 30.22847944498062
+        },
+        "8": {
+          "open_cells": 78,
+          "open_tokens": 637266,
+          "residual_and_norm": 32.01878538215576,
+          "plus_angular_cap": 32.01876365491846,
+          "oracle_per_cell_token_max": 30.03373634815216
+        },
+        "16": {
+          "open_cells": 108,
+          "open_tokens": 790595,
+          "residual_and_norm": 32.01878538215576,
+          "plus_angular_cap": 32.01876365491846,
+          "oracle_per_cell_token_max": 29.93596488237381
+        },
+        "32": {
+          "open_cells": 137,
+          "open_tokens": 935023,
+          "residual_and_norm": 32.01878538215576,
+          "plus_angular_cap": 32.01876365491846,
+          "oracle_per_cell_token_max": 29.615158438682556
+        },
+        "64": {
+          "open_cells": 185,
+          "open_tokens": 1084683,
+          "residual_and_norm": 32.018454527278564,
+          "plus_angular_cap": 32.01840435259751,
+          "oracle_per_cell_token_max": 29.15933048725128
+        },
+        "128": {
+          "open_cells": 228,
+          "open_tokens": 1194007,
+          "residual_and_norm": 32.01729308453934,
+          "plus_angular_cap": 32.0172544692209,
+          "oracle_per_cell_token_max": 28.523307859897614
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 15,
+            "token_rows": 132033,
+            "whole_cell_rows": 132115
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              15,
+              132033,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              15,
+              132033,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              15,
+              132033,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 2,
+            "token_position": 16,
+            "last_cell": 137,
+            "open_cells": 24,
+            "token_rows": 180420,
+            "whole_cell_rows": 180762
+          },
+          "unseen_after_round": {
+            "1": 67,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              24,
+              180420,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              24,
+              180420,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              24,
+              180420,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "query_index": 63,
+      "oracle_tenth": 29.94614028930664,
+      "mandatory_cells_tokens": {
+        "residual_and_norm": [
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          256,
+          1221388
+        ],
+        "oracle_per_cell_token_max": [
+          0,
+          0
+        ]
+      },
+      "first_stop_probe_cells_tokens": {
+        "oracle_per_cell_token_max": [
+          8,
+          96,
+          746173
+        ],
+        "residual_and_norm": [
+          241,
+          256,
+          1221388
+        ],
+        "plus_angular_cap": [
+          241,
+          256,
+          1221388
+        ]
+      },
+      "grid": {
+        "1": {
+          "open_cells": 25,
+          "open_tokens": 189722,
+          "residual_and_norm": 32.018784928918066,
+          "plus_angular_cap": 32.018736006929316,
+          "oracle_per_cell_token_max": 30.601255357265472
+        },
+        "2": {
+          "open_cells": 38,
+          "open_tokens": 298609,
+          "residual_and_norm": 32.018784928918066,
+          "plus_angular_cap": 32.018736006929316,
+          "oracle_per_cell_token_max": 30.509565114974976
+        },
+        "4": {
+          "open_cells": 65,
+          "open_tokens": 491663,
+          "residual_and_norm": 32.018784928918066,
+          "plus_angular_cap": 32.018736006929316,
+          "oracle_per_cell_token_max": 30.321086943149567
+        },
+        "8": {
+          "open_cells": 96,
+          "open_tokens": 746173,
+          "residual_and_norm": 32.018784928918066,
+          "plus_angular_cap": 32.018736006929316,
+          "oracle_per_cell_token_max": 29.880540192127228
+        },
+        "16": {
+          "open_cells": 122,
+          "open_tokens": 885840,
+          "residual_and_norm": 32.018595698106466,
+          "plus_angular_cap": 32.01852584024942,
+          "oracle_per_cell_token_max": 29.288660407066345
+        },
+        "32": {
+          "open_cells": 162,
+          "open_tokens": 1021700,
+          "residual_and_norm": 32.018595698106466,
+          "plus_angular_cap": 32.0185015887332,
+          "oracle_per_cell_token_max": 29.133089542388916
+        },
+        "64": {
+          "open_cells": 207,
+          "open_tokens": 1146661,
+          "residual_and_norm": 32.01739902519033,
+          "plus_angular_cap": 32.01735339497643,
+          "oracle_per_cell_token_max": 28.518986582756042
+        },
+        "128": {
+          "open_cells": 241,
+          "open_tokens": 1214133,
+          "residual_and_norm": 32.017056503789306,
+          "plus_angular_cap": 32.01669331774879,
+          "oracle_per_cell_token_max": 27.428201854228973
+        },
+        "256": {
+          "open_cells": 256,
+          "open_tokens": 1221388,
+          "residual_and_norm": null,
+          "plus_angular_cap": null,
+          "oracle_per_cell_token_max": null
+        }
+      },
+      "coverage": {
+        "as_encoded": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 1,
+            "token_rows": 11011,
+            "whole_cell_rows": 11012
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              1,
+              11011,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              1,
+              11011,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "content_first": {
+          "first_complete_coverage": {
+            "depth": 1,
+            "token_position": 0,
+            "last_cell": 137,
+            "open_cells": 24,
+            "token_rows": 177060,
+            "whole_cell_rows": 177198
+          },
+          "unseen_after_round": {
+            "1": 0,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              24,
+              177060,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              24,
+              177060,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              24,
+              177060,
+              "all_ids_seen"
+            ]
+          }
+        },
+        "only_content_routes": {
+          "first_complete_coverage": {
+            "depth": 3,
+            "token_position": 25,
+            "last_cell": 239,
+            "open_cells": 45,
+            "token_rows": 327396,
+            "whole_cell_rows": 327946
+          },
+          "unseen_after_round": {
+            "1": 10,
+            "4": 0,
+            "8": 0
+          },
+          "first_either": {
+            "residual_and_norm": [
+              45,
+              327396,
+              "all_ids_seen"
+            ],
+            "plus_angular_cap": [
+              45,
+              327396,
+              "all_ids_seen"
+            ],
+            "oracle_per_cell_token_max": [
+              45,
+              327396,
+              "all_ids_seen"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

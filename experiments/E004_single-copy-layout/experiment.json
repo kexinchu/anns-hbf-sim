@@ -1,0 +1,50 @@
+{
+  "id": "E004",
+  "slug": "single-copy-layout",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H005: 头元组单副本映射控制容量且在固定计算成本模型下保留至少 90% 吞吐",
+  "code_paths": [
+    "experiments/E004_single-copy-layout/code/execute.py",
+    "experiments/E004_single-copy-layout/code/layout.py"
+  ],
+  "config_paths": [
+    "experiments/E004_single-copy-layout/configs/layout.json"
+  ],
+  "analysis_paths": [
+    "experiments/E004_single-copy-layout/analysis/layout.csv",
+    "experiments/E004_single-copy-layout/analysis/summarize.py"
+  ],
+  "evidence": [
+    {
+      "id": "F040",
+      "kind": "derived",
+      "claim": "元组单副本 28.61 GiB，按 4KiB 取页的每查询页数为 16572.63。",
+      "paths": [
+        "experiments/E004_single-copy-layout/results/layout-001/raw/layout.npz",
+        "experiments/E004_single-copy-layout/analysis/layout.csv",
+        "experiments/E004_single-copy-layout/analysis/summarize.py",
+        "experiments/E004_single-copy-layout/code/layout.py",
+        "experiments/E004_single-copy-layout/results/layout-001/raw/input-sha256.json"
+      ],
+      "scope": "30M p35，历史 GPU 控制时长固定，真实成员的 HBF 页时序模拟"
+    },
+    {
+      "id": "F041",
+      "kind": "derived",
+      "claim": "默认假设下保留 94.01% 条件吞吐，额外计算预算 81.41 µs/批。QD512 降到 74.72%。",
+      "paths": [
+        "experiments/E004_single-copy-layout/results/layout-001/raw/layout.npz",
+        "experiments/E004_single-copy-layout/analysis/layout.csv",
+        "experiments/E004_single-copy-layout/analysis/summarize.py",
+        "experiments/E004_single-copy-layout/code/layout.py"
+      ],
+      "scope": "30M p35，历史 GPU 控制时长固定，真实成员的 HBF 页时序模拟"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E004_single-copy-layout/verification/review.md"
+  }
+}

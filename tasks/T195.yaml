@@ -1,0 +1,22 @@
+task_id: T195
+experiment_id: E053
+role: independent-verification
+owner: reviewer
+objective: 独立核实 E053 物理页、评分归属、显存、分界计价、完整 SG3 轨迹和 designer 报告
+hypothesis_ids: [H083]
+inputs: [PROJECT.md, experiments/E039_gpu-ftl-sg3/analysis/slot-gaps.md, experiments/E046_motivation-sg3/README.md, experiments/E053_slot-flow/configs/protocol.md, experiments/E053_slot-flow/configs/pricing.md]
+dependencies: [T194]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+write_scope: [experiments/E053_slot-flow/verification/, tasks/T195.yaml]
+status: completed
+verification: pass
+report: experiments/E053_slot-flow/verification/review.md
+log: experiments/E053_slot-flow/verification/full.log
+checks: [H083, baseline-replay, SQ, CQ, slots, timing, useful-bytes, dual-pass, recall, pricing]
+resources:
+  gpu_ids: []
+  max_gpu_hours: 0
+  network_allowed: false
+command: env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 11 .venv/bin/python -B -u experiments/E053_slot-flow/verification/audit.py
+exit_code: 0
+handoff: 16 档主报告、13 份回执、协议、GPU 键、双遍统计与计价上界独立复核通过，范围限于 H200 级只读模型与固定查询。

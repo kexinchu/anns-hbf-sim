@@ -1,0 +1,135 @@
+{
+  "id": "E038",
+  "slug": "anns-sg3-replay",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H056 固定原 38k 完整设计，在 SG3 独立 plane、2 µs 下两遍均至少 38,000 QPS。第一遍未达到。H057 同设计对仲裁和 tR 的敏感性另行支持。",
+  "code_paths": [
+    "CMakeLists.txt",
+    "src/anns_sg3_replay.cpp",
+    "src/hbf_detailed_read.cpp",
+    "scripts/sg3_read_overlay.py",
+    "tests/anns_sg3_contract.py",
+    "tests/sg3_read_contract.py",
+    "experiments/E038_anns-sg3-replay/code/deep.py",
+    "experiments/E038_anns-sg3-replay/code/report.py",
+    "experiments/E038_anns-sg3-replay/code/run.py",
+    "experiments/E038_anns-sg3-replay/input/bundle.py",
+    "experiments/E038_anns-sg3-replay/input/check_schedule.py",
+    "experiments/E038_anns-sg3-replay/input/export.py",
+    "experiments/E038_anns-sg3-replay/input/historical.py",
+    "experiments/E038_anns-sg3-replay/input/test_schedule.py",
+    "experiments/E038_anns-sg3-replay/driver/audit_parity.py",
+    "experiments/E038_anns-sg3-replay/driver/check.py",
+    "experiments/E038_anns-sg3-replay/driver/parity.py",
+    "experiments/E038_anns-sg3-replay/verification/differential.py",
+    "experiments/E038_anns-sg3-replay/verification/fixtures.py",
+    "experiments/E038_anns-sg3-replay/verification/history.py",
+    "experiments/E038_anns-sg3-replay/verification/matrix.py",
+    "experiments/E038_anns-sg3-replay/verification/outputs.py",
+    "experiments/E038_anns-sg3-replay/verification/reference.py",
+    "experiments/E038_anns-sg3-replay/verification/residency.py",
+    "experiments/E038_anns-sg3-replay/verification/selection.py"
+  ],
+  "config_paths": [
+    "experiments/E038_anns-sg3-replay/configs/protocol.md",
+    "experiments/E038_anns-sg3-replay/input/contract.json",
+    "experiments/E038_anns-sg3-replay/driver/parity-plan.md"
+  ],
+  "analysis_paths": [
+    "experiments/E038_anns-sg3-replay/README.md",
+    "experiments/E038_anns-sg3-replay/analysis/matrix-001/summary.csv",
+    "experiments/E038_anns-sg3-replay/analysis/matrix-001/sensitivity.svg",
+    "experiments/E038_anns-sg3-replay/analysis/matrix-001/receipts.zip",
+    "experiments/E038_anns-sg3-replay/analysis/offline-check.json",
+    "experiments/E038_anns-sg3-replay/analysis/ctest-001.txt",
+    "experiments/E038_anns-sg3-replay/input/historical.json",
+    "experiments/E038_anns-sg3-replay/input/input-001.json",
+    "experiments/E038_anns-sg3-replay/input/input-001.zip",
+    "experiments/E038_anns-sg3-replay/driver/parity.md",
+    "experiments/E038_anns-sg3-replay/verification/outputs.json",
+    "experiments/E038_anns-sg3-replay/verification/matrix.json",
+    "experiments/E038_anns-sg3-replay/verification/review.md",
+    "experiments/E038_anns-sg3-replay/verification/audit.json",
+    "experiments/E038_anns-sg3-replay/analysis/deep-001/check.json",
+    "experiments/E038_anns-sg3-replay/analysis/deep-001-source.py",
+    "experiments/E038_anns-sg3-replay/analysis/deep-002/check.json"
+  ],
+  "evidence": [
+    {
+      "id": "F343",
+      "kind": "derived",
+      "claim": "原 38k 设计每遍 11,559,448 页，原答案 9,742/10,240 命中，计费与地址按两遍各自冻结。",
+      "scope": "输入与质量，限 E038 固定配置及原 GPU 标价。",
+      "paths": [
+        "experiments/E038_anns-sg3-replay/input/README.md",
+        "experiments/E038_anns-sg3-replay/verification/selection-002.json"
+      ]
+    },
+    {
+      "id": "F344",
+      "kind": "derived",
+      "claim": "静态整页执行与普通详细路径的 14 组 31,812 读和独立 10 组 1,808 读在抽样中相符。",
+      "scope": "受限正常读差分，限 E038 固定配置及原 GPU 标价。",
+      "paths": [
+        "experiments/E038_anns-sg3-replay/driver/parity-receipt-001.json",
+        "experiments/E038_anns-sg3-replay/verification/parity-001.json"
+      ]
+    },
+    {
+      "id": "F345",
+      "kind": "derived",
+      "claim": "2 µs 独立 plane 两遍为 37,927.70 / 38,041.01 QPS。合并 37,984.27，逐遍门槛未通过。",
+      "scope": "闭环主实验，限 E038 固定配置及原 GPU 标价。",
+      "paths": [
+        "experiments/E038_anns-sg3-replay/analysis/matrix-001/summary.csv",
+        "experiments/E038_anns-sg3-replay/verification/matrix.json"
+      ]
+    },
+    {
+      "id": "F346",
+      "kind": "derived",
+      "claim": "独立 plane 的 3/4 µs 合并为 30,333.25 / 25,135.38 QPS。",
+      "scope": "感测时间敏感性，限 E038 固定配置及原 GPU 标价。",
+      "paths": [
+        "experiments/E038_anns-sg3-replay/analysis/matrix-001/sensitivity.svg",
+        "experiments/E038_anns-sg3-replay/verification/matrix.json"
+      ]
+    },
+    {
+      "id": "F347",
+      "kind": "derived",
+      "claim": "严格同 bank 的 2/3/4 µs 合并为 10,651.78 / 7,160.16 / 5,392.52 QPS，均超过 10 ms 平均延迟。",
+      "scope": "同路由仲裁，限 E038 固定配置及原 GPU 标价。",
+      "paths": [
+        "experiments/E038_anns-sg3-replay/analysis/matrix-001/summary.csv",
+        "experiments/E038_anns-sg3-replay/verification/matrix.json"
+      ]
+    },
+    {
+      "id": "F348",
+      "kind": "derived",
+      "claim": "最忙 bank 首次读 22,818 页，即使后续完美复用，2 µs 严格仲裁下也至多 22,438.43 QPS。",
+      "scope": "解析上界与缓存，限 E038 固定配置及原 GPU 标价。",
+      "paths": [
+        "experiments/E038_anns-sg3-replay/verification/historical.json",
+        "experiments/E038_anns-sg3-replay/verification/residency.json"
+      ]
+    },
+    {
+      "id": "F349",
+      "kind": "derived",
+      "claim": "主实验两遍相对旧完成窗增加 210.261 / 278.933 µs。其中接收与评分争用罚时增加 314.733 / 242.500 µs。",
+      "scope": "旧目标 GPU 条件费用，限 E038 固定配置及原 GPU 标价。",
+      "paths": [
+        "experiments/E038_anns-sg3-replay/input/historical.json",
+        "experiments/E038_anns-sg3-replay/verification/matrix.json"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E038_anns-sg3-replay/verification/review.md"
+  }
+}

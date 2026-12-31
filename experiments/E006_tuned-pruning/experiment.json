@@ -1,0 +1,63 @@
+{
+  "id": "E006",
+  "slug": "tuned-pruning",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H007. Under identical p64 routing, frozen E002 at >=95% test coverage reads fewer unique physical pages than the strongest native threshold-depth pair selected post hoc on that test grid.",
+  "code_paths": [
+    "experiments/E006_tuned-pruning/code/tune.py",
+    "experiments/E006_tuned-pruning/code/run.py",
+    "experiments/E002_adaptive-postings/code/online.py",
+    "experiments/E002_adaptive-postings/code/prefix.py"
+  ],
+  "config_paths": [
+    "experiments/E006_tuned-pruning/configs/grid.json"
+  ],
+  "analysis_paths": [
+    "experiments/E006_tuned-pruning/analysis/compare.py",
+    "experiments/E006_tuned-pruning/analysis/grid-001-table.csv",
+    "experiments/E006_tuned-pruning/analysis/grid-001-envelope.csv"
+  ],
+  "evidence": [
+    {
+      "id": "F060",
+      "kind": "derived",
+      "claim": "The native pair calibrated to 95.3% uses ratio 1.464 and depth 35 but attains only 94.600% held-out coverage.",
+      "scope": "256 exhaustive calibration routes, 1,024 GPU queries twice at width 64.",
+      "paths": [
+        "experiments/E006_tuned-pruning/results/grid-001/raw/frozen-native.json",
+        "experiments/E006_tuned-pruning/results/grid-001/raw/calibration.npz",
+        "experiments/E006_tuned-pruning/results/grid-001/raw/heldout.npz",
+        "experiments/E006_tuned-pruning/code/tune.py"
+      ]
+    },
+    {
+      "id": "F061",
+      "kind": "derived",
+      "claim": "At >=95% observed held-out coverage, the lowest-page pair in 73,088 native combinations is ratio 1.418 depth 40, at 8,735.44 physical pages/q.",
+      "scope": "Post hoc grid minimum under fixed 64-head ranks. Excludes actual CPU SPANN routing or QPS.",
+      "paths": [
+        "experiments/E006_tuned-pruning/results/grid-001/raw/comparators.json",
+        "experiments/E006_tuned-pruning/results/grid-001/raw/heldout.npz",
+        "experiments/E006_tuned-pruning/analysis/grid-001-envelope.csv",
+        "experiments/E006_tuned-pruning/code/tune.py"
+      ]
+    },
+    {
+      "id": "F062",
+      "kind": "derived",
+      "claim": "Frozen E002 saves 13.36% of pages against that 95% native point, or 17.38% with the frozen coverage floor imposed on the grid.",
+      "scope": "LAION 30M held-out paired batch unions. Intervals conditional on selected points.",
+      "paths": [
+        "experiments/E006_tuned-pruning/results/grid-001/raw/points.npz",
+        "experiments/E006_tuned-pruning/analysis/grid-001-table.csv",
+        "experiments/E006_tuned-pruning/analysis/compare.py"
+      ]
+    }
+  ],
+  "verification": {
+    "independent": true,
+    "status": "pass",
+    "report": "experiments/E006_tuned-pruning/verification/review.md"
+  }
+}

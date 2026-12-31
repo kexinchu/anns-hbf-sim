@@ -1,0 +1,15 @@
+task_id: "T204"
+owner: "writter"
+role: "experiment"
+objective: "IVF 与 FusionANNS 停排九档导出与验证"
+hypothesis_ids: ["H085"]
+base_commit: "c58dd196480cca6343c08d92487a59fa3953a584"
+inputs: ["experiments/E055_recall-h200/configs/protocol.md", "experiments/E055_recall-h200/configs/interface.md"]
+dependencies: []
+write_scope: ["experiments/E055_recall-h200/code/ivf*", "experiments/E055_recall-h200/configs/ivf*", "experiments/E055_recall-h200/results/ivf*", "experiments/E055_recall-h200/analysis/ivf.md"]
+resources: {"gpu_ids": [], "max_cpu_threads_per_worker": 2, "network_allowed": false}
+deliverables: ["experiments/E055_recall-h200/analysis/ivf.md"]
+acceptance_criteria: ["保留原始运行，固定 1024 条查询、7 GiB、B4/W1，独立核验交付"]
+on_failure: "保留失败记录并用新运行编号重试"
+handoff: "experiments/E055_recall-h200/analysis/ivf.md"
+status: "completed"

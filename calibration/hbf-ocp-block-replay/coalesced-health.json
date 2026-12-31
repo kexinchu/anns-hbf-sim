@@ -1,0 +1,223 @@
+{
+  "server_sha256": "efcd83778fca16cfce215c3060127955dbd7c192c55cddb5b2990a579c60d786",
+  "cases": {
+    "same_block": {
+      "notices": [
+        {
+          "page": 16615,
+          "block": 16423,
+          "old_request_id": 769,
+          "nand_ticket": 772,
+          "sense_issue": 351,
+          "sense_finish": 2976351,
+          "block_epoch_senses": 1,
+          "host_status": 5,
+          "host_reason": 2,
+          "host_notice": 2977785
+        },
+        {
+          "page": 16871,
+          "block": 16423,
+          "old_request_id": 770,
+          "nand_ticket": 773,
+          "sense_issue": 2976351,
+          "sense_finish": 5952351,
+          "block_epoch_senses": 2,
+          "host_status": 5,
+          "host_reason": 2,
+          "host_notice": 5953785
+        }
+      ],
+      "original_reads": {
+        "16615": {
+          "issue": 0,
+          "wire_done": 2977785,
+          "page_ready": 3054120
+        },
+        "16871": {
+          "issue": 0,
+          "wire_done": 5953785,
+          "page_ready": 6030370
+        },
+        "17063": {
+          "issue": 0,
+          "wire_done": 9013827,
+          "page_ready": 9251620
+        },
+        "33575": {
+          "issue": 0,
+          "wire_done": 11989827,
+          "page_ready": 12227870
+        }
+      },
+      "outstanding_at_both_notices": [
+        17063,
+        33575
+      ],
+      "starts": [
+        [
+          16423,
+          0,
+          12227870
+        ]
+      ],
+      "commits": [
+        [
+          16423,
+          1,
+          5351747780
+        ]
+      ],
+      "host_writes": 256,
+      "physical_programs": 256,
+      "physical_erases": 1,
+      "independent_ready_ps": 15322870,
+      "affected_ready_ps": 5354842870,
+      "maps": [
+        [
+          16391,
+          0,
+          1,
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          16423,
+          1,
+          1,
+          1,
+          3,
+          1,
+          0
+        ],
+        [
+          32807,
+          0,
+          1,
+          1,
+          3,
+          2,
+          0
+        ]
+      ],
+      "verified_bytes": 3154304,
+      "mirror_sha256": "71028f690862f99cac20e5741ace650bba21d26ccac5e206c456a25ac8223814"
+    },
+    "adjacent_block_same_bank": {
+      "notices": [
+        {
+          "page": 16615,
+          "block": 16423,
+          "old_request_id": 769,
+          "nand_ticket": 772,
+          "sense_issue": 351,
+          "sense_finish": 2976351,
+          "block_epoch_senses": 1,
+          "host_status": 5,
+          "host_reason": 2,
+          "host_notice": 2977785
+        },
+        {
+          "page": 33255,
+          "block": 32807,
+          "old_request_id": 770,
+          "nand_ticket": 773,
+          "sense_issue": 2976351,
+          "sense_finish": 5952351,
+          "block_epoch_senses": 1,
+          "host_status": 5,
+          "host_reason": 2,
+          "host_notice": 5953785
+        }
+      ],
+      "original_reads": {
+        "16615": {
+          "issue": 0,
+          "wire_done": 2977785,
+          "page_ready": 3054120
+        },
+        "33255": {
+          "issue": 0,
+          "wire_done": 5953785,
+          "page_ready": 6030370
+        },
+        "17063": {
+          "issue": 0,
+          "wire_done": 9013827,
+          "page_ready": 9251620
+        },
+        "33575": {
+          "issue": 0,
+          "wire_done": 11989827,
+          "page_ready": 12227870
+        }
+      },
+      "outstanding_at_both_notices": [
+        17063,
+        33575
+      ],
+      "starts": [
+        [
+          16423,
+          0,
+          12227870
+        ],
+        [
+          32807,
+          0,
+          5351747780
+        ]
+      ],
+      "commits": [
+        [
+          16423,
+          1,
+          5351747780
+        ],
+        [
+          32807,
+          1,
+          10691267780
+        ]
+      ],
+      "host_writes": 512,
+      "physical_programs": 512,
+      "physical_erases": 2,
+      "independent_ready_ps": 15322870,
+      "affected_ready_ps": 10694362870,
+      "maps": [
+        [
+          16391,
+          0,
+          1,
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          16423,
+          1,
+          1,
+          1,
+          3,
+          1,
+          0
+        ],
+        [
+          32807,
+          1,
+          1,
+          1,
+          3,
+          2,
+          0
+        ]
+      ],
+      "verified_bytes": 3154304,
+      "mirror_sha256": "71028f690862f99cac20e5741ace650bba21d26ccac5e206c456a25ac8223814"
+    }
+  }
+}

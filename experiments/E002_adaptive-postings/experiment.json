@@ -1,0 +1,70 @@
+{
+  "id": "E002",
+  "slug": "adaptive-postings",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H002. A calibrated prefix utility policy on the same 64-head SPANN routes preserves 95% Recall@10 coverage and cuts physical reads by at least 10% versus the shortest passing fixed depth.",
+  "code_paths": [
+    "experiments/E002_adaptive-postings/code/run.py",
+    "experiments/E002_adaptive-postings/code/prefix.py",
+    "experiments/E002_adaptive-postings/code/online.py",
+    "experiments/E002_adaptive-postings/code/media_check.py",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.cpp",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.py"
+  ],
+  "config_paths": [
+    "experiments/E002_adaptive-postings/configs/preregistered.json",
+    "experiments/E002_adaptive-postings/configs/media.json"
+  ],
+  "analysis_paths": [
+    "experiments/E002_adaptive-postings/analysis/summarize.py",
+    "experiments/E002_adaptive-postings/analysis/prefix-001/frontier.csv",
+    "experiments/E002_adaptive-postings/analysis/prefix-001/summary.csv",
+    "experiments/E002_adaptive-postings/analysis/prefix-001/bootstrap.json",
+    "experiments/E002_adaptive-postings/results/media-001/raw/checks.json"
+  ],
+  "evidence": [
+    {
+      "id": "F010",
+      "kind": "derived",
+      "claim": "On the same p64 routes, pooled ground-truth coverage is 95.215% with 7,568.48 pages per query, saving 21.67% against fixed depth 34 at 95.0%.",
+      "scope": "LAION 30M, 1,024 held-out queries twice. Counterfactual prefixes, 4-query batch page union, no new GPU retrieval.",
+      "paths": [
+        "experiments/E002_adaptive-postings/results/prefix-001/raw/p64.npz",
+        "experiments/E002_adaptive-postings/results/prefix-001/raw/frozen.json",
+        "experiments/E002_adaptive-postings/analysis/summarize.py",
+        "experiments/E002_adaptive-postings/analysis/prefix-001/summary.csv",
+        "experiments/E002_adaptive-postings/analysis/prefix-001/bootstrap.json"
+      ]
+    },
+    {
+      "id": "F011",
+      "kind": "derived",
+      "claim": "At a 95.0% calibration target, p64 coverage falls to 94.741%. With the registered 95.3% target, p96 saves 19.54% despite increased p95 batch pages.",
+      "scope": "Sensitivity to the independent 256-query exact calibration set and alternative archived GPU head width.",
+      "paths": [
+        "experiments/E002_adaptive-postings/results/prefix-001/raw/p64.npz",
+        "experiments/E002_adaptive-postings/results/prefix-001/raw/p96.npz",
+        "experiments/E002_adaptive-postings/analysis/prefix-001/frontier.csv",
+        "experiments/E002_adaptive-postings/analysis/summarize.py"
+      ]
+    },
+    {
+      "id": "F012",
+      "kind": "derived",
+      "claim": "Frozen p64 decisions reduce mean modeled batch wait by 17.53 us, yet 42 of 256 repeated batch means rise.",
+      "scope": "Post-hoc replay at QD 20000 and 20 us sense. Controller and scoring times excluded.",
+      "paths": [
+        "experiments/E002_adaptive-postings/results/media-001/raw/checks.json",
+        "experiments/E002_adaptive-postings/results/media-001/raw/batches.csv",
+        "experiments/E002_adaptive-postings/code/media_check.py",
+        "experiments/E002_adaptive-postings/results/prefix-001/raw/p64.npz"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E002_adaptive-postings/verification/review.md"
+  }
+}

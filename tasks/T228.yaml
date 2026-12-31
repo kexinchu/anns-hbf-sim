@@ -1,0 +1,22 @@
+task_id: T228
+owner: coordinator
+role: synthesis
+objective: "以 T224 主稿为基线补齐第二节的背景和挑战，合并两个实验动机，分离 Design 实现细节"
+dependencies: [T224]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+inputs: [docs/research/fast28-background-challenges-20261228/before.tar.gz, paper/main.tex, paper/references.bib, docs/research/fast28-section2-20261228/README.md]
+write_scope: [paper/sections/background.tex, paper/main.pdf, paper/build/, paper/README.md, docs/research/fast28-background-challenges-20261228/, tasks/T228.yaml, PROJECT.md]
+resources: {gpu_ids: [], max_gpu_hours: 0, network_allowed: true}
+acceptance_criteria:
+  - "按背景、动机和挑战组织，图表及原有模型不变，双缓冲及独立实验保留在设计材料中"
+  - "中英逐句稿通过独审，正式 PDF 与复核版逐页一致"
+on_failure: "若源稿有并发变化，保留作者版本并重做受影响的审阅与合并"
+deliverables: [paper/main.pdf, paper/sections/background.tex, docs/research/fast28-background-challenges-20261228/bilingual.pdf, docs/research/fast28-background-challenges-20261228/changes.md, docs/research/fast28-background-challenges-20261228/design-notes.md]
+report: docs/research/fast28-background-challenges-20261228/README.md
+handoff: docs/research/fast28-background-challenges-20261228/README.md
+checks:
+  content: "三单元独审通过，八页中英对照。原图表内容、观测数值和条件已核对"
+  build: "make -C paper -B main.pdf 和 make -C paper verify 通过，四页渲染与审阅版一致"
+  metadata: "相关四项实验严格检查通过。全库检查未通过，E061 的 README 仍缺标准小节"
+next_actions: ["在设计章解释具体取页和回收条件，控制维护量与服务约束后再验证收益"]
+status: completed

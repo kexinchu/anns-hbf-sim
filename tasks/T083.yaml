@@ -1,0 +1,44 @@
+{
+  "task_id": "T083",
+  "role": "verifier",
+  "owner": "review_effects",
+  "objective": "只读核查 E017–022 的对照配对与关键时间解释",
+  "hypothesis_ids": [],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E027_bandwidth-accounting/README.md",
+    "experiments/E027_bandwidth-accounting/analysis/methods.md"
+  ],
+  "dependencies": [
+    "E027"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": "只读，向协调者反馈",
+  "read_scope": [
+    "experiments/",
+    "build/laion-ivf",
+    "build/tier-frontier",
+    "PROJECT.md"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "max_wall_minutes": 20,
+    "max_disk_gb": 1,
+    "network_allowed": false,
+    "cpu_threads": 2
+  },
+  "deliverables": [
+    "只读核查 E017–022 的对照配对与关键时间解释"
+  ],
+  "acceptance_criteria": [
+    "可复现，不覆盖历史结果",
+    "给出可验证的数字、验证范围与限制"
+  ],
+  "on_failure": "保留运行日志及已验证部分，记录阻塞与恢复命令",
+  "handoff": "列出实际命令、退出码、版本、结论、局限",
+  "started_at": "2026-12-17T19:19:12+00:00",
+  "status": "completed",
+  "finished_at": "2026-12-17T19:24:46.314184+00:00",
+  "report": "experiments/E027_bandwidth-accounting/handoff.md"
+}

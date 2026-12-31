@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 454" width="980" height="454">
+<title>LAION-30M, E061. Simulated QPS for two 1,024-query passes.</title>
+<rect width="980" height="454" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#163346">
+<text x="28" y="38" font-size="24" font-weight="700">Only the 8-way, 2 µs point clears 39k in the sensitivity grid</text>
+<text x="28" y="67" font-size="15" >LAION-30M  /  B64, W2  /  ordinary list order  /  2 × 1,024 queries  /  pooled simulated QPS</text>
+<text x="28" y="117" font-size="15" font-weight="700">Per bank</text>
+<text x="180" y="117" font-size="16" text-anchor="middle" font-weight="700">2 µs</text>
+<text x="298" y="117" font-size="16" text-anchor="middle" font-weight="700">3 µs</text>
+<text x="416" y="117" font-size="16" text-anchor="middle" font-weight="700">4 µs</text>
+<text x="28" y="167" font-size="16" >8 ways</text>
+<rect x="124" y="136" width="112" height="51" fill="#026857"/>
+<text x="180" y="168" font-size="18" text-anchor="middle" font-weight="700" fill="white">39,825</text>
+<rect x="242" y="136" width="112" height="51" fill="#add2dd"/>
+<text x="298" y="168" font-size="18" text-anchor="middle" font-weight="700" fill="#163346">31,721</text>
+<rect x="360" y="136" width="112" height="51" fill="#cde4ec"/>
+<text x="416" y="168" font-size="18" text-anchor="middle" font-weight="700" fill="#163346">26,325</text>
+<text x="28" y="224" font-size="16" >4 ways</text>
+<rect x="124" y="193" width="112" height="51" fill="#add2dd"/>
+<text x="180" y="225" font-size="18" text-anchor="middle" font-weight="700" fill="#163346">31,415</text>
+<rect x="242" y="193" width="112" height="51" fill="#cde4ec"/>
+<text x="298" y="225" font-size="18" text-anchor="middle" font-weight="700" fill="#163346">23,794</text>
+<rect x="360" y="193" width="112" height="51" fill="#e0edf2"/>
+<text x="416" y="225" font-size="18" text-anchor="middle" font-weight="700" fill="#163346">18,062</text>
+<text x="28" y="281" font-size="16" >2 ways</text>
+<rect x="124" y="250" width="112" height="51" fill="#cde4ec"/>
+<text x="180" y="282" font-size="18" text-anchor="middle" font-weight="700" fill="#163346">20,638</text>
+<rect x="242" y="250" width="112" height="51" fill="#e0edf2"/>
+<text x="298" y="282" font-size="18" text-anchor="middle" font-weight="700" fill="#163346">13,811</text>
+<rect x="360" y="250" width="112" height="51" fill="#e0edf2"/>
+<text x="416" y="282" font-size="18" text-anchor="middle" font-weight="700" fill="#163346">10,378</text>
+<text x="28" y="338" font-size="16" >1  strict</text>
+<rect x="124" y="307" width="112" height="51" fill="#e0edf2"/>
+<text x="180" y="339" font-size="18" text-anchor="middle" font-weight="700" fill="#163346">10,801</text>
+<rect x="242" y="307" width="112" height="51" fill="#eff5f7"/>
+<text x="298" y="339" font-size="18" text-anchor="middle" font-weight="700" fill="#163346">7,253</text>
+<rect x="360" y="307" width="112" height="51" fill="#eff5f7"/>
+<text x="416" y="339" font-size="18" text-anchor="middle" font-weight="700" fill="#163346">5,460</text>
+<text x="520" y="117" font-size="16" font-weight="700">Matched 2 µs controls</text>
+<text x="520" y="155" font-size="15" >8 ways, release after sense</text>
+<text x="951" y="155" font-size="16" text-anchor="end" font-weight="700">39,825</text>
+<rect x="520" y="166" width="398.25" height="10" fill="#026857"/>
+<text x="520" y="212" font-size="15" >8 ways, release after Core</text>
+<text x="951" y="212" font-size="16" text-anchor="end" font-weight="700">39,462</text>
+<rect x="520" y="223" width="394.62" height="10" fill="#739baa"/>
+<text x="520" y="269" font-size="15" >E039 replay</text>
+<text x="951" y="269" font-size="16" text-anchor="end" font-weight="700">39,462</text>
+<rect x="520" y="280" width="394.62" height="10" fill="#739baa"/>
+<text x="520" y="326" font-size="15" >One multi-plane command per die</text>
+<text x="951" y="326" font-size="16" text-anchor="end" font-weight="700">9,438</text>
+<rect x="520" y="337" width="94.38" height="10" fill="#739baa"/>
+<path d="M28 383H951" stroke="#b6cbd4"/>
+<text x="28" y="410" font-size="14" >One way holds the bank until Core returns. With 2, 4 or 8 ways, the next sense can start when sensing ends.</text>
+<text x="28" y="434" font-size="14" >Fixed GPU fees and read-only SQ. These estimates exclude background maintenance and hardware calibration.</text>
+</g></svg>

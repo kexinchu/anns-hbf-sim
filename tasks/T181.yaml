@@ -1,0 +1,11 @@
+task_id: T181
+experiment_id: E050
+owner: lists50
+objective: 对照 SPANN 和 RUMMY-style 查询私有发页和批内共享，控制批宽、召回、显存、单缓冲串行和目录费用
+inputs: [PROJECT.md, experiments/E050_serial-sharing/configs/protocol.md, experiments/E050_serial-sharing/configs/interface.md, experiments/E049_original-serial/analysis/grid.csv]
+write_scope: [experiments/E050_serial-sharing/code/list*, experiments/E050_serial-sharing/results/list-*, experiments/E050_serial-sharing/analysis/lists.md, tasks/T181.yaml]
+status: completed
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+report: experiments/E050_serial-sharing/analysis/lists.md
+checks: [H080, T181, list-check-001]
+log: experiments/E050_serial-sharing/results/list-check-001/raw/console.log

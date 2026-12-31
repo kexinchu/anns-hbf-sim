@@ -2,7 +2,73 @@
 
 `performance_ready = false` until all applicable gates are reviewed with evidence.
 
-Current normal-read scope and unresolved resource boundaries are frozen in
+## ANNS replay on the SG3 configuration
+
+[E038](../experiments/E038_anns-sg3-replay/README.md) holds the archived LAION 30M search, GPU page order,
+two 2 GiB slots and GPU pricing fixed. The independent-plane 2 µs run gives 37,927.70 and 38,041.01 QPS.
+Only the second pass meets the 38,000 QPS threshold. Across 2, 3 and 4 µs the pooled rates are
+37,984, 30,333 and 25,135 QPS with independent planes and 10,652, 7,160 and 5,393 QPS under strict bank
+ordering. All strict runs exceed 10 ms mean latency. See the [per-pass ledgers](../experiments/E038_anns-sg3-replay/analysis/matrix-001/summary.csv).
+
+The immutable 4 KiB specialization uses EventLab's queue, port IDs, buffers, arbitration, media, cache, Core
+and UCIe transfer accounting. It replaces generic scheduling scans and collapses the beat callbacks. Its
+[agreement with the normal path](../experiments/E038_anns-sg3-replay/driver/parity.md) is sampled.
+The original ordered answers and GPU costs were audited offline. End-to-end GPU timing, peak memory,
+device calibration, unconditional 38k throughput and production tail latency remain unverified.
+
+## SG3 single-cube feasibility
+
+[E037](../experiments/E037_hbf-sg3-validation/coordinator/README.md) passes
+the initial P0-A/B/C tests of capacity, normal-read accounting and bottleneck
+behavior under declared assumptions. The [independent review](../experiments/E037_hbf-sg3-validation/verification/review.md)
+covers the same-route correction, sealed inputs, near-simultaneous reads,
+eight service points, nine media points and three resource reductions.
+The observed host throughput of 3.034400 TB/s over 512 MiB assumes balanced
+4 KiB cold bursts, a 192 GB/s return budget per module, a 2 µs sense,
+128 independently operating planes and 128 outstanding IDs per module,
+plus two 128 GB/s TSV paths per module. The same window at 188 GB/s
+delivers 2.971928 TB/s. [Additional 16-channel runs](../experiments/E037_hbf-sg3-validation/verification/full188-independent.json)
+at 188 GB/s deliver 2.998821 and 3.000631 TB/s at 128 and 160 MiB per module.
+The higher result clears 3 TB/s by only 0.021%. The default E036 profile is unchanged.
+
+Keep the two [bank ordering interpretations](../experiments/E037_hbf-sg3-validation/configs/protocol.md)
+separate. Serializing misses within each bank reduces the 1 to 2 MiB/module
+incremental rate to 0.515524 TB/s. The 75% wire efficiency and fast media
+are model inputs. Full flit timing, device power limits and the physical bank
+mapping are open. FlashLab's simultaneous-burst discrepancy still exceeds the
+10% diagnostic threshold in three of five seeds after the exploratory stage
+changes. A different arrival process cannot clear that failure. Keep the
+device, application and performance gates on hold.
+
+## HBF read timing
+
+[E036](../experiments/E036_detailed-hbf-p0/README.md) uses one timing engine,
+EventLab HostDriver and DeviceDriver. Its normal-read entry point is
+`hbf_detailed_read`. The graph and rolling page servers use the same engine
+with their own configurations. Do not transfer validation between profiles
+without checking their launch parameters and completion semantics.
+The [ANNS fast examples](../examples/anns-fast/README.md) are disabled by default.
+Their historical throughput, tail latency and design rankings have no weight in
+the performance gate.
+
+| Question | Evidence needed for the restricted normal-read profile | Claim boundary |
+|---|---|---|
+| Can cold pages bypass the NAND or Core bottleneck? | Reconstruct the bank order, sense duration and 4 KiB fill for each miss. Check shared Core reservations and cache visibility. Change bank count, tR and bandwidth jointly. | The bank mapping, tR, Core rate and bank release rule are assumptions. |
+| Can a host exchange one page credit for an arbitrary number of commands? | Compare 64 B commands and capability-enabled bursts for the same ranges. Reconstruct per-channel live IDs, selected MOCS, outstanding parent requests, egress bytes, delivered sectors and final drain. | E036 covers initialized, fault-free reads. Beat observations use a serialized response model. Full AXI handshaking and UCIe flits remain outside this scope. |
+| Does correct event accounting establish physical accuracy? | Reserve independent device measurements for validation. Measure isolated misses, cache hits, same-bank conflicts, shared Core saturation and the queue-depth knee before comparing held-out ANNS traces. | No target-device error bound, hardware QPS, P99 or production ranking has been established. |
+
+The [OCP HBF v0.7.0 specification](https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf/)
+§§5.3.1 and 5.9.2 define the read and command-capacity rules used here. §4.6
+gives a mapping example. It does not establish the number of independent sense
+operations or tR of a target product. See the [independent review](../experiments/E036_detailed-hbf-p0/verification/review.md).
+For the Grade 3 return path, E036 uses the per-module value of 188 GB/s
+in §5.1.2.3. The 3,072 GB/s aggregate in §4.2 would imply 192 GB/s over
+16 modules. The payload model charges the selected effective rate once.
+See the [offline checks and evidence boundaries](research/hbf-accuracy-20261223/integration.md).
+
+## Other profiles and hardware gates
+
+The earlier HAVEN research scope and unresolved resource boundaries are frozen in
 [NORMAL_READ_FREEZE_ZH.md](NORMAL_READ_FREEZE_ZH.md). This is an architectural
 contract, not an implemented or calibrated HAVEN profile. Fault coverage is not
 being expanded. The 91ba633 CI capacity-test timeout is addressed by per-fixture

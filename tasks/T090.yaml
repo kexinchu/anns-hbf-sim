@@ -1,0 +1,52 @@
+{
+  "task_id": "T090",
+  "role": "worker",
+  "owner": "gpu28",
+  "objective": "测量真实数据判定、调度和精排并复核答案",
+  "hypothesis_ids": [
+    "H041",
+    "H042"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E028_bank-feedback/README.md",
+    "experiments/E027_bandwidth-accounting/README.md",
+    "experiments/E025_shared-page/README.md"
+  ],
+  "dependencies": [
+    "E027"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": "code/gpu*、code/prefix.cu、configs/gpu*、GPU 与 smoke 运行、handoff-gpu.md",
+  "read_scope": [
+    "experiments/",
+    "history/survey/",
+    "PROJECT.md",
+    "docs/",
+    "calibration/"
+  ],
+  "resources": {
+    "gpu_ids": [
+      0
+    ],
+    "max_gpu_hours": 0.5,
+    "max_wall_minutes": 45,
+    "max_disk_gb": 2,
+    "network_allowed": false,
+    "cpu_threads": 2
+  },
+  "deliverables": [
+    "测量真实数据判定、调度和精排并复核答案"
+  ],
+  "acceptance_criteria": [
+    "可复现，不覆盖历史结果",
+    "给出可验证的数字、验证范围与限制"
+  ],
+  "on_failure": "保留运行日志及已验证部分，记录阻塞与恢复命令",
+  "handoff": "列出实际命令、退出码、版本、结论、局限",
+  "started_at": "2026-12-17T23:42:05+00:00",
+  "status": "completed",
+  "collaboration": "调度微基准 dispatch-001 由协调者代测。该子项计入 T090 的同一把 GPU 锁和共享 0.5 GPU 小时上限。",
+  "finished_at": "2026-12-18T00:02:40.194293+00:00",
+  "report": "experiments/E028_bank-feedback/handoff-gpu.md"
+}

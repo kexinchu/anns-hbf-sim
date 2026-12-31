@@ -1,0 +1,13 @@
+In file included from build-e039/eventlab-overlay/include/hbf_eventlab/runtime/device_driver.hpp:6,
+                 from build-e039/eventlab-overlay/include/hbf_eventlab/runtime/simulation_runner.hpp:3,
+                 from src/sg3_profile.hpp:2,
+                 from experiments/E040_sg3-sustain/verification/harness-002/sg3_refresh.hpp:2,
+                 from experiments/E040_sg3-sustain/verification/refresh_probe.cpp:2:
+build-e039/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp: In member function ‘void hbf_eventlab::BufferBudget::release(std::size_t)’:
+build-e039/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp:12:9: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+   12 |         if(!entries_ || bytes>bytes_) throw std::logic_error("buffer accounting underflow"); --entries_; bytes_-=bytes;
+      |         ^~
+build-e039/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp:12:94: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   12 |         if(!entries_ || bytes>bytes_) throw std::logic_error("buffer accounting underflow"); --entries_; bytes_-=bytes;
+      |                                                                                              ^~
+cc1plus: all warnings being treated as errors

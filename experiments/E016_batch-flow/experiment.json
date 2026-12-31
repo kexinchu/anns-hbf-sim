@@ -1,0 +1,161 @@
+{
+  "id": "E016",
+  "slug": "batch-flow",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H018。固定整页单份和 3,000 GB/s 接收，10 ms 与 7 GiB 内，跨批预取最优 QPS 比整批串行最优提高至少 10%。H019。两组查询分次路由及去重发布在相同约束下比跨批整批发布最优再提高至少 5%。",
+  "code_paths": [
+    "experiments/E016_batch-flow/code/append.cu",
+    "experiments/E016_batch-flow/code/bench.py",
+    "experiments/E016_batch-flow/code/edge.py",
+    "experiments/E016_batch-flow/code/edge.sh",
+    "experiments/E016_batch-flow/code/edge_flow.py",
+    "experiments/E016_batch-flow/code/edge_model.py",
+    "experiments/E016_batch-flow/code/edge_run.py",
+    "experiments/E016_batch-flow/code/flow.py",
+    "experiments/E016_batch-flow/code/media.cpp",
+    "experiments/E016_batch-flow/code/media_test.py",
+    "experiments/E016_batch-flow/code/model.py",
+    "experiments/E016_batch-flow/code/reserve.sh",
+    "experiments/E016_batch-flow/code/run.py"
+  ],
+  "config_paths": [
+    "experiments/E016_batch-flow/configs/border.json",
+    "experiments/E016_batch-flow/configs/grid.json",
+    "experiments/E016_batch-flow/configs/smoke-001-bench.py"
+  ],
+  "analysis_paths": [
+    "experiments/E016_batch-flow/analysis/border.md",
+    "experiments/E016_batch-flow/analysis/border.py",
+    "experiments/E016_batch-flow/analysis/busy.csv",
+    "experiments/E016_batch-flow/analysis/coverage-inputs.json",
+    "experiments/E016_batch-flow/analysis/coverage.csv",
+    "experiments/E016_batch-flow/analysis/coverage.py",
+    "experiments/E016_batch-flow/analysis/edge-coverage-inputs.json",
+    "experiments/E016_batch-flow/analysis/edge-coverage.csv",
+    "experiments/E016_batch-flow/analysis/edge_coverage.py",
+    "experiments/E016_batch-flow/analysis/figure.py",
+    "experiments/E016_batch-flow/analysis/frontier.py",
+    "experiments/E016_batch-flow/analysis/grid.md",
+    "experiments/E016_batch-flow/analysis/preflight.py",
+    "experiments/E016_batch-flow/analysis/primary.csv",
+    "experiments/E016_batch-flow/analysis/tables.py",
+    "experiments/E016_batch-flow/figures/flow.pdf",
+    "experiments/E016_batch-flow/figures/flow.png",
+    "experiments/E016_batch-flow/figures/frontier.pdf",
+    "experiments/E016_batch-flow/figures/frontier.png"
+  ],
+  "evidence": [
+    {
+      "id": "F170",
+      "kind": "measured",
+      "claim": "6,080 条批观测与 26,624 条有序 Top-10 均与归档相符。",
+      "paths": [
+        "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz",
+        "experiments/E016_batch-flow/results/gpu-001/raw/pages.i32",
+        "experiments/E016_batch-flow/results/flow-001/raw/policies.csv",
+        "experiments/E016_batch-flow/results/flow-001/raw/stages.csv",
+        "experiments/E016_batch-flow/results/flow-001/raw/timelines.npz",
+        "experiments/E016_batch-flow/analysis/grid.md",
+        "experiments/E016_batch-flow/analysis/tables.py",
+        "experiments/E016_batch-flow/analysis/coverage.csv",
+        "experiments/E016_batch-flow/verification/review.md"
+      ],
+      "scope": "固定 LAION 30M SPANN p35，分段 GPU 和队列实测、独立 3,000 GB/s 接收与 HBF 时序模型，B 为 1 至 64 的 2 的幂。"
+    },
+    {
+      "id": "F171",
+      "kind": "derived",
+      "claim": "10 ms 和 7 GiB 内等比网格最优为 B16/W2，4,347 QPS，153.59 GB/s 有效带宽。",
+      "paths": [
+        "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz",
+        "experiments/E016_batch-flow/results/gpu-001/raw/pages.i32",
+        "experiments/E016_batch-flow/results/flow-001/raw/policies.csv",
+        "experiments/E016_batch-flow/results/flow-001/raw/stages.csv",
+        "experiments/E016_batch-flow/results/flow-001/raw/timelines.npz",
+        "experiments/E016_batch-flow/analysis/grid.md",
+        "experiments/E016_batch-flow/analysis/tables.py",
+        "experiments/E016_batch-flow/analysis/coverage.csv",
+        "experiments/E016_batch-flow/verification/review.md"
+      ],
+      "scope": "固定 LAION 30M SPANN p35，分段 GPU 和队列实测、独立 3,000 GB/s 接收与 HBF 时序模型，B 为 1 至 64 的 2 的幂。"
+    },
+    {
+      "id": "F172",
+      "kind": "derived",
+      "claim": "B32/W1 同两次路由的即时发布省 437 µs 等待，相对原生单次路由净慢 73 µs。",
+      "paths": [
+        "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz",
+        "experiments/E016_batch-flow/results/gpu-001/raw/pages.i32",
+        "experiments/E016_batch-flow/results/flow-001/raw/policies.csv",
+        "experiments/E016_batch-flow/results/flow-001/raw/stages.csv",
+        "experiments/E016_batch-flow/results/flow-001/raw/timelines.npz",
+        "experiments/E016_batch-flow/analysis/grid.md",
+        "experiments/E016_batch-flow/analysis/tables.py",
+        "experiments/E016_batch-flow/analysis/coverage.csv",
+        "experiments/E016_batch-flow/verification/review.md"
+      ],
+      "scope": "固定 LAION 30M SPANN p35，分段 GPU 和队列实测、独立 3,000 GB/s 接收与 HBF 时序模型，B 为 1 至 64 的 2 的幂。"
+    },
+    {
+      "id": "F173",
+      "kind": "derived",
+      "claim": "B16/W2 可隐藏全程介质等待，精排占 70.4%。将精排时间减半的条件重放可达 7,907 QPS。",
+      "paths": [
+        "experiments/E016_batch-flow/results/gpu-001/raw/trace.npz",
+        "experiments/E016_batch-flow/results/gpu-001/raw/pages.i32",
+        "experiments/E016_batch-flow/results/flow-001/raw/policies.csv",
+        "experiments/E016_batch-flow/results/flow-001/raw/stages.csv",
+        "experiments/E016_batch-flow/results/flow-001/raw/timelines.npz",
+        "experiments/E016_batch-flow/analysis/grid.md",
+        "experiments/E016_batch-flow/analysis/tables.py",
+        "experiments/E016_batch-flow/analysis/coverage.csv",
+        "experiments/E016_batch-flow/verification/review.md"
+      ],
+      "scope": "固定 LAION 30M SPANN p35，分段 GPU 和队列实测、独立 3,000 GB/s 接收与 HBF 时序模型，B 为 1 至 64 的 2 的幂。"
+    },
+    {
+      "id": "F174",
+      "kind": "derived",
+      "claim": "加密轮整批 B44/W1 4,353 QPS，跨批 B20/W2 4,160 QPS，分组 B40/W1 4,030 QPS。",
+      "paths": [
+        "experiments/E016_batch-flow/results/edge-001/raw/trace.npz",
+        "experiments/E016_batch-flow/results/edge-001/raw/pages.i32",
+        "experiments/E016_batch-flow/results/edge-flow-001/raw/policies.csv",
+        "experiments/E016_batch-flow/results/edge-flow-001/raw/stages.csv",
+        "experiments/E016_batch-flow/results/edge-flow-001/raw/timelines.npz",
+        "experiments/E016_batch-flow/analysis/border.md",
+        "experiments/E016_batch-flow/analysis/border.py",
+        "experiments/E016_batch-flow/analysis/primary.csv",
+        "experiments/E016_batch-flow/analysis/busy.csv",
+        "experiments/E016_batch-flow/analysis/edge-coverage.csv",
+        "experiments/E016_batch-flow/verification/review.md"
+      ],
+      "scope": "探索性边界扫描。末批按实际查询数加权，固定 p35 归档输出。HBF 模型与 3,000 GB/s 独立落位。"
+    },
+    {
+      "id": "F175",
+      "kind": "derived",
+      "claim": "固定 B20/W2 时介质等待被全部隐藏。有效吞吐受精排和路由时间主导。",
+      "paths": [
+        "experiments/E016_batch-flow/results/edge-001/raw/trace.npz",
+        "experiments/E016_batch-flow/results/edge-001/raw/pages.i32",
+        "experiments/E016_batch-flow/results/edge-flow-001/raw/policies.csv",
+        "experiments/E016_batch-flow/results/edge-flow-001/raw/stages.csv",
+        "experiments/E016_batch-flow/results/edge-flow-001/raw/timelines.npz",
+        "experiments/E016_batch-flow/analysis/border.md",
+        "experiments/E016_batch-flow/analysis/border.py",
+        "experiments/E016_batch-flow/analysis/primary.csv",
+        "experiments/E016_batch-flow/analysis/busy.csv",
+        "experiments/E016_batch-flow/analysis/edge-coverage.csv",
+        "experiments/E016_batch-flow/verification/review.md"
+      ],
+      "scope": "探索性边界扫描。末批按实际查询数加权，固定 p35 归档输出。HBF 模型与 3,000 GB/s 独立落位。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E016_batch-flow/verification/review.md"
+  }
+}

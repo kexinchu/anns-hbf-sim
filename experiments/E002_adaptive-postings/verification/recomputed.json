@@ -1,0 +1,109 @@
+{
+  "executions": [
+    {
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "experiments/E002_adaptive-postings/code/prefix.py",
+        "/home/kexin/anns-hbf-sim/experiments/E002_adaptive-postings/verification/tmpt29cplhm"
+      ],
+      "rc": 0,
+      "stdout": "Verified both archived p64 repetitions against GT, head requests and physical pages\nVerified both archived p96 repetitions against GT, head requests and physical pages\n"
+    }
+  ],
+  "policy_stats": {
+    "64": {
+      "fixed_34": {
+        "coverage": 0.95,
+        "pages_q": 9661.9169921875
+      },
+      "price_0.953": {
+        "coverage": 0.9521484375,
+        "pages_q": 7568.4814453125
+      },
+      "cap_0.953": {
+        "coverage": 0.94765625,
+        "pages_q": 9389.298828125
+      },
+      "oracle": {
+        "coverage": 0.95,
+        "pages_q": 3305.9462890625
+      },
+      "fixed_64": {
+        "coverage": 0.96904296875,
+        "pages_q": 16875.267578125
+      },
+      "saving": 0.21666875720084577,
+      "bootstrap": {
+        "width": 64,
+        "candidate": "price_0.953",
+        "baseline": "fixed_34",
+        "recall_ci": [
+          0.9454101562499999,
+          0.95888671875
+        ],
+        "recall_diff_ci": [
+          -0.00039062499999999905,
+          0.0049804687500000005
+        ],
+        "savings_ci": [
+          0.1939529966510364,
+          0.2394933512778752
+        ],
+        "more_physical_pages_batches": 31,
+        "lower_recall_batches": 39,
+        "worse_both": 2
+      }
+    },
+    "96": {
+      "fixed_32": {
+        "coverage": 0.95,
+        "pages_q": 9138.796875
+      },
+      "price_0.953": {
+        "coverage": 0.95361328125,
+        "pages_q": 7353.23486328125
+      },
+      "cap_0.953": {
+        "coverage": 0.95087890625,
+        "pages_q": 9385.49267578125
+      },
+      "oracle": {
+        "coverage": 0.95,
+        "pages_q": 3178.89892578125
+      },
+      "fixed_96": {
+        "coverage": 0.97900390625,
+        "pages_q": 23804.0947265625
+      },
+      "saving": 0.1953826128473558,
+      "bootstrap": {
+        "width": 96,
+        "candidate": "price_0.953",
+        "baseline": "fixed_32",
+        "recall_ci": [
+          0.947265625,
+          0.95986328125
+        ],
+        "recall_diff_ci": [
+          0.0005859375000000027,
+          0.006835937500000002
+        ],
+        "savings_ci": [
+          0.16978678171549577,
+          0.21982838250336245
+        ],
+        "more_physical_pages_batches": 39,
+        "lower_recall_batches": 39,
+        "worse_both": 3
+      }
+    }
+  },
+  "source_and_input_checks": 26,
+  "posting_ids_sha256": "b946e7d615b40b7acd33c9c57e8e2e14531a0ba20a538a6db691f7f764f80806",
+  "posting_occurrences": 82527928,
+  "media_saving_us": 17.527645833333334,
+  "more_wait_count": 42,
+  "stream30_samples": 32,
+  "identical_arrays": 788
+}

@@ -1,0 +1,178 @@
+{
+  "id": "E025",
+  "slug": "shared-page",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H035 至少一种共享界在阈值大于零的查询上减少批内合并后的物理页数。H036 至少一种全量共享判定在两套前端下均提高 QPS 和实际有效带宽，保持有序 Top-10、7 GiB、每遍平均延迟不超过 10 ms。",
+  "code_paths": [
+    "experiments/E025_shared-page/code/gpu.py",
+    "experiments/E025_shared-page/code/index.py",
+    "experiments/E025_shared-page/code/ref_unit.py",
+    "experiments/E025_shared-page/code/reference.cpp",
+    "experiments/E025_shared-page/code/reference.py",
+    "experiments/E025_shared-page/code/reserve.sh",
+    "experiments/E025_shared-page/code/run.py",
+    "experiments/E025_shared-page/code/shared.cu",
+    "experiments/E025_shared-page/code/sim.py"
+  ],
+  "config_paths": [
+    "experiments/E025_shared-page/configs/grid.json"
+  ],
+  "analysis_paths": [
+    "experiments/E025_shared-page/analysis/attribution.csv",
+    "experiments/E025_shared-page/analysis/batches.csv",
+    "experiments/E025_shared-page/analysis/calibrations.csv",
+    "experiments/E025_shared-page/analysis/clean.csv",
+    "experiments/E025_shared-page/analysis/clean.npz",
+    "experiments/E025_shared-page/analysis/clean.py",
+    "experiments/E025_shared-page/analysis/figure.py",
+    "experiments/E025_shared-page/analysis/gpu.csv",
+    "experiments/E025_shared-page/analysis/kernels.csv",
+    "experiments/E025_shared-page/analysis/profile.py",
+    "experiments/E025_shared-page/analysis/report.py",
+    "experiments/E025_shared-page/analysis/selectivity.csv",
+    "experiments/E025_shared-page/analysis/sweep.csv",
+    "experiments/E025_shared-page/analysis/traffic.csv",
+    "experiments/E025_shared-page/figures/shared.pdf",
+    "experiments/E025_shared-page/figures/shared.png",
+    "experiments/E025_shared-page/handoff-index.md",
+    "experiments/E025_shared-page/handoff-reference.md",
+    "experiments/E025_shared-page/handoff-review.md",
+    "experiments/E025_shared-page/handoff.md",
+    "experiments/E025_shared-page/verification/check_bills.py",
+    "experiments/E025_shared-page/verification/check_masks.py",
+    "experiments/E025_shared-page/verification/clean.log",
+    "experiments/E025_shared-page/verification/clean.py",
+    "experiments/E025_shared-page/verification/clock.py",
+    "experiments/E025_shared-page/verification/common.py",
+    "experiments/E025_shared-page/verification/exact.cpp",
+    "experiments/E025_shared-page/verification/independent.log",
+    "experiments/E025_shared-page/verification/independent.npz",
+    "experiments/E025_shared-page/verification/independent.py",
+    "experiments/E025_shared-page/verification/logical.csv",
+    "experiments/E025_shared-page/verification/logical.py",
+    "experiments/E025_shared-page/verification/masks.log",
+    "experiments/E025_shared-page/verification/metrics.log",
+    "experiments/E025_shared-page/verification/metrics.py",
+    "experiments/E025_shared-page/verification/provenance.log",
+    "experiments/E025_shared-page/verification/provenance.py",
+    "experiments/E025_shared-page/verification/review.md",
+    "experiments/E025_shared-page/verification/skew.csv",
+    "experiments/E025_shared-page/verification/tables.log",
+    "experiments/E025_shared-page/verification/tables.py"
+  ],
+  "evidence": [
+    {
+      "id": "F260",
+      "kind": "measured",
+      "claim": "30M 数据按原 E004 物理位置生成两种表示，192 或 224 B/页，全部 28.8 亿个投影分箱落在区间内。",
+      "paths": [
+        "experiments/E025_shared-page/results/index-001/raw/summary.json",
+        "experiments/E025_shared-page/handoff-index.md"
+      ],
+      "scope": "LAION 30M、单份 SPANN p35、原 E004 排列、B64/W2、7 GiB、固定 1024 条输入记录两遍及注明子集。4060 Laptop 标定，H200 + HBF 条件模拟，闭环 10 ms 每遍均值。"
+    },
+    {
+      "id": "F261",
+      "kind": "measured",
+      "claim": "6 个模式的 368,640 个有序键一致，每遍命中 9,735/10,240。CPU 证实全部 5,936,790 个可胜出引用保留。",
+      "paths": [
+        "experiments/E025_shared-page/results/ref-001/raw/summary.json",
+        "experiments/E025_shared-page/results/gpu-001/raw/trace.npz",
+        "experiments/E025_shared-page/verification/masks.log"
+      ],
+      "scope": "LAION 30M、单份 SPANN p35、原 E004 排列、B64/W2、7 GiB、固定 1024 条输入记录两遍及注明子集。4060 Laptop 标定，H200 + HBF 条件模拟，闭环 10 ms 每遍均值。"
+    },
+    {
+      "id": "F262",
+      "kind": "derived",
+      "claim": "H035 通过。普通查询单独合并后，区间及四行码分别少读 7,112 和 69,094 页，比例为 0.02288% 和 0.22231%。",
+      "paths": [
+        "experiments/E025_shared-page/results/ref-001/raw/totals.csv",
+        "experiments/E025_shared-page/analysis/selectivity.csv",
+        "experiments/E025_shared-page/verification/skew.csv"
+      ],
+      "scope": "LAION 30M、单份 SPANN p35、原 E004 排列、B64/W2、7 GiB、固定 1024 条输入记录两遍及注明子集。4060 Laptop 标定，H200 + HBF 条件模拟，闭环 10 ms 每遍均值。"
+    },
+    {
+      "id": "F263",
+      "kind": "derived",
+      "claim": "两个零阈值输入向量相同。先对普通记录启用剪枝，在此基础上零阈值记录贡献区间和四行码全量省页的 89.37% 和 46.37%。",
+      "paths": [
+        "experiments/E025_shared-page/results/ref-001/raw/queries.csv",
+        "experiments/E025_shared-page/analysis/attribution.csv",
+        "experiments/E025_shared-page/verification/review.md"
+      ],
+      "scope": "LAION 30M、单份 SPANN p35、原 E004 排列、B64/W2、7 GiB、固定 1024 条输入记录两遍及注明子集。4060 Laptop 标定，H200 + HBF 条件模拟，闭环 10 ms 每遍均值。"
+    },
+    {
+      "id": "F264",
+      "kind": "derived",
+      "claim": "批内物理页的跨查询和跨列表共享比例为 8.79% 和 20.76%。普通查询下四行摘要逻辑读取量为所省回传量的 42.45 倍。",
+      "paths": [
+        "experiments/E025_shared-page/analysis/traffic.csv",
+        "experiments/E025_shared-page/verification/logical.csv"
+      ],
+      "scope": "LAION 30M、单份 SPANN p35、原 E004 排列、B64/W2、7 GiB、固定 1024 条输入记录两遍及注明子集。4060 Laptop 标定，H200 + HBF 条件模拟，闭环 10 ms 每遍均值。"
+    },
+    {
+      "id": "F265",
+      "kind": "measured",
+      "claim": "4060 归属路径每批比原图增加约 1098 µs。区间和四行判定再加约 1234 和 1722 µs。",
+      "paths": [
+        "experiments/E025_shared-page/results/gpu-001/raw/timing.csv",
+        "experiments/E025_shared-page/analysis/gpu.csv"
+      ],
+      "scope": "LAION 30M、单份 SPANN p35、原 E004 排列、B64/W2、7 GiB、固定 1024 条输入记录两遍及注明子集。4060 Laptop 标定，H200 + HBF 条件模拟，闭环 10 ms 每遍均值。"
+    },
+    {
+      "id": "F266",
+      "kind": "measured",
+      "claim": "Nsight 首批诊断中归属生成均值 522 µs，列表压紧 421 µs。十种核的调用次数及统计量已核验。",
+      "paths": [
+        "experiments/E025_shared-page/results/profile-001/raw/gpu.sqlite",
+        "experiments/E025_shared-page/analysis/kernels.csv",
+        "experiments/E025_shared-page/verification/tables.log"
+      ],
+      "scope": "LAION 30M、单份 SPANN p35、原 E004 排列、B64/W2、7 GiB、固定 1024 条输入记录两遍及注明子集。4060 Laptop 标定，H200 + HBF 条件模拟，闭环 10 ms 每遍均值。"
+    },
+    {
+      "id": "F267",
+      "kind": "derived",
+      "claim": "四行判定计入全库索引和工作区后占 6.889 GiB。将控制增量置零仅节省约 3.33 µs/批，完整计费后净增 488.03 µs/批。",
+      "paths": [
+        "experiments/E025_shared-page/analysis/sweep.csv",
+        "experiments/E025_shared-page/results/sim-001/raw/bills.csv"
+      ],
+      "scope": "LAION 30M、单份 SPANN p35、原 E004 排列、B64/W2、7 GiB、固定 1024 条输入记录两遍及注明子集。4060 Laptop 标定，H200 + HBF 条件模拟，闭环 10 ms 每遍均值。"
+    },
+    {
+      "id": "F268",
+      "kind": "derived",
+      "claim": "H036 未通过。模拟仅并行分段为 34,942 QPS 和 1,188.2 GB/s，页区间为 28,842 和 978.3，四行码为 27,591 和 933.4。两套前端趋势一致。",
+      "paths": [
+        "experiments/E025_shared-page/analysis/calibrations.csv",
+        "experiments/E025_shared-page/results/sim-001/raw/grid.csv",
+        "experiments/E025_shared-page/figures/shared.png"
+      ],
+      "scope": "LAION 30M、单份 SPANN p35、原 E004 排列、B64/W2、7 GiB、固定 1024 条输入记录两遍及注明子集。4060 Laptop 标定，H200 + HBF 条件模拟，闭环 10 ms 每遍均值。"
+    },
+    {
+      "id": "F269",
+      "kind": "derived",
+      "claim": "去掉混合批后 28 个整批的仅并行分段、区间、四行码分别为 35,262、29,139、27,890 QPS。主表和子集独立复核共 690,942,450 次发页。",
+      "paths": [
+        "experiments/E025_shared-page/analysis/clean.csv",
+        "experiments/E025_shared-page/verification/clean.log",
+        "experiments/E025_shared-page/verification/metrics.log",
+        "experiments/E025_shared-page/verification/review.md"
+      ],
+      "scope": "LAION 30M、单份 SPANN p35、原 E004 排列、B64/W2、7 GiB、固定 1024 条输入记录两遍及注明子集。4060 Laptop 标定，H200 + HBF 条件模拟，闭环 10 ms 每遍均值。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E025_shared-page/verification/review.md"
+  }
+}

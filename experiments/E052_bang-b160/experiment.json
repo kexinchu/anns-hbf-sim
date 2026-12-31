@@ -1,0 +1,64 @@
+{
+  "id": "E052",
+  "slug": "bang-b160",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H082 固定 B160 后 BANG 两级的 QPS 均高于同级 SPANN",
+  "code_paths": [
+    "experiments/E052_bang-b160/code/app.py",
+    "experiments/E052_bang-b160/code/clock.py",
+    "experiments/E052_bang-b160/code/compare.py",
+    "experiments/E052_bang-b160/code/crosscheck.py",
+    "experiments/E052_bang-b160/code/ledger.py",
+    "experiments/E052_bang-b160/code/native.py",
+    "experiments/E052_bang-b160/code/online.py",
+    "experiments/E052_bang-b160/code/record.py",
+    "experiments/E052_bang-b160/code/submit.py",
+    "experiments/E052_bang-b160/verification/audit.py"
+  ],
+  "config_paths": [
+    "experiments/E052_bang-b160/configs/interface.md",
+    "experiments/E052_bang-b160/configs/protocol.md"
+  ],
+  "analysis_paths": [
+    "experiments/E052_bang-b160/analysis/batches.csv",
+    "experiments/E052_bang-b160/analysis/full_batches.csv",
+    "experiments/E052_bang-b160/analysis/main.csv",
+    "experiments/E052_bang-b160/analysis/paired.csv",
+    "experiments/E052_bang-b160/analysis/planner.csv",
+    "experiments/E052_bang-b160/analysis/repeats.csv",
+    "experiments/E052_bang-b160/analysis/runs.csv"
+  ],
+  "evidence": [
+    {
+      "id": "F406",
+      "kind": "derived",
+      "claim": "固定 B160 比较 E050 SPANN 和补测 BANG。全程 SPANN 在 L0、L1 分别快 2.81% 和 10.48%。完整批 L0 排名随标定变化，L1 的 SPANN 仍快 5.43%。",
+      "scope": "H200 级与 SG3 模拟，GPU FTL，W1 无流水，7 GiB，LAION 30M 固定 1024 条，Recall@10 95%–95.3%，平均不超过 10 ms。",
+      "paths": [
+        "experiments/E052_bang-b160/analysis/main.csv",
+        "experiments/E052_bang-b160/analysis/full_batches.csv",
+        "experiments/E052_bang-b160/analysis/paired.csv",
+        "experiments/E052_bang-b160/analysis/repeats.csv",
+        "experiments/E052_bang-b160/verification/run.log"
+      ]
+    },
+    {
+      "id": "F407",
+      "kind": "derived",
+      "claim": "BANG L1 比 L0 少发 2048 页，实际减少 36 次感测，每批目录成本增加约 219 µs，HBF 等待仅减少约 3.3 µs。",
+      "scope": "两个级别均保留硬件缓存，在线计入目录、去重和归属开销，三次原生应用标定，尾批沿用同一 64 条。",
+      "paths": [
+        "experiments/E052_bang-b160/analysis/batches.csv",
+        "experiments/E052_bang-b160/analysis/planner.csv",
+        "experiments/E052_bang-b160/results/online-001/raw/summary.csv",
+        "experiments/E052_bang-b160/verification/review.md"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E052_bang-b160/verification/review.md"
+  }
+}

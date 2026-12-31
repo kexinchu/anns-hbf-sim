@@ -1,0 +1,41 @@
+{
+  "task_id": "T094",
+  "role": "simulator",
+  "owner": "replay",
+  "objective": "重放两波 HBF 工作、计量端到端和读延迟与队列深度敏感性",
+  "hypothesis_ids": [
+    "H043"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E029_ivf-device-pages/configs/paired.json"
+  ],
+  "dependencies": [
+    "T093"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": "code/replay.py、code/sensitivity.py、handoff-replay.md",
+  "read_scope": [
+    "experiments/",
+    "build/laion-ivf",
+    "build/tier-frontier"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "network_allowed": false,
+    "cpu_threads": 1
+  },
+  "deliverables": [
+    "experiments/E029_ivf-device-pages/handoff-replay.md"
+  ],
+  "acceptance_criteria": [
+    "同批候选、页和答案可核对，给出验证范围和局限",
+    "原始记录只追加，注明实测与模型边界"
+  ],
+  "on_failure": "保留失败或不支持的配置与原因",
+  "handoff": "experiments/E029_ivf-device-pages/handoff-replay.md",
+  "status": "completed",
+  "report": "experiments/E029_ivf-device-pages/handoff-replay.md",
+  "finished_at": "2026-12-21T21:20:11.824706+00:00"
+}

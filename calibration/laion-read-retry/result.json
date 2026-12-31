@@ -1,0 +1,539 @@
+{
+  "binary_sha256": "c50de7240927a36bcf491b0b43394e75d56315cb2ec584df026f410eaf35053f",
+  "base_sha256": "3b5b6481ebfca5de00c2c1ae8df9eaca90bfcf54c0c0819ee08726bf5cf72320",
+  "native_sha256": "901a991830ccb065575d46a75240912d59caa61ca12cc73bac36ddb324a20ae8",
+  "qid": 0,
+  "truth": [
+    787151,
+    509032,
+    898739,
+    725572,
+    895766,
+    161682,
+    236867,
+    978245,
+    954814,
+    793377
+  ],
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cases": {
+    "ivf-off": {
+      "top10": [
+        787151,
+        509032,
+        898739,
+        725572,
+        895766,
+        161682,
+        236867,
+        978245,
+        954814,
+        793377
+      ],
+      "query_start_ps": 0,
+      "response_to_answer_or_error_ps": 8140134629,
+      "simulated_media_ps": 109862634,
+      "first_group_ps": 109862634,
+      "rounds_scored": 1,
+      "wire_rounds": 1,
+      "cuda_pages_consumed": 256,
+      "wire_valid_pages": 256,
+      "wire_errors": [],
+      "recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical": {
+        "demand_senses": 256,
+        "copy_senses": 0,
+        "total_senses": 256,
+        "peak_per_erase_epoch": 3,
+        "epochs_reaching_x": 0,
+        "epochs_exceeding_x": 0,
+        "senses_above_x": 0
+      },
+      "ftl": {
+        "refreshes": 0,
+        "copy_reads": 0,
+        "programs": 0,
+        "erases": 0,
+        "copy_senses": 0,
+        "inflight": 0
+      },
+      "final_map": [
+        0,
+        1,
+        1,
+        3,
+        24,
+        5
+      ],
+      "live_ivf_position_changes": 6,
+      "target": 393575,
+      "reference_sha256": "98719a9eb1dc7d76d02cd39e4ff4cbee3dff0ffccb2adf531efa97c7858b96da",
+      "pages_sha256": "4aa045a10f897bcb3973f6cb4342fac04762cfa6f40372a0d0bfb47ca28c677b",
+      "trace": {
+        "target_sense_issue_ps": [
+          7956448342
+        ],
+        "events": {},
+        "evidence_sha256": "c3d2fe48653db23c32ad5d1a7265b0b08057235140658c07683388d3f9d9f466"
+      }
+    },
+    "ivf-retry": {
+      "top10": [
+        787151,
+        509032,
+        898739,
+        725572,
+        895766,
+        161682,
+        236867,
+        978245,
+        954814,
+        793377
+      ],
+      "query_start_ps": 0,
+      "response_to_answer_or_error_ps": 8141768379,
+      "simulated_media_ps": 111496384,
+      "first_group_ps": 111496384,
+      "rounds_scored": 1,
+      "wire_rounds": 1,
+      "cuda_pages_consumed": 256,
+      "wire_valid_pages": 256,
+      "wire_errors": [],
+      "recovery": [
+        2,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "physical": {
+        "demand_senses": 259,
+        "copy_senses": 0,
+        "total_senses": 259,
+        "peak_per_erase_epoch": 5,
+        "epochs_reaching_x": 0,
+        "epochs_exceeding_x": 0,
+        "senses_above_x": 0
+      },
+      "ftl": {
+        "refreshes": 0,
+        "copy_reads": 0,
+        "programs": 0,
+        "erases": 0,
+        "copy_senses": 0,
+        "inflight": 0
+      },
+      "final_map": [
+        0,
+        1,
+        1,
+        3,
+        24,
+        5
+      ],
+      "live_ivf_position_changes": 4,
+      "target": 393575,
+      "reference_sha256": "98719a9eb1dc7d76d02cd39e4ff4cbee3dff0ffccb2adf531efa97c7858b96da",
+      "pages_sha256": "d124de27f5cce69e51b6e77d819e4e8d079739257a1987e2af1141cacb923b73",
+      "trace": {
+        "target_sense_issue_ps": [
+          7956448342,
+          7959424342,
+          7962400342,
+          7965377042
+        ],
+        "events": {
+          "READ-FAULT": [
+            [
+              "393575",
+              "393255",
+              "0",
+              "0",
+              "6",
+              "3",
+              "7959424342"
+            ],
+            [
+              "393575",
+              "393255",
+              "0",
+              "3",
+              "6",
+              "6",
+              "7965376342"
+            ]
+          ],
+          "READ-ERROR-HOST": [
+            [
+              "500001",
+              "1612083200",
+              "0",
+              "6",
+              "3",
+              "1",
+              "7959424692"
+            ],
+            [
+              "500001",
+              "1612083200",
+              "3",
+              "6",
+              "6",
+              "1",
+              "7965376692"
+            ]
+          ],
+          "NAND retry-sense": [
+            [
+              "retry-sense",
+              "7962400342",
+              "502001",
+              "1",
+              "1",
+              "3",
+              "24",
+              "5"
+            ],
+            [
+              "retry-sense",
+              "7965377042",
+              "502009",
+              "1",
+              "1",
+              "3",
+              "24",
+              "5"
+            ]
+          ]
+        },
+        "evidence_sha256": "ab48fcbf9f52303e3eb5525396e874178898f28aa86fa360cd01e23cf7577cf1"
+      }
+    },
+    "graph-exact-off": {
+      "top10": [
+        787151,
+        509032,
+        898739,
+        725572,
+        895766,
+        161682,
+        236867,
+        978245,
+        954814,
+        793377
+      ],
+      "query_start_ps": 0,
+      "response_to_answer_or_error_ps": 2944885872,
+      "simulated_media_ps": 866005812,
+      "first_group_ps": 54643630,
+      "rounds_scored": 24,
+      "wire_rounds": 24,
+      "cuda_pages_consumed": 1936,
+      "wire_valid_pages": 1936,
+      "wire_errors": [],
+      "recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical": {
+        "demand_senses": 1936,
+        "copy_senses": 0,
+        "total_senses": 1936,
+        "peak_per_erase_epoch": 6,
+        "epochs_reaching_x": 0,
+        "epochs_exceeding_x": 0,
+        "senses_above_x": 0
+      },
+      "ftl": {
+        "refreshes": 0,
+        "copy_reads": 0,
+        "programs": 0,
+        "erases": 0,
+        "copy_senses": 0,
+        "inflight": 0
+      },
+      "final_map": [
+        0,
+        0,
+        1,
+        5,
+        17,
+        229
+      ],
+      "live_ivf_position_changes": 0,
+      "target": 293226,
+      "reference_sha256": "5266837fcaa7676630eb293b3545c02a6461eac27314e904b49745bfe442d6f1",
+      "pages_sha256": "f2d9586a6771aa4d972732140a6722c1c2cdb1e50c48d5017fe36780700234ee",
+      "trace": {
+        "target_sense_issue_ps": [
+          671232346
+        ],
+        "events": {},
+        "evidence_sha256": "2a089f5a593ad12ad1b2245ecbcc21e7563b5f83945e5b14960447fa281f2a00"
+      }
+    },
+    "graph-exact-retry": {
+      "top10": [
+        787151,
+        509032,
+        898739,
+        725572,
+        895766,
+        161682,
+        236867,
+        978245,
+        954814,
+        793377
+      ],
+      "query_start_ps": 0,
+      "response_to_answer_or_error_ps": 2946563372,
+      "simulated_media_ps": 867683312,
+      "first_group_ps": 56321130,
+      "rounds_scored": 24,
+      "wire_rounds": 24,
+      "cuda_pages_consumed": 1936,
+      "wire_valid_pages": 1936,
+      "wire_errors": [],
+      "recovery": [
+        2,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "physical": {
+        "demand_senses": 1939,
+        "copy_senses": 0,
+        "total_senses": 1939,
+        "peak_per_erase_epoch": 6,
+        "epochs_reaching_x": 0,
+        "epochs_exceeding_x": 0,
+        "senses_above_x": 0
+      },
+      "ftl": {
+        "refreshes": 0,
+        "copy_reads": 0,
+        "programs": 0,
+        "erases": 0,
+        "copy_senses": 0,
+        "inflight": 0
+      },
+      "final_map": [
+        0,
+        0,
+        1,
+        5,
+        17,
+        229
+      ],
+      "live_ivf_position_changes": 0,
+      "target": 293226,
+      "reference_sha256": "5266837fcaa7676630eb293b3545c02a6461eac27314e904b49745bfe442d6f1",
+      "pages_sha256": "1bfd976614e45a4503e17963d4e8c9b46bf948673b02be6971cd7ed3a8a593f9",
+      "trace": {
+        "target_sense_issue_ps": [
+          671232346,
+          674208346,
+          677184346,
+          680161046
+        ],
+        "events": {
+          "READ-FAULT": [
+            [
+              "293226",
+              "278570",
+              "0",
+              "0",
+              "6",
+              "3",
+              "674208346"
+            ],
+            [
+              "293226",
+              "278570",
+              "0",
+              "3",
+              "6",
+              "6",
+              "680160346"
+            ]
+          ],
+          "READ-ERROR-HOST": [
+            [
+              "500001",
+              "1201053696",
+              "0",
+              "6",
+              "3",
+              "1",
+              "674208696"
+            ],
+            [
+              "500001",
+              "1201053696",
+              "3",
+              "6",
+              "6",
+              "1",
+              "680160696"
+            ]
+          ],
+          "NAND retry-sense": [
+            [
+              "retry-sense",
+              "677184346",
+              "502001",
+              "0",
+              "1",
+              "5",
+              "17",
+              "229"
+            ],
+            [
+              "retry-sense",
+              "680161046",
+              "502009",
+              "0",
+              "1",
+              "5",
+              "17",
+              "229"
+            ]
+          ]
+        },
+        "evidence_sha256": "537b23ce7b4f3f36f36cc7b323b3d52d9a480095336b75f9917a39514b227e1f"
+      }
+    },
+    "ivf-exhausted": {
+      "top10": null,
+      "query_start_ps": 0,
+      "response_to_answer_or_error_ps": 8066903125,
+      "simulated_media_ps": 110455134,
+      "first_group_ps": 110455134,
+      "rounds_scored": 0,
+      "wire_rounds": 1,
+      "cuda_pages_consumed": 0,
+      "wire_valid_pages": 255,
+      "wire_errors": [
+        {
+          "page": 393575,
+          "reason": "ReadRetryBudgetExhausted",
+          "tick": 7965376692
+        }
+      ],
+      "recovery": [
+        2,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "physical": {
+        "demand_senses": 258,
+        "copy_senses": 0,
+        "total_senses": 258,
+        "peak_per_erase_epoch": 4,
+        "epochs_reaching_x": 0,
+        "epochs_exceeding_x": 0,
+        "senses_above_x": 0
+      },
+      "ftl": {
+        "refreshes": 0,
+        "copy_reads": 0,
+        "programs": 0,
+        "erases": 0,
+        "copy_senses": 0,
+        "inflight": 0
+      },
+      "final_map": [
+        0,
+        1,
+        1,
+        3,
+        24,
+        5
+      ],
+      "live_ivf_position_changes": 4,
+      "target": 393575,
+      "reference_sha256": "98719a9eb1dc7d76d02cd39e4ff4cbee3dff0ffccb2adf531efa97c7858b96da",
+      "pages_sha256": "cf6845949b4121444172de0aba4a7b5baaf0b896f88f413591d032acb3f699e3",
+      "trace": {
+        "target_sense_issue_ps": [
+          7956448342,
+          7959424342,
+          7962400342
+        ],
+        "events": {
+          "READ-FAULT": [
+            [
+              "393575",
+              "393255",
+              "0",
+              "0",
+              "6",
+              "3",
+              "7959424342"
+            ],
+            [
+              "393575",
+              "393255",
+              "0",
+              "3",
+              "6",
+              "6",
+              "7965376342"
+            ]
+          ],
+          "READ-ERROR-HOST": [
+            [
+              "500001",
+              "1612083200",
+              "0",
+              "6",
+              "3",
+              "1",
+              "7959424692"
+            ],
+            [
+              "500001",
+              "1612083200",
+              "3",
+              "6",
+              "6",
+              "0",
+              "7965376692"
+            ]
+          ],
+          "NAND retry-sense": [
+            [
+              "retry-sense",
+              "7962400342",
+              "502001",
+              "1",
+              "1",
+              "3",
+              "24",
+              "5"
+            ]
+          ]
+        },
+        "evidence_sha256": "8ee07b64c0631b071f49c865a6da578222d65addc80f2a5831a948d2726dd8a8"
+      }
+    }
+  },
+  "wall_seconds": 135.3732202462852
+}

@@ -1,0 +1,2735 @@
+{
+  "source": "https://huggingface.co/datasets/robro612/scifact_answerai_colbert_small/tree/56439c5e5429f6ac5357786db850a257ef4a771f",
+  "hashes": {
+    "documents.npy": "0c82ef835daefda0cb84cd73e5f7636f28e6c843c95df4ce807a1bd239ea7844",
+    "doclens.npy": "fe01f3517524a13429e6ebfb1b5d11b81495e6b5d9bd5f24da11fe14d261da86",
+    "queries.npy": "4a70900bf6161faaa18df01e06d6bafcd6801ed829f32bd2a61c690c41c0e180",
+    "query_lens.npy": "c7f830627ccd39f7987d8c435950860708a9190a04be25d4a488b0a6e698adeb",
+    "queries_ids.npy": "5fe31500eee1e214e318d00506f2e95867a513ac25ee328c5ba726cb968f4f8f",
+    "gt_top100.tsv": "1969be28f2bfd3b0ba9e033564ef5a979595dd6e3d0f90641b1763b1aa35d5ee"
+  },
+  "seed": 20261212,
+  "queries": 24,
+  "corpus_docs": 5183,
+  "corpus_tokens": 1221388,
+  "dimensions": 96,
+  "query_tokens": 32,
+  "input_precision": "stored FP16, q and reference dots FP32",
+  "quantizer": "Per-dimension maximum abs on reported database, saturating floor 8bit; high 4 bits coarse; midpoint reconstruction. fp32 residual norm rounded outward per token per tier. Bound for each token is dot plus or minus qnorm times residual plus 5e-5 guard, doc-wise sum of component extrema.",
+  "assumptions": "Full-corpus 4-bit+norm scan charged each query. Extra bitplane and norm read per selected doc, raw fp16 separately. Primary unique slow-store bytes require retaining/reusing previous coarse codes (or partial scores) until refinement; bytes_if_reread_base_codes includes rereading high bitplanes to reconstruct after discard. Fast-tier loads and writes are unpriced. Table-of-reveals precomputed; online never sees tiers not purchased. Full-scan 8-bit direct baseline does not pay for the 4-bit norm. One whole document per action; exact scores required for every returned document. Logical payload and dot counts only; metadata, CPU decode, pages, device time and batch execution not measured.",
+  "unpriced_corpus_scale_bytes": 384,
+  "scale_sha256": "38c8eb6dc438d0711912f94d5fe45fbe61d85c379303021f51d381fa94cb295c",
+  "table_sha256": "ba4cf147f18d073f8d6c7e0a050ed4b97edee39fabce0bd19d1fd1c003ea7a9b",
+  "corpus_4bit_ambiguous_docs_mean": 5183.0,
+  "corpus_8bit_ambiguous_docs_mean": 121.08333333333333,
+  "lower_bound_whole_doc_model": {
+    "exact_docs": 121.08333333333333,
+    "extra8_docs": 5061.916666666667,
+    "extra8_tokens": 1192143.6666666667,
+    "raw_tokens": 29244.333333333332,
+    "bytes": 131118558.66666667,
+    "bytes_if_reread_base_codes": 188341454.66666666,
+    "token_pair_dots": 78168832.0
+  },
+  "mean": {
+    "all_4_direct": {
+      "exact_docs": 5183.0,
+      "extra8_docs": 0.0,
+      "extra8_tokens": 0.0,
+      "raw_tokens": 1221388.0,
+      "bytes": 298018672.0,
+      "bytes_if_reread_base_codes": 298018672.0,
+      "token_pair_dots": 78168832.0
+    },
+    "all_8_direct": {
+      "exact_docs": 121.08333333333333,
+      "extra8_docs": 0.0,
+      "extra8_tokens": 0.0,
+      "raw_tokens": 29244.333333333332,
+      "bytes": 127753712.0,
+      "bytes_if_reread_base_codes": 127753712.0,
+      "token_pair_dots": 40020234.666666664
+    },
+    "all_raw": {
+      "exact_docs": 5183.0,
+      "extra8_docs": 0.0,
+      "extra8_tokens": 0.0,
+      "raw_tokens": 1221388.0,
+      "bytes": 234506496.0,
+      "bytes_if_reread_base_codes": 234506496.0,
+      "token_pair_dots": 39084416.0
+    },
+    "fixed_pilot10_4_8_raw": {
+      "exact_docs": 121.95833333333333,
+      "extra8_docs": 5173.0,
+      "extra8_tokens": 1218921.0833333333,
+      "raw_tokens": 29471.25,
+      "bytes": 132554552.33333333,
+      "bytes_if_reread_base_codes": 191062764.33333334,
+      "token_pair_dots": 79032970.66666667
+    },
+    "fixed_pilot16_4_8_raw": {
+      "exact_docs": 123.25,
+      "extra8_docs": 5167.0,
+      "extra8_tokens": 1217458.3333333333,
+      "raw_tokens": 29790.75,
+      "bytes": 132539833.33333333,
+      "bytes_if_reread_base_codes": 190977833.33333334,
+      "token_pair_dots": 78996386.66666667
+    },
+    "fixed_pilot32_4_8_raw": {
+      "exact_docs": 130.25,
+      "extra8_docs": 5151.0,
+      "extra8_tokens": 1213568.2083333333,
+      "raw_tokens": 31476.458333333332,
+      "bytes": 132661202.83333333,
+      "bytes_if_reread_base_codes": 190912476.83333334,
+      "token_pair_dots": 78925845.33333333
+    },
+    "fixed_pilot64_4_8_raw": {
+      "exact_docs": 151.66666666666666,
+      "extra8_docs": 5119.0,
+      "extra8_tokens": 1205718.9166666667,
+      "raw_tokens": 36752.833333333336,
+      "bytes": 133266103.66666667,
+      "bytes_if_reread_base_codes": 191140611.66666666,
+      "token_pair_dots": 78843512.0
+    },
+    "online_must_8": {
+      "exact_docs": 121.95833333333333,
+      "extra8_docs": 5173.0,
+      "extra8_tokens": 1218921.0833333333,
+      "raw_tokens": 29471.25,
+      "bytes": 132554552.33333333,
+      "bytes_if_reread_base_codes": 191062764.33333334,
+      "token_pair_dots": 79032970.66666667
+    },
+    "online_8_or_raw": {
+      "exact_docs": 790.8333333333334,
+      "extra8_docs": 4403.5,
+      "extra8_tokens": 1033779.25,
+      "raw_tokens": 190263.125,
+      "bytes": 153799217.0,
+      "bytes_if_reread_base_codes": 203420621.0,
+      "token_pair_dots": 78253772.0
+    }
+  },
+  "rows": [
+    {
+      "qid": 231,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 273,
+      "top10": [
+        142,
+        3982,
+        2160,
+        1618,
+        1566,
+        1516,
+        1235,
+        4333,
+        2525,
+        4233
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 273,
+        "extra8_docs": 4910,
+        "extra8_tokens": 1154116,
+        "raw_tokens": 67272,
+        "bytes": 136442432,
+        "bytes_if_reread_base_codes": 191840000,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 273,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 67272,
+          "bytes": 135055024,
+          "bytes_if_reread_base_codes": 135055024,
+          "token_pair_dots": 41237120
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 275,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218999,
+          "raw_tokens": 67745,
+          "bytes": 139907164,
+          "bytes_if_reread_base_codes": 198419116,
+          "token_pair_dots": 80260224
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 277,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217456,
+          "raw_tokens": 68262,
+          "bytes": 139926192,
+          "bytes_if_reread_base_codes": 198364080,
+          "token_pair_dots": 80227392
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 280,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213482,
+          "raw_tokens": 69005,
+          "bytes": 139862200,
+          "bytes_if_reread_base_codes": 198109336,
+          "token_pair_dots": 80124000
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 295,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205685,
+          "raw_tokens": 72707,
+          "bytes": 140167540,
+          "bytes_if_reread_base_codes": 198040420,
+          "token_pair_dots": 79992960
+        },
+        "online_must_8": {
+          "exact_docs": 275,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218999,
+          "raw_tokens": 67745,
+          "bytes": 139907164,
+          "bytes_if_reread_base_codes": 198419116,
+          "token_pair_dots": 80260224
+        },
+        "online_8_or_raw": {
+          "exact_docs": 1341,
+          "extra8_docs": 3869,
+          "extra8_tokens": 904245,
+          "raw_tokens": 323656,
+          "bytes": 172674868,
+          "bytes_if_reread_base_codes": 216078628,
+          "token_pair_dots": 78377248
+        }
+      }
+    },
+    {
+      "qid": 229,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 21,
+      "top10": [
+        703,
+        1138,
+        4271,
+        1707,
+        2665,
+        3497,
+        2596,
+        942,
+        4915,
+        2012
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 21,
+        "extra8_docs": 5162,
+        "extra8_tokens": 1215999,
+        "raw_tokens": 5389,
+        "bytes": 127778812,
+        "bytes_if_reread_base_codes": 186146764,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 21,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 5389,
+          "bytes": 123173488,
+          "bytes_if_reread_base_codes": 123173488,
+          "token_pair_dots": 39256864
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 21,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218800,
+          "raw_tokens": 5389,
+          "bytes": 127924464,
+          "bytes_if_reread_base_codes": 186426864,
+          "token_pair_dots": 78258464
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 22,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217239,
+          "raw_tokens": 5664,
+          "bytes": 127896092,
+          "bytes_if_reread_base_codes": 186323564,
+          "token_pair_dots": 78217312
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 32,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213189,
+          "raw_tokens": 8199,
+          "bytes": 128172212,
+          "bytes_if_reread_base_codes": 186405284,
+          "token_pair_dots": 78168832
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 64,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205124,
+          "raw_tokens": 16264,
+          "bytes": 129301312,
+          "bytes_if_reread_base_codes": 187147264,
+          "token_pair_dots": 78168832
+        },
+        "online_must_8": {
+          "exact_docs": 21,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218800,
+          "raw_tokens": 5389,
+          "bytes": 127924464,
+          "bytes_if_reread_base_codes": 186426864,
+          "token_pair_dots": 78258464
+        },
+        "online_8_or_raw": {
+          "exact_docs": 58,
+          "extra8_docs": 5125,
+          "extra8_tokens": 1206637,
+          "raw_tokens": 14751,
+          "bytes": 129089492,
+          "bytes_if_reread_base_codes": 187008068,
+          "token_pair_dots": 78168832
+        }
+      }
+    },
+    {
+      "qid": 221,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 14,
+      "top10": [
+        2544,
+        1643,
+        2799,
+        1967,
+        3721,
+        2643,
+        3573,
+        1715,
+        513,
+        2870
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 14,
+        "extra8_docs": 5169,
+        "extra8_tokens": 1217851,
+        "raw_tokens": 3537,
+        "bytes": 127519532,
+        "bytes_if_reread_base_codes": 185976380,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 14,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 3537,
+          "bytes": 122817904,
+          "bytes_if_reread_base_codes": 122817904,
+          "token_pair_dots": 39197600
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 14,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218882,
+          "raw_tokens": 3537,
+          "bytes": 127573144,
+          "bytes_if_reread_base_codes": 186079480,
+          "token_pair_dots": 78201824
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 16,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217320,
+          "raw_tokens": 4068,
+          "bytes": 127593872,
+          "bytes_if_reread_base_codes": 186025232,
+          "token_pair_dots": 78168832
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 32,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213299,
+          "raw_tokens": 8089,
+          "bytes": 128156812,
+          "bytes_if_reread_base_codes": 186395164,
+          "token_pair_dots": 78168832
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 64,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205629,
+          "raw_tokens": 15759,
+          "bytes": 129230612,
+          "bytes_if_reread_base_codes": 187100804,
+          "token_pair_dots": 78168832
+        },
+        "online_must_8": {
+          "exact_docs": 14,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218882,
+          "raw_tokens": 3537,
+          "bytes": 127573144,
+          "bytes_if_reread_base_codes": 186079480,
+          "token_pair_dots": 78201824
+        },
+        "online_8_or_raw": {
+          "exact_docs": 17,
+          "extra8_docs": 5166,
+          "extra8_tokens": 1217046,
+          "raw_tokens": 4342,
+          "bytes": 127632232,
+          "bytes_if_reread_base_codes": 186050440,
+          "token_pair_dots": 78168832
+        }
+      }
+    },
+    {
+      "qid": 173,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 63,
+      "top10": [
+        3287,
+        662,
+        1433,
+        2162,
+        1668,
+        2707,
+        689,
+        4219,
+        3140,
+        2333
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 63,
+        "extra8_docs": 5120,
+        "extra8_tokens": 1205854,
+        "raw_tokens": 15534,
+        "bytes": 129199112,
+        "bytes_if_reread_base_codes": 187080104,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 63,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 15534,
+          "bytes": 125121328,
+          "bytes_if_reread_base_codes": 125121328,
+          "token_pair_dots": 39581504
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 64,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218841,
+          "raw_tokens": 15777,
+          "bytes": 129921092,
+          "bytes_if_reread_base_codes": 188425460,
+          "token_pair_dots": 78592192
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 64,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217486,
+          "raw_tokens": 15777,
+          "bytes": 129850632,
+          "bytes_if_reread_base_codes": 188289960,
+          "token_pair_dots": 78548832
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 71,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213566,
+          "raw_tokens": 17453,
+          "bytes": 129968584,
+          "bytes_if_reread_base_codes": 188219752,
+          "token_pair_dots": 78477024
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 86,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205652,
+          "raw_tokens": 21066,
+          "bytes": 130250752,
+          "bytes_if_reread_base_codes": 188122048,
+          "token_pair_dots": 78339392
+        },
+        "online_must_8": {
+          "exact_docs": 64,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218841,
+          "raw_tokens": 15777,
+          "bytes": 129921092,
+          "bytes_if_reread_base_codes": 188425460,
+          "token_pair_dots": 78592192
+        },
+        "online_8_or_raw": {
+          "exact_docs": 373,
+          "extra8_docs": 4811,
+          "extra8_tokens": 1130567,
+          "raw_tokens": 91000,
+          "bytes": 139773660,
+          "bytes_if_reread_base_codes": 194040876,
+          "token_pair_dots": 78174560
+        }
+      }
+    },
+    {
+      "qid": 217,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 45,
+      "top10": [
+        1802,
+        1641,
+        10,
+        2640,
+        4000,
+        3926,
+        538,
+        2387,
+        1095,
+        251
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 45,
+        "extra8_docs": 5138,
+        "extra8_tokens": 1210610,
+        "raw_tokens": 10778,
+        "bytes": 128533272,
+        "bytes_if_reread_base_codes": 186642552,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 45,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 10778,
+          "bytes": 124208176,
+          "bytes_if_reread_base_codes": 124208176,
+          "token_pair_dots": 39429312
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 45,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218909,
+          "raw_tokens": 10778,
+          "bytes": 128964820,
+          "bytes_if_reread_base_codes": 187472452,
+          "token_pair_dots": 78434400
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 45,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217556,
+          "raw_tokens": 10778,
+          "bytes": 128894464,
+          "bytes_if_reread_base_codes": 187337152,
+          "token_pair_dots": 78391104
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 50,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213835,
+          "raw_tokens": 11888,
+          "bytes": 128914092,
+          "bytes_if_reread_base_codes": 187178172,
+          "token_pair_dots": 78307552
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 70,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205927,
+          "raw_tokens": 16867,
+          "bytes": 129458844,
+          "bytes_if_reread_base_codes": 187343340,
+          "token_pair_dots": 78213824
+        },
+        "online_must_8": {
+          "exact_docs": 45,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218909,
+          "raw_tokens": 10778,
+          "bytes": 128964820,
+          "bytes_if_reread_base_codes": 187472452,
+          "token_pair_dots": 78434400
+        },
+        "online_8_or_raw": {
+          "exact_docs": 135,
+          "extra8_docs": 5048,
+          "extra8_tokens": 1188051,
+          "raw_tokens": 33337,
+          "bytes": 131691532,
+          "bytes_if_reread_base_codes": 188717980,
+          "token_pair_dots": 78168832
+        }
+      }
+    },
+    {
+      "qid": 9,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 206,
+      "top10": [
+        4967,
+        1578,
+        3141,
+        3584,
+        2468,
+        160,
+        280,
+        4256,
+        845,
+        3310
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 206,
+        "extra8_docs": 4977,
+        "extra8_tokens": 1170045,
+        "raw_tokens": 51343,
+        "bytes": 134212372,
+        "bytes_if_reread_base_codes": 190374532,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 206,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 51343,
+          "bytes": 131996656,
+          "bytes_if_reread_base_codes": 131996656,
+          "token_pair_dots": 40727392
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 206,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218801,
+          "raw_tokens": 51343,
+          "bytes": 136747684,
+          "bytes_if_reread_base_codes": 195250132,
+          "token_pair_dots": 79729024
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 206,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217206,
+          "raw_tokens": 51343,
+          "bytes": 136664744,
+          "bytes_if_reread_base_codes": 195090632,
+          "token_pair_dots": 79677984
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 209,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213243,
+          "raw_tokens": 52097,
+          "bytes": 136603436,
+          "bytes_if_reread_base_codes": 194839100,
+          "token_pair_dots": 79575296
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 224,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205072,
+          "raw_tokens": 55889,
+          "bytes": 136906608,
+          "bytes_if_reread_base_codes": 194750064,
+          "token_pair_dots": 79435168
+        },
+        "online_must_8": {
+          "exact_docs": 206,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218801,
+          "raw_tokens": 51343,
+          "bytes": 136747684,
+          "bytes_if_reread_base_codes": 195250132,
+          "token_pair_dots": 79729024
+        },
+        "online_8_or_raw": {
+          "exact_docs": 905,
+          "extra8_docs": 4298,
+          "extra8_tokens": 1002525,
+          "raw_tokens": 223587,
+          "bytes": 158572180,
+          "bytes_if_reread_base_codes": 206693380,
+          "token_pair_dots": 78320000
+        }
+      }
+    },
+    {
+      "qid": 214,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 209,
+      "top10": [
+        1694,
+        4874,
+        3857,
+        1240,
+        4591,
+        2842,
+        1433,
+        5150,
+        1632,
+        2222
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 209,
+        "extra8_docs": 4974,
+        "extra8_tokens": 1169194,
+        "raw_tokens": 52194,
+        "bytes": 134331512,
+        "bytes_if_reread_base_codes": 190452824,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 209,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 52194,
+          "bytes": 132160048,
+          "bytes_if_reread_base_codes": 132160048,
+          "token_pair_dots": 40754624
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 210,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218855,
+          "raw_tokens": 52467,
+          "bytes": 136966300,
+          "bytes_if_reread_base_codes": 195471340,
+          "token_pair_dots": 79766720
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 213,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217301,
+          "raw_tokens": 53235,
+          "bytes": 137032948,
+          "bytes_if_reread_base_codes": 195463396,
+          "token_pair_dots": 79741568
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 216,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213123,
+          "raw_tokens": 54030,
+          "bytes": 136968332,
+          "bytes_if_reread_base_codes": 195198236,
+          "token_pair_dots": 79633312
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 238,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205128,
+          "raw_tokens": 59555,
+          "bytes": 137613392,
+          "bytes_if_reread_base_codes": 195459536,
+          "token_pair_dots": 79554272
+        },
+        "online_must_8": {
+          "exact_docs": 210,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218855,
+          "raw_tokens": 52467,
+          "bytes": 136966300,
+          "bytes_if_reread_base_codes": 195471340,
+          "token_pair_dots": 79766720
+        },
+        "online_8_or_raw": {
+          "exact_docs": 2005,
+          "extra8_docs": 3183,
+          "extra8_tokens": 736109,
+          "raw_tokens": 486518,
+          "bytes": 195201300,
+          "bytes_if_reread_base_codes": 230534532,
+          "token_pair_dots": 78208480
+        }
+      }
+    },
+    {
+      "qid": 44,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 159,
+      "top10": [
+        1407,
+        1628,
+        3483,
+        4847,
+        1986,
+        3270,
+        907,
+        124,
+        318,
+        2388
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 159,
+        "extra8_docs": 5024,
+        "extra8_tokens": 1183065,
+        "raw_tokens": 38323,
+        "bytes": 132389572,
+        "bytes_if_reread_base_codes": 189176692,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 159,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 38323,
+          "bytes": 129496816,
+          "bytes_if_reread_base_codes": 129496816,
+          "token_pair_dots": 40310752
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 162,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218779,
+          "raw_tokens": 39113,
+          "bytes": 134398380,
+          "bytes_if_reread_base_codes": 192899772,
+          "token_pair_dots": 79336960
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 164,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217237,
+          "raw_tokens": 39629,
+          "bytes": 134417268,
+          "bytes_if_reread_base_codes": 192844644,
+          "token_pair_dots": 79304128
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 176,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213334,
+          "raw_tokens": 42514,
+          "bytes": 134768232,
+          "bytes_if_reread_base_codes": 193008264,
+          "token_pair_dots": 79271552
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 197,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205420,
+          "raw_tokens": 47785,
+          "bytes": 135368736,
+          "bytes_if_reread_base_codes": 193228896,
+          "token_pair_dots": 79186976
+        },
+        "online_must_8": {
+          "exact_docs": 162,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218779,
+          "raw_tokens": 39113,
+          "bytes": 134398380,
+          "bytes_if_reread_base_codes": 192899772,
+          "token_pair_dots": 79336960
+        },
+        "online_8_or_raw": {
+          "exact_docs": 1291,
+          "extra8_docs": 3921,
+          "extra8_tokens": 918260,
+          "raw_tokens": 310349,
+          "bytes": 170848704,
+          "bytes_if_reread_base_codes": 214925184,
+          "token_pair_dots": 78399904
+        }
+      }
+    },
+    {
+      "qid": 248,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 294,
+      "top10": [
+        4325,
+        3786,
+        1130,
+        5167,
+        3037,
+        4206,
+        4077,
+        323,
+        3129,
+        1054
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 294,
+        "extra8_docs": 4889,
+        "extra8_tokens": 1151770,
+        "raw_tokens": 69618,
+        "bytes": 136770872,
+        "bytes_if_reread_base_codes": 192055832,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 294,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 69618,
+          "bytes": 135505456,
+          "bytes_if_reread_base_codes": 135505456,
+          "token_pair_dots": 41312192
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 296,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1219500,
+          "raw_tokens": 70141,
+          "bytes": 140393248,
+          "bytes_if_reread_base_codes": 198929248,
+          "token_pair_dots": 80352928
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 298,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1218006,
+          "raw_tokens": 70636,
+          "bytes": 140410600,
+          "bytes_if_reread_base_codes": 198874888,
+          "token_pair_dots": 80320960
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 304,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1214396,
+          "raw_tokens": 71890,
+          "bytes": 140463648,
+          "bytes_if_reread_base_codes": 198754656,
+          "token_pair_dots": 80245568
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 319,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1206636,
+          "raw_tokens": 75728,
+          "bytes": 140797024,
+          "bytes_if_reread_base_codes": 198715552,
+          "token_pair_dots": 80120064
+        },
+        "online_must_8": {
+          "exact_docs": 296,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1219500,
+          "raw_tokens": 70141,
+          "bytes": 140393248,
+          "bytes_if_reread_base_codes": 198929248,
+          "token_pair_dots": 80352928
+        },
+        "online_8_or_raw": {
+          "exact_docs": 1339,
+          "extra8_docs": 3910,
+          "extra8_tokens": 918368,
+          "raw_tokens": 318623,
+          "bytes": 172442928,
+          "bytes_if_reread_base_codes": 216524592,
+          "token_pair_dots": 78668128
+        }
+      }
+    },
+    {
+      "qid": 136,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 36,
+      "top10": [
+        3571,
+        4859,
+        2609,
+        2968,
+        4377,
+        3267,
+        2468,
+        1199,
+        3205,
+        1899
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 36,
+        "extra8_docs": 5147,
+        "extra8_tokens": 1212153,
+        "raw_tokens": 9235,
+        "bytes": 128317252,
+        "bytes_if_reread_base_codes": 186500596,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 36,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 9235,
+          "bytes": 123911920,
+          "bytes_if_reread_base_codes": 123911920,
+          "token_pair_dots": 39379936
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 36,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218862,
+          "raw_tokens": 9235,
+          "bytes": 128666120,
+          "bytes_if_reread_base_codes": 187171496,
+          "token_pair_dots": 78383520
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 36,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217244,
+          "raw_tokens": 9235,
+          "bytes": 128581984,
+          "bytes_if_reread_base_codes": 187009696,
+          "token_pair_dots": 78331744
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 43,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213134,
+          "raw_tokens": 10995,
+          "bytes": 128706184,
+          "bytes_if_reread_base_codes": 186936616,
+          "token_pair_dots": 78256544
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 68,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1204946,
+          "raw_tokens": 17389,
+          "bytes": 129508056,
+          "bytes_if_reread_base_codes": 187345464,
+          "token_pair_dots": 78199136
+        },
+        "online_must_8": {
+          "exact_docs": 36,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218862,
+          "raw_tokens": 9235,
+          "bytes": 128666120,
+          "bytes_if_reread_base_codes": 187171496,
+          "token_pair_dots": 78383520
+        },
+        "online_8_or_raw": {
+          "exact_docs": 120,
+          "extra8_docs": 5065,
+          "extra8_tokens": 1191781,
+          "raw_tokens": 30042,
+          "bytes": 131252852,
+          "bytes_if_reread_base_codes": 188458340,
+          "token_pair_dots": 78182752
+        }
+      }
+    },
+    {
+      "qid": 172,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 36,
+      "top10": [
+        3337,
+        907,
+        3342,
+        1628,
+        2388,
+        585,
+        3298,
+        1434,
+        3888,
+        340
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 36,
+        "extra8_docs": 5147,
+        "extra8_tokens": 1213290,
+        "raw_tokens": 8098,
+        "bytes": 128158072,
+        "bytes_if_reread_base_codes": 186395992,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 36,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 8098,
+          "bytes": 123693616,
+          "bytes_if_reread_base_codes": 123693616,
+          "token_pair_dots": 39343552
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 37,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1219014,
+          "raw_tokens": 8355,
+          "bytes": 128505064,
+          "bytes_if_reread_base_codes": 187017736,
+          "token_pair_dots": 78360224
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 38,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217851,
+          "raw_tokens": 8625,
+          "bytes": 128496428,
+          "bytes_if_reread_base_codes": 186953276,
+          "token_pair_dots": 78331648
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 46,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1214029,
+          "raw_tokens": 10578,
+          "bytes": 128672660,
+          "bytes_if_reread_base_codes": 186946052,
+          "token_pair_dots": 78271840
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 72,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1206108,
+          "raw_tokens": 17051,
+          "bytes": 129503584,
+          "bytes_if_reread_base_codes": 187396768,
+          "token_pair_dots": 78225504
+        },
+        "online_must_8": {
+          "exact_docs": 37,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1219014,
+          "raw_tokens": 8355,
+          "bytes": 128505064,
+          "bytes_if_reread_base_codes": 187017736,
+          "token_pair_dots": 78360224
+        },
+        "online_8_or_raw": {
+          "exact_docs": 167,
+          "extra8_docs": 5017,
+          "extra8_tokens": 1182032,
+          "raw_tokens": 39622,
+          "bytes": 132585264,
+          "bytes_if_reread_base_codes": 189322800,
+          "token_pair_dots": 78177344
+        }
+      }
+    },
+    {
+      "qid": 0,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 349,
+      "top10": [
+        4721,
+        4600,
+        766,
+        4564,
+        3946,
+        4887,
+        5060,
+        2324,
+        4306,
+        1853
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 349,
+        "extra8_docs": 4834,
+        "extra8_tokens": 1139748,
+        "raw_tokens": 81640,
+        "bytes": 138453952,
+        "bytes_if_reread_base_codes": 193161856,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 349,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 81640,
+          "bytes": 137813680,
+          "bytes_if_reread_base_codes": 137813680,
+          "token_pair_dots": 41696896
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 350,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1219077,
+          "raw_tokens": 81913,
+          "bytes": 142631476,
+          "bytes_if_reread_base_codes": 201147172,
+          "token_pair_dots": 80716096
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 352,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217657,
+          "raw_tokens": 82410,
+          "bytes": 142653060,
+          "bytes_if_reread_base_codes": 201100596,
+          "token_pair_dots": 80686560
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 362,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213917,
+          "raw_tokens": 84718,
+          "bytes": 142901716,
+          "bytes_if_reread_base_codes": 201169732,
+          "token_pair_dots": 80640736
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 385,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1206049,
+          "raw_tokens": 90350,
+          "bytes": 143573924,
+          "bytes_if_reread_base_codes": 201464276,
+          "token_pair_dots": 80569184
+        },
+        "online_must_8": {
+          "exact_docs": 350,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1219077,
+          "raw_tokens": 81913,
+          "bytes": 142631476,
+          "bytes_if_reread_base_codes": 201147172,
+          "token_pair_dots": 80716096
+        },
+        "online_8_or_raw": {
+          "exact_docs": 2418,
+          "extra8_docs": 2806,
+          "extra8_tokens": 657110,
+          "raw_tokens": 573118,
+          "bytes": 207720552,
+          "bytes_if_reread_base_codes": 239261832,
+          "token_pair_dots": 78451712
+        }
+      }
+    },
+    {
+      "qid": 2,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 237,
+      "top10": [
+        2232,
+        2862,
+        3949,
+        1085,
+        3407,
+        2662,
+        2986,
+        2908,
+        4075,
+        232
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 237,
+        "extra8_docs": 4946,
+        "extra8_tokens": 1162839,
+        "raw_tokens": 58549,
+        "bytes": 135221212,
+        "bytes_if_reread_base_codes": 191037484,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 237,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 58549,
+          "bytes": 133380208,
+          "bytes_if_reread_base_codes": 133380208,
+          "token_pair_dots": 40957984
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 239,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218785,
+          "raw_tokens": 59069,
+          "bytes": 138230244,
+          "bytes_if_reread_base_codes": 196731924,
+          "token_pair_dots": 79975744
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 242,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217379,
+          "raw_tokens": 59727,
+          "bytes": 138283468,
+          "bytes_if_reread_base_codes": 196717660,
+          "token_pair_dots": 79951808
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 248,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213439,
+          "raw_tokens": 61274,
+          "bytes": 138375612,
+          "bytes_if_reread_base_codes": 196620684,
+          "token_pair_dots": 79875232
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 269,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205746,
+          "raw_tokens": 66250,
+          "bytes": 138930968,
+          "bytes_if_reread_base_codes": 196806776,
+          "token_pair_dots": 79788288
+        },
+        "online_must_8": {
+          "exact_docs": 239,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218785,
+          "raw_tokens": 59069,
+          "bytes": 138230244,
+          "bytes_if_reread_base_codes": 196731924,
+          "token_pair_dots": 79975744
+        },
+        "online_8_or_raw": {
+          "exact_docs": 2063,
+          "extra8_docs": 3140,
+          "extra8_tokens": 730082,
+          "raw_tokens": 496434,
+          "bytes": 196791768,
+          "bytes_if_reread_base_codes": 231835704,
+          "token_pair_dots": 78332928
+        }
+      }
+    },
+    {
+      "qid": 211,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 93,
+      "top10": [
+        542,
+        1187,
+        4940,
+        4619,
+        5119,
+        790,
+        3461,
+        1774,
+        1733,
+        4129
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 93,
+        "extra8_docs": 5090,
+        "extra8_tokens": 1199348,
+        "raw_tokens": 22040,
+        "bytes": 130109952,
+        "bytes_if_reread_base_codes": 187678656,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 93,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 22040,
+          "bytes": 126370480,
+          "bytes_if_reread_base_codes": 126370480,
+          "token_pair_dots": 39789696
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 94,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218822,
+          "raw_tokens": 22305,
+          "bytes": 131173480,
+          "bytes_if_reread_base_codes": 189676936,
+          "token_pair_dots": 78800480
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 95,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217555,
+          "raw_tokens": 22501,
+          "bytes": 131145228,
+          "bytes_if_reread_base_codes": 189587868,
+          "token_pair_dots": 78766208
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 101,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213673,
+          "raw_tokens": 23979,
+          "bytes": 131227140,
+          "bytes_if_reread_base_codes": 189483444,
+          "token_pair_dots": 78689280
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 118,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205979,
+          "raw_tokens": 28045,
+          "bytes": 131607724,
+          "bytes_if_reread_base_codes": 189494716,
+          "token_pair_dots": 78573184
+        },
+        "online_must_8": {
+          "exact_docs": 94,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218822,
+          "raw_tokens": 22305,
+          "bytes": 131173480,
+          "bytes_if_reread_base_codes": 189676936,
+          "token_pair_dots": 78800480
+        },
+        "online_8_or_raw": {
+          "exact_docs": 878,
+          "extra8_docs": 4306,
+          "extra8_tokens": 1011292,
+          "raw_tokens": 210297,
+          "bytes": 156476384,
+          "bytes_if_reread_base_codes": 205018400,
+          "token_pair_dots": 78175264
+        }
+      }
+    },
+    {
+      "qid": 228,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 36,
+      "top10": [
+        3208,
+        3314,
+        3532,
+        1390,
+        1350,
+        4203,
+        1672,
+        231,
+        909,
+        1059
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 36,
+        "extra8_docs": 5147,
+        "extra8_tokens": 1212624,
+        "raw_tokens": 8764,
+        "bytes": 128251312,
+        "bytes_if_reread_base_codes": 186457264,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 36,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 8764,
+          "bytes": 123821488,
+          "bytes_if_reread_base_codes": 123821488,
+          "token_pair_dots": 39364864
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 36,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1219019,
+          "raw_tokens": 8764,
+          "bytes": 128583852,
+          "bytes_if_reread_base_codes": 187096764,
+          "token_pair_dots": 78373472
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 37,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217455,
+          "raw_tokens": 9022,
+          "bytes": 128552060,
+          "bytes_if_reread_base_codes": 186989900,
+          "token_pair_dots": 78331680
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 45,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213497,
+          "raw_tokens": 10969,
+          "bytes": 128720068,
+          "bytes_if_reread_base_codes": 186967924,
+          "token_pair_dots": 78267328
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 72,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205683,
+          "raw_tokens": 17600,
+          "bytes": 129586892,
+          "bytes_if_reread_base_codes": 187459676,
+          "token_pair_dots": 78229472
+        },
+        "online_must_8": {
+          "exact_docs": 36,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1219019,
+          "raw_tokens": 8764,
+          "bytes": 128583852,
+          "bytes_if_reread_base_codes": 187096764,
+          "token_pair_dots": 78373472
+        },
+        "online_8_or_raw": {
+          "exact_docs": 306,
+          "extra8_docs": 4878,
+          "extra8_tokens": 1146601,
+          "raw_tokens": 74964,
+          "bytes": 137528516,
+          "bytes_if_reread_base_codes": 192565364,
+          "token_pair_dots": 78174496
+        }
+      }
+    },
+    {
+      "qid": 247,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 71,
+      "top10": [
+        1916,
+        3343,
+        3635,
+        4336,
+        2513,
+        4094,
+        2953,
+        877,
+        603,
+        517
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 71,
+        "extra8_docs": 5112,
+        "extra8_tokens": 1203745,
+        "raw_tokens": 17643,
+        "bytes": 129494372,
+        "bytes_if_reread_base_codes": 187274132,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 71,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 17643,
+          "bytes": 125526256,
+          "bytes_if_reread_base_codes": 125526256,
+          "token_pair_dots": 39648992
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 71,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218927,
+          "raw_tokens": 17643,
+          "bytes": 130283836,
+          "bytes_if_reread_base_codes": 188792332,
+          "token_pair_dots": 78654656
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 72,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217503,
+          "raw_tokens": 17921,
+          "bytes": 130263164,
+          "bytes_if_reread_base_codes": 188703308,
+          "token_pair_dots": 78617984
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 77,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213352,
+          "raw_tokens": 19239,
+          "bytes": 130300368,
+          "bytes_if_reread_base_codes": 188541264,
+          "token_pair_dots": 78527328
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 96,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205524,
+          "raw_tokens": 23885,
+          "bytes": 130785344,
+          "bytes_if_reread_base_codes": 188650496,
+          "token_pair_dots": 78425504
+        },
+        "online_must_8": {
+          "exact_docs": 71,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218927,
+          "raw_tokens": 17643,
+          "bytes": 130283836,
+          "bytes_if_reread_base_codes": 188792332,
+          "token_pair_dots": 78654656
+        },
+        "online_8_or_raw": {
+          "exact_docs": 381,
+          "extra8_docs": 4805,
+          "extra8_tokens": 1129779,
+          "raw_tokens": 92323,
+          "bytes": 139986700,
+          "bytes_if_reread_base_codes": 194216092,
+          "token_pair_dots": 78191680
+        }
+      }
+    },
+    {
+      "qid": 26,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 308,
+      "top10": [
+        4011,
+        2684,
+        910,
+        3357,
+        1195,
+        3260,
+        1365,
+        1443,
+        4487,
+        4572
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 308,
+        "extra8_docs": 4875,
+        "extra8_tokens": 1149847,
+        "raw_tokens": 71541,
+        "bytes": 137040092,
+        "bytes_if_reread_base_codes": 192232748,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 308,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 71541,
+          "bytes": 135874672,
+          "bytes_if_reread_base_codes": 135874672,
+          "token_pair_dots": 41373728
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 311,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218795,
+          "raw_tokens": 72341,
+          "bytes": 140778988,
+          "bytes_if_reread_base_codes": 199281148,
+          "token_pair_dots": 80400768
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 312,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217242,
+          "raw_tokens": 72606,
+          "bytes": 140749112,
+          "bytes_if_reread_base_codes": 199176728,
+          "token_pair_dots": 80359552
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 317,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213537,
+          "raw_tokens": 73551,
+          "bytes": 140737892,
+          "bytes_if_reread_base_codes": 198987668,
+          "token_pair_dots": 80271232
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 334,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205940,
+          "raw_tokens": 77711,
+          "bytes": 141141568,
+          "bytes_if_reread_base_codes": 199026688,
+          "token_pair_dots": 80161248
+        },
+        "online_must_8": {
+          "exact_docs": 311,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218795,
+          "raw_tokens": 72341,
+          "bytes": 140778988,
+          "bytes_if_reread_base_codes": 199281148,
+          "token_pair_dots": 80400768
+        },
+        "online_8_or_raw": {
+          "exact_docs": 1874,
+          "extra8_docs": 3347,
+          "extra8_tokens": 786701,
+          "raw_tokens": 443320,
+          "bytes": 189538068,
+          "bytes_if_reread_base_codes": 227299716,
+          "token_pair_dots": 78445088
+        }
+      }
+    },
+    {
+      "qid": 71,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 96,
+      "top10": [
+        490,
+        106,
+        768,
+        3354,
+        4406,
+        3740,
+        4605,
+        3559,
+        1082,
+        1188
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 96,
+        "extra8_docs": 5087,
+        "extra8_tokens": 1197564,
+        "raw_tokens": 23824,
+        "bytes": 130359712,
+        "bytes_if_reread_base_codes": 187842784,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 96,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 23824,
+          "bytes": 126713008,
+          "bytes_if_reread_base_codes": 126713008,
+          "token_pair_dots": 39846784
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 96,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218898,
+          "raw_tokens": 23824,
+          "bytes": 131469080,
+          "bytes_if_reread_base_codes": 189976184,
+          "token_pair_dots": 78851520
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 98,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217422,
+          "raw_tokens": 24257,
+          "bytes": 131475464,
+          "bytes_if_reread_base_codes": 189911720,
+          "token_pair_dots": 78818144
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 100,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213494,
+          "raw_tokens": 24746,
+          "bytes": 131365096,
+          "bytes_if_reread_base_codes": 189612808,
+          "token_pair_dots": 78708096
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 112,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205638,
+          "raw_tokens": 27645,
+          "bytes": 131513192,
+          "bytes_if_reread_base_codes": 189383816,
+          "token_pair_dots": 78549472
+        },
+        "online_must_8": {
+          "exact_docs": 96,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218898,
+          "raw_tokens": 23824,
+          "bytes": 131469080,
+          "bytes_if_reread_base_codes": 189976184,
+          "token_pair_dots": 78851520
+        },
+        "online_8_or_raw": {
+          "exact_docs": 735,
+          "extra8_docs": 4451,
+          "extra8_tokens": 1040888,
+          "raw_tokens": 181318,
+          "bytes": 152451408,
+          "bytes_if_reread_base_codes": 202414032,
+          "token_pair_dots": 78195008
+        }
+      }
+    },
+    {
+      "qid": 269,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 27,
+      "top10": [
+        1868,
+        343,
+        4195,
+        3612,
+        304,
+        2346,
+        3153,
+        1194,
+        1949,
+        1367
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 27,
+        "extra8_docs": 5156,
+        "extra8_tokens": 1214658,
+        "raw_tokens": 6730,
+        "bytes": 127966552,
+        "bytes_if_reread_base_codes": 186270136,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 27,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 6730,
+          "bytes": 123430960,
+          "bytes_if_reread_base_codes": 123430960,
+          "token_pair_dots": 39299776
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 27,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218863,
+          "raw_tokens": 6730,
+          "bytes": 128185212,
+          "bytes_if_reread_base_codes": 186690636,
+          "token_pair_dots": 78303392
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 28,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217305,
+          "raw_tokens": 6999,
+          "bytes": 128155844,
+          "bytes_if_reread_base_codes": 186586484,
+          "token_pair_dots": 78262144
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 37,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213470,
+          "raw_tokens": 9077,
+          "bytes": 128355400,
+          "bytes_if_reread_base_codes": 186601960,
+          "token_pair_dots": 78205920
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 65,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205763,
+          "raw_tokens": 15841,
+          "bytes": 129253324,
+          "bytes_if_reread_base_codes": 187129948,
+          "token_pair_dots": 78175744
+        },
+        "online_must_8": {
+          "exact_docs": 27,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218863,
+          "raw_tokens": 6730,
+          "bytes": 128185212,
+          "bytes_if_reread_base_codes": 186690636,
+          "token_pair_dots": 78303392
+        },
+        "online_8_or_raw": {
+          "exact_docs": 105,
+          "extra8_docs": 5079,
+          "extra8_tokens": 1195481,
+          "raw_tokens": 26123,
+          "bytes": 130692804,
+          "bytes_if_reread_base_codes": 188075892,
+          "token_pair_dots": 78175744
+        }
+      }
+    },
+    {
+      "qid": 120,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 24,
+      "top10": [
+        267,
+        3131,
+        2212,
+        4012,
+        2761,
+        1825,
+        2365,
+        1822,
+        3104,
+        3851
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 24,
+        "extra8_docs": 5159,
+        "extra8_tokens": 1215462,
+        "raw_tokens": 5926,
+        "bytes": 127853992,
+        "bytes_if_reread_base_codes": 186196168,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 24,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 5926,
+          "bytes": 123276592,
+          "bytes_if_reread_base_codes": 123276592,
+          "token_pair_dots": 39274048
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 24,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218723,
+          "raw_tokens": 5926,
+          "bytes": 128023564,
+          "bytes_if_reread_base_codes": 186522268,
+          "token_pair_dots": 78273184
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 24,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217332,
+          "raw_tokens": 5926,
+          "bytes": 127951232,
+          "bytes_if_reread_base_codes": 186383168,
+          "token_pair_dots": 78228672
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 35,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213805,
+          "raw_tokens": 8368,
+          "bytes": 128236692,
+          "bytes_if_reread_base_codes": 186499332,
+          "token_pair_dots": 78193952
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 64,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205750,
+          "raw_tokens": 15638,
+          "bytes": 129213672,
+          "bytes_if_reread_base_codes": 187089672,
+          "token_pair_dots": 78168832
+        },
+        "online_must_8": {
+          "exact_docs": 24,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218723,
+          "raw_tokens": 5926,
+          "bytes": 128023564,
+          "bytes_if_reread_base_codes": 186522268,
+          "token_pair_dots": 78273184
+        },
+        "online_8_or_raw": {
+          "exact_docs": 118,
+          "extra8_docs": 5065,
+          "extra8_tokens": 1192300,
+          "raw_tokens": 29088,
+          "bytes": 131096672,
+          "bytes_if_reread_base_codes": 188327072,
+          "token_pair_dots": 78168832
+        }
+      }
+    },
+    {
+      "qid": 84,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 104,
+      "top10": [
+        145,
+        94,
+        4847,
+        1329,
+        4273,
+        3123,
+        554,
+        3425,
+        4832,
+        3198
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 104,
+        "extra8_docs": 5079,
+        "extra8_tokens": 1196426,
+        "raw_tokens": 24962,
+        "bytes": 130519032,
+        "bytes_if_reread_base_codes": 187947480,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 104,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 24962,
+          "bytes": 126931504,
+          "bytes_if_reread_base_codes": 126931504,
+          "token_pair_dots": 39883200
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 105,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218986,
+          "raw_tokens": 25235,
+          "bytes": 131744568,
+          "bytes_if_reread_base_codes": 190255896,
+          "token_pair_dots": 78899488
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 106,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217457,
+          "raw_tokens": 25483,
+          "bytes": 131712676,
+          "bytes_if_reread_base_codes": 190150612,
+          "token_pair_dots": 78858496
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 111,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213735,
+          "raw_tokens": 26739,
+          "bytes": 131760284,
+          "bytes_if_reread_base_codes": 190019564,
+          "token_pair_dots": 78779584
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 127,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1206142,
+          "raw_tokens": 30542,
+          "bytes": 132095624,
+          "bytes_if_reread_base_codes": 189990440,
+          "token_pair_dots": 78658304
+        },
+        "online_must_8": {
+          "exact_docs": 105,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218986,
+          "raw_tokens": 25235,
+          "bytes": 131744568,
+          "bytes_if_reread_base_codes": 190255896,
+          "token_pair_dots": 78899488
+        },
+        "online_8_or_raw": {
+          "exact_docs": 732,
+          "extra8_docs": 4461,
+          "extra8_tokens": 1048851,
+          "raw_tokens": 174625,
+          "bytes": 151580428,
+          "bytes_if_reread_base_codes": 201925276,
+          "token_pair_dots": 78235648
+        }
+      }
+    },
+    {
+      "qid": 38,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 27,
+      "top10": [
+        2613,
+        3955,
+        2733,
+        1030,
+        3464,
+        2259,
+        4568,
+        3843,
+        2589,
+        3265
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 27,
+        "extra8_docs": 5156,
+        "extra8_tokens": 1214682,
+        "raw_tokens": 6706,
+        "bytes": 127963192,
+        "bytes_if_reread_base_codes": 186267928,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 27,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 6706,
+          "bytes": 123426352,
+          "bytes_if_reread_base_codes": 123426352,
+          "token_pair_dots": 39299008
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 28,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218928,
+          "raw_tokens": 6951,
+          "bytes": 128231024,
+          "bytes_if_reread_base_codes": 186739568,
+          "token_pair_dots": 78312544
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 32,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217434,
+          "raw_tokens": 7947,
+          "bytes": 128344568,
+          "bytes_if_reread_base_codes": 186781400,
+          "token_pair_dots": 78296608
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 43,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213333,
+          "raw_tokens": 10797,
+          "bytes": 128678516,
+          "bytes_if_reread_base_codes": 186918500,
+          "token_pair_dots": 78256576
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 73,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1205173,
+          "raw_tokens": 18475,
+          "bytes": 129728372,
+          "bytes_if_reread_base_codes": 187576676,
+          "token_pair_dots": 78241152
+        },
+        "online_must_8": {
+          "exact_docs": 28,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218928,
+          "raw_tokens": 6951,
+          "bytes": 128231024,
+          "bytes_if_reread_base_codes": 186739568,
+          "token_pair_dots": 78312544
+        },
+        "online_8_or_raw": {
+          "exact_docs": 123,
+          "extra8_docs": 5062,
+          "extra8_tokens": 1191220,
+          "raw_tokens": 30677,
+          "bytes": 131345600,
+          "bytes_if_reread_base_codes": 188524160,
+          "token_pair_dots": 78185120
+        }
+      }
+    },
+    {
+      "qid": 119,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 44,
+      "top10": [
+        1574,
+        1093,
+        4425,
+        4336,
+        4645,
+        1624,
+        1809,
+        2820,
+        517,
+        1139
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 44,
+        "extra8_docs": 5139,
+        "extra8_tokens": 1210799,
+        "raw_tokens": 10589,
+        "bytes": 128506812,
+        "bytes_if_reread_base_codes": 186625164,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 44,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 10589,
+          "bytes": 124171888,
+          "bytes_if_reread_base_codes": 124171888,
+          "token_pair_dots": 39423264
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 44,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218958,
+          "raw_tokens": 10589,
+          "bytes": 128931080,
+          "bytes_if_reread_base_codes": 187441064,
+          "token_pair_dots": 78429920
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 44,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217504,
+          "raw_tokens": 10589,
+          "bytes": 128855472,
+          "bytes_if_reread_base_codes": 187295664,
+          "token_pair_dots": 78383392
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 50,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213836,
+          "raw_tokens": 11866,
+          "bytes": 128909920,
+          "bytes_if_reread_base_codes": 187174048,
+          "token_pair_dots": 78306880
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 72,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1206214,
+          "raw_tokens": 17024,
+          "bytes": 129503912,
+          "bytes_if_reread_base_codes": 187402184,
+          "token_pair_dots": 78228032
+        },
+        "online_must_8": {
+          "exact_docs": 44,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1218958,
+          "raw_tokens": 10589,
+          "bytes": 128931080,
+          "bytes_if_reread_base_codes": 187441064,
+          "token_pair_dots": 78429920
+        },
+        "online_8_or_raw": {
+          "exact_docs": 192,
+          "extra8_docs": 4991,
+          "extra8_tokens": 1174846,
+          "raw_tokens": 46542,
+          "bytes": 133540232,
+          "bytes_if_reread_base_codes": 189932840,
+          "token_pair_dots": 78168832
+        }
+      }
+    },
+    {
+      "qid": 88,
+      "observed_candidate_ceiling_4": 5183,
+      "observed_candidate_ceiling_8": 134,
+      "top10": [
+        190,
+        1270,
+        2105,
+        895,
+        2905,
+        842,
+        3747,
+        3466,
+        3643,
+        1549
+      ],
+      "best_possible_whole_doc_tier_bytes": {
+        "exact_docs": 134,
+        "extra8_docs": 5049,
+        "extra8_tokens": 1189759,
+        "raw_tokens": 31629,
+        "bytes": 131452412,
+        "bytes_if_reread_base_codes": 188560844,
+        "token_pair_dots": 78168832
+      },
+      "methods": {
+        "all_4_direct": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 298018672,
+          "bytes_if_reread_base_codes": 298018672,
+          "token_pair_dots": 78168832
+        },
+        "all_8_direct": {
+          "exact_docs": 134,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 31629,
+          "bytes": 128211568,
+          "bytes_if_reread_base_codes": 128211568,
+          "token_pair_dots": 40096544
+        },
+        "all_raw": {
+          "exact_docs": 5183,
+          "extra8_docs": 0,
+          "extra8_tokens": 0,
+          "raw_tokens": 1221388,
+          "bytes": 234506496,
+          "bytes_if_reread_base_codes": 234506496,
+          "token_pair_dots": 39084416
+        },
+        "fixed_pilot10_4_8_raw": {
+          "exact_docs": 136,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1219083,
+          "raw_tokens": 32140,
+          "bytes": 133075372,
+          "bytes_if_reread_base_codes": 191591356,
+          "token_pair_dots": 79123552
+        },
+        "fixed_pilot16_4_8_raw": {
+          "exact_docs": 137,
+          "extra8_docs": 5167,
+          "extra8_tokens": 1217853,
+          "raw_tokens": 32338,
+          "bytes": 133049428,
+          "bytes_if_reread_base_codes": 191506372,
+          "token_pair_dots": 79090528
+        },
+        "fixed_pilot32_4_8_raw": {
+          "exact_docs": 141,
+          "extra8_docs": 5151,
+          "extra8_tokens": 1213919,
+          "raw_tokens": 33374,
+          "bytes": 133043772,
+          "bytes_if_reread_base_codes": 191311884,
+          "token_pair_dots": 78997792
+        },
+        "fixed_pilot64_4_8_raw": {
+          "exact_docs": 156,
+          "extra8_docs": 5119,
+          "extra8_tokens": 1206326,
+          "raw_tokens": 37002,
+          "bytes": 133345512,
+          "bytes_if_reread_base_codes": 191249160,
+          "token_pair_dots": 78870912
+        },
+        "online_must_8": {
+          "exact_docs": 136,
+          "extra8_docs": 5173,
+          "extra8_tokens": 1219083,
+          "raw_tokens": 32140,
+          "bytes": 133075372,
+          "bytes_if_reread_base_codes": 191591356,
+          "token_pair_dots": 79123552
+        },
+        "online_8_or_raw": {
+          "exact_docs": 1304,
+          "extra8_docs": 3880,
+          "extra8_tokens": 909930,
+          "raw_tokens": 311659,
+          "bytes": 170667064,
+          "bytes_if_reread_base_codes": 214343704,
+          "token_pair_dots": 78175264
+        }
+      }
+    }
+  ]
+}

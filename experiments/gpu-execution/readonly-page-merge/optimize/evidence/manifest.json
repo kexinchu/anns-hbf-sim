@@ -1,0 +1,36 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_timing_unit": "ps",
+  "candidate_count_per_batch": 2048,
+  "training_query_ids_inclusive": [
+    1024,
+    2047
+  ],
+  "tuning_query_ids_inclusive": [
+    256,
+    383
+  ],
+  "validation_query_ids_inclusive": [
+    384,
+    639
+  ],
+  "original_query_ids_inclusive": [
+    0,
+    255
+  ],
+  "base_u8_prefix_sha256": "d6663a74730bc43ff765d776b1f5ba3838cedddda85b683236cc8d4294443374",
+  "original_candidates_sha256": "fbccfc2ee11a9def1e1f649266f2220f10bb7dd9a725535f279eae4056f25772",
+  "cold_fifo_policy": "mixed-lloyd16-stripe_atomic_mod",
+  "controller_policy": "mixed-lloyd16-stripe_atomic_compact / unique-bank",
+  "selection": "lowest tuning median end-to-end at 2.72 us, QD 8 in each category",
+  "winner_descriptor_npy_sha256": "89861ee4caae530576d7df16d1ac918df9da1d03d30622f668515b5429e28b27",
+  "engine_binary_sha256": "1ff6fa42910faf8346fdc5100bdfbcbf62a7b80513c8ee4944434c34da829b9b",
+  "compiler_flags": "-O3 -std=c++17 -arch=sm_89 --shared -Xcompiler=-fPIC",
+  "source_sha256": {
+    "engine.cu": "2748e0707112bde0753394ccf6db587dec59b909c2af4a01f2a1a2f29db89e8a",
+    "layouts.py": "4206e6fc78c41dbbcd623d5386a9f9eb2857d61b08ab42010f9e1f84acb021ef",
+    "cluster.py": "0e4ac8873bac70ab945b2b5396815c8aa355ab3ce42af8843b19bc2843247936",
+    "trial.py": "b61d489d9c8469303b08ede0e0701601a12e71b3ddacb50ce0263cbd968affd0",
+    "evaluate.py": "f8398cb145e0915c96ab4f95659d021cea5539dea54ee2250013461f73434083"
+  }
+}

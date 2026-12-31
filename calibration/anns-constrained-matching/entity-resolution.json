@@ -1,0 +1,208 @@
+{
+  "source": "https://dbs.uni-leipzig.de/files/datasets/DBLP-ACM.zip",
+  "zip_sha256": "e37e7ed8e06722499e6d9e94583fdec279207b13ce6270a37595b6a5d594bc40",
+  "n_left": 2616,
+  "n_right": 2294,
+  "known_pairs": 2224,
+  "gt_conflicted_endpoints": [
+    0,
+    0
+  ],
+  "feature": "One joint-catalog unsupervised normalized char_wb TF-IDF 3\u20134 gram vector of title + authors, sublinear TF; 64 SVD components L2-normalized for cheap approximate ordering. Gold for evaluation only. Row-wise initial/exact lexical search scores, graph solver and oracle are distinct.",
+  "dims": 30105,
+  "seed": 20261222,
+  "threshold": 0.35,
+  "objective": "Partial 1:1 maximum sum of exact TFIDF cosine minus 0.35 per real edge; a left or right record may be unmatched.",
+  "budget": "Every policy reveals 2616 initial and 2616 additional exact pair scores; per-left prefix at most 8. All future proxy ranks/values are equally available; their full-scan cost and matching runtime excluded. Updated recomputes incumbent before each of four chunks; frozen once before first chunk.",
+  "coarse_truth_candidates": {
+    "1": 2176,
+    "2": 2206,
+    "4": 2213,
+    "8": 2220,
+    "16": 2222,
+    "32": 2222
+  },
+  "eligible_initial_claims": 2330,
+  "contested_right_initially": 98,
+  "left_records_in_initial_collisions": 243,
+  "initial_unassigned": 431,
+  "label_hits_independent_full_top1": 2181,
+  "full_matching": {
+    "pairs": 2245,
+    "truth_hits": 2192,
+    "precision": 0.976391982182628,
+    "recall": 0.9856115107913669,
+    "f1": 0.9809800850302081,
+    "truth_in_acquired_edges": 2224,
+    "objective": 1304.1145729124546,
+    "optimality_gap": 0.0,
+    "dense_solver_objective": 1304.1145729124546
+  },
+  "fixed_depth": {
+    "1": {
+      "pairs": 2185,
+      "truth_hits": 2164,
+      "precision": 0.9903890160183066,
+      "recall": 0.9730215827338129,
+      "f1": 0.9816284871853028,
+      "truth_in_acquired_edges": 2176,
+      "objective": 1282.5384109318256,
+      "optimality_gap": 21.576161980628967
+    },
+    "2": {
+      "pairs": 2212,
+      "truth_hits": 2183,
+      "precision": 0.9868896925858951,
+      "recall": 0.9815647482014388,
+      "f1": 0.9842200180342651,
+      "truth_in_acquired_edges": 2206,
+      "objective": 1296.3331412255766,
+      "optimality_gap": 7.7814316868780224
+    },
+    "4": {
+      "pairs": 2220,
+      "truth_hits": 2187,
+      "precision": 0.9851351351351352,
+      "recall": 0.983363309352518,
+      "f1": 0.9842484248424842,
+      "truth_in_acquired_edges": 2213,
+      "objective": 1299.3430623710155,
+      "optimality_gap": 4.771510541439056
+    },
+    "8": {
+      "pairs": 2236,
+      "truth_hits": 2188,
+      "precision": 0.9785330948121646,
+      "recall": 0.9838129496402878,
+      "f1": 0.9811659192825112,
+      "truth_in_acquired_edges": 2220,
+      "objective": 1303.203161084652,
+      "optimality_gap": 0.9114118278025671
+    }
+  },
+  "equal_budget": {
+    "uniform": {
+      "pairs": 2212,
+      "truth_hits": 2183,
+      "precision": 0.9868896925858951,
+      "recall": 0.9815647482014388,
+      "f1": 0.9842200180342651,
+      "truth_in_acquired_edges": 2206,
+      "objective": 1296.3331412255766,
+      "optimality_gap": 7.7814316868780224,
+      "audit": [
+        {
+          "paid": 3270
+        },
+        {
+          "paid": 3924
+        },
+        {
+          "paid": 4578
+        },
+        {
+          "paid": 5232
+        }
+      ],
+      "depth_histogram": [
+        0,
+        0,
+        2616,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "frozen": {
+      "pairs": 2235,
+      "truth_hits": 2181,
+      "precision": 0.9758389261744966,
+      "recall": 0.9806654676258992,
+      "f1": 0.978246243552366,
+      "truth_in_acquired_edges": 2205,
+      "objective": 1302.666987478733,
+      "optimality_gap": 1.4475854337215424,
+      "audit": [
+        {
+          "paid": 3270,
+          "recipient_rows": 182,
+          "extra_to_unassigned": 647
+        },
+        {
+          "paid": 3924,
+          "recipient_rows": 241,
+          "extra_to_unassigned": 653
+        },
+        {
+          "paid": 4578,
+          "recipient_rows": 236,
+          "extra_to_unassigned": 653
+        },
+        {
+          "paid": 5232,
+          "recipient_rows": 245,
+          "extra_to_unassigned": 649
+        }
+      ],
+      "depth_histogram": [
+        0,
+        2190,
+        27,
+        20,
+        6,
+        14,
+        10,
+        18,
+        331
+      ]
+    },
+    "updated": {
+      "pairs": 2235,
+      "truth_hits": 2182,
+      "precision": 0.9762863534675615,
+      "recall": 0.9811151079136691,
+      "f1": 0.9786947746131419,
+      "truth_in_acquired_edges": 2207,
+      "objective": 1302.7331713438034,
+      "optimality_gap": 1.3814015686511993,
+      "audit": [
+        {
+          "paid": 3270,
+          "recipient_rows": 182,
+          "extra_to_unassigned": 647
+        },
+        {
+          "paid": 3924,
+          "recipient_rows": 228,
+          "extra_to_unassigned": 649
+        },
+        {
+          "paid": 4578,
+          "recipient_rows": 226,
+          "extra_to_unassigned": 653
+        },
+        {
+          "paid": 5232,
+          "recipient_rows": 229,
+          "extra_to_unassigned": 646
+        }
+      ],
+      "depth_histogram": [
+        0,
+        2184,
+        36,
+        7,
+        24,
+        4,
+        16,
+        17,
+        328
+      ]
+    }
+  },
+  "changed_exact_edges_updated_vs_frozen": 87,
+  "script_sha256": "16fbb86ce109a0033b381dc6456e976ca929ed08ff8ac9db38347c061261073e"
+}

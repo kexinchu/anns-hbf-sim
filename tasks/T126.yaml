@@ -1,0 +1,59 @@
+{
+  "task_id": "T126",
+  "role": "verifier",
+  "owner": "reviewer",
+  "objective": "核对规范、独立复算事件与反例，审核并复审两项 P0。",
+  "hypothesis_ids": [
+    "H051",
+    "H052"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E032_ocp-bank-submit/README.md",
+    "docs/research/hbf-accuracy-20261223/README.md"
+  ],
+  "dependencies": [
+    "E032",
+    "T125"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "experiments/E036_detailed-hbf-p0/verification/"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock"
+  },
+  "deliverables": [
+    "experiments/E036_detailed-hbf-p0/verification/review.md"
+  ],
+  "acceptance_criteria": [
+    "记录问题、证据与复审结论",
+    "区分模型内部正确性与真实硬件精度"
+  ],
+  "on_failure": "保留原记录，列出未核验项和恢复方式。",
+  "handoff": "experiments/E036_detailed-hbf-p0/verification/review.md",
+  "status": "completed",
+  "review_date": "2026-12-23",
+  "report": "experiments/E036_detailed-hbf-p0/verification/review.md",
+  "verification": [
+    "3 轮独立复核，最终 44 个用例与 24 项交叉检查",
+    "单通道 16,384 命令同时在途",
+    "复核全量输入、原始窗口事件和 324 组边界",
+    "6 份成功窗口交叉复核及 2 次主机超时排除，独审 PASS"
+  ]
+}

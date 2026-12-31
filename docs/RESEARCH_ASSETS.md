@@ -6,6 +6,8 @@
 
 ## 入口
 
+新 HBF 时序证据只采用 [EventLab 详细协议模型](../experiments/E036_detailed-hbf-p0/README.md)。ANNS 快速计时统一归入 [Example](../examples/anns-fast/README.md)，保留原地址和复现记录。
+
 | 主题 | 精选入口 | 复现依赖审查 |
 |---|---|---|
 | 模拟器与验收 | [架构与证据边界](SIMULATOR_ARCHITECTURE_ZH.md)、[GPU页面控制器](BLOCK_PQ_DEVICE_V1.md)、[C5校准边界](RESIDENT_C5_VALIDATION_20261203.md) | [core](curation/2026-12-08/workstreams/core/DEPENDENCIES.md) |

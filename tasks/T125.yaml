@@ -1,0 +1,63 @@
+{
+  "task_id": "T125",
+  "role": "worker",
+  "owner": "agent_a",
+  "objective": "制定计划并实现详细协议读路径，检验 H051 与 H052，处理审核意见。",
+  "hypothesis_ids": [
+    "H051",
+    "H052"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E032_ocp-bank-submit/README.md",
+    "docs/research/hbf-accuracy-20261223/README.md"
+  ],
+  "dependencies": [
+    "E032"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "src/",
+    "scripts/",
+    "tests/",
+    "CMakeLists.txt (详细读入口)",
+    "experiments/E036_detailed-hbf-p0/ (除 verification/)"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock"
+  },
+  "deliverables": [
+    "experiments/E036_detailed-hbf-p0/README.md",
+    "experiments/E036_detailed-hbf-p0/experiment.json",
+    "experiments/E036_detailed-hbf-p0/handoff.md"
+  ],
+  "acceptance_criteria": [
+    "解析界、逐拍守恒、信用与背压正确",
+    "原始输入与失败可追溯，审核意见已处理"
+  ],
+  "on_failure": "保留原记录，列出未核验项和恢复方式。",
+  "handoff": "experiments/E036_detailed-hbf-p0/handoff.md",
+  "status": "completed",
+  "review_date": "2026-12-23",
+  "report": "experiments/E036_detailed-hbf-p0/README.md",
+  "verification": [
+    "T126 PASS",
+    "92 个正例、10 个预期拒绝、324 组条件推导",
+    "E036 严格结构检查"
+  ]
+}

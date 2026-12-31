@@ -1,0 +1,23 @@
+task_id: T232
+owner: coordinator
+role: synthesis
+objective: "梳理作者在 paper/README.md 增补的资料，按正式稿制定分轮修改计划，只给出逐句提案"
+dependencies: [T229, T231]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+paper_commit: 1bbb02cd982d198ee9a3290c620b3b98b4f9d8a8
+paper_readme_sha256: 899e02ae4287d10ef60fb5385c4eacae032b1261ae42e9d4cc24962250e1e4d9
+inputs: [paper/README.md, paper/main.tex, paper/main.pdf, paper/sections/introduction.tex, paper/sections/background.tex, paper/sections/motivation.tex, paper/evidence.md, paper/refresh.md]
+write_scope: [docs/research/fast28-revision-plan-20261229/, tasks/T232.yaml, PROJECT.md]
+resources: {gpu_ids: [], max_gpu_hours: 0, network_allowed: true}
+acceptance_criteria:
+  - "明确当前动机和后续设计、评估的边界，指出争议数字与可比对照"
+  - "用当前工作副本核对逐句提案、独立审阅和排版影响，不改动论文目录"
+on_failure: "正文或作者笔记如有变化先同步审阅范围，不复用过期提案"
+deliverables: [docs/research/fast28-revision-plan-20261229/README.md, docs/research/fast28-revision-plan-20261229/evidence.md, docs/research/fast28-revision-plan-20261229/changes.md, docs/research/fast28-revision-plan-20261229/assembled.md, docs/research/fast28-revision-plan-20261229/review.md]
+report: docs/research/fast28-revision-plan-20261229/README.md
+handoff: docs/research/fast28-revision-plan-20261229/review.md
+checks:
+  content: "核对补充内容、主稿、论文文献与实验说明。独立写作与审阅，无性能运行"
+  typeset: "仅临时目录三种组合试排，均为四页，原文、作者补充和正式 PDF 校验不变"
+next_actions: ["作者确认计划后只同步获准的逐句改动，后续明确设计选择规则和各组对照的验证范围"]
+status: completed

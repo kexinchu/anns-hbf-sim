@@ -1,0 +1,2 @@
+# E055 secondary grid
+At 17:28 UTC after seeing the 32–48 iteration gap, add deterministic stopping caps 9,11,14,18,22,26,28,30,34,36,38,40,42,44,46,56,80,112. These are a secondary descriptive sweep of the exact same prefix trajectory, not independent trials. No point selection based on QPS. Retain the registered 14 grid points separately. All curves require the same 1,024 queries. An operating point must be actually observed at or above the requested recall. Report primary and secondary threshold results separately.

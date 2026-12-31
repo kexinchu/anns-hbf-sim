@@ -1,0 +1,40 @@
+task_id: T199
+owner: coordinator
+role: synthesis
+objective: "安装指定学术写作技能，逐句提议 GPU–HBM–HBF ANNS 的问题表述，作者确认前不修改 paper"
+dependencies: [T198]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+write_scope: [docs/research/fast28-problem-20261228/, tasks/T199.yaml, PROJECT.md]
+inputs: [paper/main.tex, paper/notes.tex, paper/writing.md, paper/working.pdf, paper/evidence.md, paper/refresh.md, paper/figures/motivation.tex, paper/references.bib]
+roles:
+  writter: "只读原稿，起草逐句建议并根据 reviewer 的意见修订"
+  reviewer: "以首次阅读的次序独立评价并给分"
+skill_origin: https://github.com/kexinchu/paper-writing-skills/tree/7fc3c176fd81ed04d58034069cf312655bac026b
+resources:
+  gpu_ids: []
+  max_gpu_hours: 0
+  network_allowed: true
+acceptance_criteria:
+  - "保留 writter 各轮提案和 reviewer 评分，给出每项原文定位、修改、中文、理由及依据"
+  - "paper/ 文件清单和内容完全不变"
+on_failure: "记录引用与排版偏差，校正讨论材料，保留论文原文"
+report: docs/research/fast28-problem-20261228/review.md
+handoff: docs/research/fast28-problem-20261228/README.md
+checks:
+  skills: "10 个入口的 Git 文件标识与指定提交匹配"
+  review: "7.00、8.50、9.25，修改后最终核对 9.50，问题陈述满分 10"
+  document: "16 组 27 对中英句子，5 页讨论稿字体均嵌入，57 个本地链接和锚点通过"
+  baseline: "paper/ 的 22 个文件清单及 SHA-256 完全一致"
+next_actions: ["等待作者逐条确认，保留论文原状", "后续以作者原稿开展润色和统一实验验证"]
+status: completed
+deliverables:
+  - docs/research/fast28-problem-20261228/README.md
+  - docs/research/fast28-problem-20261228/candidate.md
+  - docs/research/fast28-problem-20261228/changes.md
+  - docs/research/fast28-problem-20261228/paper-before.sha256
+  - docs/research/fast28-problem-20261228/render.py
+  - docs/research/fast28-problem-20261228/review.md
+  - docs/research/fast28-problem-20261228/review.pdf
+  - docs/research/fast28-problem-20261228/round1.md
+  - docs/research/fast28-problem-20261228/round2.md
+  - docs/research/fast28-problem-20261228/round3.md

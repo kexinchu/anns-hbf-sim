@@ -1,0 +1,35 @@
+task_id: T213
+owner: coordinator
+role: synthesis
+objective: "以作者提供的五方法曲线和同一工作点的有效带宽、HBF 供数时间支撑 Motivation 第一条观察"
+dependencies: [T200, T211, T212]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+inputs:
+  - paper/sections/background.tex
+  - paper/sections/introduction.tex
+  - paper/figures/recall-qps/recall-qps.pdf
+  - paper/figures/recall-qps/data.csv
+  - experiments/E057_tuned-recall/analysis/at95.csv
+  - experiments/E057_tuned-recall/analysis/anchors.csv
+write_scope: [docs/research/fast28-obs1-20261228/, tasks/T213.yaml, PROJECT.md, experiments/E057_tuned-recall/experiment.json, experiments/E057_tuned-recall/handoff.md]
+resources: {gpu_ids: [], max_gpu_hours: 0, network_allowed: true}
+acceptance_criteria:
+  - "保留图和原始测试。按 95% 下限匹配每种方法，核对有效向量字节与任一通道回传时段并集"
+  - "区分串行适配模拟、原版系统、吞吐与链路利用率"
+  - "按技能流程确认论证、双语逐句方案及独审后同步"
+on_failure: "保留校验记录和待确认事项。避免混用 SPANN 34 头与 35 头"
+report: docs/research/fast28-obs1-20261228/README.md
+handoff: docs/research/fast28-obs1-20261228/README.md
+status: completed
+outputs:
+  - docs/research/fast28-obs1-20261228/v3/changes.md
+  - docs/research/fast28-obs1-20261228/v3/review.md
+  - docs/research/fast28-obs1-20261228/v3/preview.pdf
+  - docs/research/fast28-obs1-20261228/v3/review.pdf
+  - docs/research/fast28-obs1-20261228/v3/proposal.patch
+checks:
+  evidence: "五方法 82 个工作点，复算有效带宽、供数时间及每查询字节"
+  placement: "V3.1 第 1 页同栏图表，主段与 41.23% 和 1.45% 同页"
+  review: "作者确认持续供数为主，V3 初稿意见 P1–P3 已解决。V3.1 独审六项均 9/10，待作者确认逐句稿"
+  build: "临时副本与补丁重建均通过正文、证据页和 make verify 检查，paper/ 49 个文件校验一致"
+next_actions: ["已由 T214 同步。后续修订使用 paper/main.pdf 对应的当前 LaTeX"]

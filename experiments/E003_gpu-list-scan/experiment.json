@@ -1,0 +1,63 @@
+{
+  "id": "E003",
+  "slug": "gpu-list-scan",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H003 通过 warp 归并在相同 SPANN 路由下提高至少 10% QPS，并保持有序 Top-10；另测 H004 头排序发布。",
+  "code_paths": [
+    "experiments/E003_gpu-list-scan/code/run.py",
+    "experiments/E003_gpu-list-scan/code/reserve.sh",
+    "experiments/E003_gpu-list-scan/code/bench.py",
+    "experiments/E003_gpu-list-scan/code/warp.cu"
+  ],
+  "config_paths": [
+    "experiments/E003_gpu-list-scan/configs/paired.json"
+  ],
+  "analysis_paths": [
+    "experiments/E003_gpu-list-scan/analysis/summary.py",
+    "experiments/E003_gpu-list-scan/analysis/paired.csv"
+  ],
+  "evidence": [
+    {
+      "id": "F020",
+      "kind": "measured",
+      "claim": "同一组输入上，warp 归并打分均值 805.54 µs，原始 808.10 µs。",
+      "paths": [
+        "experiments/E003_gpu-list-scan/results/paired-001/raw/batches.npz",
+        "experiments/E003_gpu-list-scan/analysis/paired.csv",
+        "experiments/E003_gpu-list-scan/analysis/summary.py",
+        "experiments/E003_gpu-list-scan/results/paired-001/run.json"
+      ],
+      "scope": "GPU+控制实测，共用同一轮路由和模型等待，30M p35 B4 W1"
+    },
+    {
+      "id": "F021",
+      "kind": "measured",
+      "claim": "回传后主机排序与发布 149.84 µs，原路径 451.74 µs。",
+      "paths": [
+        "experiments/E003_gpu-list-scan/results/paired-001/raw/batches.npz",
+        "experiments/E003_gpu-list-scan/analysis/paired.csv",
+        "experiments/E003_gpu-list-scan/analysis/summary.py",
+        "experiments/E003_gpu-list-scan/results/paired-001/run.json"
+      ],
+      "scope": "GPU+控制实测，共用同一轮路由和模型等待，30M p35 B4 W1"
+    },
+    {
+      "id": "F022",
+      "kind": "derived",
+      "claim": "合并相同的头路由、模拟 HBF 与实测打分时间，H003 1.0015×，H004 1.2137×。",
+      "paths": [
+        "experiments/E003_gpu-list-scan/results/paired-001/raw/batches.npz",
+        "experiments/E003_gpu-list-scan/analysis/paired.csv",
+        "experiments/E003_gpu-list-scan/analysis/summary.py",
+        "experiments/E003_gpu-list-scan/results/paired-001/run.json"
+      ],
+      "scope": "GPU+控制实测，共用同一轮路由和模型等待，30M p35 B4 W1"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E003_gpu-list-scan/verification/review.md"
+  }
+}

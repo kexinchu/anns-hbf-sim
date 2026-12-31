@@ -1,0 +1,76 @@
+{
+  "id": "E032",
+  "slug": "ocp-bank-submit",
+  "status": "completed",
+  "outcome": "inconclusive",
+  "hypothesis": "H046 同一 LAION 30M 回放中，显式 bank 串行感测会缩小分段发页相对整批的端到端收益。按配对的每批周期与 P99 分别检验。",
+  "code_paths": [
+    "experiments/E032_ocp-bank-submit/code/address.hpp",
+    "experiments/E032_ocp-bank-submit/code/bank_clock.cpp",
+    "experiments/E032_ocp-bank-submit/code/bank_test.py",
+    "experiments/E032_ocp-bank-submit/code/gpu.py",
+    "experiments/E032_ocp-bank-submit/code/gpu_fixture.py",
+    "experiments/E032_ocp-bank-submit/code/gpu_wire.hpp",
+    "experiments/E032_ocp-bank-submit/code/record.py",
+    "experiments/E032_ocp-bank-submit/code/replay.py",
+    "experiments/E032_ocp-bank-submit/analysis/inputs.py"
+  ],
+  "config_paths": [
+    "experiments/E032_ocp-bank-submit/configs/inputs.json",
+    "experiments/E032_ocp-bank-submit/configs/paired.json"
+  ],
+  "analysis_paths": [
+    "experiments/E032_ocp-bank-submit/analysis/ablation.csv",
+    "experiments/E032_ocp-bank-submit/analysis/cuda_batches.csv",
+    "experiments/E032_ocp-bank-submit/analysis/cuda_summary.csv",
+    "experiments/E032_ocp-bank-submit/analysis/inputs.py",
+    "experiments/E032_ocp-bank-submit/analysis/model.csv",
+    "experiments/E032_ocp-bank-submit/analysis/producer.py",
+    "experiments/E032_ocp-bank-submit/analysis/summary.py",
+    "experiments/E032_ocp-bank-submit/handoff.md",
+    "experiments/E032_ocp-bank-submit/handoff-gpu.md",
+    "experiments/E032_ocp-bank-submit/handoff-replay.md",
+    "experiments/E032_ocp-bank-submit/handoff-review.md"
+  ],
+  "evidence": [
+    {
+      "id": "F306",
+      "kind": "measured",
+      "scope": "完整两遍 LAION 30M，32 个 B64，GPU 实际 SQ 和 FP16 数据。",
+      "claim": "两种路径的 31,143,678 个读取范围、80,870,579 个候选距离和 2,048 组有序 Top-10 完全匹配。",
+      "paths": [
+        "experiments/E032_ocp-bank-submit/results/scores-bounded-001/raw/scores.csv",
+        "experiments/E032_ocp-bank-submit/results/verify-gpu-scores-001/raw/run.log",
+        "experiments/E032_ocp-bank-submit/results/verify-host-scores-001/raw/run.log"
+      ]
+    },
+    {
+      "id": "F307",
+      "kind": "measured",
+      "scope": "RTX 4060 Laptop 同卡进程常驻。配对 7 次，32 批，整批与 262,144 页/段的 CUDA 生产图。",
+      "claim": "两轮首段分别提前 167.10 和 177.09 µs，生产图各增加 17.52 和 17.26 µs。",
+      "paths": [
+        "experiments/E032_ocp-bank-submit/results/gpu-shared-001/raw/timing.csv",
+        "experiments/E032_ocp-bank-submit/results/gpu-shared-confirm-001/raw/timing.csv",
+        "experiments/E032_ocp-bank-submit/analysis/cuda_summary.csv"
+      ]
+    },
+    {
+      "id": "F308",
+      "kind": "derived",
+      "scope": "H200 + HBF 条件模型，16×4×16 个 bank，20 µs，QD 20,000，共享接收和评分；比较 FIFO 与感测允许重叠。",
+      "claim": "确认轮 FIFO 将平均每批周期收益由 6.05 缩到 2.29 µs；QPS 3,241.10 → 3,241.47，P99 42.18954 → 42.15000 ms，尾批改善大于无排队对照。",
+      "paths": [
+        "experiments/E032_ocp-bank-submit/results/replay-confirm-001/raw/passes.csv",
+        "experiments/E032_ocp-bank-submit/results/replay-confirm-001/raw/batches.csv",
+        "experiments/E032_ocp-bank-submit/analysis/ablation.csv",
+        "experiments/E032_ocp-bank-submit/results/verify-replay-confirm-001/raw/run.log"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E032_ocp-bank-submit/handoff-review.md"
+  }
+}

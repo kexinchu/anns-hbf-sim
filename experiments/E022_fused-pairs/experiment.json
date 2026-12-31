@@ -1,0 +1,185 @@
+{
+  "id": "E022",
+  "slug": "fused-pairs",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H030 在 GPU 页表阶段合并每一物理行的 64 位查询归属，精排每个查询与向量只评分一次，完整计费后相对 E021 在 B64/W2 连续范围模式提升 QPS。整页为额外对照。两轮均须净增，7 GiB 内、每遍均值 ≤10 ms、同有序 Top-10，检查是否仍然每遍超过 1 TB/s。只减少工作量不判作性能通过。",
+  "code_paths": [
+    "experiments/E022_fused-pairs/code/fuse.cu",
+    "experiments/E022_fused-pairs/code/gpu.py",
+    "experiments/E022_fused-pairs/code/gpu_split.py",
+    "experiments/E022_fused-pairs/code/head.cu",
+    "experiments/E022_fused-pairs/code/previous.py",
+    "experiments/E022_fused-pairs/code/replay.py",
+    "experiments/E022_fused-pairs/code/reserve.sh",
+    "experiments/E022_fused-pairs/code/run.py",
+    "experiments/E022_fused-pairs/code/sim.py",
+    "experiments/E022_fused-pairs/code/split.cu",
+    "experiments/E022_fused-pairs/code/split_sim.py"
+  ],
+  "config_paths": [
+    "experiments/E022_fused-pairs/configs/grid.json",
+    "experiments/E022_fused-pairs/configs/versions/gpu-001.py",
+    "experiments/E022_fused-pairs/configs/versions/gpu-smoke-001.py",
+    "experiments/E022_fused-pairs/configs/versions/run-001.py",
+    "experiments/E022_fused-pairs/configs/versions/run-confirm.py",
+    "experiments/E022_fused-pairs/configs/versions/run-head.py",
+    "experiments/E022_fused-pairs/configs/versions/run-main.py"
+  ],
+  "analysis_paths": [
+    "experiments/E022_fused-pairs/analysis/figure.py",
+    "experiments/E022_fused-pairs/analysis/gpu.csv",
+    "experiments/E022_fused-pairs/analysis/paired.csv",
+    "experiments/E022_fused-pairs/analysis/pairs.csv",
+    "experiments/E022_fused-pairs/analysis/pairs.py",
+    "experiments/E022_fused-pairs/analysis/pairs_queries.csv",
+    "experiments/E022_fused-pairs/analysis/report.py",
+    "experiments/E022_fused-pairs/analysis/sweep.csv",
+    "experiments/E022_fused-pairs/analysis/vs_parallel.csv",
+    "experiments/E022_fused-pairs/figures/pairs.pdf",
+    "experiments/E022_fused-pairs/figures/pairs.png",
+    "experiments/E022_fused-pairs/verification/events.py",
+    "experiments/E022_fused-pairs/verification/gpu.py",
+    "experiments/E022_fused-pairs/verification/paired.csv",
+    "experiments/E022_fused-pairs/verification/paired.py",
+    "experiments/E022_fused-pairs/verification/prices.py",
+    "experiments/E022_fused-pairs/verification/provenance.py",
+    "experiments/E022_fused-pairs/verification/reference.csv",
+    "experiments/E022_fused-pairs/verification/reference.py",
+    "experiments/E022_fused-pairs/verification/review.md",
+    "experiments/E022_fused-pairs/verification/split.py",
+    "experiments/E022_fused-pairs/verification/summary.py",
+    "experiments/E022_fused-pairs/verification/tiles.csv",
+    "experiments/E022_fused-pairs/verification/tiles.py"
+  ],
+  "evidence": [
+    {
+      "id": "F230",
+      "kind": "derived",
+      "claim": "80,870,579 个列表引用合并为 71,473,003 个查询与向量对，去重 11.6205%，保留 3,464,729 个合法的跨查询额外评分。",
+      "paths": [
+        "experiments/E022_fused-pairs/analysis/pairs.csv",
+        "experiments/E022_fused-pairs/analysis/pairs.py",
+        "experiments/E022_fused-pairs/verification/reference.csv",
+        "experiments/E022_fused-pairs/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，两遍相同 1024 条，10 ms 准入后均值。实机 RTX 4060 Laptop 校准，H200 + HBF 为条件模拟。"
+    },
+    {
+      "id": "F231",
+      "kind": "measured",
+      "claim": "两个正式采集 28,672 条归档有序答案及 896 份段命令摘要通过。冻结 Recall@10 为 95.06836%。",
+      "paths": [
+        "experiments/E022_fused-pairs/results/gpu-001/raw/answers.npz",
+        "experiments/E022_fused-pairs/results/gpu-002/raw/answers.npz",
+        "experiments/E022_fused-pairs/results/gpu-001/raw/checks.csv",
+        "experiments/E022_fused-pairs/results/gpu-002/raw/checks.csv",
+        "experiments/E022_fused-pairs/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，两遍相同 1024 条，10 ms 准入后均值。实机 RTX 4060 Laptop 校准，H200 + HBF 为条件模拟。"
+    },
+    {
+      "id": "F232",
+      "kind": "measured",
+      "claim": "逐行去重实机热代理节省 11.13% 与 11.29%，冷读真实向量只节省 0.237% 与 0.233%。",
+      "paths": [
+        "experiments/E022_fused-pairs/results/gpu-001/raw/score.csv",
+        "experiments/E022_fused-pairs/results/gpu-002/raw/score.csv",
+        "experiments/E022_fused-pairs/analysis/gpu.csv",
+        "experiments/E022_fused-pairs/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，两遍相同 1024 条，10 ms 准入后均值。实机 RTX 4060 Laptop 校准，H200 + HBF 为条件模拟。"
+    },
+    {
+      "id": "F233",
+      "kind": "measured",
+      "claim": "第二轮范围发页图原方案、逐行、列表三者均值为 421.24 / 1181.01 / 533.94 µs。",
+      "paths": [
+        "experiments/E022_fused-pairs/results/gpu-002/raw/front.csv",
+        "experiments/E022_fused-pairs/code/fuse.cu",
+        "experiments/E022_fused-pairs/code/head.cu",
+        "experiments/E022_fused-pairs/analysis/gpu.csv",
+        "experiments/E022_fused-pairs/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，两遍相同 1024 条，10 ms 准入后均值。实机 RTX 4060 Laptop 校准，H200 + HBF 为条件模拟。"
+    },
+    {
+      "id": "F234",
+      "kind": "derived",
+      "claim": "逐行原子去重两轮范围 QPS 分别下降 2.30% 和 2.32%，H030 未通过，均保持超过 1 TB/s。",
+      "paths": [
+        "experiments/E022_fused-pairs/results/main-001/raw/grid.csv",
+        "experiments/E022_fused-pairs/results/confirm-001/raw/grid.csv",
+        "experiments/E022_fused-pairs/analysis/paired.csv",
+        "experiments/E022_fused-pairs/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，两遍相同 1024 条，10 ms 准入后均值。实机 RTX 4060 Laptop 校准，H200 + HBF 为条件模拟。"
+    },
+    {
+      "id": "F235",
+      "kind": "derived",
+      "claim": "理想零开销等比例减少评分，首轮精排节省 98.48 µs/批，但范围处理周期只节省 65.57 µs。",
+      "paths": [
+        "experiments/E022_fused-pairs/results/main-001/raw/bills.csv",
+        "experiments/E022_fused-pairs/results/main-001/raw/grid.csv",
+        "experiments/E022_fused-pairs/code/sim.py",
+        "experiments/E022_fused-pairs/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，两遍相同 1024 条，10 ms 准入后均值。实机 RTX 4060 Laptop 校准，H200 + HBF 为条件模拟。"
+    },
+    {
+      "id": "F236",
+      "kind": "derived",
+      "claim": "按最小活跃列表号去重静态位置表净增 314.82 MiB，两批额外显存共 405,299,680 字节。",
+      "paths": [
+        "experiments/E022_fused-pairs/code/previous.py",
+        "experiments/E022_fused-pairs/handoff-pairs.md",
+        "experiments/E022_fused-pairs/results/gpu-002/raw/stdout.log",
+        "experiments/E022_fused-pairs/code/sim.py",
+        "experiments/E022_fused-pairs/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，两遍相同 1024 条，10 ms 准入后均值。实机 RTX 4060 Laptop 校准，H200 + HBF 为条件模拟。"
+    },
+    {
+      "id": "F237",
+      "kind": "derived",
+      "claim": "列表归属范围为 35,165 QPS、1,195.77 GB/s，附加重热为 35,171 QPS、1,195.96 GB/s。",
+      "paths": [
+        "experiments/E022_fused-pairs/results/confirm-001/raw/grid.csv",
+        "experiments/E022_fused-pairs/results/repeat-001/raw/grid.csv",
+        "experiments/E022_fused-pairs/analysis/paired.csv",
+        "experiments/E022_fused-pairs/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，两遍相同 1024 条，10 ms 准入后均值。实机 RTX 4060 Laptop 校准，H200 + HBF 为条件模拟。"
+    },
+    {
+      "id": "F238",
+      "kind": "measured",
+      "claim": "仅并行分段还原全部 32 批原计划，复测冷缓存准备核从 76.06 降至 23.42 µs。",
+      "paths": [
+        "experiments/E022_fused-pairs/results/split-001/raw/split.csv",
+        "experiments/E022_fused-pairs/code/gpu_split.py",
+        "experiments/E022_fused-pairs/code/split.cu",
+        "experiments/E022_fused-pairs/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，两遍相同 1024 条，10 ms 准入后均值。实机 RTX 4060 Laptop 校准，H200 + HBF 为条件模拟。"
+    },
+    {
+      "id": "F239",
+      "kind": "derived",
+      "claim": "列表归属比仅并行分段冷态多 0.64% 吞吐。固定原忙期下界后转为 −0.26%。",
+      "paths": [
+        "experiments/E022_fused-pairs/analysis/vs_parallel.csv",
+        "experiments/E022_fused-pairs/results/parallel-001/raw/grid.csv",
+        "experiments/E022_fused-pairs/results/confirm-001/raw/grid.csv",
+        "experiments/E022_fused-pairs/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，两遍相同 1024 条，10 ms 准入后均值。实机 RTX 4060 Laptop 校准，H200 + HBF 为条件模拟。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E022_fused-pairs/verification/review.md"
+  }
+}

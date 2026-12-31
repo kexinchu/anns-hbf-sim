@@ -1,0 +1,1166 @@
+{
+  "dataset": "https://huggingface.co/datasets/robro612/scifact_answerai_colbert_small/tree/56439c5e5429f6ac5357786db850a257ef4a771f",
+  "model": "lightonai/answerai-colbert-small-v1@e507cd12947a2b4b52201d150967df3c19a90590",
+  "docs": 5183,
+  "tokens": 1221388,
+  "queries": 8,
+  "query_protocol": "First N in scifact-oracle.json's frozen 32-query sample; all score components.",
+  "pilot": "Score every document by centroid-only MaxSim over its occupied global cells, exact-score top 32 from raw document rows, and take verified tenth. Exclude only those verified documents from each group's population. Oracle threshold uses true globally tenth.",
+  "attainable": "For each occupied group/cell precompute unit centroid from member token sum, maximum L2 residual, minimum directional cosine, maximum norm. Outward float64 cap combines spherical and residual balls with 2e-5 per-term margin. Group-cell membership is a precomputed packed bitmap. Evaluate all cell combinations realizable by the same document via factorization through document occupancy. No unverified document tokens needed at query time for this family.",
+  "methods": "independent sums group maxima separately per query position; same_doc_pairs enforces common ID for the two cells in each of 16 disjoint query-derived pairs; same_doc_all enforces the same ID for all 32 maxima, the tightest single-group bound from these occupied cell caps. All apply to entire unverified group. Count only bounds below kth by >32*2e-5.",
+  "oracles": "oracle_group_cell_maxima exhaustively evaluates actual tokens of the group/cell for the current query. oracle_same_document_token_maxima exhaustively evaluates components per document; its same_doc_all is the true best score remaining in each group. Neither is an online serving proposal.",
+  "accounting": {
+    "semantic_groups": 128,
+    "global_cells": 256,
+    "nonempty_group_cell_buckets": 28100,
+    "index_group_cell_cap_bytes": 11464800,
+    "group_cell_packed_bitmap_bytes": 178944,
+    "global_centroid_bytes": 98304,
+    "nonempty_document_cell_incidences": 336860,
+    "group_labels_sha256": "d9f0fd8dcd71e74c9507ae58e7773eee14ed8fee6e38026b5e824bb785ca5795",
+    "token_cell_labels_sha256": "6660e374fe398b3e81db8dc193117bb2d0b3e0c255368868133efa706b5f62a7",
+    "candidate_count": 32,
+    "exact_query_token_dots_per_candidate_row": 32,
+    "scoring_note": "Group-local cap data stores float32 centers and three float64 terms. Excludes directory, raw vectors, global IDs, and offsets. Implemented cap path evaluates every nonempty group/cell against every query position. Oracle validation and Python wall time excluded from modeled serving cost."
+  },
+  "totals": {
+    "stored_group_cell_envelope": {
+      "verified_kth": {
+        "independent": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 0,
+          "removed_docs": 0,
+          "upper_minus_kth_min_median_max": [
+            1.1567507567062307,
+            1.9591963167132498,
+            3.0652513259818477
+          ]
+        },
+        "same_doc_pairs": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 0,
+          "removed_docs": 0,
+          "upper_minus_kth_min_median_max": [
+            1.1567507567062307,
+            1.9591963167132462,
+            3.065251325981855
+          ]
+        },
+        "same_doc_all": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 0,
+          "removed_docs": 0,
+          "upper_minus_kth_min_median_max": [
+            1.1567507567062307,
+            1.9591444615127145,
+            3.065244908961617
+          ]
+        }
+      },
+      "oracle_kth": {
+        "independent": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 0,
+          "removed_docs": 0,
+          "upper_minus_kth_min_median_max": [
+            1.1379551472320486,
+            1.7516339921207198,
+            2.8914763683249873
+          ]
+        },
+        "same_doc_pairs": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 0,
+          "removed_docs": 0,
+          "upper_minus_kth_min_median_max": [
+            1.1379551472320486,
+            1.7516339921207162,
+            2.8914763683249944
+          ]
+        },
+        "same_doc_all": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 0,
+          "removed_docs": 0,
+          "upper_minus_kth_min_median_max": [
+            1.1379551472320486,
+            1.7516339401986798,
+            2.8914699513047566
+          ]
+        }
+      }
+    },
+    "oracle_group_cell_maxima": {
+      "verified_kth": {
+        "independent": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 343,
+          "removed_docs": 10081,
+          "upper_minus_kth_min_median_max": [
+            -2.3520678032493585,
+            0.17974528182983462,
+            2.2433901082420356
+          ]
+        },
+        "same_doc_pairs": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 347,
+          "removed_docs": 10215,
+          "upper_minus_kth_min_median_max": [
+            -2.352067803249369,
+            0.173627163066854,
+            2.1204849730873008
+          ]
+        },
+        "same_doc_all": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 452,
+          "removed_docs": 14501,
+          "upper_minus_kth_min_median_max": [
+            -2.3689626206016534,
+            0.05819031108856265,
+            1.838759268417359
+          ]
+        }
+      },
+      "oracle_kth": {
+        "independent": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 444,
+          "removed_docs": 13555,
+          "upper_minus_kth_min_median_max": [
+            -2.3520685781097406,
+            0.05550220121383731,
+            2.0744493256950385
+          ]
+        },
+        "same_doc_pairs": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 453,
+          "removed_docs": 13879,
+          "upper_minus_kth_min_median_max": [
+            -2.3520685781097512,
+            0.047915692224492545,
+            1.9515441905403037
+          ]
+        },
+        "same_doc_all": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 586,
+          "removed_docs": 19794,
+          "upper_minus_kth_min_median_max": [
+            -2.3689633954620355,
+            -0.07379416118621762,
+            1.669818485870362
+          ]
+        }
+      }
+    },
+    "oracle_same_document_token_maxima": {
+      "verified_kth": {
+        "independent": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 344,
+          "removed_docs": 10133,
+          "upper_minus_kth_min_median_max": [
+            -2.3527079224586487,
+            0.17632415890693665,
+            1.9500775337219238
+          ]
+        },
+        "same_doc_pairs": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 476,
+          "removed_docs": 15508,
+          "upper_minus_kth_min_median_max": [
+            -2.3774744868278503,
+            0.02926468849182129,
+            1.8538347482681274
+          ]
+        },
+        "same_doc_all": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 914,
+          "removed_docs": 35759,
+          "upper_minus_kth_min_median_max": [
+            -2.4426039457321167,
+            -0.31474554538726807,
+            1.5159996151924133
+          ]
+        }
+      },
+      "oracle_kth": {
+        "independent": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 445,
+          "removed_docs": 13607,
+          "upper_minus_kth_min_median_max": [
+            -2.3527086973190308,
+            0.05430564284324646,
+            1.7811367511749268
+          ]
+        },
+        "same_doc_pairs": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 623,
+          "removed_docs": 21385,
+          "upper_minus_kth_min_median_max": [
+            -2.3774752616882324,
+            -0.09452983736991882,
+            1.6848939657211304
+          ]
+        },
+        "same_doc_all": {
+          "groups": 1024,
+          "docs": 41208,
+          "removed_groups": 994,
+          "removed_docs": 39593,
+          "upper_minus_kth_min_median_max": [
+            -2.442604720592499,
+            -0.43937891721725464,
+            1.3470588326454163
+          ]
+        }
+      }
+    }
+  },
+  "trials": [
+    {
+      "query_index": 231,
+      "verified_top32_ids": [
+        446,
+        1661,
+        2633,
+        133,
+        4710,
+        2365,
+        4189,
+        3748,
+        2939,
+        791,
+        3376,
+        885,
+        2917,
+        923,
+        900,
+        3425,
+        3555,
+        3549,
+        3516,
+        1883,
+        965,
+        5161,
+        3855,
+        4415,
+        1942,
+        210,
+        2795,
+        3206,
+        1759,
+        2492,
+        3917,
+        4778
+      ],
+      "verified_kth": 30.05806005001068,
+      "oracle_kth": 30.238084971904755,
+      "recovered_oracle_top10": 0,
+      "candidate_raw_token_rows": 8228,
+      "pruned_groups_and_docs": {
+        "stored_group_cell_envelope/verified_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "oracle_group_cell_maxima/verified_kth/independent": [
+          9,
+          124
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_pairs": [
+          9,
+          124
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_all": [
+          13,
+          205
+        ],
+        "oracle_group_cell_maxima/oracle_kth/independent": [
+          25,
+          572
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_pairs": [
+          26,
+          604
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_all": [
+          33,
+          874
+        ],
+        "oracle_same_document_token_maxima/verified_kth/independent": [
+          9,
+          124
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_pairs": [
+          24,
+          585
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_all": [
+          91,
+          3513
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/independent": [
+          25,
+          572
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_pairs": [
+          47,
+          1400
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_all": [
+          119,
+          4714
+        ]
+      }
+    },
+    {
+      "query_index": 229,
+      "verified_top32_ids": [
+        703,
+        4758,
+        1138,
+        3498,
+        4954,
+        3701,
+        4351,
+        4915,
+        3548,
+        1420,
+        5098,
+        4662,
+        1707,
+        4760,
+        1859,
+        3123,
+        906,
+        2920,
+        3497,
+        942,
+        4151,
+        2195,
+        4271,
+        2220,
+        3814,
+        3954,
+        3669,
+        3477,
+        2012,
+        3398,
+        1784,
+        4333
+      ],
+      "verified_kth": 29.07691127061844,
+      "oracle_kth": 29.332731425762177,
+      "recovered_oracle_top10": 8,
+      "candidate_raw_token_rows": 8212,
+      "pruned_groups_and_docs": {
+        "stored_group_cell_envelope/verified_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "oracle_group_cell_maxima/verified_kth/independent": [
+          53,
+          1711
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_pairs": [
+          54,
+          1734
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_all": [
+          68,
+          2362
+        ],
+        "oracle_group_cell_maxima/oracle_kth/independent": [
+          74,
+          2571
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_pairs": [
+          76,
+          2659
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_all": [
+          97,
+          3623
+        ],
+        "oracle_same_document_token_maxima/verified_kth/independent": [
+          53,
+          1711
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_pairs": [
+          76,
+          2681
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_all": [
+          122,
+          4896
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/independent": [
+          74,
+          2571
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_pairs": [
+          108,
+          4194
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_all": [
+          127,
+          5089
+        ]
+      }
+    },
+    {
+      "query_index": 221,
+      "verified_top32_ids": [
+        2544,
+        1967,
+        2870,
+        3573,
+        2643,
+        222,
+        513,
+        1643,
+        2799,
+        4141,
+        2118,
+        1705,
+        1715,
+        3974,
+        3041,
+        4515,
+        1344,
+        1692,
+        1753,
+        3808,
+        860,
+        3721,
+        2364,
+        1716,
+        4805,
+        1546,
+        2410,
+        4948,
+        504,
+        1917,
+        1103,
+        690
+      ],
+      "verified_kth": 30.29781872034073,
+      "oracle_kth": 30.29781949520111,
+      "recovered_oracle_top10": 10,
+      "candidate_raw_token_rows": 8147,
+      "pruned_groups_and_docs": {
+        "stored_group_cell_envelope/verified_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "oracle_group_cell_maxima/verified_kth/independent": [
+          100,
+          3591
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_pairs": [
+          100,
+          3591
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_all": [
+          118,
+          4619
+        ],
+        "oracle_group_cell_maxima/oracle_kth/independent": [
+          100,
+          3591
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_pairs": [
+          100,
+          3591
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_all": [
+          118,
+          4619
+        ],
+        "oracle_same_document_token_maxima/verified_kth/independent": [
+          100,
+          3591
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_pairs": [
+          120,
+          4724
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_all": [
+          128,
+          5151
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/independent": [
+          100,
+          3591
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_pairs": [
+          120,
+          4724
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_all": [
+          128,
+          5151
+        ]
+      }
+    },
+    {
+      "query_index": 173,
+      "verified_top32_ids": [
+        3287,
+        620,
+        2349,
+        878,
+        1604,
+        2494,
+        3907,
+        3762,
+        2755,
+        1736,
+        953,
+        4347,
+        3333,
+        4344,
+        364,
+        3207,
+        836,
+        3126,
+        938,
+        3389,
+        1786,
+        1544,
+        2518,
+        435,
+        283,
+        715,
+        1069,
+        73,
+        4495,
+        692,
+        2753,
+        3760
+      ],
+      "verified_kth": 30.039605379104614,
+      "oracle_kth": 30.265603840351105,
+      "recovered_oracle_top10": 1,
+      "candidate_raw_token_rows": 8308,
+      "pruned_groups_and_docs": {
+        "stored_group_cell_envelope/verified_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "oracle_group_cell_maxima/verified_kth/independent": [
+          37,
+          899
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_pairs": [
+          37,
+          899
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_all": [
+          57,
+          1589
+        ],
+        "oracle_group_cell_maxima/oracle_kth/independent": [
+          66,
+          1938
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_pairs": [
+          68,
+          2025
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_all": [
+          94,
+          3269
+        ],
+        "oracle_same_document_token_maxima/verified_kth/independent": [
+          37,
+          899
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_pairs": [
+          49,
+          1286
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_all": [
+          115,
+          4446
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/independent": [
+          66,
+          1938
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_pairs": [
+          88,
+          2981
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_all": [
+          123,
+          4864
+        ]
+      }
+    },
+    {
+      "query_index": 217,
+      "verified_top32_ids": [
+        1641,
+        974,
+        1814,
+        1802,
+        4993,
+        1772,
+        2173,
+        2083,
+        899,
+        517,
+        10,
+        4446,
+        1139,
+        1244,
+        1590,
+        618,
+        4010,
+        1829,
+        1542,
+        1274,
+        4067,
+        2013,
+        2546,
+        3933,
+        688,
+        283,
+        1160,
+        4028,
+        1780,
+        290,
+        1133,
+        712
+      ],
+      "verified_kth": 28.951822102069855,
+      "oracle_kth": 29.125597059726715,
+      "recovered_oracle_top10": 3,
+      "candidate_raw_token_rows": 7999,
+      "pruned_groups_and_docs": {
+        "stored_group_cell_envelope/verified_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "oracle_group_cell_maxima/verified_kth/independent": [
+          27,
+          589
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_pairs": [
+          28,
+          625
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_all": [
+          42,
+          1188
+        ],
+        "oracle_group_cell_maxima/oracle_kth/independent": [
+          39,
+          1032
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_pairs": [
+          39,
+          1032
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_all": [
+          58,
+          1730
+        ],
+        "oracle_same_document_token_maxima/verified_kth/independent": [
+          27,
+          589
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_pairs": [
+          40,
+          1099
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_all": [
+          117,
+          4549
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/independent": [
+          39,
+          1032
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_pairs": [
+          52,
+          1496
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_all": [
+          124,
+          4940
+        ]
+      }
+    },
+    {
+      "query_index": 9,
+      "verified_top32_ids": [
+        1578,
+        3189,
+        3584,
+        3109,
+        4967,
+        395,
+        2927,
+        3557,
+        1401,
+        926,
+        1700,
+        4112,
+        630,
+        2243,
+        3250,
+        2468,
+        3664,
+        845,
+        2129,
+        1648,
+        3580,
+        1823,
+        1679,
+        3431,
+        5068,
+        2566,
+        3140,
+        1638,
+        4671,
+        1668,
+        210,
+        1032
+      ],
+      "verified_kth": 30.35707038640976,
+      "oracle_kth": 30.393068850040436,
+      "recovered_oracle_top10": 5,
+      "candidate_raw_token_rows": 8050,
+      "pruned_groups_and_docs": {
+        "stored_group_cell_envelope/verified_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "oracle_group_cell_maxima/verified_kth/independent": [
+          50,
+          1323
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_pairs": [
+          52,
+          1398
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_all": [
+          69,
+          2076
+        ],
+        "oracle_group_cell_maxima/oracle_kth/independent": [
+          53,
+          1458
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_pairs": [
+          57,
+          1575
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_all": [
+          77,
+          2382
+        ],
+        "oracle_same_document_token_maxima/verified_kth/independent": [
+          50,
+          1323
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_pairs": [
+          78,
+          2529
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_all": [
+          121,
+          4740
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/independent": [
+          53,
+          1458
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_pairs": [
+          88,
+          2970
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_all": [
+          125,
+          4980
+        ]
+      }
+    },
+    {
+      "query_index": 214,
+      "verified_top32_ids": [
+        1694,
+        3962,
+        3748,
+        3507,
+        1920,
+        3735,
+        3857,
+        125,
+        4789,
+        1584,
+        1223,
+        2257,
+        2418,
+        3446,
+        3300,
+        3169,
+        1108,
+        4790,
+        2828,
+        1226,
+        5140,
+        463,
+        3278,
+        3899,
+        3173,
+        251,
+        419,
+        879,
+        1621,
+        4012,
+        1804,
+        1502
+      ],
+      "verified_kth": 29.212815284729004,
+      "oracle_kth": 29.381756067276,
+      "recovered_oracle_top10": 2,
+      "candidate_raw_token_rows": 8220,
+      "pruned_groups_and_docs": {
+        "stored_group_cell_envelope/verified_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "oracle_group_cell_maxima/verified_kth/independent": [
+          5,
+          45
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_pairs": [
+          5,
+          45
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_all": [
+          11,
+          174
+        ],
+        "oracle_group_cell_maxima/oracle_kth/independent": [
+          20,
+          399
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_pairs": [
+          20,
+          399
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_all": [
+          28,
+          603
+        ],
+        "oracle_same_document_token_maxima/verified_kth/independent": [
+          5,
+          45
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_pairs": [
+          13,
+          218
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_all": [
+          94,
+          3424
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/independent": [
+          20,
+          399
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_pairs": [
+          41,
+          1055
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_all": [
+          122,
+          4815
+        ]
+      }
+    },
+    {
+      "query_index": 44,
+      "verified_top32_ids": [
+        124,
+        322,
+        848,
+        907,
+        1407,
+        1434,
+        1628,
+        1986,
+        2036,
+        2581,
+        3115,
+        3270,
+        3298,
+        3457,
+        3606,
+        4847,
+        3872,
+        125,
+        2870,
+        3483,
+        3029,
+        1344,
+        520,
+        755,
+        3026,
+        210,
+        468,
+        154,
+        4217,
+        2548,
+        176,
+        1108
+      ],
+      "verified_kth": 30.7014057636261,
+      "oracle_kth": 30.72020137310028,
+      "recovered_oracle_top10": 8,
+      "candidate_raw_token_rows": 8210,
+      "pruned_groups_and_docs": {
+        "stored_group_cell_envelope/verified_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/verified_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/independent": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_pairs": [
+          0,
+          0
+        ],
+        "stored_group_cell_envelope/oracle_kth/same_doc_all": [
+          0,
+          0
+        ],
+        "oracle_group_cell_maxima/verified_kth/independent": [
+          62,
+          1799
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_pairs": [
+          62,
+          1799
+        ],
+        "oracle_group_cell_maxima/verified_kth/same_doc_all": [
+          74,
+          2288
+        ],
+        "oracle_group_cell_maxima/oracle_kth/independent": [
+          67,
+          1994
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_pairs": [
+          67,
+          1994
+        ],
+        "oracle_group_cell_maxima/oracle_kth/same_doc_all": [
+          81,
+          2694
+        ],
+        "oracle_same_document_token_maxima/verified_kth/independent": [
+          63,
+          1851
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_pairs": [
+          76,
+          2386
+        ],
+        "oracle_same_document_token_maxima/verified_kth/same_doc_all": [
+          126,
+          5040
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/independent": [
+          68,
+          2046
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_pairs": [
+          79,
+          2565
+        ],
+        "oracle_same_document_token_maxima/oracle_kth/same_doc_all": [
+          126,
+          5040
+        ]
+      }
+    }
+  ]
+}

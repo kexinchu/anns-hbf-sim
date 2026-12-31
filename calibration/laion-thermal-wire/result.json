@@ -1,0 +1,855 @@
+{
+  "servers": {
+    "wire": [
+      "rolling_page_server-thermal-wire-4ca4db86",
+      "4ca4db86b047348f8ec73851127513030f7c2b97dddc5ef8adc6f5f808a8339e"
+    ],
+    "page": [
+      "rolling_page_server-recovery-4a9854f2",
+      "4a9854f21fa44fc24c8905af0659eabbc5ae8bbd7f17139a1d2ed0168fd910b6"
+    ]
+  },
+  "thermal_profile": "layers 4 ambient_mC 84000 capacity_nJ_per_K 1000 vertical_uW_per_K 2000000 sink_uW_per_K 1000000 sample_ps 10000 sense_pJ 1000000 program_pJ 0 erase_pJ 0 lane_layers 0 2 1 3 layer_power_uW 0 0 0 0\n",
+  "tasks": {
+    "ivf": {
+      "wire": {
+        "identical_prefix_sha256": "1f7fb7657dee2105140bdc2d4eaad0ffbe0a19601fbbd6587a7e5a25eef0a2e2",
+        "actual_nand_issues_by_height": [
+          66,
+          51,
+          69,
+          70
+        ],
+        "core_by_height": [
+          {
+            "transfers": 66,
+            "queue_ps": 652000,
+            "busy_ps": 16896000
+          },
+          {
+            "transfers": 51,
+            "queue_ps": 0,
+            "busy_ps": 13056000
+          },
+          {
+            "transfers": 69,
+            "queue_ps": 412000,
+            "busy_ps": 17664000
+          },
+          {
+            "transfers": 70,
+            "queue_ps": 240000,
+            "busy_ps": 17920000
+          }
+        ],
+        "global_admits": 256,
+        "global_wait_sum_ps": 2156171945,
+        "global_wait_max_ps": 11574965,
+        "ordinary_64B_handoffs": 16384,
+        "already_accepted_responses_while_severe": 16049,
+        "wire_held_events": 273,
+        "wire_held_union_ps": 380169930,
+        "sum_severe_ps": 380170000,
+        "severe_epochs": 236,
+        "first_severe_epoch": {
+          "start_ps": 7723030000,
+          "trip_mc": 85987.9,
+          "held_by_channel": {
+            "0": 7723030002,
+            "1": 7723030002
+          },
+          "already_accepted_responses": 0,
+          "earlier_handoff_responses": 0,
+          "local_senses": 0,
+          "cache_hits": 0,
+          "fg_done": 0,
+          "end_ps": 7724660000,
+          "cool_mc": 84998.8,
+          "common_first_severe_duration_ps": 1630000,
+          "senses_in_common_first_severe_window": 0
+        },
+        "per_round_sha256": [
+          "087a578ac7f9aa187311ffeed3da52de000adf1738bcfee5546b2931de8f07fd"
+        ],
+        "rounds": [
+          {
+            "start_ps": 7723008001,
+            "end_ps": 8108181285,
+            "media_ps": 385173284,
+            "severe_overlay_ps": 380170000,
+            "pages": 256,
+            "epochs_overlapping": 236
+          }
+        ],
+        "query_media_wait_ps": 385173284,
+        "query_wait_ps": 7792448002,
+        "query_ready_to_done_ps": 8177621286,
+        "answer": [
+          787151,
+          509032,
+          898739,
+          725572,
+          895766,
+          161682,
+          236867,
+          978245,
+          954814,
+          793377
+        ],
+        "logical_pages": 256,
+        "checked_bytes": 1048576,
+        "rd_phys": [
+          256,
+          0,
+          256,
+          3,
+          0,
+          0,
+          0
+        ],
+        "q0_payload_sha256": "92956dc389ec98cbd6fa7bc51dd33b8cba8694212d6cde8f2ad05e22d4d9b798",
+        "receipt": {
+          "server_sha256": "4ca4db86b047348f8ec73851127513030f7c2b97dddc5ef8adc6f5f808a8339e",
+          "protocol_sha256": "5cb4689d2cb3ae9283c345e432f1120dfc47e9b52a1670c40b6a70560a30b462",
+          "profile_sha256": "c6080abac239c65de6979accbba121b2cc0df24ae4add1aa1c6cf9ae21470f68",
+          "trace_sha256": "df5293a0cf98c117a13f3a6ebd88bd683bdbc8cf8e825e017ec0edb66f152294",
+          "response_sha256": "d5c1cd9e275525178c46cd01faccd98731b9767eece4cb52dbabb1dbef9131f8"
+        }
+      },
+      "page": {
+        "identical_prefix_sha256": "1f7fb7657dee2105140bdc2d4eaad0ffbe0a19601fbbd6587a7e5a25eef0a2e2",
+        "actual_nand_issues_by_height": [
+          66,
+          51,
+          69,
+          70
+        ],
+        "core_by_height": [
+          {
+            "transfers": 66,
+            "queue_ps": 652000,
+            "busy_ps": 16896000
+          },
+          {
+            "transfers": 51,
+            "queue_ps": 480000,
+            "busy_ps": 13056000
+          },
+          {
+            "transfers": 69,
+            "queue_ps": 1098000,
+            "busy_ps": 17664000
+          },
+          {
+            "transfers": 70,
+            "queue_ps": 1920000,
+            "busy_ps": 17920000
+          }
+        ],
+        "global_admits": 256,
+        "global_wait_sum_ps": 2162631945,
+        "global_wait_max_ps": 11564965,
+        "ordinary_64B_handoffs": null,
+        "already_accepted_responses_while_severe": null,
+        "wire_held_events": null,
+        "wire_held_union_ps": null,
+        "sum_severe_ps": 377690000,
+        "severe_epochs": 230,
+        "first_severe_epoch": {
+          "start_ps": 7723030000,
+          "trip_mc": 85987.9,
+          "held_by_channel": {},
+          "already_accepted_responses": 0,
+          "earlier_handoff_responses": 0,
+          "local_senses": 4,
+          "cache_hits": 504,
+          "fg_done": 8,
+          "sense_issued_after_trip_ps": [
+            10352,
+            10352,
+            26352,
+            42352
+          ],
+          "end_ps": 7728870000,
+          "cool_mc": 84998.8,
+          "common_first_severe_duration_ps": 1630000,
+          "senses_in_common_first_severe_window": 4
+        },
+        "per_round_sha256": [
+          "087a578ac7f9aa187311ffeed3da52de000adf1738bcfee5546b2931de8f07fd"
+        ],
+        "rounds": [
+          {
+            "start_ps": 7723008001,
+            "end_ps": 8105475035,
+            "media_ps": 382467034,
+            "severe_overlay_ps": 377690000,
+            "pages": 256,
+            "epochs_overlapping": 230
+          }
+        ],
+        "query_media_wait_ps": 382467034,
+        "query_wait_ps": 7792448002,
+        "query_ready_to_done_ps": 8174915036,
+        "answer": [
+          787151,
+          509032,
+          898739,
+          725572,
+          895766,
+          161682,
+          236867,
+          978245,
+          954814,
+          793377
+        ],
+        "logical_pages": 256,
+        "checked_bytes": 1048576,
+        "rd_phys": [
+          256,
+          0,
+          256,
+          3,
+          0,
+          0,
+          0
+        ],
+        "q0_payload_sha256": "92956dc389ec98cbd6fa7bc51dd33b8cba8694212d6cde8f2ad05e22d4d9b798",
+        "receipt": {
+          "server_sha256": "4a9854f21fa44fc24c8905af0659eabbc5ae8bbd7f17139a1d2ed0168fd910b6",
+          "protocol_sha256": "5cb4689d2cb3ae9283c345e432f1120dfc47e9b52a1670c40b6a70560a30b462",
+          "profile_sha256": "c6080abac239c65de6979accbba121b2cc0df24ae4add1aa1c6cf9ae21470f68",
+          "trace_sha256": "515d7fee706f85c4faa991228d787d74b6b0eac4347ca2b2361a3736882daef5",
+          "response_sha256": "1f304e22c9f77dcf4c66ff2c30472fb2239468754c7cefea32f4355cee239fee"
+        }
+      }
+    },
+    "graph-exact": {
+      "wire": {
+        "identical_prefix_sha256": "238774af5d04de764b966e8fe502548a8cb54f3d0e9a954052d95efe6aff0216",
+        "actual_nand_issues_by_height": [
+          503,
+          482,
+          470,
+          481
+        ],
+        "core_by_height": [
+          {
+            "transfers": 503,
+            "queue_ps": 8928057,
+            "busy_ps": 128768000
+          },
+          {
+            "transfers": 482,
+            "queue_ps": 4120185,
+            "busy_ps": 123392000
+          },
+          {
+            "transfers": 470,
+            "queue_ps": 10534240,
+            "busy_ps": 120320000
+          },
+          {
+            "transfers": 481,
+            "queue_ps": 5320059,
+            "busy_ps": 123136000
+          }
+        ],
+        "global_admits": 1936,
+        "global_wait_sum_ps": 14517703830,
+        "global_wait_max_ps": 11614570,
+        "ordinary_64B_handoffs": 123904,
+        "already_accepted_responses_while_severe": 119198,
+        "wire_held_events": 2022,
+        "wire_held_union_ps": 2738896178,
+        "sum_severe_ps": 2738900000,
+        "severe_epochs": 1708,
+        "first_severe_epoch": {
+          "start_ps": 666130000,
+          "trip_mc": 85962.6,
+          "held_by_channel": {
+            "0": 666130237,
+            "1": 666130237
+          },
+          "already_accepted_responses": 0,
+          "earlier_handoff_responses": 0,
+          "local_senses": 0,
+          "cache_hits": 0,
+          "fg_done": 0,
+          "end_ps": 666770000,
+          "cool_mc": 84998.0,
+          "common_first_severe_duration_ps": 640000,
+          "senses_in_common_first_severe_window": 0
+        },
+        "per_round_sha256": [
+          "a8f225abd37e17629e46c244f855f0497bdb09e1d0f397c7d3effd833177ebe9",
+          "a8dc0b8540d76e4e07a6ccc755460953e20abbb7959beb6c287febddd2eace43",
+          "294ff135284372d43a9a4171095950926ed89e4a17625cc94ec7ef89add259ff",
+          "68fd9730928b19c0af588791f8d2c5d426f4488d17c552523288be2fca549e1e",
+          "4f16456b1fa7276faed0d10f507c153afb820260501868a7e0c4cc6e47b15e2f",
+          "4c0cbc7fa49e36a765905b4ce21dd67976229d21c17263e6a325fe8f2a6d6790",
+          "1828d6bceef6d377d519a08787fe4a2a926ebbc6d9e9ced24e991a63295a95cc",
+          "49366c402419b1ca767874222cc58ae67e49f5c582d3f5bf2f3839e8029a8313",
+          "8c01c72d6f07d84340bda5b725051880b08bf4e16154369fda1cf80a9048e18f",
+          "d22213baa66b81504edea52f867773cacaf028b3ec4d61037bb0b839ce77652c",
+          "6d22945f72399324161501b2dec333fbd016bbdfba0591464f80817ac07903ce",
+          "aa7310d4526c7555ad437e22b41066ea6f9cc9a52c903c170dfe3f209dbb9794",
+          "e54976d556194474aa186beb5053d5615dfc8f64a01c444ac9bf40c6e8e6ae70",
+          "2890c487dfe49291470b624c01f58f25c2f25d1e7d38e40961a28d66926292e6",
+          "e85490c29412e9b99dea42677b24abac4e57165f0c101668202724a21792c02d",
+          "3f33d81175aa09ed0b21a6bd0a6fdba4d5727bdb26d4d9809e328a9aa8967f50",
+          "a546f47a355e2584214a8c38c2158cdd04dc708132f2e1a901f0cd5a4f25706f",
+          "de5041f3ecf14b3f14efd5d88e51927174c102f6a0793427d01572ead8f821a0",
+          "42ed8b4864d19178020e925362b6ec312f18ea01122be6667239ab543bcea2ab",
+          "e302ce7f0a420d91509dbd65a55b2ecc9a1c47e935979e18852ef5c91d452974",
+          "cf59c1ddab95aec50af35795c12c9efe5b267ef75f17573728bd232a2d2f3155",
+          "46e0d33c750b404d30c88a1fb26ce726b8ae3afad59116ba5128ac9967705a95",
+          "1650d09510d9e3a85f2c81519c83236db91a0b865c462cb6238e058f52aea2f6",
+          "d69c84ad83746ffedb47c7341e54241d4929d7b6d2df6425de50a0a4030cd7d1"
+        ],
+        "rounds": [
+          {
+            "start_ps": 666111986,
+            "end_ps": 854935430,
+            "media_ps": 188823444,
+            "severe_overlay_ps": 185660000,
+            "pages": 128,
+            "epochs_overlapping": 116
+          },
+          {
+            "start_ps": 919031433,
+            "end_ps": 1117025430,
+            "media_ps": 197993997,
+            "severe_overlay_ps": 195520000,
+            "pages": 128,
+            "epochs_overlapping": 118
+          },
+          {
+            "start_ps": 1164097433,
+            "end_ps": 1356325430,
+            "media_ps": 192227997,
+            "severe_overlay_ps": 188900000,
+            "pages": 127,
+            "epochs_overlapping": 114
+          },
+          {
+            "start_ps": 1401029433,
+            "end_ps": 1557455430,
+            "media_ps": 156425997,
+            "severe_overlay_ps": 153660000,
+            "pages": 110,
+            "epochs_overlapping": 99
+          },
+          {
+            "start_ps": 1599183433,
+            "end_ps": 1728265430,
+            "media_ps": 129081997,
+            "severe_overlay_ps": 126840000,
+            "pages": 92,
+            "epochs_overlapping": 83
+          },
+          {
+            "start_ps": 1769865434,
+            "end_ps": 1909009180,
+            "media_ps": 139143746,
+            "severe_overlay_ps": 136510000,
+            "pages": 94,
+            "epochs_overlapping": 83
+          },
+          {
+            "start_ps": 1949297183,
+            "end_ps": 2079561055,
+            "media_ps": 130263872,
+            "severe_overlay_ps": 127410000,
+            "pages": 88,
+            "epochs_overlapping": 80
+          },
+          {
+            "start_ps": 2119049057,
+            "end_ps": 2226501055,
+            "media_ps": 107451998,
+            "severe_overlay_ps": 103550000,
+            "pages": 77,
+            "epochs_overlapping": 70
+          },
+          {
+            "start_ps": 2266117057,
+            "end_ps": 2385185430,
+            "media_ps": 119068373,
+            "severe_overlay_ps": 114690000,
+            "pages": 83,
+            "epochs_overlapping": 70
+          },
+          {
+            "start_ps": 2429889432,
+            "end_ps": 2518989180,
+            "media_ps": 89099748,
+            "severe_overlay_ps": 85390000,
+            "pages": 60,
+            "epochs_overlapping": 52
+          },
+          {
+            "start_ps": 2559149182,
+            "end_ps": 2686795430,
+            "media_ps": 127646248,
+            "severe_overlay_ps": 123270000,
+            "pages": 83,
+            "epochs_overlapping": 70
+          },
+          {
+            "start_ps": 2728843432,
+            "end_ps": 2834985430,
+            "media_ps": 106141998,
+            "severe_overlay_ps": 102210000,
+            "pages": 71,
+            "epochs_overlapping": 61
+          },
+          {
+            "start_ps": 2875465433,
+            "end_ps": 2972277305,
+            "media_ps": 96811872,
+            "severe_overlay_ps": 92960000,
+            "pages": 69,
+            "epochs_overlapping": 62
+          },
+          {
+            "start_ps": 3012981309,
+            "end_ps": 3097157305,
+            "media_ps": 84175996,
+            "severe_overlay_ps": 81370000,
+            "pages": 60,
+            "epochs_overlapping": 53
+          },
+          {
+            "start_ps": 3137605309,
+            "end_ps": 3229095430,
+            "media_ps": 91490121,
+            "severe_overlay_ps": 89440000,
+            "pages": 63,
+            "epochs_overlapping": 54
+          },
+          {
+            "start_ps": 3268455433,
+            "end_ps": 3352921055,
+            "media_ps": 84465622,
+            "severe_overlay_ps": 82510000,
+            "pages": 59,
+            "epochs_overlapping": 48
+          },
+          {
+            "start_ps": 3392185058,
+            "end_ps": 3505393555,
+            "media_ps": 113208497,
+            "severe_overlay_ps": 111150000,
+            "pages": 84,
+            "epochs_overlapping": 73
+          },
+          {
+            "start_ps": 3546769558,
+            "end_ps": 3611115430,
+            "media_ps": 64345872,
+            "severe_overlay_ps": 62240000,
+            "pages": 45,
+            "epochs_overlapping": 37
+          },
+          {
+            "start_ps": 3650251434,
+            "end_ps": 3749425430,
+            "media_ps": 99173996,
+            "severe_overlay_ps": 96970000,
+            "pages": 72,
+            "epochs_overlapping": 62
+          },
+          {
+            "start_ps": 3788721433,
+            "end_ps": 3885151055,
+            "media_ps": 96429622,
+            "severe_overlay_ps": 94230000,
+            "pages": 65,
+            "epochs_overlapping": 54
+          },
+          {
+            "start_ps": 3925375059,
+            "end_ps": 4016961055,
+            "media_ps": 91585996,
+            "severe_overlay_ps": 89510000,
+            "pages": 65,
+            "epochs_overlapping": 58
+          },
+          {
+            "start_ps": 4055521058,
+            "end_ps": 4163745430,
+            "media_ps": 108224372,
+            "severe_overlay_ps": 105260000,
+            "pages": 75,
+            "epochs_overlapping": 66
+          },
+          {
+            "start_ps": 4202817433,
+            "end_ps": 4311421055,
+            "media_ps": 108603622,
+            "severe_overlay_ps": 105680000,
+            "pages": 74,
+            "epochs_overlapping": 68
+          },
+          {
+            "start_ps": 4350877059,
+            "end_ps": 4437647305,
+            "media_ps": 86770246,
+            "severe_overlay_ps": 83970000,
+            "pages": 64,
+            "epochs_overlapping": 57
+          }
+        ],
+        "query_media_wait_ps": 2808655249,
+        "query_wait_ps": 2031616056,
+        "query_ready_to_done_ps": 4840271305,
+        "answer": [
+          787151,
+          509032,
+          898739,
+          725572,
+          895766,
+          161682,
+          236867,
+          978245,
+          954814,
+          793377
+        ],
+        "logical_pages": 1936,
+        "checked_bytes": 7929856,
+        "rd_phys": [
+          1936,
+          0,
+          1936,
+          6,
+          0,
+          0,
+          0
+        ],
+        "q0_payload_sha256": "ba50cf43e5f5fbbfc4c25d9d339194745851385afd96323c4f615fcf70face59",
+        "receipt": {
+          "server_sha256": "4ca4db86b047348f8ec73851127513030f7c2b97dddc5ef8adc6f5f808a8339e",
+          "protocol_sha256": "9381fb4d125c108f6c8a6b94b6769ef636a5191ef15eaf891aa81d8f23862878",
+          "profile_sha256": "c6080abac239c65de6979accbba121b2cc0df24ae4add1aa1c6cf9ae21470f68",
+          "trace_sha256": "9045a75176b997c8c4f070b10b66e471b9c56b552b32892ae1fc27f275228beb",
+          "response_sha256": "bb883def9dfce4b0ddcf7c77154c88198b8cf4a6a22a3154a1ab908ac36f1ed5"
+        }
+      },
+      "page": {
+        "identical_prefix_sha256": "238774af5d04de764b966e8fe502548a8cb54f3d0e9a954052d95efe6aff0216",
+        "actual_nand_issues_by_height": [
+          503,
+          482,
+          470,
+          481
+        ],
+        "core_by_height": [
+          {
+            "transfers": 503,
+            "queue_ps": 32924000,
+            "busy_ps": 128768000
+          },
+          {
+            "transfers": 482,
+            "queue_ps": 18960000,
+            "busy_ps": 123392000
+          },
+          {
+            "transfers": 470,
+            "queue_ps": 24044000,
+            "busy_ps": 120320000
+          },
+          {
+            "transfers": 481,
+            "queue_ps": 15600000,
+            "busy_ps": 123136000
+          }
+        ],
+        "global_admits": 1936,
+        "global_wait_sum_ps": 14665741330,
+        "global_wait_max_ps": 12877070,
+        "ordinary_64B_handoffs": null,
+        "already_accepted_responses_while_severe": null,
+        "wire_held_events": null,
+        "wire_held_union_ps": null,
+        "sum_severe_ps": 2710800000,
+        "severe_epochs": 1636,
+        "first_severe_epoch": {
+          "start_ps": 666130000,
+          "trip_mc": 85962.6,
+          "held_by_channel": {},
+          "already_accepted_responses": 0,
+          "earlier_handoff_responses": 0,
+          "local_senses": 4,
+          "cache_hits": 504,
+          "fg_done": 8,
+          "sense_issued_after_trip_ps": [
+            14337,
+            14337,
+            30337,
+            46337
+          ],
+          "end_ps": 671030000,
+          "cool_mc": 84998.4,
+          "common_first_severe_duration_ps": 640000,
+          "senses_in_common_first_severe_window": 4
+        },
+        "per_round_sha256": [
+          "a8f225abd37e17629e46c244f855f0497bdb09e1d0f397c7d3effd833177ebe9",
+          "a8dc0b8540d76e4e07a6ccc755460953e20abbb7959beb6c287febddd2eace43",
+          "294ff135284372d43a9a4171095950926ed89e4a17625cc94ec7ef89add259ff",
+          "68fd9730928b19c0af588791f8d2c5d426f4488d17c552523288be2fca549e1e",
+          "4f16456b1fa7276faed0d10f507c153afb820260501868a7e0c4cc6e47b15e2f",
+          "4c0cbc7fa49e36a765905b4ce21dd67976229d21c17263e6a325fe8f2a6d6790",
+          "1828d6bceef6d377d519a08787fe4a2a926ebbc6d9e9ced24e991a63295a95cc",
+          "49366c402419b1ca767874222cc58ae67e49f5c582d3f5bf2f3839e8029a8313",
+          "8c01c72d6f07d84340bda5b725051880b08bf4e16154369fda1cf80a9048e18f",
+          "d22213baa66b81504edea52f867773cacaf028b3ec4d61037bb0b839ce77652c",
+          "6d22945f72399324161501b2dec333fbd016bbdfba0591464f80817ac07903ce",
+          "aa7310d4526c7555ad437e22b41066ea6f9cc9a52c903c170dfe3f209dbb9794",
+          "e54976d556194474aa186beb5053d5615dfc8f64a01c444ac9bf40c6e8e6ae70",
+          "2890c487dfe49291470b624c01f58f25c2f25d1e7d38e40961a28d66926292e6",
+          "e85490c29412e9b99dea42677b24abac4e57165f0c101668202724a21792c02d",
+          "3f33d81175aa09ed0b21a6bd0a6fdba4d5727bdb26d4d9809e328a9aa8967f50",
+          "a546f47a355e2584214a8c38c2158cdd04dc708132f2e1a901f0cd5a4f25706f",
+          "de5041f3ecf14b3f14efd5d88e51927174c102f6a0793427d01572ead8f821a0",
+          "42ed8b4864d19178020e925362b6ec312f18ea01122be6667239ab543bcea2ab",
+          "e302ce7f0a420d91509dbd65a55b2ecc9a1c47e935979e18852ef5c91d452974",
+          "cf59c1ddab95aec50af35795c12c9efe5b267ef75f17573728bd232a2d2f3155",
+          "46e0d33c750b404d30c88a1fb26ce726b8ae3afad59116ba5128ac9967705a95",
+          "1650d09510d9e3a85f2c81519c83236db91a0b865c462cb6238e058f52aea2f6",
+          "d69c84ad83746ffedb47c7341e54241d4929d7b6d2df6425de50a0a4030cd7d1"
+        ],
+        "rounds": [
+          {
+            "start_ps": 666111986,
+            "end_ps": 853835430,
+            "media_ps": 187723444,
+            "severe_overlay_ps": 184790000,
+            "pages": 128,
+            "epochs_overlapping": 112
+          },
+          {
+            "start_ps": 917931433,
+            "end_ps": 1114135430,
+            "media_ps": 196203997,
+            "severe_overlay_ps": 193770000,
+            "pages": 128,
+            "epochs_overlapping": 111
+          },
+          {
+            "start_ps": 1161207433,
+            "end_ps": 1351395430,
+            "media_ps": 190187997,
+            "severe_overlay_ps": 187040000,
+            "pages": 127,
+            "epochs_overlapping": 111
+          },
+          {
+            "start_ps": 1396099433,
+            "end_ps": 1551425430,
+            "media_ps": 155325997,
+            "severe_overlay_ps": 152650000,
+            "pages": 110,
+            "epochs_overlapping": 95
+          },
+          {
+            "start_ps": 1593153433,
+            "end_ps": 1721425430,
+            "media_ps": 128271997,
+            "severe_overlay_ps": 126040000,
+            "pages": 92,
+            "epochs_overlapping": 80
+          },
+          {
+            "start_ps": 1763025434,
+            "end_ps": 1900585430,
+            "media_ps": 137559996,
+            "severe_overlay_ps": 135010000,
+            "pages": 94,
+            "epochs_overlapping": 81
+          },
+          {
+            "start_ps": 1940873433,
+            "end_ps": 2069365430,
+            "media_ps": 128491997,
+            "severe_overlay_ps": 125630000,
+            "pages": 88,
+            "epochs_overlapping": 75
+          },
+          {
+            "start_ps": 2108853432,
+            "end_ps": 2214265430,
+            "media_ps": 105411998,
+            "severe_overlay_ps": 101190000,
+            "pages": 77,
+            "epochs_overlapping": 63
+          },
+          {
+            "start_ps": 2253881432,
+            "end_ps": 2371505430,
+            "media_ps": 117623998,
+            "severe_overlay_ps": 113340000,
+            "pages": 83,
+            "epochs_overlapping": 69
+          },
+          {
+            "start_ps": 2416209432,
+            "end_ps": 2503735430,
+            "media_ps": 87525998,
+            "severe_overlay_ps": 83590000,
+            "pages": 60,
+            "epochs_overlapping": 49
+          },
+          {
+            "start_ps": 2543895432,
+            "end_ps": 2670305430,
+            "media_ps": 126409998,
+            "severe_overlay_ps": 122110000,
+            "pages": 83,
+            "epochs_overlapping": 69
+          },
+          {
+            "start_ps": 2712353432,
+            "end_ps": 2816805430,
+            "media_ps": 104451998,
+            "severe_overlay_ps": 100640000,
+            "pages": 71,
+            "epochs_overlapping": 59
+          },
+          {
+            "start_ps": 2857285433,
+            "end_ps": 2953805430,
+            "media_ps": 96519997,
+            "severe_overlay_ps": 92490000,
+            "pages": 69,
+            "epochs_overlapping": 58
+          },
+          {
+            "start_ps": 2994509434,
+            "end_ps": 3078365430,
+            "media_ps": 83855996,
+            "severe_overlay_ps": 81140000,
+            "pages": 60,
+            "epochs_overlapping": 50
+          },
+          {
+            "start_ps": 3118813434,
+            "end_ps": 3209565430,
+            "media_ps": 90751996,
+            "severe_overlay_ps": 88770000,
+            "pages": 63,
+            "epochs_overlapping": 54
+          },
+          {
+            "start_ps": 3248925433,
+            "end_ps": 3332315430,
+            "media_ps": 83389997,
+            "severe_overlay_ps": 81470000,
+            "pages": 59,
+            "epochs_overlapping": 47
+          },
+          {
+            "start_ps": 3371579433,
+            "end_ps": 3483471055,
+            "media_ps": 111891622,
+            "severe_overlay_ps": 109950000,
+            "pages": 84,
+            "epochs_overlapping": 73
+          },
+          {
+            "start_ps": 3524847058,
+            "end_ps": 3587565430,
+            "media_ps": 62718372,
+            "severe_overlay_ps": 60730000,
+            "pages": 45,
+            "epochs_overlapping": 37
+          },
+          {
+            "start_ps": 3626701434,
+            "end_ps": 3724755430,
+            "media_ps": 98053996,
+            "severe_overlay_ps": 95960000,
+            "pages": 72,
+            "epochs_overlapping": 60
+          },
+          {
+            "start_ps": 3764051433,
+            "end_ps": 3859785430,
+            "media_ps": 95733997,
+            "severe_overlay_ps": 93570000,
+            "pages": 65,
+            "epochs_overlapping": 52
+          },
+          {
+            "start_ps": 3900009434,
+            "end_ps": 3990655430,
+            "media_ps": 90645996,
+            "severe_overlay_ps": 88650000,
+            "pages": 65,
+            "epochs_overlapping": 53
+          },
+          {
+            "start_ps": 4029215433,
+            "end_ps": 4136615430,
+            "media_ps": 107399997,
+            "severe_overlay_ps": 104480000,
+            "pages": 75,
+            "epochs_overlapping": 62
+          },
+          {
+            "start_ps": 4175687433,
+            "end_ps": 4283425430,
+            "media_ps": 107737997,
+            "severe_overlay_ps": 104880000,
+            "pages": 74,
+            "epochs_overlapping": 63
+          },
+          {
+            "start_ps": 4322881434,
+            "end_ps": 4408445430,
+            "media_ps": 85563996,
+            "severe_overlay_ps": 82910000,
+            "pages": 64,
+            "epochs_overlapping": 53
+          }
+        ],
+        "query_media_wait_ps": 2779453374,
+        "query_wait_ps": 2031616056,
+        "query_ready_to_done_ps": 4811069430,
+        "answer": [
+          787151,
+          509032,
+          898739,
+          725572,
+          895766,
+          161682,
+          236867,
+          978245,
+          954814,
+          793377
+        ],
+        "logical_pages": 1936,
+        "checked_bytes": 7929856,
+        "rd_phys": [
+          1936,
+          0,
+          1936,
+          6,
+          0,
+          0,
+          0
+        ],
+        "q0_payload_sha256": "ba50cf43e5f5fbbfc4c25d9d339194745851385afd96323c4f615fcf70face59",
+        "receipt": {
+          "server_sha256": "4a9854f21fa44fc24c8905af0659eabbc5ae8bbd7f17139a1d2ed0168fd910b6",
+          "protocol_sha256": "9381fb4d125c108f6c8a6b94b6769ef636a5191ef15eaf891aa81d8f23862878",
+          "profile_sha256": "c6080abac239c65de6979accbba121b2cc0df24ae4add1aa1c6cf9ae21470f68",
+          "trace_sha256": "0f73e71ad925f6a0f3f930fed10d4f548b8a27e368ab5a62948124228cfb292f",
+          "response_sha256": "a0e2cbaed124a0044fab0154a4baa4fa677877286b0cfec5c6aeffb16b487cce"
+        }
+      }
+    }
+  }
+}

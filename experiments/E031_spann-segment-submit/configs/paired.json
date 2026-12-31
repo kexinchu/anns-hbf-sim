@@ -1,0 +1,31 @@
+{
+  "hypothesis": "H045 在同一静态 SPANN 页索引和双批窗口中，按就绪前缀分段发布可使至少一档发布粒度在两遍查询、两次独立采集均提高 QPS 并降低 P99。",
+  "grains": [
+    0,
+    65536,
+    131072,
+    262144,
+    524288
+  ],
+  "unit": "ordered unique 4KiB pages per GPU publication; 0=E030 static indexed whole",
+  "score_slab": 524288,
+  "window": 2,
+  "batch": 64,
+  "qd": 20000,
+  "sense_us": 20,
+  "queries_per_pass": 1024,
+  "passes": 2,
+  "gpu_repeats": 7,
+  "warmup": 2,
+  "gpu_lock": "build/laion-ivf/scale/data/30m.gpu.lock",
+  "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock",
+  "rate": 0.21733253731343283,
+  "baseline": "E030 confirm-indexed-001 projected",
+  "constraints": "7 GiB, mean <=10ms, same sensed pages/actual rows/distances/ordered answers",
+  "selection": "among grains improving QPS and P99 in both passes of both runs, select highest combined confirm QPS; report tradeoffs and near ties",
+  "inputs": "frozen B64 p35 two passes; fixed original scoring slab and W2 credits, measured per-prefix production/total; fixed pre/post work at reference gate, isolate readiness from issue",
+  "comparison": "Report both stage-matched whole baselines. conservative_hold reproduces E030 clock; immediately visible prefix (after_prep policy name may vary) permits HBF issue before post-build scoring prep for both whole and segmented. Use immediate-vs-immediate for deployment choice, and separately evaluate exact E030-compatible hold.",
+  "correctness": "all published descriptors/epochs vs canonical, actual FP16 full-trace candidate bit distances and ordered keys vs whole and E025; preserve quality/physical work",
+  "timing_alignment": "Measure first, every active doorbell and final graph marker on common GPU globaltimer; production graph timed separately. Correct for inactive tail nodes versus the matched whole arm; preserve whole anchor.",
+  "diagnostic": "Two independently routed fixture batches 0 and 15: local score of first 65536 pages with/without concurrent D2D copy matching next 65536 pages transfer bytes; separate from HBF model."
+}

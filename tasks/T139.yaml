@@ -1,0 +1,51 @@
+{
+  "task_id": "T139",
+  "role": "verifier",
+  "owner": "ftl_inventory",
+  "objective": "区分旧主机维护、GPU 只读请求和 SG3 设备职责。",
+  "hypothesis_ids": [],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E038_anns-sg3-replay/README.md",
+    "experiments/E032_ocp-bank-submit/README.md",
+    "docs/SIMULATOR_ARCHITECTURE_ZH.md"
+  ],
+  "dependencies": [
+    "T138"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "src/",
+    "experiments/",
+    "docs/",
+    "tests/",
+    "calibration/",
+    "2b70 工作树归档",
+    "公开原文"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 1,
+    "performance_runs": 0
+  },
+  "deliverables": [
+    "只读复核意见汇入 docs/research/hbf-gpu-ftl-audit-20261224/README.md"
+  ],
+  "acceptance_criteria": [
+    "明确 CPU 依赖和时钟归属",
+    "以历史记录、源代码或规范为依据",
+    "不改模拟器，不重新采集性能"
+  ],
+  "on_failure": "保留阻塞及未验证边界。",
+  "handoff": "docs/research/hbf-gpu-ftl-audit-20261224/README.md",
+  "status": "completed",
+  "review_date": "2026-12-24",
+  "report": "docs/research/hbf-gpu-ftl-audit-20261224/README.md",
+  "verification": [
+    "查验旧检索往返、维护镜像、映射发布和 512 GiB 模式的几何差异。"
+  ]
+}

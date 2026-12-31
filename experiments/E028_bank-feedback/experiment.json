@@ -1,0 +1,159 @@
+{
+  "id": "E028",
+  "slug": "bank-feedback",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H041 在相同工作量下，至少一个计费的分段配置让部分补读命中双页缓存并避免重复感测。H042 至少一个方案在相同有序 Top-10、7 GiB 内、两遍各自平均延迟 ≤10 ms 的条件下同时优于同控制器连续范围的 QPS 和实际有效带宽。以所有计费点为准，免判断费和额外硬件假设不能用于通过。报告失败点与分遍结果。",
+  "code_paths": [
+    "experiments/E028_bank-feedback/code/bank.hpp",
+    "experiments/E028_bank-feedback/code/bank_test.cpp",
+    "experiments/E028_bank-feedback/code/clock.cpp",
+    "experiments/E028_bank-feedback/code/dispatch.py",
+    "experiments/E028_bank-feedback/code/gpu-format-test.py",
+    "experiments/E028_bank-feedback/code/gpu-hot.py",
+    "experiments/E028_bank-feedback/code/gpu-reserve.sh",
+    "experiments/E028_bank-feedback/code/gpu-run.py",
+    "experiments/E028_bank-feedback/code/gpu-summary.py",
+    "experiments/E028_bank-feedback/code/gpu.py",
+    "experiments/E028_bank-feedback/code/prefix.cu",
+    "experiments/E028_bank-feedback/code/record.py",
+    "experiments/E028_bank-feedback/code/sim.py"
+  ],
+  "config_paths": [
+    "experiments/E028_bank-feedback/configs/gpu.json",
+    "experiments/E028_bank-feedback/configs/grid.json"
+  ],
+  "analysis_paths": [
+    "experiments/E028_bank-feedback/analysis/best.csv",
+    "experiments/E028_bank-feedback/analysis/controls.csv",
+    "experiments/E028_bank-feedback/analysis/cost.csv",
+    "experiments/E028_bank-feedback/analysis/figure.py",
+    "experiments/E028_bank-feedback/analysis/report.py",
+    "experiments/E028_bank-feedback/analysis/sensitivity.csv",
+    "experiments/E028_bank-feedback/analysis/sweep.csv",
+    "experiments/E028_bank-feedback/analysis/tables.md",
+    "experiments/E028_bank-feedback/analysis/tables.py",
+    "experiments/E028_bank-feedback/verification/audit.py",
+    "experiments/E028_bank-feedback/verification/audit_clock.py",
+    "experiments/E028_bank-feedback/verification/audit_compare.csv",
+    "experiments/E028_bank-feedback/verification/audit_compare.py",
+    "experiments/E028_bank-feedback/verification/audit_grid.py",
+    "experiments/E028_bank-feedback/verification/bank-test-001.log",
+    "experiments/E028_bank-feedback/verification/bank-test-002.log",
+    "experiments/E028_bank-feedback/verification/bank-ubsan-001.log",
+    "experiments/E028_bank-feedback/verification/bank-ubsan-002.log",
+    "experiments/E028_bank-feedback/verification/bank-ubsan-003.log",
+    "experiments/E028_bank-feedback/verification/clock-test-001.log",
+    "experiments/E028_bank-feedback/verification/clock_test.py",
+    "experiments/E028_bank-feedback/verification/handoff-review.md",
+    "experiments/E028_bank-feedback/verification/provenance.py",
+    "experiments/E028_bank-feedback/figures/feedback.pdf",
+    "experiments/E028_bank-feedback/figures/feedback.png",
+    "experiments/E028_bank-feedback/handoff-bank.md",
+    "experiments/E028_bank-feedback/handoff-gpu.md",
+    "experiments/E028_bank-feedback/handoff.md",
+    "docs/anns-optimizations/README.md"
+  ],
+  "evidence": [
+    {
+      "id": "F287",
+      "kind": "derived",
+      "claim": "0/1/2 槽一次连续范围重放均为 34,942.36 QPS、1,188.18 GB/s，与 E027 一致。",
+      "paths": [
+        "experiments/E028_bank-feedback/results/base-001/raw/grid.csv",
+        "experiments/E028_bank-feedback/code/clock.cpp",
+        "experiments/E028_bank-feedback/verification/audit_grid.py"
+      ],
+      "scope": "LAION 30M SPANN p35 单份 B64/W2。固定 1,024 条查询两遍，7 GiB。GPU 为 RTX 4060 Laptop 本机标定，端到端为 H200 + HBF 条件重放。"
+    },
+    {
+      "id": "F288",
+      "kind": "measured",
+      "claim": "7 种高位前缀和普通 FP16 在两遍输入上的种子、第一段和最终 491,520 个有序键比特一致。每遍 9,735/10,240。",
+      "paths": [
+        "experiments/E028_bank-feedback/results/gpu-001/raw/keys.npy",
+        "experiments/E028_bank-feedback/results/gpu-001/raw/stdout.log",
+        "experiments/E028_bank-feedback/code/gpu-summary.py",
+        "experiments/E028_bank-feedback/verification/handoff-review.md"
+      ],
+      "scope": "LAION 30M SPANN p35 单份 B64/W2。固定 1,024 条查询两遍，7 GiB。GPU 为 RTX 4060 Laptop 本机标定，端到端为 H200 + HBF 条件重放。"
+    },
+    {
+      "id": "F289",
+      "kind": "measured",
+      "claim": "实机 1 MiB 热集每批判断约 7.04–7.08 ms。各组调度代理中位数 3.196–6.949 µs。",
+      "paths": [
+        "experiments/E028_bank-feedback/results/gpu-hot-001/raw/hot.csv",
+        "experiments/E028_bank-feedback/results/gpu-001/raw/timing.csv",
+        "experiments/E028_bank-feedback/results/dispatch-001/raw/dispatch.csv",
+        "experiments/E028_bank-feedback/code/gpu-summary.py",
+        "experiments/E028_bank-feedback/code/dispatch.py"
+      ],
+      "scope": "LAION 30M SPANN p35 单份 B64/W2。固定 1,024 条查询两遍，7 GiB。GPU 为 RTX 4060 Laptop 本机标定，端到端为 H200 + HBF 条件重放。"
+    },
+    {
+      "id": "F290",
+      "kind": "derived",
+      "claim": "512 B 首读每查链路 20.723 MB，少传 40.16%，24.75% 页仍补读。",
+      "paths": [
+        "experiments/E028_bank-feedback/analysis/best.csv",
+        "experiments/E028_bank-feedback/results/grid-001/raw/grid.csv",
+        "experiments/E028_bank-feedback/analysis/report.py"
+      ],
+      "scope": "LAION 30M SPANN p35 单份 B64/W2。固定 1,024 条查询两遍，7 GiB。GPU 为 RTX 4060 Laptop 本机标定，端到端为 H200 + HBF 条件重放。"
+    },
+    {
+      "id": "F291",
+      "kind": "derived",
+      "claim": "H041 成立。最高补读命中率 1.7577%。最快点双槽命中 32,548 次，相比单槽多 22,720 次。",
+      "paths": [
+        "experiments/E028_bank-feedback/results/grid-001/raw/grid.csv",
+        "experiments/E028_bank-feedback/results/selected-001/raw/grid.csv",
+        "experiments/E028_bank-feedback/analysis/controls.csv",
+        "experiments/E028_bank-feedback/verification/audit_compare.py"
+      ],
+      "scope": "LAION 30M SPANN p35 单份 B64/W2。固定 1,024 条查询两遍，7 GiB。GPU 为 RTX 4060 Laptop 本机标定，端到端为 H200 + HBF 条件重放。"
+    },
+    {
+      "id": "F292",
+      "kind": "derived",
+      "claim": "H042 被否定。35 个计费点中 28 个两遍均达标，最快 25,812 QPS、825.5 GB/s，相比基线低 26.13% 和 30.52%。",
+      "paths": [
+        "experiments/E028_bank-feedback/analysis/report.py",
+        "experiments/E028_bank-feedback/analysis/sweep.csv",
+        "experiments/E028_bank-feedback/results/grid-001/raw/passes.csv",
+        "experiments/E028_bank-feedback/results/grid-001/raw/grid.csv"
+      ],
+      "scope": "LAION 30M SPANN p35 单份 B64/W2。固定 1,024 条查询两遍，7 GiB。GPU 为 RTX 4060 Laptop 本机标定，端到端为 H200 + HBF 条件重放。"
+    },
+    {
+      "id": "F293",
+      "kind": "derived",
+      "claim": "固定 960 B/65,536 页，强制全部补读命中 25,753 QPS，去掉 GPU 反馈费 36,204 QPS、1,157.9 GB/s。",
+      "paths": [
+        "experiments/E028_bank-feedback/analysis/controls.csv",
+        "experiments/E028_bank-feedback/results/selected-001/raw/grid.csv",
+        "experiments/E028_bank-feedback/code/clock.cpp",
+        "experiments/E028_bank-feedback/analysis/report.py"
+      ],
+      "scope": "LAION 30M SPANN p35 单份 B64/W2。固定 1,024 条查询两遍，7 GiB。GPU 为 RTX 4060 Laptop 本机标定，端到端为 H200 + HBF 条件重放。"
+    },
+    {
+      "id": "F294",
+      "kind": "derived",
+      "claim": "非抢占单 GPU 模型中，清零组调度、HBM 争用和等页后，最低 2,413.0 µs/批。960 B 档判断费需从 1,571.7 降至不超过 990.3 µs/批。",
+      "paths": [
+        "experiments/E028_bank-feedback/analysis/cost.csv",
+        "experiments/E028_bank-feedback/analysis/report.py",
+        "experiments/E028_bank-feedback/results/grid-001/raw/bills.csv",
+        "experiments/E028_bank-feedback/verification/handoff-review.md"
+      ],
+      "scope": "LAION 30M SPANN p35 单份 B64/W2。固定 1,024 条查询两遍，7 GiB。GPU 为 RTX 4060 Laptop 本机标定，端到端为 H200 + HBF 条件重放。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E028_bank-feedback/verification/handoff-review.md"
+  }
+}

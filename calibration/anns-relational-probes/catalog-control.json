@@ -1,0 +1,78 @@
+{
+  "data": "Same 256 held-out actor templates and four thresholds as movielens.json",
+  "model_weights_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+  "movies": 3883,
+  "validation": {
+    "ordered_answers_including_short": 1024,
+    "answer_sha256": "ad1241f2d4c63413440d214584034910ff97bb08e217d4c1520cbf801087c878",
+    "all_query_count_rows_equal_two_hop_enumeration": true
+  },
+  "index": {
+    "full_symmetric_uint16_pair_counts_bytes_including_diagonal": 15081572,
+    "uint16_geometry_prefix_bytes_by_length": {
+      "16": 124256,
+      "32": 248512,
+      "64": 497024,
+      "128": 994048,
+      "256": 1988096,
+      "512": 3976192
+    },
+    "all_movie_pair_counts_built": true,
+    "prefixes_built_for_all_anchors": true
+  },
+  "interpretation": "The two static indexes use only the catalog, the embedding model, and training-user relations. A 10th legal item in an exact prefix certifies the whole answer. Prefixes exclude the anchor, not the query's seed. Missing a 10th requires a fallback unless seed degree proves the answer empty. Payload excludes original vectors, arrays used during build, updates, and query overhead. No timing claim; arbitrary text anchors or cohort filters change index applicability.",
+  "thresholds": {
+    "2": {
+      "all": 256,
+      "full_top10": 255,
+      "seed_degree_certifies_empty": 1,
+      "full_answers_certified_from_prefix": {
+        "16": 200,
+        "32": 245,
+        "64": 250,
+        "128": 253,
+        "256": 253,
+        "512": 254
+      }
+    },
+    "8": {
+      "all": 256,
+      "full_top10": 246,
+      "seed_degree_certifies_empty": 4,
+      "full_answers_certified_from_prefix": {
+        "16": 94,
+        "32": 193,
+        "64": 228,
+        "128": 237,
+        "256": 241,
+        "512": 244
+      }
+    },
+    "32": {
+      "all": 256,
+      "full_top10": 227,
+      "seed_degree_certifies_empty": 20,
+      "full_answers_certified_from_prefix": {
+        "16": 16,
+        "32": 98,
+        "64": 160,
+        "128": 192,
+        "256": 210,
+        "512": 219
+      }
+    },
+    "128": {
+      "all": 256,
+      "full_top10": 171,
+      "seed_degree_certifies_empty": 56,
+      "full_answers_certified_from_prefix": {
+        "16": 0,
+        "32": 9,
+        "64": 46,
+        "128": 84,
+        "256": 121,
+        "512": 135
+      }
+    }
+  }
+}

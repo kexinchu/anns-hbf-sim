@@ -1,0 +1,169 @@
+{
+  "id": "E040",
+  "slug": "sg3-sustain",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H061 并行度、H062 接口与争用、H063 动态维护条件下仍能逐遍达到 38k",
+  "code_paths": [
+    "CMakeLists.txt",
+    "experiments/E040_sg3-sustain/code/chart.py",
+    "experiments/E040_sg3-sustain/code/offline.py",
+    "experiments/E040_sg3-sustain/code/plan.py",
+    "experiments/E040_sg3-sustain/code/report.py",
+    "experiments/E040_sg3-sustain/code/run.py",
+    "experiments/E040_sg3-sustain/gpu/analyze.py",
+    "experiments/E040_sg3-sustain/gpu/bench.py",
+    "experiments/E040_sg3-sustain/gpu/handoff.py",
+    "experiments/E040_sg3-sustain/gpu/offline_check.py",
+    "experiments/E040_sg3-sustain/gpu/pair.sh",
+    "experiments/E040_sg3-sustain/gpu/pressure.py",
+    "experiments/E040_sg3-sustain/gpu/receipts.py",
+    "experiments/E040_sg3-sustain/gpu/run.py",
+    "experiments/E040_sg3-sustain/gpu/trace.py",
+    "experiments/E040_sg3-sustain/verification/baseline.py",
+    "experiments/E040_sg3-sustain/verification/closing.py",
+    "experiments/E040_sg3-sustain/verification/envelope.py",
+    "experiments/E040_sg3-sustain/verification/gpu_check.py",
+    "experiments/E040_sg3-sustain/verification/limits_micro.py",
+    "experiments/E040_sg3-sustain/verification/media.py",
+    "experiments/E040_sg3-sustain/verification/refresh_check.py",
+    "experiments/E040_sg3-sustain/verification/refresh_probe.cpp",
+    "experiments/E040_sg3-sustain/verification/roles.cpp",
+    "experiments/E040_sg3-sustain/verification/sweep.py",
+    "src/anns_sg3_replay.cpp",
+    "src/gpu_ftl.hpp",
+    "src/gpu_maintenance.cu",
+    "src/gpu_maintenance.hpp",
+    "src/gpu_maintenance_trace.cu",
+    "src/sg3_limits.hpp",
+    "src/sg3_profile.hpp",
+    "src/sg3_refresh.hpp",
+    "tests/gpu_maintenance.cpp",
+    "tests/sg3_ftl_wire.py",
+    "tests/sg3_refresh.cpp"
+  ],
+  "config_paths": [
+    "experiments/E040_sg3-sustain/configs/maintenance.md",
+    "experiments/E040_sg3-sustain/configs/protocol.md",
+    "experiments/E040_sg3-sustain/configs/sources.md",
+    "experiments/E040_sg3-sustain/gpu/plan.md",
+    "experiments/E040_sg3-sustain/gpu/pressure-plan.md",
+    "experiments/E040_sg3-sustain/gpu/trace-plan.md"
+  ],
+  "analysis_paths": [
+    "experiments/E040_sg3-sustain/README.md",
+    "experiments/E040_sg3-sustain/code/README.md",
+    "experiments/E040_sg3-sustain/gpu/README.md",
+    "experiments/E040_sg3-sustain/gpu/accounting-002.json",
+    "experiments/E040_sg3-sustain/gpu/handoff-001.json",
+    "experiments/E040_sg3-sustain/gpu/receipts-002.zip",
+    "experiments/E040_sg3-sustain/gpu/receipts-002.json",
+    "experiments/E040_sg3-sustain/gpu/offline-002.json",
+    "experiments/E040_sg3-sustain/analysis/result-002/ledgers.zip",
+    "experiments/E040_sg3-sustain/analysis/result-002/summary.csv",
+    "experiments/E040_sg3-sustain/analysis/result-002/pooled.json",
+    "experiments/E040_sg3-sustain/figures/conditions.svg",
+    "experiments/E040_sg3-sustain/analysis/offline-002.json",
+    "experiments/E040_sg3-sustain/analysis/ctest-002.txt",
+    "experiments/E040_sg3-sustain/verification/README.md",
+    "experiments/E040_sg3-sustain/verification/review.md",
+    "experiments/E040_sg3-sustain/verification/closing-002.json"
+  ],
+  "evidence": [
+    {
+      "id": "F357",
+      "kind": "literature",
+      "claim": "SK hynix 的八路与 2 µs 为论文假设。换用首代 1.6 TB/s 预算，同载荷无损上限 34,604 QPS。",
+      "scope": "不同产品与架构，不能互作标定。",
+      "paths": [
+        "experiments/E040_sg3-sustain/configs/sources.md",
+        "experiments/E040_sg3-sustain/verification/review.md",
+        "experiments/E040_sg3-sustain/verification/baseline-001.json"
+      ]
+    },
+    {
+      "id": "F358",
+      "kind": "derived",
+      "claim": "1/2/4/8 路合并分别约 10,682、19,825、30,313、38,506 QPS，四路乐观逐遍上界也低于 38k。",
+      "scope": "同一 2 µs 无侧表、固定读序和仲裁映射。",
+      "paths": [
+        "experiments/E040_sg3-sustain/analysis/result-002/summary.csv",
+        "experiments/E040_sg3-sustain/verification/envelope-001.json",
+        "experiments/E040_sg3-sustain/results/limits-001/raw/inputs.json",
+        "experiments/E040_sg3-sustain/verification/limits-002/review.json"
+      ]
+    },
+    {
+      "id": "F359",
+      "kind": "derived",
+      "claim": "1.5 ns/条仍过线，2 ns/条降至合并 35,419 QPS。基线 10 µs 滑窗内峰值 10,000 条。",
+      "scope": "固定 SG3 地址和原受损评分模型。",
+      "paths": [
+        "experiments/E040_sg3-sustain/analysis/result-002/pooled.json",
+        "experiments/E040_sg3-sustain/verification/sweep-001.json",
+        "experiments/E040_sg3-sustain/results/limits-001/raw/base-r0/stats.json",
+        "experiments/E040_sg3-sustain/results/limits-001/raw/port20-r1/groups.csv"
+      ]
+    },
+    {
+      "id": "F360",
+      "kind": "measured",
+      "claim": "GPU 动态元数据串行验证本地约 1,950 M页/s，映射主存约 369 M页/s。单组评分与控制压力联合运行未证明能隐藏争用。",
+      "scope": "RTX 4060 Laptop 数据路径微测。未测目标 HBM 或 HBF 端点。",
+      "paths": [
+        "experiments/E040_sg3-sustain/gpu/accounting-002.json",
+        "experiments/E040_sg3-sustain/verification/gpu-002.json",
+        "experiments/E040_sg3-sustain/results/gpu-002/raw/timing.csv",
+        "experiments/E040_sg3-sustain/results/gpu-pressure-001/raw/pressure.csv",
+        "experiments/E040_sg3-sustain/verification/closing-002.json"
+      ]
+    },
+    {
+      "id": "F361",
+      "kind": "measured",
+      "claim": "八个动态窗口 GPU 复核 92,475,584 条 ACK 和 27,884 条变址读。每遍相同的 80 MiB 迁写源内容已独立复核。",
+      "scope": "CUDA 按已归档的事件重放。包括失败注入与排空。",
+      "paths": [
+        "experiments/E040_sg3-sustain/gpu/handoff-001.json",
+        "experiments/E040_sg3-sustain/verification/media-002.json",
+        "experiments/E040_sg3-sustain/verification/roles-001/output.txt",
+        "experiments/E040_sg3-sustain/verification/harness-004/check.log",
+        "experiments/E040_sg3-sustain/results/gpu-trace-001/raw/trace.json",
+        "experiments/E040_sg3-sustain/results/gpu-trace-002/raw/trace.json",
+        "experiments/E040_sg3-sustain/results/gpu-trace-003/raw/trace.json",
+        "experiments/E040_sg3-sustain/results/gpu-trace-004/raw/trace.json"
+      ]
+    },
+    {
+      "id": "F362",
+      "kind": "derived",
+      "claim": "只加 GPU 读保护与控制费用为 38,262.98 / 38,250.09 QPS。",
+      "scope": "无实体迁移时的上限对照，含版本与读计数费用。",
+      "paths": [
+        "experiments/E040_sg3-sustain/analysis/result-002/summary.csv",
+        "experiments/E040_sg3-sustain/verification/refresh-001.json",
+        "experiments/E040_sg3-sustain/results/gpu-002/raw/cost.csv",
+        "experiments/E040_sg3-sustain/results/refresh-001/raw/plan0.txt",
+        "experiments/E040_sg3-sustain/results/refresh-001/raw/plan1.txt"
+      ]
+    },
+    {
+      "id": "F363",
+      "kind": "derived",
+      "claim": "四种迁写策略均未达 38k。每八页让读的前台合并 25,768.81 QPS，计至维护排空为 15,911.46。",
+      "scope": "每遍十项分散相位任务，前台截点尚余 11,624 个待写页。不能推断实机稳态。",
+      "paths": [
+        "experiments/E040_sg3-sustain/analysis/result-002/pooled.json",
+        "experiments/E040_sg3-sustain/verification/refresh-001.json",
+        "experiments/E040_sg3-sustain/results/refresh-001/raw/slice8-r0/moves.csv",
+        "experiments/E040_sg3-sustain/results/refresh-001/raw/slice8-r1/moves.csv",
+        "experiments/E040_sg3-sustain/analysis/result-002/ledgers.zip"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E040_sg3-sustain/verification/review.md"
+  }
+}

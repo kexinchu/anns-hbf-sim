@@ -1,0 +1,190 @@
+{
+  "id": "E037",
+  "slug": "hbf-sg3-validation",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H053 固容及共享仲裁可分离。H054 在明确的 2 µs、并行 plane 及充足供给下，完整冷读窗口可达 3 TB/s，同 bank 串行对照不可达。H055 公开 8+9 个控制器测试和 3 个 SK 降配的变化可追溯到对应资源。通过范围仅为上述机制与条件，独立 FlashLab 突发诊断未过线。",
+  "code_paths": [
+    "CMakeLists.txt",
+    "src/hbf_detailed_read.cpp",
+    "scripts/prepare_eventlab.py",
+    "scripts/sg3_read_overlay.py",
+    "tests/sg3_read_contract.py",
+    "experiments/E037_hbf-sg3-validation/code/run.py",
+    "experiments/E037_hbf-sg3-validation/code/analyze.py",
+    "experiments/E037_hbf-sg3-validation/code/packing.py",
+    "experiments/E037_hbf-sg3-validation/code/differential.py",
+    "experiments/E037_hbf-sg3-validation/coordinator/slow.py",
+    "experiments/E037_hbf-sg3-validation/coordinator/full188.py",
+    "experiments/E037_hbf-sg3-validation/coordinator/offers.py",
+    "experiments/E037_hbf-sg3-validation/coordinator/pilot.py",
+    "experiments/E037_hbf-sg3-validation/coordinator/aligned.py",
+    "experiments/E037_hbf-sg3-validation/coordinator/ingress.py",
+    "experiments/E037_hbf-sg3-validation/coordinator/check.py",
+    "experiments/E037_hbf-sg3-validation/coordinator/figure.py",
+    "experiments/E037_hbf-sg3-validation/coordinator/kit.py",
+    "experiments/E037_hbf-sg3-validation/coordinator/test_kit.py",
+    "experiments/E037_hbf-sg3-validation/coordinator/paired.py",
+    "experiments/E037_hbf-sg3-validation/coordinator/aligned_report.py",
+    "experiments/E037_hbf-sg3-validation/verification/audit.py",
+    "experiments/E037_hbf-sg3-validation/verification/replay.py",
+    "experiments/E037_hbf-sg3-validation/verification/crosscheck.py",
+    "experiments/E037_hbf-sg3-validation/verification/full188_review.py"
+  ],
+  "config_paths": [
+    "docs/research/hbf-external-calibration-20261223/README.md",
+    "experiments/E037_hbf-sg3-validation/configs/protocol-before-review.md",
+    "experiments/E037_hbf-sg3-validation/configs/protocol.md",
+    "experiments/E037_hbf-sg3-validation/configs/threshold.md",
+    "experiments/E037_hbf-sg3-validation/configs/resources.md",
+    "experiments/E037_hbf-sg3-validation/configs/coldpack.md",
+    "experiments/E037_hbf-sg3-validation/coordinator/design.md",
+    "experiments/E037_hbf-sg3-validation/coordinator/public/manifest.json",
+    "experiments/E037_hbf-sg3-validation/coordinator/pilot.json",
+    "experiments/E037_hbf-sg3-validation/coordinator/frozen.json",
+    "experiments/E037_hbf-sg3-validation/coordinator/alignment.md",
+    "experiments/E037_hbf-sg3-validation/coordinator/ingress.md",
+    "experiments/E037_hbf-sg3-validation/coordinator/full188.md",
+    "experiments/E037_hbf-sg3-validation/coordinator/slow.md",
+    "experiments/E037_hbf-sg3-validation/verification/plan.md",
+    "experiments/E037_hbf-sg3-validation/verification/sealed.json"
+  ],
+  "analysis_paths": [
+    "experiments/E037_hbf-sg3-validation/analysis/packing.csv",
+    "experiments/E037_hbf-sg3-validation/analysis/packing-cold.csv",
+    "experiments/E037_hbf-sg3-validation/analysis/verified/cases.csv",
+    "experiments/E037_hbf-sg3-validation/analysis/verified/pairs.csv",
+    "experiments/E037_hbf-sg3-validation/analysis/verified/windows.csv",
+    "experiments/E037_hbf-sg3-validation/analysis/verified/media.csv",
+    "experiments/E037_hbf-sg3-validation/analysis/verified/service.csv",
+    "experiments/E037_hbf-sg3-validation/coordinator/README.md",
+    "experiments/E037_hbf-sg3-validation/coordinator/paired.csv",
+    "experiments/E037_hbf-sg3-validation/coordinator/aligned.csv",
+    "experiments/E037_hbf-sg3-validation/coordinator/ingress.json",
+    "experiments/E037_hbf-sg3-validation/coordinator/tests/ctest.txt",
+    "experiments/E037_hbf-sg3-validation/verification/verified.json",
+    "experiments/E037_hbf-sg3-validation/verification/slow-independent.json",
+    "experiments/E037_hbf-sg3-validation/verification/tables-verified.json",
+    "experiments/E037_hbf-sg3-validation/verification/four-001.json",
+    "experiments/E037_hbf-sg3-validation/README.md",
+    "experiments/E037_hbf-sg3-validation/analysis/primary.sha256",
+    "experiments/E037_hbf-sg3-validation/coordinator/comparison.svg",
+    "experiments/E037_hbf-sg3-validation/coordinator/headline.json",
+    "experiments/E037_hbf-sg3-validation/coordinator/e037-read-checks.zip",
+    "experiments/E037_hbf-sg3-validation/coordinator/tests/offline.txt",
+    "experiments/E037_hbf-sg3-validation/verification/full188-independent.json",
+    "experiments/E037_hbf-sg3-validation/verification/ingress-independent.json",
+    "experiments/E037_hbf-sg3-validation/verification/kit-independent.json"
+  ],
+  "evidence": [
+    {
+      "id": "F335",
+      "kind": "derived",
+      "scope": "H053 固容 32 GiB/模块。另在单模块固定路由、缓存和地址进行单 bank 八页比较。",
+      "claim": "16 模块可维持 512 GiB。仅改同 bank 仲裁，8 个 plane 的峰值并发从 8 降至 1，整窗从 2.405397 增到 16.419397 µs。",
+      "paths": [
+        "experiments/E037_hbf-sg3-validation/results/small-001/raw/cases.jsonl",
+        "experiments/E037_hbf-sg3-validation/results/contrast-001/raw/bank8-0.jsonl.gz",
+        "experiments/E037_hbf-sg3-validation/results/contrast-001/raw/bank8-1.jsonl.gz",
+        "experiments/E037_hbf-sg3-validation/analysis/verified/cases.csv"
+      ]
+    },
+    {
+      "id": "F336",
+      "kind": "derived",
+      "scope": "H054 计时内 1、3、64 页，64 B 至 4 KiB，冷热及 split 与页内 burst。紧密打包下界。",
+      "claim": "共 48 个样本。连续整页响应最低分别 19、56 和 1195 个 flit。热测量区间零次感测与 Core 搬运。",
+      "paths": [
+        "experiments/E037_hbf-sg3-validation/results/small-001/raw/cases.jsonl",
+        "experiments/E037_hbf-sg3-validation/results/coldpack-001/raw/cases.jsonl",
+        "experiments/E037_hbf-sg3-validation/analysis/packing.csv",
+        "experiments/E037_hbf-sg3-validation/analysis/packing-cold.csv"
+      ]
+    },
+    {
+      "id": "F337",
+      "kind": "derived",
+      "scope": "H054 16 通道各 128 个独立感测位置，2 µs，2 × 128 GB/s TSV，128 个在途 ID，均衡互异 4 KiB 冷页。",
+      "claim": "32 MiB/模块，192 与 188 GB/s 档完整窗口分别 3.034400、2.971928 TB/s。16→32 MiB 差分分别 3.071904、3.007894。 188 档 128/160 MiB 每模块 16 通道整窗分别 2.998821 和 3.000631 TB/s。",
+      "paths": [
+        "experiments/E037_hbf-sg3-validation/results/cube-001/raw/cases.jsonl",
+        "experiments/E037_hbf-sg3-validation/results/cold16-001/raw/cases.jsonl",
+        "experiments/E037_hbf-sg3-validation/results/cold32-001/raw/cold-192-32.jsonl.gz",
+        "experiments/E037_hbf-sg3-validation/results/cold32-001/raw/cold-188-32.jsonl.gz",
+        "experiments/E037_hbf-sg3-validation/results/hot16-001/raw/cases.jsonl",
+        "experiments/E037_hbf-sg3-validation/results/hot32-001/raw/cases.jsonl",
+        "experiments/E037_hbf-sg3-validation/results/threshold-001/raw/cases.jsonl",
+        "experiments/E037_hbf-sg3-validation/analysis/verified/windows.csv",
+        "experiments/E037_hbf-sg3-validation/results/full188-002/raw/cold-188-128.jsonl.gz",
+        "experiments/E037_hbf-sg3-validation/results/full188-002/raw/cold-188-160.jsonl.gz",
+        "experiments/E037_hbf-sg3-validation/verification/full188-independent.json"
+      ]
+    },
+    {
+      "id": "F338",
+      "kind": "derived",
+      "scope": "H055 16 通道 192 GB/s 档，每模块 1→2 MiB，按论文最大带宽定义比较方向与资源。",
+      "claim": "端口 16、单 plane 同路由、TSV 32 GB/s 差分分别 0.480690、0.515524、1.024000 TB/s。保留 8 plane 并串行仲裁也是 0.515524。",
+      "paths": [
+        "experiments/E037_hbf-sg3-validation/results/sk-001/raw/cases.jsonl",
+        "experiments/E037_hbf-sg3-validation/results/contrast-001/raw/cases.jsonl",
+        "experiments/E037_hbf-sg3-validation/analysis/verified/pairs.csv",
+        "experiments/E037_hbf-sg3-validation/verification/four-001.json"
+      ]
+    },
+    {
+      "id": "F339",
+      "kind": "derived",
+      "scope": "H054/H055 更换 tR 的事后单因素检查，原二进制及原 1/2 MiB 冷读输入。",
+      "claim": "tR 为 3、4、20 µs 时，增量仅 2.636769、2.006174、0.415660 TB/s。",
+      "paths": [
+        "experiments/E037_hbf-sg3-validation/results/cube-001/raw/cases.jsonl",
+        "experiments/E037_hbf-sg3-validation/results/slow-001/raw/cases.json",
+        "experiments/E037_hbf-sg3-validation/verification/slow-independent.json"
+      ]
+    },
+    {
+      "id": "F340",
+      "kind": "derived",
+      "scope": "H055 8 个 Li 等页服务开发点，64 张互异整页，tR 1→15 µs。",
+      "claim": "突发单通道与四通道分别增加 896、224 µs，稀疏各增加 14 µs。相对 HBF-Sim 绝对完成窗最大偏差 2.116%。",
+      "paths": [
+        "experiments/E037_hbf-sg3-validation/coordinator/public/external_summary.csv",
+        "experiments/E037_hbf-sg3-validation/results/service-001/raw/cases.jsonl",
+        "experiments/E037_hbf-sg3-validation/analysis/verified/service.csv"
+      ]
+    },
+    {
+      "id": "F341",
+      "kind": "derived",
+      "scope": "H055 9 个 Li 等饱和开发点，按完整介质感测量计费，非主机载荷。",
+      "claim": "9 个峰值并发数和感测数匹配。介质带宽最大绝对相对差 1.927%。",
+      "paths": [
+        "experiments/E037_hbf-sg3-validation/coordinator/public/media_saturation.csv",
+        "experiments/E037_hbf-sg3-validation/results/media-001/raw/cases.jsonl",
+        "experiments/E037_hbf-sg3-validation/analysis/verified/media.csv"
+      ]
+    },
+    {
+      "id": "F342",
+      "kind": "derived",
+      "scope": "H055 补充独立实现诊断，5 种子、每批 512 互异页。以 FlashLab 作分母，后两轮为事后检验。",
+      "claim": "均衡突发带宽差中位数 +16.512%，启用双方 100 ns ECC 及本地固定阶段后 +10.097%，共同外部到达间隔改为 2 ns 后 −0.387%。保留首次未通过项。",
+      "paths": [
+        "experiments/E037_hbf-sg3-validation/results/pilot-flashlab-002/raw/burst-98439.jsonl.gz",
+        "experiments/E037_hbf-sg3-validation/results/pilot-detailed-001/raw/burst-98439.jsonl.gz",
+        "experiments/E037_hbf-sg3-validation/results/ecc-control-001/raw/flashlab-burst-98439.jsonl.gz",
+        "experiments/E037_hbf-sg3-validation/results/ingress-001/raw/detailed-burst-98439.jsonl.gz",
+        "experiments/E037_hbf-sg3-validation/coordinator/paired.csv",
+        "experiments/E037_hbf-sg3-validation/coordinator/aligned.csv",
+        "experiments/E037_hbf-sg3-validation/coordinator/ingress.json",
+        "experiments/E037_hbf-sg3-validation/verification/ingress-independent.json"
+      ]
+    }
+  ],
+  "verification": {
+    "independent": true,
+    "status": "pass",
+    "report": "experiments/E037_hbf-sg3-validation/verification/review.md"
+  }
+}

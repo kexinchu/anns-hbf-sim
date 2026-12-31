@@ -1,0 +1,94 @@
+{
+  "id": "E054",
+  "slug": "subslots",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H084 多个独立回收的小槽在计入附加成本后同时超过 E053 fit320 的 QPS 和有效带宽，均值不超过 10 ms。",
+  "code_paths": [
+    "experiments/E054_subslots/code/build.py",
+    "experiments/E054_subslots/code/common.py",
+    "experiments/E054_subslots/code/device.cu",
+    "experiments/E054_subslots/code/driver.hpp",
+    "experiments/E054_subslots/code/extended.py",
+    "experiments/E054_subslots/code/gpu.py",
+    "experiments/E054_subslots/code/plot.py",
+    "experiments/E054_subslots/code/pricing.py",
+    "experiments/E054_subslots/code/record.py",
+    "experiments/E054_subslots/code/remap.cu",
+    "experiments/E054_subslots/code/remap.py",
+    "experiments/E054_subslots/code/replay.py",
+    "experiments/E054_subslots/code/score.py",
+    "experiments/E054_subslots/code/summarize.py",
+    "experiments/E054_subslots/verification/ceiling.py",
+    "experiments/E054_subslots/verification/events.py",
+    "experiments/E054_subslots/verification/gpu_review.py",
+    "experiments/E054_subslots/verification/price_review.py",
+    "experiments/E054_subslots/verification/reference.py",
+    "experiments/E054_subslots/verification/remap_review.py",
+    "experiments/E054_subslots/verification/replay_review.py",
+    "experiments/E054_subslots/verification/report_review.py",
+    "experiments/E054_subslots/verification/scoring.py",
+    "experiments/E054_subslots/verification/tables_review.py"
+  ],
+  "config_paths": [
+    "experiments/E054_subslots/configs/gate.md",
+    "experiments/E054_subslots/configs/pricing.md",
+    "experiments/E054_subslots/configs/protocol.md",
+    "experiments/E054_subslots/configs/remap.md"
+  ],
+  "analysis_paths": [
+    "experiments/E054_subslots/analysis/gaps.csv",
+    "experiments/E054_subslots/analysis/main.csv",
+    "experiments/E054_subslots/analysis/passes.csv",
+    "experiments/E054_subslots/analysis/report.md",
+    "experiments/E054_subslots/analysis/runs.csv",
+    "experiments/E054_subslots/figures/subslots.png",
+    "experiments/E054_subslots/verification/bounds.csv"
+  ],
+  "evidence": [
+    {
+      "id": "F415",
+      "kind": "derived",
+      "claim": "满池细分未超过 E053。四槽限三组主价 43,204.58 QPS、1,931.26 GB/s、81.42%，比 E053 快 0.383%，P99 略高。",
+      "scope": "LAION 30M 同一千零二十四条查询两遍，B64/W2，95.137% 召回，7 GiB，SG3 与 H200 级只读模拟，含 GPU 和 HBM 争用。",
+      "paths": [
+        "experiments/E054_subslots/analysis/main.csv",
+        "experiments/E054_subslots/analysis/passes.csv",
+        "experiments/E054_subslots/results/lead-001/run.json",
+        "experiments/E054_subslots/results/detail-001/run.json",
+        "experiments/E054_subslots/verification/full.log"
+      ]
+    },
+    {
+      "id": "F416",
+      "kind": "derived",
+      "claim": "四槽限三组每批净省约 5.67 µs，新增组控制费调至 20 µs 时降至 42,887 QPS。主计价未达 2 TB/s。",
+      "scope": "更改计费为敏感性分析。固定费用的带宽上界限于所测模型。",
+      "paths": [
+        "experiments/E054_subslots/analysis/gaps.csv",
+        "experiments/E054_subslots/analysis/report.md",
+        "experiments/E054_subslots/results/refine-001/run.json",
+        "experiments/E054_subslots/verification/tables.log",
+        "experiments/E054_subslots/verification/review.md",
+        "experiments/E054_subslots/verification/bounds.csv"
+      ]
+    },
+    {
+      "id": "F417",
+      "kind": "derived",
+      "claim": "八槽限两组、四槽限三组分别在 1 GiB、3 GiB 实际 GPU 接收池中核验落位和生命周期。",
+      "scope": "原端到端性能使用预分配的 4 GiB。缩池探针仅对照页地址与代次、无提前覆盖。",
+      "paths": [
+        "experiments/E054_subslots/results/remap-001/raw/checks.csv",
+        "experiments/E054_subslots/results/remap-001/run.json",
+        "experiments/E054_subslots/verification/remap.log",
+        "experiments/E054_subslots/verification/review.md"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E054_subslots/verification/review.md"
+  }
+}

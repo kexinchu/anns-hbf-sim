@@ -1,0 +1,148 @@
+{
+  "task": "T142",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, GPU-c92e615d-4922-b2cd-79f0-68c00e6f81e4, 595.99.02, 8188 MiB, 2 MiB",
+  "started": "2026-12-24T02:35:22.733248+00:00",
+  "code": {
+    "experiments/E039_gpu-ftl-sg3/gpu/device.py": "fa2b962992d8bf7a8d96e2fb72cedb16b93dd480634d3e2f80252488e0e03e59",
+    "experiments/E039_gpu-ftl-sg3/gpu/reference.py": "9b673a72bdebcfaa6bfeec14e7370d5b8045ff94b297b8ee29f99557abe9162a",
+    "experiments/E039_gpu-ftl-sg3/gpu/bench.py": "dbed54787d3e70bfe9db4cee79b3a74c83c726f538693c1ca3c61a9fa17846f9",
+    "src/gpu_ftl.hpp": "9cd9b56fdde6c4c62b102ddaa7e611a40832c233c60a529b9d2ee20b47d2f1b6",
+    "src/gpu_ftl.cu": "84bf6582d2d716dd8e83fa5350089a5b0f018ada59b546b7f8b7cf1b6a472223"
+  },
+  "inputs_sha": "da7f81c7c72de0d4662bba407ec51775abece7f79b083aa145ab4e8f1e8fe6a7",
+  "command": [
+    "experiments/E039_gpu-ftl-sg3/gpu/bench.py",
+    "experiments/E039_gpu-ftl-sg3/gpu/device-001"
+  ],
+  "cups": "13.6.0",
+  "numpy": "2.5.5",
+  "cuda": 12090,
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "reserve": "/home/kexin/anns-hbf-sim/build/laion-ivf/scale/data/30m.gpu.lock",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "memory": {
+    "rank": 1835008,
+    "start": 893816,
+    "sizes": 893816,
+    "ties": 1048576,
+    "error": 4,
+    "slots": 40,
+    "owner": 1787632,
+    "head_prefix": 1787632,
+    "head_blocks": 6984,
+    "head_summary": 8,
+    "active": 134144,
+    "tile_prefix": 33536,
+    "tile_blocks": 132,
+    "fragments": 262144,
+    "tags": 131072,
+    "hist": 104800,
+    "base": 104800,
+    "total": 800,
+    "wave_offsets": 409600,
+    "header0": 8,
+    "header1": 8,
+    "ranges0": 262144,
+    "ranges1": 262144,
+    "offsets0": 65536,
+    "offsets1": 65536,
+    "sq0": 8388608,
+    "sq1": 8388608,
+    "door0": 16384,
+    "door1": 16384,
+    "w": 8,
+    "cq": 320000,
+    "landed": 4194304,
+    "marks": 14848
+  },
+  "cases": {
+    "overcredit": 65536,
+    "overwriting_live_slot": 512,
+    "early_score_release": 32768,
+    "status": 2048,
+    "wrong_epoch": 2048,
+    "wrong_destination": 2048,
+    "duplicate": 4096,
+    "illegal_tie": 168
+  },
+  "frozen": [
+    {
+      "rep": 0,
+      "pages": 11559448,
+      "sha": "54cba88988f401961ea1842bb6471958f6375db9f506c48838daaac90d92e51c",
+      "frozen": true
+    },
+    {
+      "rep": 1,
+      "pages": 11559448,
+      "sha": "f9a04d2dfe7e7b0fa967d3a46f1c747e2d78ff3e5898db3cf183aca96d15403b",
+      "frozen": true
+    }
+  ],
+  "gpu_after_timing": "50, 17.93 W, 220 MiB",
+  "pool_bytes": 32079872,
+  "stable": [
+    {
+      "rep": 0,
+      "pages": 11559448,
+      "sha": "0620c7bbcfe8660f6812dcc97a079217a388d546438914fb130f462a15cf170c",
+      "frozen": false
+    },
+    {
+      "rep": 1,
+      "pages": 11559448,
+      "sha": "0620c7bbcfe8660f6812dcc97a079217a388d546438914fb130f462a15cf170c",
+      "frozen": false
+    }
+  ],
+  "stable_memory": {
+    "rank": 1835008,
+    "start": 893816,
+    "sizes": 893816,
+    "error": 4,
+    "slots": 40,
+    "owner": 1787632,
+    "head_prefix": 1787632,
+    "head_blocks": 6984,
+    "head_summary": 8,
+    "active": 134144,
+    "tile_prefix": 33536,
+    "tile_blocks": 132,
+    "fragments": 262144,
+    "tags": 131072,
+    "hist": 104800,
+    "base": 104800,
+    "total": 800,
+    "wave_offsets": 409600,
+    "header0": 8,
+    "header1": 8,
+    "ranges0": 262144,
+    "ranges1": 262144,
+    "offsets0": 65536,
+    "offsets1": 65536,
+    "sq0": 8388608,
+    "sq1": 8388608,
+    "door0": 16384,
+    "door1": 16384,
+    "w": 8,
+    "cq": 320000,
+    "landed": 4194304,
+    "marks": 14848
+  },
+  "pool_both_variants_bytes": 61900288,
+  "device_bytes_after_both_variants": 259063808,
+  "outputs": {
+    "commands0.bin": "54cba88988f401961ea1842bb6471958f6375db9f506c48838daaac90d92e51c",
+    "commands1.bin": "f9a04d2dfe7e7b0fa967d3a46f1c747e2d78ff3e5898db3cf183aca96d15403b",
+    "cost.csv": "d7514e6bd29eb6109797b473d1969294b7a87cd2340f5af0f75bbf4758eff036",
+    "production.npz": "d964f304ec00bd1ad4ffd456898a02a2070a327bdd847e1e21359f561e12358e",
+    "ranges.npz": "912a42055e87c71bbf36e8a03228f854af3d3090927a2ae6d319f4aaf31f18e5",
+    "trials.csv": "5431da4c2c8b1a6f54eaede17384dfcb20e4ebc1a4dbae86bb7ab5e45f8d2b2e"
+  },
+  "status": "completed",
+  "finished": "2026-12-24T02:35:27.492791+00:00"
+}

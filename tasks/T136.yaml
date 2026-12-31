@@ -1,0 +1,55 @@
+{
+  "task_id": "T136",
+  "role": "verifier",
+  "owner": "reviewer37",
+  "objective": "独立审核原始服务及新结果",
+  "hypothesis_ids": [
+    "H056",
+    "H057"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E037_hbf-sg3-validation/README.md",
+    "experiments/E038_anns-sg3-replay/configs/protocol.md"
+  ],
+  "dependencies": [
+    "T134"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "experiments/E038_anns-sg3-replay/verification"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock"
+  },
+  "deliverables": [
+    "experiments/E038_anns-sg3-replay/verification/review.md"
+  ],
+  "acceptance_criteria": [
+    "保留 38k 原设计和两遍完整输入",
+    "通道、仲裁、回传和 GPU 账目分开，独立复核，拒绝前缀外推"
+  ],
+  "on_failure": "保留失败记录和触发条件，修复后新建运行再审。",
+  "handoff": "experiments/E038_anns-sg3-replay/verification/review.md",
+  "status": "completed",
+  "review_date": "2026-12-24",
+  "report": "experiments/E038_anns-sg3-replay/verification/review.md",
+  "verification": [
+    "独立核对历史、缓存、12 遍账单及 10 例额外差分，证据通过，H056 被否决。"
+  ]
+}

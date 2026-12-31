@@ -1,0 +1,122 @@
+{
+  "id": "E011",
+  "slug": "gpu-delivery",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H012，计收发后保留至少 90%。H013，额外不超过 20% 存储时追平全副本。",
+  "code_paths": [
+    "experiments/E011_gpu-delivery/code/bench.py",
+    "experiments/E011_gpu-delivery/code/reserve.sh",
+    "experiments/E011_gpu-delivery/code/run.py",
+    "experiments/E011_gpu-delivery/code/sink.cpp",
+    "experiments/E011_gpu-delivery/code/transport.cu",
+    "experiments/E008_gpu-single-copy/code/layout.cu",
+    "experiments/E009_aligned-replica/code/align.cu",
+    "experiments/E010_partial-layout/code/partial.py"
+  ],
+  "config_paths": [
+    "experiments/E011_gpu-delivery/configs/paired.json"
+  ],
+  "analysis_paths": [
+    "experiments/E011_gpu-delivery/analysis/components.csv",
+    "experiments/E011_gpu-delivery/analysis/figure.py",
+    "experiments/E011_gpu-delivery/analysis/receiver.csv",
+    "experiments/E011_gpu-delivery/analysis/receiver.py",
+    "experiments/E011_gpu-delivery/analysis/service.csv",
+    "experiments/E011_gpu-delivery/analysis/stages.npz",
+    "experiments/E011_gpu-delivery/analysis/summarize.py",
+    "experiments/E011_gpu-delivery/figures/delivery.png"
+  ],
+  "evidence": [
+    {
+      "id": "F110",
+      "kind": "measured",
+      "claim": "五个路径 2,560 条完整记录的 GPU 精排和归档有序结果相同，样本召回 95.068%。",
+      "scope": "LAION 30M 固定路由输入，同一组查询。GPU 本地开销与模拟 HBF 区分，预取的接收争用依赖模型。",
+      "paths": [
+        "experiments/E011_gpu-delivery/results/paired-001/raw/batches.npz",
+        "experiments/E011_gpu-delivery/analysis/components.csv",
+        "experiments/E011_gpu-delivery/analysis/figure.py",
+        "experiments/E011_gpu-delivery/analysis/receiver.csv",
+        "experiments/E011_gpu-delivery/analysis/receiver.py",
+        "experiments/E011_gpu-delivery/analysis/service.csv",
+        "experiments/E011_gpu-delivery/analysis/stages.npz",
+        "experiments/E011_gpu-delivery/analysis/summarize.py",
+        "experiments/E011_gpu-delivery/figures/delivery.png"
+      ]
+    },
+    {
+      "id": "F111",
+      "kind": "derived",
+      "claim": "单份默认保留 84.11%，额外预算消耗 237.55 µs，追加 20% 空间达到 91.24%，仍未追平。",
+      "scope": "LAION 30M 固定路由输入，同一组查询。GPU 本地开销与模拟 HBF 区分，预取的接收争用依赖模型。",
+      "paths": [
+        "experiments/E011_gpu-delivery/results/paired-001/raw/batches.npz",
+        "experiments/E011_gpu-delivery/analysis/components.csv",
+        "experiments/E011_gpu-delivery/analysis/figure.py",
+        "experiments/E011_gpu-delivery/analysis/receiver.csv",
+        "experiments/E011_gpu-delivery/analysis/receiver.py",
+        "experiments/E011_gpu-delivery/analysis/service.csv",
+        "experiments/E011_gpu-delivery/analysis/stages.npz",
+        "experiments/E011_gpu-delivery/analysis/summarize.py",
+        "experiments/E011_gpu-delivery/figures/delivery.png"
+      ]
+    },
+    {
+      "id": "F112",
+      "kind": "derived",
+      "claim": "单份三种接收口径分别为忽略落位 2007、流式接收 1406、二次搬运 759 QPS。",
+      "scope": "LAION 30M 固定路由输入，同一组查询。GPU 本地开销与模拟 HBF 区分，预取的接收争用依赖模型。",
+      "paths": [
+        "experiments/E011_gpu-delivery/results/paired-001/raw/batches.npz",
+        "experiments/E011_gpu-delivery/analysis/components.csv",
+        "experiments/E011_gpu-delivery/analysis/figure.py",
+        "experiments/E011_gpu-delivery/analysis/receiver.csv",
+        "experiments/E011_gpu-delivery/analysis/receiver.py",
+        "experiments/E011_gpu-delivery/analysis/service.csv",
+        "experiments/E011_gpu-delivery/analysis/stages.npz",
+        "experiments/E011_gpu-delivery/analysis/summarize.py",
+        "experiments/E011_gpu-delivery/figures/delivery.png"
+      ]
+    },
+    {
+      "id": "F113",
+      "kind": "derived",
+      "claim": "QD 4096 和 20000 在当前写速代理中吞吐相同，单份端到端物理 95.41 GB/s，有效 50.06 GB/s。",
+      "scope": "LAION 30M 固定路由输入，同一组查询。GPU 本地开销与模拟 HBF 区分，预取的接收争用依赖模型。",
+      "paths": [
+        "experiments/E011_gpu-delivery/results/paired-001/raw/batches.npz",
+        "experiments/E011_gpu-delivery/analysis/components.csv",
+        "experiments/E011_gpu-delivery/analysis/figure.py",
+        "experiments/E011_gpu-delivery/analysis/receiver.csv",
+        "experiments/E011_gpu-delivery/analysis/receiver.py",
+        "experiments/E011_gpu-delivery/analysis/service.csv",
+        "experiments/E011_gpu-delivery/analysis/stages.npz",
+        "experiments/E011_gpu-delivery/analysis/summarize.py",
+        "experiments/E011_gpu-delivery/figures/delivery.png"
+      ]
+    },
+    {
+      "id": "F114",
+      "kind": "derived",
+      "claim": "假设接收能力由 480 增至 512 GB/s，单份保留率从 89.60% 升至 90.06%。",
+      "scope": "LAION 30M 固定路由输入，同一组查询。GPU 本地开销与模拟 HBF 区分，预取的接收争用依赖模型。",
+      "paths": [
+        "experiments/E011_gpu-delivery/results/paired-001/raw/batches.npz",
+        "experiments/E011_gpu-delivery/analysis/components.csv",
+        "experiments/E011_gpu-delivery/analysis/figure.py",
+        "experiments/E011_gpu-delivery/analysis/receiver.csv",
+        "experiments/E011_gpu-delivery/analysis/receiver.py",
+        "experiments/E011_gpu-delivery/analysis/service.csv",
+        "experiments/E011_gpu-delivery/analysis/stages.npz",
+        "experiments/E011_gpu-delivery/analysis/summarize.py",
+        "experiments/E011_gpu-delivery/figures/delivery.png"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E011_gpu-delivery/verification/review.md"
+  }
+}

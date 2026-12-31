@@ -1,0 +1,18 @@
+task_id: T230
+experiment_id: E062
+role: designer
+owner: designer
+status: completed
+objective: 设计实现和评估 64 MiB 组的固定与动态预取，计入回写、发页及评分开销，形成报告
+hypothesis_ids: [H093]
+inputs: [PROJECT.md, experiments/E054_subslots/README.md, experiments/E056_phase-prefetch/README.md]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+write_scope: [experiments/E062_fine-prefetch/code/, experiments/E062_fine-prefetch/configs/, experiments/E062_fine-prefetch/results/ excluding cal-*, experiments/E062_fine-prefetch/analysis/, experiments/E062_fine-prefetch/figures/, experiments/E062_fine-prefetch/README.md, tasks/T230.yaml]
+report: experiments/E062_fine-prefetch/analysis/report.md
+resources: {cpu_threads: 2, lock: /tmp/anns-hbf-e031-cpu.lock, new_gpu_runs: false}
+handoff: 协调者负责 cal/、cal-*、experiment.json 和 PROJECT.md。保留全部原始记录，独立审核后结案。
+checks: [frozen-SQ, HBF-page-order, slot-ownership, QD20000, issue-port, ACK-digests, online-limits, GPU-and-RX-ledgers, EventLab-28-of-28, T231]
+results: [experiments/E062_fine-prefetch/analysis/main.csv, experiments/E062_fine-prefetch/analysis/all.md, experiments/E062_fine-prefetch/analysis/contrasts.csv, experiments/E062_fine-prefetch/analysis/parity.csv, experiments/E062_fine-prefetch/figures/depth-and-cost.png]
+finding_ids: [F436, F437, F438]
+outcome: H093 未通过。W51 为 41020.19 QPS、1833.62 GB/s，超过固定小块 L64 4.65%，低于 K4/L3 5.06%。最高估计未达 2 TB/s。
+limitations: RTX 4060 Laptop 增量校准与 SG3 模拟，动态额外费在各组准备后计入，无硬件遥测延迟。P99 取 32 个批次测量的最大值。

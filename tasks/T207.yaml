@@ -1,0 +1,22 @@
+task_id: T207
+experiment_id: E056
+owner: reviewer
+role: independent-verification
+objective: 复算 H086 动态预取策略的可见状态、节流与发页上限、回写争用及完整价格下的净收益
+hypothesis_ids: [H086]
+dependencies: [T206]
+inputs: [PROJECT.md, experiments/E054_subslots/analysis/report.md, experiments/E054_subslots/verification/review.md, experiments/E054_subslots/results/lead-001/raw/k4l3/]
+write_scope: [experiments/E056_phase-prefetch/verification/, tasks/T207.yaml]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+status: completed
+verification: pass
+report: experiments/E056_phase-prefetch/verification/review.md
+resources:
+  gpu_ids: []
+  max_gpu_hours: 0
+  network_allowed: false
+log: experiments/E056_phase-prefetch/verification/tables.log
+checks: [H086, F426, F427, F428, baseline, causality, SQ, ACK, issue-rate, timing, prices, phase-usage, ties, upper-bound, report]
+command: env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 11 .venv/bin/python -B -u experiments/E056_phase-prefetch/verification/tables56.py --final
+exit_code: 0
+handoff: 固定收费参考仅增 3.43 QPS，逐组计价未超过 E054。16 个运行、32 档、68 遍原始事件、两后端唯一同组同刻 ACK 交换及最终报告复核通过。

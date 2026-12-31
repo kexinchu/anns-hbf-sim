@@ -1,0 +1,18 @@
+--- a/sections/motivation.tex
++++ b/sections/motivation.tex
+@@ -174,11 +174,11 @@
+ % 回传的页面与筛选索引争用 HBM 空间。
+ A larger index can reduce the number of pages to fetch at the cost of less space to receive them in parallel.
+ % 扩大索引可能减少需要取回的页数，代价是可用于并行接收页面的空间变少。
+-Can tuning index size and read concurrency together sustain higher QPS than tuning them separately under these constraints?
+-% 在这些约束下，联合调优索引大小与读取并发度能否比分别调优获得更高的持续吞吐量？
++Once the GPU has selected the candidates for each query, how can HBF supply one group of pages while the GPU scores another?
++% GPU 为每条查询选出候选后，怎样才能在 GPU 为一组候选评分时让 HBF 供应另一组候选页？
+ 
+-The host must also decide when to refresh each block to limit the wait for the last page of a group (Observation~2).
+-% 主机还需决定何时刷新各个块，以缩短等待每组最后一页的时间（观察 2）。
++How can the host complete each refresh while limiting the wait for the last page of a group (Observation~2)?
++% 主机怎样在完成每次刷新的同时，缩短等待每组最后一页的时间（观察 2）？
+ While a group waits for its last page, the pages already in HBM still occupy space that other queries could use.
+ % 当一组候选等待最后一页时，已到达 HBM 的页面仍占用其他查询可以使用的空间。
+ Index size limits how many pages fit in HBM at once, and refresh timing can affect how soon the GPU can reuse that space for new reads.

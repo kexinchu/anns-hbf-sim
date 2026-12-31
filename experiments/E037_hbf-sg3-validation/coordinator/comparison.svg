@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760">
+<title>HBF SG3 详细协议模拟的整窗吞吐与资源降配</title>
+<rect width="1500" height="760" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, sans-serif">
+<text x="56" y="66" font-size="40" font-weight="700" fill="#122a40" text-anchor="start">3 TB/s 需要哪些条件？</text>
+<text x="56" y="110" font-size="23" font-weight="400" fill="#30485d" text-anchor="start">单栈 512 GiB   /   16 通道   /   互异 4 KiB 冷页   /   感测 2 μs   /   每通道 16 bank × 8 独立 plane</text>
+<rect x="56" y="140" width="1388" height="2" fill="#dce4eb" rx="0"/>
+<text x="56" y="191" font-size="29" font-weight="700" fill="#122a40" text-anchor="start">完整传输窗口</text>
+<text x="56" y="229" font-size="20" font-weight="400" fill="#53697c" text-anchor="start">首发到末收，含流水线填充。单位为 TB/s。</text>
+<rect x="698" y="175" width="2" height="419" fill="#dce4eb" rx="0"/>
+<text x="742" y="191" font-size="29" font-weight="700" fill="#122a40" text-anchor="start">资源降配后的增量带宽</text>
+<text x="742" y="229" font-size="20" font-weight="400" fill="#53697c" text-anchor="start">192 GB/s 档，每模块 1 → 2 MiB。单位为 TB/s。</text>
+<text x="62" y="284" font-size="21" font-weight="500" fill="#53697c" text-anchor="start">每模块</text>
+<text x="415" y="284" font-size="21" font-weight="700" fill="#2455a6" text-anchor="end">188 GB/s</text>
+<text x="628" y="284" font-size="21" font-weight="700" fill="#2455a6" text-anchor="end">192 GB/s</text>
+<rect x="56" y="296" width="588" height="1" fill="#dce4eb" rx="0"/>
+<text x="64" y="329" font-size="22" font-weight="500" fill="#122a40" text-anchor="start">1 MiB</text>
+<text x="415" y="329" font-size="23" font-weight="400" fill="#30485d" text-anchor="end">2.16822</text>
+<text x="628" y="329" font-size="23" font-weight="400" fill="#30485d" text-anchor="end">2.20128</text>
+<rect x="56" y="344" width="588" height="1" fill="#dce4eb" rx="0"/>
+<text x="64" y="377" font-size="22" font-weight="500" fill="#122a40" text-anchor="start">2 MiB</text>
+<text x="415" y="377" font-size="23" font-weight="400" fill="#30485d" text-anchor="end">2.51995</text>
+<text x="628" y="377" font-size="23" font-weight="400" fill="#30485d" text-anchor="end">2.56472</text>
+<rect x="56" y="392" width="588" height="1" fill="#dce4eb" rx="0"/>
+<text x="64" y="425" font-size="22" font-weight="500" fill="#122a40" text-anchor="start">16 MiB</text>
+<text x="415" y="425" font-size="23" font-weight="400" fill="#30485d" text-anchor="end">2.93681</text>
+<text x="628" y="425" font-size="23" font-weight="400" fill="#30485d" text-anchor="end">2.99780</text>
+<rect x="56" y="440" width="588" height="1" fill="#dce4eb" rx="0"/>
+<text x="64" y="473" font-size="22" font-weight="500" fill="#122a40" text-anchor="start">32 MiB</text>
+<text x="415" y="473" font-size="23" font-weight="400" fill="#30485d" text-anchor="end">2.97193</text>
+<rect x="502" y="447" width="138" height="35" fill="#d9f5eb" rx="5"/>
+<text x="628" y="473" font-size="23" font-weight="700" fill="#006d5f" text-anchor="end">3.03440</text>
+<rect x="56" y="488" width="588" height="1" fill="#dce4eb" rx="0"/>
+<text x="64" y="521" font-size="22" font-weight="500" fill="#122a40" text-anchor="start">128 MiB</text>
+<text x="415" y="521" font-size="23" font-weight="400" fill="#30485d" text-anchor="end">2.99882</text>
+<text x="628" y="521" font-size="23" font-weight="400" fill="#30485d" text-anchor="end">—</text>
+<rect x="56" y="536" width="588" height="1" fill="#dce4eb" rx="0"/>
+<text x="64" y="569" font-size="22" font-weight="500" fill="#122a40" text-anchor="start">160 MiB</text>
+<rect x="289" y="543" width="138" height="35" fill="#d9f5eb" rx="5"/>
+<text x="415" y="569" font-size="23" font-weight="700" fill="#006d5f" text-anchor="end">3.00063</text>
+<text x="628" y="569" font-size="23" font-weight="400" fill="#30485d" text-anchor="end">—</text>
+<text x="742" y="284" font-size="19" font-weight="500" fill="#53697c" text-anchor="start">对照配置</text>
+<text x="1407" y="284" font-size="19" font-weight="500" fill="#53697c" text-anchor="end">模型值</text>
+<text x="954" y="283" font-size="17" font-weight="400" fill="#53697c" text-anchor="middle">0</text>
+<rect x="954" y="296" width="1" height="276" fill="#dce4eb" rx="0"/>
+<text x="1071" y="283" font-size="17" font-weight="400" fill="#53697c" text-anchor="middle">1</text>
+<rect x="1071" y="296" width="1" height="276" fill="#dce4eb" rx="0"/>
+<text x="1188" y="283" font-size="17" font-weight="400" fill="#53697c" text-anchor="middle">2</text>
+<rect x="1188" y="296" width="1" height="276" fill="#dce4eb" rx="0"/>
+<text x="1305" y="283" font-size="17" font-weight="400" fill="#53697c" text-anchor="middle">3</text>
+<rect x="1305" y="296" width="1" height="276" fill="#dce4eb" rx="0"/>
+<text x="742" y="329" font-size="20" font-weight="500" fill="#122a40" text-anchor="start">论文配置近似</text>
+<rect x="954" y="312" width="359.412768350989" height="20" fill="#006d5f" rx="3"/>
+<rect x="1311.4123" y="306" width="4" height="32" fill="#b25012" rx="0"/>
+<text x="1420" y="329" font-size="22" font-weight="600" fill="#122a40" text-anchor="end">3.0719</text>
+<text x="742" y="385" font-size="20" font-weight="500" fill="#122a40" text-anchor="start">端口在途数 16</text>
+<rect x="954" y="368" width="56.24074480711214" height="20" fill="#2455a6" rx="3"/>
+<rect x="1007.926" y="362" width="4" height="32" fill="#b25012" rx="0"/>
+<text x="1420" y="385" font-size="22" font-weight="600" fill="#122a40" text-anchor="end">0.4807</text>
+<text x="742" y="441" font-size="20" font-weight="500" fill="#122a40" text-anchor="start">每 bank 1 plane</text>
+<rect x="954" y="424" width="60.31631858407079" height="20" fill="#2455a6" rx="3"/>
+<rect x="1013.308" y="418" width="4" height="32" fill="#b25012" rx="0"/>
+<text x="1420" y="441" font-size="22" font-weight="600" fill="#122a40" text-anchor="end">0.5155</text>
+<text x="742" y="497" font-size="20" font-weight="500" fill="#122a40" text-anchor="start">每路 TSV 32 GB/s</text>
+<rect x="954" y="480" width="119.808" height="20" fill="#2455a6" rx="3"/>
+<rect x="1069.702" y="474" width="4" height="32" fill="#b25012" rx="0"/>
+<text x="1420" y="497" font-size="22" font-weight="600" fill="#122a40" text-anchor="end">1.0240</text>
+<text x="742" y="553" font-size="20" font-weight="500" fill="#122a40" text-anchor="start">同 bank 串行</text>
+<rect x="954" y="536" width="60.31631858407079" height="20" fill="#2455a6" rx="3"/>
+<text x="1420" y="553" font-size="22" font-weight="600" fill="#122a40" text-anchor="end">0.5155</text>
+<text x="56" y="619" font-size="19" font-weight="400" fill="#53697c" text-anchor="start">绿色底纹标出达到 3.00000 的整窗。横线表示未测。</text>
+<rect x="744" y="599" width="4" height="24" fill="#b25012" rx="0"/>
+<text x="762" y="619" font-size="19" font-weight="400" fill="#53697c" text-anchor="start">棕色标记为 Zhang 等的模拟值。同 bank 串行为本项目对照。</text>
+<rect x="56" y="650" width="1388" height="1" fill="#dce4eb" rx="0"/>
+<text x="56" y="695" font-size="22" font-weight="500" fill="#122a40" text-anchor="start">两种计量回答不同问题。左侧包括首次等待，右侧以两次完成时间之差抵消固定开销。</text>
+<text x="56" y="732" font-size="19" font-weight="400" fill="#53697c" text-anchor="start">E037  ·  EventLab 详细读路径  ·  独立 plane 是架构假设，数据仅描述给定的合成负载。</text>
+</g></svg>

@@ -1,0 +1,76 @@
+{
+  "id": "E034",
+  "slug": "bounded-page-reuse",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H049 覆盖范围且仍在途或驻留的跨批复用，在两组 E032 计时上均减少 NAND 感测、提高 QPS 并降低 P99。",
+  "code_paths": [
+    "experiments/E034_bounded-page-reuse/code/record.py",
+    "experiments/E034_bounded-page-reuse/code/replay.py",
+    "experiments/E034_bounded-page-reuse/code/reuse_clock.cpp",
+    "experiments/E034_bounded-page-reuse/code/score_fixture.py",
+    "experiments/E034_bounded-page-reuse/code/scores.py",
+    "experiments/E034_bounded-page-reuse/code/test_receiver.py",
+    "experiments/E031_spann-segment-submit/code/clock.cpp",
+    "experiments/E031_spann-segment-submit/code/record.py",
+    "experiments/E034_bounded-page-reuse/verification/lifetime_heap.cpp",
+    "experiments/E034_bounded-page-reuse/verification/opportunities.py",
+    "experiments/E034_bounded-page-reuse/verification/replay.py",
+    "experiments/E034_bounded-page-reuse/verification/scores.py"
+  ],
+  "config_paths": [
+    "experiments/E034_bounded-page-reuse/configs/inputs.json",
+    "experiments/E034_bounded-page-reuse/configs/paired.json"
+  ],
+  "analysis_paths": [
+    "experiments/E034_bounded-page-reuse/analysis/paired.py",
+    "experiments/E034_bounded-page-reuse/handoff.md",
+    "experiments/E034_bounded-page-reuse/handoff-receiver.md",
+    "experiments/E034_bounded-page-reuse/handoff-scores.md",
+    "experiments/E034_bounded-page-reuse/analysis/paired.csv",
+    "experiments/E034_bounded-page-reuse/analysis/tail.csv",
+    "experiments/E034_bounded-page-reuse/handoff-review.md"
+  ],
+  "evidence": [
+    {
+      "id": "F315",
+      "kind": "measured",
+      "scope": "冻结的 LAION 30M p35 两遍，1024 条查询重复，CPU 重建实际 FP16 历史返回，对照已归档 GPU 距离。",
+      "claim": "每个模式的 80,870,579 个 FP32 距离和 2,048 组有序 Top-10 相同。确认轮 1,393,532 个候选引用使用前面批次已收到的字节。",
+      "paths": [
+        "experiments/E034_bounded-page-reuse/results/scores-002/raw/scores.json",
+        "experiments/E034_bounded-page-reuse/results/scores-002/raw/scores.csv",
+        "experiments/E034_bounded-page-reuse/results/verify-scores-001/raw/run.log"
+      ]
+    },
+    {
+      "id": "F316",
+      "kind": "derived",
+      "scope": "E032 实际 FIFO 命令流及两轮测得的前缀时点，有限 1024 bank，B64/W2。新增查表开销尚未标定。",
+      "claim": "仅发令点查表零命中。确认轮门铃时捕获原 1,200,132 个机会中的 279,522 个，全部边界少做 581,586 次 NAND 感测（1.87%），QPS +1.82%，P99 −80.19 µs。",
+      "paths": [
+        "experiments/E034_bounded-page-reuse/results/verify-opportunities-001/raw/opportunities.csv",
+        "experiments/E034_bounded-page-reuse/results/replay-001/raw/passes.csv",
+        "experiments/E034_bounded-page-reuse/analysis/paired.csv",
+        "experiments/E034_bounded-page-reuse/results/verify-replay-001/raw/confirm.json"
+      ]
+    },
+    {
+      "id": "F317",
+      "kind": "derived",
+      "scope": "相同两组、每组 524,288 页接收容量，按物理源最后一个读者释放计算。",
+      "claim": "确认轮 505,742 个源平均延长 22.28 ms，最长 270.49 ms。同时延长的峰值 28,712 页，物理占用峰值 822,575 页，容量压力撤销次数为零。",
+      "paths": [
+        "experiments/E034_bounded-page-reuse/results/replay-001/raw/passes.csv",
+        "experiments/E034_bounded-page-reuse/analysis/paired.csv",
+        "experiments/E034_bounded-page-reuse/results/verify-replay-001/raw/confirm.json",
+        "experiments/E034_bounded-page-reuse/results/receiver-unit-002/raw/run.log"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E034_bounded-page-reuse/handoff-review.md"
+  }
+}

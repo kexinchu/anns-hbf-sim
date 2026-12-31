@@ -1,0 +1,105 @@
+{
+  "id": "E031",
+  "slug": "spann-segment-submit",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H045 在同一静态 SPANN 页索引和双批窗口中，按就绪前缀分段发布可使至少一档发布粒度在两遍查询、两次独立采集均提高 QPS 并降低 P99。",
+  "code_paths": [
+    "experiments/E031_spann-segment-submit/code/clock.cpp",
+    "experiments/E031_spann-segment-submit/code/contention_probe.py",
+    "experiments/E031_spann-segment-submit/code/gpu.py",
+    "experiments/E031_spann-segment-submit/code/live_prefix.py",
+    "experiments/E031_spann-segment-submit/code/prefetch_fixture.py",
+    "experiments/E031_spann-segment-submit/code/record.py",
+    "experiments/E031_spann-segment-submit/code/replay.py",
+    "experiments/E031_spann-segment-submit/code/score_check.cu",
+    "experiments/E031_spann-segment-submit/code/scores.py",
+    "experiments/E031_spann-segment-submit/code/segment.cu",
+    "experiments/E031_spann-segment-submit/code/segmented.py",
+    "experiments/E031_spann-segment-submit/code/unit_replay.py",
+    "experiments/E031_spann-segment-submit/code/watch.cu"
+  ],
+  "config_paths": [
+    "experiments/E031_spann-segment-submit/configs/inputs.json",
+    "experiments/E031_spann-segment-submit/configs/paired.json"
+  ],
+  "analysis_paths": [
+    "experiments/E031_spann-segment-submit/analysis/cuda_pairs.csv",
+    "experiments/E031_spann-segment-submit/analysis/decision.csv",
+    "experiments/E031_spann-segment-submit/analysis/figure.py",
+    "experiments/E031_spann-segment-submit/analysis/model_grid.csv",
+    "experiments/E031_spann-segment-submit/analysis/tables.py",
+    "experiments/E031_spann-segment-submit/analysis/tail_batch.csv",
+    "experiments/E031_spann-segment-submit/analysis/tail_batch.py",
+    "experiments/E031_spann-segment-submit/figures/segment-size.png",
+    "experiments/E031_spann-segment-submit/handoff-gpu.md",
+    "experiments/E031_spann-segment-submit/handoff-replay.md",
+    "experiments/E031_spann-segment-submit/handoff-review.md",
+    "experiments/E031_spann-segment-submit/handoff.md",
+    "experiments/E031_spann-segment-submit/verification/fixture.py",
+    "experiments/E031_spann-segment-submit/verification/gpu.py",
+    "experiments/E031_spann-segment-submit/verification/heap.py",
+    "experiments/E031_spann-segment-submit/verification/live.py",
+    "experiments/E031_spann-segment-submit/verification/prefix_heap.cpp",
+    "experiments/E031_spann-segment-submit/verification/rank.py",
+    "experiments/E031_spann-segment-submit/verification/replay.py",
+    "experiments/E031_spann-segment-submit/verification/review.md",
+    "experiments/E031_spann-segment-submit/verification/scores.py"
+  ],
+  "evidence": [
+    {
+      "id": "F302",
+      "kind": "measured",
+      "scope": "RTX 4060 Laptop；LAION 30M、SPANN p35、两遍冻结 B64；CUDA 图、显存中的范围门铃与 CQ。",
+      "claim": "32 批、五档每档 80,870,579 个真实 FP32 距离，10,240 组有序十邻居逐键一致。两批实时路由的独立流在整批结束前读到了正确首段。",
+      "paths": [
+        "experiments/E031_spann-segment-submit/results/scores-001/raw/scores.csv",
+        "experiments/E031_spann-segment-submit/results/scores-001/raw/keys.npz",
+        "experiments/E031_spann-segment-submit/results/live-001/raw/live.json",
+        "experiments/E031_spann-segment-submit/results/verify-scores-001/raw/run.log"
+      ]
+    },
+    {
+      "id": "F303",
+      "kind": "measured",
+      "scope": "RTX 4060 Laptop；LAION 30M、SPANN p35、两遍冻结 B64；CUDA 图、显存中的范围门铃与 CQ。",
+      "claim": "262,144 页确认轮配对首段平均提前 153.95 µs，计费生产图净增 17.73 µs；65,536 页首次更早，整图更慢。",
+      "paths": [
+        "experiments/E031_spann-segment-submit/results/confirm-001/raw/timing.csv",
+        "experiments/E031_spann-segment-submit/results/confirm-001/raw/releases.csv",
+        "experiments/E031_spann-segment-submit/results/verify-index-001/raw/run.log",
+        "experiments/E031_spann-segment-submit/analysis/cuda_pairs.csv"
+      ]
+    },
+    {
+      "id": "F304",
+      "kind": "derived",
+      "scope": "H200 + HBF W2 条件模型，原 QD 20,000/20 µs、两块 524,288 页评分段。全程相同感测数、字节和评分服务；采用同样允许评分准备前发页的整批作为对照。",
+      "claim": "262,144 与 524,288 两轮两遍均提高 QPS、降低 P99。262,144 确认轮为 35,295.09 vs 35,281.07 QPS，P99 4.65961 vs 4.69375 ms。第一笔实际发令早 2.28 µs。",
+      "paths": [
+        "experiments/E031_spann-segment-submit/results/replay-confirm-001/raw/passes.csv",
+        "experiments/E031_spann-segment-submit/results/replay-confirm-001/raw/gates.csv",
+        "experiments/E031_spann-segment-submit/results/verify-clock-001/raw/run.log",
+        "experiments/E031_spann-segment-submit/analysis/decision.csv",
+        "experiments/E031_spann-segment-submit/verification/review.md"
+      ]
+    },
+    {
+      "id": "F305",
+      "kind": "derived",
+      "scope": "H200 + HBF W2 条件模型，原 QD 20,000/20 µs、两块 524,288 页评分段。全程相同感测数、字节和评分服务；采用同样允许评分准备前发页的整批作为对照。 另列 4060 本地 D2D 注入实测。",
+      "claim": "选定粒度实际回传写与精排重叠 407.20 µs/批，评分比无写入多 170.60 µs，原整批多 170.95 µs；本地两批的配对 D2D 并发事件惩罚不作为实物 HBF 系数。",
+      "paths": [
+        "experiments/E031_spann-segment-submit/results/replay-confirm-001/raw/passes.csv",
+        "experiments/E031_spann-segment-submit/results/probe-001/raw/probe.csv",
+        "experiments/E031_spann-segment-submit/results/verify-probe-001/raw/run.log",
+        "experiments/E031_spann-segment-submit/analysis/tail_batch.csv"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E031_spann-segment-submit/verification/review.md"
+  }
+}

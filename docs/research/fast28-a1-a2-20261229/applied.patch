@@ -1,0 +1,32 @@
+diff --git a/sections/background.tex b/sections/background.tex
+index e4f0031..63eea8f 100644
+--- a/sections/background.tex
++++ b/sections/background.tex
+@@ -27,8 +27,10 @@ HBF stacks NAND dies and gives each channel access to a separate set of dies~\ci
+ % HBF 堆叠多颗 NAND 裸片，每个通道可访问其中一组独立的裸片。
+ If a requested page is absent from the die's page buffer, the die must sense the page to read its contents from the flash cells~\cite{hbfsim}.
+ % 若请求的页面不在裸片的页缓冲区中，裸片就需要感测该页，从闪存单元中读出内容。
+-The channel then transfers the requested data to the GPU.
+-% 随后，通道将请求的数据传给 GPU。
++The channel can send the GPU 64~B to 4~KiB per read, all from one page~\cite{ocphbf}.
++% 每次读取时，通道可向 GPU 回传 64 B 至 4 KiB 的数据，且不能跨页。
++The starting address and length must both be multiples of 64~B.
++% 起始地址和读取长度都必须是 64 B 的整数倍。
+ With enough independent requests, HBF can return data on several channels while other dies sense pages.
+ % 当独立请求足够多时，HBF 可以在多个通道上回传数据，同时由其他裸片感测页面。
+ 
+diff --git a/sections/motivation.tex b/sections/motivation.tex
+index 42ef4ed..cc6a6e1 100644
+--- a/sections/motivation.tex
++++ b/sections/motivation.tex
+@@ -56,8 +56,8 @@ RUMMY overlaps transfers from host memory with GPU scoring~\cite{rummy}, and our
+ 
+ We simulated an H200-class GPU with a 7~GiB HBM budget and an HBF page sensing time of $2\,\mu$s.
+ % 我们模拟了 H200 级 GPU，将 HBM 配额设为 7 GiB，HBF 每页感测时间设为 2 微秒。
+-The GPU could receive up to 3~TB/s from HBF.
+-% GPU 从 HBF 接收数据的速率上限为 3 TB/s。
++We modeled 16 HBF channels at 192~GB/s each and capped the GPU's aggregate receive rate at 3~TB/s.
++% 我们模拟了 16 条 HBF 通道，每条为 192 GB/s，并将 GPU 的总接收速率限制为 3 TB/s。
+ We processed one batch at a time, issued separate reads for each query, and disabled refresh.
+ % 我们一次处理一批查询，为每条查询单独发起读取，并关闭刷新。
+ 

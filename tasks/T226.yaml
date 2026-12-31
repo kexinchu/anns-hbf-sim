@@ -1,0 +1,17 @@
+task_id: "T226"
+owner: "nand_reviewer"
+role: "independent-review"
+objective: "从原始地址、时钟和完成记录独立核查 P0-A 至 P0-D"
+dependencies: ["T225", "T227"]
+base_commit: "c58dd196480cca6343c08d92487a59fa3953a584"
+inputs: ["experiments/E061_nand-mqsim/configs/protocol.md", "experiments/E039_gpu-ftl-sg3/results/order-clock-001/run.json", "pins.json"]
+write_scope: ["experiments/E061_nand-mqsim/verification", "tasks/T226.yaml"]
+resources: {"gpu_ids": [], "max_gpu_hours": 0, "network_allowed": true, "cpu_lock": "correctness only"}
+acceptance_criteria: ["严格保留固定输入、两遍费用、各 tR 和仲裁条件", "对照原生事件与逐组账本，吞吐低于目标也如实记录"]
+on_failure: "保留失败证据，按独审意见修复后使用新运行编号"
+deliverables: ["experiments/E061_nand-mqsim/verification/review.md", "experiments/E061_nand-mqsim/verification/matrix-001.json", "experiments/E061_nand-mqsim/verification/native-001.json"]
+report: "experiments/E061_nand-mqsim/verification/review.md"
+handoff: "experiments/E061_nand-mqsim/verification/review.md"
+checks: {"result": "独立重建 E039 输入，核查 30 窗口、33 个原生对照与 10 个错误反例"}
+next_actions: ["独立校准并行度并纳入后台维护敏感性"]
+status: "completed"

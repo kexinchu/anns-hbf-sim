@@ -1,0 +1,93 @@
+{
+  "id": "E029",
+  "slug": "ivf-device-pages",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H043 GPU generation of both IVF–RaBitQ page lists improves conditional full-query throughput in both paired passes at equal answers, equal media work and peak GPU memory <=7 GiB.",
+  "code_paths": [
+    "experiments/E029_ivf-device-pages/code/fixture_test.py",
+    "experiments/E029_ivf-device-pages/code/live.py",
+    "experiments/E029_ivf-device-pages/code/live_fixture_aio.py",
+    "experiments/E029_ivf-device-pages/code/live_host.cpp",
+    "experiments/E029_ivf-device-pages/code/pages.cu",
+    "experiments/E029_ivf-device-pages/code/pages.py",
+    "experiments/E029_ivf-device-pages/code/queue_test.py",
+    "experiments/E029_ivf-device-pages/code/record.py",
+    "experiments/E029_ivf-device-pages/code/replay.py",
+    "experiments/E029_ivf-device-pages/code/sensitivity.py"
+  ],
+  "config_paths": [
+    "experiments/E029_ivf-device-pages/configs/inputs.json",
+    "experiments/E029_ivf-device-pages/configs/paired.json"
+  ],
+  "analysis_paths": [
+    "experiments/E029_ivf-device-pages/handoff-live.md",
+    "experiments/E029_ivf-device-pages/handoff-replay.md",
+    "experiments/E029_ivf-device-pages/handoff.md",
+    "experiments/E029_ivf-device-pages/analysis/stages.csv",
+    "experiments/E029_ivf-device-pages/analysis/stages.py",
+    "experiments/E029_ivf-device-pages/analysis/tables.md",
+    "experiments/E029_ivf-device-pages/analysis/tables.py",
+    "experiments/E029_ivf-device-pages/verification/baselines.py",
+    "experiments/E029_ivf-device-pages/verification/check.py",
+    "experiments/E029_ivf-device-pages/verification/check_fixture.py",
+    "experiments/E029_ivf-device-pages/verification/check_sensitivity.py",
+    "experiments/E029_ivf-device-pages/verification/prior.md",
+    "experiments/E029_ivf-device-pages/verification/review.md",
+    "experiments/E029_ivf-device-pages/verification/verified-gpu-002.json",
+    "experiments/E029_ivf-device-pages/verification/verified-sweep-001.json"
+  ],
+  "evidence": [
+    {
+      "id": "F295",
+      "kind": "measured",
+      "scope": "RTX 4060 Laptop 软件实测 + W1 两波 HBF 回放；LAION 30M IVF–RaBitQ p350，B4，1,024 次独立查询两遍。端点是设备内存代理。",
+      "claim": "四策略逐槽距离与有序 top-10 配对一致，Recall@10 95.3027%，设备显存采样峰值 6.4268 GiB。",
+      "paths": [
+        "experiments/E029_ivf-device-pages/results/gpu-002/raw/outputs.npz",
+        "experiments/E029_ivf-device-pages/results/gpu-002/raw/batches.csv",
+        "experiments/E029_ivf-device-pages/results/gpu-002/raw/summary.json",
+        "experiments/E029_ivf-device-pages/verification/review.md"
+      ]
+    },
+    {
+      "id": "F296",
+      "kind": "derived",
+      "scope": "RTX 4060 Laptop 软件实测 + W1 两波 HBF 回放；LAION 30M IVF–RaBitQ p350，B4，1,024 次独立查询两遍。端点是设备内存代理。",
+      "claim": "GPU 整页相对 NumPy 和预分配 C++ 的合并 QPS 分别变化 +11.50% 和 +2.39%。",
+      "paths": [
+        "experiments/E029_ivf-device-pages/analysis/tables.md",
+        "experiments/E029_ivf-device-pages/results/replay-001/raw/pairs.csv",
+        "experiments/E029_ivf-device-pages/results/gpu-002/raw/batches.csv"
+      ]
+    },
+    {
+      "id": "F297",
+      "kind": "derived",
+      "scope": "RTX 4060 Laptop 软件实测 + W1 两波 HBF 回放；LAION 30M IVF–RaBitQ p350，B4，1,024 次独立查询两遍。端点是设备内存代理。",
+      "claim": "连续区间在感测数相同条件下减少链路字节 82.62%，固定同一软件成本每批仅省介质等待 0.097 µs。",
+      "paths": [
+        "experiments/E029_ivf-device-pages/results/replay-001/raw/summary.csv",
+        "experiments/E029_ivf-device-pages/results/gpu-002/raw/pages.npz",
+        "experiments/E029_ivf-device-pages/verification/review.md"
+      ]
+    },
+    {
+      "id": "F298",
+      "kind": "derived",
+      "scope": "RTX 4060 Laptop 软件实测 + W1 两波 HBF 回放；LAION 30M IVF–RaBitQ p350，B4，1,024 次独立查询两遍。端点是设备内存代理。",
+      "claim": "3×3 情景以同页序、相同真实软件段和 16 通道仲裁扫描感测时间及 QD。默认点逐波时钟与主回放一致。",
+      "paths": [
+        "experiments/E029_ivf-device-pages/results/sweep-001/raw/sensitivity_batches.csv",
+        "experiments/E029_ivf-device-pages/results/sweep-001/raw/sensitivity_summary.csv",
+        "experiments/E029_ivf-device-pages/analysis/tables.md",
+        "experiments/E029_ivf-device-pages/verification/review.md"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E029_ivf-device-pages/verification/review.md"
+  }
+}

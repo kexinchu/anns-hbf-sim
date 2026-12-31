@@ -1,0 +1,13 @@
+task_id: T180
+experiment_id: E050
+owner: bang50
+objective: Measure online per-query and batch-shared GPU page planning on the 14 frozen graph shapes, verify destinations, and hand off serial traces and fence sensitivity
+inputs: [PROJECT.md, experiments/E050_serial-sharing/configs/protocol.md, experiments/E047_h200-comparison/analysis/graph.md, experiments/E049_original-serial/analysis/grid.csv]
+write_scope: [experiments/E050_serial-sharing/code/bang*, experiments/E050_serial-sharing/results/bang-*, experiments/E050_serial-sharing/analysis/bang.md, tasks/T180.yaml]
+status: completed
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+report: experiments/E050_serial-sharing/analysis/bang.md
+checks: [H080, T180]
+verification: local-pass
+log: experiments/E050_serial-sharing/results/bang-check-001/raw/console.log
+handoff: [T183, T184]

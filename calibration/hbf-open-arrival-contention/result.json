@@ -1,0 +1,514 @@
+{
+  "flashlab_commit": "8ab183cc511770649c084eb58b048aabfc60afbc",
+  "flashlab_binary_sha256": "6c907ba20639d73dbd1e8a3e0b5d640fc10adc74a75d02f057f31d14aa3d22a5",
+  "eventlab_library_sha256": "bac7129998e85e65d4c62c84c1c22150f2b0084274b324f785fcf8e22409aa4a",
+  "probe_source_sha256": "eb37eb6a2c36f3b723913450af5f3076368109db7f20ae2d1320bffaa5003f49",
+  "flashlab_options": {
+    "hbf-stacks": 1,
+    "hbf-channels": 2,
+    "hbf-dies-per-channel": 2,
+    "hbf-planes-per-die": 16,
+    "hbf-blocks-per-plane": 64,
+    "hbf-pages-per-block": 256,
+    "hbf-speed-grade": 1,
+    "hbf-gc-low-watermark-pages": 0,
+    "hbf-thermal-enable": false,
+    "hbf-read-ns": 2720
+  },
+  "interval_ns": [
+    4096,
+    512,
+    256,
+    128,
+    64,
+    0
+  ],
+  "traffic": "q0, real first ready frontier only. Offer at i*time apart (0 = all together); no CUDA delay or HBM staging. Each page is unique and cold.",
+  "mapping": "Retain (ch,die,bank) and all identities, pack row IDs within each bank. Directly check original physical address layout at zero interval in both models.",
+  "traces": {
+    "ivf": {
+      "fixture_sha256": "f166e93e8d6467a03ceb7e72afb38427a7fe869453c10107c8d00133ed6edb13",
+      "requests": 256,
+      "banks_used": 62,
+      "max_pages_per_bank": 10,
+      "points": [
+        {
+          "interval_ns": 4096,
+          "eventlab": {
+            "page_response_ns": {
+              "mean": 3061.826000000001,
+              "p50": 3061.826000000001,
+              "p95": 3061.826000000001,
+              "p99": 3061.826000000001,
+              "max": 3061.826000000001
+            },
+            "span_ns": 1047541.826,
+            "peak_outstanding": 1,
+            "finite_burst_GB_per_s": 1.0009872388618113,
+            "senses": 256,
+            "core_transfers": 256,
+            "mean_core_link_wait_ns": 0.0,
+            "core_link_service_ns": 256
+          },
+          "flashlab": {
+            "page_response_ns": {
+              "mean": 3120.8508487654863,
+              "p50": 3120.85084876552,
+              "p95": 3120.850848765578,
+              "p99": 3120.850848765578,
+              "max": 3120.850848765578
+            },
+            "span_ns": 1047600.8508487656,
+            "peak_outstanding": 1,
+            "finite_burst_GB_per_s": 1.0009308403581807,
+            "senses": 256,
+            "mean_reported_stage_ns": {
+              "ingress_queue_wait_work_ns": 0.0,
+              "scheduler_queue_wait_work_ns": 0.0,
+              "ecc_queue_wait_work_ns": 0.0
+            }
+          },
+          "flash_minus_eventlab_p99_ns": 59.02484876557719,
+          "original_layout_pairwise_completion_checked": false
+        },
+        {
+          "interval_ns": 512,
+          "eventlab": {
+            "page_response_ns": {
+              "mean": 3067.451000000001,
+              "p50": 3061.826000000001,
+              "p95": 3061.826000000001,
+              "p99": 3061.826000000001,
+              "max": 4501.826000000001
+            },
+            "span_ns": 135061.826,
+            "peak_outstanding": 6,
+            "finite_burst_GB_per_s": 7.763674096928025,
+            "senses": 256,
+            "core_transfers": 256,
+            "mean_core_link_wait_ns": 0.0,
+            "core_link_service_ns": 256
+          },
+          "flashlab": {
+            "page_response_ns": {
+              "mean": 3125.4758487654253,
+              "p50": 3120.8508487654317,
+              "p95": 3120.8508487654326,
+              "p99": 3120.8508487654326,
+              "max": 4304.850848765433
+            },
+            "span_ns": 134864.85084876543,
+            "peak_outstanding": 7,
+            "finite_burst_GB_per_s": 7.7750132328834205,
+            "senses": 256,
+            "mean_reported_stage_ns": {
+              "ingress_queue_wait_work_ns": 0.0,
+              "scheduler_queue_wait_work_ns": 4.625,
+              "ecc_queue_wait_work_ns": 0.0
+            }
+          },
+          "flash_minus_eventlab_p99_ns": 59.02484876543167,
+          "original_layout_pairwise_completion_checked": false
+        },
+        {
+          "interval_ns": 256,
+          "eventlab": {
+            "page_response_ns": {
+              "mean": 3208.2126718750005,
+              "p50": 3061.826000000001,
+              "p95": 4085.826000000001,
+              "p99": 4961.026,
+              "max": 5269.826000000001
+            },
+            "span_ns": 70549.826,
+            "peak_outstanding": 14,
+            "finite_burst_GB_per_s": 14.862914048859595,
+            "senses": 256,
+            "core_transfers": 256,
+            "mean_core_link_wait_ns": 9.75,
+            "core_link_service_ns": 256
+          },
+          "flashlab": {
+            "page_response_ns": {
+              "mean": 3210.6425154320987,
+              "p50": 3120.8508487654326,
+              "p95": 3792.8508487654326,
+              "p99": 4412.050848765425,
+              "max": 5072.850848765418
+            },
+            "span_ns": 70352.85084876542,
+            "peak_outstanding": 15,
+            "finite_burst_GB_per_s": 14.904527497458204,
+            "senses": 256,
+            "mean_reported_stage_ns": {
+              "ingress_queue_wait_work_ns": 0.0,
+              "scheduler_queue_wait_work_ns": 89.79166666666661,
+              "ecc_queue_wait_work_ns": 0.0
+            }
+          },
+          "flash_minus_eventlab_p99_ns": -548.9751512345747,
+          "original_layout_pairwise_completion_checked": false
+        },
+        {
+          "interval_ns": 128,
+          "eventlab": {
+            "page_response_ns": {
+              "mean": 3877.8671015625005,
+              "p50": 3189.826000000001,
+              "p95": 6869.826000000001,
+              "p99": 9345.77729999999,
+              "max": 9973.826000000001
+            },
+            "span_ns": 39893.826,
+            "peak_outstanding": 35,
+            "finite_burst_GB_per_s": 26.284167379684263,
+            "senses": 256,
+            "core_transfers": 256,
+            "mean_core_link_wait_ns": 66.625,
+            "core_link_service_ns": 256
+          },
+          "flashlab": {
+            "page_response_ns": {
+              "mean": 3690.5175154320987,
+              "p50": 3120.8508487654326,
+              "p95": 6192.850848765433,
+              "p99": 8026.4508487654275,
+              "max": 8752.850848765433
+            },
+            "span_ns": 39184.85084876543,
+            "peak_outstanding": 34,
+            "finite_burst_GB_per_s": 26.75972926493956,
+            "senses": 256,
+            "mean_reported_stage_ns": {
+              "ingress_queue_wait_work_ns": 0.0,
+              "scheduler_queue_wait_work_ns": 569.6666666666664,
+              "ecc_queue_wait_work_ns": 0.0
+            }
+          },
+          "flash_minus_eventlab_p99_ns": -1319.3264512345631,
+          "original_layout_pairwise_completion_checked": false
+        },
+        {
+          "interval_ns": 64,
+          "eventlab": {
+            "page_response_ns": {
+              "mean": 5485.15215625,
+              "p50": 4448.513999999999,
+              "p95": 12086.1635,
+              "p99": 15308.225999999999,
+              "max": 17141.826
+            },
+            "span_ns": 33461.826,
+            "peak_outstanding": 96,
+            "finite_burst_GB_per_s": 31.336484745333383,
+            "senses": 256,
+            "core_transfers": 256,
+            "mean_core_link_wait_ns": 180.625,
+            "core_link_service_ns": 256
+          },
+          "flashlab": {
+            "page_response_ns": {
+              "mean": 4813.109288546454,
+              "p50": 3691.5175154320987,
+              "p95": 9936.850848765433,
+              "p99": 12496.850848765433,
+              "max": 13712.850848765433
+            },
+            "span_ns": 30032.850848765433,
+            "peak_outstanding": 84,
+            "finite_burst_GB_per_s": 34.91430118573322,
+            "senses": 256,
+            "mean_reported_stage_ns": {
+              "ingress_queue_wait_work_ns": 0.0,
+              "scheduler_queue_wait_work_ns": 1692.2584397810217,
+              "ecc_queue_wait_work_ns": 0.0
+            }
+          },
+          "flash_minus_eventlab_p99_ns": -2811.375151234566,
+          "original_layout_pairwise_completion_checked": false
+        },
+        {
+          "interval_ns": 0,
+          "eventlab": {
+            "page_response_ns": {
+              "mean": 11857.5827109375,
+              "p50": 11253.826,
+              "p95": 23061.826,
+              "p99": 27325.025999999987,
+              "max": 32181.826
+            },
+            "span_ns": 32181.826,
+            "peak_outstanding": 256,
+            "finite_burst_GB_per_s": 32.5828621408866,
+            "senses": 256,
+            "core_transfers": 256,
+            "mean_core_link_wait_ns": 567.652890625,
+            "core_link_service_ns": 256
+          },
+          "flashlab": {
+            "page_response_ns": {
+              "mean": 9674.559182098767,
+              "p50": 8917.184182098768,
+              "p95": 19552.350848765433,
+              "p99": 22382.584182098763,
+              "max": 27698.850848765433
+            },
+            "span_ns": 27698.850848765433,
+            "peak_outstanding": 256,
+            "finite_burst_GB_per_s": 37.85629973334205,
+            "senses": 256,
+            "mean_reported_stage_ns": {
+              "ingress_queue_wait_work_ns": 255.0,
+              "scheduler_queue_wait_work_ns": 6298.708333333335,
+              "ecc_queue_wait_work_ns": 0.0
+            }
+          },
+          "flash_minus_eventlab_p99_ns": -4942.441817901225,
+          "original_layout_pairwise_completion_checked": true
+        }
+      ]
+    },
+    "graph-exact": {
+      "fixture_sha256": "accb97520947ec27943404f8372c1b135a379218be66d19700f8cbdbfd2bba1e",
+      "requests": 128,
+      "banks_used": 63,
+      "max_pages_per_bank": 4,
+      "points": [
+        {
+          "interval_ns": 4096,
+          "eventlab": {
+            "page_response_ns": {
+              "mean": 3061.826000000001,
+              "p50": 3061.826000000001,
+              "p95": 3061.826000000001,
+              "p99": 3061.826000000001,
+              "max": 3061.826000000001
+            },
+            "span_ns": 523253.826,
+            "peak_outstanding": 1,
+            "finite_burst_GB_per_s": 1.001976428931071,
+            "senses": 128,
+            "core_transfers": 128,
+            "mean_core_link_wait_ns": 0.0,
+            "core_link_service_ns": 256
+          },
+          "flashlab": {
+            "page_response_ns": {
+              "mean": 3120.8508487653944,
+              "p50": 3120.8508487653817,
+              "p95": 3120.8508487654617,
+              "p99": 3120.8508487654617,
+              "max": 3120.8508487654617
+            },
+            "span_ns": 523312.85084876535,
+            "peak_outstanding": 1,
+            "finite_burst_GB_per_s": 1.0018634152584884,
+            "senses": 128,
+            "mean_reported_stage_ns": {
+              "ingress_queue_wait_work_ns": 0.0,
+              "scheduler_queue_wait_work_ns": 0.0,
+              "ecc_queue_wait_work_ns": 0.0
+            }
+          },
+          "flash_minus_eventlab_p99_ns": 59.024848765460774,
+          "original_layout_pairwise_completion_checked": false
+        },
+        {
+          "interval_ns": 512,
+          "eventlab": {
+            "page_response_ns": {
+              "mean": 3061.826000000001,
+              "p50": 3061.826000000001,
+              "p95": 3061.826000000001,
+              "p99": 3061.826000000001,
+              "max": 3061.826000000001
+            },
+            "span_ns": 68085.826,
+            "peak_outstanding": 6,
+            "finite_burst_GB_per_s": 7.700398611599424,
+            "senses": 128,
+            "core_transfers": 128,
+            "mean_core_link_wait_ns": 0.0,
+            "core_link_service_ns": 256
+          },
+          "flashlab": {
+            "page_response_ns": {
+              "mean": 3120.850848765432,
+              "p50": 3120.8508487654326,
+              "p95": 3120.8508487654326,
+              "p99": 3120.8508487654326,
+              "max": 3120.8508487654326
+            },
+            "span_ns": 68144.85084876542,
+            "peak_outstanding": 7,
+            "finite_burst_GB_per_s": 7.693728777300546,
+            "senses": 128,
+            "mean_reported_stage_ns": {
+              "ingress_queue_wait_work_ns": 0.0,
+              "scheduler_queue_wait_work_ns": 0.0,
+              "ecc_queue_wait_work_ns": 0.0
+            }
+          },
+          "flash_minus_eventlab_p99_ns": 59.02484876543167,
+          "original_layout_pairwise_completion_checked": false
+        },
+        {
+          "interval_ns": 256,
+          "eventlab": {
+            "page_response_ns": {
+              "mean": 3061.8260000000005,
+              "p50": 3061.826000000001,
+              "p95": 3061.826000000001,
+              "p99": 3061.826000000001,
+              "max": 3061.826000000001
+            },
+            "span_ns": 35573.826,
+            "peak_outstanding": 12,
+            "finite_burst_GB_per_s": 14.738026772830114,
+            "senses": 128,
+            "core_transfers": 128,
+            "mean_core_link_wait_ns": 0.0,
+            "core_link_service_ns": 256
+          },
+          "flashlab": {
+            "page_response_ns": {
+              "mean": 3120.8508487654326,
+              "p50": 3120.8508487654326,
+              "p95": 3120.8508487654326,
+              "p99": 3120.8508487654326,
+              "max": 3120.85084876544
+            },
+            "span_ns": 35632.85084876543,
+            "peak_outstanding": 13,
+            "finite_burst_GB_per_s": 14.713613632128594,
+            "senses": 128,
+            "mean_reported_stage_ns": {
+              "ingress_queue_wait_work_ns": 0.0,
+              "scheduler_queue_wait_work_ns": 0.0,
+              "ecc_queue_wait_work_ns": 0.0
+            }
+          },
+          "flash_minus_eventlab_p99_ns": 59.02484876543167,
+          "original_layout_pairwise_completion_checked": false
+        },
+        {
+          "interval_ns": 128,
+          "eventlab": {
+            "page_response_ns": {
+              "mean": 3093.8270000000007,
+              "p50": 3061.826,
+              "p95": 3317.825999999999,
+              "p99": 3317.8260000000005,
+              "max": 3317.826000000001
+            },
+            "span_ns": 19317.826,
+            "peak_outstanding": 25,
+            "finite_burst_GB_per_s": 27.140114006617512,
+            "senses": 128,
+            "core_transfers": 128,
+            "mean_core_link_wait_ns": 30.0,
+            "core_link_service_ns": 256
+          },
+          "flashlab": {
+            "page_response_ns": {
+              "mean": 3120.8508487654326,
+              "p50": 3120.8508487654326,
+              "p95": 3120.8508487654326,
+              "p99": 3120.8508487654326,
+              "max": 3120.8508487654326
+            },
+            "span_ns": 19376.850848765433,
+            "peak_outstanding": 25,
+            "finite_burst_GB_per_s": 27.05744107192755,
+            "senses": 128,
+            "mean_reported_stage_ns": {
+              "ingress_queue_wait_work_ns": 0.0,
+              "scheduler_queue_wait_work_ns": 0.0,
+              "ecc_queue_wait_work_ns": 0.0
+            }
+          },
+          "flash_minus_eventlab_p99_ns": -196.97515123456787,
+          "original_layout_pairwise_completion_checked": false
+        },
+        {
+          "interval_ns": 64,
+          "eventlab": {
+            "page_response_ns": {
+              "mean": 3823.953890625,
+              "p50": 3447.192,
+              "p95": 4917.825999999999,
+              "p99": 5076.632,
+              "max": 5461.825999999999
+            },
+            "span_ns": 12757.826,
+            "peak_outstanding": 62,
+            "finite_burst_GB_per_s": 41.0954029315026,
+            "senses": 128,
+            "core_transfers": 128,
+            "mean_core_link_wait_ns": 188.25,
+            "core_link_service_ns": 256
+          },
+          "flashlab": {
+            "page_response_ns": {
+              "mean": 3515.100848765433,
+              "p50": 3323.5175154320987,
+              "p95": 3984.8508487654326,
+              "p99": 4000.424182098767,
+              "max": 4560.850848765433
+            },
+            "span_ns": 12112.850848765433,
+            "peak_outstanding": 58,
+            "finite_burst_GB_per_s": 43.28361725459837,
+            "senses": 128,
+            "mean_reported_stage_ns": {
+              "ingress_queue_wait_work_ns": 0.0,
+              "scheduler_queue_wait_work_ns": 394.2500000000003,
+              "ecc_queue_wait_work_ns": 0.0
+            }
+          },
+          "flash_minus_eventlab_p99_ns": -1076.2078179012328,
+          "original_layout_pairwise_completion_checked": false
+        },
+        {
+          "interval_ns": 0,
+          "eventlab": {
+            "page_response_ns": {
+              "mean": 7164.265062500001,
+              "p50": 7072.514,
+              "p95": 11182.907599999997,
+              "p99": 12112.706,
+              "max": 13461.826
+            },
+            "span_ns": 13461.826,
+            "peak_outstanding": 128,
+            "finite_burst_GB_per_s": 38.94627667895871,
+            "senses": 128,
+            "core_transfers": 128,
+            "mean_core_link_wait_ns": 1055.0,
+            "core_link_service_ns": 256
+          },
+          "flashlab": {
+            "page_response_ns": {
+              "mean": 5961.642515432098,
+              "p50": 5890.517515432099,
+              "p95": 8990.117515432103,
+              "p99": 9224.477515432105,
+              "max": 11280.850848765433
+            },
+            "span_ns": 11280.850848765433,
+            "peak_outstanding": 128,
+            "finite_burst_GB_per_s": 46.47592695167827,
+            "senses": 128,
+            "mean_reported_stage_ns": {
+              "ingress_queue_wait_work_ns": 127.0,
+              "scheduler_queue_wait_work_ns": 2713.7916666666665,
+              "ecc_queue_wait_work_ns": 0.0
+            }
+          },
+          "flash_minus_eventlab_p99_ns": -2888.228484567895,
+          "original_layout_pairwise_completion_checked": true
+        }
+      ]
+    }
+  }
+}

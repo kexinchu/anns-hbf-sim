@@ -1,0 +1,19 @@
+task_id: T223
+owner: coordinator
+role: analysis
+objective: "结合 FLINT、HBFresh 与 E033 的回放，核对截图阈值并分析 §2.3 如何解释精排等待"
+dependencies: [T111, T214]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+inputs: [paper/sections/background.tex, experiments/E033_spann-refresh/analysis/closed.csv, experiments/E033_spann-refresh/analysis/threshold.csv, experiments/E033_spann-refresh/analysis/coverage.csv]
+write_scope: [docs/research/fast28-refresh-20261228/, experiments/E033_spann-refresh/experiment.json, experiments/E033_spann-refresh/README.md, experiments/E033_spann-refresh/handoff.md, PROJECT.md, tasks/T223.yaml]
+resources: {gpu_ids: [], max_gpu_hours: 0, network_allowed: true}
+acceptance_criteria:
+  - "区分按块感测触发、连续禁读时长与暴露等页时间"
+  - "配对关闭与 2 ms 条件，按批触发和额外延迟分组，复核脚本可复算"
+on_failure: "未有十万次阈值对应 2 和 4 ms 的记录时不插值"
+report: docs/research/fast28-refresh-20261228/README.md
+handoff: docs/research/fast28-refresh-20261228/README.md
+checks:
+  evidence: "独立复核 237 次触发、95 个未触发实例中 45 个增量超过 1 ms。主稿未变"
+next_actions: ["区分 E033 禁读敏感性与完整迁写机制，对照相同维护量下的调度方案"]
+status: completed

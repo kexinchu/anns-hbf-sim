@@ -1,0 +1,12 @@
+task_id: T178
+experiment_id: E049
+owner: coordinator
+objective: 在统一 H200 与 SG3 上核对原始适配器，移除批内外流水，区分 E039 优化版
+inputs: [PROJECT.md, experiments/E049_original-serial/configs/protocol.md, experiments/E047_h200-comparison/analysis/main/grid.csv]
+write_scope: [experiments/E049_original-serial/, experiments/E047_h200-comparison/README.md, experiments/E047_h200-comparison/code/, experiments/E047_h200-comparison/figures/, experiments/E047_h200-comparison/experiment.json, experiments/E046_motivation-sg3/README.md, PROJECT.md]
+status: completed
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+report: experiments/E049_original-serial/README.md
+checks: [H076, T179, serial-001]
+verification: pass
+log: experiments/E049_original-serial/results/serial-001/raw/console.log

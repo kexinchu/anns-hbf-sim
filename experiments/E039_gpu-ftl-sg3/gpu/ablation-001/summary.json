@@ -1,0 +1,50 @@
+{
+  "task": "T142",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, GPU-c92e615d-4922-b2cd-79f0-68c00e6f81e4, 595.99.02, 8188 MiB, 2 MiB",
+  "started": "2026-12-24T02:39:14.439498+00:00",
+  "code": {
+    "experiments/E039_gpu-ftl-sg3/gpu/device.py": "fa2b962992d8bf7a8d96e2fb72cedb16b93dd480634d3e2f80252488e0e03e59",
+    "experiments/E039_gpu-ftl-sg3/gpu/reference.py": "9b673a72bdebcfaa6bfeec14e7370d5b8045ff94b297b8ee29f99557abe9162a",
+    "experiments/E039_gpu-ftl-sg3/gpu/bench.py": "dbed54787d3e70bfe9db4cee79b3a74c83c726f538693c1ca3c61a9fa17846f9",
+    "src/gpu_ftl.hpp": "9cd9b56fdde6c4c62b102ddaa7e611a40832c233c60a529b9d2ee20b47d2f1b6",
+    "src/gpu_ftl.cu": "84bf6582d2d716dd8e83fa5350089a5b0f018ada59b546b7f8b7cf1b6a472223",
+    "attribution.py": "0c4a17a1f2d78e39bb2109eedf61128cd9379bf9688bef8ba05bc5fb5f5368f1"
+  },
+  "inputs_sha": "da7f81c7c72de0d4662bba407ec51775abece7f79b083aa145ab4e8f1e8fe6a7",
+  "command": [
+    "experiments/E039_gpu-ftl-sg3/gpu/attribution.py",
+    "experiments/E039_gpu-ftl-sg3/gpu/ablation-001"
+  ],
+  "cups": "13.6.0",
+  "numpy": "2.5.5",
+  "cuda": 12090,
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "reserve": "/home/kexin/anns-hbf-sim/build/laion-ivf/scale/data/30m.gpu.lock",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "medians_ms": {
+    "staged_direct": [
+      21.352447509765625,
+      21.445568084716797
+    ],
+    "resident_direct": [
+      20.677631378173828,
+      20.822816848754883
+    ],
+    "resident_graph": [
+      7.518208026885986,
+      7.520256042480469
+    ],
+    "stable_graph": [
+      8.932127952575684,
+      8.928256034851074
+    ]
+  },
+  "status": "completed",
+  "sha": "910df8e8abc2cde0a4659def27e668eba6882f09a73bca970dedf88f38e030f0",
+  "production_sha": "d964f304ec00bd1ad4ffd456898a02a2070a327bdd847e1e21359f561e12358e",
+  "finished": "2026-12-24T02:39:15.192686+00:00"
+}

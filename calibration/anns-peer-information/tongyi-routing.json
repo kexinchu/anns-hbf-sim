@@ -1,0 +1,229 @@
+{
+  "source": "native-search-calls.json Tongyi only; first 32 full sessions",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "sklearn": "1.9.1",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2"
+  },
+  "model": {
+    "name": "sentence-transformers/all-MiniLM-L6-v2",
+    "sha": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "weights_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "encoding": "128-token transformer masked mean pool then unit normalization; CPU float32"
+  },
+  "design": {
+    "base": "first nonempty browser-returned title+snippet per full URL; collapse whitespace; de-duplicate identical passages across URLs; no reply query header or reason text",
+    "same_session_corpus": "all 32 sessions contribute search results and queries",
+    "crossfit_corpus": "separate indexes using 0-based even/odd sessions only, with queries from the opposite half; a URL may occur on both halves",
+    "index": "64 KMeans centroids fit on corpus only, normalized and reassigned by cosine; random_state=731, n_init=3. Exact truth by exhaustive cosine top10; ties stable by corpus order",
+    "private": "first two lists mandatory, then scan rank 3",
+    "chosen": "try own ranks 3..6 already opened by a different query's mandatory top two in the same original search turn; choose best-ranked costing at most own rank 3; otherwise own rank 3; score all chosen rows for focal. Uses no exact hit information",
+    "control": "for each multi-query focal, preserve text and width. 128 controls independently sample B-1 distinct other sessions uniform, then one originally batched search per donor session uniform. Same control test corpus. Seed 91281 for pooled, 91282/3 for held-out; no timestamps or arrivals",
+    "bootstrap": "paired native minus average mixed scalar per focal, 2000 bootstrap draws clustered by contributing query session, denominator summed per resampled session; conditional on fixed indexes, corpus and model",
+    "work": "scored pairs include repeat scoring across queries; union rows count each opened list once per entire real group even for private3. These are static work counts with ideal sharing, not runtime or DRAM traffic",
+    "limitations": "printed snippets condition the candidate corpus. Held-out index removes a query session's personal contributions, changes its retrieval problem, and still uses a benchmark-selected corpus. The actor used an AgentIR retrieval backend that can receive reasoning context. This gate embeds search strings alone. Gold is the local encoder exact top10, not published AgentIR output or judged relevance."
+  },
+  "input_counts": {
+    "matched_return_url_occurrences": 8294,
+    "empty_result_occurrences": 1
+  },
+  "same_session_corpus": {
+    "work_by_index": [
+      {
+        "all_queries": 557,
+        "multi_queries": 142,
+        "multi_search_turns": 36,
+        "nonempty_url_docs": 2786,
+        "indexed_distinct_passages": 2784,
+        "clusters": 64,
+        "min_median_max_list_rows": [
+          12,
+          43.0,
+          82
+        ],
+        "prefix2_exact_hits": 3598,
+        "private3_exact_hits": 4048,
+        "prefix2_union_rows": 44837,
+        "private3_union_rows": 68526,
+        "chosen_union_rows": 67535,
+        "private3_scored_pairs": 80749,
+        "chosen_scored_pairs": 80231
+      }
+    ],
+    "multi_query_metrics": {
+      "peer_prefix_intersects_own_ranks_3_to_6": {
+        "native_total": 78,
+        "native_per_multi_query": 0.5492957746478874,
+        "mixed_per_multi_query_mean": 0.38330765845070425,
+        "native_minus_mixed_cluster_bootstrap_95pct": [
+          -0.02669650709427767,
+          0.3354730373475609
+        ]
+      },
+      "intersection_contains_at_least_one_exact_top10_document": {
+        "native_total": 39,
+        "native_per_multi_query": 0.2746478873239437,
+        "mixed_per_multi_query_mean": 0.11861795774647887,
+        "native_minus_mixed_cluster_bootstrap_95pct": [
+          0.037830594659202355,
+          0.2779861340898473
+        ]
+      },
+      "an_intersecting_list_costs_no_more_than_own_third": {
+        "native_total": 66,
+        "native_per_multi_query": 0.4647887323943662,
+        "mixed_per_multi_query_mean": 0.2464238556338028,
+        "native_minus_mixed_cluster_bootstrap_95pct": [
+          0.03028613817059541,
+          0.36341287801899674
+        ]
+      },
+      "own_third_is_replaced": {
+        "native_total": 24,
+        "native_per_multi_query": 0.16901408450704225,
+        "mixed_per_multi_query_mean": 0.13985475352112675,
+        "native_minus_mixed_cluster_bootstrap_95pct": [
+          -0.08720678116997439,
+          0.13122686002636028
+        ]
+      },
+      "chosen_minus_private3_exact_hits": {
+        "native_total": -8,
+        "native_per_multi_query": -0.056338028169014086,
+        "mixed_per_multi_query_mean": -0.047975352112676055,
+        "native_minus_mixed_cluster_bootstrap_95pct": [
+          -0.1372097909307518,
+          0.07772053491095804
+        ]
+      },
+      "private3_minus_chosen_scored_pairs": {
+        "native_total": 518,
+        "native_per_multi_query": 3.647887323943662,
+        "mixed_per_multi_query_mean": 3.3282900528169015,
+        "native_minus_mixed_cluster_bootstrap_95pct": [
+          -3.6989046223958333,
+          3.3524395402070053
+        ]
+      }
+    },
+    "native_list_only": {
+      "queries": 124,
+      "relevant_extra_list_exists": 29,
+      "relevant_extra_list_exists_mixed_control_mean": 0.1217867943548387,
+      "chosen_minus_private3_exact_hits": -10
+    },
+    "private3_all_query_exact_recall": 0.7267504488330341,
+    "chosen_all_query_exact_recall": 0.725314183123878,
+    "chosen_all_query_exact_hits": 4040
+  },
+  "crossfit_session_disjoint_corpus": {
+    "work_by_index": [
+      {
+        "all_queries": 307,
+        "multi_queries": 84,
+        "multi_search_turns": 21,
+        "nonempty_url_docs": 1437,
+        "indexed_distinct_passages": 1436,
+        "clusters": 64,
+        "min_median_max_list_rows": [
+          4,
+          21.0,
+          59
+        ],
+        "prefix2_exact_hits": 1271,
+        "private3_exact_hits": 1571,
+        "prefix2_union_rows": 13329,
+        "private3_union_rows": 19776,
+        "chosen_union_rows": 19568,
+        "private3_scored_pairs": 23715,
+        "chosen_scored_pairs": 23608
+      },
+      {
+        "all_queries": 250,
+        "multi_queries": 58,
+        "multi_search_turns": 15,
+        "nonempty_url_docs": 1500,
+        "indexed_distinct_passages": 1499,
+        "clusters": 64,
+        "min_median_max_list_rows": [
+          6,
+          21.5,
+          58
+        ],
+        "prefix2_exact_hits": 1224,
+        "private3_exact_hits": 1496,
+        "prefix2_union_rows": 12217,
+        "private3_union_rows": 18089,
+        "chosen_union_rows": 17836,
+        "private3_scored_pairs": 20689,
+        "chosen_scored_pairs": 20568
+      }
+    ],
+    "multi_query_metrics": {
+      "peer_prefix_intersects_own_ranks_3_to_6": {
+        "native_total": 101,
+        "native_per_multi_query": 0.7112676056338029,
+        "mixed_per_multi_query_mean": 0.4236355633802817,
+        "native_minus_mixed_cluster_bootstrap_95pct": [
+          0.1571173765864817,
+          0.4041532245373284
+        ]
+      },
+      "intersection_contains_at_least_one_exact_top10_document": {
+        "native_total": 73,
+        "native_per_multi_query": 0.5140845070422535,
+        "mixed_per_multi_query_mean": 0.2722271126760563,
+        "native_minus_mixed_cluster_bootstrap_95pct": [
+          0.12099606684745179,
+          0.34812385110294114
+        ]
+      },
+      "an_intersecting_list_costs_no_more_than_own_third": {
+        "native_total": 83,
+        "native_per_multi_query": 0.5845070422535211,
+        "mixed_per_multi_query_mean": 0.25462147887323944,
+        "native_minus_mixed_cluster_bootstrap_95pct": [
+          0.18578109370900564,
+          0.46027030127881224
+        ]
+      },
+      "own_third_is_replaced": {
+        "native_total": 17,
+        "native_per_multi_query": 0.11971830985915492,
+        "mixed_per_multi_query_mean": 0.09485035211267606,
+        "native_minus_mixed_cluster_bootstrap_95pct": [
+          -0.04383345295612077,
+          0.08762165850903612
+        ]
+      },
+      "chosen_minus_private3_exact_hits": {
+        "native_total": -15,
+        "native_per_multi_query": -0.1056338028169014,
+        "mixed_per_multi_query_mean": -0.06376540492957747,
+        "native_minus_mixed_cluster_bootstrap_95pct": [
+          -0.11627569289434524,
+          0.03253838544174287
+        ]
+      },
+      "private3_minus_chosen_scored_pairs": {
+        "native_total": 228,
+        "native_per_multi_query": 1.6056338028169015,
+        "mixed_per_multi_query_mean": 1.1524537852112675,
+        "native_minus_mixed_cluster_bootstrap_95pct": [
+          -0.3593951512896825,
+          1.248040773278998
+        ]
+      }
+    },
+    "native_list_only": {
+      "queries": 124,
+      "relevant_extra_list_exists": 61,
+      "relevant_extra_list_exists_mixed_control_mean": 0.28805443548387094,
+      "chosen_minus_private3_exact_hits": -10
+    },
+    "private3_all_query_exact_recall": 0.5506283662477558,
+    "chosen_all_query_exact_recall": 0.547935368043088,
+    "chosen_all_query_exact_hits": 3052
+  }
+}

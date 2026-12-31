@@ -1,0 +1,27 @@
+task_id: T222
+owner: coordinator
+role: analysis
+objective: "核查论文的 SG3 实际介质路径、MQSim 代码与已有跨实现证据，复算严格同 bank 的读吞吐上界"
+dependencies: [T134, T148, T149]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+inputs:
+  - https://www.usenix.org/system/files/conference/fast18/fast18-tavakkol.pdf
+  - https://github.com/CMU-SAFARI/MQSim/tree/51f0f2d3fed92d88ef4a0fa61a38024b07bf9d16
+  - experiments/E039_gpu-ftl-sg3/results/order-clock-001/run.json
+  - experiments/E040_sg3-sustain/results/limits-001/run.json
+  - experiments/E037_hbf-sg3-validation/analysis/verified/service.csv
+  - calibration/slug-hbf-anns/summary.json
+write_scope: [docs/research/mqsim-nand-20261228/, tasks/T222.yaml, PROJECT.md]
+resources: {gpu_ids: [], max_gpu_hours: 0, network_allowed: true}
+acceptance_criteria:
+  - "独立核对 MQSim 源码与本地不同入口，分清实际运行、外部对照和器件假设"
+  - "从 E039 和 E040 归档核对时钟、感测与资源占用，分开两种页序"
+on_failure: "保留不一致，缺少硬件或异源模型不能覆盖的命题不作验证通过声明"
+deliverables: [docs/research/mqsim-nand-20261228/README.md, docs/research/mqsim-nand-20261228/check.py, docs/research/mqsim-nand-20261228/checked.txt]
+report: docs/research/mqsim-nand-20261228/README.md
+handoff: docs/research/mqsim-nand-20261228/README.md
+checks:
+  source: "两位独立审阅者分查 MQSim 与本地路径，复核公开论文与引擎版本"
+  data: "归档复算和独立复核一致。E040 四组命令、计价和资源参数核对。未新增性能运行"
+next_actions: ["普通列表下做并行度与 tR 的交叉对照，另对齐可比的单页和并发读写擦时序"]
+status: completed

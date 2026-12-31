@@ -1,0 +1,562 @@
+[  0%] Building CXX object CMakeFiles/anns_hbm.dir/vendor/HBXim/src/physical/hbm/hbm_device.cpp.o
+[  1%] Building CXX object CMakeFiles/anns_hbm.dir/vendor/HBXim/src/physical/address_heatmap.cpp.o
+[  1%] Linking CXX static library libanns_hbm.a
+[  1%] Built target anns_hbm
+[  2%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/diagnostics/runtime_profile.cpp.o
+[  2%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/configuration/simulation_configuration.cpp.o
+In file included from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/device_driver.hpp:6,
+                 from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/simulation_runner.hpp:3,
+                 from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/configuration/simulation_configuration.hpp:2,
+                 from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/configuration/simulation_configuration.cpp:1:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp: In member function ‘void hbf_eventlab::BufferBudget::release(std::size_t)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp:12:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   12 |         if(!entries_ || bytes>bytes_) throw std::logic_error("buffer accounting underflow"); --entries_; bytes_-=bytes;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp:12:94: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   12 |         if(!entries_ || bytes>bytes_) throw std::logic_error("buffer accounting underflow"); --entries_; bytes_-=bytes;
+      |                                                                                              ^~
+[  3%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/host/host_configuration.cpp.o
+[  3%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/architecture/topology_configuration.cpp.o
+[  4%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/architecture/ucie_profile.cpp.o
+[  4%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/statistics/collector.cpp.o
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp: In function ‘void hbf_eventlab::{anonymous}::counts_json(std::ostream&, const std::map<hbf_eventlab::Op, hbf_eventlab::ResultCounts>&)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:47:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   47 |         if(comma)out<<',';comma=true;const auto& c=counts.at(op);
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:47:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   47 |         if(comma)out<<',';comma=true;const auto& c=counts.at(op);
+      |                           ^~~~~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp: In member function ‘void hbf_eventlab::StatisticsCollector::record(const hbf_eventlab::StatGlobalDefined&)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:61:75: warning: missing initializer for member ‘hbf_eventlab::GlobalTiming::released’ [-Wmissing-field-initializers]
+   61 |     require(globals_.emplace(e.id,GlobalTiming{e.id,e.op,e.bytes,e.release}).second,"statistics: duplicate Global");
+      |                                                                           ^
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:61:75: warning: missing initializer for member ‘hbf_eventlab::GlobalTiming::finished’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:61:75: warning: missing initializer for member ‘hbf_eventlab::GlobalTiming::last_child_finished’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:61:75: warning: missing initializer for member ‘hbf_eventlab::GlobalTiming::reason’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:61:75: warning: missing initializer for member ‘hbf_eventlab::GlobalTiming::offered’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:61:75: warning: missing initializer for member ‘hbf_eventlab::GlobalTiming::registered’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp: In member function ‘void hbf_eventlab::StatisticsCollector::record(const hbf_eventlab::StatWorkDefined&)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:66:79: warning: missing initializer for member ‘hbf_eventlab::LogicalTiming::finished’ [-Wmissing-field-initializers]
+   66 |     require(work_.emplace(e.id,LogicalTiming{e.id,e.parent,e.address,e.content}).second,"statistics: duplicate work");
+      |                                                                               ^
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:66:79: warning: missing initializer for member ‘hbf_eventlab::LogicalTiming::reason’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp: In member function ‘void hbf_eventlab::StatisticsCollector::record(const hbf_eventlab::StatAttemptStarted&)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:101:69: warning: missing initializer for member ‘hbf_eventlab::AttemptTiming::rx_arrival’ [-Wmissing-field-initializers]
+  101 |     require(attempts_.emplace(e.id,AttemptTiming{e.id,e.command,e.at}).second,"statistics: duplicate attempt");note(e.at);
+      |                                                                     ^
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:101:69: warning: missing initializer for member ‘hbf_eventlab::AttemptTiming::accepted’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:101:69: warning: missing initializer for member ‘hbf_eventlab::AttemptTiming::delivered’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:101:69: warning: missing initializer for member ‘hbf_eventlab::AttemptTiming::assessed’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:101:69: warning: missing initializer for member ‘hbf_eventlab::AttemptTiming::status’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:101:69: warning: missing initializer for member ‘hbf_eventlab::AttemptTiming::host_success’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:101:69: warning: missing initializer for member ‘hbf_eventlab::AttemptTiming::unit’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:101:69: warning: missing initializer for member ‘hbf_eventlab::AttemptTiming::queued_at’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:101:69: warning: missing initializer for member ‘hbf_eventlab::AttemptTiming::work’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp: In member function ‘void hbf_eventlab::StatisticsCollector::write_json(std::ostream&, hbf_eventlab::Tick, const std::string&) const’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:205:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  205 |         if(comma)out<<',';comma=true;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:205:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  205 |         if(comma)out<<',';comma=true;
+      |                           ^~~~~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:210:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  210 |         if(comma)out<<',';comma=true;const auto& l=entry.second;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:210:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  210 |         if(comma)out<<',';comma=true;const auto& l=entry.second;
+      |                           ^~~~~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:216:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  216 |         if(comma)out<<',';comma=true;const auto& g=entry.second;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:216:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  216 |         if(comma)out<<',';comma=true;const auto& g=entry.second;
+      |                           ^~~~~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:226:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  226 |         if(comma)out<<',';comma=true;const auto& w=entry.second;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:226:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  226 |         if(comma)out<<',';comma=true;const auto& w=entry.second;
+      |                           ^~~~~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:237:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  237 |         if(comma)out<<',';comma=true;const auto& a=entry.second;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/collector.cpp:237:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  237 |         if(comma)out<<',';comma=true;const auto& a=entry.second;
+      |                           ^~~~~
+[  5%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/statistics/event_stream.cpp.o
+[  5%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/statistics/pending.cpp.o
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/pending.cpp: In member function ‘void hbf_eventlab::StatisticsCollector::write_pending_json(std::ostream&, hbf_eventlab::Tick) const’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/pending.cpp:138:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  138 |         if(comma)out<<',';comma=true;const auto& s=entry.second;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/pending.cpp:138:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  138 |         if(comma)out<<',';comma=true;const auto& s=entry.second;
+      |                           ^~~~~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/pending.cpp:147:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  147 |         if(comma)out<<',';comma=true;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/pending.cpp:147:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  147 |         if(comma)out<<',';comma=true;
+      |                           ^~~~~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/pending.cpp:153:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  153 |         if(comma)out<<',';comma=true;const auto& d=entry.second;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/pending.cpp:153:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  153 |         if(comma)out<<',';comma=true;const auto& d=entry.second;
+      |                           ^~~~~
+[  6%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/statistics/media.cpp.o
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/media.cpp: In member function ‘void hbf_eventlab::StatisticsCollector::write_bank_json(std::ostream&, hbf_eventlab::Tick) const’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/media.cpp:25:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   25 |         if(comma)out<<',';comma=true;const auto& op=entry.second;const auto& a=op.target;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/media.cpp:25:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   25 |         if(comma)out<<',';comma=true;const auto& op=entry.second;const auto& a=op.target;
+      |                           ^~~~~
+[  7%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/statistics/reads.cpp.o
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/reads.cpp: In member function ‘void hbf_eventlab::StatisticsCollector::write_read_json(std::ostream&) const’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/reads.cpp:57:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   57 |         if(comma)out<<',';comma=true;const auto& r=entry.second;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/reads.cpp:57:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   57 |         if(comma)out<<',';comma=true;const auto& r=entry.second;
+      |                           ^~~~~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/reads.cpp:67:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   67 |         if(comma)out<<',';comma=true;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/statistics/reads.cpp:67:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   67 |         if(comma)out<<',';comma=true;
+      |                           ^~~~~
+[  7%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/host/global_request_splitter.cpp.o
+[  8%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/host/retention_store.cpp.o
+[  8%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/host/recovery_manager.cpp.o
+[  9%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/host/host_driver.cpp.o
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/host/host_driver.cpp: In member function ‘hbf_eventlab::SendUnitId hbf_eventlab::HostDriver::add_unit(hbf_eventlab::Op, std::vector<hbf_eventlab::Fragment>, std::optional<hbf_eventlab::ContentKey>, std::optional<unsigned int>, bool, uint64_t)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/host/host_driver.cpp:34:52: warning: missing initializer for member ‘hbf_eventlab::HostDriver::Unit::command’ [-Wmissing-field-initializers]
+   34 |     Unit u{id,op,std::move(fragments),content,group};u.replay=replay;u.pass=pass;
+      |                                                    ^
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/host/host_driver.cpp: In member function ‘void hbf_eventlab::HostDriver::receive(hbf_eventlab::CommandId, const hbf_eventlab::DeliveredResponse&)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/host/host_driver.cpp:388:11: warning: suggest explicit braces to avoid ambiguous ‘else’ [-Wdangling-else]
+  388 |         if(!u.replay)for(const auto& f:u.fragments)
+      |           ^
+[  9%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/host/host_input.cpp.o
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/host/host_input.cpp: In member function ‘void hbf_eventlab::HostDriver::register_input(std::vector<PreparedRequest>)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/host/host_input.cpp:111:139: warning: missing initializer for member ‘hbf_eventlab::WorkResult::reason’ [-Wmissing-field-initializers]
+  111 |         const auto inserted=results_.emplace(r.id,WorkResult{r.id,LogicalResult::Pending,static_cast<std::size_t>(r.bytes/host_unit_bytes)});
+      |                                                                                                                                           ^
+[ 10%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/host/host_indices.cpp.o
+[ 10%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/host/host_storage.cpp.o
+[ 11%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/host/write_retry.cpp.o
+[ 11%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/runtime/simulation_runner.cpp.o
+In file included from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/device_driver.hpp:6,
+                 from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/simulation_runner.hpp:3,
+                 from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/simulation_runner.cpp:1:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp: In member function ‘void hbf_eventlab::BufferBudget::release(std::size_t)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp:12:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   12 |         if(!entries_ || bytes>bytes_) throw std::logic_error("buffer accounting underflow"); --entries_; bytes_-=bytes;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp:12:94: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   12 |         if(!entries_ || bytes>bytes_) throw std::logic_error("buffer accounting underflow"); --entries_; bytes_-=bytes;
+      |                                                                                              ^~
+[ 12%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/runtime/simulation_session.cpp.o
+In file included from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/device_driver.hpp:6,
+                 from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/simulation_runner.hpp:3,
+                 from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/configuration/simulation_configuration.hpp:2,
+                 from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/simulation_session.hpp:2,
+                 from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/simulation_session.cpp:1:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp: In member function ‘void hbf_eventlab::BufferBudget::release(std::size_t)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp:12:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   12 |         if(!entries_ || bytes>bytes_) throw std::logic_error("buffer accounting underflow"); --entries_; bytes_-=bytes;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp:12:94: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   12 |         if(!entries_ || bytes>bytes_) throw std::logic_error("buffer accounting underflow"); --entries_; bytes_-=bytes;
+      |                                                                                              ^~
+[ 12%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/architecture/execution_configuration.cpp.o
+[ 13%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/runtime/bank_cache.cpp.o
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/bank_cache.cpp: In member function ‘hbf_eventlab::ReadResultLease hbf_eventlab::BankCache::pin_fill(hbf_eventlab::CacheFill, uint32_t)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/bank_cache.cpp:56:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   56 |     if(!get(f).filling) throw std::logic_error("not a fill"); return reference(f,offset);
+      |     ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/bank_cache.cpp:56:63: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   56 |     if(!get(f).filling) throw std::logic_error("not a fill"); return reference(f,offset);
+      |                                                               ^~~~~~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/bank_cache.cpp: In member function ‘virtual void hbf_eventlab::BankCache::release(hbf_eventlab::ReadResultId)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/bank_cache.cpp:79:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   79 |     if(--get(it->second.slot).references==0) --protected_; refs_.erase(it);
+      |     ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/bank_cache.cpp:79:60: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   79 |     if(--get(it->second.slot).references==0) --protected_; refs_.erase(it);
+      |                                                            ^~~~~
+[ 13%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/runtime/device_driver.cpp.o
+In file included from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/device_driver.hpp:6,
+                 from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/device_driver.cpp:1:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp: In member function ‘void hbf_eventlab::BufferBudget::release(std::size_t)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp:12:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   12 |         if(!entries_ || bytes>bytes_) throw std::logic_error("buffer accounting underflow"); --entries_; bytes_-=bytes;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp:12:94: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   12 |         if(!entries_ || bytes>bytes_) throw std::logic_error("buffer accounting underflow"); --entries_; bytes_-=bytes;
+      |                                                                                              ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/device_driver.cpp: In member function ‘virtual hbf_eventlab::HandoffResult hbf_eventlab::DeviceDriver::try_submit(const hbf_eventlab::LocalTransaction&, Receiver, hbf_eventlab::IHostPort::AcceptanceObserver)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/device_driver.cpp:152:79: warning: missing initializer for member ‘hbf_eventlab::DeviceDriver::Transaction::wait’ [-Wmissing-field-initializers]
+  152 |     Transaction transaction{id,input,std::move(receiver),std::move(acceptance)};
+      |                                                                               ^
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/device_driver.cpp:152:79: warning: missing initializer for member ‘hbf_eventlab::DeviceDriver::Transaction::read’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/device_driver.cpp:152:79: warning: missing initializer for member ‘hbf_eventlab::DeviceDriver::Transaction::cache_result’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/device_driver.cpp:152:79: warning: missing initializer for member ‘hbf_eventlab::DeviceDriver::Transaction::target’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/device_driver.cpp:152:79: warning: missing initializer for member ‘hbf_eventlab::DeviceDriver::Transaction::egress’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/device_driver.cpp:152:79: warning: missing initializer for member ‘hbf_eventlab::DeviceDriver::Transaction::delivered’ [-Wmissing-field-initializers]
+[ 14%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/architecture/device_description.cpp.o
+[ 14%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/policies/reference_address_layout.cpp.o
+[ 15%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/policies/round_robin_interleaver.cpp.o
+[ 15%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/runtime/zone_mapping.cpp.o
+[ 16%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/runtime/block_replacement.cpp.o
+[ 16%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/runtime/capacity_retirement_coordinator.cpp.o
+[ 17%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/runtime/nand_media_state.cpp.o
+[ 17%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/runtime/write_path.cpp.o
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/write_path.cpp: In member function ‘hbf_eventlab::WriteSubmission hbf_eventlab::WritePath::reject(const hbf_eventlab::HostCommand&, std::optional<hbf_eventlab::LogicalBlockKey>, hbf_eventlab::WriteStatus, uint8_t)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/write_path.cpp:58:68: warning: missing initializer for member ‘hbf_eventlab::WriteSubmission::waits’ [-Wmissing-field-initializers]
+   58 |     return {SubmitResult::Accepted, WriteDisposition::Error, status};
+      |                                                                    ^
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/write_path.cpp: In member function ‘hbf_eventlab::WriteSubmission hbf_eventlab::WritePath::submit(const hbf_eventlab::HostCommand&, const std::vector<hbf_eventlab::Quantity<hbf_eventlab::DataTokenTag> >&)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/src/runtime/write_path.cpp:176:62: warning: missing initializer for member ‘hbf_eventlab::WriteSubmission::waits’ [-Wmissing-field-initializers]
+  176 |     return {SubmitResult::Accepted, disposition, std::nullopt};
+      |                                                              ^
+[ 18%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/runtime/read_path.cpp.o
+[ 19%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/runtime/command_admission.cpp.o
+[ 19%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/runtime/admission_wait_registry.cpp.o
+[ 20%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/runtime/write_assembly.cpp.o
+[ 20%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/runtime/block_write_order.cpp.o
+[ 21%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/infrastructure/event_queue.cpp.o
+[ 21%] Building CXX object eventlab/CMakeFiles/hbf_eventlab.dir/src/policies/read_dispatch.cpp.o
+[ 22%] Linking CXX static library libhbf_eventlab.a
+[ 22%] Built target hbf_eventlab
+[ 23%] Building CXX object CMakeFiles/anns_loop.dir/src/anns_loop.cpp.o
+In file included from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/device_driver.hpp:6,
+                 from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/simulation_runner.hpp:3,
+                 from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/configuration/simulation_configuration.hpp:2,
+                 from /home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/simulation_session.hpp:2,
+                 from /home/kexin/anns-hbf-sim/src/anns_loop.cpp:4:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp: In member function ‘void hbf_eventlab::BufferBudget::release(std::size_t)’:
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp:12:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   12 |         if(!entries_ || bytes>bytes_) throw std::logic_error("buffer accounting underflow"); --entries_; bytes_-=bytes;
+      |         ^~
+/home/kexin/anns-hbf-sim/build-e037-integration/eventlab-overlay/include/hbf_eventlab/runtime/link_buffers.hpp:12:94: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   12 |         if(!entries_ || bytes>bytes_) throw std::logic_error("buffer accounting underflow"); --entries_; bytes_-=bytes;
+      |                                                                                              ^~
+In file included from /home/kexin/anns-hbf-sim/src/bank_adapter.hpp:2,
+                 from /home/kexin/anns-hbf-sim/src/anns_loop.cpp:7:
+/home/kexin/anns-hbf-sim/src/bank_hbm.hpp: In lambda function:
+/home/kexin/anns-hbf-sim/src/bank_hbm.hpp:52:4: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   52 |    if(aa!=bb)return aa;if(!aa&&a.kind!=b.kind)return a.kind<b.kind;
+      |    ^~
+/home/kexin/anns-hbf-sim/src/bank_hbm.hpp:52:24: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   52 |    if(aa!=bb)return aa;if(!aa&&a.kind!=b.kind)return a.kind<b.kind;
+      |                        ^~
+In file included from /home/kexin/anns-hbf-sim/src/anns_loop.cpp:8:
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp: In member function ‘std::string VersionedPages::publish(int, bool)’:
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp:34:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   34 |   if(!event_ready)return "pending";auto&f=frames[it->second.frame];
+      |   ^~
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp:34:36: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   34 |   if(!event_ready)return "pending";auto&f=frames[it->second.frame];
+      |                                    ^~~~
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp: In member function ‘std::string VersionedPages::release(int, bool)’:
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp:54:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   54 |   if(!event_ready)return "pending";auto&f=frames[it->second.frame];--f.pins;leases.erase(it);
+      |   ^~
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp:54:36: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   54 |   if(!event_ready)return "pending";auto&f=frames[it->second.frame];--f.pins;leases.erase(it);
+      |                                    ^~~~
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp:55:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   55 |   if(!f.pins&&f.state=="retired")f=Frame{};return "released";
+      |   ^~
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp:55:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   55 |   if(!f.pins&&f.state=="retired")f=Frame{};return "released";
+      |                                            ^~~~~~
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp: In member function ‘std::string VersionedPages::dirty(int)’:
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp:58:4: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   58 |    if(blocked.count(page/4))return "blocked";if(f.pins)return "busy";f.dirty=true;return "dirty";}return "unavailable";}
+      |    ^~
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp:58:46: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   58 |    if(blocked.count(page/4))return "blocked";if(f.pins)return "busy";f.dirty=true;return "dirty";}return "unavailable";}
+      |                                              ^~
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp: In member function ‘std::string VersionedPages::evict(int)’:
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp:60:4: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   60 |    if(f.pins||f.dirty)return "busy";f=Frame{};return "evicted";}return "unavailable";}
+      |    ^~
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp:60:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   60 |    if(f.pins||f.dirty)return "busy";f=Frame{};return "evicted";}return "unavailable";}
+      |                                     ^
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp: In member function ‘std::string VersionedPages::writeback(int)’:
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp:62:4: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   62 |    if(blocked.count(page/4))return "blocked";if(f.pins)return "busy";if(!f.dirty)return "clean";if(next_write==std::numeric_limits<std::uint64_t>::max()||epochs[page]==std::numeric_limits<std::uint64_t>::max())return "exhausted";f.state="writeback";writebacks[page]={++next_write,++epochs[page],int(&f-frames.data()),f.generation};return "writing";}return "unavailable";}
+      |    ^~
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp:62:46: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   62 |    if(blocked.count(page/4))return "blocked";if(f.pins)return "busy";if(!f.dirty)return "clean";if(next_write==std::numeric_limits<std::uint64_t>::max()||epochs[page]==std::numeric_limits<std::uint64_t>::max())return "exhausted";f.state="writeback";writebacks[page]={++next_write,++epochs[page],int(&f-frames.data()),f.generation};return "writing";}return "unavailable";}
+      |                                              ^~
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp: In member function ‘std::string VersionedPages::written(int, uint64_t, uint64_t, bool, bool)’:
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp:67:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   67 |   if(!ready)return "pending";writebacks.erase(page);f.state="ready";if(success)f.dirty=false;
+      |   ^~
+/home/kexin/anns-hbf-sim/src/versioned_pages.hpp:67:30: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   67 |   if(!ready)return "pending";writebacks.erase(page);f.state="ready";if(success)f.dirty=false;
+      |                              ^~~~~~~~~~
+In file included from /home/kexin/anns-hbf-sim/src/anns_loop.cpp:9:
+/home/kexin/anns-hbf-sim/src/eventlab_page_writeback.hpp: In member function ‘hbf_eventlab::GlobalRequest EventLabPageWriteback::prepare(uint64_t, int, uint64_t, bool)’:
+/home/kexin/anns-hbf-sim/src/eventlab_page_writeback.hpp:16:139: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::group’ [-Wmissing-field-initializers]
+   16 |   return {hbf_eventlab::GlobalRequestId{id},hbf_eventlab::Op::Write,hbf_eventlab::GlobalByteAddress{std::uint64_t(page)*4096},4096,content};
+      |                                                                                                                                           ^
+/home/kexin/anns-hbf-sim/src/eventlab_page_writeback.hpp:16:139: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::after’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/src/eventlab_page_writeback.hpp:16:139: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::expected_content’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/src/eventlab_page_writeback.hpp:16:139: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::offered_at’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/src/eventlab_page_writeback.hpp:16:139: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::write_payload’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp: In member function ‘void Run::admit()’:
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp:116:97: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::group’ [-Wmissing-field-initializers]
+  116 |       el::GlobalRequest r{el::GlobalRequestId{id},el::Op::Read,el::GlobalByteAddress{U(p)*PS},PS};
+      |                                                                                                 ^
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp:116:97: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::after’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp:116:97: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::expected_content’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp:116:97: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::offered_at’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp:116:97: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::write_payload’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp: In member function ‘void Run::finish(int)’:
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp:181:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  181 |     for(int j=0;j<K;j++)std::cout<<(j?",":"")<<scores[j].second;std::cout<<"]}\n";done++;
+      |     ^~~
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp:181:65: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  181 |     for(int j=0;j<K;j++)std::cout<<(j?",":"")<<scores[j].second;std::cout<<"]}\n";done++;
+      |                                                                 ^~~
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp: In member function ‘void Run::run()’:
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp:203:135: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::group’ [-Wmissing-field-initializers]
+  203 |     for(int p=0;p<N/PER;p++)hbf.submit(el::GlobalRequest{el::GlobalRequestId{U(p+1)},el::Op::Write,el::GlobalByteAddress{U(p)*PS},PS,1});
+      |                                                                                                                                       ^
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp:203:135: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::after’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp:203:135: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::expected_content’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp:203:135: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::offered_at’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp:203:135: warning: missing initializer for member ‘hbf_eventlab::GlobalRequest::write_payload’ [-Wmissing-field-initializers]
+/home/kexin/anns-hbf-sim/src/anns_loop.cpp:227:92: warning: unused variable ‘f’ [-Wunused-variable]
+  227 |         int t=200000+p;check(pages.begin(t,p)=="accepted","writeback frame admission");int f=pages.fills.at(t).frame;
+      |                                                                                            ^
+[ 23%] Linking CXX executable anns_loop
+[ 23%] Built target anns_loop
+[ 24%] Building CXX object CMakeFiles/hbm_contract.dir/src/hbm_contract.cpp.o
+[ 24%] Linking CXX executable hbm_contract
+[ 24%] Built target hbm_contract
+[ 25%] Building CXX object CMakeFiles/graph_page_server.dir/src/graph_page_server.cpp.o
+[ 25%] Linking CXX executable graph_page_server
+[ 25%] Built target graph_page_server
+[ 26%] Building CXX object CMakeFiles/hbf_page_replay.dir/experiments/gpu-execution/readonly-page-merge/hbf-replay/replay.cpp.o
+[ 26%] Linking CXX executable hbf_page_replay
+[ 26%] Built target hbf_page_replay
+[ 27%] Building CXX object CMakeFiles/hbf_stack_thermal_contract.dir/tests/hbf_stack_thermal_contract.cpp.o
+[ 27%] Linking CXX executable hbf_stack_thermal_contract
+[ 27%] Built target hbf_stack_thermal_contract
+[ 28%] Building CXX object CMakeFiles/hbf_thermal_admission_contract.dir/tests/hbf_thermal_admission_contract.cpp.o
+[ 28%] Linking CXX executable hbf_thermal_admission_contract
+[ 28%] Built target hbf_thermal_admission_contract
+[ 29%] Building CXX object CMakeFiles/rolling_page_server.dir/src/rolling_page_server.cpp.o
+[ 29%] Linking CXX executable rolling_page_server
+[ 29%] Built target rolling_page_server
+[ 29%] Building CXX object CMakeFiles/ocp_profile_contract.dir/src/ocp_profile_contract.cpp.o
+[ 30%] Linking CXX executable ocp_profile_contract
+[ 30%] Built target ocp_profile_contract
+[ 31%] Building CXX object CMakeFiles/protocol_probe.dir/src/protocol_probe.cpp.o
+[ 31%] Linking CXX executable protocol_probe
+[ 31%] Built target protocol_probe
+[ 32%] Building CXX object CMakeFiles/anns_loop_concurrent.dir/src/anns_loop.cpp.o
+[ 32%] Linking CXX executable anns_loop_concurrent
+[ 32%] Built target anns_loop_concurrent
+[ 33%] Building CXX object CMakeFiles/resource_contract.dir/src/resource_contract.cpp.o
+[ 33%] Linking CXX executable resource_contract
+[ 33%] Built target resource_contract
+[ 33%] Building CXX object CMakeFiles/deadline_probe.dir/src/deadline_probe.cpp.o
+[ 34%] Linking CXX executable deadline_probe
+[ 34%] Built target deadline_probe
+[ 35%] Building CXX object CMakeFiles/recovery_probe.dir/src/recovery_probe.cpp.o
+[ 35%] Linking CXX executable recovery_probe
+[ 35%] Built target recovery_probe
+[ 36%] Building CXX object CMakeFiles/bank_probe.dir/src/bank_probe.cpp.o
+[ 36%] Linking CXX executable bank_probe
+[ 36%] Built target bank_probe
+[ 37%] Building CXX object CMakeFiles/anns_loop_bank.dir/src/anns_loop.cpp.o
+[ 37%] Linking CXX executable anns_loop_bank
+[ 37%] Built target anns_loop_bank
+[ 38%] Building CXX object CMakeFiles/read_recovery_probe.dir/src/read_recovery_probe.cpp.o
+[ 38%] Linking CXX executable read_recovery_probe
+[ 38%] Built target read_recovery_probe
+[ 39%] Building CXX object CMakeFiles/bank_adapter_contract.dir/src/bank_adapter_contract.cpp.o
+[ 39%] Linking CXX executable bank_adapter_contract
+[ 39%] Built target bank_adapter_contract
+[ 39%] Building CXX object CMakeFiles/page_lifecycle_probe.dir/src/page_lifecycle_probe.cpp.o
+[ 40%] Linking CXX executable page_lifecycle_probe
+[ 40%] Built target page_lifecycle_probe
+[ 40%] Building CXX object CMakeFiles/page_wire_probe.dir/src/page_wire_probe.cpp.o
+[ 41%] Linking CXX executable page_wire_probe
+[ 41%] Built target page_wire_probe
+[ 42%] Building CXX object CMakeFiles/page_writeback_contract.dir/src/page_writeback_contract.cpp.o
+[ 42%] Linking CXX executable page_writeback_contract
+[ 42%] Built target page_writeback_contract
+[ 42%] Building CXX object CMakeFiles/multichannel_race.dir/src/multichannel_race.cpp.o
+[ 43%] Linking CXX executable multichannel_race
+[ 43%] Built target multichannel_race
+[ 43%] Building CXX object CMakeFiles/page_group_probe.dir/src/page_group_probe.cpp.o
+[ 44%] Linking CXX executable page_group_probe
+[ 44%] Built target page_group_probe
+[ 44%] Building CXX object CMakeFiles/page_group_contract.dir/src/page_group_contract.cpp.o
+[ 45%] Linking CXX executable page_group_contract
+[ 45%] Built target page_group_contract
+[ 46%] Building CXX object CMakeFiles/reset_race.dir/src/reset_race.cpp.o
+[ 46%] Linking CXX executable reset_race
+[ 46%] Built target reset_race
+[ 46%] Building CXX object CMakeFiles/device_reset_probe.dir/src/device_reset_probe.cpp.o
+[ 47%] Linking CXX executable device_reset_probe
+[ 47%] Built target device_reset_probe
+[ 47%] Building CXX object CMakeFiles/driver_reset_probe.dir/src/driver_reset_probe.cpp.o
+[ 48%] Linking CXX executable driver_reset_probe
+[ 48%] Built target driver_reset_probe
+[ 48%] Building CXX object CMakeFiles/external_reset_probe.dir/src/external_reset_probe.cpp.o
+[ 49%] Linking CXX executable external_reset_probe
+[ 49%] Built target external_reset_probe
+[ 50%] Building CXX object CMakeFiles/aou_probe.dir/src/aou_probe.cpp.o
+[ 50%] Linking CXX executable aou_probe
+[ 50%] Built target aou_probe
+[ 51%] Building CXX object CMakeFiles/ucie_trace.dir/src/ucie_trace.cpp.o
+[ 52%] Linking CXX executable ucie_trace
+[ 52%] Built target ucie_trace
+[ 53%] Building CXX object CMakeFiles/ucie_probe.dir/src/ucie_probe.cpp.o
+[ 53%] Linking CXX executable ucie_probe
+[ 53%] Built target ucie_probe
+[ 53%] Building CXX object CMakeFiles/external_alignment_probe.dir/src/external_alignment_probe.cpp.o
+[ 54%] Linking CXX executable external_alignment_probe
+[ 54%] Built target external_alignment_probe
+[ 55%] Building CXX object CMakeFiles/hbf_detailed_read.dir/src/hbf_detailed_read.cpp.o
+[ 55%] Linking CXX executable hbf_detailed_read
+[ 55%] Built target hbf_detailed_read
+[ 56%] Building CXX object CMakeFiles/paper_curve_probe.dir/src/paper_curve_probe.cpp.o
+[ 56%] Linking CXX executable paper_curve_probe
+[ 56%] Built target paper_curve_probe
+[ 57%] Building CXX object eventlab/CMakeFiles/hbf_eventlab_workload_io.dir/src/adapters/workload_reader.cpp.o
+[ 57%] Linking CXX static library libhbf_eventlab_workload_io.a
+[ 57%] Built target hbf_eventlab_workload_io
+[ 57%] Building CXX object CMakeFiles/fcfs_host_contract.dir/vendor/EventLab/tests/host.cpp.o
+[ 58%] Linking CXX executable fcfs_host_contract
+[ 58%] Built target fcfs_host_contract
+[ 58%] Building CXX object CMakeFiles/fcfs_host_send_policy_contract.dir/vendor/EventLab/tests/host_send_policy.cpp.o
+[ 59%] Linking CXX executable fcfs_host_send_policy_contract
+[ 59%] Built target fcfs_host_send_policy_contract
+[ 59%] Building CXX object CMakeFiles/fcfs_host_retry_contract.dir/vendor/EventLab/tests/host_retry.cpp.o
+[ 60%] Linking CXX executable fcfs_host_retry_contract
+[ 60%] Built target fcfs_host_retry_contract
+[ 60%] Building CXX object CMakeFiles/fcfs_host_incremental_contract.dir/vendor/EventLab/tests/host_incremental.cpp.o
+[ 61%] Linking CXX executable fcfs_host_incremental_contract
+[ 61%] Built target fcfs_host_incremental_contract
+[ 61%] Building CXX object CMakeFiles/fcfs_cursor_contract.dir/src/fcfs_cursor_contract.cpp.o
+[ 62%] Linking CXX executable fcfs_cursor_contract
+[ 62%] Built target fcfs_cursor_contract
+[ 62%] Building CXX object CMakeFiles/fcfs_incremental_retry_contract.dir/src/fcfs_incremental_retry_contract.cpp.o
+[ 63%] Linking CXX executable fcfs_incremental_retry_contract
+[ 63%] Built target fcfs_incremental_retry_contract
+[ 63%] Building CXX object CMakeFiles/mechanism_probe.dir/src/mechanism_probe.cpp.o
+[ 64%] Linking CXX executable mechanism_probe
+[ 64%] Built target mechanism_probe
+[ 65%] Building CXX object CMakeFiles/large_window_probe.dir/src/large_window_probe.cpp.o
+[ 65%] Linking CXX executable large_window_probe
+[ 65%] Built target large_window_probe
+[ 66%] Building CXX object CMakeFiles/link_accounting_probe.dir/src/link_accounting_probe.cpp.o
+[ 67%] Linking CXX executable link_accounting_probe
+[ 67%] Built target link_accounting_probe
+[ 67%] Building CXX object CMakeFiles/link_v3_probe.dir/src/link_v3_probe.cpp.o
+[ 68%] Linking CXX executable link_v3_probe
+[ 68%] Built target link_v3_probe
+[ 69%] Building CXX object CMakeFiles/turnover_probe.dir/src/turnover_probe.cpp.o
+[ 69%] Linking CXX executable turnover_probe
+[ 69%] Built target turnover_probe
+[ 69%] Building CXX object CMakeFiles/link_write_probe.dir/src/link_write_probe.cpp.o
+[ 70%] Linking CXX executable link_write_probe
+[ 70%] Built target link_write_probe
+[ 71%] Building CXX object CMakeFiles/cache_overlap_probe.dir/src/cache_overlap_probe.cpp.o
+[ 71%] Linking CXX executable cache_overlap_probe
+[ 71%] Built target cache_overlap_probe
+[ 72%] Building CXX object CMakeFiles/haven_compute_bounds.dir/src/haven_compute_contract.cpp.o
+[ 72%] Linking CXX executable haven_compute_bounds
+[ 72%] Built target haven_compute_bounds
+[ 73%] Building CXX object CMakeFiles/haven_online_probe.dir/src/haven_online_probe.cpp.o
+[ 73%] Linking CXX executable haven_online_probe
+[ 73%] Built target haven_online_probe
+[ 74%] Building CXX object CMakeFiles/haven_payload_contract.dir/src/haven_payload_contract.cpp.o
+[ 74%] Linking CXX executable haven_payload_contract
+[ 74%] Built target haven_payload_contract
+[ 75%] Building CXX object CMakeFiles/haven_numeric_probe.dir/src/haven_numeric_probe.cpp.o
+[ 75%] Linking CXX executable haven_numeric_probe
+[ 75%] Built target haven_numeric_probe
+[ 76%] Building CXX object CMakeFiles/cache_lease_probe.dir/src/cache_lease_probe.cpp.o
+[ 76%] Linking CXX executable cache_lease_probe
+[ 76%] Built target cache_lease_probe
+[ 77%] Building CXX object CMakeFiles/cache_egress_probe.dir/src/cache_egress_probe.cpp.o
+[ 77%] Linking CXX executable cache_egress_probe
+[ 77%] Built target cache_egress_probe
+[ 78%] Building CXX object CMakeFiles/cache_reset_probe.dir/src/cache_reset_probe.cpp.o
+[ 79%] Linking CXX executable cache_reset_probe
+[ 79%] Built target cache_reset_probe
+[ 80%] Building CXX object CMakeFiles/haven_page_coverage_contract.dir/src/haven_page_coverage_contract.cpp.o
+[ 80%] Linking CXX executable haven_page_coverage_contract
+[ 80%] Built target haven_page_coverage_contract
+[ 81%] Building CXX object CMakeFiles/haven_sort_work_contract.dir/src/haven_sort_work_contract.cpp.o
+[ 81%] Linking CXX executable haven_sort_work_contract
+[ 81%] Built target haven_sort_work_contract
+[ 81%] Building CXX object CMakeFiles/link_backpressure_probe.dir/src/link_backpressure_probe.cpp.o
+[ 82%] Linking CXX executable link_backpressure_probe
+[ 82%] Built target link_backpressure_probe
+[ 82%] Building CXX object CMakeFiles/link_capacity_boundary_probe.dir/src/link_capacity_boundary_probe.cpp.o
+[ 83%] Linking CXX executable link_capacity_boundary_probe
+[ 83%] Built target link_capacity_boundary_probe
+[ 84%] Building CXX object CMakeFiles/bank_idle_contract.dir/src/bank_idle_contract.cpp.o
+[ 84%] Linking CXX executable bank_idle_contract
+[ 84%] Built target bank_idle_contract
+[ 85%] Building CXX object CMakeFiles/hbm_refresh_contract.dir/src/hbm_refresh_contract.cpp.o
+[ 85%] Linking CXX executable hbm_refresh_contract
+[ 85%] Built target hbm_refresh_contract
+[ 86%] Building CXX object CMakeFiles/hbm_same_bank_contract.dir/src/hbm_same_bank_contract.cpp.o
+[ 86%] Linking CXX executable hbm_same_bank_contract
+[ 86%] Built target hbm_same_bank_contract
+[ 86%] Building CXX object CMakeFiles/page_candidate_bridge.dir/page-candidate-small/eventlab_bridge.cpp.o
+[ 87%] Linking CXX executable page_candidate_bridge
+[ 87%] Built target page_candidate_bridge
+[ 88%] Building CXX object CMakeFiles/hbf_read_retry_wire.dir/tests/hbf_read_retry_wire.cpp.o
+[ 88%] Linking CXX executable hbf_read_retry_wire
+[ 88%] Built target hbf_read_retry_wire
+[ 89%] Building CXX object CMakeFiles/hbf_wordline_disturb_contract.dir/tests/hbf_wordline_disturb_contract.cpp.o
+[ 89%] Linking CXX executable hbf_wordline_disturb_contract
+[ 89%] Built target hbf_wordline_disturb_contract
+[ 90%] Building CXX object CMakeFiles/resident_memory_probe.dir/src/resident_memory_probe.cpp.o
+[ 90%] Linking CXX executable resident_memory_probe
+[ 90%] Built target resident_memory_probe
+[ 90%] Building CXX object eventlab/CMakeFiles/hbf_eventlab_tensor_bridge.dir/src/adapters/tensor_access_bridge.cpp.o
+[ 91%] Linking CXX static library libhbf_eventlab_tensor_bridge.a
+[ 91%] Built target hbf_eventlab_tensor_bridge
+[ 92%] Building CXX object eventlab/CMakeFiles/hbf_eventlab_tensor_bridge_demo.dir/examples/cpu_tensor_bridge.cpp.o
+[ 92%] Linking CXX executable hbf_eventlab_tensor_bridge_demo
+[ 92%] Built target hbf_eventlab_tensor_bridge_demo
+[ 92%] Building CXX object eventlab/CMakeFiles/hbf_eventlab_runtime_bench.dir/examples/runtime_profile_bench.cpp.o
+[ 93%] Linking CXX executable hbf_eventlab_runtime_bench
+[ 93%] Built target hbf_eventlab_runtime_bench
+[ 93%] Building CXX object eventlab/CMakeFiles/hbf_eventlab_read_wakeup_bench.dir/examples/read_wakeup_bench.cpp.o
+[ 94%] Linking CXX executable hbf_eventlab_read_wakeup_bench
+[ 94%] Built target hbf_eventlab_read_wakeup_bench
+[ 94%] Building CXX object eventlab/CMakeFiles/hbf_eventlab_demo.dir/examples/foundations_demo.cpp.o
+[ 95%] Linking CXX executable hbf_eventlab_demo
+[ 95%] Built target hbf_eventlab_demo
+[ 95%] Building CXX object eventlab/CMakeFiles/hbf_eventlab_device_demo.dir/examples/device_loop_demo.cpp.o
+[ 96%] Linking CXX executable hbf_eventlab_device_demo
+[ 96%] Built target hbf_eventlab_device_demo
+[ 96%] Building CXX object eventlab/CMakeFiles/hbf_eventlab_cli.dir/examples/minimal_loop.cpp.o
+[ 97%] Linking CXX executable hbf_eventlab_cli
+[ 97%] Built target hbf_eventlab_cli
+[ 97%] Building CXX object eventlab/CMakeFiles/hbf_eventlab_incremental_demo.dir/examples/incremental_host.cpp.o
+[ 98%] Linking CXX executable hbf_eventlab_incremental_demo
+[ 98%] Built target hbf_eventlab_incremental_demo
+[ 98%] Building CXX object eventlab/CMakeFiles/hbf_eventlab_session_demo.dir/examples/online_session.cpp.o
+[ 99%] Linking CXX executable hbf_eventlab_session_demo
+[ 99%] Built target hbf_eventlab_session_demo
+[ 99%] Building CXX object eventlab/CMakeFiles/hbf_eventlab_bounded_demo.dir/examples/bounded_input.cpp.o
+[100%] Linking CXX executable hbf_eventlab_bounded_demo
+[100%] Built target hbf_eventlab_bounded_demo

@@ -1,0 +1,52 @@
+{
+  "task_id": "T128",
+  "role": "verifier",
+  "owner": "profile_check",
+  "objective": "独立复算 E036、E032 与 3 TB/s 的容量、信用及吞吐必要条件。",
+  "hypothesis_ids": [],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E036_detailed-hbf-p0/README.md",
+    "docs/research/hbf-accuracy-20261223/README.md"
+  ],
+  "dependencies": [
+    "T127"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "src/",
+    "vendor/",
+    "docs/",
+    "scripts/",
+    "build/",
+    "experiments/",
+    "calibration/",
+    "history/",
+    "公开原文和只读数据"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 1,
+    "performance_runs": 0
+  },
+  "deliverables": [
+    "只读意见汇入 docs/research/hbf-external-calibration-20261223/README.md"
+  ],
+  "acceptance_criteria": [
+    "可追溯到代码、现有数据或一手原文",
+    "区分必要条件、模型结果和设备实测",
+    "仅调研和制定计划，不运行性能实验"
+  ],
+  "on_failure": "记录未能取得的证据、可比性限制和下一步。",
+  "handoff": "docs/research/hbf-external-calibration-20261223/README.md",
+  "status": "completed",
+  "review_date": "2026-12-23",
+  "report": "docs/research/hbf-external-calibration-20261223/README.md",
+  "verification": [
+    "独立复算并复核方案，确认主要数值。修订缓存、双路与四路均分、连续打包、拐点和盲测范围。"
+  ]
+}

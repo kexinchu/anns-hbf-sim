@@ -1,0 +1,52 @@
+{
+  "task_id": "T130",
+  "role": "verifier",
+  "owner": "external_references",
+  "objective": "查证 HBF 论文和不同控制器可重复利用的数据，核对来源重叠、指标与公开工件。",
+  "hypothesis_ids": [],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E036_detailed-hbf-p0/README.md",
+    "docs/research/hbf-accuracy-20261223/README.md"
+  ],
+  "dependencies": [
+    "T127"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "src/",
+    "vendor/",
+    "docs/",
+    "scripts/",
+    "build/",
+    "experiments/",
+    "calibration/",
+    "history/",
+    "公开原文和只读数据"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 1,
+    "performance_runs": 0
+  },
+  "deliverables": [
+    "只读意见汇入 docs/research/hbf-external-calibration-20261223/README.md"
+  ],
+  "acceptance_criteria": [
+    "可追溯到代码、现有数据或一手原文",
+    "区分必要条件、模型结果和设备实测",
+    "仅调研和制定计划，不运行性能实验"
+  ],
+  "on_failure": "记录未能取得的证据、可比性限制和下一步。",
+  "handoff": "docs/research/hbf-external-calibration-20261223/README.md",
+  "status": "completed",
+  "review_date": "2026-12-23",
+  "report": "docs/research/hbf-external-calibration-20261223/README.md",
+  "verification": [
+    "六表与发布清单哈希匹配，复核引用、证据分级与增量计算，澄清行数来源。"
+  ]
+}

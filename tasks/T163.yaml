@@ -1,0 +1,33 @@
+task_id: T163
+owner: coordinator
+role: synthesis
+objective: "整理 FAST 2028 论文思路，区分两份工作树的证据、候选贡献和待验证假设"
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+inputs:
+  - PROJECT.md
+  - experiments/README.md
+  - experiments/E039_gpu-ftl-sg3/README.md
+  - experiments/E040_sg3-sustain/README.md
+  - /home/kexin/.codex/worktrees/2b70/anns-hbf-sim/PROJECT.md
+  - /home/kexin/.codex/worktrees/2b70/anns-hbf-sim/experiments/E045_immutable-refresh/README.md
+read_only_review:
+  maintenance: "核对 2b70 E041–E045 的维护与计时"
+  prior_work: "核对仓内相关工作及可区分的贡献"
+  critical_reader: "核对主检出对照及重复流缓存容量"
+resources:
+  gpu_ids: []
+  cpu_threads: 1
+  max_gpu_hours: 0
+write_scope: [paper/, tasks/T163.yaml, PROJECT.md]
+deliverables: [paper/README.md, paper/evidence.md, paper/figures/refresh.png, paper/2b70.sha256]
+acceptance_criteria:
+  - "逐项核对关键数值、时间起点、来源、适用条件和反例"
+  - "不给跨工作树的路径计算加速比，不更改实验状态"
+on_failure: "在证据说明中保留无法核验的事项和下一步"
+handoff: paper/evidence.md
+status: completed
+report: paper/evidence.md
+checks:
+  main: "40 个实验结构检查通过，E037–E040 严格检查通过"
+  worktree_2b70: "E041–E045 严格检查通过，全库检查因 E001–E027 历史档案缺失未通过"
+  evidence: "复算六组双遍的吞吐、批 P99.9 和排空时间，核对来源指纹及第 107 批事件"

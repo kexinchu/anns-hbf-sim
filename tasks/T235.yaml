@@ -1,0 +1,27 @@
+task_id: T235
+owner: coordinator
+role: synthesis
+objective: "按 T234 的两项挑战写出 §4 System Overview 和 §5 Design 的 FAST 内部讨论稿，图 2 先使用占位示意"
+dependencies: [T233, T234]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+paper_commit: 1bbb02cd982d198ee9a3290c620b3b98b4f9d8a8
+inputs: [paper/main.pdf, paper/main.tex, paper/README.md, paper/evidence.md, paper/sections/motivation.tex, docs/research/fast28-two-challenges-20261229/README.md, docs/research/fast28-a1-a2-20261229/merged.sha256]
+write_scope: [docs/research/fast28-design-20261229/, tasks/T235.yaml, PROJECT.md]
+resources: {gpu_ids: [], max_gpu_hours: 0, network_allowed: true}
+acceptance_criteria:
+  - "当前主稿为基线，两节可独立接入，图文按同一组候选页解释持续供数和刷新干扰，联动过渡单列"
+  - "英文逐句有中文注释，独立初审、修订和复审完成，补丁和 PDF 通过构建检查"
+on_failure: "若论文基线变化，重新核对受影响段落。未证实的硬件支持和持续性能不写成结论"
+deliverables:
+  - docs/research/fast28-design-20261229/preview.pdf
+  - docs/research/fast28-design-20261229/design-only.pdf
+  - docs/research/fast28-design-20261229/bilingual.pdf
+  - docs/research/fast28-design-20261229/latex.zip
+  - docs/research/fast28-design-20261229/changes.md
+  - docs/research/fast28-design-20261229/design.patch
+  - docs/research/fast28-design-20261229/transition.patch
+report: docs/research/fast28-design-20261229/README.md
+handoff: docs/research/fast28-design-20261229/review.md
+checks: {review: "两个独立角色，V2 和排版复审均通过", compilation: "两种预览 make verify，另编译工作表", scope: "原 paper/ 全部非 Git 文件保持原样，无性能运行"}
+next_actions: ["待作者确认设计稿和可选 §3.3 两句过渡后同步正式稿。替换图 2 占位，保留九组对照和稳态验证计划"]
+status: completed

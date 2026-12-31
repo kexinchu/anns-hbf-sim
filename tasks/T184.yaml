@@ -1,0 +1,25 @@
+task_id: T184
+experiment_id: E050
+role: independent-verification
+owner: reviewer
+objective: 复核 L0/L1 页归属、在线计费、容量、模拟结果、选优和敏感性
+hypothesis_ids: [H080]
+inputs: [PROJECT.md, experiments/E049_original-serial/analysis/grid.csv, experiments/E050_serial-sharing/configs/protocol.md, experiments/E050_serial-sharing/configs/interface.md, experiments/E050_serial-sharing/analysis/runs.csv]
+dependencies: [T180, T181, T182, T183]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+write_scope: [experiments/E050_serial-sharing/verification/, tasks/T184.yaml]
+status: completed
+verification: pass
+report: experiments/E050_serial-sharing/verification/review.md
+log: experiments/E050_serial-sharing/verification/run.log
+additional_log: experiments/E050_serial-sharing/verification/extra.log
+checks: [H080, T184, serial-L0-L1, decoded-SQ, BANG-online, selection, parity, sensitivity]
+resources:
+  gpu_ids: []
+  max_gpu_hours: 0
+  network_allowed: false
+commands:
+  - taskset -c 10 env OPENBLAS_NUM_THREADS=1 .venv/bin/python -B -u experiments/E050_serial-sharing/verification/audit.py
+  - taskset -c 10 env OPENBLAS_NUM_THREADS=1 .venv/bin/python -B -u experiments/E050_serial-sharing/verification/extra.py
+exit_code: 0
+handoff: 全量原始核对通过，H080 在已测范围得到支持。详见报告中的计费漂移、尾批和归属限制。协调者更新全局记录与结构检查。

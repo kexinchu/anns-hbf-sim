@@ -1,0 +1,53 @@
+--- independent.py
++++ first-independent.py
+@@ -53,9 +53,6 @@
+     check(mode == 'split' or mode == 'burst' and cfg['burst_cap'], 'burst capability')
+     check(min(dies, banks, cores, tr, rate, qd) > 0 and cores <= dies, 'invalid topology')
+     check(cfg['link_bytes_ns'] == 188 and cfg['response_fixed_ps'] == 100, 'link profile')
+-    check(cfg['request_ps'] == 163 and cfg['core_propagation_ps'] == 0 and cfg['cache_access_ps'] == 100,
+-          'unexpected fixed latency')
+-    check(cfg['physical_banks'] == channels * dies * banks and cfg['pages_per_block'] == 256, 'geometry')
+     bus_ps = ceil_div(4096000, rate)
+ 
+     def physical(page):
+@@ -68,7 +65,6 @@
+         return tuple(row[k] for k in names.split())
+ 
+     parents, submitted, done, parent_axes = {}, [], set(), defaultdict(set)
+-    parent_tail = {}
+     needed, handles = {}, {}
+     command_ids, allocated = set(), set()
+     stage, beats, handoff_time, accept_time = {}, Counter(), {}, {}
+@@ -95,7 +91,7 @@
+             peak_qd = max(peak_qd, len(parents) - len(done))
+             check(peak_qd <= qd, f'{why}: page QD exceeded')
+         elif kind == 'complete':
+-            check(req not in done and not needed[req] and now == parent_tail[req], f'{why}: early/duplicate completion')
++            check(req not in done and not needed[req], f'{why}: early/duplicate completion')
+             done.add(req)
+         elif kind == 'sector':
+             addr, token = fields(row, 'addr token')
+@@ -103,7 +99,6 @@
+             check((req, addr) in beat_ready and beat_ready[req, addr] <= now, f'{why}: sector before beat')
+             check((req, addr) in last_sent and last_sent[req, addr] == now, f'{why}: sector before delivery')
+             needed[req].remove(addr)
+-            parent_tail[req] = now
+         elif kind in ('sense-issue', 'sense-media-finish', 'sense-finish'):
+             pos = fields(row, 'ch die bank block row')
+             bank = pos[:3]
+@@ -220,7 +215,6 @@
+                 raise AssertionError(f'{why}: unexpected event')
+             if kind in ('cache-hit', 'egress-ready', 'response-issue', 'delivered'):
+                 check(row['egress_bytes'] == egress[ch], f'{why}: egress byte ledger')
+-                check(row['egress_entries'] == entries[ch], f'{why}: egress entry ledger')
+             stage[aid] = kind
+     check(submitted == trace, 'changed request sequence or range')
+     sectors = sum(count for _, _, count in trace)
+@@ -232,7 +226,6 @@
+     check(total['requests'] == len(trace) and total['commands'] == commands and
+           total['senses'] == len(sense) and total['cache_hits'] == totals['cache_hits'], 'summary events')
+     check(total['useful_bytes'] == totals['bytes'] == sectors * 64, 'summary bytes')
+-    check(total['beats'] == sectors and total['peak_qd'] == peak_qd == min(qd,len(trace)), 'summary beats/QD')
+     check(total['drained'] and total['elapsed_ps'] == now, 'summary time/drain')
+     bounds = max(bank_count.values()) * tr, max(bus_count.values()) * bus_ps, max(link_cost.values())
+     check(now >= max(bounds), 'violated independent utilization bound')

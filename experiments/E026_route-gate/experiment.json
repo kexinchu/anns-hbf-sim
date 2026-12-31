@@ -1,0 +1,124 @@
+{
+  "id": "E026",
+  "slug": "route-gate",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H037 在 90% 以上普通请求绕过附加判定时，至少一套安全策略可排除部分普通物理页且保持相同有序 Top-10。H038 同一条件下，路由与整列表或半径区间能省至少 1% 的普通物理页。",
+  "code_paths": [
+    "experiments/E026_route-gate/code/oracle.py",
+    "experiments/E026_route-gate/code/oracle_ceiling.py",
+    "experiments/E026_route-gate/code/route.cpp",
+    "experiments/E026_route-gate/code/route.py",
+    "experiments/E026_route-gate/code/tighten.py"
+  ],
+  "config_paths": [
+    "experiments/E026_route-gate/configs/grid.json"
+  ],
+  "analysis_paths": [
+    "experiments/E026_route-gate/analysis/gates.csv",
+    "experiments/E026_route-gate/analysis/prefix.csv",
+    "experiments/E026_route-gate/analysis/report.py",
+    "experiments/E026_route-gate/analysis/thresholds.csv",
+    "experiments/E026_route-gate/figures/route.pdf",
+    "experiments/E026_route-gate/figures/route.png",
+    "experiments/E026_route-gate/handoff-oracle.md",
+    "experiments/E026_route-gate/handoff-review.md",
+    "experiments/E026_route-gate/handoff.md",
+    "experiments/E026_route-gate/verification/ceiling.log",
+    "experiments/E026_route-gate/verification/check.npz",
+    "experiments/E026_route-gate/verification/check_ceiling.py",
+    "experiments/E026_route-gate/verification/check_prefix.py",
+    "experiments/E026_route-gate/verification/check_tight.py",
+    "experiments/E026_route-gate/verification/gatecheck.cpp",
+    "experiments/E026_route-gate/verification/history/tables-dtype.log",
+    "experiments/E026_route-gate/verification/history/tables-dtype.py",
+    "experiments/E026_route-gate/verification/history/tight-dtype.log",
+    "experiments/E026_route-gate/verification/history/tight-dtype.py",
+    "experiments/E026_route-gate/verification/history/tight-mask.log",
+    "experiments/E026_route-gate/verification/history/tight-mask.py",
+    "experiments/E026_route-gate/verification/independent.log",
+    "experiments/E026_route-gate/verification/independent_route.py",
+    "experiments/E026_route-gate/verification/prefix.log",
+    "experiments/E026_route-gate/verification/provenance.log",
+    "experiments/E026_route-gate/verification/provenance.py",
+    "experiments/E026_route-gate/verification/review.md",
+    "experiments/E026_route-gate/verification/route.log",
+    "experiments/E026_route-gate/verification/tables.log",
+    "experiments/E026_route-gate/verification/tables.py",
+    "experiments/E026_route-gate/verification/tight.log"
+  ],
+  "evidence": [
+    {
+      "id": "F270",
+      "kind": "derived",
+      "claim": "路由第十名平方距离不超过 0.2 时，100/2044 普通记录触发，但覆盖 30/32 批。",
+      "paths": [
+        "experiments/E026_route-gate/results/route-001/raw/batches.csv",
+        "experiments/E026_route-gate/analysis/gates.csv",
+        "experiments/E026_route-gate/verification/route.log"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、原始 1024 条记录两遍，E004 位置，CPU 工作量复算，非性能预测。"
+    },
+    {
+      "id": "F271",
+      "kind": "derived",
+      "claim": "同一触发率下整表省 0 页、区间省 1762 页、按行投影省 11288 页，H037 通过。",
+      "paths": [
+        "experiments/E026_route-gate/results/route-001/raw/summary.csv",
+        "experiments/E026_route-gate/analysis/gates.csv",
+        "experiments/E026_route-gate/verification/independent.log"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、原始 1024 条记录两遍，E004 位置，CPU 工作量复算，非性能预测。"
+    },
+    {
+      "id": "F272",
+      "kind": "derived",
+      "claim": "每头 2 B 半径的单头和活跃头收紧策略分别绕过 98.83% 和 94.72% 的普通记录，少读 2718 和 3284 页。",
+      "paths": [
+        "experiments/E026_route-gate/results/tighten-001/raw/tight.npz",
+        "experiments/E026_route-gate/results/tighten-001/raw/summary.csv",
+        "experiments/E026_route-gate/verification/tight.log"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、原始 1024 条记录两遍，E004 位置，CPU 工作量复算，非性能预测。"
+    },
+    {
+      "id": "F273",
+      "kind": "derived",
+      "claim": "只读前十个头的列表，触发条件为 τ≤0.2 时，普通查询 122 的第八个答案缺失。零阈值亦不能直接返回种子。",
+      "paths": [
+        "experiments/E026_route-gate/results/oracle-001/raw/examples.json",
+        "experiments/E026_route-gate/analysis/prefix.csv",
+        "experiments/E026_route-gate/verification/prefix.log"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、原始 1024 条记录两遍，E004 位置，CPU 工作量复算，非性能预测。"
+    },
+    {
+      "id": "F274",
+      "kind": "derived",
+      "claim": "事后已知最短保序前缀可省普通页 55.67%。这依赖未来信息。",
+      "paths": [
+        "experiments/E026_route-gate/results/oracle-001/raw/queries.csv",
+        "experiments/E026_route-gate/analysis/prefix.csv",
+        "experiments/E026_route-gate/verification/prefix.log"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、原始 1024 条记录两遍，E004 位置，CPU 工作量复算，非性能预测。"
+    },
+    {
+      "id": "F275",
+      "kind": "derived",
+      "claim": "按每个引用均大于阈值来删除整表，完美列表最小值下初始阈值至多省 0.2035% 普通页。事先知道首段后或最终阈值可分别省 47.90% 或 60.84%。H038 在实测网格未通过。",
+      "paths": [
+        "experiments/E026_route-gate/results/oracle-002/raw/ceiling.csv",
+        "experiments/E026_route-gate/analysis/thresholds.csv",
+        "experiments/E026_route-gate/figures/route.png",
+        "experiments/E026_route-gate/verification/ceiling.log"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、原始 1024 条记录两遍，E004 位置，CPU 工作量复算，非性能预测。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E026_route-gate/verification/review.md"
+  }
+}

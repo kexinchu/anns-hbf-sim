@@ -1,0 +1,105 @@
+{
+  "gpu": "GeForce RTX 4060 Laptop",
+  "vram_budget_gib": 7,
+  "batch": 4,
+  "batches_in_flight": 1,
+  "hbf": {
+    "channels": 16,
+    "equivalent_read_units_per_channel": 1250,
+    "global_qd": 20000,
+    "page_bytes": 4096,
+    "sense_us": 20,
+    "link_GBs_per_channel": 192
+  },
+  "query": {
+    "shape": [
+      1024,
+      512
+    ],
+    "dtype": "float32",
+    "sha256": "cbd05e552a87abbca24c724a1acb84d5595d83b5c4afca688c648d967779f05b"
+  },
+  "exact_top10_1m": {
+    "shape": [
+      1024,
+      10
+    ],
+    "dtype": "int64",
+    "sha256": "41f95c3ce7438ff887700fa4cf672127669ddb7d6c3e4d6fc4e862e11d7e2aa0"
+  },
+  "exact_top10_30m": {
+    "shape": [
+      1024,
+      10
+    ],
+    "dtype": "int32",
+    "sha256": "e5892f7430bd2faeb52c1b38b36b6899739d012e6964efd9117001b354c0ca16"
+  },
+  "hbf_controller_sha256": "39c1e09aa0002cf436367c35e152d1ec1a2dbdd28d1ed1e7959db30892ea7d57",
+  "sptag_revision": "6529a77c3875d325d55e6812f57ab5dd6116e49a",
+  "bang_revision": "c0ac04c4596a4a189c96173b881596ad00193cbe",
+  "sptag_index": {
+    "heads": 110752,
+    "posting_entries": 2458271,
+    "replication_limit": 3,
+    "query_max_distance_ratio": 1.8,
+    "head_graph_degree": 32
+  },
+  "scale_dataset_shards": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "rummy_reference_revision": "accf7f81996d67460654a7493183af952dc3ff28",
+  "sptag_query_engine": "GPU cuVS 26.06 CAGRA traverses SPTAG head RNG and probes official closure postings repacked as 4096-byte-aligned FP16+ID lists",
+  "hbf_timing": "Measured GPU and host control, actual dependency trace replay. Physical link traffic includes full pages. No batch filling or open-arrival queueing.",
+  "qps_definition": "4,000 divided by mean completed batch service in milliseconds at batch 4 and one batch in flight",
+  "search_metric": "squared L2, set Recall@10 against exhaustive corpus-specific top 10; same held-out queries at both scales",
+  "scales_evaluated": {
+    "BANG-Base": [
+      1
+    ],
+    "SPANN": [
+      1
+    ],
+    "RUMMY-style": [
+      1,
+      30
+    ],
+    "FusionANNS stopping": [
+      1,
+      30
+    ],
+    "IVF-RaBitQ fixed 256 / fixed 96": [
+      1,
+      30
+    ]
+  }
+}

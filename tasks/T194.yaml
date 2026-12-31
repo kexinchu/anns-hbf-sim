@@ -1,0 +1,20 @@
+task_id: T194
+experiment_id: E053
+role: designer
+owner: designer
+objective: 设计并实现两槽连续分界与已准入路由调度，验证同召回有效带宽、吞吐、延迟、额外成本和上界
+hypothesis_ids: [H083]
+inputs: [PROJECT.md, experiments/E039_gpu-ftl-sg3/README.md, experiments/E039_gpu-ftl-sg3/analysis/slot-gaps.md, experiments/E046_motivation-sg3/results/wire64-001/run.json, experiments/E039_gpu-ftl-sg3/results/order-clock-001/run.json]
+write_scope: [experiments/E053_slot-flow/code/, experiments/E053_slot-flow/configs/, experiments/E053_slot-flow/results/, experiments/E053_slot-flow/analysis/, experiments/E053_slot-flow/README.md, tasks/T194.yaml]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+status: completed
+report: experiments/E053_slot-flow/analysis/report.md
+log: experiments/E053_slot-flow/analysis/runs.csv
+resources:
+  gpu_ids: [0]
+  network_allowed: false
+  cpu_threads: 2
+  cpu_lock: /tmp/anns-hbf-e031-cpu.lock
+  gpu_lock: build/laion-ivf/scale/data/30m.gpu.lock
+checks: [protocol-parity, gpu-sq, real-FP16, ordered-top10, 7-GiB, time-conservation, bound, T195]
+handoff: 全量协议归档、配对 GPU 计时与挑战点交给 T195 复核。全局元数据由协调者维护。

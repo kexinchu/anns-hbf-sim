@@ -1,0 +1,342 @@
+{
+  "source": "https://huggingface.co/datasets/robro612/scifact_answerai_colbert_small/tree/56439c5e5429f6ac5357786db850a257ef4a771f",
+  "queries": 32,
+  "working_set": "Same full SciFact database, all 32 sampled queries and exact model top-10 as scifact-oracle.json. At raw depth r per exactly sorted query-token stream drop only documents certain to have appeared under every score tie order.",
+  "groups": "Group all documents by a spherical clustering of mean token embeddings, before seeing queries. Matched controls independently shuffle group memberships preserving every group size. Global uses one group.",
+  "bounds": "First obtain the true final kth and all individual document/query-token maxima for free. For each group of still unseen documents, singleton bound sums the maximum for each query-token independently. Paired bound greedily pairs each successive query token with its least-cosine-similar unpaired partner, and takes the maximum same-document sum for each disjoint pair. Both dominate every true score in the group. The paired bound requires joint information. No summary that cheaply supplies either exact bound online is assumed.",
+  "units": "Pooled counts of query-document pairs. Entire group pruned only under a strict upper bound below the true kth. This shows a limit for particular representations, not an implementable saving, achieved recall, or a clock-time claim.",
+  "seen_note": "Additional study applies the identical group upper bounds exclusively to documents already certain to have appeared. It includes winners in the denominator and assumes no document has yet been fully verified.",
+  "seen_by_depth": {
+    "32": {
+      "global": {
+        "queries": 32,
+        "seen": 9840,
+        "discovered_top10": 299,
+        "singleton_pruned": 0,
+        "paired_pruned": 0,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "semantic_32": {
+        "queries": 32,
+        "seen": 9840,
+        "discovered_top10": 299,
+        "singleton_pruned": 1415,
+        "paired_pruned": 1878,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "shuffled_32": {
+        "queries": 32,
+        "seen": 9840,
+        "discovered_top10": 299,
+        "singleton_pruned": 417,
+        "paired_pruned": 706,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "semantic_128": {
+        "queries": 32,
+        "seen": 9840,
+        "discovered_top10": 299,
+        "singleton_pruned": 4016,
+        "paired_pruned": 4698,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "shuffled_128": {
+        "queries": 32,
+        "seen": 9840,
+        "discovered_top10": 299,
+        "singleton_pruned": 3807,
+        "paired_pruned": 4758,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      }
+    },
+    "128": {
+      "global": {
+        "queries": 32,
+        "seen": 32025,
+        "discovered_top10": 320,
+        "singleton_pruned": 0,
+        "paired_pruned": 0,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "semantic_32": {
+        "queries": 32,
+        "seen": 32025,
+        "discovered_top10": 320,
+        "singleton_pruned": 2065,
+        "paired_pruned": 3568,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "shuffled_32": {
+        "queries": 32,
+        "seen": 32025,
+        "discovered_top10": 320,
+        "singleton_pruned": 103,
+        "paired_pruned": 337,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "semantic_128": {
+        "queries": 32,
+        "seen": 32025,
+        "discovered_top10": 320,
+        "singleton_pruned": 8523,
+        "paired_pruned": 11563,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "shuffled_128": {
+        "queries": 32,
+        "seen": 32025,
+        "discovered_top10": 320,
+        "singleton_pruned": 4173,
+        "paired_pruned": 7266,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      }
+    },
+    "512": {
+      "global": {
+        "queries": 32,
+        "seen": 82985,
+        "discovered_top10": 320,
+        "singleton_pruned": 0,
+        "paired_pruned": 0,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "semantic_32": {
+        "queries": 32,
+        "seen": 82985,
+        "discovered_top10": 320,
+        "singleton_pruned": 3152,
+        "paired_pruned": 7906,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "shuffled_32": {
+        "queries": 32,
+        "seen": 82985,
+        "discovered_top10": 320,
+        "singleton_pruned": 278,
+        "paired_pruned": 637,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "semantic_128": {
+        "queries": 32,
+        "seen": 82985,
+        "discovered_top10": 320,
+        "singleton_pruned": 17880,
+        "paired_pruned": 28738,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "shuffled_128": {
+        "queries": 32,
+        "seen": 82985,
+        "discovered_top10": 320,
+        "singleton_pruned": 5065,
+        "paired_pruned": 11720,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      }
+    }
+  },
+  "by_depth": {
+    "0": {
+      "global": {
+        "queries": 32,
+        "unseen": 165856,
+        "missed_top10": 320,
+        "singleton_pruned": 0,
+        "paired_pruned": 0,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "semantic_32": {
+        "queries": 32,
+        "unseen": 165856,
+        "missed_top10": 320,
+        "singleton_pruned": 14395,
+        "paired_pruned": 28676,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "shuffled_32": {
+        "queries": 32,
+        "unseen": 165856,
+        "missed_top10": 320,
+        "singleton_pruned": 921,
+        "paired_pruned": 2042,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "semantic_128": {
+        "queries": 32,
+        "unseen": 165856,
+        "missed_top10": 320,
+        "singleton_pruned": 54534,
+        "paired_pruned": 80080,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "shuffled_128": {
+        "queries": 32,
+        "unseen": 165856,
+        "missed_top10": 320,
+        "singleton_pruned": 12485,
+        "paired_pruned": 27114,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      }
+    },
+    "32": {
+      "global": {
+        "queries": 32,
+        "unseen": 156016,
+        "missed_top10": 21,
+        "singleton_pruned": 0,
+        "paired_pruned": 0,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "semantic_32": {
+        "queries": 32,
+        "unseen": 156016,
+        "missed_top10": 21,
+        "singleton_pruned": 17413,
+        "paired_pruned": 36036,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "shuffled_32": {
+        "queries": 32,
+        "unseen": 156016,
+        "missed_top10": 21,
+        "singleton_pruned": 2258,
+        "paired_pruned": 8165,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "semantic_128": {
+        "queries": 32,
+        "unseen": 156016,
+        "missed_top10": 21,
+        "singleton_pruned": 61751,
+        "paired_pruned": 92404,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "shuffled_128": {
+        "queries": 32,
+        "unseen": 156016,
+        "missed_top10": 21,
+        "singleton_pruned": 20743,
+        "paired_pruned": 47414,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 1
+      }
+    },
+    "128": {
+      "global": {
+        "queries": 32,
+        "unseen": 133831,
+        "missed_top10": 0,
+        "singleton_pruned": 0,
+        "paired_pruned": 0,
+        "singleton_certifies_all": 0,
+        "paired_certifies_all": 0
+      },
+      "semantic_32": {
+        "queries": 32,
+        "unseen": 133831,
+        "missed_top10": 0,
+        "singleton_pruned": 31638,
+        "paired_pruned": 65747,
+        "singleton_certifies_all": 1,
+        "paired_certifies_all": 2
+      },
+      "shuffled_32": {
+        "queries": 32,
+        "unseen": 133831,
+        "missed_top10": 0,
+        "singleton_pruned": 9038,
+        "paired_pruned": 31011,
+        "singleton_certifies_all": 1,
+        "paired_certifies_all": 2
+      },
+      "semantic_128": {
+        "queries": 32,
+        "unseen": 133831,
+        "missed_top10": 0,
+        "singleton_pruned": 83357,
+        "paired_pruned": 108776,
+        "singleton_certifies_all": 2,
+        "paired_certifies_all": 6
+      },
+      "shuffled_128": {
+        "queries": 32,
+        "unseen": 133831,
+        "missed_top10": 0,
+        "singleton_pruned": 51398,
+        "paired_pruned": 87894,
+        "singleton_certifies_all": 1,
+        "paired_certifies_all": 5
+      }
+    },
+    "512": {
+      "global": {
+        "queries": 32,
+        "unseen": 82871,
+        "missed_top10": 0,
+        "singleton_pruned": 42730,
+        "paired_pruned": 54757,
+        "singleton_certifies_all": 15,
+        "paired_certifies_all": 20
+      },
+      "semantic_32": {
+        "queries": 32,
+        "unseen": 82871,
+        "missed_top10": 0,
+        "singleton_pruned": 75018,
+        "paired_pruned": 81028,
+        "singleton_certifies_all": 20,
+        "paired_certifies_all": 28
+      },
+      "shuffled_32": {
+        "queries": 32,
+        "unseen": 82871,
+        "missed_top10": 0,
+        "singleton_pruned": 67352,
+        "paired_pruned": 80047,
+        "singleton_certifies_all": 17,
+        "paired_certifies_all": 29
+      },
+      "semantic_128": {
+        "queries": 32,
+        "unseen": 82871,
+        "missed_top10": 0,
+        "singleton_pruned": 81793,
+        "paired_pruned": 82772,
+        "singleton_certifies_all": 28,
+        "paired_certifies_all": 30
+      },
+      "shuffled_128": {
+        "queries": 32,
+        "unseen": 82871,
+        "missed_top10": 0,
+        "singleton_pruned": 80411,
+        "paired_pruned": 82780,
+        "singleton_certifies_all": 26,
+        "paired_certifies_all": 31
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+task_id: "T227"
+owner: "coordinator"
+role: "coordination"
+objective: "接入未修改的第三方 MQSim，组织原生事件对照和同设计完整矩阵"
+dependencies: ["T222"]
+base_commit: "c58dd196480cca6343c08d92487a59fa3953a584"
+inputs: ["experiments/E061_nand-mqsim/configs/protocol.md", "experiments/E039_gpu-ftl-sg3/results/order-clock-001/run.json", "pins.json"]
+write_scope: ["PROJECT.md", "README.md", "pins.json", "THIRD_PARTY_NOTICES.md", "licenses/MQSim.txt", "bootstrap.py", "CMakeLists.txt", "cmake/MQSim.cmake", "src/mqsim_nand.hpp", "src/mqsim_nand.cpp", "src/mqsim_nand_probe.cpp", "tests/mqsim_media.py", "tests/nand_mixed_probe.cpp", "experiments/E061_nand-mqsim/code", "experiments/E061_nand-mqsim/configs", "experiments/E061_nand-mqsim/analysis", "experiments/E061_nand-mqsim/results", "experiments/E061_nand-mqsim/README.md", "experiments/E061_nand-mqsim/experiment.json", "tasks/T227.yaml"]
+resources: {"gpu_ids": [], "max_gpu_hours": 0, "network_allowed": true, "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock"}
+acceptance_criteria: ["严格保留固定输入、两遍费用、各 tR 和仲裁条件", "对照原生事件与逐组账本，吞吐低于目标也如实记录"]
+on_failure: "保留失败证据，按独审意见修复后使用新运行编号"
+deliverables: ["experiments/E061_nand-mqsim/README.md", "experiments/E061_nand-mqsim/analysis/matrix-001/summary.csv", "experiments/E061_nand-mqsim/analysis/ctest-001.txt"]
+report: "experiments/E061_nand-mqsim/README.md"
+handoff: "experiments/E061_nand-mqsim/README.md"
+checks: {"result": "固定依赖和输入，完整矩阵排空，151 项回归通过"}
+next_actions: ["独立校准并行度并纳入后台维护敏感性"]
+status: "completed"

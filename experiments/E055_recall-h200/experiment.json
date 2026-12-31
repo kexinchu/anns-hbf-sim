@@ -1,0 +1,100 @@
+{
+  "id": "E055",
+  "slug": "recall-h200",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H085 六种适配器各自至少三个不同实得召回值，并有配置达到 95%。",
+  "code_paths": [
+    "experiments/E055_recall-h200/code/aggregate.py",
+    "experiments/E055_recall-h200/code/bang.py",
+    "experiments/E055_recall-h200/code/cagra_audit.py",
+    "experiments/E055_recall-h200/code/cagra_generate.py",
+    "experiments/E055_recall-h200/code/cagra_recover.py",
+    "experiments/E055_recall-h200/code/cagra_search.cpp",
+    "experiments/E055_recall-h200/code/cagra_trace.py",
+    "experiments/E055_recall-h200/code/charge.cu",
+    "experiments/E055_recall-h200/code/charge.py",
+    "experiments/E055_recall-h200/code/dense.py",
+    "experiments/E055_recall-h200/code/finish.cu",
+    "experiments/E055_recall-h200/code/finish.py",
+    "experiments/E055_recall-h200/code/ivf_export.py",
+    "experiments/E055_recall-h200/code/lists.py",
+    "experiments/E055_recall-h200/code/lists_answers.py",
+    "experiments/E055_recall-h200/code/lists_light.py",
+    "experiments/E055_recall-h200/code/plot.py",
+    "experiments/E055_recall-h200/code/price_graph.py",
+    "experiments/E055_recall-h200/code/record.py",
+    "experiments/E055_recall-h200/code/replay.py",
+    "experiments/E055_recall-h200/verification/verify.py"
+  ],
+  "config_paths": [
+    "experiments/E055_recall-h200/configs/cagra.md",
+    "experiments/E055_recall-h200/configs/dense.md",
+    "experiments/E055_recall-h200/configs/interface.md",
+    "experiments/E055_recall-h200/configs/ivf.md",
+    "experiments/E055_recall-h200/configs/protocol.md"
+  ],
+  "analysis_paths": [
+    "experiments/E055_recall-h200/analysis/anchors.csv",
+    "experiments/E055_recall-h200/analysis/at95.csv",
+    "experiments/E055_recall-h200/analysis/cagra.md",
+    "experiments/E055_recall-h200/analysis/ivf.md",
+    "experiments/E055_recall-h200/analysis/lists.md",
+    "experiments/E055_recall-h200/analysis/points.csv",
+    "experiments/E055_recall-h200/analysis/pricing.md",
+    "experiments/E055_recall-h200/analysis/runs.csv",
+    "experiments/E055_recall-h200/analysis/thresholds_all.csv",
+    "experiments/E055_recall-h200/analysis/thresholds_primary.csv",
+    "experiments/E055_recall-h200/figures/all.pdf",
+    "experiments/E055_recall-h200/figures/all.png",
+    "experiments/E055_recall-h200/figures/detail.pdf",
+    "experiments/E055_recall-h200/figures/detail.png",
+    "experiments/E055_recall-h200/figures/recall-qps-b4.pdf",
+    "experiments/E055_recall-h200/figures/recall-qps-b4.png"
+  ],
+  "evidence": [
+    {
+      "id": "F418",
+      "kind": "derived",
+      "claim": "83 个主配置已满足 H085。补充 33 个设置后共 116 个检索与模拟点。",
+      "scope": "LAION 30M, fixed 1024 queries, B4/W1, 7 GiB, SG3 read-only, calibrated H200 model, adapter-specific",
+      "paths": [
+        "experiments/E055_recall-h200/analysis/points.csv",
+        "experiments/E055_recall-h200/results/aggregate-001/raw/points.csv",
+        "experiments/E055_recall-h200/analysis/anchors.csv",
+        "experiments/E055_recall-h200/code/aggregate.py",
+        "experiments/E055_recall-h200/verification/review.md"
+      ]
+    },
+    {
+      "id": "F419",
+      "kind": "derived",
+      "claim": "固定 B4/W1 达到 95% 时，已测适配器中 SPANN 34 头最高，4,959 QPS。",
+      "scope": "LAION 30M, fixed 1024 queries, B4/W1, 7 GiB, SG3 read-only, calibrated H200 model, adapter-specific",
+      "paths": [
+        "experiments/E055_recall-h200/analysis/at95.csv",
+        "experiments/E055_recall-h200/results/clock-l3-001/raw/spann_p34.json",
+        "experiments/E055_recall-h200/analysis/thresholds_all.csv",
+        "experiments/E055_recall-h200/code/replay.py"
+      ]
+    },
+    {
+      "id": "F420",
+      "kind": "derived",
+      "claim": "CAGRA 扩展扫描 42 步的实得召回为 9743/10240，投影 2329 QPS。",
+      "scope": "LAION 30M, fixed 1024 queries, B4/W1, 7 GiB, SG3 read-only, calibrated H200 model, adapter-specific",
+      "paths": [
+        "experiments/E055_recall-h200/results/clock-c2-001/raw/cagra_i042.json",
+        "experiments/E055_recall-h200/results/dense-001/raw/sweep.csv",
+        "experiments/E055_recall-h200/results/cagra-004/raw/verified.json",
+        "experiments/E055_recall-h200/analysis/cagra.md",
+        "experiments/E055_recall-h200/code/price_graph.py"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E055_recall-h200/verification/review.md"
+  }
+}

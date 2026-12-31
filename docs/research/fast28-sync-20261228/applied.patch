@@ -1,0 +1,193 @@
+diff --git a/paper/Makefile b/paper/Makefile
+--- a/paper/Makefile
++++ b/paper/Makefile
+@@ -8,7 +8,8 @@
+ BUILD     := build
+ TEXMF     := $(BUILD)/texmf
+ MAIN_SRC  := Makefile main.tex usenix.sty references.bib \
+-             sections/introduction.tex sections/background.tex
++             sections/introduction.tex sections/background.tex \
++             tables/storage.tex figures/recall-qps/recall-qps.pdf
+ WORK_SRC  := Makefile main.tex usenix.sty references.bib \
+              notes.tex figures/motivation.tex
+ 
+diff --git a/paper/main.tex b/paper/main.tex
+--- a/paper/main.tex
++++ b/paper/main.tex
+@@ -1,6 +1,6 @@
+ \documentclass[letterpaper,twocolumn,10pt]{article}
+ \usepackage{usenix}
+-\usepackage{booktabs,amsmath}
++\usepackage{booktabs,amsmath,graphicx}
+ \definecolor{ink}{HTML}{163A57}
+ \definecolor{sea}{HTML}{00746F}
+ \definecolor{sand}{HTML}{E8A43D}
+@@ -13,6 +13,9 @@
+ \author{Anonymous authors}
+ \date{}
+ % Internal draft. The optional worksheet is built separately via make worksheet.
++\ifdefined\BuildWorksheet\else
++  \clubpenalty=10000
++\fi
+ \begin{document}
+ \maketitle
+ \ifdefined\BuildWorksheet
+diff --git a/paper/sections/introduction.tex b/paper/sections/introduction.tex
+--- a/paper/sections/introduction.tex
++++ b/paper/sections/introduction.tex
+@@ -22,3 +22,19 @@
+ % T199.05
+ High-bandwidth flash (HBF) can store the original vectors and deliver them over parallel channels when the GPU can request many pages at once~\cite{ocphbf}.
+ % 高带宽闪存（HBF）可以存储原始向量，并在 GPU 能够同时请求大量页面时，通过多个通道并行传回这些向量。
++
++% T201
++In a separate experiment with 30 million vectors, only the configuration with simulated HBF reads met our completion rate target and the 10~ms limit on mean response time (\mbox{Table~\ref{tab:storage}}).
++% 在另一项包含 3,000 万条向量的实验中，只有模拟 HBF 读取的配置同时满足完成速率要求和 10 ms 的平均响应时间上限（表 1）。
++It completed 720 queries per second with a mean response time of 9.11~ms.
++% 该配置每秒完成 720 条查询，平均响应时间为 9.11 ms。
++The original vectors alone fit in host DRAM, occupying 28.61 of the machine’s 31.08~GiB.
++% 原始向量占 28.61 GiB，单独存放时能装入这台机器的 31.08 GiB 主机 DRAM。
++Even if the entire 7~GiB GPU memory budget went to the index, the vectors and the rest of the index would require at least 34.80~GiB of host DRAM.
++% 即使将全部 7 GiB 显存配额用于索引，向量和剩余索引仍至少需要 34.80 GiB 主机 DRAM。
++The NVMe SSD could store the data, but no tested load met both requirements in both trials.
++% NVMe SSD 能存下这些数据，但没有一个已测负载能在两次试验中都满足这两项要求。
++At 1 and 10 million vectors, the highest completion rates came from GPU memory alone and host DRAM with CPU reranking, respectively.
++% 在 100 万和 1,000 万条向量时，每秒完成查询数最高的配置分别为仅用 GPU 显存和使用主机 DRAM 由 CPU 精排。
++
++\input{tables/storage}
+diff --git a/paper/tables/storage.tex b/paper/tables/storage.tex
+new file mode 100644
+--- /dev/null
++++ b/paper/tables/storage.tex
+@@ -0,0 +1,40 @@
++\begin{table*}[t]
++\centering
++\caption{Storage configurations on nested samples of LAION-400M~\cite{laion400m}.
++Each pair reports completed queries per second (QPS) and mean end-to-end response time in milliseconds, both averaged over two trials.
++Bold marks the highest qualifying QPS at each scale.}
++% LAION-400M 嵌套样本上的存储配置对照。
++% 每对数字依次表示每秒完成的查询数（QPS）和以毫秒计的平均端到端响应时间，两项均取两次试验的平均值。
++% 粗体标出各规模下达标配置中最高的 QPS。
++\label{tab:storage}
++\medskip
++\setlength{\tabcolsep}{4pt}
++\renewcommand{\arraystretch}{1.12}
++\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
++\toprule
++& & \multicolumn{2}{c}{GPU only} & \multicolumn{2}{c}{GPU + DRAM} & \multicolumn{2}{c}{GPU + NVMe} & \multicolumn{2}{c@{}}{GPU + simulated HBF} \\
++\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
++Dataset & Recall@10 & QPS & ms & QPS & ms & QPS & ms & \makebox[4.6em][r]{QPS} & ms \\
++\midrule
++LAION-1M  & 95.88\% & \textbf{53,118} & 3.59 & 30,996 & 6.53 & 405 & 7.76 & 13,676 & 8.09 \\
++LAION-10M & 96.92\% & \multicolumn{2}{c}{No fit} & \textbf{7,620} & 8.59 & 367 & 6.49 & 5,888 & 9.60 \\
++LAION-30M & 96.56\% & \multicolumn{2}{c}{No fit} & \multicolumn{2}{c}{No fit} & \multicolumn{2}{c}{No pass} & \textbf{720} & 9.11 \\
++\bottomrule
++\end{tabular*}
++\par\smallskip
++\begin{minipage}{\textwidth}
++At each scale, every run reranked the same 256 candidates per query from the IVF--RaBitQ index~\cite{exrabitq}.
++% 在每个规模下，每次运行都对 IVF–RaBitQ 索引为每条查询选出的同一组 256 个候选进行精排。
++We limited GPU memory to 7~GiB on an RTX 4060 Laptop GPU.
++% 我们将 RTX 4060 Laptop GPU 的显存配额设为 7 GiB。
++The HBF configuration simulated reads without refresh and allowed up to two microbatches in flight.
++% HBF 配置模拟读取时关闭刷新，最多允许两个微批同时在途。
++\par\smallskip
++We discarded the first 20\% of each of two independent 8~s Poisson arrival traces.
++% 我们使用两条独立的 8 秒泊松到达轨迹，每条轨迹均去掉开头的 20%。
++Each trial required a completion rate of at least 97.5\% of the observed arrival rate and a mean response time of at most 10~ms over both the measurement interval and its second half.
++% 每次试验的完成速率须至少达到实际到达速率的 97.5%，且整个测量时段和后半段的平均响应时间均须不超过 10 ms。
++\emph{No fit} indicates insufficient memory for the vectors and index, and \emph{No pass} indicates that no tested load qualified in both trials.
++% No fit 表示相应内存放不下向量和索引，No pass 表示没有已测负载能在两次试验中都达标。
++\end{minipage}
++\end{table*}
+diff --git a/paper/sections/background.tex b/paper/sections/background.tex
+--- a/paper/sections/background.tex
++++ b/paper/sections/background.tex
+@@ -16,6 +16,66 @@
+ % Ko 等人研究了读取依赖和查询组批如何影响 HBF 上的检索。
+ HAVEN moves reranking near HBF to avoid sending the original vectors back to HBM~\cite{haven}.
+ % HAVEN 将精排移到 HBF 附近，从而省去将原始向量传回 HBM 的开销。
++
++\begin{figure}[t]
++  \centering
++  \includegraphics[width=\columnwidth]{figures/recall-qps/recall-qps.pdf}
++  \caption{Measured Recall@10 and simulated throughput in queries per second (QPS) for five HBF adaptations on LAION-30M, a subset of 30 million vectors from LAION-400M~\cite{laion400m}.
++  Lines connect Pareto-optimal settings for each method, and open markers show other feasible settings.}
++  % 五种 HBF 适配方法在 LAION-30M 上实测的 Recall@10 和模拟的每秒查询数（QPS）。LAION-30M 是从 LAION-400M 中选取的 3,000 万条向量组成的子集。
++  % 折线连接各方法的帕累托最优配置，空心标记表示其他可行配置。
++  \label{fig:recall-qps}
++\end{figure}
++
++\begin{table}[!t]
++  \centering
++  \caption{Each method's fastest tested setting at or above the 95\% Recall@10 threshold in Figure~\ref{fig:recall-qps}.
++  We fixed BANG's batch size at 160 and tuned the batch size for each search setting of the other methods.}
++  % 图中各方法达到或超过 95\% Recall@10 门槛时最快的已测配置。
++  % 我们将 BANG 的批宽固定为 160，为其他方法的每个搜索配置分别调节批宽。
++  \label{tab:hbf-transfer}
++  \small
++  \setlength{\tabcolsep}{3pt}
++  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
++    \toprule
++    Method & Batch & QPS & \shortstack[r]{Effective\\bandwidth\\(GB/s)} & \shortstack[r]{HBF\\transfer\\time (\%)}\\
++    % 方法、批宽、每秒完成的查询数、有效带宽（GB/s）、HBF 供数时间占比。
++    \midrule
++    SPANN       & 160 & 26,706 & 836.03 & 41.23\\
++    BANG        & 160 & 25,474 &   2.25 &  0.69\\
++    IVF--RaBitQ & 120 & 11,879 &   3.11 &  1.45\\
++    FusionANNS  &  96 & 10,703 &   1.05 &  1.07\\
++    RUMMY       &  16 &  2,635 & 742.62 & 29.66\\
++    \bottomrule
++  \end{tabular*}
++\end{table}
++
++\noindent\textbf{Observation 1.} In our simulations without overlap between HBF reads and GPU computation, all five adaptations received data for less than half the execution time at the settings in Table~\ref{tab:hbf-transfer}.
++% 观察 1。在 HBF 读取与 GPU 计算不重叠的模拟中，按表中各自的配置，五种适配方法接收数据的时间均不足总执行时间的一半。
++We counted an interval as HBF transfer time whenever at least one of the 16 channels returned data.
++% 只要 16 个通道中至少有一个在回传数据，我们就将这段时间计入 HBF 供数时间。
++SPANN had the highest share at 41.23\% of total execution time.
++% SPANN 的供数时间占比最高，为总执行时间的 41.23\%。
++For BANG, IVF--RaBitQ~\cite{exrabitq}, and FusionANNS~\cite{fusionanns}, the share was at most 1.45\%.
++% BANG、IVF–RaBitQ 和 FusionANNS 的供数时间占比均不超过 1.45\%。
++With one batch in flight, QPS depends on both transfer speed and the time between transfers.
++% 一次只处理一批查询时，QPS 既取决于数据传输速度，也取决于传输之间的时间间隔。
++
++Figure~\ref{fig:recall-qps} compares the methods on the same 1,024 queries with a 10~ms limit on query-weighted mean latency.
++% 图中各方法使用相同的 1,024 条查询，按查询数加权的平均延迟上限为 10 ms。
++We simulated an H200-class GPU with a 7~GiB HBM limit and a 3~TB/s limit on incoming HBF data.
++% 我们模拟了 H200 级 GPU，将 HBM 用量限制为 7 GiB，HBF 数据接收速率上限为 3 TB/s。
++We processed one batch at a time with refresh disabled and issued separate read requests for each query.
++% 我们关闭刷新，一次处理一批查询，并为每条查询单独发起读请求。
++We used only RUMMY's grouping strategy and only FusionANNS's stopping rule for reranking.
++% 我们仅采用了 RUMMY 的分组策略和 FusionANNS 的精排停止规则。
++
++Effective bandwidth measures the bytes of original vectors scored per second, counting each vector ID once per batch.
++% 有效带宽衡量平均每秒参与评分的原始向量字节数，同一向量 ID 在每批内只计一次。
++RUMMY achieved 89\% of SPANN's effective bandwidth but scored $9.0\times$ as much vector data per query, yielding only 9.9\% of SPANN's throughput.
++% RUMMY 的有效带宽达到 SPANN 的 89\%，但每条查询参与评分的向量数据量是 SPANN 的 9.0 倍，因此吞吐量只有 SPANN 的 9.9\%。
++To sustain parallel transfers, the GPU needs independent reads ready to issue and free HBM to receive the pages.
++% 为了持续并行传输，GPU 需要有可立即发起的独立读请求，还需要有空闲 HBM 来接收页面。
+ 
+ \subsection{Index Size and Read Concurrency}
+ % T199.09
+diff --git a/paper/references.bib b/paper/references.bib
+--- a/paper/references.bib
++++ b/paper/references.bib
+@@ -72,3 +72,17 @@
+   howpublished = {\href{https://arxiv.org/abs/1805.03283}{arXiv:1805.03283}},
+   year = {2018}
+ }
++
++@misc{laion400m,
++  author = {Christoph Schuhmann and Richard Vencu and Romain Beaumont and Robert Kaczmarczyk and Clayton Mullis and Aarush Katta and Theo Coombes and Jenia Jitsev and Aran Komatsuzaki},
++  title = {{LAION-400M}: Open Dataset of {CLIP}-Filtered 400 Million Image-Text Pairs},
++  howpublished = {\href{https://arxiv.org/abs/2111.02114}{arXiv:2111.02114}},
++  year = {2021}
++}
++
++@misc{exrabitq,
++  author = {Jianyang Gao and Yutong Gou and Yuexuan Xu and Yongyi Yang and Cheng Long and Raymond Chi-Wing Wong},
++  title = {Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search},
++  howpublished = {\href{https://arxiv.org/abs/2409.09913}{arXiv:2409.09913}},
++  year = {2024}
++}

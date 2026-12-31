@@ -1,0 +1,56 @@
+{
+  "id": "E008",
+  "slug": "gpu-single-copy",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H009，GPU 生成单份布局有序页表和间接精排后保持同一结果并保留 90% 吞吐。",
+  "code_paths": [
+    "experiments/E008_gpu-single-copy/code/bench.py",
+    "experiments/E008_gpu-single-copy/code/layout.cu",
+    "experiments/E008_gpu-single-copy/code/reserve.sh",
+    "experiments/E008_gpu-single-copy/code/run.py",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.cu",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.py"
+  ],
+  "config_paths": [
+    "experiments/E008_gpu-single-copy/configs/paired.json"
+  ],
+  "analysis_paths": [
+    "experiments/E008_gpu-single-copy/analysis/components.csv",
+    "experiments/E008_gpu-single-copy/analysis/service.csv",
+    "experiments/E008_gpu-single-copy/analysis/summarize.py"
+  ],
+  "evidence": [
+    {
+      "id": "F080",
+      "kind": "measured",
+      "claim": "512 批的两组有序结果和归档一致，单份页号经 GPU 生成和 CPU 比对。",
+      "scope": "30M、B4 W1，p35 真实路由归档与 HBF 模拟，GPU 地址与精排实测。",
+      "paths": [
+        "experiments/E008_gpu-single-copy/results/paired-001/raw/batches.npz",
+        "experiments/E008_gpu-single-copy/analysis/service.csv",
+        "experiments/E008_gpu-single-copy/analysis/summarize.py",
+        "experiments/E008_gpu-single-copy/analysis/components.csv",
+        "experiments/E004_single-copy-layout/results/layout-001/raw/layout.npz"
+      ]
+    },
+    {
+      "id": "F081",
+      "kind": "derived",
+      "claim": "计入单份 GPU 生成和打分成本后默认模型保留 94.51% 吞吐。",
+      "scope": "30M、B4 W1，p35 真实路由归档与 HBF 模拟，GPU 地址与精排实测。",
+      "paths": [
+        "experiments/E008_gpu-single-copy/results/paired-001/raw/batches.npz",
+        "experiments/E008_gpu-single-copy/analysis/service.csv",
+        "experiments/E008_gpu-single-copy/analysis/summarize.py",
+        "experiments/E008_gpu-single-copy/analysis/components.csv",
+        "experiments/E004_single-copy-layout/results/layout-001/raw/layout.npz"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E008_gpu-single-copy/verification/review.md"
+  }
+}

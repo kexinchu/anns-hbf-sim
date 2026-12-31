@@ -1,0 +1,75 @@
+{
+  "id": "E010",
+  "slug": "partial-layout",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H011. At +10% physical vector capacity, singleton packing reduces mean issued pages by >=5% vs tuple and beats both same-capacity prefix and dense baselines in E009 p35.",
+  "code_paths": [
+    "experiments/E010_partial-layout/code/measure.py",
+    "experiments/E010_partial-layout/code/pages.py",
+    "experiments/E010_partial-layout/code/partial.py",
+    "experiments/E010_partial-layout/code/run.py",
+    "experiments/E001_media-crossover/code/replay.py",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_media.cpp"
+  ],
+  "config_paths": [
+    "experiments/E010_partial-layout/configs/partial.json"
+  ],
+  "analysis_paths": [
+    "experiments/E010_partial-layout/analysis/compare.py",
+    "experiments/E010_partial-layout/analysis/partial-001-pages.csv",
+    "experiments/E010_partial-layout/analysis/partial-001-paired.csv",
+    "experiments/E010_partial-layout/analysis/partial-001-service.csv"
+  ],
+  "evidence": [
+    {
+      "id": "F100",
+      "kind": "derived",
+      "claim": "At +10% singleton packing uses 14,755.40 pages/q, down 10.97% from 16,572.63 and below both same-budget controls at 16,052.19 and 15,906.35.",
+      "scope": "E009 B4 W1 p35. Frozen structure-only plan, logical IDs checked. Counts of unique addresses divided by four.",
+      "paths": [
+        "experiments/E010_partial-layout/results/partial-001/raw/replay.npz",
+        "experiments/E010_partial-layout/code/measure.py",
+        "experiments/E010_partial-layout/analysis/compare.py",
+        "experiments/E010_partial-layout/analysis/partial-001-pages.csv",
+        "experiments/E010_partial-layout/analysis/partial-001-paired.csv",
+        "experiments/E010_partial-layout/results/partial-001/raw/plans.npz",
+        "experiments/E010_partial-layout/code/partial.py"
+      ]
+    },
+    {
+      "id": "F101",
+      "kind": "derived",
+      "claim": "At +10%, mean simulated HBF wait falls by 294.41, 44.19 and 17.49 us per batch at QD 512, 4096 and 20000. Holding E009 compute fixed implies only ~0.95% more QPS at QD 20000.",
+      "scope": "Two repeats of 1024 p35 queries. No fresh GPU run or measured HBF service rates.",
+      "paths": [
+        "experiments/E010_partial-layout/results/partial-001/raw/replay.npz",
+        "experiments/E010_partial-layout/code/measure.py",
+        "experiments/E010_partial-layout/analysis/compare.py",
+        "experiments/E010_partial-layout/analysis/partial-001-service.csv",
+        "experiments/E010_partial-layout/results/partial-001/raw/addresses.z",
+        "experiments/E009_aligned-replica/results/paired-001/raw/batches.npz"
+      ]
+    },
+    {
+      "id": "F102",
+      "kind": "derived",
+      "claim": "At +10%, each read of an appended page saves 2.33 net pages vs 0.67 for equal per-head prefixes. Fourteen of 256 batch IDs suffered higher mean wait at QD 20000.",
+      "scope": "Per-batch region counts and paired wait under the same page-to-bank mapping. No workload-aware placement.",
+      "paths": [
+        "experiments/E010_partial-layout/results/partial-001/raw/replay.npz",
+        "experiments/E010_partial-layout/code/measure.py",
+        "experiments/E010_partial-layout/analysis/compare.py",
+        "experiments/E010_partial-layout/analysis/partial-001-pages.csv",
+        "experiments/E010_partial-layout/analysis/partial-001-service.csv",
+        "experiments/E010_partial-layout/results/partial-001/raw/addresses.z",
+        "experiments/E010_partial-layout/code/pages.py"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E010_partial-layout/verification/review.md"
+  }
+}

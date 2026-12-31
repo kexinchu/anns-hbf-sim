@@ -1,0 +1,41 @@
+{
+  "task_id": "T024",
+  "role": "survey",
+  "owner": "source_scout",
+  "objective": "GPU 发页、落位与带宽利用率文献核查，区分硬件假设与实测",
+  "hypothesis_ids": [],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E009_aligned-replica/README.md"
+  ],
+  "dependencies": [
+    "E009 paired-001"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": "history/transport",
+  "read_scope": [
+    "experiments/",
+    "build/tier30",
+    "build/tier-frontier",
+    "build/laion-ivf"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "max_wall_minutes": 30,
+    "max_disk_gb": 2,
+    "network_allowed": true,
+    "cpu_threads": 2
+  },
+  "deliverables": [
+    "history/transport/README.md",
+    "history/transport/handoff.md"
+  ],
+  "acceptance_criteria": [
+    "GPU 发页、落位与带宽利用率文献核查，区分硬件假设与实测",
+    "核对输出及成本，披露假设和未知项"
+  ],
+  "on_failure": "保留运行日志及已验证部分，记录阻塞与恢复命令",
+  "handoff": "列出实际命令、退出码、版本、结论、局限",
+  "started_at": "2026-12-16T05:01:23.519304+00:00"
+}

@@ -1,0 +1,4031 @@
+{
+  "design": "Single physically sequential sweep per corpus order. Start without a true score or a shortlist. Cache only current tile coarse codes. At tile start use previous exact kth, refine passing 7-bit doc certificates to 8 bits immediately. Evaluate remaining by descending upper bound, stop as soon as the current tile is certified. Update exact kth and discard all tile high bits. 4-byte bounds and logical 96-D dots priced as in gate.py; excludes metadata, scheduling and media timing; checksum/true per-doc values used only for oracle of revealed rows and checks. Shuffle is sensitivity to the frozen corpus order; bytes/runs on physical media not measured.",
+  "means": {
+    "archive/1": {
+      "peak_highbit_tile_bytes": 24360.0,
+      "refined8_tokens": 468932.75,
+      "raw_tokens": 114386.875,
+      "raw_docs": 476.1666666666667,
+      "slow_bytes": 136947348.0,
+      "pair_dots": 57750644.0
+    },
+    "archive/16": {
+      "peak_highbit_tile_bytes": 350112.0,
+      "refined8_tokens": 470146.5,
+      "raw_tokens": 112584.5,
+      "raw_docs": 468.125,
+      "slow_bytes": 136620712.0,
+      "pair_dots": 57731808.0
+    },
+    "archive/64": {
+      "peak_highbit_tile_bytes": 1366848.0,
+      "refined8_tokens": 473971.5416666667,
+      "raw_tokens": 107314.79166666667,
+      "raw_docs": 446.1666666666667,
+      "slow_bytes": 135670128.66666666,
+      "pair_dots": 57685578.666666664
+    },
+    "archive/256": {
+      "peak_highbit_tile_bytes": 5282928.0,
+      "refined8_tokens": 494351.1666666667,
+      "raw_tokens": 92606.45833333333,
+      "raw_docs": 384.1666666666667,
+      "slow_bytes": 133172202.66666667,
+      "pair_dots": 57867060.0
+    },
+    "shuffle48824/1": {
+      "peak_highbit_tile_bytes": 24360.0,
+      "refined8_tokens": 473053.6666666667,
+      "raw_tokens": 119999.20833333333,
+      "raw_docs": 499.6666666666667,
+      "slow_bytes": 138090850.66666666,
+      "pair_dots": 58062108.0
+    },
+    "shuffle48824/16": {
+      "peak_highbit_tile_bytes": 350784.0,
+      "refined8_tokens": 474303.6666666667,
+      "raw_tokens": 118014.54166666667,
+      "raw_docs": 491.3333333333333,
+      "slow_bytes": 137729794.66666666,
+      "pair_dots": 58038598.666666664
+    },
+    "shuffle48824/64": {
+      "peak_highbit_tile_bytes": 1326696.0,
+      "refined8_tokens": 478535.375,
+      "raw_tokens": 112942.70833333333,
+      "raw_docs": 470.125,
+      "slow_bytes": 136823710.0,
+      "pair_dots": 58011714.666666664
+    },
+    "shuffle48824/256": {
+      "peak_highbit_tile_bytes": 5222028.0,
+      "refined8_tokens": 496968.0416666667,
+      "raw_tokens": 99251.70833333333,
+      "raw_docs": 412.9166666666667,
+      "slow_bytes": 134489960.66666666,
+      "pair_dots": 58163448.0
+    }
+  },
+  "rows": [
+    {
+      "qid": 231,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            142,
+            3982,
+            2160,
+            1618,
+            1566,
+            1516,
+            1235,
+            4333,
+            2525,
+            4233
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 637802,
+          "raw_tokens": 145950,
+          "raw_docs": 599,
+          "slow_bytes": 145709376,
+          "pair_dots": 64164480
+        },
+        "archive/16": {
+          "top10": [
+            142,
+            3982,
+            2160,
+            1618,
+            1566,
+            1516,
+            1235,
+            4333,
+            2525,
+            4233
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 639334,
+          "raw_tokens": 143407,
+          "raw_docs": 588,
+          "slow_bytes": 145245632,
+          "pair_dots": 64132128
+        },
+        "archive/64": {
+          "top10": [
+            142,
+            3982,
+            2160,
+            1618,
+            1566,
+            1516,
+            1235,
+            4333,
+            2525,
+            4233
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 644876,
+          "raw_tokens": 138071,
+          "raw_docs": 565,
+          "slow_bytes": 144309792,
+          "pair_dots": 64138720
+        },
+        "archive/256": {
+          "top10": [
+            142,
+            3982,
+            2160,
+            1618,
+            1566,
+            1516,
+            1235,
+            4333,
+            2525,
+            4233
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 658855,
+          "raw_tokens": 120954,
+          "raw_docs": 496,
+          "slow_bytes": 141246992,
+          "pair_dots": 64038304
+        },
+        "shuffle48824/1": {
+          "top10": [
+            142,
+            3982,
+            2160,
+            1618,
+            1566,
+            1516,
+            1235,
+            4333,
+            2525,
+            4233
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 662340,
+          "raw_tokens": 148031,
+          "raw_docs": 610,
+          "slow_bytes": 146501536,
+          "pair_dots": 65016288
+        },
+        "shuffle48824/16": {
+          "top10": [
+            142,
+            3982,
+            2160,
+            1618,
+            1566,
+            1516,
+            1235,
+            4333,
+            2525,
+            4233
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 663169,
+          "raw_tokens": 145656,
+          "raw_docs": 600,
+          "slow_bytes": 146058800,
+          "pair_dots": 64966816
+        },
+        "shuffle48824/64": {
+          "top10": [
+            142,
+            3982,
+            2160,
+            1618,
+            1566,
+            1516,
+            1235,
+            4333,
+            2525,
+            4233
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 665024,
+          "raw_tokens": 140078,
+          "raw_docs": 576,
+          "slow_bytes": 145017504,
+          "pair_dots": 64847680
+        },
+        "shuffle48824/256": {
+          "top10": [
+            142,
+            3982,
+            2160,
+            1618,
+            1566,
+            1516,
+            1235,
+            4333,
+            2525,
+            4233
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 675274,
+          "raw_tokens": 125215,
+          "raw_docs": 513,
+          "slow_bytes": 142327808,
+          "pair_dots": 64700064
+        }
+      }
+    },
+    {
+      "qid": 229,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            703,
+            1138,
+            4271,
+            1707,
+            2665,
+            3497,
+            2596,
+            942,
+            4915,
+            2012
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 105838,
+          "raw_tokens": 48036,
+          "raw_docs": 194,
+          "slow_bytes": 118398464,
+          "pair_dots": 44008384
+        },
+        "archive/16": {
+          "top10": [
+            703,
+            1138,
+            4271,
+            1707,
+            2665,
+            3497,
+            2596,
+            942,
+            4915,
+            2012
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 108086,
+          "raw_tokens": 46411,
+          "raw_docs": 187,
+          "slow_bytes": 118122432,
+          "pair_dots": 44028320
+        },
+        "archive/64": {
+          "top10": [
+            703,
+            1138,
+            4271,
+            1707,
+            2665,
+            3497,
+            2596,
+            942,
+            4915,
+            2012
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 113498,
+          "raw_tokens": 40352,
+          "raw_docs": 161,
+          "slow_bytes": 117045696,
+          "pair_dots": 44007616
+        },
+        "archive/256": {
+          "top10": [
+            703,
+            1138,
+            4271,
+            1707,
+            2665,
+            3497,
+            2596,
+            942,
+            4915,
+            2012
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 140042,
+          "raw_tokens": 30108,
+          "raw_docs": 120,
+          "slow_bytes": 115503552,
+          "pair_dots": 44529216
+        },
+        "shuffle48824/1": {
+          "top10": [
+            703,
+            1138,
+            4271,
+            1707,
+            2665,
+            3497,
+            2596,
+            942,
+            4915,
+            2012
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 103217,
+          "raw_tokens": 45197,
+          "raw_docs": 184,
+          "slow_bytes": 117811440,
+          "pair_dots": 43833664
+        },
+        "shuffle48824/16": {
+          "top10": [
+            703,
+            1138,
+            4271,
+            1707,
+            2665,
+            3497,
+            2596,
+            942,
+            4915,
+            2012
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 104982,
+          "raw_tokens": 43165,
+          "raw_docs": 175,
+          "slow_bytes": 117449536,
+          "pair_dots": 43825120
+        },
+        "shuffle48824/64": {
+          "top10": [
+            703,
+            1138,
+            4271,
+            1707,
+            2665,
+            3497,
+            2596,
+            942,
+            4915,
+            2012
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 111262,
+          "raw_tokens": 39091,
+          "raw_docs": 158,
+          "slow_bytes": 116767808,
+          "pair_dots": 43895712
+        },
+        "shuffle48824/256": {
+          "top10": [
+            703,
+            1138,
+            4271,
+            1707,
+            2665,
+            3497,
+            2596,
+            942,
+            4915,
+            2012
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 140226,
+          "raw_tokens": 27326,
+          "raw_docs": 108,
+          "slow_bytes": 114972352,
+          "pair_dots": 44446080
+        }
+      }
+    },
+    {
+      "qid": 221,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            2544,
+            1643,
+            2799,
+            1967,
+            3721,
+            2643,
+            3573,
+            1715,
+            513,
+            2870
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 60559,
+          "raw_tokens": 33520,
+          "raw_docs": 136,
+          "slow_bytes": 114886928,
+          "pair_dots": 42094944
+        },
+        "archive/16": {
+          "top10": [
+            2544,
+            1643,
+            2799,
+            1967,
+            3721,
+            2643,
+            3573,
+            1715,
+            513,
+            2870
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 61792,
+          "raw_tokens": 31728,
+          "raw_docs": 128,
+          "slow_bytes": 114562592,
+          "pair_dots": 42077056
+        },
+        "archive/64": {
+          "top10": [
+            2544,
+            1643,
+            2799,
+            1967,
+            3721,
+            2643,
+            3573,
+            1715,
+            513,
+            2870
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 67410,
+          "raw_tokens": 26488,
+          "raw_docs": 107,
+          "slow_bytes": 113646400,
+          "pair_dots": 42089152
+        },
+        "archive/256": {
+          "top10": [
+            2544,
+            1643,
+            2799,
+            1967,
+            3721,
+            2643,
+            3573,
+            1715,
+            513,
+            2870
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 102254,
+          "raw_tokens": 20458,
+          "raw_docs": 82,
+          "slow_bytes": 113046144,
+          "pair_dots": 43011200
+        },
+        "shuffle48824/1": {
+          "top10": [
+            2544,
+            1643,
+            2799,
+            1967,
+            3721,
+            2643,
+            3573,
+            1715,
+            513,
+            2870
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 56750,
+          "raw_tokens": 30641,
+          "raw_docs": 126,
+          "slow_bytes": 114273216,
+          "pair_dots": 41880928
+        },
+        "shuffle48824/16": {
+          "top10": [
+            2544,
+            1643,
+            2799,
+            1967,
+            3721,
+            2643,
+            3573,
+            1715,
+            513,
+            2870
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 58256,
+          "raw_tokens": 27802,
+          "raw_docs": 115,
+          "slow_bytes": 113752224,
+          "pair_dots": 41838272
+        },
+        "shuffle48824/64": {
+          "top10": [
+            2544,
+            1643,
+            2799,
+            1967,
+            3721,
+            2643,
+            3573,
+            1715,
+            513,
+            2870
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 66054,
+          "raw_tokens": 23688,
+          "raw_docs": 98,
+          "slow_bytes": 113087104,
+          "pair_dots": 41956160
+        },
+        "shuffle48824/256": {
+          "top10": [
+            2544,
+            1643,
+            2799,
+            1967,
+            3721,
+            2643,
+            3573,
+            1715,
+            513,
+            2870
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 96501,
+          "raw_tokens": 16207,
+          "raw_docs": 67,
+          "slow_bytes": 112137904,
+          "pair_dots": 42691072
+        }
+      }
+    },
+    {
+      "qid": 173,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            3287,
+            662,
+            1433,
+            2162,
+            1668,
+            2707,
+            689,
+            4219,
+            3140,
+            2333
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 173228,
+          "raw_tokens": 47554,
+          "raw_docs": 197,
+          "slow_bytes": 119384160,
+          "pair_dots": 46149440
+        },
+        "archive/16": {
+          "top10": [
+            3287,
+            662,
+            1433,
+            2162,
+            1668,
+            2707,
+            689,
+            4219,
+            3140,
+            2333
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 174943,
+          "raw_tokens": 45236,
+          "raw_docs": 186,
+          "slow_bytes": 118966544,
+          "pair_dots": 46130144
+        },
+        "archive/64": {
+          "top10": [
+            3287,
+            662,
+            1433,
+            2162,
+            1668,
+            2707,
+            689,
+            4219,
+            3140,
+            2333
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 180295,
+          "raw_tokens": 39268,
+          "raw_docs": 162,
+          "slow_bytes": 117906320,
+          "pair_dots": 46110432
+        },
+        "archive/256": {
+          "top10": [
+            3287,
+            662,
+            1433,
+            2162,
+            1668,
+            2707,
+            689,
+            4219,
+            3140,
+            2333
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 199952,
+          "raw_tokens": 29392,
+          "raw_docs": 121,
+          "slow_bytes": 116324640,
+          "pair_dots": 46423424
+        },
+        "shuffle48824/1": {
+          "top10": [
+            3287,
+            662,
+            1433,
+            2162,
+            1668,
+            2707,
+            689,
+            4219,
+            3140,
+            2333
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 219227,
+          "raw_tokens": 65588,
+          "raw_docs": 269,
+          "slow_bytes": 123582672,
+          "pair_dots": 48198496
+        },
+        "shuffle48824/16": {
+          "top10": [
+            3287,
+            662,
+            1433,
+            2162,
+            1668,
+            2707,
+            689,
+            4219,
+            3140,
+            2333
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 221506,
+          "raw_tokens": 63353,
+          "raw_docs": 260,
+          "slow_bytes": 123190016,
+          "pair_dots": 48199904
+        },
+        "shuffle48824/64": {
+          "top10": [
+            3287,
+            662,
+            1433,
+            2162,
+            1668,
+            2707,
+            689,
+            4219,
+            3140,
+            2333
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 227690,
+          "raw_tokens": 59687,
+          "raw_docs": 245,
+          "slow_bytes": 122585088,
+          "pair_dots": 48280480
+        },
+        "shuffle48824/256": {
+          "top10": [
+            3287,
+            662,
+            1433,
+            2162,
+            1668,
+            2707,
+            689,
+            4219,
+            3140,
+            2333
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 249477,
+          "raw_tokens": 46147,
+          "raw_docs": 188,
+          "slow_bytes": 120334000,
+          "pair_dots": 48544384
+        }
+      }
+    },
+    {
+      "qid": 217,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            1802,
+            1641,
+            10,
+            2640,
+            4000,
+            3926,
+            538,
+            2387,
+            1095,
+            251
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 141690,
+          "raw_tokens": 49259,
+          "raw_docs": 202,
+          "slow_bytes": 119206912,
+          "pair_dots": 45194784
+        },
+        "archive/16": {
+          "top10": [
+            1802,
+            1641,
+            10,
+            2640,
+            4000,
+            3926,
+            538,
+            2387,
+            1095,
+            251
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 144108,
+          "raw_tokens": 47198,
+          "raw_docs": 193,
+          "slow_bytes": 118849888,
+          "pair_dots": 45206208
+        },
+        "archive/64": {
+          "top10": [
+            1802,
+            1641,
+            10,
+            2640,
+            4000,
+            3926,
+            538,
+            2387,
+            1095,
+            251
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 147798,
+          "raw_tokens": 42431,
+          "raw_docs": 173,
+          "slow_bytes": 117993664,
+          "pair_dots": 45171744
+        },
+        "archive/256": {
+          "top10": [
+            1802,
+            1641,
+            10,
+            2640,
+            4000,
+            3926,
+            538,
+            2387,
+            1095,
+            251
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 180082,
+          "raw_tokens": 32635,
+          "raw_docs": 132,
+          "slow_bytes": 116629376,
+          "pair_dots": 45891360
+        },
+        "shuffle48824/1": {
+          "top10": [
+            1802,
+            1641,
+            10,
+            2640,
+            4000,
+            3926,
+            538,
+            2387,
+            1095,
+            251
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 148261,
+          "raw_tokens": 49673,
+          "raw_docs": 203,
+          "slow_bytes": 119391536,
+          "pair_dots": 45418304
+        },
+        "shuffle48824/16": {
+          "top10": [
+            1802,
+            1641,
+            10,
+            2640,
+            4000,
+            3926,
+            538,
+            2387,
+            1095,
+            251
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 149248,
+          "raw_tokens": 48116,
+          "raw_docs": 197,
+          "slow_bytes": 119108384,
+          "pair_dots": 45400064
+        },
+        "shuffle48824/64": {
+          "top10": [
+            1802,
+            1641,
+            10,
+            2640,
+            4000,
+            3926,
+            538,
+            2387,
+            1095,
+            251
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 155993,
+          "raw_tokens": 44168,
+          "raw_docs": 180,
+          "slow_bytes": 118458288,
+          "pair_dots": 45489568
+        },
+        "shuffle48824/256": {
+          "top10": [
+            1802,
+            1641,
+            10,
+            2640,
+            4000,
+            3926,
+            538,
+            2387,
+            1095,
+            251
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 184664,
+          "raw_tokens": 34320,
+          "raw_docs": 140,
+          "slow_bytes": 117026208,
+          "pair_dots": 46091904
+        }
+      }
+    },
+    {
+      "qid": 9,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            4967,
+            1578,
+            3141,
+            3584,
+            2468,
+            160,
+            280,
+            4256,
+            845,
+            3310
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 416869,
+          "raw_tokens": 109087,
+          "raw_docs": 442,
+          "slow_bytes": 135096752,
+          "pair_dots": 55915008
+        },
+        "archive/16": {
+          "top10": [
+            4967,
+            1578,
+            3141,
+            3584,
+            2468,
+            160,
+            280,
+            4256,
+            845,
+            3310
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 417677,
+          "raw_tokens": 106528,
+          "raw_docs": 431,
+          "slow_bytes": 134618352,
+          "pair_dots": 55858976
+        },
+        "archive/64": {
+          "top10": [
+            4967,
+            1578,
+            3141,
+            3584,
+            2468,
+            160,
+            280,
+            4256,
+            845,
+            3310
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 420830,
+          "raw_tokens": 99745,
+          "raw_docs": 403,
+          "slow_bytes": 133366464,
+          "pair_dots": 55742816
+        },
+        "archive/256": {
+          "top10": [
+            4967,
+            1578,
+            3141,
+            3584,
+            2468,
+            160,
+            280,
+            4256,
+            845,
+            3310
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 438493,
+          "raw_tokens": 86012,
+          "raw_docs": 346,
+          "slow_bytes": 131012336,
+          "pair_dots": 55868576
+        },
+        "shuffle48824/1": {
+          "top10": [
+            4967,
+            1578,
+            3141,
+            3584,
+            2468,
+            160,
+            280,
+            4256,
+            845,
+            3310
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 423687,
+          "raw_tokens": 111159,
+          "raw_docs": 451,
+          "slow_bytes": 135603664,
+          "pair_dots": 56199488
+        },
+        "shuffle48824/16": {
+          "top10": [
+            4967,
+            1578,
+            3141,
+            3584,
+            2468,
+            160,
+            280,
+            4256,
+            845,
+            3310
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 425079,
+          "raw_tokens": 110364,
+          "raw_docs": 448,
+          "slow_bytes": 135473296,
+          "pair_dots": 56218592
+        },
+        "shuffle48824/64": {
+          "top10": [
+            4967,
+            1578,
+            3141,
+            3584,
+            2468,
+            160,
+            280,
+            4256,
+            845,
+            3310
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 428404,
+          "raw_tokens": 102843,
+          "raw_docs": 416,
+          "slow_bytes": 134082464,
+          "pair_dots": 56084320
+        },
+        "shuffle48824/256": {
+          "top10": [
+            4967,
+            1578,
+            3141,
+            3584,
+            2468,
+            160,
+            280,
+            4256,
+            845,
+            3310
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 447911,
+          "raw_tokens": 92656,
+          "raw_docs": 375,
+          "slow_bytes": 132438672,
+          "pair_dots": 56382560
+        }
+      }
+    },
+    {
+      "qid": 214,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            1694,
+            4874,
+            3857,
+            1240,
+            4591,
+            2842,
+            1433,
+            5150,
+            1632,
+            2222
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 879995,
+          "raw_tokens": 222231,
+          "raw_docs": 906,
+          "slow_bytes": 164230416,
+          "pair_dots": 74355648
+        },
+        "archive/16": {
+          "top10": [
+            1694,
+            4874,
+            3857,
+            1240,
+            4591,
+            2842,
+            1433,
+            5150,
+            1632,
+            2222
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 880754,
+          "raw_tokens": 220751,
+          "raw_docs": 899,
+          "slow_bytes": 163958400,
+          "pair_dots": 74332576
+        },
+        "archive/64": {
+          "top10": [
+            1694,
+            4874,
+            3857,
+            1240,
+            4591,
+            2842,
+            1433,
+            5150,
+            1632,
+            2222
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 883168,
+          "raw_tokens": 214340,
+          "raw_docs": 872,
+          "slow_bytes": 162766112,
+          "pair_dots": 74204672
+        },
+        "archive/256": {
+          "top10": [
+            1694,
+            4874,
+            3857,
+            1240,
+            4591,
+            2842,
+            1433,
+            5150,
+            1632,
+            2222
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 894688,
+          "raw_tokens": 193837,
+          "raw_docs": 786,
+          "slow_bytes": 159013856,
+          "pair_dots": 73917216
+        },
+        "shuffle48824/1": {
+          "top10": [
+            1694,
+            4874,
+            3857,
+            1240,
+            4591,
+            2842,
+            1433,
+            5150,
+            1632,
+            2222
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 846307,
+          "raw_tokens": 195594,
+          "raw_docs": 795,
+          "slow_bytes": 158577104,
+          "pair_dots": 72425248
+        },
+        "shuffle48824/16": {
+          "top10": [
+            1694,
+            4874,
+            3857,
+            1240,
+            4591,
+            2842,
+            1433,
+            5150,
+            1632,
+            2222
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 846895,
+          "raw_tokens": 193351,
+          "raw_docs": 786,
+          "slow_bytes": 158155856,
+          "pair_dots": 72372288
+        },
+        "shuffle48824/64": {
+          "top10": [
+            1694,
+            4874,
+            3857,
+            1240,
+            4591,
+            2842,
+            1433,
+            5150,
+            1632,
+            2222
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 850008,
+          "raw_tokens": 189144,
+          "raw_docs": 768,
+          "slow_bytes": 157397920,
+          "pair_dots": 72337280
+        },
+        "shuffle48824/256": {
+          "top10": [
+            1694,
+            4874,
+            3857,
+            1240,
+            4591,
+            2842,
+            1433,
+            5150,
+            1632,
+            2222
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 863798,
+          "raw_tokens": 174862,
+          "raw_docs": 707,
+          "slow_bytes": 154876416,
+          "pair_dots": 72321536
+        }
+      }
+    },
+    {
+      "qid": 44,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            1407,
+            1628,
+            3483,
+            4847,
+            1986,
+            3270,
+            907,
+            124,
+            318,
+            2388
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 785529,
+          "raw_tokens": 143366,
+          "raw_docs": 593,
+          "slow_bytes": 147576880,
+          "pair_dots": 68809056
+        },
+        "archive/16": {
+          "top10": [
+            1407,
+            1628,
+            3483,
+            4847,
+            1986,
+            3270,
+            907,
+            124,
+            318,
+            2388
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 785967,
+          "raw_tokens": 142127,
+          "raw_docs": 588,
+          "slow_bytes": 147346000,
+          "pair_dots": 68783424
+        },
+        "archive/64": {
+          "top10": [
+            1407,
+            1628,
+            3483,
+            4847,
+            1986,
+            3270,
+            907,
+            124,
+            318,
+            2388
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 789427,
+          "raw_tokens": 137369,
+          "raw_docs": 567,
+          "slow_bytes": 146487824,
+          "pair_dots": 68741888
+        },
+        "archive/256": {
+          "top10": [
+            1407,
+            1628,
+            3483,
+            4847,
+            1986,
+            3270,
+            907,
+            124,
+            318,
+            2388
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 800560,
+          "raw_tokens": 118905,
+          "raw_docs": 489,
+          "slow_bytes": 143120864,
+          "pair_dots": 68507296
+        },
+        "shuffle48824/1": {
+          "top10": [
+            1407,
+            1628,
+            3483,
+            4847,
+            1986,
+            3270,
+            907,
+            124,
+            318,
+            2388
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 834735,
+          "raw_tokens": 168972,
+          "raw_docs": 700,
+          "slow_bytes": 153280528,
+          "pair_dots": 71203040
+        },
+        "shuffle48824/16": {
+          "top10": [
+            1407,
+            1628,
+            3483,
+            4847,
+            1986,
+            3270,
+            907,
+            124,
+            318,
+            2388
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 835813,
+          "raw_tokens": 166219,
+          "raw_docs": 689,
+          "slow_bytes": 152769200,
+          "pair_dots": 71149440
+        },
+        "shuffle48824/64": {
+          "top10": [
+            1407,
+            1628,
+            3483,
+            4847,
+            1986,
+            3270,
+            907,
+            124,
+            318,
+            2388
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 839313,
+          "raw_tokens": 161596,
+          "raw_docs": 669,
+          "slow_bytes": 151937584,
+          "pair_dots": 71113504
+        },
+        "shuffle48824/256": {
+          "top10": [
+            1407,
+            1628,
+            3483,
+            4847,
+            1986,
+            3270,
+            907,
+            124,
+            318,
+            2388
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 850306,
+          "raw_tokens": 136746,
+          "raw_docs": 565,
+          "slow_bytes": 147342272,
+          "pair_dots": 70670080
+        }
+      }
+    },
+    {
+      "qid": 248,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            4325,
+            3786,
+            1130,
+            5167,
+            3037,
+            4206,
+            4077,
+            323,
+            3129,
+            1054
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 1131607,
+          "raw_tokens": 272546,
+          "raw_docs": 1158,
+          "slow_bytes": 177916688,
+          "pair_dots": 84017312
+        },
+        "archive/16": {
+          "top10": [
+            4325,
+            3786,
+            1130,
+            5167,
+            3037,
+            4206,
+            4077,
+            323,
+            3129,
+            1054
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 1131870,
+          "raw_tokens": 271286,
+          "raw_docs": 1152,
+          "slow_bytes": 177678976,
+          "pair_dots": 83985408
+        },
+        "archive/64": {
+          "top10": [
+            4325,
+            3786,
+            1130,
+            5167,
+            3037,
+            4206,
+            4077,
+            323,
+            3129,
+            1054
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 1133551,
+          "raw_tokens": 266720,
+          "raw_docs": 1133,
+          "slow_bytes": 176829200,
+          "pair_dots": 83893088
+        },
+        "archive/256": {
+          "top10": [
+            4325,
+            3786,
+            1130,
+            5167,
+            3037,
+            4206,
+            4077,
+            323,
+            3129,
+            1054
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 1137488,
+          "raw_tokens": 242778,
+          "raw_docs": 1030,
+          "slow_bytes": 172295328,
+          "pair_dots": 83252928
+        },
+        "shuffle48824/1": {
+          "top10": [
+            4325,
+            3786,
+            1130,
+            5167,
+            3037,
+            4206,
+            4077,
+            323,
+            3129,
+            1054
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 1118731,
+          "raw_tokens": 263490,
+          "raw_docs": 1123,
+          "slow_bytes": 175971920,
+          "pair_dots": 83315488
+        },
+        "shuffle48824/16": {
+          "top10": [
+            4325,
+            3786,
+            1130,
+            5167,
+            3037,
+            4206,
+            4077,
+            323,
+            3129,
+            1054
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 1119004,
+          "raw_tokens": 261086,
+          "raw_docs": 1113,
+          "slow_bytes": 175514720,
+          "pair_dots": 83247296
+        },
+        "shuffle48824/64": {
+          "top10": [
+            4325,
+            3786,
+            1130,
+            5167,
+            3037,
+            4206,
+            4077,
+            323,
+            3129,
+            1054
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 1120710,
+          "raw_tokens": 257268,
+          "raw_docs": 1096,
+          "slow_bytes": 174808960,
+          "pair_dots": 83179712
+        },
+        "shuffle48824/256": {
+          "top10": [
+            4325,
+            3786,
+            1130,
+            5167,
+            3037,
+            4206,
+            4077,
+            323,
+            3129,
+            1054
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 1125080,
+          "raw_tokens": 240289,
+          "raw_docs": 1025,
+          "slow_bytes": 171618912,
+          "pair_dots": 82776224
+        }
+      }
+    },
+    {
+      "qid": 136,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            3571,
+            4859,
+            2609,
+            2968,
+            4377,
+            3267,
+            2468,
+            1199,
+            3205,
+            1899
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 154252,
+          "raw_tokens": 52450,
+          "raw_docs": 210,
+          "slow_bytes": 120020576,
+          "pair_dots": 45698880
+        },
+        "archive/16": {
+          "top10": [
+            3571,
+            4859,
+            2609,
+            2968,
+            4377,
+            3267,
+            2468,
+            1199,
+            3205,
+            1899
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 156056,
+          "raw_tokens": 51032,
+          "raw_docs": 203,
+          "slow_bytes": 119777184,
+          "pair_dots": 45711232
+        },
+        "archive/64": {
+          "top10": [
+            3571,
+            4859,
+            2609,
+            2968,
+            4377,
+            3267,
+            2468,
+            1199,
+            3205,
+            1899
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 161663,
+          "raw_tokens": 46587,
+          "raw_docs": 185,
+          "slow_bytes": 119013456,
+          "pair_dots": 45748416
+        },
+        "archive/256": {
+          "top10": [
+            3571,
+            4859,
+            2609,
+            2968,
+            4377,
+            3267,
+            2468,
+            1199,
+            3205,
+            1899
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 189538,
+          "raw_tokens": 36976,
+          "raw_docs": 147,
+          "slow_bytes": 117614144,
+          "pair_dots": 46332864
+        },
+        "shuffle48824/1": {
+          "top10": [
+            3571,
+            4859,
+            2609,
+            2968,
+            4377,
+            3267,
+            2468,
+            1199,
+            3205,
+            1899
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 145966,
+          "raw_tokens": 51730,
+          "raw_docs": 208,
+          "slow_bytes": 119749760,
+          "pair_dots": 45410688
+        },
+        "shuffle48824/16": {
+          "top10": [
+            3571,
+            4859,
+            2609,
+            2968,
+            4377,
+            3267,
+            2468,
+            1199,
+            3205,
+            1899
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 146440,
+          "raw_tokens": 50529,
+          "raw_docs": 203,
+          "slow_bytes": 119526752,
+          "pair_dots": 45387424
+        },
+        "shuffle48824/64": {
+          "top10": [
+            3571,
+            4859,
+            2609,
+            2968,
+            4377,
+            3267,
+            2468,
+            1199,
+            3205,
+            1899
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 150519,
+          "raw_tokens": 46040,
+          "raw_docs": 184,
+          "slow_bytes": 118730128,
+          "pair_dots": 45374304
+        },
+        "shuffle48824/256": {
+          "top10": [
+            3571,
+            4859,
+            2609,
+            2968,
+            4377,
+            3267,
+            2468,
+            1199,
+            3205,
+            1899
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 180720,
+          "raw_tokens": 38387,
+          "raw_docs": 153,
+          "slow_bytes": 117743968,
+          "pair_dots": 46095840
+        }
+      }
+    },
+    {
+      "qid": 172,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            3337,
+            907,
+            3342,
+            1628,
+            2388,
+            585,
+            3298,
+            1434,
+            3888,
+            340
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 122618,
+          "raw_tokens": 40162,
+          "raw_docs": 170,
+          "slow_bytes": 117155136,
+          "pair_dots": 44293376
+        },
+        "archive/16": {
+          "top10": [
+            3337,
+            907,
+            3342,
+            1628,
+            2388,
+            585,
+            3298,
+            1434,
+            3888,
+            340
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 125093,
+          "raw_tokens": 38238,
+          "raw_docs": 161,
+          "slow_bytes": 116825328,
+          "pair_dots": 44311008
+        },
+        "archive/64": {
+          "top10": [
+            3337,
+            907,
+            3342,
+            1628,
+            2388,
+            585,
+            3298,
+            1434,
+            3888,
+            340
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 129249,
+          "raw_tokens": 33192,
+          "raw_docs": 140,
+          "slow_bytes": 115922992,
+          "pair_dots": 44282528
+        },
+        "archive/256": {
+          "top10": [
+            3337,
+            907,
+            3342,
+            1628,
+            2388,
+            585,
+            3298,
+            1434,
+            3888,
+            340
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 157322,
+          "raw_tokens": 24220,
+          "raw_docs": 103,
+          "slow_bytes": 114649536,
+          "pair_dots": 44893760
+        },
+        "shuffle48824/1": {
+          "top10": [
+            3337,
+            907,
+            3342,
+            1628,
+            2388,
+            585,
+            3298,
+            1434,
+            3888,
+            340
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 149524,
+          "raw_tokens": 48687,
+          "raw_docs": 208,
+          "slow_bytes": 119222432,
+          "pair_dots": 45427168
+        },
+        "shuffle48824/16": {
+          "top10": [
+            3337,
+            907,
+            3342,
+            1628,
+            2388,
+            585,
+            3298,
+            1434,
+            3888,
+            340
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 151503,
+          "raw_tokens": 46301,
+          "raw_docs": 198,
+          "slow_bytes": 118795984,
+          "pair_dots": 45414144
+        },
+        "shuffle48824/64": {
+          "top10": [
+            3337,
+            907,
+            3342,
+            1628,
+            2388,
+            585,
+            3298,
+            1434,
+            3888,
+            340
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 156169,
+          "raw_tokens": 38975,
+          "raw_docs": 168,
+          "slow_bytes": 117464048,
+          "pair_dots": 45329024
+        },
+        "shuffle48824/256": {
+          "top10": [
+            3337,
+            907,
+            3342,
+            1628,
+            2388,
+            585,
+            3298,
+            1434,
+            3888,
+            340
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 179025,
+          "raw_tokens": 33058,
+          "raw_docs": 142,
+          "slow_bytes": 116693680,
+          "pair_dots": 45871072
+        }
+      }
+    },
+    {
+      "qid": 0,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            4721,
+            4600,
+            766,
+            4564,
+            3946,
+            4887,
+            5060,
+            2324,
+            4306,
+            1853
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 1153617,
+          "raw_tokens": 265183,
+          "raw_docs": 1137,
+          "slow_bytes": 176855152,
+          "pair_dots": 84486016
+        },
+        "archive/16": {
+          "top10": [
+            4721,
+            4600,
+            766,
+            4564,
+            3946,
+            4887,
+            5060,
+            2324,
+            4306,
+            1853
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 1154195,
+          "raw_tokens": 264392,
+          "raw_docs": 1134,
+          "slow_bytes": 176712528,
+          "pair_dots": 84479200
+        },
+        "archive/64": {
+          "top10": [
+            4721,
+            4600,
+            766,
+            4564,
+            3946,
+            4887,
+            5060,
+            2324,
+            4306,
+            1853
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 1154815,
+          "raw_tokens": 261091,
+          "raw_docs": 1120,
+          "slow_bytes": 176088656,
+          "pair_dots": 84393408
+        },
+        "archive/256": {
+          "top10": [
+            4721,
+            4600,
+            766,
+            4564,
+            3946,
+            4887,
+            5060,
+            2324,
+            4306,
+            1853
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 1157835,
+          "raw_tokens": 238117,
+          "raw_docs": 1020,
+          "slow_bytes": 171725968,
+          "pair_dots": 83754880
+        },
+        "shuffle48824/1": {
+          "top10": [
+            4721,
+            4600,
+            766,
+            4564,
+            3946,
+            4887,
+            5060,
+            2324,
+            4306,
+            1853
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 1151730,
+          "raw_tokens": 317969,
+          "raw_docs": 1354,
+          "slow_bytes": 186959872,
+          "pair_dots": 86114784
+        },
+        "shuffle48824/16": {
+          "top10": [
+            4721,
+            4600,
+            766,
+            4564,
+            3946,
+            4887,
+            5060,
+            2324,
+            4306,
+            1853
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 1151964,
+          "raw_tokens": 316985,
+          "raw_docs": 1350,
+          "slow_bytes": 186774688,
+          "pair_dots": 86090784
+        },
+        "shuffle48824/64": {
+          "top10": [
+            4721,
+            4600,
+            766,
+            4564,
+            3946,
+            4887,
+            5060,
+            2324,
+            4306,
+            1853
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 1152507,
+          "raw_tokens": 312103,
+          "raw_docs": 1329,
+          "slow_bytes": 185846032,
+          "pair_dots": 85951936
+        },
+        "shuffle48824/256": {
+          "top10": [
+            4721,
+            4600,
+            766,
+            4564,
+            3946,
+            4887,
+            5060,
+            2324,
+            4306,
+            1853
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 1155911,
+          "raw_tokens": 284550,
+          "raw_docs": 1214,
+          "slow_bytes": 180610320,
+          "pair_dots": 85179168
+        }
+      }
+    },
+    {
+      "qid": 2,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            2232,
+            2862,
+            3949,
+            1085,
+            3407,
+            2662,
+            2986,
+            2908,
+            4075,
+            232
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 1034429,
+          "raw_tokens": 194017,
+          "raw_docs": 796,
+          "slow_bytes": 161284272,
+          "pair_dots": 78394688
+        },
+        "archive/16": {
+          "top10": [
+            2232,
+            2862,
+            3949,
+            1085,
+            3407,
+            2662,
+            2986,
+            2908,
+            4075,
+            232
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 1035120,
+          "raw_tokens": 193344,
+          "raw_docs": 793,
+          "slow_bytes": 161166112,
+          "pair_dots": 78395264
+        },
+        "archive/64": {
+          "top10": [
+            2232,
+            2862,
+            3949,
+            1085,
+            3407,
+            2662,
+            2986,
+            2908,
+            4075,
+            232
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 1037455,
+          "raw_tokens": 187619,
+          "raw_docs": 770,
+          "slow_bytes": 160104272,
+          "pair_dots": 78286784
+        },
+        "archive/256": {
+          "top10": [
+            2232,
+            2862,
+            3949,
+            1085,
+            3407,
+            2662,
+            2986,
+            2908,
+            4075,
+            232
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 1044715,
+          "raw_tokens": 155017,
+          "raw_docs": 630,
+          "slow_bytes": 153960848,
+          "pair_dots": 77475840
+        },
+        "shuffle48824/1": {
+          "top10": [
+            2232,
+            2862,
+            3949,
+            1085,
+            3407,
+            2662,
+            2986,
+            2908,
+            4075,
+            232
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 1020745,
+          "raw_tokens": 213984,
+          "raw_docs": 879,
+          "slow_bytes": 164898992,
+          "pair_dots": 78595744
+        },
+        "shuffle48824/16": {
+          "top10": [
+            2232,
+            2862,
+            3949,
+            1085,
+            3407,
+            2662,
+            2986,
+            2908,
+            4075,
+            232
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 1021009,
+          "raw_tokens": 212623,
+          "raw_docs": 873,
+          "slow_bytes": 164641904,
+          "pair_dots": 78560640
+        },
+        "shuffle48824/64": {
+          "top10": [
+            2232,
+            2862,
+            3949,
+            1085,
+            3407,
+            2662,
+            2986,
+            2908,
+            4075,
+            232
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 1022226,
+          "raw_tokens": 205964,
+          "raw_docs": 846,
+          "slow_bytes": 163382848,
+          "pair_dots": 78386496
+        },
+        "shuffle48824/256": {
+          "top10": [
+            2232,
+            2862,
+            3949,
+            1085,
+            3407,
+            2662,
+            2986,
+            2908,
+            4075,
+            232
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 1030173,
+          "raw_tokens": 196856,
+          "raw_docs": 807,
+          "slow_bytes": 161761264,
+          "pair_dots": 78349344
+        }
+      }
+    },
+    {
+      "qid": 211,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            542,
+            1187,
+            4940,
+            4619,
+            5119,
+            790,
+            3461,
+            1774,
+            1733,
+            4129
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 426671,
+          "raw_tokens": 96633,
+          "raw_docs": 412,
+          "slow_bytes": 132862416,
+          "pair_dots": 55830144
+        },
+        "archive/16": {
+          "top10": [
+            542,
+            1187,
+            4940,
+            4619,
+            5119,
+            790,
+            3461,
+            1774,
+            1733,
+            4129
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 428137,
+          "raw_tokens": 95210,
+          "raw_docs": 405,
+          "slow_bytes": 132612656,
+          "pair_dots": 55831520
+        },
+        "archive/64": {
+          "top10": [
+            542,
+            1187,
+            4940,
+            4619,
+            5119,
+            790,
+            3461,
+            1774,
+            1733,
+            4129
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 432395,
+          "raw_tokens": 89392,
+          "raw_docs": 381,
+          "slow_bytes": 131563728,
+          "pair_dots": 55781600
+        },
+        "archive/256": {
+          "top10": [
+            542,
+            1187,
+            4940,
+            4619,
+            5119,
+            790,
+            3461,
+            1774,
+            1733,
+            4129
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 455563,
+          "raw_tokens": 78608,
+          "raw_docs": 333,
+          "slow_bytes": 129863888,
+          "pair_dots": 56177888
+        },
+        "shuffle48824/1": {
+          "top10": [
+            542,
+            1187,
+            4940,
+            4619,
+            5119,
+            790,
+            3461,
+            1774,
+            1733,
+            4129
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 438756,
+          "raw_tokens": 102705,
+          "raw_docs": 430,
+          "slow_bytes": 134221600,
+          "pair_dots": 56411168
+        },
+        "shuffle48824/16": {
+          "top10": [
+            542,
+            1187,
+            4940,
+            4619,
+            5119,
+            790,
+            3461,
+            1774,
+            1733,
+            4129
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 440130,
+          "raw_tokens": 101227,
+          "raw_docs": 424,
+          "slow_bytes": 133959808,
+          "pair_dots": 56407840
+        },
+        "shuffle48824/64": {
+          "top10": [
+            542,
+            1187,
+            4940,
+            4619,
+            5119,
+            790,
+            3461,
+            1774,
+            1733,
+            4129
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 444843,
+          "raw_tokens": 97919,
+          "raw_docs": 410,
+          "slow_bytes": 133400080,
+          "pair_dots": 56452800
+        },
+        "shuffle48824/256": {
+          "top10": [
+            542,
+            1187,
+            4940,
+            4619,
+            5119,
+            790,
+            3461,
+            1774,
+            1733,
+            4129
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 464135,
+          "raw_tokens": 85947,
+          "raw_docs": 359,
+          "slow_bytes": 131410128,
+          "pair_dots": 56687040
+        }
+      }
+    },
+    {
+      "qid": 228,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            3208,
+            3314,
+            3532,
+            1390,
+            1350,
+            4203,
+            1672,
+            231,
+            909,
+            1059
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 375905,
+          "raw_tokens": 124358,
+          "raw_docs": 521,
+          "slow_bytes": 137373360,
+          "pair_dots": 55092832
+        },
+        "archive/16": {
+          "top10": [
+            3208,
+            3314,
+            3532,
+            1390,
+            1350,
+            4203,
+            1672,
+            231,
+            909,
+            1059
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 376162,
+          "raw_tokens": 120882,
+          "raw_docs": 506,
+          "slow_bytes": 136710080,
+          "pair_dots": 54989824
+        },
+        "archive/64": {
+          "top10": [
+            3208,
+            3314,
+            3532,
+            1390,
+            1350,
+            4203,
+            1672,
+            231,
+            909,
+            1059
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 381512,
+          "raw_tokens": 113678,
+          "raw_docs": 475,
+          "slow_bytes": 135412512,
+          "pair_dots": 54930496
+        },
+        "archive/256": {
+          "top10": [
+            3208,
+            3314,
+            3532,
+            1390,
+            1350,
+            4203,
+            1672,
+            231,
+            909,
+            1059
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 402484,
+          "raw_tokens": 90973,
+          "raw_docs": 375,
+          "slow_bytes": 131388704,
+          "pair_dots": 54875040
+        },
+        "shuffle48824/1": {
+          "top10": [
+            3208,
+            3314,
+            3532,
+            1390,
+            1350,
+            4203,
+            1672,
+            231,
+            909,
+            1059
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 367611,
+          "raw_tokens": 117210,
+          "raw_docs": 489,
+          "slow_bytes": 135868240,
+          "pair_dots": 54598688
+        },
+        "shuffle48824/16": {
+          "top10": [
+            3208,
+            3314,
+            3532,
+            1390,
+            1350,
+            4203,
+            1672,
+            231,
+            909,
+            1059
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 369137,
+          "raw_tokens": 113344,
+          "raw_docs": 473,
+          "slow_bytes": 135150384,
+          "pair_dots": 54523808
+        },
+        "shuffle48824/64": {
+          "top10": [
+            3208,
+            3314,
+            3532,
+            1390,
+            1350,
+            4203,
+            1672,
+            231,
+            909,
+            1059
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 375352,
+          "raw_tokens": 104774,
+          "raw_docs": 437,
+          "slow_bytes": 133604384,
+          "pair_dots": 54448448
+        },
+        "shuffle48824/256": {
+          "top10": [
+            3208,
+            3314,
+            3532,
+            1390,
+            1350,
+            4203,
+            1672,
+            231,
+            909,
+            1059
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 403002,
+          "raw_tokens": 95161,
+          "raw_docs": 397,
+          "slow_bytes": 132201088,
+          "pair_dots": 55025632
+        }
+      }
+    },
+    {
+      "qid": 247,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            1916,
+            3343,
+            3635,
+            4336,
+            2513,
+            4094,
+            2953,
+            877,
+            603,
+            517
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 244763,
+          "raw_tokens": 72536,
+          "raw_docs": 297,
+          "slow_bytes": 125325264,
+          "pair_dots": 49237984
+        },
+        "archive/16": {
+          "top10": [
+            1916,
+            3343,
+            3635,
+            4336,
+            2513,
+            4094,
+            2953,
+            877,
+            603,
+            517
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 245549,
+          "raw_tokens": 71591,
+          "raw_docs": 292,
+          "slow_bytes": 125156400,
+          "pair_dots": 49232896
+        },
+        "archive/64": {
+          "top10": [
+            1916,
+            3343,
+            3635,
+            4336,
+            2513,
+            4094,
+            2953,
+            877,
+            603,
+            517
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 248936,
+          "raw_tokens": 65633,
+          "raw_docs": 268,
+          "slow_bytes": 124066656,
+          "pair_dots": 49150624
+        },
+        "archive/256": {
+          "top10": [
+            1916,
+            3343,
+            3635,
+            4336,
+            2513,
+            4094,
+            2953,
+            877,
+            603,
+            517
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 277869,
+          "raw_tokens": 56457,
+          "raw_docs": 230,
+          "slow_bytes": 122767792,
+          "pair_dots": 49782848
+        },
+        "shuffle48824/1": {
+          "top10": [
+            1916,
+            3343,
+            3635,
+            4336,
+            2513,
+            4094,
+            2953,
+            877,
+            603,
+            517
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 235382,
+          "raw_tokens": 68699,
+          "raw_docs": 283,
+          "slow_bytes": 124438464,
+          "pair_dots": 48815008
+        },
+        "shuffle48824/16": {
+          "top10": [
+            1916,
+            3343,
+            3635,
+            4336,
+            2513,
+            4094,
+            2953,
+            877,
+            603,
+            517
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 236914,
+          "raw_tokens": 66508,
+          "raw_docs": 274,
+          "slow_bytes": 124042304,
+          "pair_dots": 48793920
+        },
+        "shuffle48824/64": {
+          "top10": [
+            1916,
+            3343,
+            3635,
+            4336,
+            2513,
+            4094,
+            2953,
+            877,
+            603,
+            517
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 241796,
+          "raw_tokens": 60957,
+          "raw_docs": 251,
+          "slow_bytes": 123054624,
+          "pair_dots": 48772512
+        },
+        "shuffle48824/256": {
+          "top10": [
+            1916,
+            3343,
+            3635,
+            4336,
+            2513,
+            4094,
+            2953,
+            877,
+            603,
+            517
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 266373,
+          "raw_tokens": 51796,
+          "raw_docs": 213,
+          "slow_bytes": 121688944,
+          "pair_dots": 49265824
+        }
+      }
+    },
+    {
+      "qid": 26,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            4011,
+            2684,
+            910,
+            3357,
+            1195,
+            3260,
+            1365,
+            1443,
+            4487,
+            4572
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 1146938,
+          "raw_tokens": 273162,
+          "raw_docs": 1168,
+          "slow_bytes": 178280256,
+          "pair_dots": 84527616
+        },
+        "archive/16": {
+          "top10": [
+            4011,
+            2684,
+            910,
+            3357,
+            1195,
+            3260,
+            1365,
+            1443,
+            4487,
+            4572
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 1147202,
+          "raw_tokens": 271335,
+          "raw_docs": 1160,
+          "slow_bytes": 177933696,
+          "pair_dots": 84477600
+        },
+        "archive/64": {
+          "top10": [
+            4011,
+            2684,
+            910,
+            3357,
+            1195,
+            3260,
+            1365,
+            1443,
+            4487,
+            4572
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 1148686,
+          "raw_tokens": 266943,
+          "raw_docs": 1142,
+          "slow_bytes": 177114176,
+          "pair_dots": 84384544
+        },
+        "archive/256": {
+          "top10": [
+            4011,
+            2684,
+            910,
+            3357,
+            1195,
+            3260,
+            1365,
+            1443,
+            4487,
+            4572
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 1150114,
+          "raw_tokens": 242661,
+          "raw_docs": 1038,
+          "slow_bytes": 172474880,
+          "pair_dots": 83653216
+        },
+        "shuffle48824/1": {
+          "top10": [
+            4011,
+            2684,
+            910,
+            3357,
+            1195,
+            3260,
+            1365,
+            1443,
+            4487,
+            4572
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 1140006,
+          "raw_tokens": 290230,
+          "raw_docs": 1236,
+          "slow_bytes": 181446400,
+          "pair_dots": 84851968
+        },
+        "shuffle48824/16": {
+          "top10": [
+            4011,
+            2684,
+            910,
+            3357,
+            1195,
+            3260,
+            1365,
+            1443,
+            4487,
+            4572
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 1140264,
+          "raw_tokens": 288299,
+          "raw_docs": 1227,
+          "slow_bytes": 181079776,
+          "pair_dots": 84798432
+        },
+        "shuffle48824/64": {
+          "top10": [
+            4011,
+            2684,
+            910,
+            3357,
+            1195,
+            3260,
+            1365,
+            1443,
+            4487,
+            4572
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 1140927,
+          "raw_tokens": 283084,
+          "raw_docs": 1205,
+          "slow_bytes": 180089104,
+          "pair_dots": 84652768
+        },
+        "shuffle48824/256": {
+          "top10": [
+            4011,
+            2684,
+            910,
+            3357,
+            1195,
+            3260,
+            1365,
+            1443,
+            4487,
+            4572
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 1145326,
+          "raw_tokens": 260534,
+          "raw_docs": 1110,
+          "slow_bytes": 175829888,
+          "pair_dots": 84071936
+        }
+      }
+    },
+    {
+      "qid": 71,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            490,
+            106,
+            768,
+            3354,
+            4406,
+            3740,
+            4605,
+            3559,
+            1082,
+            1188
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 350525,
+          "raw_tokens": 97366,
+          "raw_docs": 396,
+          "slow_bytes": 131784816,
+          "pair_dots": 53416928
+        },
+        "archive/16": {
+          "top10": [
+            490,
+            106,
+            768,
+            3354,
+            4406,
+            3740,
+            4605,
+            3559,
+            1082,
+            1188
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 351454,
+          "raw_tokens": 95356,
+          "raw_docs": 387,
+          "slow_bytes": 131413760,
+          "pair_dots": 53382336
+        },
+        "archive/64": {
+          "top10": [
+            490,
+            106,
+            768,
+            3354,
+            4406,
+            3740,
+            4605,
+            3559,
+            1082,
+            1188
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 354293,
+          "raw_tokens": 90216,
+          "raw_docs": 366,
+          "slow_bytes": 130472304,
+          "pair_dots": 53308704
+        },
+        "archive/256": {
+          "top10": [
+            490,
+            106,
+            768,
+            3354,
+            4406,
+            3740,
+            4605,
+            3559,
+            1082,
+            1188
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 377094,
+          "raw_tokens": 79017,
+          "raw_docs": 320,
+          "slow_bytes": 128686912,
+          "pair_dots": 53679968
+        },
+        "shuffle48824/1": {
+          "top10": [
+            490,
+            106,
+            768,
+            3354,
+            4406,
+            3740,
+            4605,
+            3559,
+            1082,
+            1188
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 348696,
+          "raw_tokens": 95053,
+          "raw_docs": 387,
+          "slow_bytes": 131311456,
+          "pair_dots": 53284384
+        },
+        "shuffle48824/16": {
+          "top10": [
+            490,
+            106,
+            768,
+            3354,
+            4406,
+            3740,
+            4605,
+            3559,
+            1082,
+            1188
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 349869,
+          "raw_tokens": 94016,
+          "raw_docs": 382,
+          "slow_bytes": 131131120,
+          "pair_dots": 53288736
+        },
+        "shuffle48824/64": {
+          "top10": [
+            490,
+            106,
+            768,
+            3354,
+            4406,
+            3740,
+            4605,
+            3559,
+            1082,
+            1188
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 356098,
+          "raw_tokens": 89614,
+          "raw_docs": 364,
+          "slow_bytes": 130385600,
+          "pair_dots": 53347200
+        },
+        "shuffle48824/256": {
+          "top10": [
+            490,
+            106,
+            768,
+            3354,
+            4406,
+            3740,
+            4605,
+            3559,
+            1082,
+            1188
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 375405,
+          "raw_tokens": 76398,
+          "raw_docs": 311,
+          "slow_bytes": 128157040,
+          "pair_dots": 53542112
+        }
+      }
+    },
+    {
+      "qid": 269,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            1868,
+            343,
+            4195,
+            3612,
+            304,
+            2346,
+            3153,
+            1194,
+            1949,
+            1367
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 173486,
+          "raw_tokens": 52935,
+          "raw_docs": 217,
+          "slow_bytes": 120421440,
+          "pair_dots": 46329888
+        },
+        "archive/16": {
+          "top10": [
+            1868,
+            343,
+            4195,
+            3612,
+            304,
+            2346,
+            3153,
+            1194,
+            1949,
+            1367
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 174390,
+          "raw_tokens": 51480,
+          "raw_docs": 209,
+          "slow_bytes": 120156544,
+          "pair_dots": 46312256
+        },
+        "archive/64": {
+          "top10": [
+            1868,
+            343,
+            4195,
+            3612,
+            304,
+            2346,
+            3153,
+            1194,
+            1949,
+            1367
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 177880,
+          "raw_tokens": 45314,
+          "raw_docs": 183,
+          "slow_bytes": 119028512,
+          "pair_dots": 46226624
+        },
+        "archive/256": {
+          "top10": [
+            1868,
+            343,
+            4195,
+            3612,
+            304,
+            2346,
+            3153,
+            1194,
+            1949,
+            1367
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 210871,
+          "raw_tokens": 35874,
+          "raw_docs": 144,
+          "slow_bytes": 117743888,
+          "pair_dots": 46980256
+        },
+        "shuffle48824/1": {
+          "top10": [
+            1868,
+            343,
+            4195,
+            3612,
+            304,
+            2346,
+            3153,
+            1194,
+            1949,
+            1367
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 247755,
+          "raw_tokens": 83243,
+          "raw_docs": 339,
+          "slow_bytes": 127428880,
+          "pair_dots": 49676352
+        },
+        "shuffle48824/16": {
+          "top10": [
+            1868,
+            343,
+            4195,
+            3612,
+            304,
+            2346,
+            3153,
+            1194,
+            1949,
+            1367
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 249245,
+          "raw_tokens": 80598,
+          "raw_docs": 328,
+          "slow_bytes": 126944880,
+          "pair_dots": 49639392
+        },
+        "shuffle48824/64": {
+          "top10": [
+            1868,
+            343,
+            4195,
+            3612,
+            304,
+            2346,
+            3153,
+            1194,
+            1949,
+            1367
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 254711,
+          "raw_tokens": 75110,
+          "raw_docs": 305,
+          "slow_bytes": 125978640,
+          "pair_dots": 49638688
+        },
+        "shuffle48824/256": {
+          "top10": [
+            1868,
+            343,
+            4195,
+            3612,
+            304,
+            2346,
+            3153,
+            1194,
+            1949,
+            1367
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 280626,
+          "raw_tokens": 62834,
+          "raw_docs": 253,
+          "slow_bytes": 124036288,
+          "pair_dots": 50075136
+        }
+      }
+    },
+    {
+      "qid": 120,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            267,
+            3131,
+            2212,
+            4012,
+            2761,
+            1825,
+            2365,
+            1822,
+            3104,
+            3851
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 278825,
+          "raw_tokens": 86751,
+          "raw_docs": 354,
+          "slow_bytes": 128599536,
+          "pair_dots": 50782848
+        },
+        "archive/16": {
+          "top10": [
+            267,
+            3131,
+            2212,
+            4012,
+            2761,
+            1825,
+            2365,
+            1822,
+            3104,
+            3851
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 280552,
+          "raw_tokens": 84655,
+          "raw_docs": 345,
+          "slow_bytes": 128224736,
+          "pair_dots": 50771040
+        },
+        "archive/64": {
+          "top10": [
+            267,
+            3131,
+            2212,
+            4012,
+            2761,
+            1825,
+            2365,
+            1822,
+            3104,
+            3851
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 287217,
+          "raw_tokens": 81491,
+          "raw_docs": 331,
+          "slow_bytes": 127723888,
+          "pair_dots": 50883072
+        },
+        "archive/256": {
+          "top10": [
+            267,
+            3131,
+            2212,
+            4012,
+            2761,
+            1825,
+            2365,
+            1822,
+            3104,
+            3851
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 316198,
+          "raw_tokens": 71897,
+          "raw_docs": 291,
+          "slow_bytes": 126345536,
+          "pair_dots": 51503456
+        },
+        "shuffle48824/1": {
+          "top10": [
+            267,
+            3131,
+            2212,
+            4012,
+            2761,
+            1825,
+            2365,
+            1822,
+            3104,
+            3851
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 194061,
+          "raw_tokens": 62487,
+          "raw_docs": 255,
+          "slow_bytes": 122584624,
+          "pair_dots": 47293952
+        },
+        "shuffle48824/16": {
+          "top10": [
+            267,
+            3131,
+            2212,
+            4012,
+            2761,
+            1825,
+            2365,
+            1822,
+            3104,
+            3851
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 195347,
+          "raw_tokens": 60175,
+          "raw_docs": 246,
+          "slow_bytes": 122161296,
+          "pair_dots": 47261120
+        },
+        "shuffle48824/64": {
+          "top10": [
+            267,
+            3131,
+            2212,
+            4012,
+            2761,
+            1825,
+            2365,
+            1822,
+            3104,
+            3851
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 202591,
+          "raw_tokens": 56089,
+          "raw_docs": 229,
+          "slow_bytes": 121492688,
+          "pair_dots": 47362176
+        },
+        "shuffle48824/256": {
+          "top10": [
+            267,
+            3131,
+            2212,
+            4012,
+            2761,
+            1825,
+            2365,
+            1822,
+            3104,
+            3851
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 223583,
+          "raw_tokens": 40930,
+          "raw_docs": 168,
+          "slow_bytes": 118918032,
+          "pair_dots": 47548832
+        }
+      }
+    },
+    {
+      "qid": 84,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            145,
+            94,
+            4847,
+            1329,
+            4273,
+            3123,
+            554,
+            3425,
+            4832,
+            3198
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 580986,
+          "raw_tokens": 106125,
+          "raw_docs": 442,
+          "slow_bytes": 137153920,
+          "pair_dots": 61071968
+        },
+        "archive/16": {
+          "top10": [
+            145,
+            94,
+            4847,
+            1329,
+            4273,
+            3123,
+            554,
+            3425,
+            4832,
+            3198
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 581437,
+          "raw_tokens": 103990,
+          "raw_docs": 433,
+          "slow_bytes": 136751216,
+          "pair_dots": 61018080
+        },
+        "archive/64": {
+          "top10": [
+            145,
+            94,
+            4847,
+            1329,
+            4273,
+            3123,
+            554,
+            3425,
+            4832,
+            3198
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 585735,
+          "raw_tokens": 99121,
+          "raw_docs": 413,
+          "slow_bytes": 135885136,
+          "pair_dots": 60999808
+        },
+        "archive/256": {
+          "top10": [
+            145,
+            94,
+            4847,
+            1329,
+            4273,
+            3123,
+            554,
+            3425,
+            4832,
+            3198
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 605328,
+          "raw_tokens": 74673,
+          "raw_docs": 309,
+          "slow_bytes": 131504608,
+          "pair_dots": 60844448
+        },
+        "shuffle48824/1": {
+          "top10": [
+            145,
+            94,
+            4847,
+            1329,
+            4273,
+            3123,
+            554,
+            3425,
+            4832,
+            3198
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 659005,
+          "raw_tokens": 141379,
+          "raw_docs": 591,
+          "slow_bytes": 145170992,
+          "pair_dots": 64696704
+        },
+        "shuffle48824/16": {
+          "top10": [
+            145,
+            94,
+            4847,
+            1329,
+            4273,
+            3123,
+            554,
+            3425,
+            4832,
+            3198
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 660570,
+          "raw_tokens": 139580,
+          "raw_docs": 583,
+          "slow_bytes": 144850624,
+          "pair_dots": 64689216
+        },
+        "shuffle48824/64": {
+          "top10": [
+            145,
+            94,
+            4847,
+            1329,
+            4273,
+            3123,
+            554,
+            3425,
+            4832,
+            3198
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 662921,
+          "raw_tokens": 133997,
+          "raw_docs": 560,
+          "slow_bytes": 143816304,
+          "pair_dots": 64585792
+        },
+        "shuffle48824/256": {
+          "top10": [
+            145,
+            94,
+            4847,
+            1329,
+            4273,
+            3123,
+            554,
+            3425,
+            4832,
+            3198
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 678821,
+          "raw_tokens": 116605,
+          "raw_docs": 487,
+          "slow_bytes": 140731440,
+          "pair_dots": 64538048
+        }
+      }
+    },
+    {
+      "qid": 38,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            2613,
+            3955,
+            2733,
+            1030,
+            3464,
+            2259,
+            4568,
+            3843,
+            2589,
+            3265
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 244606,
+          "raw_tokens": 68487,
+          "raw_docs": 281,
+          "slow_bytes": 124545344,
+          "pair_dots": 49103392
+        },
+        "archive/16": {
+          "top10": [
+            2613,
+            3955,
+            2733,
+            1030,
+            3464,
+            2259,
+            4568,
+            3843,
+            2589,
+            3265
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 247423,
+          "raw_tokens": 67154,
+          "raw_docs": 276,
+          "slow_bytes": 124334480,
+          "pair_dots": 49150880
+        },
+        "archive/64": {
+          "top10": [
+            2613,
+            3955,
+            2733,
+            1030,
+            3464,
+            2259,
+            4568,
+            3843,
+            2589,
+            3265
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 251207,
+          "raw_tokens": 60428,
+          "raw_docs": 248,
+          "slow_bytes": 123103632,
+          "pair_dots": 49056736
+        },
+        "archive/256": {
+          "top10": [
+            2613,
+            3955,
+            2733,
+            1030,
+            3464,
+            2259,
+            4568,
+            3843,
+            2589,
+            3265
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 273751,
+          "raw_tokens": 50677,
+          "raw_docs": 206,
+          "slow_bytes": 121592144,
+          "pair_dots": 49466112
+        },
+        "shuffle48824/1": {
+          "top10": [
+            2613,
+            3955,
+            2733,
+            1030,
+            3464,
+            2259,
+            4568,
+            3843,
+            2589,
+            3265
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 226891,
+          "raw_tokens": 70289,
+          "raw_docs": 289,
+          "slow_bytes": 124607888,
+          "pair_dots": 48594176
+        },
+        "shuffle48824/16": {
+          "top10": [
+            2613,
+            3955,
+            2733,
+            1030,
+            3464,
+            2259,
+            4568,
+            3843,
+            2589,
+            3265
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 228311,
+          "raw_tokens": 69232,
+          "raw_docs": 284,
+          "slow_bytes": 124427664,
+          "pair_dots": 48605792
+        },
+        "shuffle48824/64": {
+          "top10": [
+            2613,
+            3955,
+            2733,
+            1030,
+            3464,
+            2259,
+            4568,
+            3843,
+            2589,
+            3265
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 232330,
+          "raw_tokens": 62938,
+          "raw_docs": 259,
+          "slow_bytes": 123283520,
+          "pair_dots": 48532992
+        },
+        "shuffle48824/256": {
+          "top10": [
+            2613,
+            3955,
+            2733,
+            1030,
+            3464,
+            2259,
+            4568,
+            3843,
+            2589,
+            3265
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 246713,
+          "raw_tokens": 45292,
+          "raw_docs": 185,
+          "slow_bytes": 120125616,
+          "pair_dots": 48428576
+        }
+      }
+    },
+    {
+      "qid": 119,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            1574,
+            1093,
+            4425,
+            4336,
+            4645,
+            1624,
+            1809,
+            2820,
+            517,
+            1139
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 140212,
+          "raw_tokens": 50533,
+          "raw_docs": 210,
+          "slow_bytes": 119427872,
+          "pair_dots": 45188256
+        },
+        "archive/16": {
+          "top10": [
+            1574,
+            1093,
+            4425,
+            4336,
+            4645,
+            1624,
+            1809,
+            2820,
+            517,
+            1139
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 141587,
+          "raw_tokens": 47693,
+          "raw_docs": 198,
+          "slow_bytes": 118904592,
+          "pair_dots": 45141376
+        },
+        "archive/64": {
+          "top10": [
+            1574,
+            1093,
+            4425,
+            4336,
+            4645,
+            1624,
+            1809,
+            2820,
+            517,
+            1139
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 146837,
+          "raw_tokens": 44321,
+          "raw_docs": 184,
+          "slow_bytes": 118341168,
+          "pair_dots": 45201472
+        },
+        "archive/256": {
+          "top10": [
+            1574,
+            1093,
+            4425,
+            4336,
+            4645,
+            1624,
+            1809,
+            2820,
+            517,
+            1139
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 176868,
+          "raw_tokens": 34672,
+          "raw_docs": 145,
+          "slow_bytes": 116969056,
+          "pair_dots": 45853696
+        },
+        "shuffle48824/1": {
+          "top10": [
+            1574,
+            1093,
+            4425,
+            4336,
+            4645,
+            1624,
+            1809,
+            2820,
+            517,
+            1139
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 128314,
+          "raw_tokens": 43266,
+          "raw_docs": 181,
+          "slow_bytes": 117842240,
+          "pair_dots": 44574976
+        },
+        "shuffle48824/16": {
+          "top10": [
+            1574,
+            1093,
+            4425,
+            4336,
+            4645,
+            1624,
+            1809,
+            2820,
+            517,
+            1139
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 130523,
+          "raw_tokens": 41312,
+          "raw_docs": 173,
+          "slow_bytes": 117502416,
+          "pair_dots": 44583136
+        },
+        "shuffle48824/64": {
+          "top10": [
+            1574,
+            1093,
+            4425,
+            4336,
+            4645,
+            1624,
+            1809,
+            2820,
+            517,
+            1139
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 134897,
+          "raw_tokens": 35722,
+          "raw_docs": 150,
+          "slow_bytes": 116499120,
+          "pair_dots": 44544224
+        },
+        "shuffle48824/256": {
+          "top10": [
+            1574,
+            1093,
+            4425,
+            4336,
+            4645,
+            1624,
+            1809,
+            2820,
+            517,
+            1139
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 161645,
+          "raw_tokens": 29069,
+          "raw_docs": 122,
+          "slow_bytes": 115649712,
+          "pair_dots": 45187264
+        }
+      }
+    },
+    {
+      "qid": 88,
+      "policy": {
+        "archive/1": {
+          "top10": [
+            190,
+            1270,
+            2105,
+            895,
+            2905,
+            842,
+            3747,
+            3466,
+            3643,
+            1549
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 493436,
+          "raw_tokens": 93038,
+          "raw_docs": 390,
+          "slow_bytes": 133240416,
+          "pair_dots": 57851584
+        },
+        "archive/16": {
+          "top10": [
+            190,
+            1270,
+            2105,
+            895,
+            2905,
+            842,
+            3747,
+            3466,
+            3643,
+            1549
+          ],
+          "peak_highbit_tile_bytes": 350112,
+          "refined8_tokens": 494628,
+          "raw_tokens": 91004,
+          "raw_docs": 381,
+          "slow_bytes": 132868960,
+          "pair_dots": 57824640
+        },
+        "archive/64": {
+          "top10": [
+            190,
+            1270,
+            2105,
+            895,
+            2905,
+            842,
+            3747,
+            3466,
+            3643,
+            1549
+          ],
+          "peak_highbit_tile_bytes": 1366848,
+          "refined8_tokens": 496584,
+          "raw_tokens": 85745,
+          "raw_docs": 359,
+          "slow_bytes": 131890528,
+          "pair_dots": 57718944
+        },
+        "archive/256": {
+          "top10": [
+            190,
+            1270,
+            2105,
+            895,
+            2905,
+            842,
+            3747,
+            3466,
+            3643,
+            1549
+          ],
+          "peak_highbit_tile_bytes": 5282928,
+          "refined8_tokens": 516464,
+          "raw_tokens": 77637,
+          "raw_docs": 327,
+          "slow_bytes": 130651872,
+          "pair_dots": 58095648
+        },
+        "shuffle48824/1": {
+          "top10": [
+            190,
+            1270,
+            2105,
+            895,
+            2905,
+            842,
+            3747,
+            3466,
+            3643,
+            1549
+          ],
+          "peak_highbit_tile_bytes": 24360,
+          "refined8_tokens": 485591,
+          "raw_tokens": 94705,
+          "raw_docs": 402,
+          "slow_bytes": 133434960,
+          "pair_dots": 57653888
+        },
+        "shuffle48824/16": {
+          "top10": [
+            190,
+            1270,
+            2105,
+            895,
+            2905,
+            842,
+            3747,
+            3466,
+            3643,
+            1549
+          ],
+          "peak_highbit_tile_bytes": 350784,
+          "refined8_tokens": 488110,
+          "raw_tokens": 92508,
+          "raw_docs": 391,
+          "slow_bytes": 133053440,
+          "pair_dots": 57664192
+        },
+        "shuffle48824/64": {
+          "top10": [
+            190,
+            1270,
+            2105,
+            895,
+            2905,
+            842,
+            3747,
+            3466,
+            3643,
+            1549
+          ],
+          "peak_highbit_tile_bytes": 1326696,
+          "refined8_tokens": 492504,
+          "raw_tokens": 89776,
+          "raw_docs": 380,
+          "slow_bytes": 132599200,
+          "pair_dots": 57717376
+        },
+        "shuffle48824/256": {
+          "top10": [
+            190,
+            1270,
+            2105,
+            895,
+            2905,
+            842,
+            3747,
+            3466,
+            3643,
+            1549
+          ],
+          "peak_highbit_tile_bytes": 5222028,
+          "refined8_tokens": 502538,
+          "raw_tokens": 70856,
+          "raw_docs": 301,
+          "slow_bytes": 129127104,
+          "pair_dots": 57433024
+        }
+      }
+    }
+  ]
+}

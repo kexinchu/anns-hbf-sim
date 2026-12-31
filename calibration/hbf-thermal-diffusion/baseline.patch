@@ -1,0 +1,44 @@
+--- hbf_stack_thermal.hpp
++++ hbf_stack_thermal.hpp
+@@ -24,14 +24,13 @@
+     // Diagonalize the real symmetric conductance matrix once with Jacobi
+     // rotations. The order is <=16. Columns of axes_ are orthonormal modes.
+     void diagonalize(Matrix& a) {
++        Real scale = 0;
++        for (std::size_t i = 0; i < layers_; ++i) scale = std::max(scale, a[i][i]);
+         for (std::size_t round = 0; round < 64; ++round) {
+             bool converged = true;
+             for (std::size_t i = 0; i < layers_; ++i) {
+                 for (std::size_t j = i + 1; j < layers_; ++j) {
+                     const Real off = a[i][j];
+-                    // Compare this pair's coupling with its own diagonal
+-                    // scales. A strong sink must not hide inter-die modes.
+-                    const Real scale = std::sqrt(std::abs(a[i][i])) * std::sqrt(std::abs(a[j][j]));
+                     if (std::abs(off) <= std::numeric_limits<Real>::epsilon() * scale) continue;
+                     converged = false;
+                     const Real half_diff = (a[j][j] - a[i][i]) / 2;
+@@ -82,20 +81,12 @@
+         diagonalize(a);
+         Real sink_resistance = 0, far_resistance = 0, cross_resistance = 0;
+         for (std::size_t i = 0; i < layers; ++i) {
+-            // Rayleigh quotient in the physical edge basis. The weak
+-            // almost-isothermal mode otherwise subtracts two large
+-            // conductances to recover a much smaller sink conductance.
+-            Real conductance = sink_w_per_k * axes_[0][i] * axes_[0][i];
+-            for (std::size_t layer = 1; layer < layers; ++layer) {
+-                const Real difference = axes_[layer][i] - axes_[layer - 1][i];
+-                conductance += interlayer_w_per_k * difference * difference;
+-            }
+-            rate_[i] = conductance / capacity_;
++            rate_[i] = a[i][i] / capacity_;
+             if (!(rate_[i] > 0) || !std::isfinite(rate_[i]))
+                 throw std::invalid_argument("ill-conditioned thermal conductances");
+-            sink_resistance += axes_[0][i] * axes_[0][i] / conductance;
+-            far_resistance += axes_.back()[i] * axes_.back()[i] / conductance;
+-            cross_resistance += axes_[0][i] * axes_.back()[i] / conductance;
++            sink_resistance += axes_[0][i] * axes_[0][i] / a[i][i];
++            far_resistance += axes_.back()[i] * axes_.back()[i] / a[i][i];
++            cross_resistance += axes_[0][i] * axes_.back()[i] / a[i][i];
+         }
+         // With a single DC heater, every series link between the heater and
+         // the sink has the same heat flow. Reject inputs for which floating-

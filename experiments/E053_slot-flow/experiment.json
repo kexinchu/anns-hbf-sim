@@ -1,0 +1,103 @@
+{
+  "id": "E053",
+  "slug": "slot-flow",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H083 计入额外开销与 HBM 争用，B64/W2、7 GiB 和固定召回下改进接收调度能否使 QPS 与有效带宽同时超过 E039 FP32 基线",
+  "code_paths": [
+    "experiments/E053_slot-flow/code/admit.py",
+    "experiments/E053_slot-flow/code/bound.py",
+    "experiments/E053_slot-flow/code/calibrate.py",
+    "experiments/E053_slot-flow/code/front_extra.py",
+    "experiments/E053_slot-flow/code/gpu_cut.py",
+    "experiments/E053_slot-flow/code/paired_cost.py",
+    "experiments/E053_slot-flow/code/paired_plot.py",
+    "experiments/E053_slot-flow/code/record.py",
+    "experiments/E053_slot-flow/code/replay.py",
+    "experiments/E053_slot-flow/code/score_cut.py",
+    "experiments/E053_slot-flow/code/screen.py",
+    "experiments/E053_slot-flow/code/summarize.py",
+    "experiments/E053_slot-flow/verification/audit.py",
+    "experiments/E053_slot-flow/verification/gpu.py",
+    "experiments/E053_slot-flow/verification/inputs.py",
+    "experiments/E053_slot-flow/verification/scores.py",
+    "experiments/E053_slot-flow/verification/tables.py"
+  ],
+  "config_paths": [
+    "experiments/E053_slot-flow/configs/admission.md",
+    "experiments/E053_slot-flow/configs/calibration.md",
+    "experiments/E053_slot-flow/configs/front-extra.md",
+    "experiments/E053_slot-flow/configs/pricing.md",
+    "experiments/E053_slot-flow/configs/protocol.md",
+    "experiments/E053_slot-flow/configs/small-fit.md"
+  ],
+  "analysis_paths": [
+    "experiments/E053_slot-flow/analysis/bound-passes.csv",
+    "experiments/E053_slot-flow/analysis/bound.csv",
+    "experiments/E053_slot-flow/analysis/gaps.csv",
+    "experiments/E053_slot-flow/analysis/gpu-cost.csv",
+    "experiments/E053_slot-flow/analysis/gpu-pairs.csv",
+    "experiments/E053_slot-flow/analysis/main.csv",
+    "experiments/E053_slot-flow/analysis/passes.csv",
+    "experiments/E053_slot-flow/analysis/report.md",
+    "experiments/E053_slot-flow/analysis/runs.csv",
+    "experiments/E053_slot-flow/figures/paired.png"
+  ],
+  "evidence": [
+    {
+      "id": "F412",
+      "kind": "measured",
+      "claim": "本机 RTX 4060 Laptop 执行四种分界下的 GPU 发页与实载精排。81,920 个有序键与参考逐一相同，每遍命中 9,742/10,240，评分夹具峰值 6.163 GiB。",
+      "scope": "两遍重复 LAION 30M 同一组查询。GPU 端分项与质量核验，未实测 H200 或 HBF。",
+      "paths": [
+        "experiments/E053_slot-flow/results/gpu-cut-001/raw/checks.json",
+        "experiments/E053_slot-flow/results/gpu-cut-001/raw/timings.csv",
+        "experiments/E053_slot-flow/results/score-003/raw/checks.csv",
+        "experiments/E053_slot-flow/results/score-003/raw/stats.json",
+        "experiments/E053_slot-flow/results/score-003/raw/scores.csv",
+        "experiments/E053_slot-flow/verification/gpu-check.log",
+        "experiments/E053_slot-flow/verification/score-check.log"
+      ]
+    },
+    {
+      "id": "F413",
+      "kind": "derived",
+      "claim": "快速头路由、首组 1.25 GiB 与下一批路由优先配合，主计价 43,055 QPS、1,924.59 GB/s、81.19% 供数。单侧 GPU 校准 43,040 QPS、1,923.90 GB/s，供数时间 81.16%，同时加收 10 倍控制费 42,470 QPS。",
+      "scope": "固定两块 2 GiB 槽、B64/W2、7 GiB、相同页序与打分。回传与路由之间的额外竞争未独立标定。E039 和 E046 的 H200 级 SG3 只读模拟，在同一查询上选择参数。",
+      "paths": [
+        "experiments/E053_slot-flow/analysis/report.md",
+        "experiments/E053_slot-flow/analysis/main.csv",
+        "experiments/E053_slot-flow/analysis/gaps.csv",
+        "experiments/E053_slot-flow/analysis/passes.csv",
+        "experiments/E053_slot-flow/results/base-002/raw/fp32/r0/stats.json",
+        "experiments/E053_slot-flow/results/priority-001/raw/early320/r0/groups.csv",
+        "experiments/E053_slot-flow/results/small-001/raw/fit320/fit.csv",
+        "experiments/E053_slot-flow/results/small-001/raw/fit320tax/fit.csv",
+        "experiments/E053_slot-flow/verification/full.log",
+        "experiments/E053_slot-flow/verification/review.md"
+      ]
+    },
+    {
+      "id": "F414",
+      "kind": "derived",
+      "claim": "同一路由优先策略的固定费用和冷启动约束下，放松其他依赖后首组 1.25 和 1.50 GiB 的有效带宽上界分别为 1,993.89 和 1,990.72 GB/s。1.25 GiB 带额外 GPU 校准时为 1,991.96 GB/s。",
+      "scope": "每遍 16 批、两组精排、单计算流、W2、固定接收与回写争用模型。上界不涵盖更长流或不同费用。",
+      "paths": [
+        "experiments/E053_slot-flow/analysis/bound.csv",
+        "experiments/E053_slot-flow/analysis/bound-passes.csv",
+        "experiments/E053_slot-flow/code/bound.py",
+        "experiments/E053_slot-flow/verification/tables.log",
+        "experiments/E053_slot-flow/results/priority-001/raw/early320/fees.csv",
+        "experiments/E053_slot-flow/results/small-001/raw/fit320/fees.csv",
+        "experiments/E053_slot-flow/results/plan-001/raw/early384/fees.csv",
+        "experiments/E053_slot-flow/verification/tables.py",
+        "experiments/E053_slot-flow/verification/review.md"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E053_slot-flow/verification/review.md"
+  }
+}

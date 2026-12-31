@@ -1,0 +1,11 @@
+--- exercise.py
++++ third-exercise.py
+@@ -11,7 +11,7 @@
+ from independent import audit, ceil_div, check, frozen_prefix
+ 
+ HERE = Path(__file__).resolve().parent
+-ROOT = HERE.parent.parent.parent
++ROOT = HERE.parents[2]
+ BASE = dict(channels=1, dies=4, banks=4, cores=1, core_bytes_ns=79, tr_ps=200000,
+             mocs=256, mocs_supported=256, qd=32, mode='burst', burst_cap=1, egress_bytes=32768,
+             egress_entries=8)

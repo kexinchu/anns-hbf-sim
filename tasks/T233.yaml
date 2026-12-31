@@ -1,0 +1,18 @@
+task_id: T233
+owner: coordinator
+role: synthesis
+objective: "只将已确认的 T232 A1、A2 同步至正式稿并核对排版"
+dependencies: [T232]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+paper_commit: 1bbb02cd982d198ee9a3290c620b3b98b4f9d8a8
+inputs: [docs/research/fast28-revision-plan-20261229/changes.md, docs/research/fast28-revision-plan-20261229/assembled.md, paper/main.tex, experiments/E057_tuned-recall/README.md]
+write_scope: [paper/sections/background.tex, paper/sections/motivation.tex, paper/main.pdf, paper/build/, docs/research/fast28-a1-a2-20261229/, tasks/T233.yaml, PROJECT.md]
+resources: {gpu_ids: [], max_gpu_hours: 0, network_allowed: false}
+acceptance_criteria: ["英文和中文与审阅稿一致，保留作者笔记", "构建核验通过，逐页渲染一致"]
+on_failure: "遇到作者修改或版本冲突时保留当前文件并重新核对"
+deliverables: [paper/sections/background.tex, paper/sections/motivation.tex, paper/main.pdf, docs/research/fast28-a1-a2-20261229/applied.patch, docs/research/fast28-a1-a2-20261229/merged.sha256]
+report: docs/research/fast28-a1-a2-20261229/README.md
+handoff: docs/research/fast28-a1-a2-20261229/README.md
+checks: {source: "逐字比对及独审通过", build: "make -C paper verify 通过，四页渲染与审阅版一致"}
+next_actions: ["以更新后的主稿为准，待后续明确设计取舍"]
+status: completed

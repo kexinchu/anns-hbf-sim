@@ -1,0 +1,59 @@
+{
+  "task_id": "T133",
+  "role": "verifier",
+  "owner": "reviewer37",
+  "objective": "封存新输入、独立审查配置与代码、复算分母和事件、给出迭代审核结论。",
+  "hypothesis_ids": [
+    "H053",
+    "H054",
+    "H055"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E036_detailed-hbf-p0/README.md",
+    "docs/research/hbf-external-calibration-20261223/README.md"
+  ],
+  "dependencies": [
+    "T132"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "experiments/E037_hbf-sg3-validation/verification/"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock"
+  },
+  "deliverables": [
+    "experiments/E037_hbf-sg3-validation/verification/review.md"
+  ],
+  "acceptance_criteria": [
+    "容量、命令、时钟和字节可追溯，条件不等价时显式说明",
+    "比较整窗与稳态，以及外部 8+9+3，不用达标数反向拟合",
+    "按独立审核意见修复和复测"
+  ],
+  "on_failure": "保留失败记录和触发条件，修复后新建运行再审。",
+  "handoff": "experiments/E037_hbf-sg3-validation/verification/review.md",
+  "status": "completed",
+  "review_date": "2026-12-24",
+  "report": "experiments/E037_hbf-sg3-validation/verification/review.md",
+  "verification": [
+    "封存七份轨迹，独立审核 16 个合法、10 个非法及 7 个破坏性反例。",
+    "复核表格、控制器诊断、四请求及 16 通道 128/160 MiB 长窗。P0-A/B/C 首轮通过。",
+    "初始 FlashLab 诊断失败单列，未宣称实物准确性。"
+  ]
+}

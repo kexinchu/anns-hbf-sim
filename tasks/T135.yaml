@@ -1,0 +1,59 @@
+{
+  "task_id": "T135",
+  "role": "worker",
+  "owner": "a",
+  "objective": "正式 SG3 profile、逻辑映射、已加载静态媒体与测试",
+  "hypothesis_ids": [
+    "H056",
+    "H057"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E037_hbf-sg3-validation/README.md",
+    "experiments/E038_anns-sg3-replay/configs/protocol.md"
+  ],
+  "dependencies": [
+    "T134"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "src/hbf_detailed_read.cpp",
+    "scripts/sg3_read_overlay.py",
+    "scripts/prepare_eventlab.py",
+    "tests/sg3_read_contract.py",
+    "experiments/E038_anns-sg3-replay/driver"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock"
+  },
+  "deliverables": [
+    "experiments/E038_anns-sg3-replay/driver/README.md"
+  ],
+  "acceptance_criteria": [
+    "保留 38k 原设计和两遍完整输入",
+    "通道、仲裁、回传和 GPU 账目分开，独立复核，拒绝前缀外推"
+  ],
+  "on_failure": "保留失败记录和触发条件，修复后新建运行再审。",
+  "handoff": "experiments/E038_anns-sg3-replay/driver/README.md",
+  "status": "completed",
+  "review_date": "2026-12-24",
+  "report": "experiments/E038_anns-sg3-replay/driver/README.md",
+  "verification": [
+    "详细入口三项选项、旧版十条归档回归与 14 例事件一致性复算完成。"
+  ]
+}

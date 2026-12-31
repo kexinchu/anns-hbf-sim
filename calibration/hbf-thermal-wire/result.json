@@ -1,0 +1,199 @@
+{
+  "server_sha256": "4ca4db86b047348f8ec73851127513030f7c2b97dddc5ef8adc6f5f808a8339e",
+  "cases": {
+    "fragment_cools": {
+      "trip_ps": 10000,
+      "cool_ps": 87550000,
+      "wire_timeout_ps": [],
+      "first_held": {
+        "t": 10001,
+        "action": "held",
+        "command": 0,
+        "unit": 42,
+        "channel": 0,
+        "kind": "ordinary",
+        "op": "R",
+        "size": 64,
+        "replay_pass": 0
+      },
+      "accepted_before_trip_responded_while_severe": 39,
+      "pretrip_handoffs_responded_while_severe": 40,
+      "total_handoffs": 64,
+      "posttrip_replay_commands": [],
+      "program_fault_ps": [],
+      "terminal_error": "",
+      "verify_payload_returns": 1,
+      "phases": [
+        [
+          10000,
+          "Normal",
+          "Severe"
+        ],
+        [
+          87550000,
+          "Severe",
+          "Light"
+        ]
+      ]
+    },
+    "fragment_timeout": {
+      "trip_ps": 10000,
+      "cool_ps": null,
+      "wire_timeout_ps": [
+        8010001
+      ],
+      "first_held": {
+        "t": 10001,
+        "action": "held",
+        "command": 0,
+        "unit": 42,
+        "channel": 0,
+        "kind": "ordinary",
+        "op": "R",
+        "size": 64,
+        "replay_pass": 0
+      },
+      "accepted_before_trip_responded_while_severe": 39,
+      "pretrip_handoffs_responded_while_severe": 40,
+      "total_handoffs": 40,
+      "posttrip_replay_commands": [],
+      "program_fault_ps": [],
+      "terminal_error": "thermal admission timeout: severe mode still holds a local command",
+      "verify_payload_returns": 0,
+      "phases": [
+        [
+          10000,
+          "Normal",
+          "Severe"
+        ]
+      ]
+    },
+    "accepted_only": {
+      "trip_ps": 10000,
+      "cool_ps": null,
+      "wire_timeout_ps": [],
+      "first_held": null,
+      "accepted_before_trip_responded_while_severe": 1,
+      "pretrip_handoffs_responded_while_severe": 1,
+      "total_handoffs": 1,
+      "posttrip_replay_commands": [],
+      "program_fault_ps": [],
+      "terminal_error": "",
+      "verify_payload_returns": 1,
+      "phases": [
+        [
+          10000,
+          "Normal",
+          "Severe"
+        ]
+      ]
+    },
+    "replay_cools": {
+      "trip_ps": 104750000,
+      "cool_ps": 192300000,
+      "wire_timeout_ps": [],
+      "first_held": {
+        "t": 125000000,
+        "action": "held",
+        "command": 0,
+        "unit": 68,
+        "channel": 0,
+        "kind": "replay",
+        "op": "W",
+        "size": 4096,
+        "replay_pass": 1
+      },
+      "accepted_before_trip_responded_while_severe": 1,
+      "pretrip_handoffs_responded_while_severe": 1,
+      "total_handoffs": 67,
+      "posttrip_replay_commands": [
+        {
+          "t": 192300000,
+          "action": "handoff",
+          "command": 68,
+          "unit": 68,
+          "channel": 0,
+          "kind": "replay",
+          "op": "W",
+          "size": 4096,
+          "replay_pass": 1
+        }
+      ],
+      "program_fault_ps": [
+        124999650
+      ],
+      "terminal_error": "",
+      "verify_payload_returns": 1,
+      "phases": [
+        [
+          104750000,
+          "Normal",
+          "Severe"
+        ],
+        [
+          192300000,
+          "Severe",
+          "Light"
+        ],
+        [
+          261610000,
+          "Light",
+          "Normal"
+        ],
+        [
+          292390000,
+          "Normal",
+          "Severe"
+        ]
+      ]
+    },
+    "replay_timeout": {
+      "trip_ps": 104750000,
+      "cool_ps": null,
+      "wire_timeout_ps": [
+        133000000
+      ],
+      "first_held": {
+        "t": 125000000,
+        "action": "held",
+        "command": 0,
+        "unit": 68,
+        "channel": 0,
+        "kind": "replay",
+        "op": "W",
+        "size": 4096,
+        "replay_pass": 1
+      },
+      "accepted_before_trip_responded_while_severe": 1,
+      "pretrip_handoffs_responded_while_severe": 1,
+      "total_handoffs": 66,
+      "posttrip_replay_commands": [],
+      "program_fault_ps": [
+        124999650
+      ],
+      "terminal_error": "thermal admission timeout: severe mode still holds a local command",
+      "verify_payload_returns": 1,
+      "phases": [
+        [
+          104750000,
+          "Normal",
+          "Severe"
+        ]
+      ]
+    }
+  },
+  "minimum_fragment_timeout_to_resume_ps": 87539999,
+  "prior_server_sha256": "4a9854f21fa44fc24c8905af0659eabbc5ae8bbd7f17139a1d2ed0168fd910b6",
+  "prior": {
+    "fragment_timeout": {
+      "drained": true,
+      "final_thermal_mode": "Severe",
+      "read_ps": 4579465
+    },
+    "replay_timeout": {
+      "drained": true,
+      "final_thermal_mode": "Severe",
+      "read_ps": 4334465
+    }
+  }
+}

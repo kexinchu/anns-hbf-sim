@@ -1,0 +1,142 @@
+{
+  "model": {
+    "objects": 4,
+    "fallback_id": 4,
+    "fallback_distance": 5,
+    "unseen_bits": "Near(i) and valid(i) independent fair bits for each i.",
+    "worlds": 256,
+    "objective": "Return exact nearest eligible object or the known eligible fallback in every world; minimize expected reads.",
+    "document_distance": "i+1 when near; 10+i otherwise, so the result is unambiguous.",
+    "block_contents": {
+      "G0": [
+        "near(0)",
+        "near(2)"
+      ],
+      "G1": [
+        "near(1)",
+        "near(3)"
+      ],
+      "R0": [
+        "valid(0)",
+        "valid(1)"
+      ],
+      "R1": [
+        "valid(2)",
+        "valid(3)"
+      ]
+    },
+    "common_prior": "Every policy knows the same bit distribution, geometry/relationship block memberships, costs and possible distances; it observes only bits from its own reads.",
+    "action_space": "Four distinct whole-block reads, each unit cost; repeated reads yield no additional information. No separately priced point probe.",
+    "stopping": "Free after any read as soon as all worlds compatible with observations have the same answer.",
+    "switch_rule": "Count changes between consecutive reads of different block families. With a paid pilot, charge the first read normally and count switches only within the rest of the sequence.",
+    "static_rule": "Fix an order of the four distinct blocks before observing the world; at runtime may skip any number of blocks conditionally and permanently, or stop whenever exact."
+  },
+  "policies": {
+    "unrestricted_feedback": {
+      "expected_cost_exact": "11/4",
+      "expected_cost": 2.75,
+      "worlds_verified": 256,
+      "reads_per_world_histogram": {
+        "2": 112,
+        "3": 96,
+        "4": 48
+      },
+      "first_read_worlds": {
+        "R0": 256
+      },
+      "most_switches_path": [
+        "R0",
+        "G0",
+        "R1",
+        "G1"
+      ],
+      "worlds_following_path": 4
+    },
+    "at_most_one_switch": {
+      "expected_cost_exact": "203/64",
+      "expected_cost": 3.171875,
+      "worlds_verified": 256,
+      "reads_per_world_histogram": {
+        "2": 16,
+        "3": 180,
+        "4": 60
+      },
+      "first_read_worlds": {
+        "G0": 256
+      },
+      "most_switches_path": [
+        "G0",
+        "G1",
+        "R0"
+      ],
+      "worlds_following_path": 132
+    },
+    "one_paid_pilot_then_at_most_one_switch": {
+      "expected_cost_exact": "181/64",
+      "expected_cost": 2.828125,
+      "worlds_verified": 256,
+      "reads_per_world_histogram": {
+        "2": 112,
+        "3": 76,
+        "4": 68
+      },
+      "first_read_worlds": {
+        "R0": 256
+      },
+      "most_switches_path": [
+        "R0",
+        "G0",
+        "G1",
+        "R1"
+      ],
+      "worlds_following_path": 36
+    },
+    "best_fixed_block_order_with_adaptive_skipping": {
+      "expected_cost_exact": "203/64",
+      "expected_cost": 3.171875,
+      "worlds_verified": 256,
+      "reads_per_world_histogram": {
+        "2": 16,
+        "3": 180,
+        "4": 60
+      },
+      "first_read_worlds": {
+        "G0": 256
+      },
+      "most_switches_path": [
+        "G0",
+        "G1",
+        "R0"
+      ],
+      "worlds_following_path": 132
+    }
+  },
+  "fixed_orders": {
+    "G0 G1 R0 R1": "203/64",
+    "G0 G1 R1 R0": "7/2",
+    "G0 R0 G1 R1": "203/64",
+    "G0 R0 R1 G1": "209/64",
+    "G0 R1 G1 R0": "15/4",
+    "G0 R1 R0 G1": "225/64",
+    "G1 G0 R0 R1": "203/64",
+    "G1 G0 R1 R0": "7/2",
+    "G1 R0 G0 R1": "211/64",
+    "G1 R0 R1 G0": "55/16",
+    "G1 R1 G0 R0": "15/4",
+    "G1 R1 R0 G0": "59/16",
+    "R0 G0 G1 R1": "203/64",
+    "R0 G0 R1 G1": "209/64",
+    "R0 G1 G0 R1": "211/64",
+    "R0 G1 R1 G0": "55/16",
+    "R0 R1 G0 G1": "209/64",
+    "R0 R1 G1 G0": "55/16",
+    "R1 G0 G1 R0": "15/4",
+    "R1 G0 R0 G1": "225/64",
+    "R1 G1 G0 R0": "15/4",
+    "R1 G1 R0 G0": "59/16",
+    "R1 R0 G0 G1": "209/64",
+    "R1 R0 G1 G0": "55/16"
+  },
+  "checks": "All 256 worlds verified for each optimum and each of 24 static orders. Exact values from two independent fixed-order recurrences agree (jump to next read vs take/skip in sequence).",
+  "scope": "Existence example with unit block costs, crossing partitions and exact top-1. No measured production gain or claim over arbitrary data-dependent static programs."
+}

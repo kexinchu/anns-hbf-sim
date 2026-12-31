@@ -1,0 +1,12 @@
+task_id: T182
+experiment_id: E050
+owner: ivf50
+objective: 两种倒排候选及停排适配器分别在 L0 和 L1 校准 GPU 页表，交付串行逻辑页轨迹和应用计时
+inputs: [PROJECT.md, experiments/E050_serial-sharing/configs/protocol.md, experiments/E047_h200-comparison/analysis/ivf.md]
+write_scope: [experiments/E050_serial-sharing/code/ivf*, experiments/E050_serial-sharing/results/ivf-*, experiments/E050_serial-sharing/analysis/ivf.md, tasks/T182.yaml]
+status: completed
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+report: experiments/E050_serial-sharing/analysis/ivf.md
+checks: [ivf-plan-001, ivf-trace-001, ivf-check-001]
+verification: self-check-passed
+log: experiments/E050_serial-sharing/results/ivf-check-001/raw/console.log

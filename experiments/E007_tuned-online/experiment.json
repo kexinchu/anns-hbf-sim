@@ -1,0 +1,72 @@
+{
+  "id": "E007",
+  "slug": "tuned-online",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H008，冻结策略相对调优原生 1.418 和深度 40，在双方样本召回过 95% 时组合 QPS 至少增加 5%。",
+  "code_paths": [
+    "experiments/E007_tuned-online/code/bench.py",
+    "experiments/E007_tuned-online/code/reserve.sh",
+    "experiments/E007_tuned-online/code/run.py",
+    "experiments/E002_adaptive-postings/code/online.py"
+  ],
+  "config_paths": [
+    "experiments/E007_tuned-online/configs/paired.json",
+    "experiments/E002_adaptive-postings/results/prefix-001/raw/frozen.json",
+    "experiments/E006_tuned-pruning/results/grid-001/raw/comparators.json"
+  ],
+  "analysis_paths": [
+    "experiments/E007_tuned-online/analysis/effects.csv",
+    "experiments/E007_tuned-online/analysis/figure.py",
+    "experiments/E007_tuned-online/analysis/hardware-samples.npz",
+    "experiments/E007_tuned-online/analysis/hardware.csv",
+    "experiments/E007_tuned-online/analysis/hardware.py",
+    "experiments/E007_tuned-online/analysis/performance.csv",
+    "experiments/E007_tuned-online/analysis/summarize.py",
+    "experiments/E007_tuned-online/figures/tuned-001.png"
+  ],
+  "evidence": [
+    {
+      "id": "F070",
+      "kind": "measured",
+      "claim": "实际返回主对照 95.000%，冻结策略 95.215%，两次均过样本目标。",
+      "scope": "单 GPU B4 W1，30M，基线事后调参，HBF 模型",
+      "paths": [
+        "experiments/E007_tuned-online/results/tuned-001/raw/batches.npz",
+        "experiments/E007_tuned-online/analysis/summarize.py",
+        "experiments/E007_tuned-online/analysis/performance.csv"
+      ]
+    },
+    {
+      "id": "F071",
+      "kind": "derived",
+      "claim": "主对照下节页 13.35%，组合吞吐 +1.76%，未达 +5%。",
+      "scope": "单 GPU B4 W1，30M，基线事后调参，HBF 模型",
+      "paths": [
+        "experiments/E007_tuned-online/results/tuned-001/raw/batches.npz",
+        "experiments/E007_tuned-online/analysis/summarize.py",
+        "experiments/E007_tuned-online/analysis/performance.csv",
+        "experiments/E007_tuned-online/analysis/effects.csv"
+      ]
+    },
+    {
+      "id": "F072",
+      "kind": "derived",
+      "claim": "事后固定 GPU 时长，QD 512 的组合吞吐提高 8.35%。",
+      "scope": "单 GPU B4 W1，30M，基线事后调参，HBF 模型",
+      "paths": [
+        "experiments/E007_tuned-online/results/tuned-001/raw/batches.npz",
+        "experiments/E007_tuned-online/analysis/summarize.py",
+        "experiments/E007_tuned-online/analysis/performance.csv",
+        "experiments/E007_tuned-online/analysis/hardware.csv",
+        "experiments/E007_tuned-online/analysis/hardware.py",
+        "experiments/E007_tuned-online/analysis/hardware-samples.npz"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E007_tuned-online/verification/review.md"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "data": "Same official OGB snapshot and frozen 256 held-out query IDs as arxiv-citations.json. All truths cross-checked against its forward-edge gold.",
+  "geometry": "128 spherical training-only Faiss cells. Seed 4721, 12 Lloyd iterations, faiss 1.16.0",
+  "shared": "Eliminate cells with fewer than m different query reference lists; look within first two feasible centroid cells, rank their vectors exactly, and point-verify the 32 closest. Credit the full results and subtract seen IDs from reference/cell counts in all arms. Choose up to one posting of length <=128. Verify all newly found docs and score valid docs directly; then open at most 8 feasible cells by centroid order. Every arm can use the exact current kth and certified per-cell centroid+radius bound. Structural skip excludes exhausted references, fully exhausted cells and already verified rows; the 2 initial cells remain available for their unverified rows.",
+  "G": "Geometry -> relation policy. Default picks largest sum of remaining per-cell posting counts over first 8 feasible cells weighted 1/(1+centroid rank), divided by raw posting length+16. G multiplies this by (1+observed)/(1+expected) hits for this reference among the first 32 points, with expectation from the public per-cell incidence histograms and sample size in each cell. Constrain the chosen listing to be no longer than the default choice. Ties favor smaller reference ID.",
+  "R": "Relation -> geometry policy. All arms check existence of at least m unpaid reference lists per unexplored cell. R subtracts additional known identities found by the purchased posting from the remaining reference/cell histograms. Only if the residual cell could still yield an eligible document can it take a final probe slot.",
+  "units": "A single priced round, fixed exploratory parameters, no learned coefficients. Keys are two digits G then R. Hits count filtered gold items, including short answers. Report logical work for forward membership lists, reverse posting IDs, full geometry-pilot scores and eligible scores, charged separately. Sorting, metadata, heap and cache effects are untimed. Bulk matrix operations audit eligibility; the work ledger models forward verification of unresolved rows. Interactions are differences of hit counts, not latency or significance estimates.",
+  "by_threshold": {
+    "1": {
+      "comparison": {
+        "queries": 256,
+        "truth_items": 2173,
+        "reference_changed": 20,
+        "geometry_changed_with_g": 38,
+        "geometry_changed_without_g": 36,
+        "both_vs_neither_improved": 13,
+        "both_vs_neither_worse": 3,
+        "hit_count_interaction": 0
+      },
+      "arms": {
+        "00": {
+          "geometry_pilot_scores": 394247,
+          "pilot_forward_visits": 41702,
+          "posting_ids": 8037,
+          "verify_fresh_forward_visits": 126251,
+          "fresh_legal_scores": 7908,
+          "directory_decrements": 0,
+          "cells": 1516,
+          "final_rows": 1315474,
+          "final_forward_visits": 6332604,
+          "final_legal_scores": 71248,
+          "direct_truth_hits": 1196,
+          "hits": 1815
+        },
+        "01": {
+          "geometry_pilot_scores": 394247,
+          "pilot_forward_visits": 41702,
+          "posting_ids": 8037,
+          "verify_fresh_forward_visits": 126251,
+          "fresh_legal_scores": 7908,
+          "directory_decrements": 8822,
+          "cells": 1484,
+          "final_rows": 1283118,
+          "final_forward_visits": 6198655,
+          "final_legal_scores": 71338,
+          "direct_truth_hits": 1196,
+          "hits": 1832
+        },
+        "10": {
+          "geometry_pilot_scores": 394247,
+          "pilot_forward_visits": 41702,
+          "posting_ids": 7534,
+          "verify_fresh_forward_visits": 118503,
+          "fresh_legal_scores": 7383,
+          "directory_decrements": 0,
+          "cells": 1517,
+          "final_rows": 1317653,
+          "final_forward_visits": 6336484,
+          "final_legal_scores": 71667,
+          "direct_truth_hits": 1192,
+          "hits": 1814
+        },
+        "11": {
+          "geometry_pilot_scores": 394247,
+          "pilot_forward_visits": 41702,
+          "posting_ids": 7534,
+          "verify_fresh_forward_visits": 118503,
+          "fresh_legal_scores": 7383,
+          "directory_decrements": 8498,
+          "cells": 1485,
+          "final_rows": 1286311,
+          "final_forward_visits": 6207586,
+          "final_legal_scores": 71760,
+          "direct_truth_hits": 1192,
+          "hits": 1831
+        }
+      }
+    },
+    "2": {
+      "comparison": {
+        "queries": 256,
+        "truth_items": 1533,
+        "reference_changed": 17,
+        "geometry_changed_with_g": 34,
+        "geometry_changed_without_g": 34,
+        "both_vs_neither_improved": 2,
+        "both_vs_neither_worse": 5,
+        "hit_count_interaction": 0
+      },
+      "arms": {
+        "00": {
+          "geometry_pilot_scores": 323237,
+          "pilot_forward_visits": 38566,
+          "posting_ids": 7070,
+          "verify_fresh_forward_visits": 119489,
+          "fresh_legal_scores": 3914,
+          "directory_decrements": 0,
+          "cells": 1191,
+          "final_rows": 1032625,
+          "final_forward_visits": 5284309,
+          "final_legal_scores": 19687,
+          "direct_truth_hits": 699,
+          "hits": 1221
+        },
+        "01": {
+          "geometry_pilot_scores": 323237,
+          "pilot_forward_visits": 38566,
+          "posting_ids": 7070,
+          "verify_fresh_forward_visits": 119489,
+          "fresh_legal_scores": 3914,
+          "directory_decrements": 8829,
+          "cells": 1141,
+          "final_rows": 984903,
+          "final_forward_visits": 5095006,
+          "final_legal_scores": 19714,
+          "direct_truth_hits": 699,
+          "hits": 1225
+        },
+        "10": {
+          "geometry_pilot_scores": 323237,
+          "pilot_forward_visits": 38566,
+          "posting_ids": 6553,
+          "verify_fresh_forward_visits": 111031,
+          "fresh_legal_scores": 3661,
+          "directory_decrements": 0,
+          "cells": 1191,
+          "final_rows": 1032926,
+          "final_forward_visits": 5285657,
+          "final_legal_scores": 19780,
+          "direct_truth_hits": 690,
+          "hits": 1213
+        },
+        "11": {
+          "geometry_pilot_scores": 323237,
+          "pilot_forward_visits": 38566,
+          "posting_ids": 6553,
+          "verify_fresh_forward_visits": 111031,
+          "fresh_legal_scores": 3661,
+          "directory_decrements": 8461,
+          "cells": 1139,
+          "final_rows": 983801,
+          "final_forward_visits": 5089211,
+          "final_legal_scores": 19807,
+          "direct_truth_hits": 690,
+          "hits": 1217
+        }
+      }
+    },
+    "4": {
+      "comparison": {
+        "queries": 256,
+        "truth_items": 839,
+        "reference_changed": 20,
+        "geometry_changed_with_g": 44,
+        "geometry_changed_without_g": 41,
+        "both_vs_neither_improved": 3,
+        "both_vs_neither_worse": 4,
+        "hit_count_interaction": 0
+      },
+      "arms": {
+        "00": {
+          "geometry_pilot_scores": 246529,
+          "pilot_forward_visits": 31920,
+          "posting_ids": 6109,
+          "verify_fresh_forward_visits": 106272,
+          "fresh_legal_scores": 1185,
+          "directory_decrements": 0,
+          "cells": 863,
+          "final_rows": 749576,
+          "final_forward_visits": 4107586,
+          "final_legal_scores": 2150,
+          "direct_truth_hits": 354,
+          "hits": 616
+        },
+        "01": {
+          "geometry_pilot_scores": 246529,
+          "pilot_forward_visits": 31920,
+          "posting_ids": 6109,
+          "verify_fresh_forward_visits": 106272,
+          "fresh_legal_scores": 1185,
+          "directory_decrements": 8683,
+          "cells": 828,
+          "final_rows": 719976,
+          "final_forward_visits": 4005675,
+          "final_legal_scores": 2162,
+          "direct_truth_hits": 354,
+          "hits": 616
+        },
+        "10": {
+          "geometry_pilot_scores": 246529,
+          "pilot_forward_visits": 31920,
+          "posting_ids": 5579,
+          "verify_fresh_forward_visits": 97674,
+          "fresh_legal_scores": 1138,
+          "directory_decrements": 0,
+          "cells": 862,
+          "final_rows": 749313,
+          "final_forward_visits": 4099283,
+          "final_legal_scores": 2168,
+          "direct_truth_hits": 352,
+          "hits": 615
+        },
+        "11": {
+          "geometry_pilot_scores": 246529,
+          "pilot_forward_visits": 31920,
+          "posting_ids": 5579,
+          "verify_fresh_forward_visits": 97674,
+          "fresh_legal_scores": 1138,
+          "directory_decrements": 8373,
+          "cells": 823,
+          "final_rows": 717293,
+          "final_forward_visits": 3990894,
+          "final_legal_scores": 2180,
+          "direct_truth_hits": 352,
+          "hits": 615
+        }
+      }
+    }
+  }
+}

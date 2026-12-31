@@ -1,0 +1,68 @@
+{
+  "task_id": "T144",
+  "role": "coordinator",
+  "owner": "coordinator",
+  "objective": "SG3 集成、原设计质量及性能复测、维护登记",
+  "hypothesis_ids": [
+    "H058",
+    "H059",
+    "H060"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "docs/research/hbf-gpu-ftl-audit-20261224/README.md",
+    "experiments/E039_gpu-ftl-sg3/configs/protocol.md"
+  ],
+  "dependencies": [
+    "T139",
+    "T140",
+    "T141"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "PROJECT.md",
+    "tasks",
+    "src/",
+    "tests/",
+    "CMakeLists.txt",
+    "experiments/E039_gpu-ftl-sg3",
+    "README.md",
+    "experiments/README.md",
+    "docs/SIMULATOR_ARCHITECTURE_ZH.md"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [
+      0
+    ],
+    "max_gpu_hours": 1,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock",
+    "gpu_lock": "build/laion-ivf/scale/data/30m.gpu.lock"
+  },
+  "deliverables": [
+    "experiments/E039_gpu-ftl-sg3/README.md"
+  ],
+  "acceptance_criteria": [
+    "实际 GPU 命令进入 EventLab，六种场景各两遍，区分实测与外推"
+  ],
+  "on_failure": "保留失败记录和触发条件，修复后新建运行再审。",
+  "handoff": "experiments/E039_gpu-ftl-sg3/README.md",
+  "status": "completed",
+  "report": "experiments/E039_gpu-ftl-sg3/README.md",
+  "review_date": "2026-12-24",
+  "verification": [
+    "147 项回归通过，SG3 两种仲裁与三种时延完整双遍，另有两个双遍对照。三次实载荷与原始时钟一致，离线账单和联调包可复核。"
+  ]
+}

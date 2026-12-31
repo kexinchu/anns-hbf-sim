@@ -1,0 +1,47 @@
+{
+  "batch": 64,
+  "window": 2,
+  "budget_gib": 7,
+  "limit_ms": 10,
+  "qd": 20000,
+  "banks": 20000,
+  "channels": 16,
+  "sense_us": 20,
+  "link_gbs": 3072,
+  "rx_gbs": 3000,
+  "hbm_gbs": 4800,
+  "target_gbs": 2000,
+  "grain": 524288,
+  "queries": 2048,
+  "passes": 2,
+  "configs": {
+    "parallel_span": [
+      "parallel-001",
+      "confirm-001_parallel_cold_span"
+    ],
+    "parallel_full": [
+      "parallel-001",
+      "confirm-001_parallel_cold_full"
+    ],
+    "head_span": [
+      "confirm-001",
+      "head_span"
+    ],
+    "head_full": [
+      "confirm-001",
+      "head_full"
+    ],
+    "repeat_span": [
+      "repeat-001",
+      "head_span"
+    ]
+  },
+  "diagnostics": [
+    "supply_span",
+    "supply_full",
+    "supply_nobank_span",
+    "nobank_span",
+    "faster_span",
+    "faster_nobank_span"
+  ]
+}

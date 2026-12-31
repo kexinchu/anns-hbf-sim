@@ -1,0 +1,180 @@
+{
+  "id": "E023",
+  "slug": "page-prune",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H031 发页前用路由头的当前第十名距离和保守距离下界，可以在两遍平均延迟各不超过 10 ms、相同有序 Top-10、7 GiB 内提高连续范围回传的 QPS 和实际有效带宽。H032 等第一段精排后更新第二段阈值，计入反馈引起的发布延迟与判断成本后能进一步提高 QPS。分别检验，漏掉候选改变答案则判失败。",
+  "code_paths": [
+    "experiments/E023_page-prune/code/bounds.py",
+    "experiments/E023_page-prune/code/filter.cu",
+    "experiments/E023_page-prune/code/gate.cpp",
+    "experiments/E023_page-prune/code/gate.py",
+    "experiments/E023_page-prune/code/gate_test.py",
+    "experiments/E023_page-prune/code/gpu.py",
+    "experiments/E023_page-prune/code/reserve.sh",
+    "experiments/E023_page-prune/code/run.py",
+    "experiments/E023_page-prune/code/sim.py"
+  ],
+  "config_paths": [
+    "experiments/E023_page-prune/configs/grid.json",
+    "experiments/E023_page-prune/configs/versions/bounds-index-001.py",
+    "experiments/E023_page-prune/configs/versions/bounds-index-002.py"
+  ],
+  "analysis_paths": [
+    "experiments/E023_page-prune/analysis/figure.py",
+    "experiments/E023_page-prune/analysis/gpu.csv",
+    "experiments/E023_page-prune/analysis/paired.csv",
+    "experiments/E023_page-prune/analysis/primary.csv",
+    "experiments/E023_page-prune/analysis/report.py",
+    "experiments/E023_page-prune/analysis/selectivity.csv",
+    "experiments/E023_page-prune/analysis/thresholds.csv",
+    "experiments/E023_page-prune/figures/pruning.pdf",
+    "experiments/E023_page-prune/figures/pruning.png",
+    "experiments/E023_page-prune/verification/bounds.cpp",
+    "experiments/E023_page-prune/verification/check_bills.py",
+    "experiments/E023_page-prune/verification/check_clock.cpp",
+    "experiments/E023_page-prune/verification/check_masks.py",
+    "experiments/E023_page-prune/verification/clock.py",
+    "experiments/E023_page-prune/verification/counts.csv",
+    "experiments/E023_page-prune/verification/metrics.py",
+    "experiments/E023_page-prune/verification/oracle.npz",
+    "experiments/E023_page-prune/verification/provenance.py",
+    "experiments/E023_page-prune/verification/ref.cpp",
+    "experiments/E023_page-prune/verification/ref.py",
+    "experiments/E023_page-prune/verification/review.md",
+    "experiments/E023_page-prune/verification/tables.py",
+    "experiments/E023_page-prune/handoff-bounds.md",
+    "experiments/E023_page-prune/handoff-gate.md",
+    "experiments/E023_page-prune/handoff-review.md",
+    "experiments/E023_page-prune/handoff.md"
+  ],
+  "evidence": [
+    {
+      "id": "F240",
+      "kind": "measured",
+      "claim": "全库三角半径 165,055,856 B，PCA96 索引含基 1,680,196,608 B，平均投影量化误差 0.15593。",
+      "paths": [
+        "experiments/E023_page-prune/results/index-003/raw/summary.json",
+        "experiments/E023_page-prune/results/index-003/raw/projection.json",
+        "experiments/E023_page-prune/code/bounds.py",
+        "experiments/E023_page-prune/handoff-bounds.md",
+        "experiments/E023_page-prune/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、7 GiB、相同 1024 条重放两遍。实机 RTX 4060 Laptop 标定，H200 与 HBF 条件模拟，10 ms 为准入后平均延迟约束。"
+    },
+    {
+      "id": "F241",
+      "kind": "measured",
+      "claim": "原有 80,870,579 次距离的 CPU 参考与 GPU 五组 307,200 个排名键一致，两遍各 9735/10240 命中。",
+      "paths": [
+        "experiments/E023_page-prune/results/gpu-001/raw/trace.npz",
+        "experiments/E023_page-prune/verification/ref.py",
+        "experiments/E023_page-prune/verification/oracle.npz",
+        "experiments/E023_page-prune/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、7 GiB、相同 1024 条重放两遍。实机 RTX 4060 Laptop 标定，H200 与 HBF 条件模拟，10 ms 为准入后平均延迟约束。"
+    },
+    {
+      "id": "F242",
+      "kind": "measured",
+      "claim": "三角与投影用初始阈值少读 0.185% 和 0.414% 的页。投影反馈少读 720,244 页并少算 2,278,425 次完整距离。",
+      "paths": [
+        "experiments/E023_page-prune/results/gpu-001/raw/counts.csv",
+        "experiments/E023_page-prune/results/gpu-001/raw/masks.u8",
+        "experiments/E023_page-prune/results/gpu-001/raw/refs.u16",
+        "experiments/E023_page-prune/analysis/selectivity.csv",
+        "experiments/E023_page-prune/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、7 GiB、相同 1024 条重放两遍。实机 RTX 4060 Laptop 标定，H200 与 HBF 条件模拟，10 ms 为准入后平均延迟约束。"
+    },
+    {
+      "id": "F243",
+      "kind": "measured",
+      "claim": "4060 投影反馈的范围发页图多耗 2035.18 µs/批，冷精排少耗 303.53 µs/批。",
+      "paths": [
+        "experiments/E023_page-prune/results/gpu-001/raw/timing.csv",
+        "experiments/E023_page-prune/analysis/gpu.csv",
+        "experiments/E023_page-prune/code/filter.cu",
+        "experiments/E023_page-prune/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、7 GiB、相同 1024 条重放两遍。实机 RTX 4060 Laptop 标定，H200 与 HBF 条件模拟，10 ms 为准入后平均延迟约束。"
+    },
+    {
+      "id": "F244",
+      "kind": "derived",
+      "claim": "主标定仅并行分段 34,942 QPS、1,188.18 GB/s。最快剪枝三角界 34,693 QPS、1,176.96 GB/s。",
+      "paths": [
+        "experiments/E023_page-prune/analysis/primary.csv",
+        "experiments/E023_page-prune/results/sim-001/raw/grid.csv",
+        "experiments/E023_page-prune/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、7 GiB、相同 1024 条重放两遍。实机 RTX 4060 Laptop 标定，H200 与 HBF 条件模拟，10 ms 为准入后平均延迟约束。"
+    },
+    {
+      "id": "F245",
+      "kind": "derived",
+      "claim": "投影反馈使用 6.827 GiB，每批净增 491.41 µs，使 QPS 降至 27,551，有效带宽降至 909.37 GB/s。",
+      "paths": [
+        "experiments/E023_page-prune/analysis/paired.csv",
+        "experiments/E023_page-prune/results/sim-001/raw/bills.csv",
+        "experiments/E023_page-prune/figures/pruning.png",
+        "experiments/E023_page-prune/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、7 GiB、相同 1024 条重放两遍。实机 RTX 4060 Laptop 标定，H200 与 HBF 条件模拟，10 ms 为准入后平均延迟约束。"
+    },
+    {
+      "id": "F246",
+      "kind": "derived",
+      "claim": "仅推迟第二段发页的对照损失 9.82% QPS，额外暴露 HBF 等待 171.61 µs/批。",
+      "paths": [
+        "experiments/E023_page-prune/results/sim-001/raw/grid.csv",
+        "experiments/E023_page-prune/results/sim-001/raw/timeline.npz",
+        "experiments/E023_page-prune/code/gate.cpp",
+        "experiments/E023_page-prune/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、7 GiB、相同 1024 条重放两遍。实机 RTX 4060 Laptop 标定，H200 与 HBF 条件模拟，10 ms 为准入后平均延迟约束。"
+    },
+    {
+      "id": "F247",
+      "kind": "derived",
+      "claim": "在同一发布时间约束下免去投影反馈的筛选与新增准备费，仍只有 32,190 QPS。",
+      "paths": [
+        "experiments/E023_page-prune/analysis/paired.csv",
+        "experiments/E023_page-prune/results/sim-001/raw/bills.csv",
+        "experiments/E023_page-prune/code/sim.py",
+        "experiments/E023_page-prune/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、7 GiB、相同 1024 条重放两遍。实机 RTX 4060 Laptop 标定，H200 与 HBF 条件模拟，10 ms 为准入后平均延迟约束。"
+    },
+    {
+      "id": "F248",
+      "kind": "derived",
+      "claim": "提前给定最终阈值时投影界只少读 6.44%，免费知道精确距离且使用在线反馈阈值可少读 95.88%。两者仅供诊断。",
+      "paths": [
+        "experiments/E023_page-prune/results/gpu-001/raw/limit.csv",
+        "experiments/E023_page-prune/verification/counts.csv",
+        "experiments/E023_page-prune/verification/check_masks.py",
+        "experiments/E023_page-prune/analysis/selectivity.csv",
+        "experiments/E023_page-prune/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、7 GiB、相同 1024 条重放两遍。实机 RTX 4060 Laptop 标定，H200 与 HBF 条件模拟，10 ms 为准入后平均延迟约束。"
+    },
+    {
+      "id": "F249",
+      "kind": "derived",
+      "claim": "另一套前端标定与整页路径均未反转结论。静态投影在连续范围下为 1001.62 和 989.40 GB/s，1 TB/s 结论不稳。",
+      "paths": [
+        "experiments/E023_page-prune/results/sim-001/raw/grid.csv",
+        "experiments/E023_page-prune/analysis/paired.csv",
+        "experiments/E023_page-prune/verification/metrics.py",
+        "experiments/E023_page-prune/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2、7 GiB、相同 1024 条重放两遍。实机 RTX 4060 Laptop 标定，H200 与 HBF 条件模拟，10 ms 为准入后平均延迟约束。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E023_page-prune/verification/review.md"
+  }
+}

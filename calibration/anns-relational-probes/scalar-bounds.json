@@ -1,0 +1,337 @@
+{
+  "source": "movielens.json and cosine-bounds.json, identical MovieLens 256 templates / 32 regions / 899 cases with >=10 valid results",
+  "operator": "symmetric per-coordinate scalar quantization, trained exclusively from the fixed full catalog; integer q_i = round(x_i/scale_i), clamp to \u00b17/\u00b1127, catalog-wide scales float32. x and q unit-norm in float64. Store each exact reconstruction-error L2 as float32 rounded upward. Cauchy-Schwarz bounds true cosine by dot(q,x_hat)+residual_norm. 4-bit packed two signed nibbles per byte and decoded for equality check; 8-bit int8. No new quantization technique is claimed.",
+  "test": "Give final tenth legal cosine before any work. Same candidate set in each arm (degree >=m, seed and anchor excluded). A region prunes only when each member's certified bound is strictly below that threshold. 1e-10 rounding guard on bound and on comparison; verify every query-to-catalog score below its bound and every region retains every exact top10 member. Compare exact-only best possible geometric pruning with cosine-bounds.json.",
+  "bytes": "Full scan reads one packed code and one 4-byte residual per candidate. Alternative scan consumes ascending movie-ID rows in each region and stops examining that region at first row whose upper bound prevents pruning. It uses the same advance knowledge of the final threshold; every successfully pruned region reads all its candidate codes and norms. Logical bytes; no assumed cache line, execution time, inter-query reuse or storage traffic. Fractions relative to full candidate scans of 384 \u00d7 4 bytes; persistent global 384-float scale table specified separately and optional one fetch per query. Excludes vector of the query, movie IDs, degree lookup, cluster directory and eligibility checking.",
+  "limitation": "Computes all bound scores for independent auditing; short-circuit read ledger replays exactly the declared access order. Actual threshold development, return on relation-edge visits, ranking runtime, streaming efficiency and index update costs remain unmeasured.",
+  "arms": {
+    "4": {
+      "layout": {
+        "bits": 4,
+        "code_bytes_per_row": 192,
+        "norm_bytes_per_row": 4,
+        "scale_table_bytes": 1536,
+        "min_mean_max_stored_residual_l2": [
+          0.1208520382642746,
+          0.1332329511642456,
+          0.14528614282608032
+        ],
+        "max_true_score_minus_bound": -0.09477589624559479
+      },
+      "by_threshold": {
+        "2": {
+          "full_top10_templates": 255,
+          "total_candidate_rows": 853995,
+          "queries_with_any_pruning": 222,
+          "pruned_region_distribution": {
+            "min": 0,
+            "median": 4.0,
+            "p95": 12.0,
+            "max": 20,
+            "mean": 4.925490196078432
+          },
+          "pruned_row_distribution": {
+            "min": 0,
+            "median": 395.0,
+            "p95": 1157.3,
+            "max": 2072,
+            "mean": 472.0235294117647
+          },
+          "pooled_pruned_rows": 120366,
+          "pooled_pruned_row_fraction": 0.14094461911369505,
+          "exact_max_pooled_pruned_row_fraction": 0.840966282003993,
+          "full_fp32_candidate_scan_payload_bytes": 1311736320,
+          "full_max_scan": {
+            "encoded_rows_examined": 853995,
+            "code_bytes": 163967040,
+            "row_norm_bytes": 3415980,
+            "combined_to_full_candidate_fp32_ratio": 0.12760416666666666,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.12790276326266548
+          },
+          "threshold_short_circuit_scan": {
+            "encoded_rows_examined": 241653,
+            "code_bytes": 46397376,
+            "row_norm_bytes": 966612,
+            "combined_to_full_candidate_fp32_ratio": 0.03610785740841574,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.03640645400441454
+          }
+        },
+        "8": {
+          "full_top10_templates": 246,
+          "total_candidate_rows": 706024,
+          "queries_with_any_pruning": 195,
+          "pruned_region_distribution": {
+            "min": 0,
+            "median": 3.0,
+            "p95": 10.0,
+            "max": 16,
+            "mean": 3.7195121951219514
+          },
+          "pruned_row_distribution": {
+            "min": 0,
+            "median": 224.0,
+            "p95": 814.25,
+            "max": 1436,
+            "mean": 296.4349593495935
+          },
+          "pooled_pruned_rows": 72923,
+          "pooled_pruned_row_fraction": 0.1032868571040078,
+          "exact_max_pooled_pruned_row_fraction": 0.8026625157218451,
+          "full_fp32_candidate_scan_payload_bytes": 1084452864,
+          "full_max_scan": {
+            "encoded_rows_examined": 706024,
+            "code_bytes": 135556608,
+            "row_norm_bytes": 2824096,
+            "combined_to_full_candidate_fp32_ratio": 0.12760416666666666,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.1279525967483636
+          },
+          "threshold_short_circuit_scan": {
+            "encoded_rows_examined": 162040,
+            "code_bytes": 31111680,
+            "row_norm_bytes": 648160,
+            "combined_to_full_candidate_fp32_ratio": 0.029286510326372285,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.029634940408069226
+          }
+        },
+        "32": {
+          "full_top10_templates": 227,
+          "total_candidate_rows": 452643,
+          "queries_with_any_pruning": 146,
+          "pruned_region_distribution": {
+            "min": 0,
+            "median": 1.0,
+            "p95": 9.0,
+            "max": 14,
+            "mean": 2.511013215859031
+          },
+          "pruned_row_distribution": {
+            "min": 0,
+            "median": 64.0,
+            "p95": 538.1999999999999,
+            "max": 799,
+            "mean": 132.37004405286345
+          },
+          "pooled_pruned_rows": 30048,
+          "pooled_pruned_row_fraction": 0.06638344125502879,
+          "exact_max_pooled_pruned_row_fraction": 0.7260976089324258,
+          "full_fp32_candidate_scan_payload_bytes": 695259648,
+          "full_max_scan": {
+            "encoded_rows_examined": 452643,
+            "code_bytes": 86907456,
+            "row_norm_bytes": 1810572,
+            "combined_to_full_candidate_fp32_ratio": 0.12760416666666666,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.12810566564047163
+          },
+          "threshold_short_circuit_scan": {
+            "encoded_rows_examined": 80215,
+            "code_bytes": 15401280,
+            "row_norm_bytes": 320860,
+            "combined_to_full_candidate_fp32_ratio": 0.022613335960495726,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.02311483493430069
+          }
+        },
+        "128": {
+          "full_top10_templates": 171,
+          "total_candidate_rows": 179228,
+          "queries_with_any_pruning": 70,
+          "pruned_region_distribution": {
+            "min": 0,
+            "median": 0.0,
+            "p95": 6.0,
+            "max": 10,
+            "mean": 1.0994152046783625
+          },
+          "pruned_row_distribution": {
+            "min": 0,
+            "median": 0.0,
+            "p95": 132.0,
+            "max": 198,
+            "mean": 26.65497076023392
+          },
+          "pooled_pruned_rows": 4558,
+          "pooled_pruned_row_fraction": 0.025431294217421387,
+          "exact_max_pooled_pruned_row_fraction": 0.5455230209565469,
+          "full_fp32_candidate_scan_payload_bytes": 275294208,
+          "full_max_scan": {
+            "encoded_rows_examined": 179228,
+            "code_bytes": 34411776,
+            "row_norm_bytes": 716912,
+            "combined_to_full_candidate_fp32_ratio": 0.12760416666666666,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.1285582586612211
+          },
+          "threshold_short_circuit_scan": {
+            "encoded_rows_examined": 21211,
+            "code_bytes": 4072512,
+            "row_norm_bytes": 84844,
+            "combined_to_full_candidate_fp32_ratio": 0.015101501881216476,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.0160555938757709
+          }
+        }
+      }
+    },
+    "8": {
+      "layout": {
+        "bits": 8,
+        "code_bytes_per_row": 384,
+        "norm_bytes_per_row": 4,
+        "scale_table_bytes": 1536,
+        "min_mean_max_stored_residual_l2": [
+          0.006605413742363453,
+          0.00734705151990056,
+          0.007909701205790043
+        ],
+        "max_true_score_minus_bound": -0.005403716332250119
+      },
+      "by_threshold": {
+        "2": {
+          "full_top10_templates": 255,
+          "total_candidate_rows": 853995,
+          "queries_with_any_pruning": 254,
+          "pruned_region_distribution": {
+            "min": 0,
+            "median": 27.0,
+            "p95": 30.0,
+            "max": 31,
+            "mean": 26.67843137254902
+          },
+          "pruned_row_distribution": {
+            "min": 0,
+            "median": 2791.0,
+            "p95": 3145.2,
+            "max": 3225,
+            "mean": 2749.505882352941
+          },
+          "pooled_pruned_rows": 701124,
+          "pooled_pruned_row_fraction": 0.8209930971492807,
+          "exact_max_pooled_pruned_row_fraction": 0.840966282003993,
+          "full_fp32_candidate_scan_payload_bytes": 1311736320,
+          "full_max_scan": {
+            "encoded_rows_examined": 853995,
+            "code_bytes": 327934080,
+            "row_norm_bytes": 3415980,
+            "combined_to_full_candidate_fp32_ratio": 0.2526041666666667,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.2529027632626655
+          },
+          "threshold_short_circuit_scan": {
+            "encoded_rows_examined": 756320,
+            "code_bytes": 290426880,
+            "row_norm_bytes": 3025280,
+            "combined_to_full_candidate_fp32_ratio": 0.22371276568754306,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.22401136228354188
+          }
+        },
+        "8": {
+          "full_top10_templates": 246,
+          "total_candidate_rows": 706024,
+          "queries_with_any_pruning": 245,
+          "pruned_region_distribution": {
+            "min": 0,
+            "median": 26.0,
+            "p95": 30.0,
+            "max": 31,
+            "mean": 25.29268292682927
+          },
+          "pruned_row_distribution": {
+            "min": 0,
+            "median": 2328.0,
+            "p95": 2645.0,
+            "max": 2761,
+            "mean": 2229.223577235772
+          },
+          "pooled_pruned_rows": 548389,
+          "pooled_pruned_row_fraction": 0.7767285531370038,
+          "exact_max_pooled_pruned_row_fraction": 0.8026625157218451,
+          "full_fp32_candidate_scan_payload_bytes": 1084452864,
+          "full_max_scan": {
+            "encoded_rows_examined": 706024,
+            "code_bytes": 271113216,
+            "row_norm_bytes": 2824096,
+            "combined_to_full_candidate_fp32_ratio": 0.2526041666666667,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.2529525967483636
+          },
+          "threshold_short_circuit_scan": {
+            "encoded_rows_examined": 602839,
+            "code_bytes": 231490176,
+            "row_norm_bytes": 2411356,
+            "combined_to_full_candidate_fp32_ratio": 0.2156862135411355,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.21603464362283245
+          }
+        },
+        "32": {
+          "full_top10_templates": 227,
+          "total_candidate_rows": 452643,
+          "queries_with_any_pruning": 226,
+          "pruned_region_distribution": {
+            "min": 0,
+            "median": 24.0,
+            "p95": 29.0,
+            "max": 30,
+            "mean": 22.788546255506606
+          },
+          "pruned_row_distribution": {
+            "min": 0,
+            "median": 1495.0,
+            "p95": 1793.3999999999999,
+            "max": 1908,
+            "mean": 1381.9867841409691
+          },
+          "pooled_pruned_rows": 313711,
+          "pooled_pruned_row_fraction": 0.6930649540587174,
+          "exact_max_pooled_pruned_row_fraction": 0.7260976089324258,
+          "full_fp32_candidate_scan_payload_bytes": 695259648,
+          "full_max_scan": {
+            "encoded_rows_examined": 452643,
+            "code_bytes": 173814912,
+            "row_norm_bytes": 1810572,
+            "combined_to_full_candidate_fp32_ratio": 0.2526041666666667,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.25310566564047166
+          },
+          "threshold_short_circuit_scan": {
+            "encoded_rows_examined": 357197,
+            "code_bytes": 137163648,
+            "row_norm_bytes": 1428788,
+            "combined_to_full_candidate_fp32_ratio": 0.19933910503605123,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.19984060400985618
+          }
+        },
+        "128": {
+          "full_top10_templates": 171,
+          "total_candidate_rows": 179228,
+          "queries_with_any_pruning": 156,
+          "pruned_region_distribution": {
+            "min": 0,
+            "median": 20.0,
+            "p95": 27.0,
+            "max": 30,
+            "mean": 17.076023391812864
+          },
+          "pruned_row_distribution": {
+            "min": 0,
+            "median": 598.0,
+            "p95": 900.0,
+            "max": 975,
+            "mean": 530.1520467836257
+          },
+          "pooled_pruned_rows": 90656,
+          "pooled_pruned_row_fraction": 0.5058138237328988,
+          "exact_max_pooled_pruned_row_fraction": 0.5455230209565469,
+          "full_fp32_candidate_scan_payload_bytes": 275294208,
+          "full_max_scan": {
+            "encoded_rows_examined": 179228,
+            "code_bytes": 68823552,
+            "row_norm_bytes": 716912,
+            "combined_to_full_candidate_fp32_ratio": 0.2526041666666667,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.2535582586612211
+          },
+          "threshold_short_circuit_scan": {
+            "encoded_rows_examined": 112315,
+            "code_bytes": 43128960,
+            "row_norm_bytes": 449260,
+            "combined_to_full_candidate_fp32_ratio": 0.1582969010375983,
+            "combined_plus_one_scale_table_per_query_to_full_candidate_fp32_ratio": 0.1592509930321527
+          }
+        }
+      }
+    }
+  }
+}

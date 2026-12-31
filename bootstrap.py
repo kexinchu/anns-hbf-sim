@@ -4,7 +4,7 @@ p=argparse.ArgumentParser();p.add_argument("--all",action="store_true",help="als
 root=pathlib.Path(__file__).resolve().parent
 pins=json.loads((root/'pins.json').read_text())
 for name,record in pins.items():
-    if not args.all and name not in ("EventLab","HBXim"): continue
+    if not args.all and name not in ("EventLab","HBXim","MQSim"): continue
     dst=root/'vendor'/name
     if not dst.exists():
         dst.mkdir(parents=True)

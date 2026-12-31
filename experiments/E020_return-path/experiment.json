@@ -1,0 +1,191 @@
+{
+  "id": "E020",
+  "slug": "return-path",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H026 掩码落位比连续整组预留快至少 5%。H027 共享 GPU 算力的直接精排计费后有效带宽超过 1,000 GB/s。两者均须满足 B64/W2、7 GiB、10 ms 和同答案。",
+  "code_paths": [
+    "experiments/E020_return-path/code/buffered.cpp",
+    "experiments/E020_return-path/code/calibrate.py",
+    "experiments/E020_return-path/code/direct.cpp",
+    "experiments/E020_return-path/code/fee.py",
+    "experiments/E020_return-path/code/gpu.py",
+    "experiments/E020_return-path/code/joint.py",
+    "experiments/E020_return-path/code/order.cpp",
+    "experiments/E020_return-path/code/order.py",
+    "experiments/E020_return-path/code/owners.py",
+    "experiments/E020_return-path/code/port.py",
+    "experiments/E020_return-path/code/reserve.sh",
+    "experiments/E020_return-path/code/run.py",
+    "experiments/E020_return-path/code/sim.py",
+    "experiments/E020_return-path/code/stream.cu",
+    "experiments/E020_return-path/code/variable.hpp",
+    "experiments/E020_return-path/code/variable_test.cpp"
+  ],
+  "config_paths": [
+    "experiments/E020_return-path/configs/grid.json",
+    "experiments/E020_return-path/configs/versions/direct-primary.cpp",
+    "experiments/E020_return-path/configs/versions/gpu-001.py",
+    "experiments/E020_return-path/configs/versions/sim-bounds.py",
+    "experiments/E020_return-path/configs/versions/variable-before-readout.hpp"
+  ],
+  "analysis_paths": [
+    "experiments/E020_return-path/analysis/figure.py",
+    "experiments/E020_return-path/analysis/limits.json",
+    "experiments/E020_return-path/analysis/metadata.csv",
+    "experiments/E020_return-path/analysis/metadata.py",
+    "experiments/E020_return-path/analysis/report.py",
+    "experiments/E020_return-path/analysis/selection.csv",
+    "experiments/E020_return-path/analysis/sweep.csv",
+    "experiments/E020_return-path/figures/paths.pdf",
+    "experiments/E020_return-path/figures/paths.png",
+    "experiments/E020_return-path/verification/budget.csv",
+    "experiments/E020_return-path/verification/budget.py",
+    "experiments/E020_return-path/verification/charge.py",
+    "experiments/E020_return-path/verification/decision.py",
+    "experiments/E020_return-path/verification/fees.py",
+    "experiments/E020_return-path/verification/gpu_check.py",
+    "experiments/E020_return-path/verification/grid.py",
+    "experiments/E020_return-path/verification/isolated.cpp",
+    "experiments/E020_return-path/verification/isolated.py",
+    "experiments/E020_return-path/verification/joint.py",
+    "experiments/E020_return-path/verification/media.hpp",
+    "experiments/E020_return-path/verification/port.py",
+    "experiments/E020_return-path/verification/provenance.py",
+    "experiments/E020_return-path/verification/replay.py",
+    "experiments/E020_return-path/verification/review.md",
+    "experiments/E020_return-path/verification/static_bound.py",
+    "experiments/E020_return-path/verification/static_bound.txt",
+    "experiments/E020_return-path/verification/thresholds.py",
+    "experiments/E020_return-path/verification/thresholds.txt",
+    "experiments/E020_return-path/verification/trace.cpp",
+    "experiments/E020_return-path/hardware.md"
+  ],
+  "evidence": [
+    {
+      "id": "F210",
+      "kind": "measured",
+      "claim": "两遍累计 31,143,678 页，68,008,274 个批内不同向量、71,473,003 个查询与 ID 对。",
+      "paths": [
+        "experiments/E020_return-path/results/owners-001/raw/summary.json",
+        "experiments/E020_return-path/code/owners.py",
+        "experiments/E020_return-path/verification/review.md"
+      ],
+      "scope": "LAION 30M SPANN 单份 p35，B64/W2，两遍同组 1,024 查询，7 GiB，均值 10 ms，H200 与 HBF 为条件模拟，实机校准用 RTX 4060 Laptop。"
+    },
+    {
+      "id": "F211",
+      "kind": "measured",
+      "claim": "gpu-002 共 320 组有序答案逐 ID 匹配，Recall@10 为 95.06836%。首次热代理计时弃用。",
+      "paths": [
+        "experiments/E020_return-path/results/gpu-002/raw/cost.csv",
+        "experiments/E020_return-path/results/gpu-002/raw/answers.npz",
+        "experiments/E020_return-path/code/gpu.py",
+        "experiments/E020_return-path/verification/thresholds.txt",
+        "experiments/E020_return-path/verification/review.md"
+      ],
+      "scope": "LAION 30M SPANN 单份 p35，B64/W2，两遍同组 1,024 查询，7 GiB，均值 10 ms，H200 与 HBF 为条件模拟，实机校准用 RTX 4060 Laptop。"
+    },
+    {
+      "id": "F212",
+      "kind": "derived",
+      "claim": "选择性回传少写 45.41%，向量读写合计少 27.53%，物理页数不变。",
+      "paths": [
+        "experiments/E020_return-path/analysis/metadata.csv",
+        "experiments/E020_return-path/results/order-001/raw/timing.csv",
+        "experiments/E020_return-path/analysis/limits.json",
+        "experiments/E020_return-path/verification/review.md"
+      ],
+      "scope": "LAION 30M SPANN 单份 p35，B64/W2，两遍同组 1,024 查询，7 GiB，均值 10 ms，H200 与 HBF 为条件模拟，实机校准用 RTX 4060 Laptop。"
+    },
+    {
+      "id": "F213",
+      "kind": "derived",
+      "claim": "整页 25,242 QPS，掩码 25,770 QPS。每批省 51.96 µs，H026 未达。",
+      "paths": [
+        "experiments/E020_return-path/results/primary-001/raw/grid.csv",
+        "experiments/E020_return-path/analysis/limits.json",
+        "experiments/E020_return-path/results/bounds-001/raw/grid.csv",
+        "experiments/E020_return-path/verification/review.md"
+      ],
+      "scope": "LAION 30M SPANN 单份 p35，B64/W2，两遍同组 1,024 查询，7 GiB，均值 10 ms，H200 与 HBF 为条件模拟，实机校准用 RTX 4060 Laptop。"
+    },
+    {
+      "id": "F214",
+      "kind": "derived",
+      "claim": "连续子范围与任意掩码落位分别为 875.63 和 876.28 GB/s 有效带宽。",
+      "paths": [
+        "experiments/E020_return-path/analysis/selection.csv",
+        "experiments/E020_return-path/hardware.md",
+        "experiments/E020_return-path/verification/review.md"
+      ],
+      "scope": "LAION 30M SPANN 单份 p35，B64/W2，两遍同组 1,024 查询，7 GiB，均值 10 ms，H200 与 HBF 为条件模拟，实机校准用 RTX 4060 Laptop。"
+    },
+    {
+      "id": "F215",
+      "kind": "derived",
+      "claim": "64 MiB 直通主网格 26,224 QPS，细扫 26,373 QPS、896.79 GB/s，H027 未达。",
+      "paths": [
+        "experiments/E020_return-path/results/primary-001/raw/grid.csv",
+        "experiments/E020_return-path/results/detail-001/raw/grid.csv",
+        "experiments/E020_return-path/analysis/sweep.csv",
+        "experiments/E020_return-path/verification/review.md"
+      ],
+      "scope": "LAION 30M SPANN 单份 p35，B64/W2，两遍同组 1,024 查询，7 GiB，均值 10 ms，H200 与 HBF 为条件模拟，实机校准用 RTX 4060 Laptop。"
+    },
+    {
+      "id": "F216",
+      "kind": "derived",
+      "claim": "同一逐页评分器、50% SM 下两种先落位的模型时序都与直通相同。",
+      "paths": [
+        "experiments/E020_return-path/results/detail-001/raw/timeline.npz",
+        "experiments/E020_return-path/results/primary-001/raw/timeline.npz",
+        "experiments/E020_return-path/code/sim.py",
+        "experiments/E020_return-path/verification/decision.py",
+        "experiments/E020_return-path/verification/review.md"
+      ],
+      "scope": "LAION 30M SPANN 单份 p35，B64/W2，两遍同组 1,024 查询，7 GiB，均值 10 ms，H200 与 HBF 为条件模拟，实机校准用 RTX 4060 Laptop。"
+    },
+    {
+      "id": "F217",
+      "kind": "derived",
+      "claim": "静态分配下乐观服务上限 996.61 GB/s，含两遍必需的首尾开销后上限 967.41 GB/s。",
+      "paths": [
+        "experiments/E020_return-path/verification/static_bound.txt",
+        "experiments/E020_return-path/verification/static_bound.py",
+        "experiments/E020_return-path/results/primary-001/raw/tariffs.csv",
+        "experiments/E020_return-path/verification/review.md"
+      ],
+      "scope": "LAION 30M SPANN 单份 p35，B64/W2，两遍同组 1,024 查询，7 GiB，均值 10 ms，H200 与 HBF 为条件模拟，实机校准用 RTX 4060 Laptop。"
+    },
+    {
+      "id": "F218",
+      "kind": "derived",
+      "claim": "额外评分器 64 MiB 可到 1,221.1 GB/s。每响应另收 1 ns 串行工作后为 993.94 GB/s。",
+      "paths": [
+        "experiments/E020_return-path/results/primary-001/raw/grid.csv",
+        "experiments/E020_return-path/results/port-001/raw/port.csv",
+        "experiments/E020_return-path/results/fee-001/raw/fees.csv",
+        "experiments/E020_return-path/verification/review.md"
+      ],
+      "scope": "LAION 30M SPANN 单份 p35，B64/W2，两遍同组 1,024 查询，7 GiB，均值 10 ms，H200 与 HBF 为条件模拟，实机校准用 RTX 4060 Laptop。"
+    },
+    {
+      "id": "F219",
+      "kind": "derived",
+      "claim": "连续范围、每次感测加 2 µs、每响应加 250 ps 时，独立 0.7× 评分器和 48 MiB 达 1,104.59 GB/s。",
+      "paths": [
+        "experiments/E020_return-path/results/joint-001/raw/joint.csv",
+        "experiments/E020_return-path/code/joint.py",
+        "experiments/E020_return-path/hardware.md",
+        "experiments/E020_return-path/verification/review.md"
+      ],
+      "scope": "LAION 30M SPANN 单份 p35，B64/W2，两遍同组 1,024 查询，7 GiB，均值 10 ms，H200 与 HBF 为条件模拟，实机校准用 RTX 4060 Laptop。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E020_return-path/verification/review.md"
+  }
+}

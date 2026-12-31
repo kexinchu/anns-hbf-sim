@@ -1,0 +1,17 @@
+task_id: "T225"
+owner: "nand_a"
+role: "implementation"
+objective: "实现 SG3 的 NAND 状态、仲裁、成组和测试，复算主结果及 SK 示例"
+dependencies: ["T222"]
+base_commit: "c58dd196480cca6343c08d92487a59fa3953a584"
+inputs: ["experiments/E061_nand-mqsim/configs/protocol.md", "experiments/E039_gpu-ftl-sg3/results/order-clock-001/run.json", "pins.json"]
+write_scope: ["src/anns_sg3_replay.cpp", "src/nand_read.hpp", "tests/nand_read.py", "experiments/E061_nand-mqsim/implementation", "tasks/T225.yaml"]
+resources: {"gpu_ids": [], "max_gpu_hours": 0, "network_allowed": true, "cpu_lock": "correctness only"}
+acceptance_criteria: ["严格保留固定输入、两遍费用、各 tR 和仲裁条件", "对照原生事件与逐组账本，吞吐低于目标也如实记录"]
+on_failure: "保留失败证据，按独审意见修复后使用新运行编号"
+deliverables: ["experiments/E061_nand-mqsim/implementation/README.md", "experiments/E061_nand-mqsim/implementation/media-001.csv", "experiments/E061_nand-mqsim/implementation/handoff.json"]
+report: "experiments/E061_nand-mqsim/implementation/README.md"
+handoff: "experiments/E061_nand-mqsim/implementation/README.md"
+checks: {"result": "全量结果和九项边界复核通过，SK 共享时序差异保留"}
+next_actions: ["独立校准并行度并纳入后台维护敏感性"]
+status: "completed"

@@ -1,0 +1,54 @@
+{
+  "id": "E015",
+  "slug": "gpu-overlap",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H017，真实双流写入代理与下一批路由重叠，组合吞吐至少增加 10%。",
+  "code_paths": [
+    "experiments/E015_gpu-overlap/code/bench.py",
+    "experiments/E015_gpu-overlap/code/receive.cu",
+    "experiments/E015_gpu-overlap/code/reserve.sh",
+    "experiments/E015_gpu-overlap/code/run.py"
+  ],
+  "config_paths": [
+    "experiments/E015_gpu-overlap/configs/paired.json"
+  ],
+  "analysis_paths": [
+    "experiments/E015_gpu-overlap/analysis/overlap-002.csv",
+    "experiments/E015_gpu-overlap/analysis/overlap.csv",
+    "experiments/E015_gpu-overlap/analysis/summarize.py"
+  ],
+  "evidence": [
+    {
+      "id": "F160",
+      "kind": "measured",
+      "claim": "两流时真实 GPU 打分前的接收写与下一批头路由由合计 1.850 ms 变成 1.772 ms。",
+      "scope": "LAION 30M 固定路由输入，同一组查询。GPU 本地开销与模拟 HBF 区分，预取的接收争用依赖模型。",
+      "paths": [
+        "experiments/E015_gpu-overlap/results/overlap-001/raw/batches.npz",
+        "experiments/E015_gpu-overlap/results/overlap-002/raw/batches.npz",
+        "experiments/E015_gpu-overlap/analysis/overlap-002.csv",
+        "experiments/E015_gpu-overlap/analysis/overlap.csv",
+        "experiments/E015_gpu-overlap/analysis/summarize.py"
+      ]
+    },
+    {
+      "id": "F161",
+      "kind": "derived",
+      "claim": "真实双流压力代理组合吞吐增益 2.46%，清理资源后复测 2.53%。未通过 10% 要求。",
+      "scope": "LAION 30M 固定路由输入，同一组查询。GPU 本地开销与模拟 HBF 区分，预取的接收争用依赖模型。",
+      "paths": [
+        "experiments/E015_gpu-overlap/results/overlap-001/raw/batches.npz",
+        "experiments/E015_gpu-overlap/results/overlap-002/raw/batches.npz",
+        "experiments/E015_gpu-overlap/analysis/overlap-002.csv",
+        "experiments/E015_gpu-overlap/analysis/overlap.csv",
+        "experiments/E015_gpu-overlap/analysis/summarize.py"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E015_gpu-overlap/verification/review.md"
+  }
+}

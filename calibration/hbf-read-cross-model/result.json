@@ -1,0 +1,726 @@
+{
+  "flashlab_commit": "8ab183cc511770649c084eb58b048aabfc60afbc",
+  "flashlab_executable_sha256": "6c907ba20639d73dbd1e8a3e0b5d640fc10adc74a75d02f057f31d14aa3d22a5",
+  "server_sha256": "a1c1ba3f709763a3f45315566a61623f19a9525aac80907c3c7fa2e1a5f3c008",
+  "geometry": {
+    "hbf-stacks": 1,
+    "hbf-channels": 2,
+    "hbf-dies-per-channel": 2,
+    "hbf-planes-per-die": 16,
+    "hbf-blocks-per-plane": 64,
+    "hbf-pages-per-block": 256,
+    "hbf-speed-grade": 1,
+    "hbf-gc-low-watermark-pages": 0,
+    "hbf-thermal-enable": false
+  },
+  "sense_ns": [
+    1000,
+    4000,
+    8000
+  ],
+  "scenarios": {
+    "cold_then_warm": {
+      "addresses": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "predicted_slopes": [
+        1,
+        0
+      ],
+      "observed_slopes": {
+        "eventlab": [
+          [
+            1.0,
+            0.9999999999999998
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "flashlab": [
+          [
+            1.0,
+            1.0000000000000007
+          ],
+          [
+            -1.5158245029548803e-16,
+            4.547473508864641e-16
+          ]
+        ]
+      },
+      "points": [
+        {
+          "sense_ns": 1000,
+          "eventlab": [
+            {
+              "hbf_ns": 1341.827,
+              "senses": 1,
+              "including_staging_ns": 1579.465,
+              "sense_issue_offsets_ns": [
+                0.351
+              ],
+              "media_done_offsets_ns": [
+                1000.351
+              ],
+              "buffer_ready_offsets_ns": [
+                1256.351
+              ]
+            },
+            {
+              "hbf_ns": 85.927,
+              "senses": 0,
+              "including_staging_ns": 309.375,
+              "sense_issue_offsets_ns": [],
+              "media_done_offsets_ns": [],
+              "buffer_ready_offsets_ns": []
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 1400.850848765432,
+              "media_pages": 1
+            },
+            {
+              "hbf_ns": 90.66666666666652,
+              "media_pages": 0
+            }
+          ]
+        },
+        {
+          "sense_ns": 4000,
+          "eventlab": [
+            {
+              "hbf_ns": 4341.827,
+              "senses": 1,
+              "including_staging_ns": 4579.465,
+              "sense_issue_offsets_ns": [
+                0.351
+              ],
+              "media_done_offsets_ns": [
+                4000.351
+              ],
+              "buffer_ready_offsets_ns": [
+                4256.351
+              ]
+            },
+            {
+              "hbf_ns": 85.927,
+              "senses": 0,
+              "including_staging_ns": 309.375,
+              "sense_issue_offsets_ns": [],
+              "media_done_offsets_ns": [],
+              "buffer_ready_offsets_ns": []
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 4400.850848765432,
+              "media_pages": 1
+            },
+            {
+              "hbf_ns": 90.66666666666606,
+              "media_pages": 0
+            }
+          ]
+        },
+        {
+          "sense_ns": 8000,
+          "eventlab": [
+            {
+              "hbf_ns": 8341.827,
+              "senses": 1,
+              "including_staging_ns": 8579.465,
+              "sense_issue_offsets_ns": [
+                0.351
+              ],
+              "media_done_offsets_ns": [
+                8000.351
+              ],
+              "buffer_ready_offsets_ns": [
+                8256.351
+              ]
+            },
+            {
+              "hbf_ns": 85.927,
+              "senses": 0,
+              "including_staging_ns": 309.375,
+              "sense_issue_offsets_ns": [],
+              "media_done_offsets_ns": [],
+              "buffer_ready_offsets_ns": []
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 8400.850848765434,
+              "media_pages": 1
+            },
+            {
+              "hbf_ns": 90.66666666666788,
+              "media_pages": 0
+            }
+          ]
+        }
+      ]
+    },
+    "four_pages_one_bank": {
+      "addresses": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            3
+          ]
+        ]
+      ],
+      "predicted_slopes": [
+        4
+      ],
+      "observed_slopes": {
+        "eventlab": [
+          [
+            4.0,
+            3.999999999999999
+          ]
+        ],
+        "flashlab": [
+          [
+            4.0,
+            4.0
+          ]
+        ]
+      },
+      "points": [
+        {
+          "sense_ns": 1000,
+          "eventlab": [
+            {
+              "hbf_ns": 5109.827,
+              "senses": 4,
+              "including_staging_ns": 5347.86,
+              "sense_issue_offsets_ns": [
+                0.351,
+                1256.351,
+                2512.351,
+                3768.351
+              ],
+              "media_done_offsets_ns": [
+                1000.351,
+                2256.351,
+                3512.351,
+                4768.351
+              ],
+              "buffer_ready_offsets_ns": [
+                1256.351,
+                2512.351,
+                3768.351,
+                5024.351
+              ]
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 4400.850848765432,
+              "media_pages": 4
+            }
+          ]
+        },
+        {
+          "sense_ns": 4000,
+          "eventlab": [
+            {
+              "hbf_ns": 17109.827,
+              "senses": 4,
+              "including_staging_ns": 17347.86,
+              "sense_issue_offsets_ns": [
+                0.351,
+                4256.351,
+                8512.351,
+                12768.351
+              ],
+              "media_done_offsets_ns": [
+                4000.351,
+                8256.351,
+                12512.351,
+                16768.351
+              ],
+              "buffer_ready_offsets_ns": [
+                4256.351,
+                8512.351,
+                12768.351,
+                17024.351
+              ]
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 16400.850848765433,
+              "media_pages": 4
+            }
+          ]
+        },
+        {
+          "sense_ns": 8000,
+          "eventlab": [
+            {
+              "hbf_ns": 33109.827,
+              "senses": 4,
+              "including_staging_ns": 33347.86,
+              "sense_issue_offsets_ns": [
+                0.351,
+                8256.351,
+                16512.351,
+                24768.351
+              ],
+              "media_done_offsets_ns": [
+                8000.351,
+                16256.351,
+                24512.351,
+                32768.351
+              ],
+              "buffer_ready_offsets_ns": [
+                8256.351,
+                16512.351,
+                24768.351,
+                33024.351
+              ]
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 32400.850848765433,
+              "media_pages": 4
+            }
+          ]
+        }
+      ]
+    },
+    "four_banks": {
+      "addresses": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0
+          ]
+        ]
+      ],
+      "predicted_slopes": [
+        1
+      ],
+      "observed_slopes": {
+        "eventlab": [
+          [
+            1.0,
+            0.9999999999999998
+          ]
+        ],
+        "flashlab": [
+          [
+            0.9999999999999997,
+            1.0000000000000013
+          ]
+        ]
+      },
+      "points": [
+        {
+          "sense_ns": 1000,
+          "eventlab": [
+            {
+              "hbf_ns": 2109.827,
+              "senses": 4,
+              "including_staging_ns": 2347.86,
+              "sense_issue_offsets_ns": [
+                0.351,
+                16.351,
+                32.351,
+                48.351
+              ],
+              "media_done_offsets_ns": [
+                1000.351,
+                1016.351,
+                1032.351,
+                1048.351
+              ],
+              "buffer_ready_offsets_ns": [
+                1256.351,
+                1512.351,
+                1768.351,
+                2024.351
+              ]
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 1656.8508487654317,
+              "media_pages": 4
+            }
+          ]
+        },
+        {
+          "sense_ns": 4000,
+          "eventlab": [
+            {
+              "hbf_ns": 5109.827,
+              "senses": 4,
+              "including_staging_ns": 5347.86,
+              "sense_issue_offsets_ns": [
+                0.351,
+                16.351,
+                32.351,
+                48.351
+              ],
+              "media_done_offsets_ns": [
+                4000.351,
+                4016.351,
+                4032.351,
+                4048.351
+              ],
+              "buffer_ready_offsets_ns": [
+                4256.351,
+                4512.351,
+                4768.351,
+                5024.351
+              ]
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 4656.850848765431,
+              "media_pages": 4
+            }
+          ]
+        },
+        {
+          "sense_ns": 8000,
+          "eventlab": [
+            {
+              "hbf_ns": 9109.827,
+              "senses": 4,
+              "including_staging_ns": 9347.86,
+              "sense_issue_offsets_ns": [
+                0.351,
+                16.351,
+                32.351,
+                48.351
+              ],
+              "media_done_offsets_ns": [
+                8000.351,
+                8016.351,
+                8032.351,
+                8048.351
+              ],
+              "buffer_ready_offsets_ns": [
+                8256.351,
+                8512.351,
+                8768.351,
+                9024.351
+              ]
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 8656.850848765436,
+              "media_pages": 4
+            }
+          ]
+        }
+      ]
+    },
+    "two_dies": {
+      "addresses": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "predicted_slopes": [
+        1
+      ],
+      "observed_slopes": {
+        "eventlab": [
+          [
+            1.0000000000000002,
+            0.9999999999999998
+          ]
+        ],
+        "flashlab": [
+          [
+            0.9999999999999999,
+            1.0000000000000009
+          ]
+        ]
+      },
+      "points": [
+        {
+          "sense_ns": 1000,
+          "eventlab": [
+            {
+              "hbf_ns": 1427.203,
+              "senses": 2,
+              "including_staging_ns": 1805.18,
+              "sense_issue_offsets_ns": [
+                0.351,
+                16.351
+              ],
+              "media_done_offsets_ns": [
+                1000.351,
+                1016.351
+              ],
+              "buffer_ready_offsets_ns": [
+                1256.351,
+                1272.351
+              ]
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 1486.1841820987652,
+              "media_pages": 2
+            }
+          ]
+        },
+        {
+          "sense_ns": 4000,
+          "eventlab": [
+            {
+              "hbf_ns": 4427.203,
+              "senses": 2,
+              "including_staging_ns": 4805.18,
+              "sense_issue_offsets_ns": [
+                0.351,
+                16.351
+              ],
+              "media_done_offsets_ns": [
+                4000.351,
+                4016.351
+              ],
+              "buffer_ready_offsets_ns": [
+                4256.351,
+                4272.351
+              ]
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 4486.184182098765,
+              "media_pages": 2
+            }
+          ]
+        },
+        {
+          "sense_ns": 8000,
+          "eventlab": [
+            {
+              "hbf_ns": 8427.203,
+              "senses": 2,
+              "including_staging_ns": 8805.18,
+              "sense_issue_offsets_ns": [
+                0.351,
+                16.351
+              ],
+              "media_done_offsets_ns": [
+                8000.351,
+                8016.351
+              ],
+              "buffer_ready_offsets_ns": [
+                8256.351,
+                8272.351
+              ]
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 8486.184182098768,
+              "media_pages": 2
+            }
+          ]
+        }
+      ]
+    },
+    "two_channels": {
+      "addresses": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "predicted_slopes": [
+        1
+      ],
+      "observed_slopes": {
+        "eventlab": [
+          [
+            1.0,
+            0.9999999999999998
+          ]
+        ],
+        "flashlab": [
+          [
+            1.0,
+            1.0000000000000007
+          ]
+        ]
+      },
+      "points": [
+        {
+          "sense_ns": 1000,
+          "eventlab": [
+            {
+              "hbf_ns": 1341.827,
+              "senses": 2,
+              "including_staging_ns": 1805.18,
+              "sense_issue_offsets_ns": [
+                0.351,
+                0.351
+              ],
+              "media_done_offsets_ns": [
+                1000.351,
+                1000.351
+              ],
+              "buffer_ready_offsets_ns": [
+                1256.351,
+                1256.351
+              ]
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 1403.4785859917092,
+              "media_pages": 2
+            }
+          ]
+        },
+        {
+          "sense_ns": 4000,
+          "eventlab": [
+            {
+              "hbf_ns": 4341.827,
+              "senses": 2,
+              "including_staging_ns": 4805.18,
+              "sense_issue_offsets_ns": [
+                0.351,
+                0.351
+              ],
+              "media_done_offsets_ns": [
+                4000.351,
+                4000.351
+              ],
+              "buffer_ready_offsets_ns": [
+                4256.351,
+                4256.351
+              ]
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 4403.478585991709,
+              "media_pages": 2
+            }
+          ]
+        },
+        {
+          "sense_ns": 8000,
+          "eventlab": [
+            {
+              "hbf_ns": 8341.827,
+              "senses": 2,
+              "including_staging_ns": 8805.18,
+              "sense_issue_offsets_ns": [
+                0.351,
+                0.351
+              ],
+              "media_done_offsets_ns": [
+                8000.351,
+                8000.351
+              ],
+              "buffer_ready_offsets_ns": [
+                8256.351,
+                8256.351
+              ]
+            }
+          ],
+          "flashlab": [
+            {
+              "hbf_ns": 8403.478585991712,
+              "media_pages": 2
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

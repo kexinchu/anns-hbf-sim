@@ -1,0 +1,67 @@
+\section{System Overview}\label{sec:overview}
+% 系统概览
+
+To keep HBF supplying candidate pages, we fetch one group while the GPU scores another.
+% 为使 HBF 持续供应候选页，我们在 GPU 为一组候选评分时取回另一组候选页。
+Each group occupies a buffer in HBM, called a \emph{slot}, from its first read until scoring finishes.
+% 每组候选从发出首次读取请求到评分结束都占用一块 HBM 缓冲区，称为接收槽。
+A refresh that delays the last page of a group can therefore delay both scoring and the next read into that slot.
+% 因此，如果读刷新延误了一组的最后一页，整组评分和下一次向该槽读入数据都可能推迟。
+
+Figure~\ref{fig:group-overview} shows three steps for a batch of queries.
+% 图 2 展示一批查询的三个处理步骤。
+\textbf{1.~Select.} The GPU uses the index in HBM to select lists, combines requests for the same page, and divides the pages into groups.
+% 1. 选择。GPU 利用 HBM 中的索引选择列表，合并同页请求，并将页面分组。
+\textbf{2.~Fetch.} The GPU reserves a slot for each group before requesting its pages from HBF.
+% 2. 取页。GPU 在向 HBF 请求每组页面前，先为该组预留一个接收槽。
+\textbf{3.~Score.} The GPU scores groups in order, starting each only after all its pages arrive and the GPU finishes updating the results for the preceding group (Section~\ref{sec:supply}).
+% 3. 评分。GPU 依次为各组评分，只有本组页面全部到齐且前一组结果更新完毕后，才能开始为本组评分（第 5.1 节）。
+The GPU uses each group's scores to update the candidate set it initialized during list selection.
+% GPU 用各组分数更新选择列表时建立的初始候选集。
+It returns the ten closest candidates with distinct IDs for each query.
+% GPU 为每条查询返回最近的十个 ID 各不相同的候选。
+
+\begin{figure}[!htb]
+  \centering
+  \fbox{\begin{minipage}{0.94\columnwidth}
+    \small
+    \centering
+    \textbf{Two slots for three groups (placeholder)}\\[3pt]
+    % 三组候选共用两个接收槽（占位图）
+    \textbf{1.~Select.} GPU identifies pages for A, B, and C\\[2pt]
+    % 1. 选择。GPU 确定 A、B 和 C 所需的页
+    \textbf{2.~Fetch.} A lacks one page while B holds a slot\\[3pt]
+    % 2. 取页。A 还缺一页，此时 B 仍占用一个槽
+    \begin{tabular*}{0.99\linewidth}{@{\extracolsep{\fill}}ll@{}}
+      \toprule
+      Path & Source of A's last page\\
+      % 路径、A 最后一页的来源
+      \midrule
+      Normal read & Original page in HBF\\
+      % 正常读取，取自 HBF 中的原页
+      Read after rewrite & Rewritten page in HBF\\
+      % 写回后重读，取自 HBF 中已写回的页
+      Direct delivery & Copy in the refresh buffer\\
+      % 直接交付，取自刷新暂存区中的副本
+      \bottomrule
+    \end{tabular*}\\[4pt]
+    \textbf{3.~Score.} Score A $\rightarrow$ release A's slot for C
+    % 3. 评分。A 评分结束后，释放接收槽供 C 使用
+  \end{minipage}}
+  \caption{Direct delivery lets A receive its last page before the controller writes that page back to HBF.}
+  % 直接交付让 A 在控制器将最后一页写回 HBF 之前就能拿到该页。
+  \label{fig:group-overview}
+\end{figure}
+
+\begin{samepage}
+In this two-slot example, A lacks one page, B is still receiving pages, and the GPU already knows which pages to read for C.
+% 在这个双槽示例中，A 只缺一页，B 仍在接收页面，GPU 已知道 C 需要读取哪些页。
+If a refresh blocks the read for A's missing page, other dies can still serve B.
+% 如果刷新阻塞了对 A 所缺页面的读取，其他裸片仍可为 B 供数。
+As long as B occupies its slot, C must wait for the GPU to finish scoring A.
+% 只要 B 仍占用自己的槽，C 就必须等 GPU 完成 A 的评分。
+If the missing page belongs to the block undergoing refresh, the controller can deliver it directly from the refresh buffer.
+% 如果所缺的页位于正在刷新的块内，控制器可以从刷新暂存区直接交付该页。
+For a queued read from another block on the same die, the controller can briefly defer the next write (Section~\ref{sec:refresh}).
+% 若排队的读请求指向同一裸片上的另一个块，控制器可短暂推迟下一次写入（第 5.2 节）。
+\par\end{samepage}

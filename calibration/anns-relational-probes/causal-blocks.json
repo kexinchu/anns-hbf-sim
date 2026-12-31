@@ -1,0 +1,1169 @@
+{
+  "source": "same MovieLens test as movielens.json and scalar-bounds.json, 256 held-out actor templates, thresholds 2/8/32/128",
+  "validation": {
+    "templates_times_thresholds": 1024,
+    "three_ordered_top10_or_shorter_checks": 3072,
+    "first_threshold_round_identical_for_all_arms": true,
+    "regionized_overlap_vectors_equal_independent_scipy_product": true
+  },
+  "order": "Score 32 normalized region centroids exactly per template then process by descending score (ID breaks ties). Cheap degree metadata excludes impossible candidates beforehand. Seed, anchor omitted. Skip all work for seed degree<m. No shared state across queries.",
+  "none": "Always materialize every nonempty candidate region. Count co-likers by enumerating seed users and their indexed movie buckets in that region. Only score eligible movies. Keep current exact top10 at each step.",
+  "frozen": "Same exploration order. After 10 valid results, freeze their initial kth cosine. Before materialization read 8-bit per-row bounds in ascending movie-ID order. The first bound >=threshold (with numerical guard) forces opening; prune only if all are below the frozen threshold.",
+  "updated": "Same as frozen, using current kth exact legitimate cosine, updated after each opened block. No oracle kth at startup. All variants share an identical first-population block. No query-conditioned information about unopened blocks other than certified prefix-code tests, cheap degree metadata and cluster geometry reaches the decisions.",
+  "replay": "Independent full exact similarities/bounds and per-region real posting contributions were precomputed for auditing. The planner consumes counted prefix bounds and materialized region results only. Summary and posting ledgers simulate their logical accesses. No cache-line, throughput, wall-clock, or storage-latency claims.",
+  "units": "One seed ID visit and one bucket lookup per seed liker per opened region; one forward movie posting and one count increment per entry in each such bucket, including low-degree or excluded movies. Global eager B visits the seed list once. Per-row code+stored norm 384+4 bytes; shared 1536-byte scale table excluded. Each exact score reads a 384D vector (1536 raw FP32 bytes if uncached). Region center payload 32\u00d71536 B shared +32 dot products per template when active; same for all 3 arms. Region-posting IDs/offsets and bitmap indexes already built. Degree checks, count array access, heap and CPU costs omitted. No cross-region retaining of the seed ID list credited; forward posting, repeated seed and directory counts are separate.",
+  "quantizer": {
+    "bits": 8,
+    "code_bytes_per_row": 384,
+    "norm_bytes_per_row": 4,
+    "scale_table_bytes": 1536,
+    "min_mean_max_stored_residual_l2": [
+      0.006605413742363453,
+      0.00734705151990056,
+      0.007909701205790043
+    ]
+  },
+  "index_assumptions_bytes": {
+    "point_prebuilt_dense_bitmap": 2951080,
+    "bitmap_nonempty_word_ids": 602920,
+    "regionized_user_postings_ids": 2064964,
+    "regionized_user_offsets": 1546504
+  },
+  "reference_plan_note": "A and bitmap rank all cheap-degree-admissible candidates globally then point-verify until 10. B materializes globally then ranks qualified items. Reference byte/visit units differ for bitmap intersections vs scalar postings; no speed comparison inferred.",
+  "by_threshold": {
+    "2": {
+      "all": {
+        "cases": 256,
+        "first_top10_reached": {
+          "cases": 255,
+          "block_ordinal_min_median_p75_p95_max": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            25.0
+          ],
+          "block_ordinal_counts": {
+            "1": 254,
+            "25": 1
+          }
+        },
+        "none": {
+          "blocks_materialized": 8160,
+          "blocks_pruned": 0,
+          "bound_checks": 0,
+          "summary_rows": 0,
+          "seed_id_visits": 4296736,
+          "bucket_lookups": 4296736,
+          "user_to_movie_posting_visits": 24131155,
+          "exact_vectors": 647779,
+          "later_threshold_increases": 832,
+          "summary_code_bytes": 0,
+          "summary_residual_bytes": 0,
+          "summary_total_bytes": 0,
+          "logical_adjacency_entries": 28427891
+        },
+        "frozen": {
+          "blocks_materialized": 2137,
+          "blocks_pruned": 6023,
+          "bound_checks": 7881,
+          "summary_rows": 688814,
+          "seed_id_visits": 1042118,
+          "bucket_lookups": 1042118,
+          "user_to_movie_posting_visits": 6546663,
+          "exact_vectors": 170036,
+          "later_threshold_increases": 832,
+          "summary_code_bytes": 264504576,
+          "summary_residual_bytes": 2755256,
+          "summary_total_bytes": 267259832,
+          "logical_adjacency_entries": 7588781
+        },
+        "updated": {
+          "blocks_materialized": 1448,
+          "blocks_pruned": 6712,
+          "bound_checks": 7881,
+          "summary_rows": 741136,
+          "seed_id_visits": 718486,
+          "bucket_lookups": 718486,
+          "user_to_movie_posting_visits": 4554877,
+          "exact_vectors": 117259,
+          "later_threshold_increases": 832,
+          "summary_code_bytes": 284596224,
+          "summary_residual_bytes": 2964544,
+          "summary_total_bytes": 287560768,
+          "logical_adjacency_entries": 5273363
+        },
+        "frozen_vs_none": {
+          "blocks_materialized": 6023,
+          "seed_id_visits": 3254618,
+          "bucket_lookups": 3254618,
+          "user_to_movie_posting_visits": 17584492,
+          "logical_adjacency_entries": 20839110,
+          "exact_vectors": 477743,
+          "additional_summary_bytes": 267259832
+        },
+        "updated_vs_none": {
+          "blocks_materialized": 6712,
+          "seed_id_visits": 3578250,
+          "bucket_lookups": 3578250,
+          "user_to_movie_posting_visits": 19576278,
+          "logical_adjacency_entries": 23154528,
+          "exact_vectors": 530520,
+          "additional_summary_bytes": 287560768
+        },
+        "updated_vs_frozen": {
+          "blocks_materialized": 689,
+          "seed_id_visits": 323632,
+          "bucket_lookups": 323632,
+          "user_to_movie_posting_visits": 1991786,
+          "logical_adjacency_entries": 2315418,
+          "exact_vectors": 52777,
+          "additional_summary_bytes": 20300936
+        },
+        "updated_saves_more_than_frozen_cases": 161,
+        "reference_plans": {
+          "A": {
+            "edge_visits": 39247,
+            "membership_tests": 39247,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 6084,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 853995
+          },
+          "B": {
+            "edge_visits": 24265428,
+            "membership_tests": 0,
+            "counter_increments": 24131155,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 647779
+          },
+          "C": {
+            "edge_visits": 39973,
+            "membership_tests": 34591,
+            "counter_increments": 4844,
+            "bucket_lookups": 538,
+            "candidates_verified": 6084,
+            "word_intersections": 0,
+            "built_regions": 72,
+            "vector_scores_possible": 853995
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 6084,
+            "word_intersections": 32580,
+            "built_regions": 0,
+            "vector_scores_possible": 853995
+          }
+        }
+      },
+      "full_top10_only": {
+        "cases": 255,
+        "first_top10_reached": {
+          "cases": 255,
+          "block_ordinal_min_median_p75_p95_max": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            25.0
+          ],
+          "block_ordinal_counts": {
+            "1": 254,
+            "25": 1
+          }
+        },
+        "none": {
+          "blocks_materialized": 8160,
+          "blocks_pruned": 0,
+          "bound_checks": 0,
+          "summary_rows": 0,
+          "seed_id_visits": 4296736,
+          "bucket_lookups": 4296736,
+          "user_to_movie_posting_visits": 24131155,
+          "exact_vectors": 647779,
+          "later_threshold_increases": 832,
+          "summary_code_bytes": 0,
+          "summary_residual_bytes": 0,
+          "summary_total_bytes": 0,
+          "logical_adjacency_entries": 28427891
+        },
+        "frozen": {
+          "blocks_materialized": 2137,
+          "blocks_pruned": 6023,
+          "bound_checks": 7881,
+          "summary_rows": 688814,
+          "seed_id_visits": 1042118,
+          "bucket_lookups": 1042118,
+          "user_to_movie_posting_visits": 6546663,
+          "exact_vectors": 170036,
+          "later_threshold_increases": 832,
+          "summary_code_bytes": 264504576,
+          "summary_residual_bytes": 2755256,
+          "summary_total_bytes": 267259832,
+          "logical_adjacency_entries": 7588781
+        },
+        "updated": {
+          "blocks_materialized": 1448,
+          "blocks_pruned": 6712,
+          "bound_checks": 7881,
+          "summary_rows": 741136,
+          "seed_id_visits": 718486,
+          "bucket_lookups": 718486,
+          "user_to_movie_posting_visits": 4554877,
+          "exact_vectors": 117259,
+          "later_threshold_increases": 832,
+          "summary_code_bytes": 284596224,
+          "summary_residual_bytes": 2964544,
+          "summary_total_bytes": 287560768,
+          "logical_adjacency_entries": 5273363
+        },
+        "frozen_vs_none": {
+          "blocks_materialized": 6023,
+          "seed_id_visits": 3254618,
+          "bucket_lookups": 3254618,
+          "user_to_movie_posting_visits": 17584492,
+          "logical_adjacency_entries": 20839110,
+          "exact_vectors": 477743,
+          "additional_summary_bytes": 267259832
+        },
+        "updated_vs_none": {
+          "blocks_materialized": 6712,
+          "seed_id_visits": 3578250,
+          "bucket_lookups": 3578250,
+          "user_to_movie_posting_visits": 19576278,
+          "logical_adjacency_entries": 23154528,
+          "exact_vectors": 530520,
+          "additional_summary_bytes": 287560768
+        },
+        "updated_vs_frozen": {
+          "blocks_materialized": 689,
+          "seed_id_visits": 323632,
+          "bucket_lookups": 323632,
+          "user_to_movie_posting_visits": 1991786,
+          "logical_adjacency_entries": 2315418,
+          "exact_vectors": 52777,
+          "additional_summary_bytes": 20300936
+        },
+        "updated_saves_more_than_frozen_cases": 161,
+        "reference_plans": {
+          "A": {
+            "edge_visits": 39247,
+            "membership_tests": 39247,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 6084,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 853995
+          },
+          "B": {
+            "edge_visits": 24265428,
+            "membership_tests": 0,
+            "counter_increments": 24131155,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 647779
+          },
+          "C": {
+            "edge_visits": 39973,
+            "membership_tests": 34591,
+            "counter_increments": 4844,
+            "bucket_lookups": 538,
+            "candidates_verified": 6084,
+            "word_intersections": 0,
+            "built_regions": 72,
+            "vector_scores_possible": 853995
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 6084,
+            "word_intersections": 32580,
+            "built_regions": 0,
+            "vector_scores_possible": 853995
+          }
+        }
+      }
+    },
+    "8": {
+      "all": {
+        "cases": 256,
+        "first_top10_reached": {
+          "cases": 246,
+          "block_ordinal_min_median_p75_p95_max": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            11.0
+          ],
+          "block_ordinal_counts": {
+            "1": 239,
+            "2": 2,
+            "3": 2,
+            "4": 1,
+            "6": 1,
+            "11": 1
+          }
+        },
+        "none": {
+          "blocks_materialized": 8064,
+          "blocks_pruned": 0,
+          "bound_checks": 0,
+          "summary_rows": 0,
+          "seed_id_visits": 4296416,
+          "bucket_lookups": 4296416,
+          "user_to_movie_posting_visits": 24128687,
+          "exact_vectors": 409100,
+          "later_threshold_increases": 856,
+          "summary_code_bytes": 0,
+          "summary_residual_bytes": 0,
+          "summary_total_bytes": 0,
+          "logical_adjacency_entries": 28425103
+        },
+        "frozen": {
+          "blocks_materialized": 2879,
+          "blocks_pruned": 5185,
+          "bound_checks": 7602,
+          "summary_rows": 523867,
+          "seed_id_visits": 1233639,
+          "bucket_lookups": 1233639,
+          "user_to_movie_posting_visits": 7739681,
+          "exact_vectors": 133788,
+          "later_threshold_increases": 856,
+          "summary_code_bytes": 201164928,
+          "summary_residual_bytes": 2095468,
+          "summary_total_bytes": 203260396,
+          "logical_adjacency_entries": 8973320
+        },
+        "updated": {
+          "blocks_materialized": 1927,
+          "blocks_pruned": 6137,
+          "bound_checks": 7602,
+          "summary_rows": 589512,
+          "seed_id_visits": 790865,
+          "bucket_lookups": 790865,
+          "user_to_movie_posting_visits": 5057398,
+          "exact_vectors": 86301,
+          "later_threshold_increases": 856,
+          "summary_code_bytes": 226372608,
+          "summary_residual_bytes": 2358048,
+          "summary_total_bytes": 228730656,
+          "logical_adjacency_entries": 5848263
+        },
+        "frozen_vs_none": {
+          "blocks_materialized": 5185,
+          "seed_id_visits": 3062777,
+          "bucket_lookups": 3062777,
+          "user_to_movie_posting_visits": 16389006,
+          "logical_adjacency_entries": 19451783,
+          "exact_vectors": 275312,
+          "additional_summary_bytes": 203260396
+        },
+        "updated_vs_none": {
+          "blocks_materialized": 6137,
+          "seed_id_visits": 3505551,
+          "bucket_lookups": 3505551,
+          "user_to_movie_posting_visits": 19071289,
+          "logical_adjacency_entries": 22576840,
+          "exact_vectors": 322799,
+          "additional_summary_bytes": 228730656
+        },
+        "updated_vs_frozen": {
+          "blocks_materialized": 952,
+          "seed_id_visits": 442774,
+          "bucket_lookups": 442774,
+          "user_to_movie_posting_visits": 2682283,
+          "logical_adjacency_entries": 3125057,
+          "exact_vectors": 47487,
+          "additional_summary_bytes": 25470260
+        },
+        "updated_saves_more_than_frozen_cases": 184,
+        "reference_plans": {
+          "A": {
+            "edge_visits": 229528,
+            "membership_tests": 229528,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 24812,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 723244
+          },
+          "B": {
+            "edge_visits": 24262950,
+            "membership_tests": 0,
+            "counter_increments": 24128687,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 409100
+          },
+          "C": {
+            "edge_visits": 212476,
+            "membership_tests": 143068,
+            "counter_increments": 61422,
+            "bucket_lookups": 7986,
+            "candidates_verified": 24812,
+            "word_intersections": 0,
+            "built_regions": 333,
+            "vector_scores_possible": 723244
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 24812,
+            "word_intersections": 302599,
+            "built_regions": 0,
+            "vector_scores_possible": 723244
+          }
+        }
+      },
+      "full_top10_only": {
+        "cases": 246,
+        "first_top10_reached": {
+          "cases": 246,
+          "block_ordinal_min_median_p75_p95_max": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            11.0
+          ],
+          "block_ordinal_counts": {
+            "1": 239,
+            "2": 2,
+            "3": 2,
+            "4": 1,
+            "6": 1,
+            "11": 1
+          }
+        },
+        "none": {
+          "blocks_materialized": 7872,
+          "blocks_pruned": 0,
+          "bound_checks": 0,
+          "summary_rows": 0,
+          "seed_id_visits": 4294528,
+          "bucket_lookups": 4294528,
+          "user_to_movie_posting_visits": 24111517,
+          "exact_vectors": 409079,
+          "later_threshold_increases": 856,
+          "summary_code_bytes": 0,
+          "summary_residual_bytes": 0,
+          "summary_total_bytes": 0,
+          "logical_adjacency_entries": 28406045
+        },
+        "frozen": {
+          "blocks_materialized": 2687,
+          "blocks_pruned": 5185,
+          "bound_checks": 7602,
+          "summary_rows": 523867,
+          "seed_id_visits": 1231751,
+          "bucket_lookups": 1231751,
+          "user_to_movie_posting_visits": 7722511,
+          "exact_vectors": 133767,
+          "later_threshold_increases": 856,
+          "summary_code_bytes": 201164928,
+          "summary_residual_bytes": 2095468,
+          "summary_total_bytes": 203260396,
+          "logical_adjacency_entries": 8954262
+        },
+        "updated": {
+          "blocks_materialized": 1735,
+          "blocks_pruned": 6137,
+          "bound_checks": 7602,
+          "summary_rows": 589512,
+          "seed_id_visits": 788977,
+          "bucket_lookups": 788977,
+          "user_to_movie_posting_visits": 5040228,
+          "exact_vectors": 86280,
+          "later_threshold_increases": 856,
+          "summary_code_bytes": 226372608,
+          "summary_residual_bytes": 2358048,
+          "summary_total_bytes": 228730656,
+          "logical_adjacency_entries": 5829205
+        },
+        "frozen_vs_none": {
+          "blocks_materialized": 5185,
+          "seed_id_visits": 3062777,
+          "bucket_lookups": 3062777,
+          "user_to_movie_posting_visits": 16389006,
+          "logical_adjacency_entries": 19451783,
+          "exact_vectors": 275312,
+          "additional_summary_bytes": 203260396
+        },
+        "updated_vs_none": {
+          "blocks_materialized": 6137,
+          "seed_id_visits": 3505551,
+          "bucket_lookups": 3505551,
+          "user_to_movie_posting_visits": 19071289,
+          "logical_adjacency_entries": 22576840,
+          "exact_vectors": 322799,
+          "additional_summary_bytes": 228730656
+        },
+        "updated_vs_frozen": {
+          "blocks_materialized": 952,
+          "seed_id_visits": 442774,
+          "bucket_lookups": 442774,
+          "user_to_movie_posting_visits": 2682283,
+          "logical_adjacency_entries": 3125057,
+          "exact_vectors": 47487,
+          "additional_summary_bytes": 25470260
+        },
+        "updated_saves_more_than_frozen_cases": 184,
+        "reference_plans": {
+          "A": {
+            "edge_visits": 174535,
+            "membership_tests": 174535,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 7592,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 706024
+          },
+          "B": {
+            "edge_visits": 24245721,
+            "membership_tests": 0,
+            "counter_increments": 24111517,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 409079
+          },
+          "C": {
+            "edge_visits": 185553,
+            "membership_tests": 135203,
+            "counter_increments": 44252,
+            "bucket_lookups": 6098,
+            "candidates_verified": 7592,
+            "word_intersections": 0,
+            "built_regions": 141,
+            "vector_scores_possible": 706024
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 7592,
+            "word_intersections": 143272,
+            "built_regions": 0,
+            "vector_scores_possible": 706024
+          }
+        }
+      }
+    },
+    "32": {
+      "all": {
+        "cases": 256,
+        "first_top10_reached": {
+          "cases": 227,
+          "block_ordinal_min_median_p75_p95_max": [
+            1.0,
+            1.0,
+            1.0,
+            4.0,
+            14.0
+          ],
+          "block_ordinal_counts": {
+            "1": 185,
+            "2": 22,
+            "3": 5,
+            "4": 6,
+            "5": 3,
+            "7": 2,
+            "8": 1,
+            "10": 1,
+            "11": 1,
+            "14": 1
+          }
+        },
+        "none": {
+          "blocks_materialized": 7552,
+          "blocks_pruned": 0,
+          "bound_checks": 0,
+          "summary_rows": 0,
+          "seed_id_visits": 4287648,
+          "bucket_lookups": 4287648,
+          "user_to_movie_posting_visits": 24054078,
+          "exact_vectors": 186770,
+          "later_threshold_increases": 858,
+          "summary_code_bytes": 0,
+          "summary_residual_bytes": 0,
+          "summary_total_bytes": 0,
+          "logical_adjacency_entries": 28341726
+        },
+        "frozen": {
+          "blocks_materialized": 3797,
+          "blocks_pruned": 3755,
+          "bound_checks": 6924,
+          "summary_rows": 278770,
+          "seed_id_visits": 1582326,
+          "bucket_lookups": 1582326,
+          "user_to_movie_posting_visits": 10127564,
+          "exact_vectors": 79891,
+          "later_threshold_increases": 858,
+          "summary_code_bytes": 107047680,
+          "summary_residual_bytes": 1115080,
+          "summary_total_bytes": 108162760,
+          "logical_adjacency_entries": 11709890
+        },
+        "updated": {
+          "blocks_materialized": 2498,
+          "blocks_pruned": 5054,
+          "bound_checks": 6924,
+          "summary_rows": 346059,
+          "seed_id_visits": 987428,
+          "bucket_lookups": 987428,
+          "user_to_movie_posting_visits": 6402256,
+          "exact_vectors": 49397,
+          "later_threshold_increases": 858,
+          "summary_code_bytes": 132886656,
+          "summary_residual_bytes": 1384236,
+          "summary_total_bytes": 134270892,
+          "logical_adjacency_entries": 7389684
+        },
+        "frozen_vs_none": {
+          "blocks_materialized": 3755,
+          "seed_id_visits": 2705322,
+          "bucket_lookups": 2705322,
+          "user_to_movie_posting_visits": 13926514,
+          "logical_adjacency_entries": 16631836,
+          "exact_vectors": 106879,
+          "additional_summary_bytes": 108162760
+        },
+        "updated_vs_none": {
+          "blocks_materialized": 5054,
+          "seed_id_visits": 3300220,
+          "bucket_lookups": 3300220,
+          "user_to_movie_posting_visits": 17651822,
+          "logical_adjacency_entries": 20952042,
+          "exact_vectors": 137373,
+          "additional_summary_bytes": 134270892
+        },
+        "updated_vs_frozen": {
+          "blocks_materialized": 1299,
+          "seed_id_visits": 594898,
+          "bucket_lookups": 594898,
+          "user_to_movie_posting_visits": 3725308,
+          "logical_adjacency_entries": 4320206,
+          "exact_vectors": 30494,
+          "additional_summary_bytes": 26108132
+        },
+        "updated_saves_more_than_frozen_cases": 184,
+        "reference_plans": {
+          "A": {
+            "edge_visits": 956923,
+            "membership_tests": 956923,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 29273,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 470590
+          },
+          "B": {
+            "edge_visits": 24188067,
+            "membership_tests": 0,
+            "counter_increments": 24054078,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 186770
+          },
+          "C": {
+            "edge_visits": 962335,
+            "membership_tests": 549706,
+            "counter_increments": 366795,
+            "bucket_lookups": 45834,
+            "candidates_verified": 29273,
+            "word_intersections": 0,
+            "built_regions": 580,
+            "vector_scores_possible": 470590
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 29273,
+            "word_intersections": 1134407,
+            "built_regions": 0,
+            "vector_scores_possible": 470590
+          }
+        }
+      },
+      "full_top10_only": {
+        "cases": 227,
+        "first_top10_reached": {
+          "cases": 227,
+          "block_ordinal_min_median_p75_p95_max": [
+            1.0,
+            1.0,
+            1.0,
+            4.0,
+            14.0
+          ],
+          "block_ordinal_counts": {
+            "1": 185,
+            "2": 22,
+            "3": 5,
+            "4": 6,
+            "5": 3,
+            "7": 2,
+            "8": 1,
+            "10": 1,
+            "11": 1,
+            "14": 1
+          }
+        },
+        "none": {
+          "blocks_materialized": 7264,
+          "blocks_pruned": 0,
+          "bound_checks": 0,
+          "summary_rows": 0,
+          "seed_id_visits": 4275424,
+          "bucket_lookups": 4275424,
+          "user_to_movie_posting_visits": 23952401,
+          "exact_vectors": 186751,
+          "later_threshold_increases": 858,
+          "summary_code_bytes": 0,
+          "summary_residual_bytes": 0,
+          "summary_total_bytes": 0,
+          "logical_adjacency_entries": 28227825
+        },
+        "frozen": {
+          "blocks_materialized": 3509,
+          "blocks_pruned": 3755,
+          "bound_checks": 6924,
+          "summary_rows": 278770,
+          "seed_id_visits": 1570102,
+          "bucket_lookups": 1570102,
+          "user_to_movie_posting_visits": 10025887,
+          "exact_vectors": 79872,
+          "later_threshold_increases": 858,
+          "summary_code_bytes": 107047680,
+          "summary_residual_bytes": 1115080,
+          "summary_total_bytes": 108162760,
+          "logical_adjacency_entries": 11595989
+        },
+        "updated": {
+          "blocks_materialized": 2210,
+          "blocks_pruned": 5054,
+          "bound_checks": 6924,
+          "summary_rows": 346059,
+          "seed_id_visits": 975204,
+          "bucket_lookups": 975204,
+          "user_to_movie_posting_visits": 6300579,
+          "exact_vectors": 49378,
+          "later_threshold_increases": 858,
+          "summary_code_bytes": 132886656,
+          "summary_residual_bytes": 1384236,
+          "summary_total_bytes": 134270892,
+          "logical_adjacency_entries": 7275783
+        },
+        "frozen_vs_none": {
+          "blocks_materialized": 3755,
+          "seed_id_visits": 2705322,
+          "bucket_lookups": 2705322,
+          "user_to_movie_posting_visits": 13926514,
+          "logical_adjacency_entries": 16631836,
+          "exact_vectors": 106879,
+          "additional_summary_bytes": 108162760
+        },
+        "updated_vs_none": {
+          "blocks_materialized": 5054,
+          "seed_id_visits": 3300220,
+          "bucket_lookups": 3300220,
+          "user_to_movie_posting_visits": 17651822,
+          "logical_adjacency_entries": 20952042,
+          "exact_vectors": 137373,
+          "additional_summary_bytes": 134270892
+        },
+        "updated_vs_frozen": {
+          "blocks_materialized": 1299,
+          "seed_id_visits": 594898,
+          "bucket_lookups": 594898,
+          "user_to_movie_posting_visits": 3725308,
+          "logical_adjacency_entries": 4320206,
+          "exact_vectors": 30494,
+          "additional_summary_bytes": 26108132
+        },
+        "updated_saves_more_than_frozen_cases": 184,
+        "reference_plans": {
+          "A": {
+            "edge_visits": 726300,
+            "membership_tests": 726300,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 11326,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 452643
+          },
+          "B": {
+            "edge_visits": 24086008,
+            "membership_tests": 0,
+            "counter_increments": 23952401,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 186751
+          },
+          "C": {
+            "edge_visits": 797993,
+            "membership_tests": 499083,
+            "counter_increments": 265266,
+            "bucket_lookups": 33644,
+            "candidates_verified": 11326,
+            "word_intersections": 0,
+            "built_regions": 293,
+            "vector_scores_possible": 452643
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 11326,
+            "word_intersections": 530495,
+            "built_regions": 0,
+            "vector_scores_possible": 452643
+          }
+        }
+      }
+    },
+    "128": {
+      "all": {
+        "cases": 256,
+        "first_top10_reached": {
+          "cases": 171,
+          "block_ordinal_min_median_p75_p95_max": [
+            1.0,
+            2.0,
+            4.0,
+            21.5,
+            30.0
+          ],
+          "block_ordinal_counts": {
+            "1": 74,
+            "2": 41,
+            "3": 6,
+            "4": 10,
+            "5": 8,
+            "6": 1,
+            "7": 3,
+            "8": 1,
+            "9": 1,
+            "10": 2,
+            "11": 4,
+            "12": 3,
+            "14": 1,
+            "15": 1,
+            "17": 3,
+            "18": 1,
+            "19": 1,
+            "21": 1,
+            "22": 1,
+            "23": 1,
+            "24": 2,
+            "25": 1,
+            "26": 2,
+            "27": 1,
+            "30": 1
+          }
+        },
+        "none": {
+          "blocks_materialized": 6400,
+          "blocks_pruned": 0,
+          "bound_checks": 0,
+          "summary_rows": 0,
+          "seed_id_visits": 4196096,
+          "bucket_lookups": 4196096,
+          "user_to_movie_posting_visits": 23317133,
+          "exact_vectors": 42664,
+          "later_threshold_increases": 718,
+          "summary_code_bytes": 0,
+          "summary_residual_bytes": 0,
+          "summary_total_bytes": 0,
+          "logical_adjacency_entries": 27513229
+        },
+        "frozen": {
+          "blocks_materialized": 4673,
+          "blocks_pruned": 1727,
+          "bound_checks": 4709,
+          "summary_rows": 75371,
+          "seed_id_visits": 2440100,
+          "bucket_lookups": 2440100,
+          "user_to_movie_posting_visits": 14987777,
+          "exact_vectors": 24881,
+          "later_threshold_increases": 718,
+          "summary_code_bytes": 28942464,
+          "summary_residual_bytes": 301484,
+          "summary_total_bytes": 29243948,
+          "logical_adjacency_entries": 17427877
+        },
+        "updated": {
+          "blocks_materialized": 3580,
+          "blocks_pruned": 2820,
+          "bound_checks": 4709,
+          "summary_rows": 106289,
+          "seed_id_visits": 1590801,
+          "bucket_lookups": 1590801,
+          "user_to_movie_posting_visits": 10298786,
+          "exact_vectors": 15469,
+          "later_threshold_increases": 718,
+          "summary_code_bytes": 40814976,
+          "summary_residual_bytes": 425156,
+          "summary_total_bytes": 41240132,
+          "logical_adjacency_entries": 11889587
+        },
+        "frozen_vs_none": {
+          "blocks_materialized": 1727,
+          "seed_id_visits": 1755996,
+          "bucket_lookups": 1755996,
+          "user_to_movie_posting_visits": 8329356,
+          "logical_adjacency_entries": 10085352,
+          "exact_vectors": 17783,
+          "additional_summary_bytes": 29243948
+        },
+        "updated_vs_none": {
+          "blocks_materialized": 2820,
+          "seed_id_visits": 2605295,
+          "bucket_lookups": 2605295,
+          "user_to_movie_posting_visits": 13018347,
+          "logical_adjacency_entries": 15623642,
+          "exact_vectors": 27195,
+          "additional_summary_bytes": 41240132
+        },
+        "updated_vs_frozen": {
+          "blocks_materialized": 1093,
+          "seed_id_visits": 849299,
+          "bucket_lookups": 849299,
+          "user_to_movie_posting_visits": 4688991,
+          "logical_adjacency_entries": 5538290,
+          "exact_vectors": 9412,
+          "additional_summary_bytes": 11996184
+        },
+        "updated_saves_more_than_frozen_cases": 140,
+        "reference_plans": {
+          "A": {
+            "edge_visits": 4171440,
+            "membership_tests": 4171440,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 50744,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 209632
+          },
+          "B": {
+            "edge_visits": 23448261,
+            "membership_tests": 0,
+            "counter_increments": 23317133,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 42664
+          },
+          "C": {
+            "edge_visits": 5088105,
+            "membership_tests": 2396901,
+            "counter_increments": 2380016,
+            "bucket_lookups": 311188,
+            "candidates_verified": 50744,
+            "word_intersections": 0,
+            "built_regions": 1377,
+            "vector_scores_possible": 209632
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 50744,
+            "word_intersections": 3839138,
+            "built_regions": 0,
+            "vector_scores_possible": 209632
+          }
+        }
+      },
+      "full_top10_only": {
+        "cases": 171,
+        "first_top10_reached": {
+          "cases": 171,
+          "block_ordinal_min_median_p75_p95_max": [
+            1.0,
+            2.0,
+            4.0,
+            21.5,
+            30.0
+          ],
+          "block_ordinal_counts": {
+            "1": 74,
+            "2": 41,
+            "3": 6,
+            "4": 10,
+            "5": 8,
+            "6": 1,
+            "7": 3,
+            "8": 1,
+            "9": 1,
+            "10": 2,
+            "11": 4,
+            "12": 3,
+            "14": 1,
+            "15": 1,
+            "17": 3,
+            "18": 1,
+            "19": 1,
+            "21": 1,
+            "22": 1,
+            "23": 1,
+            "24": 2,
+            "25": 1,
+            "26": 2,
+            "27": 1,
+            "30": 1
+          }
+        },
+        "none": {
+          "blocks_materialized": 5472,
+          "blocks_pruned": 0,
+          "bound_checks": 0,
+          "summary_rows": 0,
+          "seed_id_visits": 4041568,
+          "bucket_lookups": 4041568,
+          "user_to_movie_posting_visits": 22231011,
+          "exact_vectors": 42622,
+          "later_threshold_increases": 718,
+          "summary_code_bytes": 0,
+          "summary_residual_bytes": 0,
+          "summary_total_bytes": 0,
+          "logical_adjacency_entries": 26272579
+        },
+        "frozen": {
+          "blocks_materialized": 3745,
+          "blocks_pruned": 1727,
+          "bound_checks": 4709,
+          "summary_rows": 75371,
+          "seed_id_visits": 2285572,
+          "bucket_lookups": 2285572,
+          "user_to_movie_posting_visits": 13901655,
+          "exact_vectors": 24839,
+          "later_threshold_increases": 718,
+          "summary_code_bytes": 28942464,
+          "summary_residual_bytes": 301484,
+          "summary_total_bytes": 29243948,
+          "logical_adjacency_entries": 16187227
+        },
+        "updated": {
+          "blocks_materialized": 2652,
+          "blocks_pruned": 2820,
+          "bound_checks": 4709,
+          "summary_rows": 106289,
+          "seed_id_visits": 1436273,
+          "bucket_lookups": 1436273,
+          "user_to_movie_posting_visits": 9212664,
+          "exact_vectors": 15427,
+          "later_threshold_increases": 718,
+          "summary_code_bytes": 40814976,
+          "summary_residual_bytes": 425156,
+          "summary_total_bytes": 41240132,
+          "logical_adjacency_entries": 10648937
+        },
+        "frozen_vs_none": {
+          "blocks_materialized": 1727,
+          "seed_id_visits": 1755996,
+          "bucket_lookups": 1755996,
+          "user_to_movie_posting_visits": 8329356,
+          "logical_adjacency_entries": 10085352,
+          "exact_vectors": 17783,
+          "additional_summary_bytes": 29243948
+        },
+        "updated_vs_none": {
+          "blocks_materialized": 2820,
+          "seed_id_visits": 2605295,
+          "bucket_lookups": 2605295,
+          "user_to_movie_posting_visits": 13018347,
+          "logical_adjacency_entries": 15623642,
+          "exact_vectors": 27195,
+          "additional_summary_bytes": 41240132
+        },
+        "updated_vs_frozen": {
+          "blocks_materialized": 1093,
+          "seed_id_visits": 849299,
+          "bucket_lookups": 849299,
+          "user_to_movie_posting_visits": 4688991,
+          "logical_adjacency_entries": 5538290,
+          "exact_vectors": 9412,
+          "additional_summary_bytes": 11996184
+        },
+        "updated_saves_more_than_frozen_cases": 140,
+        "reference_plans": {
+          "A": {
+            "edge_visits": 2846370,
+            "membership_tests": 2846370,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 20340,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 179228
+          },
+          "B": {
+            "edge_visits": 22357310,
+            "membership_tests": 0,
+            "counter_increments": 22231011,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 42622
+          },
+          "C": {
+            "edge_visits": 3489651,
+            "membership_tests": 1823839,
+            "counter_increments": 1477981,
+            "bucket_lookups": 187831,
+            "candidates_verified": 20340,
+            "word_intersections": 0,
+            "built_regions": 677,
+            "vector_scores_possible": 179228
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 20340,
+            "word_intersections": 1605350,
+            "built_regions": 0,
+            "vector_scores_possible": 179228
+          }
+        }
+      }
+    }
+  }
+}

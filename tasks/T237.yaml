@@ -1,0 +1,25 @@
+task_id: T237
+owner: coordinator
+role: synthesis
+objective: "按 T236 三小节推进设计细节，以 Designer、Reviewer 独立推演、复审至计划可写且可证伪"
+dependencies: [T236]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+paper_commit: 1bbb02cd982d198ee9a3290c620b3b98b4f9d8a8
+inputs: [docs/research/fast28-design-merged-20261229/merged.sha256, paper/sections/design.tex, paper/sections/motivation.tex, paper/README.md, paper/evidence.md, docs/research/fast28-two-challenges-20261229/README.md]
+write_scope: [docs/research/fast28-design-details-20261229/, tasks/T237.yaml, PROJECT.md]
+resources: {gpu_ids: [], max_gpu_hours: 0, network_allowed: false}
+acceptance_criteria:
+  - "§4.1–4.3 细节推进到同一请求的归属、落位、刷新和独立回收，并有可复算合成例子"
+  - "三版独立审阅定稿，无重大未决项。区分材料范围、假设与待验证工作，正式稿不变"
+on_failure: "示例若与原协议冲突则复核并重新审阅，缺少证据的行为保留为待验"
+deliverables:
+  - docs/research/fast28-design-details-20261229/plan.md
+  - docs/research/fast28-design-details-20261229/plan.pdf
+  - docs/research/fast28-design-details-20261229/walkthrough.pdf
+  - docs/research/fast28-design-details-20261229/basis.md
+  - docs/research/fast28-design-details-20261229/check_example.py
+report: docs/research/fast28-design-details-20261229/README.md
+handoff: docs/research/fast28-design-details-20261229/review.md
+checks: {review: "V3 PASS", source: "T236 未修改", example: "仅示例算术和先后关系，无性能负载"}
+next_actions: ["待作者确认后完善图 2 及 §4 技术论证。核对提交判据和跨代，再开展统一对照与长期测试"]
+status: completed

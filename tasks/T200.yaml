@@ -1,0 +1,41 @@
+task_id: T200
+owner: coordinator
+role: synthesis
+objective: "根据用户确认，同步 T199 的 16 组问题陈述到论文，保留 27 对双语句、对应引用和独立证据页"
+dependencies: [T199]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+inputs:
+  - docs/research/fast28-problem-20261228/candidate.md
+  - docs/research/fast28-problem-20261228/changes.md
+  - docs/research/fast28-problem-20261228/paper-before.sha256
+  - paper/notes.tex
+  - paper/figures/motivation.tex
+  - paper/working.pdf
+approved_sha256: 9b4bae7fb8618d36c0ede237a62efc99a689278d938a742dc4383bb8dba6217c
+write_scope: [paper/, docs/research/fast28-problem-20261228/README.md, tasks/T200.yaml, PROJECT.md]
+resources:
+  gpu_ids: []
+  max_gpu_hours: 0
+  network_allowed: true
+acceptance_criteria:
+  - "去除引用与排版标记后逐句对齐确认版，中文逐行注释，正文与证据页分离"
+  - "匿名双栏编译，核对参考文献、页数、字体和版面"
+on_failure: "保留审议历史和旧工作页，对照源文件定位排版或引用问题"
+read_only_review: "reviewer 逐组核对引用归属，区分 2018 读干扰回顾与 2015 原论文"
+deliverables:
+  - paper/main.pdf
+  - paper/main.tex
+  - paper/sections/introduction.tex
+  - paper/sections/background.tex
+  - paper/references.bib
+  - paper/Makefile
+  - paper/README.md
+  - docs/research/fast28-problem-20261228/README.md
+report: paper/README.md
+handoff: paper/README.md
+checks:
+  content: "逐组核对 27 个英文句子与 27 行中文注释，主 PDF 第一页逐句提取匹配"
+  build: "TeX Live 2023 临时环境 make -C paper -B verify，两页，7 条参考文献，无未解析引用或溢出版面"
+  worksheet: "临时目录重建独立证据页，pdftotext -layout 与旧稿一致，现有 working.pdf 未改"
+next_actions: ["由作者完善论文，核实联合调优假设与服务目标"]
+status: completed

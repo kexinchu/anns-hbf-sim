@@ -1,5 +1,7 @@
 # OCP 正常读取运行过程审查
 
+后续进展见 [E036](../experiments/E036_detailed-hbf-p0/README.md) 与[现行验收边界](ACCEPTANCE.md)。下文关于拒绝 burst 的论述针对审查时版本。新入口只在产品能力与执行配置都允许时启用页内读 burst。旧配置仍默认关闭。
+
 审查代码：adfda06。规范：OCP HBF High-Level Base Die Specification v0.7.0，2026-08-03。
 本轮是源码与已有证据核对，没有运行新测试、没有新增机制。历史测试仅证明所列范围；当前 CI 状态另行查看。
 

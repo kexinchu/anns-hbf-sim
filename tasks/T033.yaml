@@ -1,0 +1,43 @@
+{
+  "task_id": "T033",
+  "role": "verifier",
+  "owner": "source_scout",
+  "objective": "独立审阅双流实测与组合服务的计时和路径",
+  "hypothesis_ids": [
+    "H017"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E011_gpu-delivery/README.md"
+  ],
+  "dependencies": [
+    "E011",
+    "E015"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": "experiments/E015_gpu-overlap/verification",
+  "read_scope": [
+    "experiments/",
+    "build/tier30",
+    "build/tier-frontier",
+    "build/laion-ivf"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "max_wall_minutes": 30,
+    "max_disk_gb": 2,
+    "network_allowed": false,
+    "cpu_threads": 2
+  },
+  "deliverables": [
+    "experiments/E015_gpu-overlap/verification/review.md"
+  ],
+  "acceptance_criteria": [
+    "独立审阅双流实测与组合服务的计时和路径",
+    "区分写内核和真实外部 DMA"
+  ],
+  "on_failure": "保留运行日志及已验证部分，记录阻塞与恢复命令",
+  "handoff": "列出实际命令、退出码、版本、结论、局限",
+  "started_at": "2026-12-16T05:14:09.536932+00:00"
+}

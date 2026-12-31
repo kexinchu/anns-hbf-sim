@@ -1,0 +1,22 @@
+task_id: T179
+experiment_id: E049
+role: independent-verification
+owner: reviewer
+objective: 独立复核无应用流水的五法重放、计费和选优
+hypothesis_ids: [H076]
+inputs: [PROJECT.md, experiments/E049_original-serial/configs/protocol.md, experiments/E047_h200-comparison/analysis/main/grid.csv, experiments/E049_original-serial/results/serial-001/run.json]
+dependencies: [T178]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+write_scope: [experiments/E049_original-serial/verification/, tasks/T179.yaml]
+status: completed
+verification: pass
+report: experiments/E049_original-serial/verification/review.md
+log: experiments/E049_original-serial/verification/run.log
+checks: [H076, T179, serial-001, 73-points, 6-tables]
+resources:
+  gpu_ids: []
+  max_gpu_hours: 0
+  network_allowed: false
+command: OPENBLAS_NUM_THREADS=1 .venv/bin/python -B experiments/E049_original-serial/verification/audit.py
+exit_code: 0
+handoff: 只读复算全部 SQ、费用和选优通过。H076 否决。协调者更新项目记录和结构检查。没有新硬件运行。

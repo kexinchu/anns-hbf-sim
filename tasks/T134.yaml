@@ -1,0 +1,81 @@
+{
+  "task_id": "T134",
+  "role": "coordinator",
+  "owner": "coordinator",
+  "objective": "冻结条件、核对文献与原始工件、检查完整性、独立复算、汇总论文结论。",
+  "hypothesis_ids": [
+    "H053",
+    "H054",
+    "H055"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E036_detailed-hbf-p0/README.md",
+    "docs/research/hbf-external-calibration-20261223/README.md"
+  ],
+  "dependencies": [
+    "T132",
+    "T133"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "experiments/E037_hbf-sg3-validation/coordinator/",
+    "experiments/E037_hbf-sg3-validation/experiment.json",
+    "PROJECT.md",
+    "README.md",
+    "experiments/README.md",
+    "docs/ACCEPTANCE.md",
+    "tasks/T132–134.yaml",
+    "experiments/E037_hbf-sg3-validation/results/pilot-*",
+    "experiments/E037_hbf-sg3-validation/results/ecc-control-*",
+    "experiments/E037_hbf-sg3-validation/results/slow-*",
+    "experiments/E037_hbf-sg3-validation/results/full188-*",
+    "experiments/E037_hbf-sg3-validation/results/ingress-*"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock",
+    "full188": {
+      "processes": 2,
+      "wall_s_per_process": 600,
+      "address_space_GiB_per_simulator": 2,
+      "coordinator_address_space_GiB": 1
+    }
+  },
+  "deliverables": [
+    "experiments/E037_hbf-sg3-validation/coordinator/README.md",
+    "experiments/E037_hbf-sg3-validation/coordinator/e037-read-checks.zip",
+    "experiments/E037_hbf-sg3-validation/coordinator/headline.json",
+    "experiments/E037_hbf-sg3-validation/coordinator/comparison.svg",
+    "experiments/E037_hbf-sg3-validation/coordinator/comparison.png"
+  ],
+  "acceptance_criteria": [
+    "容量、命令、时钟和字节可追溯，条件不等价时显式说明",
+    "比较整窗与稳态，以及外部 8+9+3，不用达标数反向拟合",
+    "按独立审核意见修复和复测"
+  ],
+  "on_failure": "保留失败记录和触发条件，修复后新建运行再审。",
+  "handoff": "experiments/E037_hbf-sg3-validation/coordinator/README.md",
+  "status": "completed",
+  "review_date": "2026-12-24",
+  "report": "experiments/E037_hbf-sg3-validation/coordinator/README.md",
+  "verification": [
+    "核对公开清单与 8+9 组数据，补充 3/4/20 µs、188 档长窗和三个 FlashLab 阶段。",
+    "从独立构建复核 144/144 CPU 测试，二进制与原实验指纹一致。",
+    "两个实验严格检查、37 个实验结构检查及 160 个本地链接通过。离线复核包异目录重建一致，对篡改样本按预期拒绝。"
+  ]
+}

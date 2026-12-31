@@ -1,0 +1,218 @@
+{
+  "id": "E018",
+  "slug": "streaming-slots",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H022 两个目标均能放入并满足均值与质量。H023 流式点两轮分别同时超过同轮 E017 最大吞吐与最大有效带宽 10%。",
+  "code_paths": [
+    "experiments/E018_streaming-slots/code/cost.py",
+    "experiments/E018_streaming-slots/code/gpu.py",
+    "experiments/E018_streaming-slots/code/reserve.sh",
+    "experiments/E018_streaming-slots/code/run.py",
+    "experiments/E018_streaming-slots/code/scheduler.py",
+    "experiments/E018_streaming-slots/code/sim.py",
+    "experiments/E018_streaming-slots/code/simcontrol.py",
+    "experiments/E018_streaming-slots/code/simwhole.py",
+    "experiments/E018_streaming-slots/code/slabs.py",
+    "experiments/E018_streaming-slots/code/stream.cu",
+    "experiments/E018_streaming-slots/code/work.py",
+    "experiments/E018_streaming-slots/verification_local.py"
+  ],
+  "config_paths": [
+    "experiments/E018_streaming-slots/configs/grid.json"
+  ],
+  "analysis_paths": [
+    "experiments/E018_streaming-slots/analysis/best.csv",
+    "experiments/E018_streaming-slots/analysis/by_chunk.csv",
+    "experiments/E018_streaming-slots/analysis/by_pool_limit.csv",
+    "experiments/E018_streaming-slots/analysis/costs.csv",
+    "experiments/E018_streaming-slots/analysis/figure.py",
+    "experiments/E018_streaming-slots/analysis/frontier.csv",
+    "experiments/E018_streaming-slots/analysis/gates.csv",
+    "experiments/E018_streaming-slots/analysis/paired.csv",
+    "experiments/E018_streaming-slots/analysis/paired.log",
+    "experiments/E018_streaming-slots/analysis/paired.py",
+    "experiments/E018_streaming-slots/analysis/primary.csv",
+    "experiments/E018_streaming-slots/analysis/report.py",
+    "experiments/E018_streaming-slots/analysis/sensitivity.csv",
+    "experiments/E018_streaming-slots/analysis/tables.md",
+    "experiments/E018_streaming-slots/analysis/targets.csv",
+    "experiments/E018_streaming-slots/analysis/windows.csv",
+    "experiments/E018_streaming-slots/figures/slots.pdf",
+    "experiments/E018_streaming-slots/figures/slots.png",
+    "experiments/E018_streaming-slots/handoff-media.md",
+    "experiments/E018_streaming-slots/handoff-work.md",
+    "experiments/E018_streaming-slots/handoff.md",
+    "experiments/E018_streaming-slots/verification/controls.py",
+    "experiments/E018_streaming-slots/verification/medium_check.py",
+    "experiments/E018_streaming-slots/verification/replay.py",
+    "experiments/E018_streaming-slots/verification/review.md",
+    "experiments/E018_streaming-slots/verification/t045_common.py",
+    "experiments/E018_streaming-slots/verification/workload.py"
+  ],
+  "evidence": [
+    {
+      "id": "F190",
+      "kind": "derived",
+      "claim": "432 批共 15,156 段，7,450 次去重后的 HBF 回放，逐档去重页与逻辑记录总数不变。",
+      "paths": [
+        "experiments/E018_streaming-slots/code/slabs.py",
+        "experiments/E018_streaming-slots/code/work.py",
+        "experiments/E018_streaming-slots/results/slabs-001/raw/slabs.json",
+        "experiments/E018_streaming-slots/results/work-001/raw/work-audit.json",
+        "experiments/E018_streaming-slots/handoff-media.md",
+        "experiments/E018_streaming-slots/handoff-work.md",
+        "experiments/E018_streaming-slots/verification/review.md"
+      ],
+      "scope": "固定 E017 LAION 30M SPANN p35、H200 级计算与 HBM、直连 3 TB/s HBF 时钟、7 GiB 和 10 ms 平均响应。两轮原始计时分开。"
+    },
+    {
+      "id": "F191",
+      "kind": "measured",
+      "claim": "700 组 CUDA 分段及整批执行，34,216 条有序输出匹配，两个目标的六档分段和整批均覆盖两遍，命中 19,470 / 20,480。",
+      "paths": [
+        "experiments/E018_streaming-slots/results/gpu-001/raw/answers.npz",
+        "experiments/E018_streaming-slots/results/gpu-001/raw/cost.csv",
+        "experiments/E018_streaming-slots/results/gpu-001/raw/stdout.log",
+        "experiments/E018_streaming-slots/code/gpu.py",
+        "experiments/E018_streaming-slots/code/stream.cu",
+        "experiments/E018_streaming-slots/code/cost.py",
+        "experiments/E018_streaming-slots/results/sim-001/raw/stdout.log",
+        "experiments/E018_streaming-slots/verification/review.md"
+      ],
+      "scope": "本机 4060 Laptop 真实 FP16 载荷，固定路由，CUDA 实测分段和合并。页槽物理回收与 HBF 在模拟器中。"
+    },
+    {
+      "id": "F192",
+      "kind": "derived",
+      "claim": "B48/W2 两块 2 GiB 共享段共用 5.042 GiB，19,954 QPS，688.9 GB/s，平均 4.688 ms。",
+      "paths": [
+        "experiments/E018_streaming-slots/analysis/report.py",
+        "experiments/E018_streaming-slots/results/sim-001/raw/policies.csv",
+        "experiments/E018_streaming-slots/results/sim-001/raw/timelines.npz",
+        "experiments/E018_streaming-slots/code/scheduler.py",
+        "experiments/E018_streaming-slots/analysis/targets.csv",
+        "experiments/E018_streaming-slots/verification/review.md"
+      ],
+      "scope": "固定 E017 LAION 30M SPANN p35、H200 级计算与 HBM、直连 3 TB/s HBF 时钟、7 GiB 和 10 ms 平均响应。两轮原始计时分开。"
+    },
+    {
+      "id": "F193",
+      "kind": "derived",
+      "claim": "B64/W2 两块 2 GiB 共享段共用 5.063 GiB，25,106 QPS，853.7 GB/s，平均 5.003 ms。",
+      "paths": [
+        "experiments/E018_streaming-slots/analysis/report.py",
+        "experiments/E018_streaming-slots/results/sim-001/raw/policies.csv",
+        "experiments/E018_streaming-slots/results/sim-001/raw/timelines.npz",
+        "experiments/E018_streaming-slots/code/scheduler.py",
+        "experiments/E018_streaming-slots/analysis/targets.csv",
+        "experiments/E018_streaming-slots/verification/review.md"
+      ],
+      "scope": "固定 E017 LAION 30M SPANN p35、H200 级计算与 HBM、直连 3 TB/s HBF 时钟、7 GiB 和 10 ms 平均响应。两轮原始计时分开。"
+    },
+    {
+      "id": "F194",
+      "kind": "derived",
+      "claim": "相对 E017 同轮最高 QPS 和最高有效带宽，等比轮提升 53.99% 和 51.57%，边界轮提升 12.16% 和 12.53%。",
+      "paths": [
+        "experiments/E018_streaming-slots/analysis/report.py",
+        "experiments/E018_streaming-slots/results/sim-001/raw/policies.csv",
+        "experiments/E018_streaming-slots/results/sim-001/raw/timelines.npz",
+        "experiments/E018_streaming-slots/code/scheduler.py",
+        "experiments/E018_streaming-slots/analysis/gates.csv",
+        "experiments/E017_accelerator-scaling/analysis/primary.csv",
+        "experiments/E018_streaming-slots/verification/review.md"
+      ],
+      "scope": "固定 E017 LAION 30M SPANN p35、H200 级计算与 HBM、直连 3 TB/s HBF 时钟、7 GiB 和 10 ms 平均响应。两轮原始计时分开。"
+    },
+    {
+      "id": "F195",
+      "kind": "derived",
+      "claim": "调优整批共用池也能装下两档。固定 W2、4 GiB 页池，流式在 B48 为 −1.26%，B64 为 +10.57%。",
+      "paths": [
+        "experiments/E018_streaming-slots/analysis/report.py",
+        "experiments/E018_streaming-slots/results/sim-001/raw/policies.csv",
+        "experiments/E018_streaming-slots/results/sim-001/raw/timelines.npz",
+        "experiments/E018_streaming-slots/code/scheduler.py",
+        "experiments/E018_streaming-slots/code/simcontrol.py",
+        "experiments/E018_streaming-slots/results/control-001/raw/control.csv",
+        "experiments/E018_streaming-slots/analysis/paired.py",
+        "experiments/E018_streaming-slots/analysis/paired.csv",
+        "experiments/E018_streaming-slots/verification/review.md"
+      ],
+      "scope": "固定 E017 LAION 30M SPANN p35、H200 级计算与 HBM、直连 3 TB/s HBF 时钟、7 GiB 和 10 ms 平均响应。两轮原始计时分开。"
+    },
+    {
+      "id": "F196",
+      "kind": "derived",
+      "claim": "B64 每批净省 269.4 µs，B48 多花 29.5 µs，已计分段准备、距离、合并与栅栏。",
+      "paths": [
+        "experiments/E018_streaming-slots/analysis/report.py",
+        "experiments/E018_streaming-slots/results/sim-001/raw/policies.csv",
+        "experiments/E018_streaming-slots/results/sim-001/raw/timelines.npz",
+        "experiments/E018_streaming-slots/code/scheduler.py",
+        "experiments/E018_streaming-slots/code/cost.py",
+        "experiments/E018_streaming-slots/results/gpu-001/raw/cost.csv",
+        "experiments/E018_streaming-slots/results/sim-001/raw/gpu_fit.csv",
+        "experiments/E018_streaming-slots/results/control-001/raw/control.csv",
+        "experiments/E018_streaming-slots/analysis/paired.py",
+        "experiments/E018_streaming-slots/analysis/costs.csv",
+        "experiments/E018_streaming-slots/verification/review.md"
+      ],
+      "scope": "固定 E017 LAION 30M SPANN p35、H200 级计算与 HBM、直连 3 TB/s HBF 时钟、7 GiB 和 10 ms 平均响应。两轮原始计时分开。"
+    },
+    {
+      "id": "F197",
+      "kind": "derived",
+      "claim": "B64/W2 页池 3 GiB 保留峰值 99.09%。双 2 GiB 时 W2 到 W4 无增益，W6 均值超限。",
+      "paths": [
+        "experiments/E018_streaming-slots/analysis/report.py",
+        "experiments/E018_streaming-slots/results/sim-001/raw/policies.csv",
+        "experiments/E018_streaming-slots/results/sim-001/raw/timelines.npz",
+        "experiments/E018_streaming-slots/code/scheduler.py",
+        "experiments/E018_streaming-slots/analysis/windows.csv",
+        "experiments/E018_streaming-slots/analysis/paired.py",
+        "experiments/E018_streaming-slots/analysis/by_pool_limit.csv",
+        "experiments/E018_streaming-slots/verification/review.md"
+      ],
+      "scope": "固定 E017 LAION 30M SPANN p35、H200 级计算与 HBM、直连 3 TB/s HBF 时钟、7 GiB 和 10 ms 平均响应。两轮原始计时分开。"
+    },
+    {
+      "id": "F198",
+      "kind": "derived",
+      "claim": "B64/W2 固定最优点额外成本翻倍时 24,059 QPS，再单独考虑每段 20 µs 通知时 24,747 QPS。",
+      "paths": [
+        "experiments/E018_streaming-slots/analysis/report.py",
+        "experiments/E018_streaming-slots/results/sim-001/raw/policies.csv",
+        "experiments/E018_streaming-slots/results/sim-001/raw/timelines.npz",
+        "experiments/E018_streaming-slots/code/scheduler.py",
+        "experiments/E018_streaming-slots/analysis/sensitivity.csv",
+        "experiments/E018_streaming-slots/code/cost.py",
+        "experiments/E018_streaming-slots/verification/review.md"
+      ],
+      "scope": "固定 E017 LAION 30M SPANN p35、H200 级计算与 HBM、直连 3 TB/s HBF 时钟、7 GiB 和 10 ms 平均响应。两轮原始计时分开。"
+    },
+    {
+      "id": "F199",
+      "kind": "derived",
+      "claim": "H022 两目标可容纳且达标，H023 相对历史基线两轮通过。增强整批对照后，仅大批有稳定的同池吞吐增益。",
+      "paths": [
+        "experiments/E018_streaming-slots/analysis/report.py",
+        "experiments/E018_streaming-slots/results/sim-001/raw/policies.csv",
+        "experiments/E018_streaming-slots/results/sim-001/raw/timelines.npz",
+        "experiments/E018_streaming-slots/code/scheduler.py",
+        "experiments/E018_streaming-slots/analysis/gates.csv",
+        "experiments/E018_streaming-slots/results/control-001/raw/control.csv",
+        "experiments/E018_streaming-slots/analysis/paired.py",
+        "experiments/E018_streaming-slots/analysis/paired.csv",
+        "experiments/E018_streaming-slots/verification/review.md"
+      ],
+      "scope": "固定 E017 LAION 30M SPANN p35、H200 级计算与 HBM、直连 3 TB/s HBF 时钟、7 GiB 和 10 ms 平均响应。两轮原始计时分开。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E018_streaming-slots/verification/review.md"
+  }
+}

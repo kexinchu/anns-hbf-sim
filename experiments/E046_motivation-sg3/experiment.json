@@ -1,0 +1,92 @@
+{
+  "id": "E046",
+  "slug": "motivation-sg3",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H065。两条指定的 SPANN 路径在任意通道实际回传的时间均少于全程的 90%。",
+  "code_paths": [
+    "experiments/E046_motivation-sg3/code/actual_rummy.py",
+    "experiments/E046_motivation-sg3/code/actual_score.py",
+    "experiments/E046_motivation-sg3/code/analyze.py",
+    "experiments/E046_motivation-sg3/code/build.py",
+    "experiments/E046_motivation-sg3/code/check_rummy.py",
+    "experiments/E046_motivation-sg3/code/collect_bang.py",
+    "experiments/E046_motivation-sg3/code/collect_rummy.py",
+    "experiments/E046_motivation-sg3/code/collect_spann.py",
+    "experiments/E046_motivation-sg3/code/env.sh",
+    "experiments/E046_motivation-sg3/code/estimate_rummy.py",
+    "experiments/E046_motivation-sg3/code/export_ivf.py",
+    "experiments/E046_motivation-sg3/code/plot.py",
+    "experiments/E046_motivation-sg3/code/queue.cu",
+    "experiments/E046_motivation-sg3/code/queue_gpu.py",
+    "experiments/E046_motivation-sg3/code/record.py",
+    "experiments/E046_motivation-sg3/code/rounds.cpp",
+    "experiments/E046_motivation-sg3/code/rounds.py",
+    "experiments/E046_motivation-sg3/code/route_rummy.py",
+    "experiments/E046_motivation-sg3/code/route_spann.py",
+    "experiments/E046_motivation-sg3/code/score_ledger.py",
+    "experiments/E046_motivation-sg3/code/serial64.py",
+    "experiments/E046_motivation-sg3/code/supplement_spann.py",
+    "experiments/E046_motivation-sg3/code/trace_bang.py",
+    "experiments/E046_motivation-sg3/code/trace_ivf.py",
+    "experiments/E046_motivation-sg3/code/trace_spann.py",
+    "experiments/E046_motivation-sg3/code/verify_union.py",
+    "experiments/E046_motivation-sg3/code/wire64.py",
+    "experiments/E046_motivation-sg3/verification/audit.py"
+  ],
+  "config_paths": [
+    "experiments/E046_motivation-sg3/configs/protocol.md",
+    "experiments/E046_motivation-sg3/configs/screenshot.csv"
+  ],
+  "analysis_paths": [
+    "experiments/E046_motivation-sg3/analysis/README.md",
+    "experiments/E046_motivation-sg3/analysis/runs.csv",
+    "experiments/E046_motivation-sg3/analysis/main/curve.csv",
+    "experiments/E046_motivation-sg3/analysis/main/passes.csv",
+    "experiments/E046_motivation-sg3/analysis/main/all.csv",
+    "experiments/E046_motivation-sg3/analysis/main/targets.csv",
+    "experiments/E046_motivation-sg3/figures/recall-qps.png",
+    "experiments/E046_motivation-sg3/figures/spann-time.png"
+  ],
+  "evidence": [
+    {
+      "id": "F369",
+      "kind": "derived",
+      "claim": "84 个参数已重放，95% 门槛的 SPANN、BANG、IVF、停排、RUMMY 分别为 1794、1091、1035、906、436 QPS。",
+      "scope": "RTX 4060 费用与 SG3 模拟，9 个设置单独采集路由和打分。",
+      "paths": [
+        "experiments/E046_motivation-sg3/analysis/main/targets.csv",
+        "experiments/E046_motivation-sg3/analysis/main/curve.csv",
+        "experiments/E046_motivation-sg3/verification/review.md"
+      ]
+    },
+    {
+      "id": "F370",
+      "kind": "derived",
+      "claim": "B4/W1 SPANN 35 头有效 63.89 GB/s，回传并集 14.39%，平均通道占用 2.37%。只改快接收后 86.29 GB/s 和 3.97%。",
+      "scope": "固定主档两遍，GPU FTL 费用及 250.5 GB/s 接收，敏感性接收上限 3 TB/s。",
+      "paths": [
+        "experiments/E046_motivation-sg3/analysis/main/all.csv",
+        "experiments/E046_motivation-sg3/results/union-001/raw/console.log",
+        "experiments/E046_motivation-sg3/verification/run.log"
+      ]
+    },
+    {
+      "id": "F371",
+      "kind": "derived",
+      "claim": "目标 GPU 费用下 B64/W1 单活动槽与 B64/W2 双槽分别为 1.141、1.741 TB/s，供数 48.12%、73.32%。",
+      "scope": "E039 FP32 普通页序、独立 plane 2 µs、只读，按全程墙钟。",
+      "paths": [
+        "experiments/E046_motivation-sg3/analysis/main/passes.csv",
+        "experiments/E046_motivation-sg3/results/wire64-001/raw/r0/stats.json",
+        "experiments/E046_motivation-sg3/results/serial64-001/raw/w1s1-r0/stats.json",
+        "experiments/E046_motivation-sg3/verification/review.md"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E046_motivation-sg3/verification/review.md"
+  }
+}

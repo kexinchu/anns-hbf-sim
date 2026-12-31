@@ -1,0 +1,59 @@
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/recall-qps/recall-qps.pdf}
+  \caption{Measured Recall@10 and simulated throughput in queries per second (QPS) for five HBF adaptations on LAION-30M, a subset of 30 million vectors from LAION-400M~\cite{laion400m}.
+  Lines connect Pareto-optimal settings for each method, and open markers show other feasible settings.}
+  % 五种 HBF 适配方法在 LAION-30M 上实测的 Recall@10 和模拟的每秒查询数（QPS）。LAION-30M 是从 LAION-400M 中选取的 3,000 万条向量组成的子集。
+  % 折线连接各方法的帕累托最优配置，空心标记表示其他可行配置。
+  \label{fig:recall-qps}
+\end{figure}
+
+\begin{table}[!t]
+  \centering
+  \caption{Each method's fastest tested setting at or above the 95\% Recall@10 threshold in Figure~\ref{fig:recall-qps}.
+  We fixed BANG's batch size at 160 and tuned the batch size for each search setting of the other methods.}
+  % 图中各方法达到或超过 95\% Recall@10 门槛时最快的已测配置。
+  % 我们将 BANG 的批宽固定为 160，为其他方法的每个搜索配置分别调节批宽。
+  \label{tab:hbf-transfer}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    Method & Batch & QPS & \shortstack[r]{Effective\\bandwidth\\(GB/s)} & \shortstack[r]{HBF\\transfer\\time (\%)}\\
+    % 方法、批宽、每秒完成的查询数、有效带宽（GB/s）、HBF 供数时间占比。
+    \midrule
+    SPANN       & 160 & 26,706 & 836.03 & 41.23\\
+    BANG        & 160 & 25,474 &   2.25 &  0.69\\
+    IVF--RaBitQ & 120 & 11,879 &   3.11 &  1.45\\
+    FusionANNS  &  96 & 10,703 &   1.05 &  1.07\\
+    RUMMY       &  16 &  2,635 & 742.62 & 29.66\\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\noindent\textbf{Observation 1.} In our simulations without overlap between HBF reads and GPU computation, all five adaptations received data for less than half the execution time at the settings in Table~\ref{tab:hbf-transfer}.
+% 观察 1。在 HBF 读取与 GPU 计算不重叠的模拟中，按表中各自的配置，五种适配方法接收数据的时间均不足总执行时间的一半。
+We counted an interval as HBF transfer time whenever at least one of the 16 channels returned data.
+% 只要 16 个通道中至少有一个在回传数据，我们就将这段时间计入 HBF 供数时间。
+SPANN had the highest share at 41.23\% of total execution time.
+% SPANN 的供数时间占比最高，为总执行时间的 41.23\%。
+For BANG, IVF--RaBitQ~\cite{exrabitq}, and FusionANNS~\cite{fusionanns}, the share was at most 1.45\%.
+% BANG、IVF–RaBitQ 和 FusionANNS 的供数时间占比均不超过 1.45\%。
+With one batch in flight, QPS depends on both transfer speed and the time between transfers.
+% 一次只处理一批查询时，QPS 既取决于数据传输速度，也取决于传输之间的时间间隔。
+
+Figure~\ref{fig:recall-qps} compares the methods on the same 1,024 queries with a 10~ms limit on query-weighted mean latency.
+% 图中各方法使用相同的 1,024 条查询，按查询数加权的平均延迟上限为 10 ms。
+We simulated an H200-class GPU with a 7~GiB HBM limit and a 3~TB/s limit on incoming HBF data.
+% 我们模拟了 H200 级 GPU，将 HBM 用量限制为 7 GiB，HBF 数据接收速率上限为 3 TB/s。
+We processed one batch at a time with refresh disabled and issued separate read requests for each query.
+% 我们关闭刷新，一次处理一批查询，并为每条查询单独发起读请求。
+We used only RUMMY's grouping strategy and only FusionANNS's stopping rule for reranking.
+% 我们仅采用了 RUMMY 的分组策略和 FusionANNS 的精排停止规则。
+
+Effective bandwidth measures the bytes of original vectors scored per second, counting each vector ID once per batch.
+% 有效带宽衡量平均每秒参与评分的原始向量字节数，同一向量 ID 在每批内只计一次。
+RUMMY achieved 89\% of SPANN's effective bandwidth but scored $9.0\times$ as much vector data per query, yielding only 9.9\% of SPANN's throughput.
+% RUMMY 的有效带宽达到 SPANN 的 89\%，但每条查询参与评分的向量数据量是 SPANN 的 9.0 倍，因此吞吐量只有 SPANN 的 9.9\%。
+To sustain parallel transfers, the GPU needs independent reads ready to issue and free HBM to receive the pages.
+% 为了持续并行传输，GPU 需要有可立即发起的独立读请求，还需要有空闲 HBM 来接收页面。

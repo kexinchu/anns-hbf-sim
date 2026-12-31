@@ -1,0 +1,44 @@
+{
+  "task_id": "T043",
+  "role": "worker",
+  "owner": "media_sweep",
+  "objective": "分块落位时钟及累计占用",
+  "hypothesis_ids": [
+    "H022",
+    "H023"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E017_accelerator-scaling/README.md",
+    "experiments/E018_streaming-slots/README.md"
+  ],
+  "dependencies": [
+    "E017"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": "experiments/E018_streaming-slots/code/slabs.py、handoff-media.md",
+  "read_scope": [
+    "experiments/",
+    "build/tier30",
+    "build/tier-frontier",
+    "build/laion-ivf"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "max_wall_minutes": 50,
+    "max_disk_gb": 12,
+    "network_allowed": false,
+    "cpu_threads": 2
+  },
+  "deliverables": [
+    "分块落位时钟及累计占用"
+  ],
+  "acceptance_criteria": [
+    "规格与推导分列",
+    "使用固定召回，输出延迟、吞吐与有效带宽，超预算点保留"
+  ],
+  "on_failure": "保留运行日志及已验证部分，记录阻塞与恢复命令",
+  "handoff": "列出实际命令、退出码、版本、结论、局限",
+  "started_at": "2026-12-16T20:06:42.524368+00:00"
+}

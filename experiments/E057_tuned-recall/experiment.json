@@ -1,0 +1,107 @@
+{
+  "id": "E057",
+  "slug": "tuned-recall",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H087: five L0 configurations are reproducible and six methods span at least three feasible recalls including >=95%.",
+  "code_paths": [
+    "experiments/E057_tuned-recall/code/aggregate.py",
+    "experiments/E057_tuned-recall/code/bang.py",
+    "experiments/E057_tuned-recall/code/bang_check.py",
+    "experiments/E057_tuned-recall/code/cagra.py",
+    "experiments/E057_tuned-recall/code/cagra_grid.py",
+    "experiments/E057_tuned-recall/code/charge.cu",
+    "experiments/E057_tuned-recall/code/charge.py",
+    "experiments/E057_tuned-recall/code/index_runs.py",
+    "experiments/E057_tuned-recall/code/ivf.py",
+    "experiments/E057_tuned-recall/code/ivf_calibrate.py",
+    "experiments/E057_tuned-recall/code/ivf_memory.py",
+    "experiments/E057_tuned-recall/code/ivf_scan.py",
+    "experiments/E057_tuned-recall/code/lanes.py",
+    "experiments/E057_tuned-recall/code/lists.py",
+    "experiments/E057_tuned-recall/code/lists_boundary.py",
+    "experiments/E057_tuned-recall/code/plot.py",
+    "experiments/E057_tuned-recall/code/record.py",
+    "experiments/E057_tuned-recall/code/replay.py",
+    "paper/figures/recall-qps/plot.py"
+  ],
+  "config_paths": [
+    "experiments/E057_tuned-recall/configs/boundary.md",
+    "experiments/E057_tuned-recall/configs/cagra.md",
+    "experiments/E057_tuned-recall/configs/interface.md",
+    "experiments/E057_tuned-recall/configs/protocol.md"
+  ],
+  "analysis_paths": [
+    "experiments/E057_tuned-recall/analysis/anchors.csv",
+    "experiments/E057_tuned-recall/analysis/at95.csv",
+    "experiments/E057_tuned-recall/analysis/bang.md",
+    "experiments/E057_tuned-recall/analysis/cagra.md",
+    "experiments/E057_tuned-recall/analysis/controls.csv",
+    "experiments/E057_tuned-recall/analysis/frontier.csv",
+    "experiments/E057_tuned-recall/analysis/grid.csv",
+    "experiments/E057_tuned-recall/analysis/ivf.md",
+    "experiments/E057_tuned-recall/analysis/lists.md",
+    "experiments/E057_tuned-recall/analysis/points.csv",
+    "experiments/E057_tuned-recall/analysis/runs.csv",
+    "experiments/E057_tuned-recall/analysis/sensitivity.csv",
+    "experiments/E057_tuned-recall/analysis/thresholds.csv",
+    "experiments/E057_tuned-recall/figures/all.pdf",
+    "experiments/E057_tuned-recall/figures/all.png",
+    "experiments/E057_tuned-recall/figures/detail.pdf",
+    "experiments/E057_tuned-recall/figures/detail.png",
+    "experiments/E057_tuned-recall/figures/recall-qps.pdf",
+    "experiments/E057_tuned-recall/figures/recall-qps.png",
+    "paper/figures/recall-qps/README.md",
+    "paper/figures/recall-qps/data.csv",
+    "paper/figures/recall-qps/example.tex",
+    "paper/figures/recall-qps/recall-qps.pdf",
+    "paper/figures/recall-qps.zip"
+  ],
+  "evidence": [
+    {
+      "id": "F429",
+      "kind": "derived",
+      "claim": "960 组中 693 组合格，六种方法都有至少 8 个可行召回值，覆盖 114 个搜索设置。",
+      "scope": "LAION-30M 1024 queries, H200 projection + SG3 read-only simulation, 7 GiB, mean <=10 ms, L0 W1. BANG B160 only. Same-query grid selection.",
+      "paths": [
+        "experiments/E057_tuned-recall/analysis/grid.csv",
+        "experiments/E057_tuned-recall/analysis/points.csv",
+        "experiments/E057_tuned-recall/analysis/frontier.csv",
+        "experiments/E057_tuned-recall/code/aggregate.py",
+        "experiments/E057_tuned-recall/verification/review.md"
+      ]
+    },
+    {
+      "id": "F430",
+      "kind": "derived",
+      "claim": "34 项历史对照时钟一致。BANG B160 为 25,474 QPS，SPANN B160 的 35 头为 26,191，34 头恰达 95% 时为 26,706。",
+      "scope": "LAION-30M 1024 queries, H200 projection + SG3 read-only simulation, 7 GiB, mean <=10 ms, L0 W1. BANG B160 only. Same-query grid selection.",
+      "paths": [
+        "experiments/E057_tuned-recall/analysis/anchors.csv",
+        "experiments/E057_tuned-recall/analysis/controls.csv",
+        "experiments/E057_tuned-recall/analysis/at95.csv",
+        "experiments/E057_tuned-recall/results/aggregate-001/raw/anchors.csv",
+        "experiments/E057_tuned-recall/verification/review.md"
+      ]
+    },
+    {
+      "id": "F431",
+      "kind": "derived",
+      "claim": "在本适配及应用模型下，召回至少 95% 时 CAGRA-style B88 第 42 轮为 34,963 模拟 QPS。IVF B120 的整批均值超过 10 ms。",
+      "scope": "LAION-30M 1024 queries, H200 projection + SG3 read-only simulation, 7 GiB, mean <=10 ms, L0 W1. BANG B160 only. Same-query grid selection.",
+      "paths": [
+        "experiments/E057_tuned-recall/analysis/at95.csv",
+        "experiments/E057_tuned-recall/analysis/sensitivity.csv",
+        "experiments/E057_tuned-recall/analysis/cagra.md",
+        "experiments/E057_tuned-recall/results/gpu-001/raw/price.json",
+        "experiments/E057_tuned-recall/figures/recall-qps.pdf",
+        "experiments/E057_tuned-recall/verification/review.md"
+      ]
+    }
+  ],
+  "verification": {
+    "independent": true,
+    "status": "pass",
+    "report": "experiments/E057_tuned-recall/verification/review.md"
+  }
+}

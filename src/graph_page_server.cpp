@@ -7,6 +7,7 @@
 #include <iostream>
 #include <sstream>
 #include <map>
+#include <set>
 #include <chrono>
 #include <cstdlib>
 #include <fstream>
@@ -20,11 +21,26 @@ int main(int argc,char**argv){try{
 #ifdef ANNS_GPROF
  moncontrol(0);
 #endif
- need(argc==3||argc==4);bool unified=argc==4;need(!unified||std::string(argv[3])=="--cuda-envelope-v1");U np=strict_decimal(argv[1],262144),frames=strict_decimal(argv[2],8);need(np&&frames);
- Geometry g{2,1,16,256,32,0};StaticDeviceDescription desc(g,{4096,8,false,true},{4096,Tick{100000000},g.block_group_dlus()});
+ const bool unified=argc==4&&std::string(argv[3])=="--cuda-envelope-v1";
+ const bool sparse=argc==5&&std::string(argv[3])=="--init-pages";
+ need(argc==3||unified||sparse);
+ U np=strict_decimal(argv[1],sparse?524288:262144),frames=strict_decimal(argv[2],8);
+ need(np&&frames);
+ std::set<U> initial_pages;
+ if(sparse){
+  std::ifstream input(argv[4]);need(bool(input));
+  std::string token;
+  while(input>>token)need(initial_pages.insert(strict_decimal(token,np-1)).second);
+  need(input.eof()&&!input.bad()&&!initial_pages.empty());
+ }
+ Geometry g{2,1,16,256,np>262144?64u:32u,0};StaticDeviceDescription desc(g,{4096,8,false,true},{4096,Tick{100000000},g.block_group_dlus()});
  need(np*4096<=g.channel_bytes()*g.host_channels);
  EventQueue e;ExecutionConfiguration cfg;cfg.core_bytes_per_ns=16;cfg.read_dispatch.wait=Tick{0};cfg.ucie.accounting=LinkAccounting::PayloadV3;cfg.media_timing.sense=Tick{2720000};
- DeviceDriver d(desc,cfg,e);RoundRobinInterleaver map(GlobalByteAddress{0},2,g.channel_bytes(),4096);HostConfiguration hc;hc.max_logical_fragments=32000000;hc.writes=WriteCommandMode::Burst4096;hc.hints=ReadHintMode::AllRegular;HostDriver h(d,e,map,hc);
+ DeviceDriver d(desc,cfg,e);RoundRobinInterleaver map(GlobalByteAddress{0},2,g.channel_bytes(),4096);
+ HostConfiguration hc;
+ // Reserve a separate fragment allowance for programming the larger sparse backing.
+ hc.max_logical_fragments=32'000'000+(sparse?np*4096/host_unit_bytes:0);
+ hc.writes=WriteCommandMode::Burst4096;hc.hints=ReadHintMode::AllRegular;HostDriver h(d,e,map,hc);
  U digest=14695981039346656037ull;
  auto mix=[&](U v){for(int i=0;i<8;++i){digest^=(v>>(i*8))&255;digest*=1099511628211ull;}};
  bool trace_on=std::getenv("PAGE_TRACE")!=nullptr;
@@ -35,7 +51,24 @@ int main(int argc,char**argv){try{
  h.set_completion_handler([&](const GlobalCompletion& c){need(c.result.state==LogicalResult::Success);if(init)return;U frame=pending.at(c.result.id.value);pending.erase(c.result.id.value);
   need(hbm.submit(e.now().value,true,frame*4096,4096,[&,frame](U,U){if(unified){++done;return;}need(hbm.submit(e.now().value,false,frame*4096,4096,[&](U,U){++done;}));}));});
  RuntimeProfile profile;if(std::getenv("PAGE_PROFILE")){h.set_runtime_profile(profile);d.set_runtime_profile(profile);}
- h.start_incremental();for(U p=0;p<np;++p){GlobalRequest w{GlobalRequestId{id++},Op::Write,GlobalByteAddress{p*4096},4096,1};w.not_before=Tick{e.now().value+1};h.submit(w);e.run();need(h.workload_success());}
+ auto initialize_page=[&](U p){
+  GlobalRequest w{GlobalRequestId{id++},Op::Write,GlobalByteAddress{p*4096},4096,1};
+  w.not_before=Tick{e.now().value+1};h.submit(w);e.run();need(h.workload_success());
+ };
+ h.start_incremental();
+ if(sparse){
+  // NAND writes must program the prefix of each affected block in order.
+  const U stride=g.host_channels*g.lanes();
+  std::map<U,U> block_ends;
+  for(U p:initial_pages){
+   const auto logical=d.layout().logical_view(map.map(GlobalByteAddress{p*4096}));
+   const U first=p-stride*logical.page;
+   block_ends[first]=std::max(block_ends[first],p);
+  }
+  for(const auto& [first,last]:block_ends)
+   for(U p=first;p<=last;p+=stride)initialize_page(p);
+ }
+ else{for(U p=0;p<np;++p)initialize_page(p);}
  if(const char* path=std::getenv("PAGE_PROFILE")){std::ofstream f(std::string(path)+".init");profile.write_json(f);}
  if(trace_on)d.set_trace([&](const DeviceTrace& t){for(const char* c=t.action;*c;++c){digest^=static_cast<unsigned char>(*c);digest*=1099511628211ull;}mix(t.at.value);mix(t.channel);mix(t.identity);mix(t.target.has_value());if(t.target){mix(t.target->channel);mix(t.target->die);mix(t.target->bank);mix(t.target->block);mix(t.target->page);mix(t.target->byte_offset);}});
  #ifdef ANNS_GPROF
@@ -67,6 +100,7 @@ int main(int argc,char**argv){try{
    need(token=="FETCH"&&!loaded);
   }
   std::vector<U> pages;while(in>>token)pages.push_back(strict_decimal(token,np-1));need(!pages.empty()&&pages.size()<=frames);done=0;
+  if(sparse)for(U p:pages)need(initial_pages.contains(p));
   for(U f=0;f<pages.size();++f){GlobalRequest r{GlobalRequestId{id++},Op::Read,GlobalByteAddress{pages[f]*4096},4096};r.not_before=Tick{e.now().value+1};r.expected_content=1;pending[r.id.value]=f;h.submit(r);}
   auto t1=std::chrono::steady_clock::now();e.run();auto t2=std::chrono::steady_clock::now();
   need(done==pages.size()&&pending.empty()&&hbm.resident_bursts()==0&&h.activity().drained()&&d.activity().drained());

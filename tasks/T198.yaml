@@ -1,0 +1,65 @@
+task_id: T198
+owner: coordinator
+role: synthesis
+objective: "按 FAST '28 初版 CFP 建立匿名排版，明确 GPU–HBM–HBF ANNS 的服务目标、背景事实和动机证据"
+dependencies: [T169, T184, T191, T197]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+inputs:
+  - PROJECT.md
+  - experiments/E050_serial-sharing/README.md
+  - experiments/E050_serial-sharing/analysis/batches.csv
+  - experiments/E050_serial-sharing/analysis/grid.csv
+  - experiments/E050_serial-sharing/analysis/best.csv
+  - experiments/E050_serial-sharing/analysis/full_fit.csv
+  - experiments/E039_gpu-ftl-sg3/analysis/slot-gaps.md
+  - experiments/E039_gpu-ftl-sg3/analysis/slot-gaps.csv
+  - experiments/E039_gpu-ftl-sg3/analysis/pipeline-001/clock.csv
+  - experiments/E039_gpu-ftl-sg3/results/pipeline-001/raw/w2s2-r0/groups.csv
+  - experiments/E039_gpu-ftl-sg3/results/pipeline-001/raw/w2s2-r1/groups.csv
+  - experiments/E054_subslots/verification/review.md
+external_sources:
+  - https://www.usenix.org/conference/fast28/call-for-papers
+  - https://www.usenix.org/conferences/author-resources/paper-templates
+write_scope: [paper/, tasks/T198.yaml, PROJECT.md]
+resources:
+  gpu_ids: []
+  max_gpu_hours: 0
+  cpu_threads: 1
+  network_allowed: true
+acceptance_criteria:
+  - "区分在线服务目标与固定轨迹、接口与模型、不同适配器与流水实验证据"
+  - "可复算图表、可编译匿名 PDF，无未解析引用，作者正文与准备材料分开"
+on_failure: "保留原运行和旧指纹，记录差异、排版环境与可复核范围"
+handoff: paper/writing.md
+report: paper/writing.md
+deliverables:
+  - paper/README.md
+  - paper/writing.md
+  - paper/evidence.md
+  - paper/refresh.md
+  - paper/main.tex
+  - paper/notes.tex
+  - paper/sections/introduction.tex
+  - paper/sections/background.tex
+  - paper/exhibits.py
+  - paper/figures/motivation.tex
+  - paper/Makefile
+  - paper/usenix.sty
+  - paper/references.bib
+  - paper/working.pdf
+read_only_review:
+  critical_reader: "E050 主表、尾批与 E039 空档的分母，区分在途和回传"
+  maintenance: "2b70 后续维护实验及 E045 擦除计价界限"
+  prior_work: "直接 HBF 检索和 CPU、GPU、存储分工的已有工作"
+checks:
+  figures: "按 E050 逐批计时和 146 行网格核查两种门槛，复算 E039 两遍共 30 段等槽时间"
+  typeset: "make -C paper verify，TeX Live 2023 临时环境，编译两页，核查字体、引用和匿名信息"
+  integrity: "117 条本地链接与锚点、任务输入与交付物齐全。主库 47 项结构检查、E039/E046/E049/E050/E052/E053/E054 七项严格检查通过"
+  manuscript: "工作页 9 条引用已解析，正文模式独立编译，未带入工作页或旧参考文献"
+  historical: "2b70 的 55 份历史指纹有 54 份匹配。E045 README 已更新，未覆盖旧指纹"
+issues:
+  - "本机无系统 TeX。用临时目录解包的 Ubuntu TeX Live 构建，后续重新编译需 TeX Live"
+  - "复算初检发现批残差含发令对齐 tick、导出表可选字段和百分数舍入差异。按原分析界限校验并比对公共字段"
+  - "表格初排超栏 4.34 pt，缩短表头后重编译通过"
+next_actions: ["作者撰写引言与背景正文", "后续检验同预算的压缩常驻、主存和 SSD 对照"]
+status: completed

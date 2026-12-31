@@ -1,0 +1,17 @@
+task_id: T236
+owner: coordinator
+role: synthesis
+objective: "将 System Overview 并入 Design 作为 §4.1，更新正式 LaTeX 和 main.pdf"
+dependencies: [T235]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+paper_commit: 1bbb02cd982d198ee9a3290c620b3b98b4f9d8a8
+inputs: [docs/research/fast28-design-20261229/README.md, docs/research/fast28-design-20261229/transition.patch, docs/research/fast28-design-20261229/sections, paper/main.tex]
+write_scope: [paper/main.tex, paper/main.pdf, paper/Makefile, paper/sections/design.tex, paper/sections/motivation.tex, paper/README.md, paper/build/, docs/research/fast28-design-merged-20261229/, tasks/T236.yaml, PROJECT.md]
+resources: {gpu_ids: [], max_gpu_hours: 0, network_allowed: false}
+acceptance_criteria: ["§4 单一设计章包含三个小节，原图 2 占位和已审正文保留", "正式稿 make verify 与渲染核验通过"]
+on_failure: "以变更前备份检查差异，避免覆盖作者并行修改"
+deliverables: [paper/main.pdf, paper/sections/design.tex, docs/research/fast28-design-merged-20261229/applied.patch, docs/research/fast28-design-merged-20261229/merged.sha256]
+report: docs/research/fast28-design-merged-20261229/README.md
+handoff: docs/research/fast28-design-merged-20261229/README.md
+next_actions: ["基于正式稿完善图 2"]
+status: completed

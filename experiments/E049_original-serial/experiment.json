@@ -1,0 +1,62 @@
+{
+  "id": "E049",
+  "slug": "original-serial",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H076 单在途批能否消除影响吞吐的计算与取页流水",
+  "code_paths": [
+    "experiments/E049_original-serial/code/analyze.py",
+    "experiments/E049_original-serial/code/plot.py",
+    "experiments/E049_original-serial/code/record.py",
+    "experiments/E049_original-serial/code/replay.py",
+    "experiments/E049_original-serial/verification/audit.py",
+    "experiments/E049_original-serial/code/adapter_pages.py"
+  ],
+  "config_paths": [
+    "experiments/E049_original-serial/configs/interface.md",
+    "experiments/E049_original-serial/configs/protocol.md"
+  ],
+  "analysis_paths": [
+    "experiments/E049_original-serial/analysis/b4.csv",
+    "experiments/E049_original-serial/analysis/b64.csv",
+    "experiments/E049_original-serial/analysis/best.csv",
+    "experiments/E049_original-serial/analysis/full_fit.csv",
+    "experiments/E049_original-serial/analysis/grid.csv",
+    "experiments/E049_original-serial/analysis/spann_paths.csv",
+    "experiments/E049_original-serial/figures/serial.pdf",
+    "experiments/E049_original-serial/figures/serial.png",
+    "experiments/E049_original-serial/verification/run.log",
+    "experiments/E049_original-serial/analysis/adapter_pages.csv"
+  ],
+  "evidence": [
+    {
+      "id": "F394",
+      "kind": "derived",
+      "claim": "W1 单独不能排除流水。固定 B448 和 B16，轮内排序与跨组双缓冲移除后 BANG 和 RUMMY 吞吐分别降低 4.04% 和 30.38%。",
+      "scope": "同一批宽与每种方法各自冻结的查询、原始检索决策、SQ 和两档 GPU 计时。重放 25 组，复用 43 组，5 组超过容量。",
+      "paths": [
+        "experiments/E049_original-serial/analysis/grid.csv",
+        "experiments/E049_original-serial/results/serial-001/raw/manifest.json",
+        "experiments/E049_original-serial/verification/run.log"
+      ]
+    },
+    {
+      "id": "F395",
+      "kind": "derived",
+      "claim": "无流水 SPANN 在已测 B 中以 B160 的 27,127 QPS 最高，有效带宽 867.28 GB/s，供数占 41.52%。E039 的 38,955 QPS 为双槽跨批主辅布局优化版。",
+      "scope": "LAION 30M 固定 1024 条，Recall@10 95%–95.3%，平均响应不超过 10 ms，7 GiB、H200 级与只读 SG3 模拟，保留适配器批内合并。",
+      "paths": [
+        "experiments/E049_original-serial/analysis/best.csv",
+        "experiments/E049_original-serial/analysis/b64.csv",
+        "experiments/E049_original-serial/analysis/full_fit.csv",
+        "experiments/E049_original-serial/analysis/spann_paths.csv",
+        "experiments/E049_original-serial/figures/serial.pdf"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E049_original-serial/verification/review.md"
+  }
+}

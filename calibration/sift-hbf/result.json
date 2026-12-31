@@ -1,0 +1,76 @@
+{
+  "inputs": {
+    "graph_start": 123742,
+    "graph_degree_limit": 32,
+    "graph_edges": 27810716,
+    "full_media_pages": 125000,
+    "vectors": 1000000,
+    "dim": 128,
+    "data_sha256": {
+      "sift_base.fvecs": "21f66e2975057b5728ba56de1c825bac4f4d89d596609ae985741c6242631816",
+      "sift_learn.fvecs": "331bc82b6a0e89465776a3ba0c2113e0bd0cceaa014ec3ed639bc8b981af72ea",
+      "sift_query.fvecs": "f7fc9be140accdfd64116c2fa2365ecdb69b8f084970c6b0532db5ff79ac8fdc",
+      "sift_groundtruth.ivecs": "2b71de0a8d5a83e6a84eec3e23fb8b611d8801dd9b3a6cd62f070ab65ea65f4f",
+      "index/sift": "1a78a29a511b7bc877429387fa85f577633a3748c9026fe5d2cbcedc7761f7f7"
+    },
+    "base_payload_sha256": "ac8e11ed111b09e882bcf0ef1a77ebdd36c89f495bce8fd596603f69c35148e6",
+    "centers_sha256": "39dbaadbaa51c5290d057c140859368fbf6adfb43f36d7852b84ba68ecafffb7",
+    "labels_sha256": "b23b6184a3605e85bc45bb8a76b937e9fb2a0d86beabeb7b793cdeb747081e94",
+    "faiss": "1.16.0"
+  },
+  "data_path": "/home/kexin/DAC-2027-archive-20261211/data/sift",
+  "qids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "source_storage": "Full 125000-page 512000000-byte corpus, 8 unmodified FP32 vectors per physical 4KiB logical page",
+  "scope": "Storage service time under serial demand groups; CPU compute and host submission time are excluded.",
+  "cases": {
+    "ivf-x0": {
+      "recall_at_10": 0.475,
+      "refreshes": 0,
+      "page_returns": 1004,
+      "query_service_ms": [
+        0.107204375,
+        0.106980625,
+        0.10618875,
+        0.1023575
+      ]
+    },
+    "ivf-x262": {
+      "recall_at_10": 0.475,
+      "refreshes": 10,
+      "page_returns": 1004,
+      "query_service_ms": [
+        0.107204375,
+        6.24601875,
+        0.10618875,
+        18.50433625
+      ]
+    },
+    "graph-x0": {
+      "recall_at_10": 0.75,
+      "refreshes": 0,
+      "page_returns": 3133,
+      "query_service_ms": [
+        0.388398125,
+        0.39334125,
+        0.390865,
+        0.315735
+      ]
+    },
+    "graph-x262": {
+      "recall_at_10": 0.75,
+      "refreshes": 273,
+      "page_returns": 3133,
+      "query_service_ms": [
+        31.10929625,
+        160.170748125,
+        270.795709375,
+        252.33272125
+      ]
+    }
+  }
+}

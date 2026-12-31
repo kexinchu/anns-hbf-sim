@@ -1,0 +1,733 @@
+{
+  "dataset": "ogbn-arxiv original directed graph, complete as-recorded reference sets",
+  "official": "https://ogb.stanford.edu/docs/nodeprop/#ogbn-arxiv",
+  "archive_sha256": "49f85c801589ecdcc52cfaca99693aaea7b8af16a9ac3f41dd85a5f3193fe276",
+  "full_enumeration_reference_sha256": "28086041727a48d463fd116822aaa1b24959cfa313842f7421ef880608ba0b54",
+  "queries": 256,
+  "queries_in_order_sha256_le_i4": "df3102dc93fc20a6e7f704c31868d8f7135e0f7ba96e652b5fce9d6f04a04c89",
+  "cutoffs": [
+    1,
+    2,
+    4
+  ],
+  "train_documents": 90941,
+  "train_unique_citations": 378578,
+  "method": "Use exactly arxiv_citations.py's query sample, vectors, directed citations, time split, deduplication and tie-breaks. If there are fewer than m actual references or fewer than m nonempty inverted lists, answer empty via metadata. Put the longest m-1 nonempty lists aside (length then reference-ID ordering). Scan all remaining short lists into candidate hit counters. A valid document must occur in at least one scanned list. Accept immediately if the short count reaches m; otherwise reject any candidate with total distinct outgoing degree <m. Check held-out lists from shortest to longest until count reaches m or remaining lists cannot reach m. Exact cosine scoring happens once per accepted paper; nonqualifying papers get none.",
+  "prior_algorithm": "This is the standard threshold-over-postings long/short partition (MergeOpt family), using counters on scanned entries. See Li, Lu and Lu, ICDE 2008, \u00a72: https://www.ics.uci.edu/~chenli/pub/icde08-stringsearch.pdf",
+  "ledger": "Short sequential IDs count instances, not distinct addresses. Each membership decision is checked by three alternatives: binary search in the long inverted list, binary search on the shorter of the inverted and candidate forward lists, or gallop from a retained cursor in each long list then binary-search its bracket. All process generated candidates in ascending ID order for identical decision sequences. A cached cursor value can answer later tests without another posting read. Other inspected integers are charged including repeated or cacheable reads; alternative ledgers do not add together. The cursor method requires candidate ordering (number sorted = distinct_generated) and one cursor per long list. A preindexed hash/bitset would instead price the recorded number of long membership calls and have a different memory footprint. Length/offset lookups, feature reads, counter updates, branch/sort overhead and cache behavior have no shared latency assigned. All compare to the full postings scan with the same directory fast-empty gate; integer touches are logical, not bytes transferred. No query-specific co-citation cache.",
+  "validation": {
+    "ordered_top10_or_short_answers_and_complete_legal_sets_checked": 768,
+    "answer_sha256_m_then_query_node_ids": "0bdec22e0013d8e3cedb90181ec71f87f0fc31a0d3249bbd7c4a4bee9632428d",
+    "independent_forward_sparse_product_and_external_full_enumeration": true
+  },
+  "by_m": {
+    "1": {
+      "all": {
+        "queries": 256,
+        "num_full_top10": 210,
+        "no_legal_document": 26,
+        "too_few_query_refs": 8,
+        "too_few_nonempty_lists": 18,
+        "wins_ties_against_full_ids_cursor_gallop": [
+          0,
+          256
+        ],
+        "wins_ties_against_full_ids_reverse_binary": [
+          0,
+          256
+        ],
+        "wins_ties_against_full_ids_smaller_binary": [
+          0,
+          256
+        ],
+        "ledger": {
+          "cursor_gallop_ids": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "short_plus_cursor_gallop_ids": {
+            "sum": 527138,
+            "median": 285.5,
+            "mean": 2059.1328125,
+            "p95": 8711.0
+          },
+          "full_sequential_ids": {
+            "sum": 527138,
+            "median": 285.5,
+            "mean": 2059.1328125,
+            "p95": 8711.0
+          },
+          "short_sequential_ids": {
+            "sum": 527138,
+            "median": 285.5,
+            "mean": 2059.1328125,
+            "p95": 8711.0
+          },
+          "long_membership_tests": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "reverse_binary_ids": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "smaller_binary_ids": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "short_plus_reverse_binary_ids": {
+            "sum": 527138,
+            "median": 285.5,
+            "mean": 2059.1328125,
+            "p95": 8711.0
+          },
+          "short_plus_smaller_binary_ids": {
+            "sum": 527138,
+            "median": 285.5,
+            "mean": 2059.1328125,
+            "p95": 8711.0
+          },
+          "distinct_generated": {
+            "sum": 381497,
+            "median": 234.5,
+            "mean": 1490.22265625,
+            "p95": 5366.0
+          },
+          "accepted_from_short_only": {
+            "sum": 381497,
+            "median": 234.5,
+            "mean": 1490.22265625,
+            "p95": 5366.0
+          },
+          "accepted_during_long_tests": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "early_accept_with_unread_long_lists": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "early_reject_with_unread_long_lists": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "degree_rejections": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "exact_vector_scores": {
+            "sum": 381497,
+            "median": 234.5,
+            "mean": 1490.22265625,
+            "p95": 5366.0
+          }
+        }
+      },
+      "full_top10_only": {
+        "queries": 210,
+        "num_full_top10": 210,
+        "no_legal_document": 0,
+        "too_few_query_refs": 0,
+        "too_few_nonempty_lists": 0,
+        "wins_ties_against_full_ids_cursor_gallop": [
+          0,
+          210
+        ],
+        "wins_ties_against_full_ids_reverse_binary": [
+          0,
+          210
+        ],
+        "wins_ties_against_full_ids_smaller_binary": [
+          0,
+          210
+        ],
+        "ledger": {
+          "cursor_gallop_ids": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "short_plus_cursor_gallop_ids": {
+            "sum": 527060,
+            "median": 578.0,
+            "mean": 2509.809523809524,
+            "p95": 9638.599999999997
+          },
+          "full_sequential_ids": {
+            "sum": 527060,
+            "median": 578.0,
+            "mean": 2509.809523809524,
+            "p95": 9638.599999999997
+          },
+          "short_sequential_ids": {
+            "sum": 527060,
+            "median": 578.0,
+            "mean": 2509.809523809524,
+            "p95": 9638.599999999997
+          },
+          "long_membership_tests": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "reverse_binary_ids": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "smaller_binary_ids": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "short_plus_reverse_binary_ids": {
+            "sum": 527060,
+            "median": 578.0,
+            "mean": 2509.809523809524,
+            "p95": 9638.599999999997
+          },
+          "short_plus_smaller_binary_ids": {
+            "sum": 527060,
+            "median": 578.0,
+            "mean": 2509.809523809524,
+            "p95": 9638.599999999997
+          },
+          "distinct_generated": {
+            "sum": 381424,
+            "median": 465.0,
+            "mean": 1816.304761904762,
+            "p95": 5559.699999999997
+          },
+          "accepted_from_short_only": {
+            "sum": 381424,
+            "median": 465.0,
+            "mean": 1816.304761904762,
+            "p95": 5559.699999999997
+          },
+          "accepted_during_long_tests": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "early_accept_with_unread_long_lists": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "early_reject_with_unread_long_lists": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "degree_rejections": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "exact_vector_scores": {
+            "sum": 381424,
+            "median": 465.0,
+            "mean": 1816.304761904762,
+            "p95": 5559.699999999997
+          }
+        }
+      }
+    },
+    "2": {
+      "all": {
+        "queries": 256,
+        "num_full_top10": 140,
+        "no_legal_document": 76,
+        "too_few_query_refs": 29,
+        "too_few_nonempty_lists": 25,
+        "wins_ties_against_full_ids_cursor_gallop": [
+          81,
+          66
+        ],
+        "wins_ties_against_full_ids_reverse_binary": [
+          31,
+          58
+        ],
+        "wins_ties_against_full_ids_smaller_binary": [
+          55,
+          55
+        ],
+        "ledger": {
+          "cursor_gallop_ids": {
+            "sum": 222343,
+            "median": 82.0,
+            "mean": 868.52734375,
+            "p95": 3167.0
+          },
+          "short_plus_cursor_gallop_ids": {
+            "sum": 505050,
+            "median": 161.5,
+            "mean": 1972.8515625,
+            "p95": 8894.5
+          },
+          "full_sequential_ids": {
+            "sum": 523783,
+            "median": 194.0,
+            "mean": 2046.02734375,
+            "p95": 8711.0
+          },
+          "short_sequential_ids": {
+            "sum": 282707,
+            "median": 70.0,
+            "mean": 1104.32421875,
+            "p95": 5807.75
+          },
+          "long_membership_tests": {
+            "sum": 162748,
+            "median": 48.5,
+            "mean": 635.734375,
+            "p95": 2728.0
+          },
+          "reverse_binary_ids": {
+            "sum": 1774983,
+            "median": 326.5,
+            "mean": 6933.52734375,
+            "p95": 30732.25
+          },
+          "smaller_binary_ids": {
+            "sum": 599034,
+            "median": 177.5,
+            "mean": 2339.9765625,
+            "p95": 10573.5
+          },
+          "short_plus_reverse_binary_ids": {
+            "sum": 2057690,
+            "median": 412.0,
+            "mean": 8037.8515625,
+            "p95": 36764.5
+          },
+          "short_plus_smaller_binary_ids": {
+            "sum": 881741,
+            "median": 242.0,
+            "mean": 3444.30078125,
+            "p95": 16190.25
+          },
+          "distinct_generated": {
+            "sum": 211261,
+            "median": 60.0,
+            "mean": 825.23828125,
+            "p95": 4073.25
+          },
+          "accepted_from_short_only": {
+            "sum": 46307,
+            "median": 4.5,
+            "mean": 180.88671875,
+            "p95": 1147.5
+          },
+          "accepted_during_long_tests": {
+            "sum": 52005,
+            "median": 7.0,
+            "mean": 203.14453125,
+            "p95": 1054.75
+          },
+          "early_accept_with_unread_long_lists": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "early_reject_with_unread_long_lists": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "degree_rejections": {
+            "sum": 2206,
+            "median": 1.0,
+            "mean": 8.6171875,
+            "p95": 42.25
+          },
+          "exact_vector_scores": {
+            "sum": 98312,
+            "median": 20.0,
+            "mean": 384.03125,
+            "p95": 2087.0
+          }
+        }
+      },
+      "full_top10_only": {
+        "queries": 140,
+        "num_full_top10": 140,
+        "no_legal_document": 0,
+        "too_few_query_refs": 0,
+        "too_few_nonempty_lists": 0,
+        "wins_ties_against_full_ids_cursor_gallop": [
+          40,
+          3
+        ],
+        "wins_ties_against_full_ids_reverse_binary": [
+          9,
+          0
+        ],
+        "wins_ties_against_full_ids_smaller_binary": [
+          25,
+          0
+        ],
+        "ledger": {
+          "cursor_gallop_ids": {
+            "sum": 220284,
+            "median": 1521.5,
+            "mean": 1573.4571428571428,
+            "p95": 3176.05
+          },
+          "short_plus_cursor_gallop_ids": {
+            "sum": 502102,
+            "median": 2733.0,
+            "mean": 3586.442857142857,
+            "p95": 10497.549999999994
+          },
+          "full_sequential_ids": {
+            "sum": 514144,
+            "median": 3025.5,
+            "mean": 3672.457142857143,
+            "p95": 10353.599999999995
+          },
+          "short_sequential_ids": {
+            "sum": 281818,
+            "median": 1100.0,
+            "mean": 2012.9857142857143,
+            "p95": 7338.599999999994
+          },
+          "long_membership_tests": {
+            "sum": 161979,
+            "median": 696.5,
+            "mean": 1156.9928571428572,
+            "p95": 3431.149999999999
+          },
+          "reverse_binary_ids": {
+            "sum": 1770446,
+            "median": 6964.5,
+            "mean": 12646.042857142857,
+            "p95": 38890.649999999994
+          },
+          "smaller_binary_ids": {
+            "sum": 596425,
+            "median": 2653.5,
+            "mean": 4260.178571428572,
+            "p95": 12088.449999999999
+          },
+          "short_plus_reverse_binary_ids": {
+            "sum": 2052264,
+            "median": 7927.5,
+            "mean": 14659.028571428571,
+            "p95": 45857.45
+          },
+          "short_plus_smaller_binary_ids": {
+            "sum": 878243,
+            "median": 3636.5,
+            "mean": 6273.164285714286,
+            "p95": 19229.899999999998
+          },
+          "distinct_generated": {
+            "sum": 210416,
+            "median": 845.0,
+            "mean": 1502.9714285714285,
+            "p95": 4963.249999999999
+          },
+          "accepted_from_short_only": {
+            "sum": 46269,
+            "median": 77.0,
+            "mean": 330.49285714285713,
+            "p95": 1595.3499999999958
+          },
+          "accepted_during_long_tests": {
+            "sum": 51910,
+            "median": 169.0,
+            "mean": 370.7857142857143,
+            "p95": 1122.05
+          },
+          "early_accept_with_unread_long_lists": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "early_reject_with_unread_long_lists": {
+            "sum": 0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "degree_rejections": {
+            "sum": 2168,
+            "median": 8.0,
+            "mean": 15.485714285714286,
+            "p95": 59.19999999999993
+          },
+          "exact_vector_scores": {
+            "sum": 98179,
+            "median": 352.5,
+            "mean": 701.2785714285715,
+            "p95": 2676.699999999999
+          }
+        }
+      }
+    },
+    "4": {
+      "all": {
+        "queries": 256,
+        "num_full_top10": 68,
+        "no_legal_document": 139,
+        "too_few_query_refs": 75,
+        "too_few_nonempty_lists": 27,
+        "wins_ties_against_full_ids_cursor_gallop": [
+          154,
+          102
+        ],
+        "wins_ties_against_full_ids_reverse_binary": [
+          81,
+          102
+        ],
+        "wins_ties_against_full_ids_smaller_binary": [
+          106,
+          103
+        ],
+        "ledger": {
+          "cursor_gallop_ids": {
+            "sum": 172467,
+            "median": 24.0,
+            "mean": 673.69921875,
+            "p95": 4702.25
+          },
+          "short_plus_cursor_gallop_ids": {
+            "sum": 268968,
+            "median": 40.5,
+            "mean": 1050.65625,
+            "p95": 6929.25
+          },
+          "full_sequential_ids": {
+            "sum": 503916,
+            "median": 93.0,
+            "mean": 1968.421875,
+            "p95": 8711.0
+          },
+          "short_sequential_ids": {
+            "sum": 96501,
+            "median": 10.0,
+            "mean": 376.95703125,
+            "p95": 2220.25
+          },
+          "long_membership_tests": {
+            "sum": 92176,
+            "median": 10.0,
+            "mean": 360.0625,
+            "p95": 2241.5
+          },
+          "reverse_binary_ids": {
+            "sum": 908592,
+            "median": 38.0,
+            "mean": 3549.1875,
+            "p95": 23636.25
+          },
+          "smaller_binary_ids": {
+            "sum": 357271,
+            "median": 33.5,
+            "mean": 1395.58984375,
+            "p95": 8827.0
+          },
+          "short_plus_reverse_binary_ids": {
+            "sum": 1005093,
+            "median": 45.5,
+            "mean": 3926.14453125,
+            "p95": 25779.25
+          },
+          "short_plus_smaller_binary_ids": {
+            "sum": 453772,
+            "median": 42.5,
+            "mean": 1772.546875,
+            "p95": 10970.0
+          },
+          "distinct_generated": {
+            "sum": 69024,
+            "median": 8.5,
+            "mean": 269.625,
+            "p95": 1744.5
+          },
+          "accepted_from_short_only": {
+            "sum": 2630,
+            "median": 0.0,
+            "mean": 10.2734375,
+            "p95": 70.25
+          },
+          "accepted_during_long_tests": {
+            "sum": 7393,
+            "median": 0.0,
+            "mean": 28.87890625,
+            "p95": 155.0
+          },
+          "early_accept_with_unread_long_lists": {
+            "sum": 3034,
+            "median": 0.0,
+            "mean": 11.8515625,
+            "p95": 69.25
+          },
+          "early_reject_with_unread_long_lists": {
+            "sum": 51088,
+            "median": 6.0,
+            "mean": 199.5625,
+            "p95": 1220.75
+          },
+          "degree_rejections": {
+            "sum": 3846,
+            "median": 0.5,
+            "mean": 15.0234375,
+            "p95": 106.5
+          },
+          "exact_vector_scores": {
+            "sum": 10023,
+            "median": 0.0,
+            "mean": 39.15234375,
+            "p95": 254.0
+          }
+        }
+      },
+      "full_top10_only": {
+        "queries": 68,
+        "num_full_top10": 68,
+        "no_legal_document": 0,
+        "too_few_query_refs": 0,
+        "too_few_nonempty_lists": 0,
+        "wins_ties_against_full_ids_cursor_gallop": [
+          68,
+          0
+        ],
+        "wins_ties_against_full_ids_reverse_binary": [
+          16,
+          0
+        ],
+        "wins_ties_against_full_ids_smaller_binary": [
+          34,
+          0
+        ],
+        "ledger": {
+          "cursor_gallop_ids": {
+            "sum": 155059,
+            "median": 1491.0,
+            "mean": 2280.279411764706,
+            "p95": 6240.55
+          },
+          "short_plus_cursor_gallop_ids": {
+            "sum": 244625,
+            "median": 2271.0,
+            "mean": 3597.426470588235,
+            "p95": 11511.849999999999
+          },
+          "full_sequential_ids": {
+            "sum": 364648,
+            "median": 4960.5,
+            "mean": 5362.470588235294,
+            "p95": 12234.349999999999
+          },
+          "short_sequential_ids": {
+            "sum": 89566,
+            "median": 631.0,
+            "mean": 1317.1470588235295,
+            "p95": 4735.05
+          },
+          "long_membership_tests": {
+            "sum": 85064,
+            "median": 607.0,
+            "mean": 1250.9411764705883,
+            "p95": 4724.599999999999
+          },
+          "reverse_binary_ids": {
+            "sum": 853675,
+            "median": 5693.0,
+            "mean": 12554.04411764706,
+            "p95": 50329.24999999999
+          },
+          "smaller_binary_ids": {
+            "sum": 329131,
+            "median": 2316.0,
+            "mean": 4840.161764705882,
+            "p95": 17864.95
+          },
+          "short_plus_reverse_binary_ids": {
+            "sum": 943241,
+            "median": 6253.0,
+            "mean": 13871.191176470587,
+            "p95": 55637.59999999999
+          },
+          "short_plus_smaller_binary_ids": {
+            "sum": 418697,
+            "median": 2869.0,
+            "mean": 6157.308823529412,
+            "p95": 23067.35
+          },
+          "distinct_generated": {
+            "sum": 62712,
+            "median": 458.5,
+            "mean": 922.2352941176471,
+            "p95": 3187.6
+          },
+          "accepted_from_short_only": {
+            "sum": 2611,
+            "median": 9.0,
+            "mean": 38.39705882352941,
+            "p95": 188.2
+          },
+          "accepted_during_long_tests": {
+            "sum": 7253,
+            "median": 29.5,
+            "mean": 106.66176470588235,
+            "p95": 509.2
+          },
+          "early_accept_with_unread_long_lists": {
+            "sum": 2993,
+            "median": 13.0,
+            "mean": 44.01470588235294,
+            "p95": 198.95
+          },
+          "early_reject_with_unread_long_lists": {
+            "sum": 45532,
+            "median": 347.5,
+            "mean": 669.5882352941177,
+            "p95": 2270.85
+          },
+          "degree_rejections": {
+            "sum": 3445,
+            "median": 17.0,
+            "mean": 50.661764705882355,
+            "p95": 176.5
+          },
+          "exact_vector_scores": {
+            "sum": 9864,
+            "median": 44.0,
+            "mean": 145.05882352941177,
+            "p95": 697.3999999999999
+          }
+        }
+      }
+    }
+  }
+}

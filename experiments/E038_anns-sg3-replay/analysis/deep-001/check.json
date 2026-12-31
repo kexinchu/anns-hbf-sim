@@ -1,0 +1,38 @@
+{
+  "status": "failed",
+  "started": "2026-12-24T00:49:17.139041+00:00",
+  "project_cpu_lock": "/tmp/anns-hbf-e031-cpu.lock",
+  "mode": "functional",
+  "threads": 1,
+  "gpu_ids": [],
+  "pages": 21504,
+  "command": [
+    "experiments/E038_anns-sg3-replay/code/deep.py",
+    "deep-001"
+  ],
+  "app_sha256": "b15ced491ad3978a55415cafebffe4121d92b8276593ddd0d396bb030d3bfafc",
+  "reference_sha256": "c1e901f2fa9ae1843c7be7affcbff3ba9137907d10b968038fa2fcb623ae9a08",
+  "script_sha256": "3664211ec6ac7fef916218ab3885a8ff5e240f5828351557b4b520e7f484765d",
+  "acquired": "2026-12-24T00:49:17.140428+00:00",
+  "reference": [
+    "/home/kexin/anns-hbf-sim/build-e038-confirm/hbf_detailed_read",
+    "--profile",
+    "sk-hynix-3tb",
+    "--anns-dlu",
+    "1",
+    "--preloaded",
+    "1",
+    "--timed",
+    "1"
+  ],
+  "input_sha256": "c02eed32ce131b26cab85ea375575d94df3d06c5a017195c77241b8336aef1c1",
+  "failure": "Traceback (most recent call last):\n  File \"/home/kexin/anns-hbf-sim/experiments/E038_anns-sg3-replay/code/deep.py\", line 114, in main\n    now=lambda:datetime.now(timezone.utc).isoformat()\n            ^^^^^^^^^^^^^^^^^^\n  File \"/home/kexin/anns-hbf-sim/experiments/E038_anns-sg3-replay/code/deep.py\", line 63, in check\n    # completion and recompute all external offers from the ACK clock.\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1209, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 2116, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/usr/lib/python3.12/subprocess.py\", line 1253, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['/home/kexin/anns-hbf-sim/build-e038-confirm/hbf_detailed_read', '--profile', 'sk-hynix-3tb', '--anns-dlu', '1', '--preloaded', '1', '--timed', '1']' timed out after 180 seconds\n",
+  "finished": "2026-12-24T00:52:17.300842+00:00",
+  "files": {
+    "fees.csv": "52ebe56ccf9503340a5c0efea67d348e4e2f91f483f8fa8edf1f4388f9a24032",
+    "groups.csv": "25105902379c3af44a50078cb680059577e91abe0108d639d34ca2cc29007dc5",
+    "pages0.u32": "876d0ed174ee973c21423945221dfc155ab1dd9c271329375f77e24620c4bd8f",
+    "stats.json": "9e4031fe04f974940482f10684e8984ab25a02ad3c8fd44968c541e077aafd9d",
+    "trace.csv": "33e2fed64cbdc8cd7050b92f023f74ce44fdfca74469c9f035fb85e5c7f0e3b5"
+  }
+}

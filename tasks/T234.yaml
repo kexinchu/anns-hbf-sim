@@ -1,0 +1,20 @@
+task_id: T234
+owner: coordinator
+role: synthesis
+objective: "保持作者的 HBF 硬件能力到 ANNS 服务能力主线，围绕并行带宽利用和读刷新干扰交付经过独立审阅的 §4 与 Design 计划"
+dependencies: [T233]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+paper_commit: 1bbb02cd982d198ee9a3290c620b3b98b4f9d8a8
+inputs: [paper/main.pdf, paper/main.tex, paper/README.md, paper/evidence.md, paper/sections/motivation.tex, docs/research/fast28-a1-a2-20261229/merged.sha256]
+write_scope: [docs/research/fast28-two-challenges-20261229/, tasks/T234.yaml, PROJECT.md]
+resources: {gpu_ids: [], max_gpu_hours: 0, network_allowed: true}
+acceptance_criteria:
+  - "两个挑战由同一候选组连接，索引与并发放在带宽设计内，未引入新的研究目标"
+  - "交付独立调研报告、可执行计划、双语衔接讨论稿和审阅结论。区分实测、模拟与待验证的实验"
+on_failure: "无法支持的收益降为待验证问题。发现作者新改动时重读对应文件并复审"
+deliverables: [docs/research/fast28-two-challenges-20261229/README.md, docs/research/fast28-two-challenges-20261229/research.md, docs/research/fast28-two-challenges-20261229/bridge.md, docs/research/fast28-two-challenges-20261229/review.md]
+report: docs/research/fast28-two-challenges-20261229/README.md
+handoff: docs/research/fast28-two-challenges-20261229/review.md
+checks: {writing: "独立调研、初审、修改和复审", scope: "主稿与作者资料保留。无新性能运行"}
+next_actions: ["待作者确认后，按两个挑战收束 §3.3，先审 §4 的同组页面示意和设计概览。九组对照尚未执行"]
+status: completed

@@ -1,0 +1,63 @@
+{
+  "task_id": "T132",
+  "role": "worker",
+  "owner": "a",
+  "objective": "按 P0-A/B/C 实施固容、热冷读和外部控制器核验，保留失败和复测，完成报告。",
+  "hypothesis_ids": [
+    "H053",
+    "H054",
+    "H055"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E036_detailed-hbf-p0/README.md",
+    "docs/research/hbf-external-calibration-20261223/README.md"
+  ],
+  "dependencies": [
+    "T131"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "src/",
+    "scripts/",
+    "CMakeLists.txt",
+    "tests/",
+    "experiments/E037_hbf-sg3-validation/ (除 verification、coordinator、experiment.json)"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock"
+  },
+  "deliverables": [
+    "experiments/E037_hbf-sg3-validation/README.md"
+  ],
+  "acceptance_criteria": [
+    "容量、命令、时钟和字节可追溯，条件不等价时显式说明",
+    "比较整窗与稳态，以及外部 8+9+3，不用达标数反向拟合",
+    "按独立审核意见修复和复测"
+  ],
+  "on_failure": "保留失败记录和触发条件，修复后新建运行再审。",
+  "handoff": "experiments/E037_hbf-sg3-validation/README.md",
+  "status": "completed",
+  "review_date": "2026-12-24",
+  "report": "experiments/E037_hbf-sg3-validation/README.md",
+  "verification": [
+    "15 组主实验 139 个用例，71 个含完整事件，68 个含原生汇总。",
+    "三种索引模式专项测试通过，十项跨构建输出逐字一致。",
+    "同路由测试及共享仲裁修正通过复审。48 组打包核查和 590 项指纹一致。"
+  ]
+}

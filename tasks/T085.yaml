@@ -1,0 +1,46 @@
+{
+  "task_id": "T085",
+  "role": "verifier",
+  "owner": "check_submission",
+  "objective": "核查 E021 新旧 GPU 发页代码、计时及硬件边界",
+  "hypothesis_ids": [],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E027_bandwidth-accounting/README.md",
+    "experiments/E021_software-feed/README.md",
+    "history/survey/README.md"
+  ],
+  "dependencies": [
+    "E027"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": "只读，向协调者反馈",
+  "read_scope": [
+    "experiments/",
+    "history/survey/",
+    "PROJECT.md",
+    "docs/",
+    "calibration/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "max_wall_minutes": 20,
+    "max_disk_gb": 1,
+    "network_allowed": false,
+    "cpu_threads": 2
+  },
+  "deliverables": [
+    "核查 E021 新旧 GPU 发页代码、计时及硬件边界"
+  ],
+  "acceptance_criteria": [
+    "可复现，不覆盖历史结果",
+    "给出可验证的数字、验证范围与限制"
+  ],
+  "on_failure": "保留运行日志及已验证部分，记录阻塞与恢复命令",
+  "handoff": "列出实际命令、退出码、版本、结论、局限",
+  "started_at": "2026-12-17T23:15:07+00:00",
+  "status": "completed",
+  "finished_at": "2026-12-17T23:22:18.477834+00:00",
+  "report": "experiments/E027_bandwidth-accounting/handoff.md"
+}

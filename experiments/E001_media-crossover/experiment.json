@@ -1,0 +1,70 @@
+{
+  "id": "E001",
+  "slug": "media-crossover",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H001 在已指定的硬件网格上，相对于默认 3,072 GB/s、QD=20,000，降低 QD 或总链路带宽至少有一项能反转 SPANN p35 与 IVF p350 的端到端吞吐排序。",
+  "code_paths": [
+    "experiments/E001_media-crossover/code/execute.py",
+    "experiments/E001_media-crossover/code/replay.py",
+    "experiments/E001_media-crossover/code/analyze.py"
+  ],
+  "config_paths": [
+    "experiments/E001_media-crossover/configs/grid.json"
+  ],
+  "analysis_paths": [
+    "experiments/E001_media-crossover/analysis/sweep-001-crossings.csv",
+    "experiments/E001_media-crossover/analysis/sweep-001-paired.csv",
+    "experiments/E001_media-crossover/analysis/sweep-001-metrics.csv",
+    "experiments/E001_media-crossover/figures/sweep-001.png",
+    "experiments/E001_media-crossover/README.md"
+  ],
+  "evidence": [
+    {
+      "id": "F001",
+      "kind": "derived",
+      "claim": "默认配置 3,840 个屏障吻合，两组 IVF 与四组 SPANN 的召回均达到 95%。",
+      "paths": [
+        "experiments/E001_media-crossover/results/sweep-001/raw/stdout.log",
+        "experiments/E001_media-crossover/results/sweep-001/raw/input-sha256.json",
+        "experiments/E001_media-crossover/code/replay.py"
+      ],
+      "scope": "LAION 30M, B4 W1, 7 GiB, fixed GPU + control traces, simulated 16-channel HBF, sweep-001"
+    },
+    {
+      "id": "F002",
+      "kind": "derived",
+      "claim": "35 列表与固定 256 的排序在 QD 320–336 或总链路 66–68 GB/s 之间反转。",
+      "paths": [
+        "experiments/E001_media-crossover/results/sweep-001/raw/ivf350.npz",
+        "experiments/E001_media-crossover/results/sweep-001/raw/spann35.npz",
+        "experiments/E001_media-crossover/code/analyze.py",
+        "experiments/E001_media-crossover/analysis/sweep-001-crossings.csv",
+        "experiments/E001_media-crossover/analysis/sweep-001-metrics.csv"
+      ],
+      "scope": "LAION 30M, B4 W1, 7 GiB, fixed GPU + control traces, simulated 16-channel HBF, sweep-001"
+    },
+    {
+      "id": "F003",
+      "kind": "derived",
+      "claim": "40 列表在更严格召回下的交叉为 QD 384–400、76–80 GB/s，软件计时与抽样会移动临界点。",
+      "paths": [
+        "experiments/E001_media-crossover/results/sweep-001/raw/ivf350.npz",
+        "experiments/E001_media-crossover/results/sweep-001/raw/ivf350-repeat.npz",
+        "experiments/E001_media-crossover/results/sweep-001/raw/spann40.npz",
+        "experiments/E001_media-crossover/results/sweep-001/raw/spann34-solo.npz",
+        "experiments/E001_media-crossover/results/sweep-001/raw/spann34-file.npz",
+        "experiments/E001_media-crossover/results/sweep-001/raw/spann35.npz",
+        "experiments/E001_media-crossover/analysis/sweep-001-crossings.csv",
+        "experiments/E001_media-crossover/analysis/sweep-001-paired.csv",
+        "experiments/E001_media-crossover/code/analyze.py"
+      ],
+      "scope": "LAION 30M, B4 W1, 7 GiB, fixed GPU + control traces, simulated 16-channel HBF, sweep-001"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E001_media-crossover/verification/review.md"
+  }
+}

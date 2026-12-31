@@ -1,0 +1,45 @@
+{
+  "task_id": "T096",
+  "role": "coordinator",
+  "owner": "coordinator",
+  "objective": "GPU 发页、资源预约、采集分析与全局交接",
+  "hypothesis_ids": [
+    "H043"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E029_ivf-device-pages/configs/paired.json"
+  ],
+  "dependencies": [
+    "T093",
+    "T094",
+    "T095"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": "E029 其余文件、PROJECT.md 与任务单",
+  "read_scope": [
+    "experiments/",
+    "build/laion-ivf",
+    "build/tier-frontier"
+  ],
+  "resources": {
+    "gpu_ids": [
+      0
+    ],
+    "max_gpu_hours": 0.5,
+    "network_allowed": true,
+    "cpu_threads": 1
+  },
+  "deliverables": [
+    "experiments/E029_ivf-device-pages/handoff.md"
+  ],
+  "acceptance_criteria": [
+    "同批候选、页和答案可核对，给出验证范围和局限",
+    "原始记录只追加，注明实测与模型边界"
+  ],
+  "on_failure": "保留失败或不支持的配置与原因",
+  "handoff": "experiments/E029_ivf-device-pages/handoff.md",
+  "status": "completed",
+  "report": "experiments/E029_ivf-device-pages/handoff.md",
+  "finished_at": "2026-12-21T21:20:11.827678+00:00"
+}

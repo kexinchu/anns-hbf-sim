@@ -1,0 +1,68 @@
+{
+  "task_id": "T147",
+  "role": "coordinator",
+  "owner": "coordinator",
+  "objective": "同仲裁、时钟、维护及 ANNS 数据集成",
+  "hypothesis_ids": [
+    "H061",
+    "H062",
+    "H063"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E040_sg3-sustain/configs/protocol.md",
+    "experiments/E039_gpu-ftl-sg3/README.md"
+  ],
+  "dependencies": [
+    "T142",
+    "T143",
+    "T144"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "PROJECT.md",
+    "tasks",
+    "README.md",
+    "experiments/README.md",
+    "CMakeLists.txt",
+    "src/sg3*",
+    "src/anns_sg3_replay.cpp",
+    "tests/sg3*",
+    "experiments/E040_sg3-sustain",
+    "docs/SIMULATOR_ARCHITECTURE_ZH.md"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock",
+    "gpu_lock": "build/laion-ivf/scale/data/30m.gpu.lock"
+  },
+  "deliverables": [
+    "experiments/E040_sg3-sustain/README.md"
+  ],
+  "acceptance_criteria": [
+    "逐项核对预登记的相关判据，原始证据可追溯"
+  ],
+  "on_failure": "保留失败记录和触发条件，修复后新建运行再审。",
+  "handoff": "experiments/E040_sg3-sustain/README.md",
+  "status": "completed",
+  "report": "experiments/E040_sg3-sustain/README.md",
+  "started_at": "2026-12-24T03:21:00+00:00",
+  "verification": [
+    "149 项回归通过，时钟与退役检查完成，完整刷新场景均未达到 38k。"
+  ],
+  "review_date": "2026-12-24"
+}

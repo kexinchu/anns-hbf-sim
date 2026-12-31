@@ -1,0 +1,5914 @@
+{
+  "source": "https://huggingface.co/datasets/robro612/scifact_answerai_colbert_small/tree/56439c5e5429f6ac5357786db850a257ef4a771f",
+  "model": "lightonai/answerai-colbert-small-v1@e507cd12947a2b4b52201d150967df3c19a90590",
+  "token_assignment_sha256": "6660e374fe398b3e81db8dc193117bb2d0b3e0c255368868133efa706b5f62a7",
+  "paired_with": "winner_transfer.json",
+  "query_seed": 20261214,
+  "control_selection_seed": 20261215,
+  "n_queries": 64,
+  "pairs": 444,
+  "exactly_length_matched": 443,
+  "maximum_length_difference": 1,
+  "control_selection": "For each unseeded release top-10 in its official rank order, pick the closest token-length document from outside all published top-100 and all 16 seed documents. Use a deterministic independent random permutation to break ties. Sample without replacement within a query. Labels determine evaluation cohorts only, after replaying the unchanged seed and forecast policy.",
+  "scope": "Each paired document contributes the same query positions at 16,384 raw posting entries per position. Count a success if that document's true winning original token lies within the predicted postings. Difference-in-differences = (exact-seed-witness policy minus same-seed centroid policy) on winners, minus the same gain on controls. Bootstrap 5,000 times by whole query, conditional on this one fixed negative sample. Matching conditions only on query and token length; corpus row order and topical/lexical features may differ. This diagnostic does not measure document ranking, candidate discovery recall, or latency.",
+  "multicell_witness_ties": {
+    "winner": 0,
+    "control": 0
+  },
+  "by_token_stratum": {
+    "content": {
+      "witnesses_each": 7377,
+      "winner": {
+        "hits": {
+          "seed_centroid": 3906,
+          "seed_exact": 3930
+        },
+        "hit_rate": {
+          "seed_centroid": 0.5294835298901993,
+          "seed_exact": 0.5327368849125661
+        },
+        "exact_minus_centroid_pp": 0.32533550223668156
+      },
+      "control": {
+        "hits": {
+          "seed_centroid": 1819,
+          "seed_exact": 2450
+        },
+        "hit_rate": {
+          "seed_centroid": 0.24657719940355158,
+          "seed_exact": 0.3321133251999458
+        },
+        "exact_minus_centroid_pp": 8.55361257963942
+      },
+      "difference_in_differences_pp": -8.228277077402739,
+      "query_bootstrap_95_pp": [
+        -11.037242897640953,
+        -5.615869432293873
+      ]
+    },
+    "mask": {
+      "witnesses_each": 4771,
+      "winner": {
+        "hits": {
+          "seed_centroid": 2667,
+          "seed_exact": 4156
+        },
+        "hit_rate": {
+          "seed_centroid": 0.559002305596311,
+          "seed_exact": 0.87109620624607
+        },
+        "exact_minus_centroid_pp": 31.209390064975896
+      },
+      "control": {
+        "hits": {
+          "seed_centroid": 2214,
+          "seed_exact": 4733
+        },
+        "hit_rate": {
+          "seed_centroid": 0.46405365751414795,
+          "seed_exact": 0.9920352127436596
+        },
+        "exact_minus_centroid_pp": 52.79815552295116
+      },
+      "difference_in_differences_pp": -21.588765457975267,
+      "query_bootstrap_95_pp": [
+        -28.776708698883255,
+        -15.18055947656399
+      ]
+    },
+    "other_control": {
+      "witnesses_each": 1332,
+      "winner": {
+        "hits": {
+          "seed_centroid": 1031,
+          "seed_exact": 1048
+        },
+        "hit_rate": {
+          "seed_centroid": 0.774024024024024,
+          "seed_exact": 0.7867867867867868
+        },
+        "exact_minus_centroid_pp": 1.2762762762762763
+      },
+      "control": {
+        "hits": {
+          "seed_centroid": 932,
+          "seed_exact": 1008
+        },
+        "hit_rate": {
+          "seed_centroid": 0.6996996996996997,
+          "seed_exact": 0.7567567567567568
+        },
+        "exact_minus_centroid_pp": 5.7057057057057055
+      },
+      "difference_in_differences_pp": -4.42942942942943,
+      "query_bootstrap_95_pp": [
+        -7.514109013541047,
+        -1.454928259513422
+      ]
+    },
+    "pure_punctuation": {
+      "witnesses_each": 728,
+      "winner": {
+        "hits": {
+          "seed_centroid": 166,
+          "seed_exact": 287
+        },
+        "hit_rate": {
+          "seed_centroid": 0.22802197802197802,
+          "seed_exact": 0.3942307692307692
+        },
+        "exact_minus_centroid_pp": 16.62087912087912
+      },
+      "control": {
+        "hits": {
+          "seed_centroid": 53,
+          "seed_exact": 308
+        },
+        "hit_rate": {
+          "seed_centroid": 0.07280219780219781,
+          "seed_exact": 0.4230769230769231
+        },
+        "exact_minus_centroid_pp": 35.027472527472526
+      },
+      "difference_in_differences_pp": -18.406593406593405,
+      "query_bootstrap_95_pp": [
+        -28.767182640488116,
+        -8.503272671117342
+      ]
+    },
+    "all": {
+      "witnesses_each": 14208,
+      "winner": {
+        "hits": {
+          "seed_centroid": 7770,
+          "seed_exact": 9421
+        },
+        "hit_rate": {
+          "seed_centroid": 0.546875,
+          "seed_exact": 0.6630771396396397
+        },
+        "exact_minus_centroid_pp": 11.620213963963964
+      },
+      "control": {
+        "hits": {
+          "seed_centroid": 5018,
+          "seed_exact": 8499
+        },
+        "hit_rate": {
+          "seed_centroid": 0.3531813063063063,
+          "seed_exact": 0.5981841216216216
+        },
+        "exact_minus_centroid_pp": 24.50028153153153
+      },
+      "difference_in_differences_pp": -12.880067567567568,
+      "query_bootstrap_95_pp": [
+        -15.42010585043372,
+        -10.406177137028108
+      ]
+    }
+  },
+  "query_rows": [
+    {
+      "qid": 182,
+      "winner_ids": [
+        2950,
+        1269,
+        4594,
+        4446,
+        290,
+        2121
+      ],
+      "control_ids": [
+        2761,
+        2194,
+        4710,
+        928,
+        2812,
+        3704
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 72,
+            "seed_centroid": 50,
+            "seed_exact": 44
+          },
+          "mask": {
+            "n": 84,
+            "seed_centroid": 24,
+            "seed_exact": 76
+          },
+          "other_control": {
+            "n": 18,
+            "seed_centroid": 14,
+            "seed_exact": 14
+          },
+          "pure_punctuation": {
+            "n": 18,
+            "seed_centroid": 3,
+            "seed_exact": 5
+          },
+          "all": {
+            "n": 192,
+            "seed_centroid": 91,
+            "seed_exact": 139
+          }
+        },
+        "control": {
+          "content": {
+            "n": 72,
+            "seed_centroid": 25,
+            "seed_exact": 25
+          },
+          "mask": {
+            "n": 84,
+            "seed_centroid": 24,
+            "seed_exact": 84
+          },
+          "other_control": {
+            "n": 18,
+            "seed_centroid": 12,
+            "seed_exact": 12
+          },
+          "pure_punctuation": {
+            "n": 18,
+            "seed_centroid": 2,
+            "seed_exact": 2
+          },
+          "all": {
+            "n": 192,
+            "seed_centroid": 63,
+            "seed_exact": 123
+          }
+        }
+      }
+    },
+    {
+      "qid": 95,
+      "winner_ids": [
+        2098,
+        778,
+        1597,
+        3239,
+        899,
+        369,
+        2603,
+        4724
+      ],
+      "control_ids": [
+        391,
+        247,
+        2415,
+        3358,
+        405,
+        4740,
+        4055,
+        1689
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 104,
+            "seed_centroid": 60,
+            "seed_exact": 57
+          },
+          "mask": {
+            "n": 120,
+            "seed_centroid": 88,
+            "seed_exact": 87
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 18,
+            "seed_exact": 18
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 1,
+            "seed_exact": 3
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 167,
+            "seed_exact": 165
+          }
+        },
+        "control": {
+          "content": {
+            "n": 104,
+            "seed_centroid": 22,
+            "seed_exact": 20
+          },
+          "mask": {
+            "n": 120,
+            "seed_centroid": 40,
+            "seed_exact": 120
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 16,
+            "seed_exact": 16
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 0,
+            "seed_exact": 2
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 78,
+            "seed_exact": 158
+          }
+        }
+      }
+    },
+    {
+      "qid": 55,
+      "winner_ids": [
+        4071,
+        2927,
+        2972,
+        1265,
+        3216,
+        1549,
+        1111,
+        2112,
+        2172
+      ],
+      "control_ids": [
+        2221,
+        1290,
+        2225,
+        1373,
+        2197,
+        1059,
+        5026,
+        2797,
+        1394
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 99,
+            "seed_centroid": 50,
+            "seed_exact": 56
+          },
+          "mask": {
+            "n": 153,
+            "seed_centroid": 89,
+            "seed_exact": 135
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 19,
+            "seed_exact": 19
+          },
+          "pure_punctuation": {
+            "n": 9,
+            "seed_centroid": 1,
+            "seed_exact": 2
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 159,
+            "seed_exact": 212
+          }
+        },
+        "control": {
+          "content": {
+            "n": 99,
+            "seed_centroid": 28,
+            "seed_exact": 39
+          },
+          "mask": {
+            "n": 153,
+            "seed_centroid": 81,
+            "seed_exact": 153
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 18,
+            "seed_exact": 20
+          },
+          "pure_punctuation": {
+            "n": 9,
+            "seed_centroid": 0,
+            "seed_exact": 8
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 127,
+            "seed_exact": 220
+          }
+        }
+      }
+    },
+    {
+      "qid": 116,
+      "winner_ids": [
+        2703
+      ],
+      "control_ids": [
+        940
+      ],
+      "length_abs_difference": [
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 19,
+            "seed_centroid": 11,
+            "seed_exact": 12
+          },
+          "mask": {
+            "n": 9,
+            "seed_centroid": 0,
+            "seed_exact": 4
+          },
+          "other_control": {
+            "n": 3,
+            "seed_centroid": 3,
+            "seed_exact": 2
+          },
+          "pure_punctuation": {
+            "n": 1,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 32,
+            "seed_centroid": 14,
+            "seed_exact": 18
+          }
+        },
+        "control": {
+          "content": {
+            "n": 19,
+            "seed_centroid": 6,
+            "seed_exact": 5
+          },
+          "mask": {
+            "n": 9,
+            "seed_centroid": 0,
+            "seed_exact": 6
+          },
+          "other_control": {
+            "n": 3,
+            "seed_centroid": 2,
+            "seed_exact": 2
+          },
+          "pure_punctuation": {
+            "n": 1,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 32,
+            "seed_centroid": 8,
+            "seed_exact": 13
+          }
+        }
+      }
+    },
+    {
+      "qid": 283,
+      "winner_ids": [
+        4500,
+        2898,
+        3330,
+        4661,
+        2085
+      ],
+      "control_ids": [
+        1939,
+        2156,
+        3149,
+        875,
+        4977
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 105,
+            "seed_centroid": 76,
+            "seed_exact": 76
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 15,
+            "seed_centroid": 12,
+            "seed_exact": 12
+          },
+          "pure_punctuation": {
+            "n": 40,
+            "seed_centroid": 12,
+            "seed_exact": 14
+          },
+          "all": {
+            "n": 160,
+            "seed_centroid": 100,
+            "seed_exact": 102
+          }
+        },
+        "control": {
+          "content": {
+            "n": 105,
+            "seed_centroid": 28,
+            "seed_exact": 31
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 15,
+            "seed_centroid": 10,
+            "seed_exact": 10
+          },
+          "pure_punctuation": {
+            "n": 40,
+            "seed_centroid": 6,
+            "seed_exact": 4
+          },
+          "all": {
+            "n": 160,
+            "seed_centroid": 44,
+            "seed_exact": 45
+          }
+        }
+      }
+    },
+    {
+      "qid": 127,
+      "winner_ids": [
+        4741,
+        471,
+        4865,
+        3149,
+        1559,
+        3383,
+        2635,
+        4676
+      ],
+      "control_ids": [
+        2676,
+        4640,
+        1266,
+        897,
+        1905,
+        4254,
+        3902,
+        3966
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 224,
+            "seed_centroid": 102,
+            "seed_exact": 106
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 17,
+            "seed_exact": 16
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 0,
+            "seed_exact": 3
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 119,
+            "seed_exact": 125
+          }
+        },
+        "control": {
+          "content": {
+            "n": 224,
+            "seed_centroid": 43,
+            "seed_exact": 64
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 17,
+            "seed_exact": 17
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 0,
+            "seed_exact": 7
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 60,
+            "seed_exact": 88
+          }
+        }
+      }
+    },
+    {
+      "qid": 241,
+      "winner_ids": [
+        2495,
+        2724,
+        2513,
+        3291,
+        4208,
+        1604,
+        2585,
+        1814,
+        4866
+      ],
+      "control_ids": [
+        2234,
+        1907,
+        2859,
+        1775,
+        954,
+        4618,
+        645,
+        4174,
+        386
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 108,
+            "seed_centroid": 65,
+            "seed_exact": 71
+          },
+          "mask": {
+            "n": 135,
+            "seed_centroid": 126,
+            "seed_exact": 135
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 19,
+            "seed_exact": 19
+          },
+          "pure_punctuation": {
+            "n": 18,
+            "seed_centroid": 0,
+            "seed_exact": 9
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 210,
+            "seed_exact": 234
+          }
+        },
+        "control": {
+          "content": {
+            "n": 108,
+            "seed_centroid": 41,
+            "seed_exact": 51
+          },
+          "mask": {
+            "n": 135,
+            "seed_centroid": 126,
+            "seed_exact": 135
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 21,
+            "seed_exact": 18
+          },
+          "pure_punctuation": {
+            "n": 18,
+            "seed_centroid": 0,
+            "seed_exact": 13
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 188,
+            "seed_exact": 217
+          }
+        }
+      }
+    },
+    {
+      "qid": 139,
+      "winner_ids": [
+        4892,
+        3672,
+        1626,
+        597,
+        4719,
+        3626,
+        1924,
+        1570
+      ],
+      "control_ids": [
+        3187,
+        999,
+        1062,
+        533,
+        418,
+        3284,
+        1067,
+        5132
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 56,
+            "seed_centroid": 33,
+            "seed_exact": 32
+          },
+          "mask": {
+            "n": 168,
+            "seed_centroid": 94,
+            "seed_exact": 159
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 18,
+            "seed_exact": 19
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 2,
+            "seed_exact": 2
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 147,
+            "seed_exact": 212
+          }
+        },
+        "control": {
+          "content": {
+            "n": 56,
+            "seed_centroid": 9,
+            "seed_exact": 10
+          },
+          "mask": {
+            "n": 168,
+            "seed_centroid": 80,
+            "seed_exact": 168
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 16,
+            "seed_exact": 17
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 105,
+            "seed_exact": 195
+          }
+        }
+      }
+    },
+    {
+      "qid": 232,
+      "winner_ids": [
+        1731,
+        2522,
+        2507,
+        1839,
+        2700,
+        2622,
+        2119
+      ],
+      "control_ids": [
+        2730,
+        3975,
+        2210,
+        1717,
+        1853,
+        568,
+        1077
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 161,
+            "seed_centroid": 109,
+            "seed_exact": 94
+          },
+          "mask": {
+            "n": 35,
+            "seed_centroid": 16,
+            "seed_exact": 18
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 14,
+            "seed_exact": 19
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 2,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 141,
+            "seed_exact": 131
+          }
+        },
+        "control": {
+          "content": {
+            "n": 161,
+            "seed_centroid": 30,
+            "seed_exact": 49
+          },
+          "mask": {
+            "n": 35,
+            "seed_centroid": 0,
+            "seed_exact": 35
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 14,
+            "seed_exact": 17
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 0,
+            "seed_exact": 2
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 44,
+            "seed_exact": 103
+          }
+        }
+      }
+    },
+    {
+      "qid": 131,
+      "winner_ids": [
+        4498,
+        5001,
+        5090,
+        3802,
+        4019,
+        1217,
+        1022
+      ],
+      "control_ids": [
+        2927,
+        3601,
+        3867,
+        4882,
+        268,
+        5028,
+        28
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 161,
+            "seed_centroid": 87,
+            "seed_exact": 87
+          },
+          "mask": {
+            "n": 35,
+            "seed_centroid": 11,
+            "seed_exact": 17
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 20,
+            "seed_exact": 20
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 1,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 119,
+            "seed_exact": 125
+          }
+        },
+        "control": {
+          "content": {
+            "n": 161,
+            "seed_centroid": 33,
+            "seed_exact": 33
+          },
+          "mask": {
+            "n": 35,
+            "seed_centroid": 35,
+            "seed_exact": 20
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 14,
+            "seed_exact": 14
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 82,
+            "seed_exact": 67
+          }
+        }
+      }
+    },
+    {
+      "qid": 102,
+      "winner_ids": [
+        2838,
+        500,
+        1750,
+        1747,
+        4023
+      ],
+      "control_ids": [
+        2240,
+        4057,
+        3531,
+        4163,
+        4546
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 75,
+            "seed_centroid": 38,
+            "seed_exact": 33
+          },
+          "mask": {
+            "n": 60,
+            "seed_centroid": 23,
+            "seed_exact": 60
+          },
+          "other_control": {
+            "n": 15,
+            "seed_centroid": 13,
+            "seed_exact": 13
+          },
+          "pure_punctuation": {
+            "n": 10,
+            "seed_centroid": 5,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 160,
+            "seed_centroid": 79,
+            "seed_exact": 107
+          }
+        },
+        "control": {
+          "content": {
+            "n": 75,
+            "seed_centroid": 8,
+            "seed_exact": 10
+          },
+          "mask": {
+            "n": 60,
+            "seed_centroid": 15,
+            "seed_exact": 60
+          },
+          "other_control": {
+            "n": 15,
+            "seed_centroid": 10,
+            "seed_exact": 10
+          },
+          "pure_punctuation": {
+            "n": 10,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 160,
+            "seed_centroid": 33,
+            "seed_exact": 80
+          }
+        }
+      }
+    },
+    {
+      "qid": 191,
+      "winner_ids": [
+        4090,
+        765,
+        3028,
+        208,
+        5028,
+        1110,
+        3733
+      ],
+      "control_ids": [
+        2062,
+        2347,
+        4372,
+        1432,
+        923,
+        4159,
+        3293
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 49,
+            "seed_centroid": 33,
+            "seed_exact": 35
+          },
+          "mask": {
+            "n": 147,
+            "seed_centroid": 139,
+            "seed_exact": 139
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 18,
+            "seed_exact": 19
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 1,
+            "seed_exact": 5
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 191,
+            "seed_exact": 198
+          }
+        },
+        "control": {
+          "content": {
+            "n": 49,
+            "seed_centroid": 6,
+            "seed_exact": 13
+          },
+          "mask": {
+            "n": 147,
+            "seed_centroid": 147,
+            "seed_exact": 147
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 14,
+            "seed_exact": 21
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 0,
+            "seed_exact": 7
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 167,
+            "seed_exact": 188
+          }
+        }
+      }
+    },
+    {
+      "qid": 254,
+      "winner_ids": [
+        3948,
+        3269,
+        64,
+        4616,
+        4167,
+        3409,
+        1653,
+        724,
+        1770
+      ],
+      "control_ids": [
+        3466,
+        678,
+        2693,
+        893,
+        533,
+        3722,
+        955,
+        184,
+        2242
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 252,
+            "seed_centroid": 87,
+            "seed_exact": 55
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 20,
+            "seed_exact": 20
+          },
+          "pure_punctuation": {
+            "n": 9,
+            "seed_centroid": 3,
+            "seed_exact": 3
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 110,
+            "seed_exact": 78
+          }
+        },
+        "control": {
+          "content": {
+            "n": 252,
+            "seed_centroid": 51,
+            "seed_exact": 65
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 23,
+            "seed_exact": 23
+          },
+          "pure_punctuation": {
+            "n": 9,
+            "seed_centroid": 1,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 75,
+            "seed_exact": 89
+          }
+        }
+      }
+    },
+    {
+      "qid": 61,
+      "winner_ids": [
+        175,
+        4529,
+        4314,
+        2126,
+        4410,
+        4114,
+        3792,
+        554,
+        3826,
+        744
+      ],
+      "control_ids": [
+        246,
+        3044,
+        2134,
+        553,
+        3274,
+        4606,
+        1944,
+        2228,
+        527,
+        4713
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 50,
+            "seed_centroid": 29,
+            "seed_exact": 19
+          },
+          "mask": {
+            "n": 230,
+            "seed_centroid": 230,
+            "seed_exact": 230
+          },
+          "other_control": {
+            "n": 30,
+            "seed_centroid": 23,
+            "seed_exact": 23
+          },
+          "pure_punctuation": {
+            "n": 10,
+            "seed_centroid": 1,
+            "seed_exact": 6
+          },
+          "all": {
+            "n": 320,
+            "seed_centroid": 283,
+            "seed_exact": 278
+          }
+        },
+        "control": {
+          "content": {
+            "n": 50,
+            "seed_centroid": 16,
+            "seed_exact": 16
+          },
+          "mask": {
+            "n": 230,
+            "seed_centroid": 230,
+            "seed_exact": 230
+          },
+          "other_control": {
+            "n": 30,
+            "seed_centroid": 21,
+            "seed_exact": 26
+          },
+          "pure_punctuation": {
+            "n": 10,
+            "seed_centroid": 0,
+            "seed_exact": 10
+          },
+          "all": {
+            "n": 320,
+            "seed_centroid": 267,
+            "seed_exact": 282
+          }
+        }
+      }
+    },
+    {
+      "qid": 142,
+      "winner_ids": [
+        213,
+        2222,
+        3814,
+        4909,
+        4709,
+        4408,
+        3262,
+        4156,
+        465,
+        334
+      ],
+      "control_ids": [
+        2393,
+        4469,
+        4436,
+        3314,
+        740,
+        3152,
+        2987,
+        3281,
+        4307,
+        4378
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 140,
+            "seed_centroid": 85,
+            "seed_exact": 98
+          },
+          "mask": {
+            "n": 140,
+            "seed_centroid": 134,
+            "seed_exact": 134
+          },
+          "other_control": {
+            "n": 30,
+            "seed_centroid": 22,
+            "seed_exact": 22
+          },
+          "pure_punctuation": {
+            "n": 10,
+            "seed_centroid": 0,
+            "seed_exact": 8
+          },
+          "all": {
+            "n": 320,
+            "seed_centroid": 241,
+            "seed_exact": 262
+          }
+        },
+        "control": {
+          "content": {
+            "n": 140,
+            "seed_centroid": 59,
+            "seed_exact": 70
+          },
+          "mask": {
+            "n": 140,
+            "seed_centroid": 140,
+            "seed_exact": 140
+          },
+          "other_control": {
+            "n": 30,
+            "seed_centroid": 20,
+            "seed_exact": 29
+          },
+          "pure_punctuation": {
+            "n": 10,
+            "seed_centroid": 0,
+            "seed_exact": 10
+          },
+          "all": {
+            "n": 320,
+            "seed_centroid": 219,
+            "seed_exact": 249
+          }
+        }
+      }
+    },
+    {
+      "qid": 145,
+      "winner_ids": [
+        2874,
+        154,
+        434,
+        1489,
+        3176,
+        4232,
+        4896,
+        1804,
+        4788,
+        1197
+      ],
+      "control_ids": [
+        4166,
+        3178,
+        3421,
+        2989,
+        2267,
+        1324,
+        1802,
+        3781,
+        2131,
+        3146
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 240,
+            "seed_centroid": 92,
+            "seed_exact": 126
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 30,
+            "seed_centroid": 21,
+            "seed_exact": 21
+          },
+          "pure_punctuation": {
+            "n": 50,
+            "seed_centroid": 11,
+            "seed_exact": 22
+          },
+          "all": {
+            "n": 320,
+            "seed_centroid": 124,
+            "seed_exact": 169
+          }
+        },
+        "control": {
+          "content": {
+            "n": 240,
+            "seed_centroid": 65,
+            "seed_exact": 138
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 30,
+            "seed_centroid": 23,
+            "seed_exact": 23
+          },
+          "pure_punctuation": {
+            "n": 50,
+            "seed_centroid": 8,
+            "seed_exact": 17
+          },
+          "all": {
+            "n": 320,
+            "seed_centroid": 96,
+            "seed_exact": 178
+          }
+        }
+      }
+    },
+    {
+      "qid": 166,
+      "winner_ids": [
+        4217,
+        2646,
+        4056,
+        4763,
+        4697
+      ],
+      "control_ids": [
+        4494,
+        3936,
+        4588,
+        4596,
+        4983
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 125,
+            "seed_centroid": 51,
+            "seed_exact": 61
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 15,
+            "seed_centroid": 13,
+            "seed_exact": 10
+          },
+          "pure_punctuation": {
+            "n": 20,
+            "seed_centroid": 3,
+            "seed_exact": 2
+          },
+          "all": {
+            "n": 160,
+            "seed_centroid": 67,
+            "seed_exact": 73
+          }
+        },
+        "control": {
+          "content": {
+            "n": 125,
+            "seed_centroid": 30,
+            "seed_exact": 33
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 15,
+            "seed_centroid": 10,
+            "seed_exact": 10
+          },
+          "pure_punctuation": {
+            "n": 20,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 160,
+            "seed_centroid": 40,
+            "seed_exact": 43
+          }
+        }
+      }
+    },
+    {
+      "qid": 260,
+      "winner_ids": [
+        820,
+        1095,
+        225,
+        840,
+        2591,
+        4858,
+        2441,
+        185,
+        3654
+      ],
+      "control_ids": [
+        4269,
+        61,
+        4523,
+        1172,
+        2846,
+        1078,
+        2529,
+        381,
+        3414
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 189,
+            "seed_centroid": 86,
+            "seed_exact": 87
+          },
+          "mask": {
+            "n": 54,
+            "seed_centroid": 6,
+            "seed_exact": 42
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 23,
+            "seed_exact": 21
+          },
+          "pure_punctuation": {
+            "n": 18,
+            "seed_centroid": 4,
+            "seed_exact": 8
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 119,
+            "seed_exact": 158
+          }
+        },
+        "control": {
+          "content": {
+            "n": 189,
+            "seed_centroid": 43,
+            "seed_exact": 57
+          },
+          "mask": {
+            "n": 54,
+            "seed_centroid": 0,
+            "seed_exact": 54
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 19,
+            "seed_exact": 24
+          },
+          "pure_punctuation": {
+            "n": 18,
+            "seed_centroid": 0,
+            "seed_exact": 18
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 62,
+            "seed_exact": 153
+          }
+        }
+      }
+    },
+    {
+      "qid": 77,
+      "winner_ids": [
+        344,
+        3015,
+        30
+      ],
+      "control_ids": [
+        1802,
+        4847,
+        1419
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 69,
+            "seed_centroid": 36,
+            "seed_exact": 37
+          },
+          "mask": {
+            "n": 15,
+            "seed_centroid": 0,
+            "seed_exact": 15
+          },
+          "other_control": {
+            "n": 9,
+            "seed_centroid": 8,
+            "seed_exact": 7
+          },
+          "pure_punctuation": {
+            "n": 3,
+            "seed_centroid": 0,
+            "seed_exact": 2
+          },
+          "all": {
+            "n": 96,
+            "seed_centroid": 44,
+            "seed_exact": 61
+          }
+        },
+        "control": {
+          "content": {
+            "n": 69,
+            "seed_centroid": 19,
+            "seed_exact": 22
+          },
+          "mask": {
+            "n": 15,
+            "seed_centroid": 0,
+            "seed_exact": 15
+          },
+          "other_control": {
+            "n": 9,
+            "seed_centroid": 8,
+            "seed_exact": 6
+          },
+          "pure_punctuation": {
+            "n": 3,
+            "seed_centroid": 0,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 96,
+            "seed_centroid": 27,
+            "seed_exact": 44
+          }
+        }
+      }
+    },
+    {
+      "qid": 255,
+      "winner_ids": [
+        3345,
+        3199,
+        4068,
+        1259,
+        1818,
+        339,
+        4505,
+        1065,
+        1359,
+        3058
+      ],
+      "control_ids": [
+        2960,
+        5052,
+        4522,
+        999,
+        4714,
+        1020,
+        3260,
+        3278,
+        4292,
+        1334
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 180,
+            "seed_centroid": 84,
+            "seed_exact": 107
+          },
+          "mask": {
+            "n": 100,
+            "seed_centroid": 22,
+            "seed_exact": 95
+          },
+          "other_control": {
+            "n": 30,
+            "seed_centroid": 25,
+            "seed_exact": 20
+          },
+          "pure_punctuation": {
+            "n": 10,
+            "seed_centroid": 3,
+            "seed_exact": 3
+          },
+          "all": {
+            "n": 320,
+            "seed_centroid": 134,
+            "seed_exact": 225
+          }
+        },
+        "control": {
+          "content": {
+            "n": 180,
+            "seed_centroid": 58,
+            "seed_exact": 76
+          },
+          "mask": {
+            "n": 100,
+            "seed_centroid": 0,
+            "seed_exact": 100
+          },
+          "other_control": {
+            "n": 30,
+            "seed_centroid": 21,
+            "seed_exact": 21
+          },
+          "pure_punctuation": {
+            "n": 10,
+            "seed_centroid": 0,
+            "seed_exact": 9
+          },
+          "all": {
+            "n": 320,
+            "seed_centroid": 79,
+            "seed_exact": 206
+          }
+        }
+      }
+    },
+    {
+      "qid": 48,
+      "winner_ids": [
+        328,
+        129,
+        3031,
+        3867,
+        1328,
+        2391,
+        5052
+      ],
+      "control_ids": [
+        3249,
+        2123,
+        4529,
+        1241,
+        1232,
+        2156,
+        3780
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 98,
+            "seed_centroid": 67,
+            "seed_exact": 73
+          },
+          "mask": {
+            "n": 98,
+            "seed_centroid": 73,
+            "seed_exact": 82
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 16,
+            "seed_exact": 16
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 4,
+            "seed_exact": 4
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 160,
+            "seed_exact": 175
+          }
+        },
+        "control": {
+          "content": {
+            "n": 98,
+            "seed_centroid": 32,
+            "seed_exact": 47
+          },
+          "mask": {
+            "n": 98,
+            "seed_centroid": 28,
+            "seed_exact": 98
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 14,
+            "seed_exact": 15
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 74,
+            "seed_exact": 160
+          }
+        }
+      }
+    },
+    {
+      "qid": 18,
+      "winner_ids": [
+        3232,
+        4530,
+        2027,
+        1716,
+        3891,
+        3837,
+        2118,
+        2279
+      ],
+      "control_ids": [
+        2447,
+        1873,
+        843,
+        2214,
+        4133,
+        3557,
+        4165,
+        4996
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 120,
+            "seed_centroid": 60,
+            "seed_exact": 62
+          },
+          "mask": {
+            "n": 104,
+            "seed_centroid": 34,
+            "seed_exact": 94
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 16,
+            "seed_exact": 19
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 0,
+            "seed_exact": 7
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 110,
+            "seed_exact": 182
+          }
+        },
+        "control": {
+          "content": {
+            "n": 120,
+            "seed_centroid": 42,
+            "seed_exact": 49
+          },
+          "mask": {
+            "n": 104,
+            "seed_centroid": 24,
+            "seed_exact": 104
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 16,
+            "seed_exact": 19
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 0,
+            "seed_exact": 8
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 82,
+            "seed_exact": 180
+          }
+        }
+      }
+    },
+    {
+      "qid": 57,
+      "winner_ids": [
+        3670,
+        4532,
+        3695,
+        2448,
+        3441,
+        260,
+        3937,
+        872
+      ],
+      "control_ids": [
+        2822,
+        3281,
+        654,
+        2256,
+        2058,
+        1360,
+        2661,
+        537
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 96,
+            "seed_centroid": 51,
+            "seed_exact": 59
+          },
+          "mask": {
+            "n": 120,
+            "seed_centroid": 41,
+            "seed_exact": 110
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 17,
+            "seed_exact": 16
+          },
+          "pure_punctuation": {
+            "n": 16,
+            "seed_centroid": 7,
+            "seed_exact": 7
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 116,
+            "seed_exact": 192
+          }
+        },
+        "control": {
+          "content": {
+            "n": 96,
+            "seed_centroid": 35,
+            "seed_exact": 41
+          },
+          "mask": {
+            "n": 120,
+            "seed_centroid": 24,
+            "seed_exact": 120
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 16,
+            "seed_exact": 19
+          },
+          "pure_punctuation": {
+            "n": 16,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 75,
+            "seed_exact": 180
+          }
+        }
+      }
+    },
+    {
+      "qid": 284,
+      "winner_ids": [
+        4023,
+        4896,
+        3020,
+        3656,
+        879,
+        2737
+      ],
+      "control_ids": [
+        1898,
+        1862,
+        1691,
+        3621,
+        153,
+        1013
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 72,
+            "seed_centroid": 45,
+            "seed_exact": 45
+          },
+          "mask": {
+            "n": 96,
+            "seed_centroid": 41,
+            "seed_exact": 71
+          },
+          "other_control": {
+            "n": 18,
+            "seed_centroid": 16,
+            "seed_exact": 16
+          },
+          "pure_punctuation": {
+            "n": 6,
+            "seed_centroid": 2,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 192,
+            "seed_centroid": 104,
+            "seed_exact": 133
+          }
+        },
+        "control": {
+          "content": {
+            "n": 72,
+            "seed_centroid": 27,
+            "seed_exact": 25
+          },
+          "mask": {
+            "n": 96,
+            "seed_centroid": 31,
+            "seed_exact": 96
+          },
+          "other_control": {
+            "n": 18,
+            "seed_centroid": 13,
+            "seed_exact": 13
+          },
+          "pure_punctuation": {
+            "n": 6,
+            "seed_centroid": 0,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 192,
+            "seed_centroid": 71,
+            "seed_exact": 135
+          }
+        }
+      }
+    },
+    {
+      "qid": 167,
+      "winner_ids": [
+        1157,
+        3246,
+        1814,
+        3406,
+        1802
+      ],
+      "control_ids": [
+        4889,
+        35,
+        2414,
+        1264,
+        246
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 115,
+            "seed_centroid": 78,
+            "seed_exact": 76
+          },
+          "mask": {
+            "n": 20,
+            "seed_centroid": 0,
+            "seed_exact": 16
+          },
+          "other_control": {
+            "n": 15,
+            "seed_centroid": 13,
+            "seed_exact": 13
+          },
+          "pure_punctuation": {
+            "n": 10,
+            "seed_centroid": 5,
+            "seed_exact": 7
+          },
+          "all": {
+            "n": 160,
+            "seed_centroid": 96,
+            "seed_exact": 112
+          }
+        },
+        "control": {
+          "content": {
+            "n": 115,
+            "seed_centroid": 28,
+            "seed_exact": 42
+          },
+          "mask": {
+            "n": 20,
+            "seed_centroid": 0,
+            "seed_exact": 20
+          },
+          "other_control": {
+            "n": 15,
+            "seed_centroid": 11,
+            "seed_exact": 11
+          },
+          "pure_punctuation": {
+            "n": 10,
+            "seed_centroid": 1,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 160,
+            "seed_centroid": 40,
+            "seed_exact": 74
+          }
+        }
+      }
+    },
+    {
+      "qid": 216,
+      "winner_ids": [
+        215,
+        4245,
+        1938,
+        5180,
+        317,
+        1713,
+        4911
+      ],
+      "control_ids": [
+        2199,
+        962,
+        3597,
+        1252,
+        147,
+        1819,
+        4449
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 105,
+            "seed_centroid": 42,
+            "seed_exact": 36
+          },
+          "mask": {
+            "n": 98,
+            "seed_centroid": 59,
+            "seed_exact": 52
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 16,
+            "seed_exact": 16
+          },
+          "pure_punctuation": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 117,
+            "seed_exact": 104
+          }
+        },
+        "control": {
+          "content": {
+            "n": 105,
+            "seed_centroid": 21,
+            "seed_exact": 23
+          },
+          "mask": {
+            "n": 98,
+            "seed_centroid": 35,
+            "seed_exact": 94
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 16,
+            "seed_exact": 16
+          },
+          "pure_punctuation": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 72,
+            "seed_exact": 133
+          }
+        }
+      }
+    },
+    {
+      "qid": 20,
+      "winner_ids": [],
+      "control_ids": [],
+      "length_abs_difference": [],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "pure_punctuation": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          }
+        },
+        "control": {
+          "content": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "pure_punctuation": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          }
+        }
+      }
+    },
+    {
+      "qid": 212,
+      "winner_ids": [
+        2617,
+        2614,
+        4377,
+        1650,
+        2076,
+        3571,
+        4270,
+        2468,
+        883
+      ],
+      "control_ids": [
+        3685,
+        916,
+        2774,
+        881,
+        4780,
+        1831,
+        3702,
+        2231,
+        3748
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 189,
+            "seed_centroid": 82,
+            "seed_exact": 71
+          },
+          "mask": {
+            "n": 63,
+            "seed_centroid": 0,
+            "seed_exact": 53
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 19,
+            "seed_exact": 21
+          },
+          "pure_punctuation": {
+            "n": 9,
+            "seed_centroid": 0,
+            "seed_exact": 3
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 101,
+            "seed_exact": 148
+          }
+        },
+        "control": {
+          "content": {
+            "n": 189,
+            "seed_centroid": 36,
+            "seed_exact": 33
+          },
+          "mask": {
+            "n": 63,
+            "seed_centroid": 0,
+            "seed_exact": 63
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 18,
+            "seed_exact": 18
+          },
+          "pure_punctuation": {
+            "n": 9,
+            "seed_centroid": 0,
+            "seed_exact": 7
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 54,
+            "seed_exact": 121
+          }
+        }
+      }
+    },
+    {
+      "qid": 174,
+      "winner_ids": [
+        4229,
+        2765,
+        743,
+        3482,
+        1439,
+        3810,
+        3103,
+        2594
+      ],
+      "control_ids": [
+        2827,
+        4348,
+        1173,
+        221,
+        4062,
+        4247,
+        4834,
+        667
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 88,
+            "seed_centroid": 42,
+            "seed_exact": 41
+          },
+          "mask": {
+            "n": 136,
+            "seed_centroid": 64,
+            "seed_exact": 112
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 19,
+            "seed_exact": 19
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 0,
+            "seed_exact": 2
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 125,
+            "seed_exact": 174
+          }
+        },
+        "control": {
+          "content": {
+            "n": 88,
+            "seed_centroid": 20,
+            "seed_exact": 27
+          },
+          "mask": {
+            "n": 136,
+            "seed_centroid": 56,
+            "seed_exact": 136
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 16,
+            "seed_exact": 16
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 92,
+            "seed_exact": 179
+          }
+        }
+      }
+    },
+    {
+      "qid": 163,
+      "winner_ids": [
+        1812,
+        1202,
+        2299,
+        3759
+      ],
+      "control_ids": [
+        3074,
+        2612,
+        1167,
+        4775
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 112,
+            "seed_centroid": 62,
+            "seed_exact": 75
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 12,
+            "seed_centroid": 10,
+            "seed_exact": 11
+          },
+          "pure_punctuation": {
+            "n": 4,
+            "seed_centroid": 3,
+            "seed_exact": 3
+          },
+          "all": {
+            "n": 128,
+            "seed_centroid": 75,
+            "seed_exact": 89
+          }
+        },
+        "control": {
+          "content": {
+            "n": 112,
+            "seed_centroid": 21,
+            "seed_exact": 29
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 12,
+            "seed_centroid": 8,
+            "seed_exact": 8
+          },
+          "pure_punctuation": {
+            "n": 4,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 128,
+            "seed_centroid": 29,
+            "seed_exact": 37
+          }
+        }
+      }
+    },
+    {
+      "qid": 113,
+      "winner_ids": [
+        3983,
+        4889,
+        1626,
+        4892,
+        2230,
+        3987,
+        1137
+      ],
+      "control_ids": [
+        4151,
+        3253,
+        2480,
+        1307,
+        1467,
+        4452,
+        846
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 70,
+            "seed_centroid": 45,
+            "seed_exact": 44
+          },
+          "mask": {
+            "n": 126,
+            "seed_centroid": 63,
+            "seed_exact": 126
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 20,
+            "seed_exact": 15
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 3,
+            "seed_exact": 3
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 131,
+            "seed_exact": 188
+          }
+        },
+        "control": {
+          "content": {
+            "n": 70,
+            "seed_centroid": 25,
+            "seed_exact": 27
+          },
+          "mask": {
+            "n": 126,
+            "seed_centroid": 67,
+            "seed_exact": 126
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 14,
+            "seed_exact": 15
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 106,
+            "seed_exact": 168
+          }
+        }
+      }
+    },
+    {
+      "qid": 175,
+      "winner_ids": [
+        966,
+        1314,
+        2127,
+        2171,
+        3510,
+        2167,
+        447,
+        3521,
+        1990
+      ],
+      "control_ids": [
+        1978,
+        2026,
+        4425,
+        1838,
+        2935,
+        2103,
+        879,
+        2166,
+        76
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 189,
+            "seed_centroid": 100,
+            "seed_exact": 94
+          },
+          "mask": {
+            "n": 63,
+            "seed_centroid": 0,
+            "seed_exact": 63
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 25,
+            "seed_exact": 25
+          },
+          "pure_punctuation": {
+            "n": 9,
+            "seed_centroid": 0,
+            "seed_exact": 4
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 125,
+            "seed_exact": 186
+          }
+        },
+        "control": {
+          "content": {
+            "n": 189,
+            "seed_centroid": 38,
+            "seed_exact": 55
+          },
+          "mask": {
+            "n": 63,
+            "seed_centroid": 0,
+            "seed_exact": 63
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 19,
+            "seed_exact": 19
+          },
+          "pure_punctuation": {
+            "n": 9,
+            "seed_centroid": 0,
+            "seed_exact": 9
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 57,
+            "seed_exact": 146
+          }
+        }
+      }
+    },
+    {
+      "qid": 27,
+      "winner_ids": [
+        2684,
+        3357,
+        5064,
+        3260,
+        5117,
+        1365,
+        3836
+      ],
+      "control_ids": [
+        510,
+        527,
+        463,
+        795,
+        3491,
+        3743,
+        2990
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 105,
+            "seed_centroid": 33,
+            "seed_exact": 29
+          },
+          "mask": {
+            "n": 91,
+            "seed_centroid": 91,
+            "seed_exact": 90
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 16,
+            "seed_exact": 16
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 0,
+            "seed_exact": 6
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 140,
+            "seed_exact": 141
+          }
+        },
+        "control": {
+          "content": {
+            "n": 105,
+            "seed_centroid": 16,
+            "seed_exact": 22
+          },
+          "mask": {
+            "n": 91,
+            "seed_centroid": 91,
+            "seed_exact": 91
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 14,
+            "seed_exact": 20
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 0,
+            "seed_exact": 7
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 121,
+            "seed_exact": 140
+          }
+        }
+      }
+    },
+    {
+      "qid": 295,
+      "winner_ids": [
+        2613,
+        2259,
+        3843
+      ],
+      "control_ids": [
+        4926,
+        4992,
+        1590
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 48,
+            "seed_centroid": 34,
+            "seed_exact": 40
+          },
+          "mask": {
+            "n": 36,
+            "seed_centroid": 25,
+            "seed_exact": 25
+          },
+          "other_control": {
+            "n": 9,
+            "seed_centroid": 9,
+            "seed_exact": 9
+          },
+          "pure_punctuation": {
+            "n": 3,
+            "seed_centroid": 1,
+            "seed_exact": 2
+          },
+          "all": {
+            "n": 96,
+            "seed_centroid": 69,
+            "seed_exact": 76
+          }
+        },
+        "control": {
+          "content": {
+            "n": 48,
+            "seed_centroid": 9,
+            "seed_exact": 10
+          },
+          "mask": {
+            "n": 36,
+            "seed_centroid": 6,
+            "seed_exact": 20
+          },
+          "other_control": {
+            "n": 9,
+            "seed_centroid": 6,
+            "seed_exact": 6
+          },
+          "pure_punctuation": {
+            "n": 3,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 96,
+            "seed_centroid": 21,
+            "seed_exact": 36
+          }
+        }
+      }
+    },
+    {
+      "qid": 209,
+      "winner_ids": [],
+      "control_ids": [],
+      "length_abs_difference": [],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "pure_punctuation": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          }
+        },
+        "control": {
+          "content": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "pure_punctuation": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          }
+        }
+      }
+    },
+    {
+      "qid": 141,
+      "winner_ids": [
+        1335,
+        4408,
+        1812,
+        2718,
+        708,
+        334,
+        2140
+      ],
+      "control_ids": [
+        2563,
+        3232,
+        2773,
+        3354,
+        3985,
+        3368,
+        83
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 119,
+            "seed_centroid": 63,
+            "seed_exact": 69
+          },
+          "mask": {
+            "n": 77,
+            "seed_centroid": 77,
+            "seed_exact": 77
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 15,
+            "seed_exact": 19
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 7,
+            "seed_exact": 7
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 162,
+            "seed_exact": 172
+          }
+        },
+        "control": {
+          "content": {
+            "n": 119,
+            "seed_centroid": 56,
+            "seed_exact": 68
+          },
+          "mask": {
+            "n": 77,
+            "seed_centroid": 77,
+            "seed_exact": 77
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 14,
+            "seed_exact": 21
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 7,
+            "seed_exact": 7
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 154,
+            "seed_exact": 173
+          }
+        }
+      }
+    },
+    {
+      "qid": 235,
+      "winner_ids": [
+        971,
+        4613,
+        1423,
+        954
+      ],
+      "control_ids": [
+        3434,
+        4423,
+        2109,
+        272
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 60,
+            "seed_centroid": 34,
+            "seed_exact": 42
+          },
+          "mask": {
+            "n": 52,
+            "seed_centroid": 21,
+            "seed_exact": 52
+          },
+          "other_control": {
+            "n": 12,
+            "seed_centroid": 11,
+            "seed_exact": 11
+          },
+          "pure_punctuation": {
+            "n": 4,
+            "seed_centroid": 4,
+            "seed_exact": 4
+          },
+          "all": {
+            "n": 128,
+            "seed_centroid": 70,
+            "seed_exact": 109
+          }
+        },
+        "control": {
+          "content": {
+            "n": 60,
+            "seed_centroid": 13,
+            "seed_exact": 26
+          },
+          "mask": {
+            "n": 52,
+            "seed_centroid": 12,
+            "seed_exact": 52
+          },
+          "other_control": {
+            "n": 12,
+            "seed_centroid": 8,
+            "seed_exact": 9
+          },
+          "pure_punctuation": {
+            "n": 4,
+            "seed_centroid": 0,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 128,
+            "seed_centroid": 33,
+            "seed_exact": 88
+          }
+        }
+      }
+    },
+    {
+      "qid": 99,
+      "winner_ids": [
+        2784,
+        3662,
+        1145,
+        3950,
+        4938,
+        3652,
+        3059,
+        4573
+      ],
+      "control_ids": [
+        3008,
+        1755,
+        418,
+        1436,
+        851,
+        1823,
+        4141,
+        4856
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 64,
+            "seed_centroid": 38,
+            "seed_exact": 35
+          },
+          "mask": {
+            "n": 160,
+            "seed_centroid": 99,
+            "seed_exact": 149
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 22,
+            "seed_exact": 22
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 3,
+            "seed_exact": 3
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 162,
+            "seed_exact": 209
+          }
+        },
+        "control": {
+          "content": {
+            "n": 64,
+            "seed_centroid": 10,
+            "seed_exact": 11
+          },
+          "mask": {
+            "n": 160,
+            "seed_centroid": 88,
+            "seed_exact": 160
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 16,
+            "seed_exact": 16
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 0,
+            "seed_exact": 8
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 114,
+            "seed_exact": 195
+          }
+        }
+      }
+    },
+    {
+      "qid": 34,
+      "winner_ids": [
+        438,
+        1362,
+        2757
+      ],
+      "control_ids": [
+        4390,
+        215,
+        132
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 81,
+            "seed_centroid": 40,
+            "seed_exact": 37
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 9,
+            "seed_centroid": 7,
+            "seed_exact": 7
+          },
+          "pure_punctuation": {
+            "n": 6,
+            "seed_centroid": 3,
+            "seed_exact": 4
+          },
+          "all": {
+            "n": 96,
+            "seed_centroid": 50,
+            "seed_exact": 48
+          }
+        },
+        "control": {
+          "content": {
+            "n": 81,
+            "seed_centroid": 20,
+            "seed_exact": 19
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 9,
+            "seed_centroid": 6,
+            "seed_exact": 6
+          },
+          "pure_punctuation": {
+            "n": 6,
+            "seed_centroid": 1,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 96,
+            "seed_centroid": 27,
+            "seed_exact": 26
+          }
+        }
+      }
+    },
+    {
+      "qid": 240,
+      "winner_ids": [
+        148,
+        350,
+        4093,
+        1445,
+        1305,
+        1386,
+        297,
+        5039,
+        4796
+      ],
+      "control_ids": [
+        1638,
+        3543,
+        4608,
+        416,
+        855,
+        2355,
+        346,
+        186,
+        571
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 153,
+            "seed_centroid": 80,
+            "seed_exact": 94
+          },
+          "mask": {
+            "n": 99,
+            "seed_centroid": 35,
+            "seed_exact": 75
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 20,
+            "seed_exact": 21
+          },
+          "pure_punctuation": {
+            "n": 9,
+            "seed_centroid": 4,
+            "seed_exact": 5
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 139,
+            "seed_exact": 195
+          }
+        },
+        "control": {
+          "content": {
+            "n": 153,
+            "seed_centroid": 46,
+            "seed_exact": 75
+          },
+          "mask": {
+            "n": 99,
+            "seed_centroid": 9,
+            "seed_exact": 99
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 18,
+            "seed_exact": 27
+          },
+          "pure_punctuation": {
+            "n": 9,
+            "seed_centroid": 0,
+            "seed_exact": 9
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 73,
+            "seed_exact": 210
+          }
+        }
+      }
+    },
+    {
+      "qid": 154,
+      "winner_ids": [
+        1027,
+        2445,
+        2146,
+        189,
+        1483,
+        1802,
+        4414,
+        4028
+      ],
+      "control_ids": [
+        231,
+        3081,
+        789,
+        3820,
+        562,
+        175,
+        579,
+        4340
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 192,
+            "seed_centroid": 78,
+            "seed_exact": 95
+          },
+          "mask": {
+            "n": 24,
+            "seed_centroid": 2,
+            "seed_exact": 24
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 17,
+            "seed_exact": 22
+          },
+          "pure_punctuation": {
+            "n": 16,
+            "seed_centroid": 1,
+            "seed_exact": 2
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 98,
+            "seed_exact": 143
+          }
+        },
+        "control": {
+          "content": {
+            "n": 192,
+            "seed_centroid": 45,
+            "seed_exact": 69
+          },
+          "mask": {
+            "n": 24,
+            "seed_centroid": 0,
+            "seed_exact": 24
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 16,
+            "seed_exact": 17
+          },
+          "pure_punctuation": {
+            "n": 16,
+            "seed_centroid": 2,
+            "seed_exact": 2
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 63,
+            "seed_exact": 112
+          }
+        }
+      }
+    },
+    {
+      "qid": 114,
+      "winner_ids": [
+        4821,
+        3944,
+        2740,
+        1958,
+        3687,
+        4917
+      ],
+      "control_ids": [
+        2292,
+        2851,
+        2840,
+        2689,
+        1010,
+        18
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 90,
+            "seed_centroid": 51,
+            "seed_exact": 48
+          },
+          "mask": {
+            "n": 78,
+            "seed_centroid": 24,
+            "seed_exact": 78
+          },
+          "other_control": {
+            "n": 18,
+            "seed_centroid": 13,
+            "seed_exact": 13
+          },
+          "pure_punctuation": {
+            "n": 6,
+            "seed_centroid": 3,
+            "seed_exact": 3
+          },
+          "all": {
+            "n": 192,
+            "seed_centroid": 91,
+            "seed_exact": 142
+          }
+        },
+        "control": {
+          "content": {
+            "n": 90,
+            "seed_centroid": 22,
+            "seed_exact": 32
+          },
+          "mask": {
+            "n": 78,
+            "seed_centroid": 24,
+            "seed_exact": 78
+          },
+          "other_control": {
+            "n": 18,
+            "seed_centroid": 12,
+            "seed_exact": 12
+          },
+          "pure_punctuation": {
+            "n": 6,
+            "seed_centroid": 1,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 192,
+            "seed_centroid": 59,
+            "seed_exact": 123
+          }
+        }
+      }
+    },
+    {
+      "qid": 124,
+      "winner_ids": [
+        1688,
+        1555,
+        103,
+        828,
+        603,
+        1458,
+        1122
+      ],
+      "control_ids": [
+        3550,
+        2412,
+        4945,
+        1906,
+        4638,
+        4862,
+        4561
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 168,
+            "seed_centroid": 121,
+            "seed_exact": 122
+          },
+          "mask": {
+            "n": 21,
+            "seed_centroid": 7,
+            "seed_exact": 17
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 17,
+            "seed_exact": 17
+          },
+          "pure_punctuation": {
+            "n": 14,
+            "seed_centroid": 6,
+            "seed_exact": 4
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 151,
+            "seed_exact": 160
+          }
+        },
+        "control": {
+          "content": {
+            "n": 168,
+            "seed_centroid": 12,
+            "seed_exact": 12
+          },
+          "mask": {
+            "n": 21,
+            "seed_centroid": 0,
+            "seed_exact": 21
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 15,
+            "seed_exact": 14
+          },
+          "pure_punctuation": {
+            "n": 14,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 27,
+            "seed_exact": 47
+          }
+        }
+      }
+    },
+    {
+      "qid": 274,
+      "winner_ids": [
+        4103,
+        4642,
+        4588,
+        3788,
+        4491,
+        4111,
+        4217,
+        561,
+        1880,
+        87
+      ],
+      "control_ids": [
+        5022,
+        1138,
+        2342,
+        2454,
+        4782,
+        5147,
+        3596,
+        5003,
+        3837,
+        217
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 140,
+            "seed_centroid": 67,
+            "seed_exact": 50
+          },
+          "mask": {
+            "n": 120,
+            "seed_centroid": 30,
+            "seed_exact": 111
+          },
+          "other_control": {
+            "n": 30,
+            "seed_centroid": 21,
+            "seed_exact": 21
+          },
+          "pure_punctuation": {
+            "n": 30,
+            "seed_centroid": 8,
+            "seed_exact": 6
+          },
+          "all": {
+            "n": 320,
+            "seed_centroid": 126,
+            "seed_exact": 188
+          }
+        },
+        "control": {
+          "content": {
+            "n": 140,
+            "seed_centroid": 31,
+            "seed_exact": 47
+          },
+          "mask": {
+            "n": 120,
+            "seed_centroid": 30,
+            "seed_exact": 120
+          },
+          "other_control": {
+            "n": 30,
+            "seed_centroid": 21,
+            "seed_exact": 21
+          },
+          "pure_punctuation": {
+            "n": 30,
+            "seed_centroid": 3,
+            "seed_exact": 20
+          },
+          "all": {
+            "n": 320,
+            "seed_centroid": 85,
+            "seed_exact": 208
+          }
+        }
+      }
+    },
+    {
+      "qid": 181,
+      "winner_ids": [
+        2087,
+        5018,
+        752,
+        137,
+        1931,
+        4187,
+        4320,
+        3153,
+        1612
+      ],
+      "control_ids": [
+        3942,
+        2316,
+        1685,
+        3912,
+        2442,
+        415,
+        2925,
+        2529,
+        4337
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 234,
+            "seed_centroid": 129,
+            "seed_exact": 117
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 19,
+            "seed_exact": 22
+          },
+          "pure_punctuation": {
+            "n": 27,
+            "seed_centroid": 3,
+            "seed_exact": 11
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 151,
+            "seed_exact": 150
+          }
+        },
+        "control": {
+          "content": {
+            "n": 234,
+            "seed_centroid": 64,
+            "seed_exact": 88
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 18,
+            "seed_exact": 27
+          },
+          "pure_punctuation": {
+            "n": 27,
+            "seed_centroid": 3,
+            "seed_exact": 15
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 85,
+            "seed_exact": 130
+          }
+        }
+      }
+    },
+    {
+      "qid": 219,
+      "winner_ids": [
+        1007,
+        4330,
+        1508,
+        3683,
+        24,
+        2396,
+        825,
+        365,
+        4553,
+        824
+      ],
+      "control_ids": [
+        415,
+        190,
+        4250,
+        3652,
+        3624,
+        4496,
+        3463,
+        209,
+        392,
+        2788
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 170,
+            "seed_centroid": 95,
+            "seed_exact": 79
+          },
+          "mask": {
+            "n": 110,
+            "seed_centroid": 49,
+            "seed_exact": 73
+          },
+          "other_control": {
+            "n": 30,
+            "seed_centroid": 24,
+            "seed_exact": 22
+          },
+          "pure_punctuation": {
+            "n": 10,
+            "seed_centroid": 1,
+            "seed_exact": 5
+          },
+          "all": {
+            "n": 320,
+            "seed_centroid": 169,
+            "seed_exact": 179
+          }
+        },
+        "control": {
+          "content": {
+            "n": 170,
+            "seed_centroid": 39,
+            "seed_exact": 47
+          },
+          "mask": {
+            "n": 110,
+            "seed_centroid": 20,
+            "seed_exact": 110
+          },
+          "other_control": {
+            "n": 30,
+            "seed_centroid": 22,
+            "seed_exact": 21
+          },
+          "pure_punctuation": {
+            "n": 10,
+            "seed_centroid": 1,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 320,
+            "seed_centroid": 82,
+            "seed_exact": 179
+          }
+        }
+      }
+    },
+    {
+      "qid": 59,
+      "winner_ids": [
+        4440,
+        1828
+      ],
+      "control_ids": [
+        3524,
+        1194
+      ],
+      "length_abs_difference": [
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 38,
+            "seed_centroid": 24,
+            "seed_exact": 23
+          },
+          "mask": {
+            "n": 16,
+            "seed_centroid": 16,
+            "seed_exact": 16
+          },
+          "other_control": {
+            "n": 6,
+            "seed_centroid": 4,
+            "seed_exact": 5
+          },
+          "pure_punctuation": {
+            "n": 4,
+            "seed_centroid": 2,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 64,
+            "seed_centroid": 46,
+            "seed_exact": 45
+          }
+        },
+        "control": {
+          "content": {
+            "n": 38,
+            "seed_centroid": 12,
+            "seed_exact": 11
+          },
+          "mask": {
+            "n": 16,
+            "seed_centroid": 16,
+            "seed_exact": 16
+          },
+          "other_control": {
+            "n": 6,
+            "seed_centroid": 4,
+            "seed_exact": 4
+          },
+          "pure_punctuation": {
+            "n": 4,
+            "seed_centroid": 0,
+            "seed_exact": 4
+          },
+          "all": {
+            "n": 64,
+            "seed_centroid": 32,
+            "seed_exact": 35
+          }
+        }
+      }
+    },
+    {
+      "qid": 35,
+      "winner_ids": [
+        5053,
+        858,
+        5036,
+        3939,
+        1599,
+        1151
+      ],
+      "control_ids": [
+        4591,
+        4293,
+        749,
+        3883,
+        3824,
+        4737
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 42,
+            "seed_centroid": 33,
+            "seed_exact": 33
+          },
+          "mask": {
+            "n": 126,
+            "seed_centroid": 78,
+            "seed_exact": 107
+          },
+          "other_control": {
+            "n": 18,
+            "seed_centroid": 12,
+            "seed_exact": 13
+          },
+          "pure_punctuation": {
+            "n": 6,
+            "seed_centroid": 1,
+            "seed_exact": 3
+          },
+          "all": {
+            "n": 192,
+            "seed_centroid": 124,
+            "seed_exact": 156
+          }
+        },
+        "control": {
+          "content": {
+            "n": 42,
+            "seed_centroid": 5,
+            "seed_exact": 6
+          },
+          "mask": {
+            "n": 126,
+            "seed_centroid": 60,
+            "seed_exact": 126
+          },
+          "other_control": {
+            "n": 18,
+            "seed_centroid": 12,
+            "seed_exact": 12
+          },
+          "pure_punctuation": {
+            "n": 6,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 192,
+            "seed_centroid": 77,
+            "seed_exact": 144
+          }
+        }
+      }
+    },
+    {
+      "qid": 76,
+      "winner_ids": [
+        2210,
+        4141,
+        2142,
+        4164,
+        4173,
+        2893,
+        2015,
+        1148
+      ],
+      "control_ids": [
+        2110,
+        3820,
+        4471,
+        811,
+        3620,
+        2375,
+        3403,
+        1922
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 160,
+            "seed_centroid": 82,
+            "seed_exact": 75
+          },
+          "mask": {
+            "n": 64,
+            "seed_centroid": 13,
+            "seed_exact": 55
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 21,
+            "seed_exact": 21
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 4,
+            "seed_exact": 4
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 120,
+            "seed_exact": 155
+          }
+        },
+        "control": {
+          "content": {
+            "n": 160,
+            "seed_centroid": 41,
+            "seed_exact": 45
+          },
+          "mask": {
+            "n": 64,
+            "seed_centroid": 8,
+            "seed_exact": 64
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 18,
+            "seed_exact": 18
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 1,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 68,
+            "seed_exact": 128
+          }
+        }
+      }
+    },
+    {
+      "qid": 250,
+      "winner_ids": [
+        1350,
+        3208,
+        272,
+        3314,
+        465,
+        1550,
+        4719,
+        3532
+      ],
+      "control_ids": [
+        3730,
+        4515,
+        2133,
+        3155,
+        1507,
+        2994,
+        1145,
+        899
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 176,
+            "seed_centroid": 86,
+            "seed_exact": 103
+          },
+          "mask": {
+            "n": 40,
+            "seed_centroid": 10,
+            "seed_exact": 40
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 16,
+            "seed_exact": 19
+          },
+          "pure_punctuation": {
+            "n": 16,
+            "seed_centroid": 5,
+            "seed_exact": 12
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 117,
+            "seed_exact": 174
+          }
+        },
+        "control": {
+          "content": {
+            "n": 176,
+            "seed_centroid": 36,
+            "seed_exact": 54
+          },
+          "mask": {
+            "n": 40,
+            "seed_centroid": 0,
+            "seed_exact": 40
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 16,
+            "seed_exact": 24
+          },
+          "pure_punctuation": {
+            "n": 16,
+            "seed_centroid": 0,
+            "seed_exact": 16
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 52,
+            "seed_exact": 134
+          }
+        }
+      }
+    },
+    {
+      "qid": 83,
+      "winner_ids": [
+        3217,
+        203,
+        2727,
+        3923,
+        1175,
+        2591,
+        2481,
+        93,
+        511
+      ],
+      "control_ids": [
+        670,
+        3146,
+        232,
+        4427,
+        1703,
+        1829,
+        417,
+        512,
+        948
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 90,
+            "seed_centroid": 44,
+            "seed_exact": 36
+          },
+          "mask": {
+            "n": 162,
+            "seed_centroid": 162,
+            "seed_exact": 162
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 20,
+            "seed_exact": 20
+          },
+          "pure_punctuation": {
+            "n": 9,
+            "seed_centroid": 1,
+            "seed_exact": 6
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 227,
+            "seed_exact": 224
+          }
+        },
+        "control": {
+          "content": {
+            "n": 90,
+            "seed_centroid": 18,
+            "seed_exact": 42
+          },
+          "mask": {
+            "n": 162,
+            "seed_centroid": 162,
+            "seed_exact": 162
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 20,
+            "seed_exact": 20
+          },
+          "pure_punctuation": {
+            "n": 9,
+            "seed_centroid": 0,
+            "seed_exact": 9
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 200,
+            "seed_exact": 233
+          }
+        }
+      }
+    },
+    {
+      "qid": 298,
+      "winner_ids": [
+        239,
+        1505,
+        4247,
+        2128,
+        3928,
+        419,
+        255,
+        3285
+      ],
+      "control_ids": [
+        464,
+        3176,
+        3661,
+        4510,
+        2926,
+        3223,
+        665,
+        881
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 120,
+            "seed_centroid": 64,
+            "seed_exact": 75
+          },
+          "mask": {
+            "n": 104,
+            "seed_centroid": 57,
+            "seed_exact": 54
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 18,
+            "seed_exact": 18
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 2,
+            "seed_exact": 2
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 141,
+            "seed_exact": 149
+          }
+        },
+        "control": {
+          "content": {
+            "n": 120,
+            "seed_centroid": 22,
+            "seed_exact": 40
+          },
+          "mask": {
+            "n": 104,
+            "seed_centroid": 24,
+            "seed_exact": 104
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 18,
+            "seed_exact": 18
+          },
+          "pure_punctuation": {
+            "n": 8,
+            "seed_centroid": 2,
+            "seed_exact": 2
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 66,
+            "seed_exact": 164
+          }
+        }
+      }
+    },
+    {
+      "qid": 259,
+      "winner_ids": [
+        442,
+        388,
+        4706,
+        3645,
+        434,
+        1577,
+        1749
+      ],
+      "control_ids": [
+        3680,
+        4526,
+        1154,
+        3806,
+        2837,
+        2176,
+        4568
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 133,
+            "seed_centroid": 67,
+            "seed_exact": 62
+          },
+          "mask": {
+            "n": 56,
+            "seed_centroid": 8,
+            "seed_exact": 24
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 15,
+            "seed_exact": 15
+          },
+          "pure_punctuation": {
+            "n": 14,
+            "seed_centroid": 2,
+            "seed_exact": 2
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 92,
+            "seed_exact": 103
+          }
+        },
+        "control": {
+          "content": {
+            "n": 133,
+            "seed_centroid": 31,
+            "seed_exact": 43
+          },
+          "mask": {
+            "n": 56,
+            "seed_centroid": 0,
+            "seed_exact": 56
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 15,
+            "seed_exact": 15
+          },
+          "pure_punctuation": {
+            "n": 14,
+            "seed_centroid": 0,
+            "seed_exact": 12
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 46,
+            "seed_exact": 126
+          }
+        }
+      }
+    },
+    {
+      "qid": 279,
+      "winner_ids": [
+        1560,
+        3818,
+        1717,
+        4895,
+        1021,
+        2125,
+        3532
+      ],
+      "control_ids": [
+        327,
+        676,
+        4681,
+        390,
+        1743,
+        3706,
+        49
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 77,
+            "seed_centroid": 41,
+            "seed_exact": 38
+          },
+          "mask": {
+            "n": 112,
+            "seed_centroid": 57,
+            "seed_exact": 86
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 17,
+            "seed_exact": 17
+          },
+          "pure_punctuation": {
+            "n": 14,
+            "seed_centroid": 4,
+            "seed_exact": 7
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 119,
+            "seed_exact": 148
+          }
+        },
+        "control": {
+          "content": {
+            "n": 77,
+            "seed_centroid": 21,
+            "seed_exact": 22
+          },
+          "mask": {
+            "n": 112,
+            "seed_centroid": 49,
+            "seed_exact": 112
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 15,
+            "seed_exact": 15
+          },
+          "pure_punctuation": {
+            "n": 14,
+            "seed_centroid": 3,
+            "seed_exact": 8
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 88,
+            "seed_exact": 157
+          }
+        }
+      }
+    },
+    {
+      "qid": 252,
+      "winner_ids": [
+        617,
+        4413,
+        3155,
+        3636,
+        1615,
+        189,
+        4076
+      ],
+      "control_ids": [
+        4192,
+        1121,
+        400,
+        197,
+        367,
+        3121,
+        1639
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 126,
+            "seed_centroid": 86,
+            "seed_exact": 94
+          },
+          "mask": {
+            "n": 63,
+            "seed_centroid": 23,
+            "seed_exact": 53
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 19,
+            "seed_exact": 19
+          },
+          "pure_punctuation": {
+            "n": 14,
+            "seed_centroid": 5,
+            "seed_exact": 7
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 133,
+            "seed_exact": 173
+          }
+        },
+        "control": {
+          "content": {
+            "n": 126,
+            "seed_centroid": 29,
+            "seed_exact": 30
+          },
+          "mask": {
+            "n": 63,
+            "seed_centroid": 0,
+            "seed_exact": 63
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 15,
+            "seed_exact": 15
+          },
+          "pure_punctuation": {
+            "n": 14,
+            "seed_centroid": 0,
+            "seed_exact": 3
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 44,
+            "seed_exact": 111
+          }
+        }
+      }
+    },
+    {
+      "qid": 40,
+      "winner_ids": [
+        1364,
+        1455,
+        4851,
+        4505,
+        3387,
+        33
+      ],
+      "control_ids": [
+        3974,
+        4771,
+        4408,
+        3276,
+        4412,
+        1931
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 60,
+            "seed_centroid": 45,
+            "seed_exact": 43
+          },
+          "mask": {
+            "n": 108,
+            "seed_centroid": 56,
+            "seed_exact": 108
+          },
+          "other_control": {
+            "n": 18,
+            "seed_centroid": 14,
+            "seed_exact": 14
+          },
+          "pure_punctuation": {
+            "n": 6,
+            "seed_centroid": 2,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 192,
+            "seed_centroid": 117,
+            "seed_exact": 165
+          }
+        },
+        "control": {
+          "content": {
+            "n": 60,
+            "seed_centroid": 17,
+            "seed_exact": 15
+          },
+          "mask": {
+            "n": 108,
+            "seed_centroid": 48,
+            "seed_exact": 108
+          },
+          "other_control": {
+            "n": 18,
+            "seed_centroid": 13,
+            "seed_exact": 13
+          },
+          "pure_punctuation": {
+            "n": 6,
+            "seed_centroid": 0,
+            "seed_exact": 6
+          },
+          "all": {
+            "n": 192,
+            "seed_centroid": 78,
+            "seed_exact": 142
+          }
+        }
+      }
+    },
+    {
+      "qid": 273,
+      "winner_ids": [
+        4103,
+        4491,
+        3788,
+        786,
+        4940,
+        4642,
+        82,
+        2309
+      ],
+      "control_ids": [
+        1803,
+        3177,
+        1056,
+        2433,
+        1344,
+        3388,
+        2386,
+        4295
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 192,
+            "seed_centroid": 104,
+            "seed_exact": 80
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 17,
+            "seed_exact": 17
+          },
+          "pure_punctuation": {
+            "n": 40,
+            "seed_centroid": 9,
+            "seed_exact": 3
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 130,
+            "seed_exact": 100
+          }
+        },
+        "control": {
+          "content": {
+            "n": 192,
+            "seed_centroid": 42,
+            "seed_exact": 94
+          },
+          "mask": {
+            "n": 0,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 19,
+            "seed_exact": 19
+          },
+          "pure_punctuation": {
+            "n": 40,
+            "seed_centroid": 1,
+            "seed_exact": 12
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 62,
+            "seed_exact": 125
+          }
+        }
+      }
+    },
+    {
+      "qid": 195,
+      "winner_ids": [
+        950,
+        619,
+        400,
+        1663,
+        2657,
+        1317,
+        574,
+        3239
+      ],
+      "control_ids": [
+        3475,
+        4289,
+        2960,
+        16,
+        5154,
+        4552,
+        5149,
+        1737
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 104,
+            "seed_centroid": 52,
+            "seed_exact": 49
+          },
+          "mask": {
+            "n": 112,
+            "seed_centroid": 104,
+            "seed_exact": 112
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 17,
+            "seed_exact": 18
+          },
+          "pure_punctuation": {
+            "n": 16,
+            "seed_centroid": 0,
+            "seed_exact": 7
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 173,
+            "seed_exact": 186
+          }
+        },
+        "control": {
+          "content": {
+            "n": 104,
+            "seed_centroid": 21,
+            "seed_exact": 47
+          },
+          "mask": {
+            "n": 112,
+            "seed_centroid": 104,
+            "seed_exact": 112
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 16,
+            "seed_exact": 16
+          },
+          "pure_punctuation": {
+            "n": 16,
+            "seed_centroid": 0,
+            "seed_exact": 8
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 141,
+            "seed_exact": 183
+          }
+        }
+      }
+    },
+    {
+      "qid": 28,
+      "winner_ids": [
+        694,
+        3141,
+        1268,
+        3093,
+        1182,
+        2529,
+        5059
+      ],
+      "control_ids": [
+        3972,
+        1578,
+        2330,
+        218,
+        2807,
+        4330,
+        192
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 77,
+            "seed_centroid": 44,
+            "seed_exact": 39
+          },
+          "mask": {
+            "n": 119,
+            "seed_centroid": 110,
+            "seed_exact": 110
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 16,
+            "seed_exact": 16
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 1,
+            "seed_exact": 4
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 171,
+            "seed_exact": 169
+          }
+        },
+        "control": {
+          "content": {
+            "n": 77,
+            "seed_centroid": 25,
+            "seed_exact": 33
+          },
+          "mask": {
+            "n": 119,
+            "seed_centroid": 119,
+            "seed_exact": 119
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 15,
+            "seed_exact": 15
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 0,
+            "seed_exact": 7
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 159,
+            "seed_exact": 174
+          }
+        }
+      }
+    },
+    {
+      "qid": 271,
+      "winner_ids": [
+        3124,
+        1902,
+        5012,
+        2905,
+        345,
+        879,
+        3643,
+        2072
+      ],
+      "control_ids": [
+        400,
+        3299,
+        711,
+        3727,
+        1819,
+        2916,
+        125,
+        747
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 152,
+            "seed_centroid": 70,
+            "seed_exact": 71
+          },
+          "mask": {
+            "n": 64,
+            "seed_centroid": 8,
+            "seed_exact": 37
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 18,
+            "seed_exact": 17
+          },
+          "pure_punctuation": {
+            "n": 16,
+            "seed_centroid": 2,
+            "seed_exact": 8
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 98,
+            "seed_exact": 133
+          }
+        },
+        "control": {
+          "content": {
+            "n": 152,
+            "seed_centroid": 38,
+            "seed_exact": 36
+          },
+          "mask": {
+            "n": 64,
+            "seed_centroid": 0,
+            "seed_exact": 64
+          },
+          "other_control": {
+            "n": 24,
+            "seed_centroid": 16,
+            "seed_exact": 16
+          },
+          "pure_punctuation": {
+            "n": 16,
+            "seed_centroid": 0,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 256,
+            "seed_centroid": 54,
+            "seed_exact": 117
+          }
+        }
+      }
+    },
+    {
+      "qid": 72,
+      "winner_ids": [
+        3285,
+        370,
+        1980,
+        903,
+        2942,
+        2449,
+        3621,
+        1172,
+        2205
+      ],
+      "control_ids": [
+        1316,
+        1498,
+        3150,
+        4797,
+        3145,
+        1943,
+        3184,
+        1300,
+        1287
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 90,
+            "seed_centroid": 53,
+            "seed_exact": 57
+          },
+          "mask": {
+            "n": 153,
+            "seed_centroid": 62,
+            "seed_exact": 147
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 18,
+            "seed_exact": 21
+          },
+          "pure_punctuation": {
+            "n": 18,
+            "seed_centroid": 1,
+            "seed_exact": 12
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 134,
+            "seed_exact": 237
+          }
+        },
+        "control": {
+          "content": {
+            "n": 90,
+            "seed_centroid": 28,
+            "seed_exact": 43
+          },
+          "mask": {
+            "n": 153,
+            "seed_centroid": 54,
+            "seed_exact": 153
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 19,
+            "seed_exact": 18
+          },
+          "pure_punctuation": {
+            "n": 18,
+            "seed_centroid": 3,
+            "seed_exact": 9
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 104,
+            "seed_exact": 223
+          }
+        }
+      }
+    },
+    {
+      "qid": 213,
+      "winner_ids": [
+        3880,
+        508,
+        216,
+        844,
+        3823,
+        3808,
+        745,
+        3912,
+        495
+      ],
+      "control_ids": [
+        322,
+        188,
+        1530,
+        1416,
+        2308,
+        283,
+        4789,
+        3542,
+        278
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 189,
+            "seed_centroid": 90,
+            "seed_exact": 98
+          },
+          "mask": {
+            "n": 54,
+            "seed_centroid": 6,
+            "seed_exact": 37
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 18,
+            "seed_exact": 22
+          },
+          "pure_punctuation": {
+            "n": 18,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 114,
+            "seed_exact": 157
+          }
+        },
+        "control": {
+          "content": {
+            "n": 189,
+            "seed_centroid": 55,
+            "seed_exact": 77
+          },
+          "mask": {
+            "n": 54,
+            "seed_centroid": 0,
+            "seed_exact": 54
+          },
+          "other_control": {
+            "n": 27,
+            "seed_centroid": 18,
+            "seed_exact": 21
+          },
+          "pure_punctuation": {
+            "n": 18,
+            "seed_centroid": 6,
+            "seed_exact": 1
+          },
+          "all": {
+            "n": 288,
+            "seed_centroid": 79,
+            "seed_exact": 153
+          }
+        }
+      }
+    },
+    {
+      "qid": 285,
+      "winner_ids": [
+        3020,
+        879,
+        438,
+        4425,
+        2757
+      ],
+      "control_ids": [
+        3391,
+        4332,
+        2879,
+        2836,
+        1759
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 55,
+            "seed_centroid": 36,
+            "seed_exact": 39
+          },
+          "mask": {
+            "n": 85,
+            "seed_centroid": 43,
+            "seed_exact": 76
+          },
+          "other_control": {
+            "n": 15,
+            "seed_centroid": 15,
+            "seed_exact": 15
+          },
+          "pure_punctuation": {
+            "n": 5,
+            "seed_centroid": 0,
+            "seed_exact": 3
+          },
+          "all": {
+            "n": 160,
+            "seed_centroid": 94,
+            "seed_exact": 133
+          }
+        },
+        "control": {
+          "content": {
+            "n": 55,
+            "seed_centroid": 27,
+            "seed_exact": 27
+          },
+          "mask": {
+            "n": 85,
+            "seed_centroid": 30,
+            "seed_exact": 85
+          },
+          "other_control": {
+            "n": 15,
+            "seed_centroid": 12,
+            "seed_exact": 12
+          },
+          "pure_punctuation": {
+            "n": 5,
+            "seed_centroid": 1,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 160,
+            "seed_centroid": 70,
+            "seed_exact": 124
+          }
+        }
+      }
+    },
+    {
+      "qid": 112,
+      "winner_ids": [
+        3415,
+        5083,
+        1707,
+        3497,
+        4130,
+        252,
+        4151
+      ],
+      "control_ids": [
+        2853,
+        1618,
+        4888,
+        4573,
+        2099,
+        4443,
+        3912
+      ],
+      "length_abs_difference": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ambiguous_ties": {
+        "winner": 0,
+        "control": 0
+      },
+      "counts": {
+        "winner": {
+          "content": {
+            "n": 140,
+            "seed_centroid": 84,
+            "seed_exact": 89
+          },
+          "mask": {
+            "n": 56,
+            "seed_centroid": 17,
+            "seed_exact": 36
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 18,
+            "seed_exact": 18
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 4,
+            "seed_exact": 4
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 123,
+            "seed_exact": 147
+          }
+        },
+        "control": {
+          "content": {
+            "n": 140,
+            "seed_centroid": 23,
+            "seed_exact": 34
+          },
+          "mask": {
+            "n": 56,
+            "seed_centroid": 0,
+            "seed_exact": 56
+          },
+          "other_control": {
+            "n": 21,
+            "seed_centroid": 15,
+            "seed_exact": 15
+          },
+          "pure_punctuation": {
+            "n": 7,
+            "seed_centroid": 0,
+            "seed_exact": 0
+          },
+          "all": {
+            "n": 224,
+            "seed_centroid": 38,
+            "seed_exact": 105
+          }
+        }
+      }
+    }
+  ]
+}

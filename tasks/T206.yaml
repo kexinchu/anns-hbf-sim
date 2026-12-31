@@ -1,0 +1,17 @@
+task_id: T206
+experiment_id: E056
+role: designer
+owner: designer
+objective: 按可见 GPU 阶段动态调节 HBF 门铃，评估精排与回写争用、吞吐和延迟
+hypothesis_ids: [H086]
+inputs: [PROJECT.md, experiments/E054_subslots/README.md, experiments/E054_subslots/analysis/report.md, experiments/E054_subslots/results/lead-001/run.json]
+write_scope: [experiments/E056_phase-prefetch/code/, experiments/E056_phase-prefetch/configs/, experiments/E056_phase-prefetch/results/, experiments/E056_phase-prefetch/analysis/, experiments/E056_phase-prefetch/figures/, experiments/E056_phase-prefetch/README.md, tasks/T206.yaml, build/e056-phase/]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+status: completed
+report: experiments/E056_phase-prefetch/analysis/report.md
+locks: [/tmp/anns-hbf-e031-cpu.lock, build/laion-ivf/scale/data/30m.gpu.lock]
+checks: [frozen-SQ, credits, bell-rate, causal-transitions, phase-ledger, EventLab, T207]
+handoff: 独立审核由 T207 执行，项目元数据由协调者维护。
+results: [experiments/E056_phase-prefetch/analysis/main.csv, experiments/E056_phase-prefetch/analysis/contrasts.csv, experiments/E056_phase-prefetch/analysis/parity.csv, experiments/E056_phase-prefetch/figures/write-windows.png]
+outcome: 预设价保护档仅增加 0.008%，逐组计费后阶段和保护分别下降 0.09% 和 0.48%，2 TB/s 未达。
+notes: 完整后端逐组价第一遍出现同组同刻两页 ACK 序互换，tie-001 已定位，落位和端到端时间不变。

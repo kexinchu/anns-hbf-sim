@@ -1,0 +1,49 @@
+{
+  "task_id": "T091",
+  "role": "verifier",
+  "owner": "verify28",
+  "objective": "独立核验前缀、页和服务重放",
+  "hypothesis_ids": [
+    "H041",
+    "H042"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E028_bank-feedback/README.md",
+    "experiments/E027_bandwidth-accounting/README.md",
+    "experiments/E025_shared-page/README.md"
+  ],
+  "dependencies": [
+    "E027"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": "verification/audit*、handoff-review.md",
+  "read_scope": [
+    "experiments/",
+    "history/survey/",
+    "PROJECT.md",
+    "docs/",
+    "calibration/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "max_wall_minutes": 45,
+    "max_disk_gb": 0.4,
+    "network_allowed": false,
+    "cpu_threads": 2
+  },
+  "deliverables": [
+    "独立核验前缀、页和服务重放"
+  ],
+  "acceptance_criteria": [
+    "可复现，不覆盖历史结果",
+    "给出可验证的数字、验证范围与限制"
+  ],
+  "on_failure": "保留运行日志及已验证部分，记录阻塞与恢复命令",
+  "handoff": "列出实际命令、退出码、版本、结论、局限",
+  "started_at": "2026-12-17T23:42:05+00:00",
+  "status": "completed",
+  "finished_at": "2026-12-18T00:02:40.194293+00:00",
+  "report": "experiments/E028_bank-feedback/verification/handoff-review.md"
+}

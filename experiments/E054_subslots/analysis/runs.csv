@@ -1,0 +1,15 @@
+run,status,command
+build-001,completed,/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E054_subslots/code/record.py build-001 cpu .venv/bin/python -B experiments/E054_subslots/code/build.py '{raw}'
+build-002,completed,/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E054_subslots/code/record.py build-002 cpu .venv/bin/python -B experiments/E054_subslots/code/build.py '{raw}'
+controls-001,completed,/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E054_subslots/code/record.py controls-001 cpu .venv/bin/python -u -B experiments/E054_subslots/code/replay.py '{raw}' calendar fit320 fp32
+detail-001,completed,/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E054_subslots/code/record.py detail-001 cpu .venv/bin/python -u -B experiments/E054_subslots/code/replay.py '{raw}' detailed k4l3
+gate-001,completed,/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E054_subslots/code/record.py gate-001 cpu .venv/bin/python -u -B experiments/E054_subslots/code/replay.py '{raw}' calendar k3g1 k4g1 k8g1 k8g2 k8g4
+gpu-001,completed,/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E054_subslots/code/record.py gpu-001 gpu .venv/bin/python -u -B experiments/E054_subslots/code/gpu.py '{raw}'
+lead-001,completed,/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E054_subslots/code/record.py lead-001 cpu .venv/bin/python -u -B experiments/E054_subslots/code/replay.py '{raw}' calendar k3l2 k4l2 k4l3 k8l2 k8l4
+nominal-001,completed,/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E054_subslots/code/record.py nominal-001 cpu .venv/bin/python -u -B experiments/E054_subslots/code/replay.py '{raw}' calendar k3nom k4nom k8nom k16nom k32nom
+parity-001,completed,/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E054_subslots/code/record.py parity-001 cpu .venv/bin/python -u -B experiments/E054_subslots/code/replay.py '{raw}' calendar fit320
+refine-001,completed,/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E054_subslots/code/record.py refine-001 cpu .venv/bin/python -u -B experiments/E054_subslots/code/extended.py '{raw}' calendar k2g1 k8l3 k4l3high k4l3zero
+remap-001,completed,/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E054_subslots/code/record.py remap-001 gpu .venv/bin/python -u -B experiments/E054_subslots/code/remap.py '{raw}'
+score-001,failed,/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E054_subslots/code/record.py score-001 gpu .venv/bin/python -u -B experiments/E054_subslots/code/score.py '{raw}'
+score-002,completed,/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E054_subslots/code/record.py score-002 gpu .venv/bin/python -u -B experiments/E054_subslots/code/score.py '{raw}'
+sweep-001,completed,/home/kexin/anns-hbf-sim/.venv/bin/python -B experiments/E054_subslots/code/record.py sweep-001 cpu .venv/bin/python -u -B experiments/E054_subslots/code/replay.py '{raw}' calendar k3 k4 k8 k16 k32

@@ -1,0 +1,33 @@
+{
+  "dataset": "LAION 30M 512D FP16, repository holdout queries 256..1279",
+  "batch": 4,
+  "window": 1,
+  "nprobe": 350,
+  "preliminary": 512,
+  "refined": 256,
+  "top_k": 10,
+  "rows": 30000000,
+  "hot_code_rows": 6500000,
+  "code_rows_per_page": 8,
+  "raw_rows_per_page": 4,
+  "cold_page_base": 7500000,
+  "queries": 1024,
+  "passes": 2,
+  "vram_limit_gib": 7,
+  "min_recall": 0.95,
+  "sense_us": 20,
+  "qd": 20000,
+  "channels": 16,
+  "units_per_channel": 1250,
+  "channel_GB_per_s": 192,
+  "read_bytes": 4096,
+  "primary": "Two live-input paired passes. Ordered answers match, both pass throughputs improve with the GPU queue using identical media work, within 7 GiB. Failure of parity invalidates speed claims.",
+  "run_limits": "One local GPU holding 30m.gpu.lock, max 30 GPU-minutes for this experiment, one CPU thread for BLAS/OMP, no new dependencies",
+  "policies": [
+    "host",
+    "native_host",
+    "device",
+    "device_span"
+  ],
+  "secondary": "Device interval read from first through last required row, retaining full-page sense. Compare to device full, report exact returned bytes including holes. Preallocated compiled C++ comparator uses same host/device boundaries."
+}

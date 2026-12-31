@@ -1,0 +1,69 @@
+{
+  "server_sha256": "8e5d6a973c53f0809fe627238bd82d7d77e9649d2a006ab494dec3f9076d05b1",
+  "page_geometry": "(2,32) are different banks/dies, respectively, from page 0; all share host channel 0",
+  "time_unit": "ps after ready",
+  "nand_timing_ps": [
+    2000000,
+    100000000,
+    1000000000
+  ],
+  "cases": [
+    {
+      "threshold": 0,
+      "transaction_arrival_ps": 1050000000,
+      "physical_migration_program_intervals_ps": [],
+      "commit_ps": [],
+      "logical_page0_final_generation": 0,
+      "witnesses": {
+        "2": {
+          "FG-ISSUE": 1050000000,
+          "FG-COMPLETE": 1052341827,
+          "host_return_ps": 1052665985,
+          "bytes_sha256": "4539cc1fbc3c22bb131672c62f20ff87f3f587ba2d3d4c5b161c271c98c07b38",
+          "host_response_us": 2.665985
+        },
+        "32": {
+          "FG-ISSUE": 1050000000,
+          "FG-COMPLETE": 1052427203,
+          "host_return_ps": 1052790985,
+          "bytes_sha256": "cd1b832ec1ca31a12fffd485be807d55c93f96659915d2f68b6eac558f7be121",
+          "host_response_us": 2.790985
+        }
+      }
+    },
+    {
+      "threshold": 2,
+      "transaction_arrival_ps": 1050000000,
+      "physical_migration_program_intervals_ps": [
+        [
+          1005539545,
+          1105795545
+        ],
+        [
+          1106190795,
+          1206446795
+        ]
+      ],
+      "commit_ps": [
+        1206447145
+      ],
+      "logical_page0_final_generation": 1,
+      "witnesses": {
+        "2": {
+          "FG-ISSUE": 1206447145,
+          "FG-COMPLETE": 1208788972,
+          "host_return_ps": 1209012235,
+          "bytes_sha256": "4539cc1fbc3c22bb131672c62f20ff87f3f587ba2d3d4c5b161c271c98c07b38",
+          "host_response_us": 159.012235
+        },
+        "32": {
+          "FG-ISSUE": 1050000000,
+          "FG-COMPLETE": 1052341827,
+          "host_return_ps": 1052565360,
+          "bytes_sha256": "cd1b832ec1ca31a12fffd485be807d55c93f96659915d2f68b6eac558f7be121",
+          "host_response_us": 2.56536
+        }
+      }
+    }
+  ]
+}

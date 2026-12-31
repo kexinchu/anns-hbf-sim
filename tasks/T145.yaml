@@ -1,0 +1,64 @@
+{
+  "task_id": "T145",
+  "role": "worker",
+  "owner": "sustain_a",
+  "objective": "GPU 版本、回收、实测",
+  "hypothesis_ids": [
+    "H061",
+    "H062",
+    "H063"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E040_sg3-sustain/configs/protocol.md",
+    "experiments/E039_gpu-ftl-sg3/README.md"
+  ],
+  "dependencies": [
+    "T142",
+    "T143",
+    "T144"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "src/gpu_maintenance*",
+    "tests/gpu_maintenance*",
+    "experiments/E040_sg3-sustain/gpu",
+    "experiments/E040_sg3-sustain/results/gpu-*"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [
+      0
+    ],
+    "max_gpu_hours": 1,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock",
+    "gpu_lock": "build/laion-ivf/scale/data/30m.gpu.lock"
+  },
+  "deliverables": [
+    "experiments/E040_sg3-sustain/gpu/README.md"
+  ],
+  "acceptance_criteria": [
+    "逐项核对预登记的相关判据，原始证据可追溯"
+  ],
+  "on_failure": "保留失败记录和触发条件，修复后新建运行再审。",
+  "handoff": "experiments/E040_sg3-sustain/gpu/README.md",
+  "status": "completed",
+  "report": "experiments/E040_sg3-sustain/gpu/README.md",
+  "started_at": "2026-12-24T03:21:00+00:00",
+  "verification": [
+    "7 次 GPU 采集与动态轨迹逐条核验，复审通过。"
+  ],
+  "review_date": "2026-12-24"
+}

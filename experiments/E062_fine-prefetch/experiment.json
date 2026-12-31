@@ -1,0 +1,125 @@
+{
+  "id": "E062",
+  "slug": "fine-prefetch",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H093 在 E054/E056 的 LAION 30M，7 GiB、B64/W2、同召回下，64 MiB 分块搭配动态预取，计入控制和评分成本后能同时超过固定四槽限三组与 64 MiB 最优固定深度的 QPS，并减少 HBM 争用，平均响应不超过 10 ms。2 TB/s 另判。",
+  "code_paths": [
+    "experiments/E062_fine-prefetch/cal/blocks.py",
+    "experiments/E062_fine-prefetch/cal/cap.cu",
+    "experiments/E062_fine-prefetch/cal/common.py",
+    "experiments/E062_fine-prefetch/cal/device.cu",
+    "experiments/E062_fine-prefetch/cal/feedback.py",
+    "experiments/E062_fine-prefetch/cal/gpu.py",
+    "experiments/E062_fine-prefetch/cal/load.cu",
+    "experiments/E062_fine-prefetch/cal/load.py",
+    "experiments/E062_fine-prefetch/cal/overlap.py",
+    "experiments/E062_fine-prefetch/cal/prices.py",
+    "experiments/E062_fine-prefetch/cal/record.py",
+    "experiments/E062_fine-prefetch/cal/score.py",
+    "experiments/E062_fine-prefetch/code/build.py",
+    "experiments/E062_fine-prefetch/code/build_feedback.py",
+    "experiments/E062_fine-prefetch/code/common.py",
+    "experiments/E062_fine-prefetch/code/driver.hpp",
+    "experiments/E062_fine-prefetch/code/plot.py",
+    "experiments/E062_fine-prefetch/code/record.py",
+    "experiments/E062_fine-prefetch/code/replay.py",
+    "experiments/E062_fine-prefetch/code/summarize.py",
+    "experiments/E062_fine-prefetch/code/tables.py",
+    "experiments/E062_fine-prefetch/verification/audit62.py",
+    "experiments/E062_fine-prefetch/verification/base62.py",
+    "experiments/E062_fine-prefetch/verification/blocks62.py",
+    "experiments/E062_fine-prefetch/verification/cal62.py",
+    "experiments/E062_fine-prefetch/verification/clock62.py",
+    "experiments/E062_fine-prefetch/verification/deltas62.py",
+    "experiments/E062_fine-prefetch/verification/feedback62.py",
+    "experiments/E062_fine-prefetch/verification/overlap62.py",
+    "experiments/E062_fine-prefetch/verification/price62.py",
+    "experiments/E062_fine-prefetch/verification/report62.py",
+    "experiments/E062_fine-prefetch/verification/tables62.py",
+    "experiments/E062_fine-prefetch/verification/threshold62.py"
+  ],
+  "config_paths": [
+    "experiments/E062_fine-prefetch/cal/feedback.md",
+    "experiments/E062_fine-prefetch/cal/load.md",
+    "experiments/E062_fine-prefetch/cal/overlap.md",
+    "experiments/E062_fine-prefetch/cal/protocol.md",
+    "experiments/E062_fine-prefetch/configs/edges.md",
+    "experiments/E062_fine-prefetch/configs/feedback.md",
+    "experiments/E062_fine-prefetch/configs/load.md",
+    "experiments/E062_fine-prefetch/configs/midpoints.md",
+    "experiments/E062_fine-prefetch/configs/pricing.md",
+    "experiments/E062_fine-prefetch/configs/protocol.md"
+  ],
+  "analysis_paths": [
+    "experiments/E062_fine-prefetch/analysis/all.md",
+    "experiments/E062_fine-prefetch/analysis/contrasts.csv",
+    "experiments/E062_fine-prefetch/analysis/gaps.csv",
+    "experiments/E062_fine-prefetch/analysis/main.csv",
+    "experiments/E062_fine-prefetch/analysis/parity.csv",
+    "experiments/E062_fine-prefetch/analysis/passes.csv",
+    "experiments/E062_fine-prefetch/analysis/report.md",
+    "experiments/E062_fine-prefetch/analysis/runs.csv",
+    "experiments/E062_fine-prefetch/figures/depth-and-cost.png",
+    "experiments/E062_fine-prefetch/cal/README.md",
+    "experiments/E062_fine-prefetch/cal/priced.png",
+    "experiments/E062_fine-prefetch/cal/priced.csv",
+    "experiments/E062_fine-prefetch/cal/blocks.png",
+    "experiments/E062_fine-prefetch/cal/blocks.csv",
+    "experiments/E062_fine-prefetch/verification/bound.md"
+  ],
+  "evidence": [
+    {
+      "id": "F436",
+      "kind": "derived",
+      "claim": "保留 3 GiB 活动上限，1 GiB×3 与 64 MiB×48 从首个请求发出至首块收齐的时间为 443.01、37.62 µs。每块到齐后等评分 582.61、1,528.92 µs，吞吐从 43,205 降到 38,722 QPS。64 MiB 固定上限的已测最佳为 64 块、39,196 QPS。",
+      "scope": "SPANN 93/38，LAION 30M，7 GiB，H200 级 GPU 与 SG3 只读模拟，固定两遍 1,024 条，B64/W2，Recall@10 95.1367%。每新增组至少计 2 µs。",
+      "paths": [
+        "experiments/E062_fine-prefetch/cal/priced.csv",
+        "experiments/E062_fine-prefetch/analysis/main.csv",
+        "experiments/E062_fine-prefetch/analysis/parity.csv",
+        "experiments/E062_fine-prefetch/results/base-001/run.json",
+        "experiments/E062_fine-prefetch/results/fixed-001/run.json",
+        "experiments/E062_fine-prefetch/results/edges-001/run.json",
+        "experiments/E062_fine-prefetch/results/cal-score-001/raw/checks.csv",
+        "experiments/E062_fine-prefetch/verification/review.md"
+      ]
+    },
+    {
+      "id": "F437",
+      "kind": "derived",
+      "claim": "64 MiB 路由时开放 16 块、按下一块就绪收至 2 或放至 5，按每块 51 ns 的判断费用重放得 41,020 QPS、1,833.62 GB/s、P99 3.350 ms。读取上块重叠比例按 137 ns 计为 40,972 QPS。相对固定小块有用，未追平 1 GiB。",
+      "scope": "控制增量来自本机 4060 Laptop 上的已就绪快照，未计实际异步反馈采集。闭环 32 批经验 P99 是最大值。只有评分核心与回写重叠计入争用。",
+      "paths": [
+        "experiments/E062_fine-prefetch/analysis/main.csv",
+        "experiments/E062_fine-prefetch/analysis/passes.csv",
+        "experiments/E062_fine-prefetch/analysis/report.md",
+        "experiments/E062_fine-prefetch/results/cal-load-001/raw/paired.csv",
+        "experiments/E062_fine-prefetch/results/cal-feedback-001/raw/paired.csv",
+        "experiments/E062_fine-prefetch/results/measured-001/run.json",
+        "experiments/E062_fine-prefetch/cal/priced.png",
+        "experiments/E062_fine-prefetch/verification/review.md"
+      ]
+    },
+    {
+      "id": "F438",
+      "kind": "derived",
+      "claim": "没有额外组控制保底时，同一就绪判断为 42,073 QPS、1,880.69 GB/s。每批额外控制折算 27.15 µs，保守口径 83.13 µs。留住实测增量而不另计动态判断时，乐观上界 1,957.35 GB/s。",
+      "scope": "本机校准后投影。另以首两批并发写交叉检查干扰趋势，写入也占用 SM，未拿来计价。上界仅适用于当前工作量、单流串行接收和分组的短流模型。",
+      "paths": [
+        "experiments/E062_fine-prefetch/cal/README.md",
+        "experiments/E062_fine-prefetch/results/cal-price-001/raw/summary.json",
+        "experiments/E062_fine-prefetch/results/cal-overlap-001/raw/summary.csv",
+        "experiments/E062_fine-prefetch/analysis/report.md",
+        "experiments/E062_fine-prefetch/verification/price.log",
+        "experiments/E062_fine-prefetch/verification/bound.md",
+        "experiments/E062_fine-prefetch/verification/review.md"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E062_fine-prefetch/verification/review.md"
+  }
+}

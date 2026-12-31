@@ -1,0 +1,94 @@
+{
+  "source": {
+    "url": "https://raw.githubusercontent.com/Alibaba-NLP/DeepResearch/ce278d31c0632bdd0710c451e0e4ca1d549d44d5/WebAgent/WebDancer/datasets/sample_traj.jsonl",
+    "commit": "ce278d31c0632bdd0710c451e0e4ca1d549d44d5",
+    "sha256": "269a4c063d7fa02a01ece5d865b9614b6f34ce422f412fa33d26c016eff6d2ba",
+    "source_type": "Published sampled agent trajectories, recorded web search responses."
+  },
+  "structure": {
+    "trajectories": 200,
+    "search_calls": 204,
+    "queries": 588,
+    "width_counts": {
+      "1": 10,
+      "2": 23,
+      "3": 153,
+      "4": 17,
+      "5": 1
+    },
+    "multi_query_groups": 194,
+    "trajectories_with_multi": 191,
+    "within_group_duplicate_query_strings": 0,
+    "exact_ordered_response_headers_verified": 588,
+    "distinct_query_strings": 574
+  },
+  "specification": {
+    "tokenization": "(?u)\\b\\w\\w+\\b",
+    "case": "lowercase",
+    "word_counts": "raw",
+    "idf": "1+ln((1+588)/(1+document_frequency)), all queries, descriptive only",
+    "stopword_removal": false,
+    "stemming": false,
+    "vocabulary_size": 1567,
+    "normalization": "L2",
+    "metric": "cosine",
+    "estimand": "Mean cosine across unordered pairs within each call, then equally weighted mean over nonsingleton calls.",
+    "placebo": "512 seeded permutations of the same 588 original query instances; retain all destination group widths. No source trajectory equals the destination trajectory and all sources inside a placebo group differ.",
+    "seeds": {
+      "placebo": 20261212,
+      "trajectory_bootstrap": 20261213
+    },
+    "pair_count": 594,
+    "ci": "Percentile trajectory cluster bootstrap, 8000 resamples among trajectories with at least one multi-query call. Fixed vocabulary, IDF and permutation ensemble."
+  },
+  "equal_call_means": {
+    "original": {
+      "mean": 0.30925451276763777,
+      "trajectory_bootstrap_95": [
+        0.28279293799583505,
+        0.33620395361357674
+      ]
+    },
+    "placebo": {
+      "mean": 0.006049497332690492,
+      "trajectory_bootstrap_95": [
+        0.005898959210549713,
+        0.006200860286872509
+      ]
+    },
+    "paired_difference": {
+      "mean": 0.30320501543494727,
+      "trajectory_bootstrap_95": [
+        0.27670830750173353,
+        0.3301417818317356
+      ]
+    },
+    "placebo_mean_permutation_range_95": [
+      0.0035805883592565295,
+      0.009669949514140646
+    ]
+  },
+  "by_original_width": {
+    "2": {
+      "calls": 23,
+      "original_mean": 0.37039844611610134,
+      "placebo_mean": 0.00641447506452516
+    },
+    "3": {
+      "calls": 153,
+      "original_mean": 0.31242108874021496,
+      "placebo_mean": 0.005989981225267376
+    },
+    "4": {
+      "calls": 17,
+      "original_mean": 0.20762510599060416,
+      "placebo_mean": 0.00606491104387074
+    },
+    "5": {
+      "calls": 1,
+      "original_mean": 0.146157837158229,
+      "placebo_mean": 0.006498940846165569
+    }
+  },
+  "scope": "Observed within-call lexical similarity only. Original search backend was web search. No dense embeddings, ANN neighbors, global arrival timestamps or response-time measurements."
+}

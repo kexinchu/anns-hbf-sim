@@ -1,0 +1,1 @@
+After the first capacity scan, SPANN p64/68/96 have a gap between largest feasible width 64 and infeasible 96. Add all measured E050 L0 widths inside this gap and B48 for these three settings before ranking them. Keep all invalid pairs.

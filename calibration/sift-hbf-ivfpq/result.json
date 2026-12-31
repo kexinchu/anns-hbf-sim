@@ -1,0 +1,225 @@
+{
+  "image": {
+    "faiss": "1.16.0",
+    "kind": "IndexIVFPQ, squared L2, residual ADC",
+    "nlist": 1024,
+    "M": 16,
+    "nbits": 8,
+    "entries": 1000000,
+    "vector_pages": 125000,
+    "list_pages": 6371,
+    "useful_list_bytes": 24000000,
+    "padded_list_bytes": 26095616,
+    "coarse_bytes": 524288,
+    "pq_codebook_bytes": 131072,
+    "training": {
+      "residual_training_count": 32768,
+      "seed": 20261212,
+      "pq_iterations": 15,
+      "coarse_centers": "39dbaadbaa51c5290d057c140859368fbf6adfb43f36d7852b84ba68ecafffb7",
+      "assigned_cells": "b23b6184a3605e85bc45bb8a76b937e9fb2a0d86beabeb7b793cdeb747081e94"
+    },
+    "native_index_sha256": "d54066206490223d91af3f336db37ebb9d81d4089e2880a17645d18caeeffa86",
+    "medium_payload_sha256": "6873bb8b90102c89af98213b12423f9b457db5758686ca06a2317ce2cf59018b",
+    "map_sha256": {
+      "aligned": "3c2369b87f544044b56e89bde01ac5520338d3e9be5500032371eaf90091168c",
+      "append": "7539ff0bf993cd728b7c97c7b6c249db5a67d9532ca3b88d1bcfecbd102e770a",
+      "lane-matched": "4f59d0083a0d66a92246b17f7a55aa03f206f00f5aa2c15b1fbe034171c84ba8"
+    },
+    "files": {
+      "pq.npy": "65cd14dad0b345e22216e2d789464ca9163b4031b1d322f072429a94494d4ca1",
+      "coarse.npy": "2d730c19e44f8794f3da4b6ad038d0274d9a0288d5f87731efb2c85f9cb14ee5",
+      "sizes.npy": "dbbd2fdb8a7de4846585a6f228c7e8f09a19fe7c1e371f77d4807e966d2253b9",
+      "page offsets.npy": "1373674db57f160d07d77707ba641c462cf5a0bea9d8564604ed20f5e68b6712"
+    }
+  },
+  "cases": {
+    "aligned-x262": {
+      "query_ms": [
+        0.130867765,
+        6.2770175,
+        12.3748875,
+        30.812875
+      ],
+      "list_ms": [
+        0.023757765,
+        0.027959375,
+        0.026589375,
+        6.161925625
+      ],
+      "list_pages": 250,
+      "vector_pages": 1006,
+      "raw_pq_hits": [
+        6,
+        4,
+        8,
+        6
+      ],
+      "reranked_hits": [
+        9,
+        8,
+        9,
+        10
+      ],
+      "committed_blocks": {
+        "vector": 13
+      },
+      "adc_values_compared": 39582
+    },
+    "append-x262": {
+      "query_ms": [
+        0.130867765,
+        12.411185625,
+        24.66673375,
+        67.718205625
+      ],
+      "list_ms": [
+        0.023757765,
+        6.1600925,
+        6.160035625,
+        30.766296875
+      ],
+      "list_pages": 250,
+      "vector_pages": 1006,
+      "raw_pq_hits": [
+        6,
+        4,
+        8,
+        6
+      ],
+      "reranked_hits": [
+        9,
+        8,
+        9,
+        10
+      ],
+      "committed_blocks": {
+        "shared": 31,
+        "vector": 13
+      },
+      "adc_values_compared": 39582
+    },
+    "lane-matched-x262": {
+      "query_ms": [
+        0.13086786,
+        6.2770175,
+        12.3748875,
+        30.81128875
+      ],
+      "list_ms": [
+        0.02375786,
+        0.027959375,
+        0.026589375,
+        6.160339375
+      ],
+      "list_pages": 250,
+      "vector_pages": 1006,
+      "raw_pq_hits": [
+        6,
+        4,
+        8,
+        6
+      ],
+      "reranked_hits": [
+        9,
+        8,
+        9,
+        10
+      ],
+      "committed_blocks": {
+        "vector": 13
+      },
+      "adc_values_compared": 39582
+    },
+    "aligned-x0": {
+      "query_ms": [
+        0.130867765,
+        0.1343375,
+        0.133260625,
+        0.13763625
+      ],
+      "list_ms": [
+        0.023757765,
+        0.027959375,
+        0.026589375,
+        0.03430625
+      ],
+      "list_pages": 250,
+      "vector_pages": 1006,
+      "raw_pq_hits": [
+        6,
+        4,
+        8,
+        6
+      ],
+      "reranked_hits": [
+        9,
+        8,
+        9,
+        10
+      ],
+      "committed_blocks": {},
+      "adc_values_compared": 39582
+    },
+    "append-x0": {
+      "query_ms": [
+        0.130867765,
+        0.1343375,
+        0.133260625,
+        0.13763625
+      ],
+      "list_ms": [
+        0.023757765,
+        0.027959375,
+        0.026589375,
+        0.03430625
+      ],
+      "list_pages": 250,
+      "vector_pages": 1006,
+      "raw_pq_hits": [
+        6,
+        4,
+        8,
+        6
+      ],
+      "reranked_hits": [
+        9,
+        8,
+        9,
+        10
+      ],
+      "committed_blocks": {},
+      "adc_values_compared": 39582
+    },
+    "lane-matched-x0": {
+      "query_ms": [
+        0.13086786,
+        0.1343375,
+        0.133260625,
+        0.13763625
+      ],
+      "list_ms": [
+        0.02375786,
+        0.027959375,
+        0.026589375,
+        0.03430625
+      ],
+      "list_pages": 250,
+      "vector_pages": 1006,
+      "raw_pq_hits": [
+        6,
+        4,
+        8,
+        6
+      ],
+      "reranked_hits": [
+        9,
+        8,
+        9,
+        10
+      ],
+      "committed_blocks": {},
+      "adc_values_compared": 39582
+    }
+  }
+}

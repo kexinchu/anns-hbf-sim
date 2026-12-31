@@ -1,0 +1,15 @@
+task_id: "T210"
+owner: "critical_reader"
+role: "worker"
+objective: "BANG B160 L0 traces"
+hypothesis_ids: ["H087"]
+base_commit: "c58dd196480cca6343c08d92487a59fa3953a584"
+inputs: ["experiments/E057_tuned-recall/configs/protocol.md", "experiments/E057_tuned-recall/configs/interface.md"]
+dependencies: []
+write_scope: ["experiments/E057_tuned-recall/code/bang*", "experiments/E057_tuned-recall/analysis/bang.md", "experiments/E057_tuned-recall/results/bang-*"]
+resources: {"gpu_ids": [], "max_cpu_threads_per_worker": 2, "network_allowed": false}
+deliverables: ["experiments/E057_tuned-recall/analysis/bang.md"]
+acceptance_criteria: ["L0 W1 per protocol, preserve negative outcomes and record provenance"]
+on_failure: "New run ID, preserve failed attempts"
+handoff: "experiments/E057_tuned-recall/analysis/bang.md"
+status: "completed"

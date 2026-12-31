@@ -1,0 +1,15 @@
+task_id: "T203"
+owner: "critical_reader"
+role: "experiment"
+objective: "原 ACE 图上检索并核对实际答案和依赖"
+hypothesis_ids: ["H085"]
+base_commit: "c58dd196480cca6343c08d92487a59fa3953a584"
+inputs: ["experiments/E055_recall-h200/configs/protocol.md", "experiments/E055_recall-h200/configs/interface.md"]
+dependencies: []
+write_scope: ["experiments/E055_recall-h200/code/cagra*", "experiments/E055_recall-h200/configs/cagra*", "experiments/E055_recall-h200/results/cagra*", "experiments/E055_recall-h200/analysis/cagra.md"]
+resources: {"gpu_ids": [], "max_cpu_threads_per_worker": 2, "network_allowed": false}
+deliverables: ["experiments/E055_recall-h200/analysis/cagra.md"]
+acceptance_criteria: ["保留原始运行，固定 1024 条查询、7 GiB、B4/W1，独立核验交付"]
+on_failure: "保留失败记录并用新运行编号重试"
+handoff: "experiments/E055_recall-h200/analysis/cagra.md"
+status: "completed"

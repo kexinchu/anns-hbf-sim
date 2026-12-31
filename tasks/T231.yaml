@@ -1,0 +1,20 @@
+task_id: T231
+experiment_id: E062
+role: reviewer
+owner: reviewer
+status: completed
+verification: pass
+objective: 从原始记录独立复算实验，审核在线性、预算、实载和成本、结论
+hypothesis_ids: [H093]
+inputs: [PROJECT.md, experiments/E054_subslots/README.md, experiments/E056_phase-prefetch/README.md]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+write_scope: [experiments/E062_fine-prefetch/verification/, tasks/T231.yaml]
+report: experiments/E062_fine-prefetch/verification/review.md
+resources: {cpu_threads: 1, new_gpu_runs: false}
+dependencies: [T230]
+checks: [H093, F436, F437, F438, provenance, GPU, Top10, occupancy, credits, timing, pricing, pressure, calibration, parity, bounds, report]
+command: env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 11 .venv/bin/python -B -u experiments/E062_fine-prefetch/verification/report62.py
+exit_code: 0
+log: experiments/E062_fine-prefetch/verification/report.log
+reproduction: experiments/E062_fine-prefetch/verification/README.md
+handoff: 22 份运行、51 档主表、106 遍含后端复核和 28 对完整后端文件均已独核。F436–F438 限当前计价成立，H093 未通过。建议保留 E054 K4/L3。

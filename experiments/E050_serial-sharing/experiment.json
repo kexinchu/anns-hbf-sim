@@ -1,0 +1,113 @@
+{
+  "id": "E050",
+  "slug": "serial-sharing",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H080 同级补收在线费用后 BANG 的最佳 QPS 是否仍在两个级别均超过 SPANN",
+  "code_paths": [
+    "experiments/E050_serial-sharing/code/analyze.py",
+    "experiments/E050_serial-sharing/code/bang_build.py",
+    "experiments/E050_serial-sharing/code/bang_check.py",
+    "experiments/E050_serial-sharing/code/bang_diag.py",
+    "experiments/E050_serial-sharing/code/bang_diag_build.py",
+    "experiments/E050_serial-sharing/code/bang_online.py",
+    "experiments/E050_serial-sharing/code/bang_plan.cu",
+    "experiments/E050_serial-sharing/code/bang_sensitivity.py",
+    "experiments/E050_serial-sharing/code/clock.py",
+    "experiments/E050_serial-sharing/code/crosscheck.py",
+    "experiments/E050_serial-sharing/code/figures.py",
+    "experiments/E050_serial-sharing/code/ivf_check50.py",
+    "experiments/E050_serial-sharing/code/ivf_plan50.cu",
+    "experiments/E050_serial-sharing/code/ivf_plan50.py",
+    "experiments/E050_serial-sharing/code/ivf_run50.py",
+    "experiments/E050_serial-sharing/code/ivf_trace50.py",
+    "experiments/E050_serial-sharing/code/list_check50.py",
+    "experiments/E050_serial-sharing/code/list_direct.py",
+    "experiments/E050_serial-sharing/code/list_paired50.py",
+    "experiments/E050_serial-sharing/code/list_private.py",
+    "experiments/E050_serial-sharing/code/list_shapes.py",
+    "experiments/E050_serial-sharing/code/list_spann50.py",
+    "experiments/E050_serial-sharing/code/record.py",
+    "experiments/E050_serial-sharing/code/report.py",
+    "experiments/E050_serial-sharing/code/submit.py",
+    "experiments/E050_serial-sharing/code/supplement.py",
+    "experiments/E050_serial-sharing/verification/audit.py",
+    "experiments/E050_serial-sharing/verification/extra.py",
+    "experiments/E050_serial-sharing/verification/inputs.py"
+  ],
+  "config_paths": [
+    "experiments/E050_serial-sharing/configs/interface.md",
+    "experiments/E050_serial-sharing/configs/protocol.md"
+  ],
+  "analysis_paths": [
+    "experiments/E050_serial-sharing/analysis/README.md",
+    "experiments/E050_serial-sharing/analysis/b64.csv",
+    "experiments/E050_serial-sharing/analysis/bang.md",
+    "experiments/E050_serial-sharing/analysis/bang_sensitivity.csv",
+    "experiments/E050_serial-sharing/analysis/batches.csv",
+    "experiments/E050_serial-sharing/analysis/best.csv",
+    "experiments/E050_serial-sharing/analysis/direct_spann.csv",
+    "experiments/E050_serial-sharing/analysis/extra_time.csv",
+    "experiments/E050_serial-sharing/analysis/full_fit.csv",
+    "experiments/E050_serial-sharing/analysis/grid.csv",
+    "experiments/E050_serial-sharing/analysis/ivf.md",
+    "experiments/E050_serial-sharing/analysis/lists.md",
+    "experiments/E050_serial-sharing/analysis/paired.csv",
+    "experiments/E050_serial-sharing/analysis/runs.csv",
+    "experiments/E050_serial-sharing/analysis/unconstrained.csv",
+    "experiments/E050_serial-sharing/figures/comparison.pdf",
+    "experiments/E050_serial-sharing/figures/comparison.png",
+    "experiments/E050_serial-sharing/figures/sweep.pdf",
+    "experiments/E050_serial-sharing/figures/sweep.png",
+    "experiments/E050_serial-sharing/verification/run.log",
+    "experiments/E050_serial-sharing/verification/extra.log"
+  ],
+  "evidence": [
+    {
+      "id": "F396",
+      "kind": "derived",
+      "claim": "五种适配器 146 个主配置中 107 个达标。BANG L0/L1 最优 38,721 和 36,842 QPS，SPANN 26,191 和 27,127 QPS。",
+      "scope": "在线查页及发页计费，W1 无流水，H200 级和只读 SG3 模拟，7 GiB，LAION 30M 固定 1024 条，Recall@10 95%–95.3%，全程平均不超过 10 ms。",
+      "paths": [
+        "experiments/E050_serial-sharing/analysis/best.csv",
+        "experiments/E050_serial-sharing/analysis/grid.csv",
+        "experiments/E050_serial-sharing/analysis/batches.csv",
+        "experiments/E050_serial-sharing/verification/run.log"
+      ]
+    },
+    {
+      "id": "F397",
+      "kind": "derived",
+      "claim": "BANG B384 批内合并少发 2472 页，减少 148 次感测，每批 HBF 及 FTL 省 8.47 µs，在线规划增加 302.02 µs，吞吐降 3.17%。",
+      "scope": "原始物理页和两个硬件缓存槽都保留。在线 GPU 逻辑页排序、目录、压实和落位交叉计费。",
+      "paths": [
+        "experiments/E050_serial-sharing/analysis/paired.csv",
+        "experiments/E050_serial-sharing/analysis/bang.md",
+        "experiments/E050_serial-sharing/results/bang-online-001/raw/summary.csv",
+        "experiments/E050_serial-sharing/results/bang-diagnostic-001/raw/controls.csv",
+        "experiments/E050_serial-sharing/results/parity-001/raw/console.log"
+      ]
+    },
+    {
+      "id": "F398",
+      "kind": "derived",
+      "claim": "完整批均值也合格时 BANG 仍快于 SPANN。固定 B128 则 SPANN 较快。同批共享对 IVF 和停排的吞吐影响在 0.05% 以下。",
+      "scope": "闭环固定轨迹和有限批宽，考虑尾批、同步、标定重复和发页顺序。跨阶段定价与在线长流仍有差异。",
+      "paths": [
+        "experiments/E050_serial-sharing/analysis/full_fit.csv",
+        "experiments/E050_serial-sharing/analysis/bang_sensitivity.csv",
+        "experiments/E050_serial-sharing/analysis/direct_spann.csv",
+        "experiments/E050_serial-sharing/analysis/ivf.md",
+        "experiments/E050_serial-sharing/analysis/lists.md",
+        "experiments/E050_serial-sharing/results/list-paired-002/raw/paired.csv",
+        "experiments/E050_serial-sharing/results/bang-sensitivity-001/raw/winners.csv",
+        "experiments/E050_serial-sharing/verification/extra.log"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E050_serial-sharing/verification/review.md"
+  }
+}

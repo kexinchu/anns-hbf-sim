@@ -1,0 +1,44 @@
+{
+  "task_id": "T001",
+  "role": "source scout",
+  "owner": "source_scout",
+  "objective": "文献覆盖、源码版本与独创性边界，优先原文",
+  "hypothesis_ids": [
+    "H001",
+    "H002",
+    "H003"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/laion-ivf-rabitq/tier-frontier/30m-method.md"
+  ],
+  "dependencies": [
+    "S001-recovery"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": "history/survey",
+  "read_scope": [
+    "experiments/",
+    "build/tier30",
+    "build/tier-frontier",
+    "build/laion-ivf"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "max_wall_minutes": 30,
+    "max_disk_gb": 2,
+    "network_allowed": true,
+    "cpu_threads": 2
+  },
+  "deliverables": [
+    "history/survey/README.md",
+    "history/survey/handoff.md"
+  ],
+  "acceptance_criteria": [
+    "至少八篇代表性工作、三类机制、重叠和差异，原始链接"
+  ],
+  "on_failure": "保留运行日志及已验证部分，记录阻塞与恢复命令",
+  "handoff": "列出实际命令、退出码、版本、结论、局限",
+  "started_at": "2026-12-16T04:10:26.726206+00:00"
+}

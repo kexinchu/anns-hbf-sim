@@ -1,0 +1,197 @@
+{
+  "id": "E021",
+  "slug": "software-feed",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H028 固定 B64/W2 和整页落位，只优化 GPU 前端即能得到超过 1 TB/s 有效带宽。H029 在相同查询和算力下调优软件分段后，连续子范围落位也能超过 1 TB/s。均要求 7 GiB 内、两遍各自均值不超过 10 ms 且有效带宽都过线、同有序结果。",
+  "code_paths": [
+    "experiments/E021_software-feed/code/bank.cu",
+    "experiments/E021_software-feed/code/bank_replay.py",
+    "experiments/E021_software-feed/code/calibrate.py",
+    "experiments/E021_software-feed/code/front.cu",
+    "experiments/E021_software-feed/code/gpu.py",
+    "experiments/E021_software-feed/code/gpu_bank.py",
+    "experiments/E021_software-feed/code/gpu_quality.py",
+    "experiments/E021_software-feed/code/online_replay.py",
+    "experiments/E021_software-feed/code/reserve.sh",
+    "experiments/E021_software-feed/code/run.py",
+    "experiments/E021_software-feed/code/service.cpp",
+    "experiments/E021_software-feed/code/sim.py",
+    "experiments/E021_software-feed/code/test_service.py"
+  ],
+  "config_paths": [
+    "experiments/E021_software-feed/configs/grid.json",
+    "experiments/E021_software-feed/configs/versions/front-smoke.cu",
+    "experiments/E021_software-feed/configs/versions/gpu-before-cleanup.py",
+    "experiments/E021_software-feed/configs/versions/gpu-smoke.py",
+    "experiments/E021_software-feed/configs/versions/gpu_quality-first.py",
+    "experiments/E021_software-feed/configs/versions/run-gpu.py"
+  ],
+  "analysis_paths": [
+    "experiments/E021_software-feed/analysis/anchors.csv",
+    "experiments/E021_software-feed/analysis/diagnosis.py",
+    "experiments/E021_software-feed/analysis/diagnosis_budget.csv",
+    "experiments/E021_software-feed/analysis/diagnosis_front.csv",
+    "experiments/E021_software-feed/analysis/diagnosis_kernels.csv",
+    "experiments/E021_software-feed/analysis/diagnosis_live.py",
+    "experiments/E021_software-feed/analysis/diagnosis_live_E016.csv",
+    "experiments/E021_software-feed/analysis/diagnosis_live_gpu-001.csv",
+    "experiments/E021_software-feed/analysis/diagnosis_live_gpu-002.csv",
+    "experiments/E021_software-feed/analysis/diagnosis_profile.csv",
+    "experiments/E021_software-feed/analysis/figure.py",
+    "experiments/E021_software-feed/analysis/report.py",
+    "experiments/E021_software-feed/analysis/sweep.csv",
+    "experiments/E021_software-feed/verification/anchors.py",
+    "experiments/E021_software-feed/verification/bank.py",
+    "experiments/E021_software-feed/verification/clock.cpp",
+    "experiments/E021_software-feed/verification/clock_check.py",
+    "experiments/E021_software-feed/verification/fixed.py",
+    "experiments/E021_software-feed/verification/gpu_check.py",
+    "experiments/E021_software-feed/verification/grid.py",
+    "experiments/E021_software-feed/verification/ledger.py",
+    "experiments/E021_software-feed/verification/limits.csv",
+    "experiments/E021_software-feed/verification/live.py",
+    "experiments/E021_software-feed/verification/live_replay.py",
+    "experiments/E021_software-feed/verification/provenance.py",
+    "experiments/E021_software-feed/verification/reprice.py",
+    "experiments/E021_software-feed/verification/review.md",
+    "experiments/E021_software-feed/verification/roofs.csv",
+    "experiments/E021_software-feed/verification/roofs.py",
+    "experiments/E021_software-feed/verification/schedule.py",
+    "experiments/E021_software-feed/verification/scores.cpp",
+    "experiments/E021_software-feed/figures/software.pdf",
+    "experiments/E021_software-feed/figures/software.png"
+  ],
+  "evidence": [
+    {
+      "id": "F220",
+      "kind": "derived",
+      "claim": "固定批内去重有效载荷 34.004137 MB/查询，1 TB/s 对应 29,408 QPS。E020 原整页在免去争用和等页时仍只有约 943 GB/s。同查询与向量 ID 的重复列表引用占 11.62%。",
+      "paths": [
+        "experiments/E021_software-feed/analysis/diagnosis_budget.csv",
+        "experiments/E020_return-path/results/owners-001/raw/summary.json",
+        "experiments/E021_software-feed/handoff-front.md",
+        "experiments/E021_software-feed/verification/limits.csv",
+        "experiments/E021_software-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64 两遍同组 1,024 查询，7 GiB，均值上限 10 ms。实机 RTX 4060 Laptop 标定，H200 和 HBF 为条件模拟。在线质量核验只需对重复输入计算一遍。"
+    },
+    {
+      "id": "F221",
+      "kind": "measured",
+      "claim": "首轮未插桩 GPU 前端按批取七次中位再求平均，原方案 1,923 µs、GPU 整页 1,058 µs、GPU 范围 1,228 µs。剖析另行执行。",
+      "paths": [
+        "experiments/E021_software-feed/results/gpu-001/raw/timing.csv",
+        "experiments/E021_software-feed/results/profile-001/raw/gpu.sqlite",
+        "experiments/E021_software-feed/results/gpu-002/raw/timing.csv",
+        "experiments/E021_software-feed/results/profile-002/raw/gpu.sqlite",
+        "experiments/E021_software-feed/code/gpu.py",
+        "experiments/E021_software-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64 两遍同组 1,024 查询，7 GiB，均值上限 10 ms。实机 RTX 4060 Laptop 标定，H200 和 HBF 为条件模拟。在线质量核验只需对重复输入计算一遍。"
+    },
+    {
+      "id": "F222",
+      "kind": "measured",
+      "claim": "冻结头与 GPU 页表、提交和完成核对通过。四种分段沿用 E018 的 GPU 有序 Top-10，逐遍命中 9,735 / 10,240。",
+      "paths": [
+        "experiments/E021_software-feed/results/gpu-001/raw/checks.npz",
+        "experiments/E021_software-feed/results/gpu-002/raw/checks.npz",
+        "experiments/E021_software-feed/code/gpu.py",
+        "experiments/E018_streaming-slots/results/gpu-001/raw/answers.npz",
+        "experiments/E021_software-feed/verification/ledger.py",
+        "experiments/E021_software-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64 两遍同组 1,024 查询，7 GiB，均值上限 10 ms。实机 RTX 4060 Laptop 标定，H200 和 HBF 为条件模拟。在线质量核验只需对重复输入计算一遍。"
+    },
+    {
+      "id": "F223",
+      "kind": "derived",
+      "claim": "固定整页 B64/W2，前端投影从 1,181 降至 486 µs，HBF 有请求在途的占比从 69.31% 增至 89.48%，32,629 QPS，1,109.52 GB/s。",
+      "paths": [
+        "experiments/E021_software-feed/results/main-001/raw/grid.csv",
+        "experiments/E021_software-feed/results/main-001/raw/calibration.csv",
+        "experiments/E021_software-feed/analysis/anchors.csv",
+        "experiments/E021_software-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64 两遍同组 1,024 查询，7 GiB，均值上限 10 ms。实机 RTX 4060 Laptop 标定，H200 和 HBF 为条件模拟。在线质量核验只需对重复输入计算一遍。"
+    },
+    {
+      "id": "F224",
+      "kind": "derived",
+      "claim": "B64/W2 连续范围有效载荷比 98.19%，34,108 QPS，1,159.82 GB/s，均值 3.660 ms。与新整页相比净省约 85 µs/批。",
+      "paths": [
+        "experiments/E021_software-feed/results/main-001/raw/grid.csv",
+        "experiments/E021_software-feed/analysis/anchors.csv",
+        "experiments/E021_software-feed/code/service.cpp",
+        "experiments/E021_software-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64 两遍同组 1,024 查询，7 GiB，均值上限 10 ms。实机 RTX 4060 Laptop 标定，H200 和 HBF 为条件模拟。在线质量核验只需对重复输入计算一遍。"
+    },
+    {
+      "id": "F225",
+      "kind": "derived",
+      "claim": "独立复测 W2 仍过线。W3 范围两轮达 1,168.44 和 1,179.57 GB/s，各比同轮 W2 高不到 1%。",
+      "paths": [
+        "experiments/E021_software-feed/results/window-001/raw/grid.csv",
+        "experiments/E021_software-feed/results/confirm-001/raw/grid.csv",
+        "experiments/E021_software-feed/analysis/anchors.csv",
+        "experiments/E021_software-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64 两遍同组 1,024 查询，7 GiB，均值上限 10 ms。实机 RTX 4060 Laptop 标定，H200 和 HBF 为条件模拟。在线质量核验只需对重复输入计算一遍。"
+    },
+    {
+      "id": "F226",
+      "kind": "derived",
+      "claim": "每批加 50 µs 且其余准备、精排和完成控制放慢 10%，整页和范围均仍过线。额外 400 µs 或保留本机前端原速则均不过线。",
+      "paths": [
+        "experiments/E021_software-feed/results/stress-001/raw/grid.csv",
+        "experiments/E021_software-feed/results/confirm-001/raw/grid.csv",
+        "experiments/E021_software-feed/analysis/sweep.csv",
+        "experiments/E021_software-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64 两遍同组 1,024 查询，7 GiB，均值上限 10 ms。实机 RTX 4060 Laptop 标定，H200 和 HBF 为条件模拟。在线质量核验只需对重复输入计算一遍。"
+    },
+    {
+      "id": "F227",
+      "kind": "measured",
+      "claim": "独立执行真实头和 FP16 数据精排，1,024 条中 1,003 条有序结果与冻结轨迹相同，命中 9,743 / 10,240，仅作诊断。",
+      "paths": [
+        "experiments/E021_software-feed/results/online-001/raw/online.npz",
+        "experiments/E021_software-feed/configs/versions/gpu_quality-first.py",
+        "experiments/E021_software-feed/verification/live.py",
+        "experiments/E021_software-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64 两遍同组 1,024 查询，7 GiB，均值上限 10 ms。实机 RTX 4060 Laptop 标定，H200 和 HBF 为条件模拟。在线质量核验只需对重复输入计算一遍。"
+    },
+    {
+      "id": "F228",
+      "kind": "derived",
+      "claim": "独立在线页序按工作量近似重估评分，整页与连续范围分别为 1,109.13 和 1,156.82 GB/s，与固定召回主表分列。",
+      "paths": [
+        "experiments/E021_software-feed/results/online-replay-001/raw/online.csv",
+        "experiments/E021_software-feed/code/online_replay.py",
+        "experiments/E021_software-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64 两遍同组 1,024 查询，7 GiB，均值上限 10 ms。实机 RTX 4060 Laptop 标定，H200 和 HBF 为条件模拟。在线质量核验只需对重复输入计算一遍。"
+    },
+    {
+      "id": "F229",
+      "kind": "derived",
+      "claim": "GPU 按 bank 轮转全量提交，投影 65.51 µs/批。加入后整页、范围 QPS 分别下降 2.25% 和 1.24%。",
+      "paths": [
+        "experiments/E021_software-feed/results/bank-001/raw/cost.csv",
+        "experiments/E021_software-feed/results/bank-replay-001/raw/bank.csv",
+        "experiments/E021_software-feed/code/bank.cu",
+        "experiments/E021_software-feed/code/bank_replay.py",
+        "experiments/E021_software-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64 两遍同组 1,024 查询，7 GiB，均值上限 10 ms。实机 RTX 4060 Laptop 标定，H200 和 HBF 为条件模拟。在线质量核验只需对重复输入计算一遍。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E021_software-feed/verification/review.md"
+  }
+}

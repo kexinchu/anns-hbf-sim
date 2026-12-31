@@ -1,0 +1,48 @@
+{
+  "task_id": "T123",
+  "role": "verifier",
+  "owner": "protocol",
+  "objective": "复核 OCP 读、队列单位和协议测试，核对历史外部曲线的可比性。",
+  "hypothesis_ids": [],
+  "inputs": [
+    "PROJECT.md",
+    "docs/ACCEPTANCE.md",
+    "calibration/paper-curves/v2-20261124/README.md",
+    "experiments/E032_ocp-bank-submit/README.md"
+  ],
+  "dependencies": [
+    "E032"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 2,
+    "performance_runs": 0
+  },
+  "deliverables": [
+    "只读审阅意见交协调者汇总，未修改实验目录。"
+  ],
+  "acceptance_criteria": [
+    "数值有本地证据及适用边界",
+    "区分实现核验、模型对照和硬件验证"
+  ],
+  "on_failure": "保留原记录，列出未核验项和恢复方式。",
+  "handoff": "docs/research/hbf-accuracy-20261223/README.md",
+  "status": "completed",
+  "review_date": "2026-12-23",
+  "report": "docs/research/hbf-accuracy-20261223/README.md"
+}

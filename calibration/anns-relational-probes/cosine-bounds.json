@@ -1,0 +1,445 @@
+{
+  "source": "movielens.json; identical 256 templates, 32 title/genre KMeans assignments, membership graph and m grid.",
+  "scope": "For every complete top10 we reveal final tenth legal cosine before search. Candidate rows pass the cheap global movie-degree>=m test and exclude the anchor and seed. Empty regions are counted only as empty and never as geometrically pruned.",
+  "static_ball": "Normalize each region mean; radius is its maximum angular distance over the full catalog. The precomputed sphere intentionally still covers seed and anchor; neither contributes a counted row or to exact region-max. Upper bound cos(max(0,angle(q,center)-radius)).",
+  "tightened_ball": "Same center; maximum angular radius taken only over the very same degree-filtered, seed/anchor-excluded candidates as exact_max. A more favorable bound, attainable from radius-sorted region rows per m with seed/anchor removals; no overhead priced.",
+  "exact_max": "Per-region maximum query cosine over live candidates, ignoring the expensive co-liker predicate. Computing it here uses all candidate similarities; this is a favorable geometric ceiling, not an online routing primitive. Geometric pruning requires a strict bound below the final threshold, tie cases retained.",
+  "numerical_checks": "Renormalize float32 embeddings in float64. Expand cap by 1e-10, prune only if cap+1e-10 < kth threshold. Assert exact_max <= tightened_ball <= static_ball for each nonempty query region and no oracle top-10 in any pruned region. Float64 and preceding float32 ordered legal top10 all match.",
+  "total_full_top10_cases": 899,
+  "ordered_float32_gold_matches": 899,
+  "full_catalog_radius_degrees_min_median_max": [
+    48.3161960743095,
+    53.65640021634094,
+    66.64120887342511
+  ],
+  "by_threshold": {
+    "2": {
+      "full_top10_templates": 255,
+      "total_candidate_rows": 853995,
+      "nonempty_regions": {
+        "min": 32.0,
+        "median": 32.0,
+        "p75": 32.0,
+        "p95": 32.0,
+        "max": 32.0,
+        "mean": 32.0
+      },
+      "final_kth_cosine": {
+        "min": 0.3638859920811712,
+        "median": 0.6563627810955495,
+        "p75": 0.6860100272467693,
+        "p95": 0.7185485867499336,
+        "max": 0.7499267215451967,
+        "mean": 0.6550031818818571
+      },
+      "static_ball": {
+        "queries_with_any_pruning": 0,
+        "pruned_regions_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_rows_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_row_fraction_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pooled_pruned_rows": 0,
+        "pooled_pruned_row_fraction": 0.0
+      },
+      "tightened_ball": {
+        "queries_with_any_pruning": 0,
+        "pruned_regions_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_rows_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_row_fraction_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pooled_pruned_rows": 0,
+        "pooled_pruned_row_fraction": 0.0
+      },
+      "exact_max": {
+        "queries_with_any_pruning": 254,
+        "pruned_regions_per_query": {
+          "min": 0.0,
+          "median": 28.0,
+          "p75": 29.0,
+          "p95": 30.0,
+          "max": 31.0,
+          "mean": 27.294117647058822
+        },
+        "pruned_rows_per_query": {
+          "min": 0.0,
+          "median": 2857.0,
+          "p75": 3025.0,
+          "p95": 3159.8999999999996,
+          "max": 3297.0,
+          "mean": 2816.3960784313726
+        },
+        "pruned_row_fraction_per_query": {
+          "min": 0.0,
+          "median": 0.8530904747685877,
+          "p75": 0.903254702896387,
+          "p95": 0.9435353836966258,
+          "max": 0.9844729770080621,
+          "mean": 0.8409662820039929
+        },
+        "pooled_pruned_rows": 718181,
+        "pooled_pruned_row_fraction": 0.840966282003993
+      }
+    },
+    "8": {
+      "full_top10_templates": 246,
+      "total_candidate_rows": 706024,
+      "nonempty_regions": {
+        "min": 32.0,
+        "median": 32.0,
+        "p75": 32.0,
+        "p95": 32.0,
+        "max": 32.0,
+        "mean": 32.0
+      },
+      "final_kth_cosine": {
+        "min": 0.47783344683751183,
+        "median": 0.6425354620292769,
+        "p75": 0.6748362439206731,
+        "p95": 0.7023961048137556,
+        "max": 0.7286108223498542,
+        "mean": 0.6416213830276464
+      },
+      "static_ball": {
+        "queries_with_any_pruning": 0,
+        "pruned_regions_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_rows_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_row_fraction_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pooled_pruned_rows": 0,
+        "pooled_pruned_row_fraction": 0.0
+      },
+      "tightened_ball": {
+        "queries_with_any_pruning": 0,
+        "pruned_regions_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_rows_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_row_fraction_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pooled_pruned_rows": 0,
+        "pooled_pruned_row_fraction": 0.0
+      },
+      "exact_max": {
+        "queries_with_any_pruning": 245,
+        "pruned_regions_per_query": {
+          "min": 0.0,
+          "median": 27.0,
+          "p75": 28.0,
+          "p95": 30.0,
+          "max": 31.0,
+          "mean": 26.121951219512194
+        },
+        "pruned_rows_per_query": {
+          "min": 0.0,
+          "median": 2376.5,
+          "p75": 2512.0,
+          "p95": 2678.25,
+          "max": 2822.0,
+          "mean": 2303.6544715447153
+        },
+        "pruned_row_fraction_per_query": {
+          "min": 0.0,
+          "median": 0.828048780487805,
+          "p75": 0.8752613240418119,
+          "p95": 0.9331881533101045,
+          "max": 0.9832752613240419,
+          "mean": 0.8026629379139175
+        },
+        "pooled_pruned_rows": 566699,
+        "pooled_pruned_row_fraction": 0.8026625157218451
+      }
+    },
+    "32": {
+      "full_top10_templates": 227,
+      "total_candidate_rows": 452643,
+      "nonempty_regions": {
+        "min": 32.0,
+        "median": 32.0,
+        "p75": 32.0,
+        "p95": 32.0,
+        "max": 32.0,
+        "mean": 32.0
+      },
+      "final_kth_cosine": {
+        "min": 0.4551211856673447,
+        "median": 0.6213305100372354,
+        "p75": 0.6514838344925393,
+        "p95": 0.6842424831081502,
+        "max": 0.7111806100944376,
+        "mean": 0.6150367812466896
+      },
+      "static_ball": {
+        "queries_with_any_pruning": 0,
+        "pruned_regions_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_rows_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_row_fraction_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pooled_pruned_rows": 0,
+        "pooled_pruned_row_fraction": 0.0
+      },
+      "tightened_ball": {
+        "queries_with_any_pruning": 0,
+        "pruned_regions_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_rows_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_row_fraction_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pooled_pruned_rows": 0,
+        "pooled_pruned_row_fraction": 0.0
+      },
+      "exact_max": {
+        "queries_with_any_pruning": 226,
+        "pruned_regions_per_query": {
+          "min": 0.0,
+          "median": 25.0,
+          "p75": 27.0,
+          "p95": 29.69999999999999,
+          "max": 31.0,
+          "mean": 23.792951541850222
+        },
+        "pruned_rows_per_query": {
+          "min": 0.0,
+          "median": 1563.0,
+          "p75": 1672.5,
+          "p95": 1807.1,
+          "max": 1922.0,
+          "mean": 1447.8546255506608
+        },
+        "pruned_row_fraction_per_query": {
+          "min": 0.0,
+          "median": 0.7838515546639919,
+          "p75": 0.8387662988966901,
+          "p95": 0.9062688064192578,
+          "max": 0.9638916750250752,
+          "mean": 0.7260986197969882
+        },
+        "pooled_pruned_rows": 328663,
+        "pooled_pruned_row_fraction": 0.7260976089324258
+      }
+    },
+    "128": {
+      "full_top10_templates": 171,
+      "total_candidate_rows": 179228,
+      "nonempty_regions": {
+        "min": 32.0,
+        "median": 32.0,
+        "p75": 32.0,
+        "p95": 32.0,
+        "max": 32.0,
+        "mean": 32.0
+      },
+      "final_kth_cosine": {
+        "min": 0.3319846328776418,
+        "median": 0.5789510825554316,
+        "p75": 0.6177849337657518,
+        "p95": 0.6519686846818566,
+        "max": 0.6934102669093902,
+        "mean": 0.5648345785753374
+      },
+      "static_ball": {
+        "queries_with_any_pruning": 0,
+        "pruned_regions_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_rows_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_row_fraction_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pooled_pruned_rows": 0,
+        "pooled_pruned_row_fraction": 0.0
+      },
+      "tightened_ball": {
+        "queries_with_any_pruning": 0,
+        "pruned_regions_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_rows_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pruned_row_fraction_per_query": {
+          "min": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "pooled_pruned_rows": 0,
+        "pooled_pruned_row_fraction": 0.0
+      },
+      "exact_max": {
+        "queries_with_any_pruning": 157,
+        "pruned_regions_per_query": {
+          "min": 0.0,
+          "median": 22.0,
+          "p75": 25.0,
+          "p95": 28.0,
+          "max": 30.0,
+          "mean": 18.339181286549707
+        },
+        "pruned_rows_per_query": {
+          "min": 0.0,
+          "median": 666.0,
+          "p75": 812.0,
+          "p95": 920.0,
+          "max": 977.0,
+          "mean": 571.7719298245614
+        },
+        "pruned_row_fraction_per_query": {
+          "min": 0.0,
+          "median": 0.6354961832061069,
+          "p75": 0.7744421259068979,
+          "p95": 0.8774446219227326,
+          "max": 0.9322519083969466,
+          "mean": 0.5455360114532541
+        },
+        "pooled_pruned_rows": 97773,
+        "pooled_pruned_row_fraction": 0.5455230209565469
+      }
+    }
+  }
+}

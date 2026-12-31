@@ -1,0 +1,14 @@
+task_id: T190
+experiment_id: E039
+owner: coordinator
+role: coordinator
+objective: 拆分五组 SPANN 的供数时间，核实双批双槽下无回传空档的来源
+hypothesis_ids: [H064]
+inputs: [PROJECT.md, experiments/E039_gpu-ftl-sg3/results/pipeline-001/run.json, experiments/E046_motivation-sg3/results/wire64-001/run.json, experiments/E049_original-serial/analysis/spann_paths.csv]
+write_scope: [PROJECT.md, experiments/E039_gpu-ftl-sg3/analysis/slot-gaps.md, experiments/E039_gpu-ftl-sg3/analysis/slot-gaps.csv, experiments/E039_gpu-ftl-sg3/figures/slot-gaps.png, experiments/E039_gpu-ftl-sg3/code/slot_gaps.py, experiments/E039_gpu-ftl-sg3/README.md, experiments/E039_gpu-ftl-sg3/experiment.json, tasks/T190.yaml]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+status: completed
+report: experiments/E039_gpu-ftl-sg3/analysis/slot-gaps.md
+checks: [F409, T191, time-conservation, shared-clocks]
+command: .venv/bin/python -B experiments/E039_gpu-ftl-sg3/code/slot_gaps.py --plot
+handoff: 归档复算完成，未启动性能实验。等槽是空档归因，收益要结合 GPU 争用单独验证。

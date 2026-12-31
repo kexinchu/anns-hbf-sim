@@ -1,0 +1,21 @@
+task_id: T229
+owner: coordinator
+role: synthesis
+objective: "把论文背景和研究动机分为两章，分别交代 GPU ANNS、HBF、读刷新和两项观察、统一问题定义"
+dependencies: [T228]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+inputs: [docs/research/fast28-split-20261228/before.tar.gz, paper/sections/introduction.tex, paper/references.bib, docs/research/fast28-background-challenges-20261228/README.md]
+write_scope: [paper/main.tex, paper/Makefile, paper/sections/background.tex, paper/sections/motivation.tex, paper/main.pdf, paper/build/, paper/README.md, docs/research/fast28-split-20261228/, tasks/T229.yaml, PROJECT.md]
+resources: {gpu_ids: [], max_gpu_hours: 0, network_allowed: true}
+acceptance_criteria:
+  - "背景介绍检索和硬件机制，动机分为观察 1、观察 2 和问题定义三个小节"
+  - "保留证据和实验条件，独审通过，主稿可重编，校读稿逐句对应"
+on_failure: "如果同步前主稿已有更新，则先重读变动并对受影响段落重新审阅"
+deliverables: [paper/main.pdf, paper/main.tex, paper/sections/background.tex, paper/sections/motivation.tex, docs/research/fast28-split-20261228/bilingual.pdf, docs/research/fast28-split-20261228/changes.md]
+report: docs/research/fast28-split-20261228/README.md
+handoff: docs/research/fast28-split-20261228/README.md
+checks:
+  content: "四单元独审通过，九页中英校读稿共八十组，原图表内容与现有实验边界不变"
+  build: "强制重建、make verify 与新依赖触发检查通过，四页主稿逐页与审阅版一致"
+next_actions: ["后续从两个章节源文件继续修订，Design 说明页面组织、空间复用和刷新安排"]
+status: completed

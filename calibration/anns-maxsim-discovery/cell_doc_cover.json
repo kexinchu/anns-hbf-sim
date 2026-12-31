@@ -1,0 +1,2968 @@
+{
+  "dataset": "https://huggingface.co/datasets/robro612/scifact_answerai_colbert_small/tree/56439c5e5429f6ac5357786db850a257ef4a771f",
+  "model": "lightonai/answerai-colbert-small-v1@e507cd12947a2b4b52201d150967df3c19a90590",
+  "sample": "Prefix in the stored order of scifact-oracle.json's frozen random sample; intact 32 positions per query.",
+  "documents": 5183,
+  "tokens": 1221388,
+  "cells": 256,
+  "query_count": 16,
+  "cell_assignment_sha256": "6660e374fe398b3e81db8dc193117bb2d0b3e0c255368868133efa706b5f62a7",
+  "centroids_sha256": "f103cd09f90ccab3aa9ea9ddc2b34d5ab30f6b0414647365ddfbae6154055c77",
+  "graph": "For every document use the max query-token/centroid dot over its occupied cells per query position; sum these values to rank all documents and retain its winning cell per position for each shortlisted document. Deduplicate (document,cell) edges; lower document/cell ID breaks ties.",
+  "cost": "Whole document cost = all its original token rows. Whole cell cost = all token rows in that cell across the entire corpus, including outside the shortlist. Costs add across actions even if one token would occur under both reads. One action covers all incident selected edges. Ignore routing, latency, random I/O, scoring not performed, and header costs. Counts are per query, then pooled. We keep this proxy evidence graph fixed: it does not certify exact MaxSim or top-k.",
+  "optimum": "Min cut of source->document (true doc length), doc->cell (infinite), cell->sink (true cell length). Audit the returned cover's cost, feasibility and equal max-flow value. Strict mixed advantage requires strictly beating both pure plans, independent of tie breaking.",
+  "stronger_control": "For each query choose the cheapest prefix among all lengths and four deterministic orders: descending cell degree, degree per row, sum of incident document lengths per cell row, and descending candidate score over documents. Complete uncovered edges using the opposite endpoint type. This control sees all candidate memberships and all induced costs, not exact token scores.",
+  "gather": "A perfect (document,cell) directory permits gathering precisely the requested token rows, read once for all component positions. Counts are rows, not observed I/O. Number of requested blocks is realizable as one block per pair when physically grouped by document and cell. Free seek and directory lookup make this an optimistic bound on payload rows for exact refinement of these edges.",
+  "summary": {
+    "32": {
+      "queries": 16,
+      "strict_mixed_better_than_both_pure": 0,
+      "chosen_optimum_includes_both": 0,
+      "strictly_better_than_best_prefix": 0,
+      "pure_document_rows": 129230,
+      "pure_cell_rows": 4610968,
+      "per_query_best_pure_rows": 129230,
+      "strongest_prefix_rows": 129230,
+      "min_cover_rows": 129230,
+      "pooled_saved_vs_best_pure_fraction": 0.0,
+      "pooled_saved_vs_best_prefix_fraction": 0.0,
+      "ideal_addressable_gather_rows": 38528,
+      "pooled_gather_to_min_cover_fraction": 0.2981351079470711,
+      "mean_selected_cells": 0.0,
+      "mean_selected_documents": 32.0
+    },
+    "128": {
+      "queries": 16,
+      "strict_mixed_better_than_both_pure": 0,
+      "chosen_optimum_includes_both": 0,
+      "strictly_better_than_best_prefix": 0,
+      "pure_document_rows": 516208,
+      "pure_cell_rows": 6443035,
+      "per_query_best_pure_rows": 516208,
+      "strongest_prefix_rows": 516208,
+      "min_cover_rows": 516208,
+      "pooled_saved_vs_best_pure_fraction": 0.0,
+      "pooled_saved_vs_best_prefix_fraction": 0.0,
+      "ideal_addressable_gather_rows": 147655,
+      "pooled_gather_to_min_cover_fraction": 0.28603779871679635,
+      "mean_selected_cells": 0.0,
+      "mean_selected_documents": 128.0
+    },
+    "512": {
+      "queries": 16,
+      "strict_mixed_better_than_both_pure": 1,
+      "chosen_optimum_includes_both": 1,
+      "strictly_better_than_best_prefix": 0,
+      "pure_document_rows": 2039147,
+      "pure_cell_rows": 8242655,
+      "per_query_best_pure_rows": 2039147,
+      "strongest_prefix_rows": 2034843,
+      "min_cover_rows": 2034843,
+      "pooled_saved_vs_best_pure_fraction": 0.0021106864782185885,
+      "pooled_saved_vs_best_prefix_fraction": 0.0,
+      "ideal_addressable_gather_rows": 563570,
+      "pooled_gather_to_min_cover_fraction": 0.27695994236410376,
+      "mean_selected_cells": 0.9375,
+      "mean_selected_documents": 484.5
+    },
+    "1024": {
+      "queries": 16,
+      "strict_mixed_better_than_both_pure": 2,
+      "chosen_optimum_includes_both": 2,
+      "strictly_better_than_best_prefix": 1,
+      "pure_document_rows": 4051717,
+      "pure_cell_rows": 9152048,
+      "per_query_best_pure_rows": 4020972,
+      "strongest_prefix_rows": 3941542,
+      "min_cover_rows": 3941162,
+      "pooled_saved_vs_best_pure_fraction": 0.01984843465709286,
+      "pooled_saved_vs_best_prefix_fraction": 9.640896887563294e-05,
+      "ideal_addressable_gather_rows": 1094389,
+      "pooled_gather_to_min_cover_fraction": 0.2776818105929165,
+      "mean_selected_cells": 2.5625,
+      "mean_selected_documents": 920.3125
+    }
+  },
+  "trials": [
+    {
+      "query_index": 231,
+      "shortlist": 32,
+      "edges": 401,
+      "cells_touched": 26,
+      "pure_document_rows": 8228,
+      "pure_cell_rows": 215869,
+      "min_cover_rows": 8228,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 8228,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 8228,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 2264,
+      "gather_contiguous_blocks": 401,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 8228,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 8228,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 8228,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 8228,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "a81e342d0133ac36ad9ffee2effacddc545e0c7f50c01a99fcd3819b3ed38bc1"
+    },
+    {
+      "query_index": 231,
+      "shortlist": 128,
+      "edges": 1543,
+      "cells_touched": 34,
+      "pure_document_rows": 32417,
+      "pure_cell_rows": 300622,
+      "min_cover_rows": 32417,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 32417,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 32417,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 8184,
+      "gather_contiguous_blocks": 1543,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 32417,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 32417,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 32417,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 32417,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "bee6c6581b5547f84a47ac8f4b26190c3e31d9386053bbc0044531534499f68e"
+    },
+    {
+      "query_index": 231,
+      "shortlist": 512,
+      "edges": 5831,
+      "cells_touched": 49,
+      "pure_document_rows": 127834,
+      "pure_cell_rows": 420311,
+      "min_cover_rows": 127834,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 127834,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 127834,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 30041,
+      "gather_contiguous_blocks": 5831,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 127834,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 127834,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 127834,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 127834,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "f6220048a40cb50ab934c5065a64cbf15b83aba4ae8037f7786e834c74994dc9"
+    },
+    {
+      "query_index": 231,
+      "shortlist": 1024,
+      "edges": 11348,
+      "cells_touched": 57,
+      "pure_document_rows": 254701,
+      "pure_cell_rows": 520183,
+      "min_cover_rows": 254701,
+      "optimum_chosen_documents": 1024,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 254701,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 254701,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 57715,
+      "gather_contiguous_blocks": 11348,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 254701,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 254701,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 254701,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 254701,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "44499397840106ce3dcb7cef54602b8ace62fbfe1553a5fc0a75c1e3813585ed"
+    },
+    {
+      "query_index": 229,
+      "shortlist": 32,
+      "edges": 490,
+      "cells_touched": 39,
+      "pure_document_rows": 8212,
+      "pure_cell_rows": 269251,
+      "min_cover_rows": 8212,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 8212,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 8212,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 3100,
+      "gather_contiguous_blocks": 490,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 8212,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 8212,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 8212,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 8212,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "3a4790e3e8d4a8e30bff17e4af049820321f3bca98d94cb03db25fb13d024e18"
+    },
+    {
+      "query_index": 229,
+      "shortlist": 128,
+      "edges": 1858,
+      "cells_touched": 52,
+      "pure_document_rows": 32507,
+      "pure_cell_rows": 401942,
+      "min_cover_rows": 32507,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 32507,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 32507,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 11879,
+      "gather_contiguous_blocks": 1858,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 32507,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 32507,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 32507,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 32507,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "395195cec9666bb405d9ac7e4db5f8bd84c55b8b28d54918c7141e4e8666b4ee"
+    },
+    {
+      "query_index": 229,
+      "shortlist": 512,
+      "edges": 7119,
+      "cells_touched": 67,
+      "pure_document_rows": 128793,
+      "pure_cell_rows": 507730,
+      "min_cover_rows": 128793,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 128793,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 128793,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 44753,
+      "gather_contiguous_blocks": 7119,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 128793,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 128793,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 128793,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 128793,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "3144dfc7b79c46bf736ebf62e23368c2637e0864ccbaa7f9a2ca7bf21880e892"
+    },
+    {
+      "query_index": 229,
+      "shortlist": 1024,
+      "edges": 13969,
+      "cells_touched": 79,
+      "pure_document_rows": 254901,
+      "pure_cell_rows": 604270,
+      "min_cover_rows": 254901,
+      "optimum_chosen_documents": 1024,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 254901,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 254901,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 86382,
+      "gather_contiguous_blocks": 13969,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 254901,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 254901,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 254901,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 254901,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "9d0107c52071613ec0c9f0a761818b438a2e71b45f145a4a114059fb4bc0c873"
+    },
+    {
+      "query_index": 221,
+      "shortlist": 32,
+      "edges": 562,
+      "cells_touched": 41,
+      "pure_document_rows": 8147,
+      "pure_cell_rows": 303384,
+      "min_cover_rows": 8147,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 8147,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 8147,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 3471,
+      "gather_contiguous_blocks": 562,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 8147,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 8147,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 8147,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 8147,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "77c58b7ce4029d91ac5ddac653edfdeddd7efe1f2c8b64574730dd8094b08647"
+    },
+    {
+      "query_index": 221,
+      "shortlist": 128,
+      "edges": 2218,
+      "cells_touched": 62,
+      "pure_document_rows": 32521,
+      "pure_cell_rows": 470595,
+      "min_cover_rows": 32521,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 32521,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 32521,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 12274,
+      "gather_contiguous_blocks": 2218,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 32521,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 32521,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 32521,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 32521,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "bfd1c1094a94e3db550b5f7d1f3aec8b4258e5953f671a97a8f049d48bf45c15"
+    },
+    {
+      "query_index": 221,
+      "shortlist": 512,
+      "edges": 8700,
+      "cells_touched": 80,
+      "pure_document_rows": 128110,
+      "pure_cell_rows": 621926,
+      "min_cover_rows": 128110,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 128110,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 128110,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 44139,
+      "gather_contiguous_blocks": 8700,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 128110,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 128110,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 128110,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 128110,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "78e3dea1a3276f3c3b7fbc436af65e843c4043da6391deef1085007271695970"
+    },
+    {
+      "query_index": 221,
+      "shortlist": 1024,
+      "edges": 17222,
+      "cells_touched": 90,
+      "pure_document_rows": 255117,
+      "pure_cell_rows": 663286,
+      "min_cover_rows": 255117,
+      "optimum_chosen_documents": 1024,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 255117,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 255117,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 83026,
+      "gather_contiguous_blocks": 17222,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 255117,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 255117,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 255117,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 255117,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "7413a1830a83ca9ed727e6871a14d5bfe87f84b3b6c50c3e0d171ddd3f5a2602"
+    },
+    {
+      "query_index": 173,
+      "shortlist": 32,
+      "edges": 435,
+      "cells_touched": 40,
+      "pure_document_rows": 8308,
+      "pure_cell_rows": 283455,
+      "min_cover_rows": 8308,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 8308,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 8308,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 2294,
+      "gather_contiguous_blocks": 435,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 8308,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 8308,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 8308,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 8308,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "fb2dec1508fc10bfea307d60ff168372713971f1c133e62bb25b2de528bf9eca"
+    },
+    {
+      "query_index": 173,
+      "shortlist": 128,
+      "edges": 1730,
+      "cells_touched": 49,
+      "pure_document_rows": 31900,
+      "pure_cell_rows": 356817,
+      "min_cover_rows": 31900,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 31900,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 31900,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 9133,
+      "gather_contiguous_blocks": 1730,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 31900,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 31900,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 31900,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 31900,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "c0b7789338ba913b73091569c25af293c1224dbf1848123bb03232453b31c2df"
+    },
+    {
+      "query_index": 173,
+      "shortlist": 512,
+      "edges": 6664,
+      "cells_touched": 68,
+      "pure_document_rows": 126599,
+      "pure_cell_rows": 545302,
+      "min_cover_rows": 126599,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 126599,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 126599,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 34911,
+      "gather_contiguous_blocks": 6664,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 126599,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 126599,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 126599,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 126599,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "d185dcc7b56b4cbad6ba51e00b1fbb52d683262aec8e9ee7e4c4d4db83390ed8"
+    },
+    {
+      "query_index": 173,
+      "shortlist": 1024,
+      "edges": 12998,
+      "cells_touched": 74,
+      "pure_document_rows": 251102,
+      "pure_cell_rows": 597235,
+      "min_cover_rows": 251102,
+      "optimum_chosen_documents": 1024,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 251102,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 251102,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 67718,
+      "gather_contiguous_blocks": 12998,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 251102,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 251102,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 251102,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 251102,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "187c29d8d7a5d6c30018af9fd34a99ce7b9cea5c739bc8a26bcc736d0ab3432f"
+    },
+    {
+      "query_index": 217,
+      "shortlist": 32,
+      "edges": 663,
+      "cells_touched": 53,
+      "pure_document_rows": 7999,
+      "pure_cell_rows": 383682,
+      "min_cover_rows": 7999,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 7999,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 7999,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 3200,
+      "gather_contiguous_blocks": 663,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 7999,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 7999,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 7999,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 7999,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "e3b048fff96089d8be7f51171537bc94ef640af8cfec43c8f6d822ff89b08e5a"
+    },
+    {
+      "query_index": 217,
+      "shortlist": 128,
+      "edges": 2543,
+      "cells_touched": 62,
+      "pure_document_rows": 32142,
+      "pure_cell_rows": 437845,
+      "min_cover_rows": 32142,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 32142,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 32142,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 12238,
+      "gather_contiguous_blocks": 2543,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 32142,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 32142,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 32142,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 32142,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "efbfa4f0e1331f7577d087e3366c314d8cfd2cb8e827598e0eca11b22940038c"
+    },
+    {
+      "query_index": 217,
+      "shortlist": 512,
+      "edges": 9719,
+      "cells_touched": 78,
+      "pure_document_rows": 127584,
+      "pure_cell_rows": 574481,
+      "min_cover_rows": 127584,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 127584,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 127584,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 46058,
+      "gather_contiguous_blocks": 9719,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 127584,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 127584,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 127584,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 127584,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "e6ea71e5f23b06bf9af3fb22e10a2a3204d0fec2530fe8784662959118ce626b"
+    },
+    {
+      "query_index": 217,
+      "shortlist": 1024,
+      "edges": 18850,
+      "cells_touched": 87,
+      "pure_document_rows": 253062,
+      "pure_cell_rows": 630632,
+      "min_cover_rows": 253062,
+      "optimum_chosen_documents": 1024,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 253062,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 253062,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 88768,
+      "gather_contiguous_blocks": 18850,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 253062,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 253062,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 253062,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 253062,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "b02a64f7ac2baf7e50427a4ea6f5bde4280f9fbec769d23aba68140d65c8595c"
+    },
+    {
+      "query_index": 9,
+      "shortlist": 32,
+      "edges": 342,
+      "cells_touched": 28,
+      "pure_document_rows": 8050,
+      "pure_cell_rows": 242437,
+      "min_cover_rows": 8050,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 8050,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 8050,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 1853,
+      "gather_contiguous_blocks": 342,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 8050,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 8050,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 8050,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 8050,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "b66dbb2a4b7dc71c901497b28a613e2c7b312c004be0275e8f78627f690f15b1"
+    },
+    {
+      "query_index": 9,
+      "shortlist": 128,
+      "edges": 1329,
+      "cells_touched": 46,
+      "pure_document_rows": 32431,
+      "pure_cell_rows": 441753,
+      "min_cover_rows": 32431,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 32431,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 32431,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 7567,
+      "gather_contiguous_blocks": 1329,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 32431,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 32431,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 32431,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 32431,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "ed2eee4547ee9ca81333bb456478ab61e0d58377dc848bd7177ac16b6ecb158e"
+    },
+    {
+      "query_index": 9,
+      "shortlist": 512,
+      "edges": 5209,
+      "cells_touched": 61,
+      "pure_document_rows": 128807,
+      "pure_cell_rows": 589234,
+      "min_cover_rows": 128807,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 128807,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 128807,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 27271,
+      "gather_contiguous_blocks": 5209,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 128807,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 128807,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 128807,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 128807,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "a11bc995a9223280e03f15a86402b2e2750ba38111c91812025a21b349fae676"
+    },
+    {
+      "query_index": 9,
+      "shortlist": 1024,
+      "edges": 10329,
+      "cells_touched": 73,
+      "pure_document_rows": 252629,
+      "pure_cell_rows": 653940,
+      "min_cover_rows": 252629,
+      "optimum_chosen_documents": 1024,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 252629,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 252629,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 54036,
+      "gather_contiguous_blocks": 10329,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 252629,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 252629,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 252629,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 252629,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "78e070aed54621bb2e417dc6dbd47a7830ee0b0d3d65ceafb0e01f2625808476"
+    },
+    {
+      "query_index": 214,
+      "shortlist": 32,
+      "edges": 531,
+      "cells_touched": 52,
+      "pure_document_rows": 8220,
+      "pure_cell_rows": 348965,
+      "min_cover_rows": 8220,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 8220,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 8220,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 2163,
+      "gather_contiguous_blocks": 531,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 8220,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 8220,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 8220,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 8220,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "4244ce5edc085baffe44d2dbc93c7fcca31f0c6cc8c300556f7ba3a648fd8689"
+    },
+    {
+      "query_index": 214,
+      "shortlist": 128,
+      "edges": 2040,
+      "cells_touched": 71,
+      "pure_document_rows": 32781,
+      "pure_cell_rows": 510641,
+      "min_cover_rows": 32781,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 32781,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 32781,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 8051,
+      "gather_contiguous_blocks": 2040,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 32781,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 32781,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 32781,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 32781,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "937154ad24007ebba8ba342d6e0bd383115bef3f769fc7118a69319fafaf1257"
+    },
+    {
+      "query_index": 214,
+      "shortlist": 512,
+      "edges": 7929,
+      "cells_touched": 87,
+      "pure_document_rows": 130146,
+      "pure_cell_rows": 602699,
+      "min_cover_rows": 130146,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 130146,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 130146,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 32344,
+      "gather_contiguous_blocks": 7929,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 130146,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 130146,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 130146,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 130146,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "768a4a4be5644bb27517afe94b4ce54a0edc99cb21b87e99dc70c8022e70a436"
+    },
+    {
+      "query_index": 214,
+      "shortlist": 1024,
+      "edges": 15615,
+      "cells_touched": 93,
+      "pure_document_rows": 258932,
+      "pure_cell_rows": 648246,
+      "min_cover_rows": 258932,
+      "optimum_chosen_documents": 1024,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 258932,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 258932,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 65806,
+      "gather_contiguous_blocks": 15615,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 258932,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 258932,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 258932,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 258932,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "68c4e905c3b628c625c028849468cf9f9f0ec06da7babe2c9979eb552a4b7130"
+    },
+    {
+      "query_index": 44,
+      "shortlist": 32,
+      "edges": 292,
+      "cells_touched": 22,
+      "pure_document_rows": 8210,
+      "pure_cell_rows": 231170,
+      "min_cover_rows": 8210,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 8210,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 8210,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 1945,
+      "gather_contiguous_blocks": 292,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 8210,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 8210,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 8210,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 8210,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "4736d5bcc80a1d6b5fccf89f5fc3a196b8fdfc6509cf80c3fe52121fdd892c5b"
+    },
+    {
+      "query_index": 44,
+      "shortlist": 128,
+      "edges": 1172,
+      "cells_touched": 38,
+      "pure_document_rows": 31561,
+      "pure_cell_rows": 400897,
+      "min_cover_rows": 31561,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 31561,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 31561,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 7000,
+      "gather_contiguous_blocks": 1172,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 31561,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 31561,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 31561,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 31561,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "15c649e363d7d2c4a1ae1df3f8222b956c2fe057e0cdcf439e07aa0bad657269"
+    },
+    {
+      "query_index": 44,
+      "shortlist": 512,
+      "edges": 4729,
+      "cells_touched": 52,
+      "pure_document_rows": 124251,
+      "pure_cell_rows": 528670,
+      "min_cover_rows": 124251,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 124251,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 124251,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 26463,
+      "gather_contiguous_blocks": 4729,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 124251,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 124251,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 124251,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 124251,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "9e0648c487021fee46fa490adb841bfa20073a532d9ea9432e2bef56d443c151"
+    },
+    {
+      "query_index": 44,
+      "shortlist": 1024,
+      "edges": 9394,
+      "cells_touched": 60,
+      "pure_document_rows": 248261,
+      "pure_cell_rows": 571018,
+      "min_cover_rows": 248261,
+      "optimum_chosen_documents": 1024,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 248261,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 248261,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 53321,
+      "gather_contiguous_blocks": 9394,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 248261,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 248261,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 248261,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 248261,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "6f8f0b7543face5d9e5393c53749db50c5f1f9e163a25138f3d46c9db2f0e10f"
+    },
+    {
+      "query_index": 248,
+      "shortlist": 32,
+      "edges": 235,
+      "cells_touched": 12,
+      "pure_document_rows": 7299,
+      "pure_cell_rows": 88344,
+      "min_cover_rows": 7299,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 7299,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 7299,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 1729,
+      "gather_contiguous_blocks": 235,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 7299,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 7299,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 7299,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 7299,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "81aacb4738c5b56bc71557b9d3f83588e386a7cc85029737f8d1af65b0831998"
+    },
+    {
+      "query_index": 248,
+      "shortlist": 128,
+      "edges": 963,
+      "cells_touched": 17,
+      "pure_document_rows": 30764,
+      "pure_cell_rows": 130772,
+      "min_cover_rows": 30764,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 30764,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 30764,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 6817,
+      "gather_contiguous_blocks": 963,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 30764,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 30764,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 30764,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 30764,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "8f87b5bf51b5a64ec8a8509916801a6326fded449d0dac8642a54b1280aa0d46"
+    },
+    {
+      "query_index": 248,
+      "shortlist": 512,
+      "edges": 3639,
+      "cells_touched": 26,
+      "pure_document_rows": 121454,
+      "pure_cell_rows": 194240,
+      "min_cover_rows": 117150,
+      "optimum_chosen_documents": 72,
+      "optimum_chosen_cells": 15,
+      "optimum_document_rows": 17092,
+      "optimum_cell_rows": 100058,
+      "strict_gain_over_pure_rows": 4304,
+      "strongest_prefix_rows": 117150,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 24195,
+      "gather_contiguous_blocks": 3639,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 118410,
+          "prefix": 13,
+          "documents": 92,
+          "cells": 13
+        },
+        "cell_degree_per_row": {
+          "rows": 117150,
+          "prefix": 15,
+          "documents": 72,
+          "cells": 15
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 117150,
+          "prefix": 15,
+          "documents": 72,
+          "cells": 15
+        },
+        "ranked_documents": {
+          "rows": 121454,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "8f599044aa5aa5ecdfd4e447bc3f33e6f4688ad57ac40d272b49deca24fd9294"
+    },
+    {
+      "query_index": 248,
+      "shortlist": 1024,
+      "edges": 7475,
+      "cells_touched": 30,
+      "pure_document_rows": 246008,
+      "pure_cell_rows": 215263,
+      "min_cover_rows": 172099,
+      "optimum_chosen_documents": 150,
+      "optimum_chosen_cells": 21,
+      "optimum_document_rows": 35580,
+      "optimum_cell_rows": 136519,
+      "strict_gain_over_pure_rows": 43164,
+      "strongest_prefix_rows": 172099,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 44215,
+      "gather_contiguous_blocks": 7475,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 183802,
+          "prefix": 17,
+          "documents": 231,
+          "cells": 17
+        },
+        "cell_degree_per_row": {
+          "rows": 172099,
+          "prefix": 21,
+          "documents": 150,
+          "cells": 21
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 172099,
+          "prefix": 21,
+          "documents": 150,
+          "cells": 21
+        },
+        "ranked_documents": {
+          "rows": 215263,
+          "prefix": 0,
+          "documents": 0,
+          "cells": 30
+        }
+      },
+      "shortlist_sha256": "0e5ad8826cc403031e3c120bbd26cc81c1709b7559a98d16f8b5b99fa95aebf4"
+    },
+    {
+      "query_index": 136,
+      "shortlist": 32,
+      "edges": 600,
+      "cells_touched": 45,
+      "pure_document_rows": 8194,
+      "pure_cell_rows": 373143,
+      "min_cover_rows": 8194,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 8194,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 8194,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 2494,
+      "gather_contiguous_blocks": 600,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 8194,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 8194,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 8194,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 8194,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "e131ab1a10ddca0db47fd7ca29c9ca226a5292b8f580c6d00dd5360ada20f979"
+    },
+    {
+      "query_index": 136,
+      "shortlist": 128,
+      "edges": 2320,
+      "cells_touched": 61,
+      "pure_document_rows": 32705,
+      "pure_cell_rows": 451037,
+      "min_cover_rows": 32705,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 32705,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 32705,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 9512,
+      "gather_contiguous_blocks": 2320,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 32705,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 32705,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 32705,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 32705,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "6a2d8a603b085070ed205dde0b1837731f157bba532eac1533045e3af7065976"
+    },
+    {
+      "query_index": 136,
+      "shortlist": 512,
+      "edges": 9059,
+      "cells_touched": 78,
+      "pure_document_rows": 129894,
+      "pure_cell_rows": 582351,
+      "min_cover_rows": 129894,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 129894,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 129894,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 37218,
+      "gather_contiguous_blocks": 9059,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 129894,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 129894,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 129894,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 129894,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "3c01753c2db0004a98576299b99f159c3e09abb2e3bd91dac473335d481c1575"
+    },
+    {
+      "query_index": 136,
+      "shortlist": 1024,
+      "edges": 17890,
+      "cells_touched": 84,
+      "pure_document_rows": 257560,
+      "pure_cell_rows": 650633,
+      "min_cover_rows": 257560,
+      "optimum_chosen_documents": 1024,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 257560,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 257560,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 74326,
+      "gather_contiguous_blocks": 17890,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 257560,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 257560,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 257560,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 257560,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "10ad5683ee52a76196713aed06a914ef7e9c944153b63b6166a8f2d124a8327e"
+    },
+    {
+      "query_index": 172,
+      "shortlist": 32,
+      "edges": 580,
+      "cells_touched": 47,
+      "pure_document_rows": 7748,
+      "pure_cell_rows": 437209,
+      "min_cover_rows": 7748,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 7748,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 7748,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 2945,
+      "gather_contiguous_blocks": 580,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 7748,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 7748,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 7748,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 7748,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "79ad49830bd83c0d976f51eab09fe9d27a235c6f29c12d75ad6c581f5c0552ed"
+    },
+    {
+      "query_index": 172,
+      "shortlist": 128,
+      "edges": 2262,
+      "cells_touched": 63,
+      "pure_document_rows": 32042,
+      "pure_cell_rows": 600009,
+      "min_cover_rows": 32042,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 32042,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 32042,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 11390,
+      "gather_contiguous_blocks": 2262,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 32042,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 32042,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 32042,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 32042,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "7f270ab7edd472809b492c4476c4a8d266603786cd1be3f9848733ba96b73d92"
+    },
+    {
+      "query_index": 172,
+      "shortlist": 512,
+      "edges": 8658,
+      "cells_touched": 77,
+      "pure_document_rows": 125317,
+      "pure_cell_rows": 673121,
+      "min_cover_rows": 125317,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 125317,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 125317,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 43948,
+      "gather_contiguous_blocks": 8658,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 125317,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 125317,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 125317,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 125317,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "48ba8a02fb08341e31f8c477e832019b71b3e4c410da899cc4783fb7c34d0daf"
+    },
+    {
+      "query_index": 172,
+      "shortlist": 1024,
+      "edges": 16785,
+      "cells_touched": 87,
+      "pure_document_rows": 248923,
+      "pure_cell_rows": 731076,
+      "min_cover_rows": 248923,
+      "optimum_chosen_documents": 1024,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 248923,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 248923,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 83851,
+      "gather_contiguous_blocks": 16785,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 248923,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 248923,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 248923,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 248923,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "dfb5cb3860d28fdeca0ab51a66cd90d2f7c93e776022a8582eca42742ed60815"
+    },
+    {
+      "query_index": 0,
+      "shortlist": 32,
+      "edges": 421,
+      "cells_touched": 29,
+      "pure_document_rows": 8241,
+      "pure_cell_rows": 310247,
+      "min_cover_rows": 8241,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 8241,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 8241,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 1732,
+      "gather_contiguous_blocks": 421,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 8241,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 8241,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 8241,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 8241,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "6913670ca4e130d13556ba04701555b1dd9a7b26769e48b2ade06a8de29b4857"
+    },
+    {
+      "query_index": 0,
+      "shortlist": 128,
+      "edges": 1665,
+      "cells_touched": 38,
+      "pure_document_rows": 32226,
+      "pure_cell_rows": 391083,
+      "min_cover_rows": 32226,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 32226,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 32226,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 7452,
+      "gather_contiguous_blocks": 1665,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 32226,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 32226,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 32226,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 32226,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "87647b33d7b0696d6be6362fc395981c14d86b74d382489a1a98f1e3cfe1f3b5"
+    },
+    {
+      "query_index": 0,
+      "shortlist": 512,
+      "edges": 6508,
+      "cells_touched": 53,
+      "pure_document_rows": 128136,
+      "pure_cell_rows": 485524,
+      "min_cover_rows": 128136,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 128136,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 128136,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 30568,
+      "gather_contiguous_blocks": 6508,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 128136,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 128136,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 128136,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 128136,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "f84a0184bc5397f7eecc74042977237207f3588f9356be3fbe0f854cbd3757ea"
+    },
+    {
+      "query_index": 0,
+      "shortlist": 1024,
+      "edges": 12848,
+      "cells_touched": 57,
+      "pure_document_rows": 255199,
+      "pure_cell_rows": 508822,
+      "min_cover_rows": 255199,
+      "optimum_chosen_documents": 1024,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 255199,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 255199,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 61867,
+      "gather_contiguous_blocks": 12848,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 255199,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 255199,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 255199,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 255199,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "730367085d860e584009e10715aa2e1944682192aaf3046d0797fb5934bd313c"
+    },
+    {
+      "query_index": 2,
+      "shortlist": 32,
+      "edges": 314,
+      "cells_touched": 25,
+      "pure_document_rows": 8146,
+      "pure_cell_rows": 207332,
+      "min_cover_rows": 8146,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 8146,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 8146,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 1401,
+      "gather_contiguous_blocks": 314,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 8146,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 8146,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 8146,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 8146,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "05102b31fe7462fce72f90259a5b961d8ab615cfc39714788d49606959683b52"
+    },
+    {
+      "query_index": 2,
+      "shortlist": 128,
+      "edges": 1210,
+      "cells_touched": 41,
+      "pure_document_rows": 32149,
+      "pure_cell_rows": 323538,
+      "min_cover_rows": 32149,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 32149,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 32149,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 5662,
+      "gather_contiguous_blocks": 1210,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 32149,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 32149,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 32149,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 32149,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "bf06d2f70eb7fdf285d8c00f8f823b1c00caab23d09855eb2f01d2315a91ee8f"
+    },
+    {
+      "query_index": 2,
+      "shortlist": 512,
+      "edges": 4767,
+      "cells_touched": 45,
+      "pure_document_rows": 127323,
+      "pure_cell_rows": 371620,
+      "min_cover_rows": 127323,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 127323,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 127323,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 26046,
+      "gather_contiguous_blocks": 4767,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 127323,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 127323,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 127323,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 127323,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "9f7cc7682c32e6613e8e93f3ad0c0b9b5f6c1c06a2b7268f667694996a2ce32d"
+    },
+    {
+      "query_index": 2,
+      "shortlist": 1024,
+      "edges": 9310,
+      "cells_touched": 50,
+      "pure_document_rows": 252982,
+      "pure_cell_rows": 404116,
+      "min_cover_rows": 252982,
+      "optimum_chosen_documents": 1024,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 252982,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 252982,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 51238,
+      "gather_contiguous_blocks": 9310,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 252982,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 252982,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 252982,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 252982,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "190991382f74e8867102dda0d2430656bed107d4bc91ec38436cf1d5e433386f"
+    },
+    {
+      "query_index": 211,
+      "shortlist": 32,
+      "edges": 589,
+      "cells_touched": 42,
+      "pure_document_rows": 7997,
+      "pure_cell_rows": 401814,
+      "min_cover_rows": 7997,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 7997,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 7997,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 2670,
+      "gather_contiguous_blocks": 589,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 7997,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 7997,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 7997,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 7997,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "7ad6efb1403c1f8b7bde3a08ab4007e0841f0796d8090f99a33a142b37653cf0"
+    },
+    {
+      "query_index": 211,
+      "shortlist": 128,
+      "edges": 2324,
+      "cells_touched": 58,
+      "pure_document_rows": 32400,
+      "pure_cell_rows": 565426,
+      "min_cover_rows": 32400,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 32400,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 32400,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 10859,
+      "gather_contiguous_blocks": 2324,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 32400,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 32400,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 32400,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 32400,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "05d77f0c8bc369e35a7800b800e0f0232443dcd446685087e463eaab470b0fdb"
+    },
+    {
+      "query_index": 211,
+      "shortlist": 512,
+      "edges": 9010,
+      "cells_touched": 62,
+      "pure_document_rows": 127811,
+      "pure_cell_rows": 596043,
+      "min_cover_rows": 127811,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 127811,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 127811,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 43695,
+      "gather_contiguous_blocks": 9010,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 127811,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 127811,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 127811,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 127811,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "215476454f5981b13c572d35807ebd9ec9c805e4ad852ae1051a7190c2e6d0ca"
+    },
+    {
+      "query_index": 211,
+      "shortlist": 1024,
+      "edges": 17614,
+      "cells_touched": 66,
+      "pure_document_rows": 252605,
+      "pure_cell_rows": 609206,
+      "min_cover_rows": 252605,
+      "optimum_chosen_documents": 1024,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 252605,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 252605,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 86422,
+      "gather_contiguous_blocks": 17614,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 252605,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 252605,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 252605,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 252605,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "2944ceffa7bd60f35c173c654f4d13e6bb73f48ffa97e13303fe5ae99d3fc09f"
+    },
+    {
+      "query_index": 228,
+      "shortlist": 32,
+      "edges": 270,
+      "cells_touched": 9,
+      "pure_document_rows": 8113,
+      "pure_cell_rows": 94206,
+      "min_cover_rows": 8113,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 8113,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 8113,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 2259,
+      "gather_contiguous_blocks": 270,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 8113,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 8113,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 8113,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 8113,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "300a407c8920d3eca4cf7d4c7269cd75a31304c7c979062e0680b21de61825ad"
+    },
+    {
+      "query_index": 228,
+      "shortlist": 128,
+      "edges": 1056,
+      "cells_touched": 15,
+      "pure_document_rows": 32552,
+      "pure_cell_rows": 153192,
+      "min_cover_rows": 32552,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 32552,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 32552,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 7477,
+      "gather_contiguous_blocks": 1056,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 32552,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 32552,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 32552,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 32552,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "9722f62c1558f71786a44a79f85b8b1be3b53465f7d0eca839fa7a06e1423470"
+    },
+    {
+      "query_index": 228,
+      "shortlist": 512,
+      "edges": 3922,
+      "cells_touched": 28,
+      "pure_document_rows": 127332,
+      "pure_cell_rows": 298358,
+      "min_cover_rows": 127332,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 127332,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 127332,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 25883,
+      "gather_contiguous_blocks": 3922,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 127332,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 127332,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 127332,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 127332,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "c7977c2c0efb323969c43d8931fb47ca192d215b3196479a55ee6dc35438c97f"
+    },
+    {
+      "query_index": 228,
+      "shortlist": 1024,
+      "edges": 7591,
+      "cells_touched": 40,
+      "pure_document_rows": 253313,
+      "pure_cell_rows": 417546,
+      "min_cover_rows": 216667,
+      "optimum_chosen_documents": 239,
+      "optimum_chosen_cells": 20,
+      "optimum_document_rows": 57596,
+      "optimum_cell_rows": 159071,
+      "strict_gain_over_pure_rows": 36646,
+      "strongest_prefix_rows": 217047,
+      "extra_gain_over_prefix_rows": 380,
+      "gather_required_rows": 47506,
+      "gather_contiguous_blocks": 7591,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 223664,
+          "prefix": 16,
+          "documents": 262,
+          "cells": 16
+        },
+        "cell_degree_per_row": {
+          "rows": 217047,
+          "prefix": 19,
+          "documents": 247,
+          "cells": 19
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 217047,
+          "prefix": 19,
+          "documents": 247,
+          "cells": 19
+        },
+        "ranked_documents": {
+          "rows": 253313,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "42e2380084a73f1507f445380b84ec1721397f5d31e032e92cb2ea98c4b28b45"
+    },
+    {
+      "query_index": 247,
+      "shortlist": 32,
+      "edges": 619,
+      "cells_touched": 51,
+      "pure_document_rows": 8118,
+      "pure_cell_rows": 420460,
+      "min_cover_rows": 8118,
+      "optimum_chosen_documents": 32,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 8118,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 8118,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 3008,
+      "gather_contiguous_blocks": 619,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 8118,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 8118,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 8118,
+          "prefix": 0,
+          "documents": 32,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 8118,
+          "prefix": 32,
+          "documents": 32,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "98b70c70bdddad4548d8f7b7655390f9a8f42c7958d42358a5403ac83ed51ebf"
+    },
+    {
+      "query_index": 247,
+      "shortlist": 128,
+      "edges": 2442,
+      "cells_touched": 68,
+      "pure_document_rows": 33110,
+      "pure_cell_rows": 506866,
+      "min_cover_rows": 33110,
+      "optimum_chosen_documents": 128,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 33110,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 33110,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 12160,
+      "gather_contiguous_blocks": 2442,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 33110,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 33110,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 33110,
+          "prefix": 0,
+          "documents": 128,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 33110,
+          "prefix": 128,
+          "documents": 128,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "e8c11f1a0a2c6f30fe7479af543882404d39a3f511123e4bcdeddefad41e0e5c"
+    },
+    {
+      "query_index": 247,
+      "shortlist": 512,
+      "edges": 9468,
+      "cells_touched": 91,
+      "pure_document_rows": 129756,
+      "pure_cell_rows": 651045,
+      "min_cover_rows": 129756,
+      "optimum_chosen_documents": 512,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 129756,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 129756,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 46037,
+      "gather_contiguous_blocks": 9468,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 129756,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 129756,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 129756,
+          "prefix": 0,
+          "documents": 512,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 129756,
+          "prefix": 512,
+          "documents": 512,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "d7f0cf631de80b3ea500658ef5fe3e7e4624dea01dbc0a9f1cd35bfbbe5b3325"
+    },
+    {
+      "query_index": 247,
+      "shortlist": 1024,
+      "edges": 18600,
+      "cells_touched": 102,
+      "pure_document_rows": 256422,
+      "pure_cell_rows": 726576,
+      "min_cover_rows": 256422,
+      "optimum_chosen_documents": 1024,
+      "optimum_chosen_cells": 0,
+      "optimum_document_rows": 256422,
+      "optimum_cell_rows": 0,
+      "strict_gain_over_pure_rows": 0,
+      "strongest_prefix_rows": 256422,
+      "extra_gain_over_prefix_rows": 0,
+      "gather_required_rows": 88192,
+      "gather_contiguous_blocks": 18600,
+      "prefix_controls": {
+        "cell_degree": {
+          "rows": 256422,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "cell_degree_per_row": {
+          "rows": 256422,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "document_rows_incident_per_cell_row": {
+          "rows": 256422,
+          "prefix": 0,
+          "documents": 1024,
+          "cells": 0
+        },
+        "ranked_documents": {
+          "rows": 256422,
+          "prefix": 1024,
+          "documents": 1024,
+          "cells": 0
+        }
+      },
+      "shortlist_sha256": "9c16de22a32cc980c2c464540e379b9d51b152879686451668573b421d4e1d2a"
+    }
+  ]
+}

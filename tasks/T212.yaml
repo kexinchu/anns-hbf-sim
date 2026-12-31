@@ -1,0 +1,15 @@
+task_id: "T212"
+owner: "audit55"
+role: "reviewer"
+objective: "independent verification"
+hypothesis_ids: ["H087"]
+base_commit: "c58dd196480cca6343c08d92487a59fa3953a584"
+inputs: ["experiments/E057_tuned-recall/configs/protocol.md", "experiments/E057_tuned-recall/configs/interface.md"]
+dependencies: ["T211"]
+write_scope: ["experiments/E057_tuned-recall/verification/"]
+resources: {"gpu_ids": [], "max_cpu_threads_per_worker": 2, "network_allowed": false}
+deliverables: ["experiments/E057_tuned-recall/verification/review.md"]
+acceptance_criteria: ["L0 W1 per protocol, preserve negative outcomes and record provenance"]
+on_failure: "New run ID, preserve failed attempts"
+handoff: "experiments/E057_tuned-recall/verification/review.md"
+status: "completed"

@@ -1,0 +1,66 @@
+{
+  "task_id": "T124",
+  "role": "coordinator",
+  "owner": "coordinator",
+  "objective": "综合准确性证据、核实原文，离线复算既有数据，列出审稿风险与最小验证对照。",
+  "hypothesis_ids": [],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E032_ocp-bank-submit/results/replay-confirm-001/run.json",
+    "experiments/E031_spann-segment-submit/README.md",
+    "docs/MECHANISM_ACCEPTANCE_ZH.md"
+  ],
+  "dependencies": [
+    "T121",
+    "T122",
+    "T123"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "docs/research/hbf-accuracy-20261223/",
+    "README.md",
+    "PROJECT.md",
+    "tasks/T121.yaml",
+    "tasks/T122.yaml",
+    "tasks/T123.yaml",
+    "tasks/T124.yaml"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 2,
+    "performance_runs": 0
+  },
+  "deliverables": [
+    "docs/research/hbf-accuracy-20261223/README.md",
+    "docs/research/hbf-accuracy-20261223/audit.py",
+    "docs/research/hbf-accuracy-20261223/derived.json"
+  ],
+  "acceptance_criteria": [
+    "数值有本地证据及适用边界",
+    "区分实现核验、模型对照和硬件验证"
+  ],
+  "on_failure": "保留原记录，列出未核验项和恢复方式。",
+  "handoff": "docs/research/hbf-accuracy-20261223/README.md",
+  "status": "completed",
+  "review_date": "2026-12-23",
+  "report": "docs/research/hbf-accuracy-20261223/README.md",
+  "verification": [
+    "归档复算与逐字节比对",
+    "35 组基本结构检查",
+    "E001、E017、E027、E031–034 严格结构检查",
+    "本地证据路径检查"
+  ]
+}

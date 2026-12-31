@@ -1,0 +1,68 @@
+{
+  "checked_batches": 32,
+  "checked_groups": 64,
+  "inputs": {
+    "2b70/experiments/E036_locality-service/results/design-l2range-001/raw/batches.csv": "65324f3e30ac1e1945cd70138eda6cd71d8ac0446230016a33c27c64084eb2db",
+    "2b70/experiments/E036_locality-service/results/host-front-001/raw/cost.csv": "472499d6e64b182d23c86415f8bf19df49cf18a42ac0f86e1be767570d548c2a",
+    "2b70/experiments/E036_locality-service/results/host-routegemm-002/raw/cost.csv": "17ad416fe15b8c46532f418499272bcd5bd0196dce1e07faca59be8585f05733",
+    "2b70/experiments/E036_locality-service/results/host-tilegraph-001/raw/cost.csv": "f1b7f1d7df6f6619e12739f0ffe27e87dbaf93406defd10ec62e976b33abd111",
+    "local/experiments/E018_streaming-slots/results/sim-001/raw/pieces.npz": "b9f29852d16d53e68aa04bd29b99e696659ee135e30d7b948b5101cd9eacaa83",
+    "local/experiments/E021_software-feed/results/confirm-001/raw/calibration.csv": "f0332b558748e56809e87f1fd114e0e757caeb9bcddacaf39ff814bbb800f949",
+    "local/experiments/E038_anns-sg3-replay/results/input-001/raw/fees.csv": "52ebe56ccf9503340a5c0efea67d348e4e2f91f483f8fa8edf1f4388f9a24032",
+    "local/experiments/E038_anns-sg3-replay/results/input-001/raw/sq.npz": "912a42055e87c71bbf36e8a03228f854af3d3090927a2ae6d319f4aaf31f18e5",
+    "local/experiments/E038_anns-sg3-replay/results/matrix-001/raw/plane-2-r0/stats.json": "e554732902ab7acdf56b4dd4903b08231e23c6eee7023ae7f268f7127508d253",
+    "local/experiments/E038_anns-sg3-replay/results/matrix-001/raw/plane-2-r1/stats.json": "3a8f083ee878bf3f730937a1c2eaaec70595ac76a63a51e2099ce0250e099e73"
+  },
+  "page_table_bytes_at_512_GiB": {
+    "4": 536870912,
+    "8": 1073741824
+  },
+  "passes": [
+    {
+      "delta_to_38k_us_per_batch": 3.210656330044026,
+      "descriptors": 242413,
+      "descriptors_crossing_channels": 239378,
+      "pages": 11559448,
+      "pages_per_descriptor": 47.68493438883228,
+      "rep": 0,
+      "required_per_second": {
+        "range_records": 8995794.921875,
+        "whole_pages": 428963890.625
+      },
+      "segments_if_split_per_descriptor_per_channel": 3479004,
+      "us_per_batch": {
+        "admit": 105.26287499999998,
+        "descriptor_control": 3.787703125,
+        "front": 398.9316361666667,
+        "gemm": 223.91831038443723,
+        "post": 101.51950035416667,
+        "pre": 38.707008979166666,
+        "ranges": 47.940594445724976,
+        "tiles": 18.022153162196275
+      }
+    },
+    {
+      "delta_to_38k_us_per_batch": -1.8154874199560744,
+      "descriptors": 242413,
+      "descriptors_crossing_channels": 239378,
+      "pages": 11559448,
+      "pages_per_descriptor": 47.68493438883228,
+      "rep": 1,
+      "required_per_second": {
+        "range_records": 8995794.921875,
+        "whole_pages": 428963890.625
+      },
+      "segments_if_split_per_descriptor_per_channel": 3479004,
+      "us_per_batch": {
+        "admit": 58.48418749999998,
+        "descriptor_control": 3.787703125,
+        "front": 352.23662525,
+        "gemm": 222.8982425628598,
+        "post": 104.527259625,
+        "pre": 39.8225728125,
+        "ranges": 49.21387353667305,
+        "tiles": 17.85261852269853
+      }
+    }
+  ]
+}

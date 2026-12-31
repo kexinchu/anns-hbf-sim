@@ -1,0 +1,59 @@
+{
+  "task_id": "T146",
+  "role": "reviewer",
+  "owner": "sustain_reviewer",
+  "objective": "独立核查外部资料、映射、时钟与负例",
+  "hypothesis_ids": [
+    "H061",
+    "H062",
+    "H063"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E040_sg3-sustain/configs/protocol.md",
+    "experiments/E039_gpu-ftl-sg3/README.md"
+  ],
+  "dependencies": [
+    "T142",
+    "T143",
+    "T144"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "experiments/E040_sg3-sustain/verification"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock",
+    "gpu_lock": "build/laion-ivf/scale/data/30m.gpu.lock"
+  },
+  "deliverables": [
+    "experiments/E040_sg3-sustain/verification/review.md"
+  ],
+  "acceptance_criteria": [
+    "逐项核对预登记的相关判据，原始证据可追溯"
+  ],
+  "on_failure": "保留失败记录和触发条件，修复后新建运行再审。",
+  "handoff": "experiments/E040_sg3-sustain/verification/review.md",
+  "status": "completed",
+  "report": "experiments/E040_sg3-sustain/verification/review.md",
+  "started_at": "2026-12-24T03:21:00+00:00",
+  "verification": [
+    "独立核对 26 个时钟窗口、物理页和 ACK、真实媒体及两份轻量包。性能假设有反例，实施通过。"
+  ],
+  "review_date": "2026-12-24"
+}

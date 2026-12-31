@@ -1,0 +1,40 @@
+\begin{table*}[t]
+\centering
+\caption{Storage configurations on nested samples of LAION-400M~\cite{laion400m}.
+Each pair reports completed queries per second (QPS) and mean end-to-end response time in milliseconds, both averaged over two trials.
+Bold marks the highest qualifying QPS at each scale.}
+% LAION-400M 嵌套样本上的存储配置对照。
+% 每对数字依次表示每秒完成的查询数（QPS）和以毫秒计的平均端到端响应时间，两项均取两次试验的平均值。
+% 粗体标出各规模下达标配置中最高的 QPS。
+\label{tab:storage}
+\medskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{GPU only} & \multicolumn{2}{c}{GPU + DRAM} & \multicolumn{2}{c}{GPU + NVMe} & \multicolumn{2}{c@{}}{GPU + simulated HBF} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Dataset & Recall@10 & QPS & ms & QPS & ms & QPS & ms & \makebox[4.6em][r]{QPS} & ms \\
+\midrule
+LAION-1M  & 95.88\% & \textbf{53,118} & 3.59 & 30,996 & 6.53 & 405 & 7.76 & 13,676 & 8.09 \\
+LAION-10M & 96.92\% & \multicolumn{2}{c}{No fit} & \textbf{7,620} & 8.59 & 367 & 6.49 & 5,888 & 9.60 \\
+LAION-30M & 96.56\% & \multicolumn{2}{c}{No fit} & \multicolumn{2}{c}{No fit} & \multicolumn{2}{c}{No pass} & \textbf{720} & 9.11 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\textwidth}
+At each scale, every run reranked the same 256 candidates per query from the IVF--RaBitQ index~\cite{exrabitq}.
+% 在每个规模下，每次运行都对 IVF–RaBitQ 索引为每条查询选出的同一组 256 个候选进行精排。
+We limited GPU memory to 7~GiB on an RTX 4060 Laptop GPU.
+% 我们将 RTX 4060 Laptop GPU 的显存配额设为 7 GiB。
+The HBF configuration simulated reads without refresh and allowed up to two microbatches in flight.
+% HBF 配置模拟读取时关闭刷新，最多允许两个微批同时在途。
+\par\smallskip
+We discarded the first 20\% of each of two independent 8~s Poisson arrival traces.
+% 我们使用两条独立的 8 秒泊松到达轨迹，每条轨迹均去掉开头的 20%。
+Each trial required a completion rate of at least 97.5\% of the observed arrival rate and a mean response time of at most 10~ms over both the measurement interval and its second half.
+% 每次试验的完成速率须至少达到实际到达速率的 97.5%，且整个测量时段和后半段的平均响应时间均须不超过 10 ms。
+\emph{No fit} indicates insufficient memory for the vectors and index, and \emph{No pass} indicates that no tested load qualified in both trials.
+% No fit 表示相应内存放不下向量和索引，No pass 表示没有已测负载能在两次试验中都达标。
+\end{minipage}
+\end{table*}

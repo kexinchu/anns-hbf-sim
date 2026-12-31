@@ -1,0 +1,187 @@
+{
+  "id": "E024",
+  "slug": "block-layout",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H033 按共同访问关系与距离重排物理页，至少一个固定块大小在同一块级界下较旧布局少发页。H034 新布局联合剪枝计入元数据和 GPU 判断后至少有一个固定块大小在两套前端下都比对应仅并行分段提高 QPS 与实际有效带宽。任何有序答案变化、超出 7 GiB、任一遍平均延迟超过 10 ms 的点均不通过。",
+  "code_paths": [
+    "experiments/E024_block-layout/code/block.cu",
+    "experiments/E024_block-layout/code/gpu.py",
+    "experiments/E024_block-layout/code/layout.cpp",
+    "experiments/E024_block-layout/code/layout.py",
+    "experiments/E024_block-layout/code/materialize.cpp",
+    "experiments/E024_block-layout/code/reference.cpp",
+    "experiments/E024_block-layout/code/reference.py",
+    "experiments/E024_block-layout/code/reserve.sh",
+    "experiments/E024_block-layout/code/run.py",
+    "experiments/E024_block-layout/code/sim.py"
+  ],
+  "config_paths": [
+    "experiments/E024_block-layout/configs/grid.json"
+  ],
+  "analysis_paths": [
+    "experiments/E024_block-layout/analysis/all.csv",
+    "experiments/E024_block-layout/analysis/batches.csv",
+    "experiments/E024_block-layout/analysis/figure.py",
+    "experiments/E024_block-layout/analysis/gpu.csv",
+    "experiments/E024_block-layout/analysis/report.py",
+    "experiments/E024_block-layout/analysis/selectivity.csv",
+    "experiments/E024_block-layout/analysis/sweep.csv",
+    "experiments/E024_block-layout/analysis/traffic.csv",
+    "experiments/E024_block-layout/figures/blocks.pdf",
+    "experiments/E024_block-layout/figures/blocks.png",
+    "experiments/E024_block-layout/handoff-layout.md",
+    "experiments/E024_block-layout/handoff-reference.md",
+    "experiments/E024_block-layout/handoff-review.md",
+    "experiments/E024_block-layout/handoff.md",
+    "experiments/E024_block-layout/verification/check_bills.py",
+    "experiments/E024_block-layout/verification/check_layout.py",
+    "experiments/E024_block-layout/verification/check_masks.py",
+    "experiments/E024_block-layout/verification/check_smoke.py",
+    "experiments/E024_block-layout/verification/clock.py",
+    "experiments/E024_block-layout/verification/common.py",
+    "experiments/E024_block-layout/verification/duplicate.csv",
+    "experiments/E024_block-layout/verification/duplicate.py",
+    "experiments/E024_block-layout/verification/groups.cpp",
+    "experiments/E024_block-layout/verification/history/draft-order.json",
+    "experiments/E024_block-layout/verification/history/draft-order.py",
+    "experiments/E024_block-layout/verification/history/skew-fixed-seed.py",
+    "experiments/E024_block-layout/verification/history/tables-name.py",
+    "experiments/E024_block-layout/verification/layout.json",
+    "experiments/E024_block-layout/verification/metrics.py",
+    "experiments/E024_block-layout/verification/perm.i32",
+    "experiments/E024_block-layout/verification/provenance.py",
+    "experiments/E024_block-layout/verification/review.md",
+    "experiments/E024_block-layout/verification/skew.csv",
+    "experiments/E024_block-layout/verification/skew.py",
+    "experiments/E024_block-layout/verification/tables.py",
+    "experiments/E024_block-layout/verification/trade.csv"
+  ],
+  "evidence": [
+    {
+      "id": "F250",
+      "kind": "measured",
+      "claim": "单份重排移动 29,411,837 个向量的物理位置，全部 82,527,928 个引用的 ID 与分带量化区间验证通过。",
+      "paths": [
+        "experiments/E024_block-layout/results/layout-001/raw/summary.json",
+        "experiments/E024_block-layout/results/layout-001/raw/groups.json",
+        "experiments/E024_block-layout/code/layout.cpp",
+        "experiments/E024_block-layout/verification/review.md"
+      ],
+      "scope": "固定 LAION 30M 单份 SPANN p35、B64/W2、7 GiB、同组 1024 条输入记录两遍。RTX 4060 Laptop 测量，H200 + HBF 条件模拟，闭环 10 ms 准入后均值。"
+    },
+    {
+      "id": "F251",
+      "kind": "measured",
+      "claim": "1 页块联合界下新布局省 65,226 页和 257,270 次完整评分，分别减少 0.20944% 和 0.31813%。",
+      "paths": [
+        "experiments/E024_block-layout/results/gpu-001/raw/counts.csv",
+        "experiments/E024_block-layout/results/ref-001/raw/totals.csv",
+        "experiments/E024_block-layout/analysis/selectivity.csv",
+        "experiments/E024_block-layout/verification/review.md"
+      ],
+      "scope": "固定 LAION 30M 单份 SPANN p35、B64/W2、7 GiB、同组 1024 条输入记录两遍。RTX 4060 Laptop 测量，H200 + HBF 条件模拟，闭环 10 ms 准入后均值。"
+    },
+    {
+      "id": "F252",
+      "kind": "derived",
+      "claim": "七档新布局均比旧布局使用相同界多省页，4 页块净差最大，为 2,214 页，约每查询 1.081 页。",
+      "paths": [
+        "experiments/E024_block-layout/verification/trade.csv",
+        "experiments/E024_block-layout/results/ref-001/raw/counts.csv",
+        "experiments/E024_block-layout/analysis/sweep.csv",
+        "experiments/E024_block-layout/verification/review.md"
+      ],
+      "scope": "固定 LAION 30M 单份 SPANN p35、B64/W2、7 GiB、同组 1024 条输入记录两遍。RTX 4060 Laptop 测量，H200 + HBF 条件模拟，闭环 10 ms 准入后均值。"
+    },
+    {
+      "id": "F253",
+      "kind": "derived",
+      "claim": "若只为两条相同的零阈值输入关闭剪枝，1 页块恢复 58,236 页，占节省的 89.28%。剩余省页率为 0.02244%。",
+      "paths": [
+        "experiments/E024_block-layout/verification/duplicate.py",
+        "experiments/E024_block-layout/verification/duplicate.csv",
+        "experiments/E024_block-layout/results/ref-001/raw/delta.npz",
+        "experiments/E024_block-layout/verification/review.md"
+      ],
+      "scope": "固定 LAION 30M 单份 SPANN p35、B64/W2、7 GiB、同组 1024 条输入记录两遍。RTX 4060 Laptop 测量，H200 + HBF 条件模拟，闭环 10 ms 准入后均值。"
+    },
+    {
+      "id": "F254",
+      "kind": "derived",
+      "claim": "新布局每次判定平均覆盖 1.99 至 3.97 条本列表引用。1 页块逻辑查表量是少回传字节的 5.89 倍，未核算缓存。",
+      "paths": [
+        "experiments/E024_block-layout/analysis/traffic.csv",
+        "experiments/E024_block-layout/analysis/report.py",
+        "experiments/E024_block-layout/results/ref-001/raw/totals.csv",
+        "experiments/E024_block-layout/verification/review.md"
+      ],
+      "scope": "固定 LAION 30M 单份 SPANN p35、B64/W2、7 GiB、同组 1024 条输入记录两遍。RTX 4060 Laptop 测量，H200 + HBF 条件模拟，闭环 10 ms 准入后均值。"
+    },
+    {
+      "id": "F255",
+      "kind": "measured",
+      "claim": "16 个模式 983,040 个阶段排名键全部一致。每遍 1,024 条输入记录，Recall@10 固定 95.06836%。",
+      "paths": [
+        "experiments/E024_block-layout/results/gpu-001/raw/trace.npz",
+        "experiments/E024_block-layout/results/gpu-001/raw/stdout.log",
+        "experiments/E024_block-layout/verification/check_masks.py",
+        "experiments/E024_block-layout/verification/review.md"
+      ],
+      "scope": "固定 LAION 30M 单份 SPANN p35、B64/W2、7 GiB、同组 1024 条输入记录两遍。RTX 4060 Laptop 测量，H200 + HBF 条件模拟，闭环 10 ms 准入后均值。"
+    },
+    {
+      "id": "F256",
+      "kind": "measured",
+      "claim": "在 RTX 4060 Laptop 上，重排并剪枝比仅重排多出每批 257.60 µs 和 201.52 µs 发页图时间，分别对应 1 页和 64 页。",
+      "paths": [
+        "experiments/E024_block-layout/results/gpu-001/raw/timing.csv",
+        "experiments/E024_block-layout/analysis/gpu.csv",
+        "experiments/E024_block-layout/code/block.cu",
+        "experiments/E024_block-layout/verification/review.md"
+      ],
+      "scope": "固定 LAION 30M 单份 SPANN p35、B64/W2、7 GiB、同组 1024 条输入记录两遍。RTX 4060 Laptop 测量，H200 + HBF 条件模拟，闭环 10 ms 准入后均值。"
+    },
+    {
+      "id": "F257",
+      "kind": "derived",
+      "claim": "主标定 1 页组免判断费相对重排只快 0.37 µs/批。筛选收费折算多 61.58 µs/批，扣除重叠变化后净多 33.77 µs/批。",
+      "paths": [
+        "experiments/E024_block-layout/analysis/sweep.csv",
+        "experiments/E024_block-layout/results/sim-001/raw/bills.csv",
+        "experiments/E024_block-layout/results/sim-001/raw/timeline.npz",
+        "experiments/E024_block-layout/verification/review.md"
+      ],
+      "scope": "固定 LAION 30M 单份 SPANN p35、B64/W2、7 GiB、同组 1024 条输入记录两遍。RTX 4060 Laptop 测量，H200 + HBF 条件模拟，闭环 10 ms 准入后均值。"
+    },
+    {
+      "id": "F258",
+      "kind": "derived",
+      "claim": "最快重排剪枝 64 页块占 5.831 GiB、34,334 QPS、1,166.10 GB/s，较仅并行分段下降 1.74% 与 1.86%。两套标定均落后。",
+      "paths": [
+        "experiments/E024_block-layout/results/sim-001/raw/grid.csv",
+        "experiments/E024_block-layout/analysis/all.csv",
+        "experiments/E024_block-layout/figures/blocks.png",
+        "experiments/E024_block-layout/verification/review.md"
+      ],
+      "scope": "固定 LAION 30M 单份 SPANN p35、B64/W2、7 GiB、同组 1024 条输入记录两遍。RTX 4060 Laptop 测量，H200 + HBF 条件模拟，闭环 10 ms 准入后均值。"
+    },
+    {
+      "id": "F259",
+      "kind": "derived",
+      "claim": "46 点均达到 7 GiB 及两遍各自 10 ms 均值要求，全部 1,430,301,180 次页请求通过独立时钟复核。",
+      "paths": [
+        "experiments/E024_block-layout/results/sim-001/raw/stdout.log",
+        "experiments/E024_block-layout/verification/metrics.py",
+        "experiments/E024_block-layout/verification/clock.py",
+        "experiments/E024_block-layout/verification/review.md"
+      ],
+      "scope": "固定 LAION 30M 单份 SPANN p35、B64/W2、7 GiB、同组 1024 条输入记录两遍。RTX 4060 Laptop 测量，H200 + HBF 条件模拟，闭环 10 ms 准入后均值。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E024_block-layout/verification/review.md"
+  }
+}

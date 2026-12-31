@@ -1,0 +1,15 @@
+task_id: "T211"
+owner: "coordinator"
+role: "synthesis"
+objective: "CAGRA, SG3, aggregation and figures"
+hypothesis_ids: ["H087"]
+base_commit: "c58dd196480cca6343c08d92487a59fa3953a584"
+inputs: ["experiments/E057_tuned-recall/configs/protocol.md", "experiments/E057_tuned-recall/configs/interface.md"]
+dependencies: ["T208", "T209", "T210"]
+write_scope: ["experiments/E057_tuned-recall/", "experiments/E055_recall-h200/figures/", "experiments/E055_recall-h200/README.md", "experiments/E055_recall-h200/experiment.json", "experiments/E055_recall-h200/handoff.md", "PROJECT.md"]
+resources: {"gpu_ids": [0], "max_cpu_threads_per_worker": 2, "network_allowed": false}
+deliverables: ["experiments/E057_tuned-recall/README.md"]
+acceptance_criteria: ["L0 W1 per protocol, preserve negative outcomes and record provenance"]
+on_failure: "New run ID, preserve failed attempts"
+handoff: "experiments/E057_tuned-recall/README.md"
+status: "completed"

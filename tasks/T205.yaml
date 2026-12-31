@@ -1,0 +1,15 @@
+task_id: "T205"
+owner: "reviewer"
+role: "experiment"
+objective: "SPANN 与 RUMMY 列表轨迹和答案复核"
+hypothesis_ids: ["H085"]
+base_commit: "c58dd196480cca6343c08d92487a59fa3953a584"
+inputs: ["experiments/E055_recall-h200/configs/protocol.md", "experiments/E055_recall-h200/configs/interface.md"]
+dependencies: []
+write_scope: ["experiments/E055_recall-h200/code/lists*", "experiments/E055_recall-h200/configs/lists*", "experiments/E055_recall-h200/results/lists*", "experiments/E055_recall-h200/analysis/lists.md"]
+resources: {"gpu_ids": [], "max_cpu_threads_per_worker": 2, "network_allowed": false}
+deliverables: ["experiments/E055_recall-h200/analysis/lists.md"]
+acceptance_criteria: ["保留原始运行，固定 1024 条查询、7 GiB、B4/W1，独立核验交付"]
+on_failure: "保留失败记录并用新运行编号重试"
+handoff: "experiments/E055_recall-h200/analysis/lists.md"
+status: "completed"

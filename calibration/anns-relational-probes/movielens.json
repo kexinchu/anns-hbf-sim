@@ -1,0 +1,758 @@
+{
+  "source": "https://files.grouplens.org/datasets/movielens/ml-1m.zip",
+  "credits": "F. Maxwell Harper and Joseph A. Konstan, The MovieLens Datasets: History and Context, 2015. https://doi.org/10.1145/2827872",
+  "archive_sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+  "raw_ratings": 1000209,
+  "raw_users": 6040,
+  "catalog_movies": 3883,
+  "relation_edges_rating_ge4": 516241,
+  "active_graph_users": 5434,
+  "num_users_heldout": 604,
+  "constructed_templates": 256,
+  "distinct_actor_seed_anchor": [
+    256,
+    225,
+    219
+  ],
+  "graph": "rating >=4. Users from a seed-6281 PCG64 permutation, first 10% excluded entirely from both posting directions. Query actors selected in a seed-33017 shuffle of held-out user IDs; use their two most recent distinct >=4 ratings; ties by descending movie ID. Older one seed, newer one cosine anchor, both excluded from output. This is a constructed task on real ratings, not recorded recommendation requests.",
+  "vectors": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "weights_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "input": "title (including year) plus genres, masked mean pool and L2 normalization; same 384D cosine for A, B, bitmap and C; ties by lower original movie ID"
+  },
+  "methods": {
+    "A": "Exact vector ranking, degree bound, test co-likers by scanning the smaller posting and testing membership in the other's prebuilt bitmap; early accept or impossible remainder stop.",
+    "B": "Enumerate all seed likers then every liked-movie posting they own; increment per-movie overlap counts, rank only eligible movies. If degree(seed)<m, answer empty using metadata.",
+    "C": "A until a region's accumulated point visits reach degree(seed)*(1+global mean liked entries per active user in region), then enumerate that region's postings of all seed users and answer further predicates there from local counts. 32 regions via title+genre KMeans seed 731, n_init=3. No per-seed co-like table; no oracle plans. User-to-region offsets preindexed.",
+    "bitmap": "Strong prebuilt bitmap control. Per candidate, scan nonempty 64-bit word indices in the sparser movie, AND corresponding words plus popcount; early success/impossible stop. This is a different unit of work."
+  },
+  "ledger": "One edge visit = one logical high-rating adjacency entry enumerated, including seed-to-user reads whenever enumerated. A point step visits one entry and performs one bitmap membership test. B/C expansion visits one entry and increments one overlap counter. C bucket lookups, full bitmap word intersections, and vector dot products reported separately; no cache, byte, runtime or equal per-operation latency claim. All indexes prebuilt. Harness shares exact cosine scores/oracle for verification; vector_scores_possible is physical-plan demand: globally eligible by cheap degree for A/C/bitmap, two-hop eligible for B. B predicate setup uses dense count scratch; zeroing/allocations, ranking, and degree-array access not in edge counts.",
+  "small_index_bytes": {
+    "point_prebuilt_dense_bitmap": 2951080,
+    "bitmap_nonempty_word_ids": 602920,
+    "regionized_user_postings_ids": 2064964,
+    "regionized_user_offsets": 1546504
+  },
+  "validation": {
+    "queries_thresholds": 1024,
+    "four_ordered_top10_or_shorter_checks": 4096,
+    "all_overlap_count_vectors_match_independent_scipy_sparse_product": true,
+    "result_hash_zero_based_catalog_rows": "ad1241f2d4c63413440d214584034910ff97bb08e217d4c1520cbf801087c878"
+  },
+  "matched_threshold_crossover": {
+    "full_top10_both_m2_and_m128": 171,
+    "A_fewer_m2_B_fewer_m128": 15,
+    "first_in_sample_order": {
+      "template_ordinal": 9,
+      "seed_degree": 204,
+      "m2_A_B_edges": [
+        130,
+        53555
+      ],
+      "m128_A_B_edges": [
+        64634,
+        53555
+      ],
+      "m128_eligible": 12
+    }
+  },
+  "by_threshold": {
+    "2": {
+      "all": {
+        "templates": 256,
+        "full_top10": 255,
+        "A_B_edge_visit_wins_ties": [
+          253,
+          2,
+          1
+        ],
+        "C_fewer_edges_than_both": 4,
+        "point_bm_word_intersections": {
+          "min": 0,
+          "p25": 43.75,
+          "median": 70.5,
+          "p75": 132.5,
+          "max": 4566
+        },
+        "sum_min_A_B_edge_visits": 36922,
+        "sum_min_A_B_C_edge_visits": 36594,
+        "median_seed_degree": 344.0,
+        "median_eligible_documents": 2724.5,
+        "edge_visit_distribution": {
+          "A": {
+            "min": 0,
+            "p25": 64.75,
+            "median": 108.0,
+            "p75": 178.75,
+            "max": 2332
+          },
+          "B": {
+            "min": 0,
+            "p25": 35361.5,
+            "median": 75047.0,
+            "p75": 132593.5,
+            "max": 332418
+          },
+          "C": {
+            "min": 0,
+            "p25": 64.75,
+            "median": 108.0,
+            "p75": 181.0,
+            "max": 1370
+          }
+        },
+        "totals": {
+          "A": {
+            "edge_visits": 39247,
+            "membership_tests": 39247,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 6084,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 853995
+          },
+          "B": {
+            "edge_visits": 24265428,
+            "membership_tests": 0,
+            "counter_increments": 24131155,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 647779
+          },
+          "C": {
+            "edge_visits": 39973,
+            "membership_tests": 34591,
+            "counter_increments": 4844,
+            "bucket_lookups": 538,
+            "candidates_verified": 6084,
+            "word_intersections": 0,
+            "built_regions": 72,
+            "vector_scores_possible": 853995
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 6084,
+            "word_intersections": 32580,
+            "built_regions": 0,
+            "vector_scores_possible": 853995
+          }
+        }
+      },
+      "full_top10_only": {
+        "templates": 255,
+        "full_top10": 255,
+        "A_B_edge_visit_wins_ties": [
+          253,
+          2,
+          0
+        ],
+        "C_fewer_edges_than_both": 4,
+        "point_bm_word_intersections": {
+          "min": 18,
+          "p25": 44.0,
+          "median": 71.0,
+          "p75": 133.0,
+          "max": 4566
+        },
+        "sum_min_A_B_edge_visits": 36922,
+        "sum_min_A_B_C_edge_visits": 36594,
+        "median_seed_degree": 345.0,
+        "median_eligible_documents": 2728.0,
+        "edge_visit_distribution": {
+          "A": {
+            "min": 28,
+            "p25": 65.0,
+            "median": 108.0,
+            "p75": 179.5,
+            "max": 2332
+          },
+          "B": {
+            "min": 206,
+            "p25": 35893.5,
+            "median": 75187.0,
+            "p75": 132659.0,
+            "max": 332418
+          },
+          "C": {
+            "min": 28,
+            "p25": 65.0,
+            "median": 108.0,
+            "p75": 181.0,
+            "max": 1370
+          }
+        },
+        "totals": {
+          "A": {
+            "edge_visits": 39247,
+            "membership_tests": 39247,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 6084,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 853995
+          },
+          "B": {
+            "edge_visits": 24265428,
+            "membership_tests": 0,
+            "counter_increments": 24131155,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 647779
+          },
+          "C": {
+            "edge_visits": 39973,
+            "membership_tests": 34591,
+            "counter_increments": 4844,
+            "bucket_lookups": 538,
+            "candidates_verified": 6084,
+            "word_intersections": 0,
+            "built_regions": 72,
+            "vector_scores_possible": 853995
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 6084,
+            "word_intersections": 32580,
+            "built_regions": 0,
+            "vector_scores_possible": 853995
+          }
+        }
+      }
+    },
+    "8": {
+      "all": {
+        "templates": 256,
+        "full_top10": 246,
+        "A_B_edge_visit_wins_ties": [
+          245,
+          7,
+          4
+        ],
+        "C_fewer_edges_than_both": 10,
+        "point_bm_word_intersections": {
+          "min": 0,
+          "p25": 156.25,
+          "median": 255.5,
+          "p75": 562.5,
+          "max": 33676
+        },
+        "sum_min_A_B_edge_visits": 180725,
+        "sum_min_A_B_C_edge_visits": 178004,
+        "median_seed_degree": 344.0,
+        "median_eligible_documents": 1746.0,
+        "edge_visit_distribution": {
+          "A": {
+            "min": 0,
+            "p25": 252.25,
+            "median": 443.5,
+            "p75": 816.75,
+            "max": 17527
+          },
+          "B": {
+            "min": 0,
+            "p25": 35361.5,
+            "median": 75047.0,
+            "p75": 132593.5,
+            "max": 332418
+          },
+          "C": {
+            "min": 0,
+            "p25": 252.25,
+            "median": 443.5,
+            "p75": 895.0,
+            "max": 6846
+          }
+        },
+        "totals": {
+          "A": {
+            "edge_visits": 229528,
+            "membership_tests": 229528,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 24812,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 723244
+          },
+          "B": {
+            "edge_visits": 24262950,
+            "membership_tests": 0,
+            "counter_increments": 24128687,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 409100
+          },
+          "C": {
+            "edge_visits": 212476,
+            "membership_tests": 143068,
+            "counter_increments": 61422,
+            "bucket_lookups": 7986,
+            "candidates_verified": 24812,
+            "word_intersections": 0,
+            "built_regions": 333,
+            "vector_scores_possible": 723244
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 24812,
+            "word_intersections": 302599,
+            "built_regions": 0,
+            "vector_scores_possible": 723244
+          }
+        }
+      },
+      "full_top10_only": {
+        "templates": 246,
+        "full_top10": 246,
+        "A_B_edge_visit_wins_ties": [
+          244,
+          2,
+          0
+        ],
+        "C_fewer_edges_than_both": 10,
+        "point_bm_word_intersections": {
+          "min": 56,
+          "p25": 158.25,
+          "median": 253.5,
+          "p75": 548.25,
+          "max": 17583
+        },
+        "sum_min_A_B_edge_visits": 163751,
+        "sum_min_A_B_C_edge_visits": 161030,
+        "median_seed_degree": 374.5,
+        "median_eligible_documents": 1786.5,
+        "edge_visit_distribution": {
+          "A": {
+            "min": 110,
+            "p25": 254.5,
+            "median": 438.0,
+            "p75": 774.75,
+            "max": 10613
+          },
+          "B": {
+            "min": 3030,
+            "p25": 39706.75,
+            "median": 76696.0,
+            "p75": 139666.5,
+            "max": 332418
+          },
+          "C": {
+            "min": 110,
+            "p25": 254.5,
+            "median": 438.0,
+            "p75": 832.5,
+            "max": 6166
+          }
+        },
+        "totals": {
+          "A": {
+            "edge_visits": 174535,
+            "membership_tests": 174535,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 7592,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 706024
+          },
+          "B": {
+            "edge_visits": 24245721,
+            "membership_tests": 0,
+            "counter_increments": 24111517,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 409079
+          },
+          "C": {
+            "edge_visits": 185553,
+            "membership_tests": 135203,
+            "counter_increments": 44252,
+            "bucket_lookups": 6098,
+            "candidates_verified": 7592,
+            "word_intersections": 0,
+            "built_regions": 141,
+            "vector_scores_possible": 706024
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 7592,
+            "word_intersections": 143272,
+            "built_regions": 0,
+            "vector_scores_possible": 706024
+          }
+        }
+      }
+    },
+    "32": {
+      "all": {
+        "templates": 256,
+        "full_top10": 227,
+        "A_B_edge_visit_wins_ties": [
+          226,
+          10,
+          20
+        ],
+        "C_fewer_edges_than_both": 17,
+        "point_bm_word_intersections": {
+          "min": 0,
+          "p25": 457.0,
+          "median": 849.0,
+          "p75": 2150.75,
+          "max": 77177
+        },
+        "sum_min_A_B_edge_visits": 813118,
+        "sum_min_A_B_C_edge_visits": 785753,
+        "median_seed_degree": 344.0,
+        "median_eligible_documents": 760.5,
+        "edge_visit_distribution": {
+          "A": {
+            "min": 0,
+            "p25": 972.0,
+            "median": 1778.0,
+            "p75": 3611.25,
+            "max": 38439
+          },
+          "B": {
+            "min": 0,
+            "p25": 35361.5,
+            "median": 75047.0,
+            "p75": 132593.5,
+            "max": 332418
+          },
+          "C": {
+            "min": 0,
+            "p25": 972.0,
+            "median": 1805.5,
+            "p75": 4791.75,
+            "max": 27241
+          }
+        },
+        "totals": {
+          "A": {
+            "edge_visits": 956923,
+            "membership_tests": 956923,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 29273,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 470590
+          },
+          "B": {
+            "edge_visits": 24188067,
+            "membership_tests": 0,
+            "counter_increments": 24054078,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 186770
+          },
+          "C": {
+            "edge_visits": 962335,
+            "membership_tests": 549706,
+            "counter_increments": 366795,
+            "bucket_lookups": 45834,
+            "candidates_verified": 29273,
+            "word_intersections": 0,
+            "built_regions": 580,
+            "vector_scores_possible": 470590
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 29273,
+            "word_intersections": 1134407,
+            "built_regions": 0,
+            "vector_scores_possible": 470590
+          }
+        }
+      },
+      "full_top10_only": {
+        "templates": 227,
+        "full_top10": 227,
+        "A_B_edge_visit_wins_ties": [
+          224,
+          3,
+          0
+        ],
+        "C_fewer_edges_than_both": 17,
+        "point_bm_word_intersections": {
+          "min": 190,
+          "p25": 494.5,
+          "median": 865.0,
+          "p75": 2105.0,
+          "max": 41815
+        },
+        "sum_min_A_B_edge_visits": 714967,
+        "sum_min_A_B_C_edge_visits": 687602,
+        "median_seed_degree": 428.0,
+        "median_eligible_documents": 837.0,
+        "edge_visit_distribution": {
+          "A": {
+            "min": 489,
+            "p25": 1094.5,
+            "median": 1849.0,
+            "p75": 3579.0,
+            "max": 27952
+          },
+          "B": {
+            "min": 13224,
+            "p25": 47541.5,
+            "median": 84285.0,
+            "p75": 147885.0,
+            "max": 332418
+          },
+          "C": {
+            "min": 489,
+            "p25": 1105.0,
+            "median": 1864.0,
+            "p75": 4746.0,
+            "max": 27241
+          }
+        },
+        "totals": {
+          "A": {
+            "edge_visits": 726300,
+            "membership_tests": 726300,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 11326,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 452643
+          },
+          "B": {
+            "edge_visits": 24086008,
+            "membership_tests": 0,
+            "counter_increments": 23952401,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 186751
+          },
+          "C": {
+            "edge_visits": 797993,
+            "membership_tests": 499083,
+            "counter_increments": 265266,
+            "bucket_lookups": 33644,
+            "candidates_verified": 11326,
+            "word_intersections": 0,
+            "built_regions": 293,
+            "vector_scores_possible": 452643
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 11326,
+            "word_intersections": 530495,
+            "built_regions": 0,
+            "vector_scores_possible": 452643
+          }
+        }
+      }
+    },
+    "128": {
+      "all": {
+        "templates": 256,
+        "full_top10": 171,
+        "A_B_edge_visit_wins_ties": [
+          168,
+          32,
+          56
+        ],
+        "C_fewer_edges_than_both": 1,
+        "point_bm_word_intersections": {
+          "min": 0,
+          "p25": 755.75,
+          "median": 2392.0,
+          "p75": 11171.25,
+          "max": 87921
+        },
+        "sum_min_A_B_edge_visits": 3504907,
+        "sum_min_A_B_C_edge_visits": 3504814,
+        "median_seed_degree": 344.0,
+        "median_eligible_documents": 71.5,
+        "edge_visit_distribution": {
+          "A": {
+            "min": 0,
+            "p25": 2526.0,
+            "median": 7213.5,
+            "p75": 20324.5,
+            "max": 107471
+          },
+          "B": {
+            "min": 0,
+            "p25": 34858.25,
+            "median": 75047.0,
+            "p75": 132593.5,
+            "max": 332418
+          },
+          "C": {
+            "min": 0,
+            "p25": 2526.0,
+            "median": 8080.0,
+            "p75": 27246.0,
+            "max": 89212
+          }
+        },
+        "totals": {
+          "A": {
+            "edge_visits": 4171440,
+            "membership_tests": 4171440,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 50744,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 209632
+          },
+          "B": {
+            "edge_visits": 23448261,
+            "membership_tests": 0,
+            "counter_increments": 23317133,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 42664
+          },
+          "C": {
+            "edge_visits": 5088105,
+            "membership_tests": 2396901,
+            "counter_increments": 2380016,
+            "bucket_lookups": 311188,
+            "candidates_verified": 50744,
+            "word_intersections": 0,
+            "built_regions": 1377,
+            "vector_scores_possible": 209632
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 50744,
+            "word_intersections": 3839138,
+            "built_regions": 0,
+            "vector_scores_possible": 209632
+          }
+        }
+      },
+      "full_top10_only": {
+        "templates": 171,
+        "full_top10": 171,
+        "A_B_edge_visit_wins_ties": [
+          156,
+          15,
+          0
+        ],
+        "C_fewer_edges_than_both": 1,
+        "point_bm_word_intersections": {
+          "min": 532,
+          "p25": 1510.5,
+          "median": 2955.0,
+          "p75": 8127.5,
+          "max": 68863
+        },
+        "sum_min_A_B_edge_visits": 2597008,
+        "sum_min_A_B_C_edge_visits": 2596915,
+        "median_seed_degree": 567.0,
+        "median_eligible_documents": 189.0,
+        "edge_visit_distribution": {
+          "A": {
+            "min": 2007,
+            "p25": 4990.5,
+            "median": 9178.0,
+            "p75": 18130.5,
+            "max": 82042
+          },
+          "B": {
+            "min": 44310,
+            "p25": 75047.0,
+            "median": 111588.0,
+            "p75": 165574.5,
+            "max": 332418
+          },
+          "C": {
+            "min": 2007,
+            "p25": 5053.0,
+            "median": 12102.0,
+            "p75": 25452.5,
+            "max": 89212
+          }
+        },
+        "totals": {
+          "A": {
+            "edge_visits": 2846370,
+            "membership_tests": 2846370,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 20340,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 179228
+          },
+          "B": {
+            "edge_visits": 22357310,
+            "membership_tests": 0,
+            "counter_increments": 22231011,
+            "bucket_lookups": 0,
+            "candidates_verified": 0,
+            "word_intersections": 0,
+            "built_regions": 0,
+            "vector_scores_possible": 42622
+          },
+          "C": {
+            "edge_visits": 3489651,
+            "membership_tests": 1823839,
+            "counter_increments": 1477981,
+            "bucket_lookups": 187831,
+            "candidates_verified": 20340,
+            "word_intersections": 0,
+            "built_regions": 677,
+            "vector_scores_possible": 179228
+          },
+          "bitmap": {
+            "edge_visits": 0,
+            "membership_tests": 0,
+            "counter_increments": 0,
+            "bucket_lookups": 0,
+            "candidates_verified": 20340,
+            "word_intersections": 1605350,
+            "built_regions": 0,
+            "vector_scores_possible": 179228
+          }
+        }
+      }
+    }
+  }
+}

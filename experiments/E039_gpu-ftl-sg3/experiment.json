@@ -1,0 +1,288 @@
+{
+  "id": "E039",
+  "slug": "gpu-ftl-sg3",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H058 设备端只读 FTL，H059 原设计逐遍 38k，H060 无维护 SG3 对照。H064 在 FP32 列表顺序下验证批内、跨批流水的增量。",
+  "code_paths": [
+    "CMakeLists.txt",
+    "experiments/E039_gpu-ftl-sg3/code/chart.py",
+    "experiments/E039_gpu-ftl-sg3/code/closure.py",
+    "experiments/E039_gpu-ftl-sg3/code/list_order_context.py",
+    "experiments/E039_gpu-ftl-sg3/code/list_order_gpu.py",
+    "experiments/E039_gpu-ftl-sg3/code/list_order_replay.py",
+    "experiments/E039_gpu-ftl-sg3/code/list_order_report.py",
+    "experiments/E039_gpu-ftl-sg3/code/live.py",
+    "experiments/E039_gpu-ftl-sg3/code/mailbox.cu",
+    "experiments/E039_gpu-ftl-sg3/code/matrix.py",
+    "experiments/E039_gpu-ftl-sg3/code/payload.py",
+    "experiments/E039_gpu-ftl-sg3/code/price.py",
+    "experiments/E039_gpu-ftl-sg3/code/record.py",
+    "experiments/E039_gpu-ftl-sg3/code/replay.py",
+    "experiments/E039_gpu-ftl-sg3/code/report.py",
+    "experiments/E039_gpu-ftl-sg3/code/restore_inputs.py",
+    "experiments/E039_gpu-ftl-sg3/code/score.cu",
+    "experiments/E039_gpu-ftl-sg3/code/score.py",
+    "experiments/E039_gpu-ftl-sg3/code/verify_archive.py",
+    "experiments/E039_gpu-ftl-sg3/gpu/ack_check.py",
+    "experiments/E039_gpu-ftl-sg3/gpu/analyze.py",
+    "experiments/E039_gpu-ftl-sg3/gpu/attribution.py",
+    "experiments/E039_gpu-ftl-sg3/gpu/audit_runs.py",
+    "experiments/E039_gpu-ftl-sg3/gpu/bench.py",
+    "experiments/E039_gpu-ftl-sg3/gpu/device.py",
+    "experiments/E039_gpu-ftl-sg3/gpu/handoff.py",
+    "experiments/E039_gpu-ftl-sg3/gpu/reference.py",
+    "experiments/E039_gpu-ftl-sg3/gpu/restore.py",
+    "experiments/E039_gpu-ftl-sg3/gpu/stable.py",
+    "experiments/E039_gpu-ftl-sg3/verification/ack.py",
+    "experiments/E039_gpu-ftl-sg3/verification/address.cpp",
+    "experiments/E039_gpu-ftl-sg3/verification/archive_check.py",
+    "experiments/E039_gpu-ftl-sg3/verification/bounds.cpp",
+    "experiments/E039_gpu-ftl-sg3/verification/closure_check.py",
+    "experiments/E039_gpu-ftl-sg3/verification/distances.py",
+    "experiments/E039_gpu-ftl-sg3/verification/ledger.py",
+    "experiments/E039_gpu-ftl-sg3/verification/live_check.py",
+    "experiments/E039_gpu-ftl-sg3/verification/micro.py",
+    "experiments/E039_gpu-ftl-sg3/verification/price_check.py",
+    "experiments/E039_gpu-ftl-sg3/verification/producer.py",
+    "experiments/E039_gpu-ftl-sg3/verification/production.py",
+    "experiments/E039_gpu-ftl-sg3/verification/publish.py",
+    "experiments/E039_gpu-ftl-sg3/verification/score_check.py",
+    "experiments/E039_gpu-ftl-sg3/verification/source.py",
+    "src/anns_sg3_replay.cpp",
+    "src/gpu_ftl.cu",
+    "src/gpu_ftl.hpp",
+    "src/gpu_ftl_ack.cu",
+    "src/hbf_detailed_read.cpp",
+    "src/rolling_page_server.cpp",
+    "src/sg3_mailbox.hpp",
+    "src/sg3_profile.hpp",
+    "src/sg3_read_main.cpp",
+    "src/sg3_read_service.hpp",
+    "tests/gpu_ftl.cpp",
+    "tests/sg3_ftl_wire.py",
+    "experiments/E039_gpu-ftl-sg3/code/pipeline.py",
+    "experiments/E039_gpu-ftl-sg3/code/pipeline_report.py",
+    "experiments/E039_gpu-ftl-sg3/code/pipeline_plot.py",
+    "experiments/E039_gpu-ftl-sg3/code/slot_gaps.py"
+  ],
+  "config_paths": [
+    "experiments/E039_gpu-ftl-sg3/configs/list-order.md",
+    "experiments/E039_gpu-ftl-sg3/configs/pricing.md",
+    "experiments/E039_gpu-ftl-sg3/configs/protocol.md",
+    "experiments/E039_gpu-ftl-sg3/configs/stable.md",
+    "experiments/E039_gpu-ftl-sg3/configs/pipeline.md"
+  ],
+  "analysis_paths": [
+    "experiments/E039_gpu-ftl-sg3/README.md",
+    "experiments/E039_gpu-ftl-sg3/analysis/closure-001.zip",
+    "experiments/E039_gpu-ftl-sg3/analysis/ctest-002.txt",
+    "experiments/E039_gpu-ftl-sg3/analysis/offline-check.json",
+    "experiments/E039_gpu-ftl-sg3/analysis/order-001/summary.csv",
+    "experiments/E039_gpu-ftl-sg3/analysis/order-001/verified.json",
+    "experiments/E039_gpu-ftl-sg3/analysis/order-001/windows.csv",
+    "experiments/E039_gpu-ftl-sg3/analysis/order-context.json",
+    "experiments/E039_gpu-ftl-sg3/analysis/order-method.md",
+    "experiments/E039_gpu-ftl-sg3/analysis/restore-check.json",
+    "experiments/E039_gpu-ftl-sg3/analysis/result-001/ledgers.zip",
+    "experiments/E039_gpu-ftl-sg3/analysis/result-001/pooled.json",
+    "experiments/E039_gpu-ftl-sg3/analysis/result-001/summary.csv",
+    "experiments/E039_gpu-ftl-sg3/code/README.md",
+    "experiments/E039_gpu-ftl-sg3/figures/throughput.svg",
+    "experiments/E039_gpu-ftl-sg3/gpu/README.md",
+    "experiments/E039_gpu-ftl-sg3/gpu/handoff-001.json",
+    "experiments/E039_gpu-ftl-sg3/verification/README.md",
+    "experiments/E039_gpu-ftl-sg3/verification/closure-001.json",
+    "experiments/E039_gpu-ftl-sg3/verification/distances-002.json",
+    "experiments/E039_gpu-ftl-sg3/verification/order-precheck.md",
+    "experiments/E039_gpu-ftl-sg3/verification/order-review.md",
+    "experiments/E039_gpu-ftl-sg3/verification/review.md",
+    "experiments/E039_gpu-ftl-sg3/analysis/pipeline.md",
+    "experiments/E039_gpu-ftl-sg3/figures/pipeline.png",
+    "experiments/E039_gpu-ftl-sg3/verification/pipeline-review.md",
+    "experiments/E039_gpu-ftl-sg3/verification/pipeline_check.py",
+    "experiments/E039_gpu-ftl-sg3/analysis/pipeline-001/clock.csv",
+    "experiments/E039_gpu-ftl-sg3/analysis/pipeline-001/maintenance.csv",
+    "experiments/E039_gpu-ftl-sg3/analysis/pipeline-001/qps.csv",
+    "experiments/E039_gpu-ftl-sg3/analysis/pipeline-001/sources.json",
+    "experiments/E039_gpu-ftl-sg3/analysis/slot-gaps.csv",
+    "experiments/E039_gpu-ftl-sg3/analysis/slot-gaps.md",
+    "experiments/E039_gpu-ftl-sg3/figures/slot-gaps.png"
+  ],
+  "evidence": [
+    {
+      "id": "F350",
+      "kind": "measured",
+      "claim": "GPU 从路由和目录发令。常驻回环每遍计数同步为 0，无侧表也能生成相同的页与落位。",
+      "scope": "RTX 4060 Laptop，静态只读，16 批同一遍次。",
+      "paths": [
+        "experiments/E039_gpu-ftl-sg3/gpu/device-001/trials.csv",
+        "experiments/E039_gpu-ftl-sg3/gpu/stable-001/summary.json",
+        "experiments/E039_gpu-ftl-sg3/verification/production-001.json",
+        "experiments/E039_gpu-ftl-sg3/results/score-004/raw/stats.json"
+      ]
+    },
+    {
+      "id": "F351",
+      "kind": "measured",
+      "claim": "两种排序各核对 20,480 个有序键，每遍 9,742 命中。真实精排与伴随写入有核内时间交集。",
+      "scope": "相同 1,024 个请求，固定 93/38 和 100 页切分，本机压力数据。",
+      "paths": [
+        "experiments/E039_gpu-ftl-sg3/results/score-003/raw/keys.npz",
+        "experiments/E039_gpu-ftl-sg3/results/score-004/raw/keys.npz",
+        "experiments/E039_gpu-ftl-sg3/verification/score-003.json",
+        "experiments/E039_gpu-ftl-sg3/verification/score-004.json",
+        "experiments/E039_gpu-ftl-sg3/verification/distances-001.json"
+      ]
+    },
+    {
+      "id": "F352",
+      "kind": "derived",
+      "claim": "2 µs 独立 plane、原序条件下两遍 38,540.71 / 38,530.66 QPS。",
+      "scope": "使用分项 GPU 外推，未测目标硬件。",
+      "paths": [
+        "experiments/E039_gpu-ftl-sg3/analysis/result-001/summary.csv",
+        "experiments/E039_gpu-ftl-sg3/verification/matrix-001.json",
+        "experiments/E039_gpu-ftl-sg3/results/matrix-001/raw/plane-2-r0/groups.csv",
+        "experiments/E039_gpu-ftl-sg3/results/matrix-001/raw/plane-2-r1/groups.csv"
+      ]
+    },
+    {
+      "id": "F353",
+      "kind": "derived",
+      "claim": "无归档并列秩为 38,513.61 / 38,498.47 QPS。另保留旧残差和返回的原序对照为 38,162.45 / 38,171.87。",
+      "scope": "两个独立对照，主机回传采用 score-003，使用原始查询。",
+      "paths": [
+        "experiments/E039_gpu-ftl-sg3/analysis/result-001/pooled.json",
+        "experiments/E039_gpu-ftl-sg3/verification/stable-ledger-001.json",
+        "experiments/E039_gpu-ftl-sg3/verification/residual-001.json",
+        "experiments/E039_gpu-ftl-sg3/verification/price-stable-001.json"
+      ]
+    },
+    {
+      "id": "F354",
+      "kind": "derived",
+      "claim": "主矩阵 12 遍交付 138,713,376 条命令。严格同 bank 的 2 µs 合并 10,681.04 QPS，三档均值均超过 10 ms。",
+      "scope": "仅切换未命中仲裁和感测时间，关闭维护。",
+      "paths": [
+        "experiments/E039_gpu-ftl-sg3/verification/matrix-001.json",
+        "experiments/E039_gpu-ftl-sg3/gpu/ack-matrix-001/summary.json",
+        "experiments/E039_gpu-ftl-sg3/analysis/result-001/summary.csv"
+      ]
+    },
+    {
+      "id": "F355",
+      "kind": "measured",
+      "claim": "只读公开块地址与同一详细引擎对照，在短轨迹的 942 条读上关键事件字段与符号扇区相符。冻结费用控制联调与第一遍原统计一致。",
+      "scope": "事件等价性和可复现性。未检验动态维护。",
+      "paths": [
+        "experiments/E039_gpu-ftl-sg3/verification/micro-003/review.json",
+        "experiments/E039_gpu-ftl-sg3/verification/address-001/check.txt",
+        "experiments/E039_gpu-ftl-sg3/results/live-003/raw/live.json",
+        "experiments/E039_gpu-ftl-sg3/verification/live-003.json"
+      ]
+    },
+    {
+      "id": "F356",
+      "kind": "measured",
+      "claim": "真实载荷联调三次，每次单 Graph 覆盖 16 批、11,559,448 页和 10,240 个有序键，GPU 独立完成页命令、落位校验、评分与槽回收。",
+      "scope": "冻结旧费用双遍与无侧表新计费第一遍，CPU 模拟虚拟设备。不代表目标硬件吞吐。",
+      "paths": [
+        "experiments/E039_gpu-ftl-sg3/analysis/closure-001.zip",
+        "experiments/E039_gpu-ftl-sg3/verification/distances-002.json",
+        "experiments/E039_gpu-ftl-sg3/results/live-004/raw/live.json",
+        "experiments/E039_gpu-ftl-sg3/results/live-004/raw/payload.json",
+        "experiments/E039_gpu-ftl-sg3/verification/live-004.json",
+        "experiments/E039_gpu-ftl-sg3/gpu/ack-live-004/checks.json",
+        "experiments/E039_gpu-ftl-sg3/results/live-005/raw/live.json",
+        "experiments/E039_gpu-ftl-sg3/results/live-005/raw/payload.json",
+        "experiments/E039_gpu-ftl-sg3/verification/live-005.json",
+        "experiments/E039_gpu-ftl-sg3/gpu/ack-live-005/checks.json",
+        "experiments/E039_gpu-ftl-sg3/results/live-006/raw/live.json",
+        "experiments/E039_gpu-ftl-sg3/results/live-006/raw/payload.json",
+        "experiments/E039_gpu-ftl-sg3/verification/live-006.json",
+        "experiments/E039_gpu-ftl-sg3/gpu/ack-live-006/checks.json"
+      ]
+    },
+    {
+      "id": "F364",
+      "kind": "measured",
+      "claim": "GPU 列表顺序与原 100 页轮转的命令按目的地逐项一致。每遍 11,559,448 页和 49,491,635 个评分对。按批合并同一列表比逐问请求少读 6.95% 页。",
+      "scope": "E039 无侧表、2 µs、八路独立、无刷新。固定项目 93/38，未还原官方 SPANN。读量按同一路由计算，端到端 QPS 为目标费用的详细协议模拟。",
+      "paths": [
+        "experiments/E039_gpu-ftl-sg3/results/order-gpu-001/raw/checks.json",
+        "experiments/E039_gpu-ftl-sg3/results/order-gpu-001/raw/timings.csv",
+        "experiments/E039_gpu-ftl-sg3/analysis/order-context.json",
+        "experiments/E039_gpu-ftl-sg3/verification/order-precheck.md"
+      ]
+    },
+    {
+      "id": "F365",
+      "kind": "derived",
+      "claim": "FP32、半精度及快速 GEMM 路由配普通列表的合并 QPS 分别为 38,955.22、39,253.50、39,461.79。GEMM 配原轮转为 38,506.04，下降 2.42%。",
+      "scope": "E039 无侧表、2 µs、八路独立、无刷新。固定项目 93/38，未还原官方 SPANN。读量按同一路由计算，端到端 QPS 为目标费用的详细协议模拟。",
+      "paths": [
+        "experiments/E039_gpu-ftl-sg3/results/order-clock-001/raw/price_changes.csv",
+        "experiments/E039_gpu-ftl-sg3/results/order-clock-001/raw/inputs.json",
+        "experiments/E039_gpu-ftl-sg3/analysis/order-001/summary.csv",
+        "experiments/E039_gpu-ftl-sg3/analysis/order-001/windows.csv",
+        "experiments/E039_gpu-ftl-sg3/analysis/order-001/verified.json",
+        "experiments/E039_gpu-ftl-sg3/verification/order-review.md"
+      ]
+    },
+    {
+      "id": "F366",
+      "kind": "derived",
+      "claim": "单批单活动槽 25,519.52，单批双槽 27,871.62，双批双槽 38,955.22 QPS。六遍共 69,356,688 个页确认。",
+      "scope": "E039 只读 SG3 模拟，八路独立，2 µs，冻结同一 GPU FTL 的 FP32 列表命令与费用。",
+      "paths": [
+        "experiments/E039_gpu-ftl-sg3/results/pipeline-001/run.json",
+        "experiments/E039_gpu-ftl-sg3/results/pipeline-001/raw/console.log",
+        "experiments/E039_gpu-ftl-sg3/analysis/pipeline-001/clock.csv",
+        "experiments/E039_gpu-ftl-sg3/verification/pipeline-review.md"
+      ]
+    },
+    {
+      "id": "F367",
+      "kind": "derived",
+      "claim": "批内与跨批依次增加 2,352.10 和 11,083.61 QPS。快速头路由增 506.57，旧轮转减 955.75。",
+      "scope": "保留 1.25 倍容量和批内合并。后两项来自 T149 已核对的归档。",
+      "paths": [
+        "experiments/E039_gpu-ftl-sg3/analysis/pipeline-001/qps.csv",
+        "experiments/E039_gpu-ftl-sg3/analysis/order-001/windows.csv",
+        "experiments/E039_gpu-ftl-sg3/analysis/pipeline.md",
+        "experiments/E039_gpu-ftl-sg3/verification/pipeline-review.md"
+      ]
+    },
+    {
+      "id": "F368",
+      "kind": "derived",
+      "claim": "主路径 38,506 未开刷新。单窗每 8 页让读、同通道旁路、旁路加精排空档对应 25,769、31,746、38,257 前台 QPS，排空 15,911、17,794、19,169。",
+      "scope": "引用 E040 和另一工作树 E041 已验证的同一负载。R2 的 E042 另列。前台与排空均不能推断稳态。",
+      "paths": [
+        "experiments/E039_gpu-ftl-sg3/analysis/pipeline-001/maintenance.csv",
+        "experiments/E039_gpu-ftl-sg3/analysis/pipeline-001/sources.json",
+        "experiments/E039_gpu-ftl-sg3/analysis/pipeline.md"
+      ]
+    },
+    {
+      "id": "F409",
+      "kind": "derived",
+      "claim": "B64/W2 的 30 处批间间隙均在路由已完成后等首组评分释放。等槽占全程 21.694%，占无回传时间 81.299%。",
+      "scope": "E039 只读普通列表双槽，2 µs 独立 plane，复用 E046 传输并集与 E049 五组对照。未测提前释放的加速。",
+      "paths": [
+        "experiments/E039_gpu-ftl-sg3/analysis/slot-gaps.md",
+        "experiments/E039_gpu-ftl-sg3/analysis/slot-gaps.csv",
+        "experiments/E039_gpu-ftl-sg3/verification/slot-gap-review.md",
+        "experiments/E039_gpu-ftl-sg3/results/pipeline-001/run.json",
+        "experiments/E046_motivation-sg3/results/wire64-001/run.json",
+        "experiments/E049_original-serial/analysis/spann_paths.csv"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E039_gpu-ftl-sg3/verification/review.md"
+  }
+}

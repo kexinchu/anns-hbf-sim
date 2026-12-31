@@ -1,0 +1,209 @@
+{
+  "id": "E017",
+  "slug": "accelerator-scaling",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H020 跨批最优较整批串行提升至少 10%。H021 分组立即发布较跨批最优提升至少 5%。两轮均须达标。",
+  "code_paths": [
+    "experiments/E017_accelerator-scaling/code/calibrate.py",
+    "experiments/E017_accelerator-scaling/code/device.py",
+    "experiments/E017_accelerator-scaling/code/instrument.py",
+    "experiments/E017_accelerator-scaling/code/landing.py",
+    "experiments/E017_accelerator-scaling/code/marked.py",
+    "experiments/E017_accelerator-scaling/code/media_cache.py",
+    "experiments/E017_accelerator-scaling/code/precise.py",
+    "experiments/E017_accelerator-scaling/code/precise.sh",
+    "experiments/E017_accelerator-scaling/code/precise_run.py",
+    "experiments/E017_accelerator-scaling/code/replicate.py",
+    "experiments/E017_accelerator-scaling/code/replicate.sh",
+    "experiments/E017_accelerator-scaling/code/replicate_run.py",
+    "experiments/E017_accelerator-scaling/code/reserve.sh",
+    "experiments/E017_accelerator-scaling/code/run.py",
+    "experiments/E017_accelerator-scaling/code/scale.py",
+    "experiments/E017_accelerator-scaling/code/sweep.py",
+    "experiments/E017_accelerator-scaling/code/throughput.cu"
+  ],
+  "config_paths": [
+    "experiments/E017_accelerator-scaling/configs/model.json"
+  ],
+  "analysis_paths": [
+    "experiments/E017_accelerator-scaling/analysis/best.csv",
+    "experiments/E017_accelerator-scaling/analysis/figure.py",
+    "experiments/E017_accelerator-scaling/analysis/gates.csv",
+    "experiments/E017_accelerator-scaling/analysis/primary.csv",
+    "experiments/E017_accelerator-scaling/analysis/report.py",
+    "experiments/E017_accelerator-scaling/analysis/sanity.log",
+    "experiments/E017_accelerator-scaling/analysis/sanity.py",
+    "experiments/E017_accelerator-scaling/analysis/tables.md",
+    "experiments/E017_accelerator-scaling/figures/h200.pdf",
+    "experiments/E017_accelerator-scaling/figures/h200.png",
+    "experiments/E017_accelerator-scaling/verification/check.log",
+    "experiments/E017_accelerator-scaling/verification/check.py",
+    "experiments/E017_accelerator-scaling/verification/review.md",
+    "experiments/E017_accelerator-scaling/verification/tables.py",
+    "experiments/E017_accelerator-scaling/verification/ticks_check.py",
+    "experiments/E017_accelerator-scaling/verification/ticks_review.md",
+    "experiments/E017_accelerator-scaling/handoff-media.md",
+    "experiments/E017_accelerator-scaling/hardware.md",
+    "experiments/E017_accelerator-scaling/handoff.md"
+  ],
+  "evidence": [
+    {
+      "id": "F180",
+      "kind": "literature",
+      "claim": "移动版 4060 为 8 GB GDDR6。H100 与 H200 SXM 普通 FP32 峰值同为 67 TFLOP/s，带宽 3.35 和 4.8 TB/s。",
+      "paths": [
+        "experiments/E017_accelerator-scaling/hardware.md",
+        "experiments/E017_accelerator-scaling/configs/model.json"
+      ],
+      "scope": "NVIDIA 产品规格与明确标注的推算。HBF 接口为假设。"
+    },
+    {
+      "id": "F181",
+      "kind": "measured",
+      "claim": "4060 Laptop 两轮 FP32 微基准为 13.556、13.554 TFLOP/s，连续写 250.50、250.55 GB/s。",
+      "paths": [
+        "experiments/E017_accelerator-scaling/code/device.py",
+        "experiments/E017_accelerator-scaling/code/throughput.cu",
+        "experiments/E017_accelerator-scaling/results/profile-001/raw/device.json",
+        "experiments/E017_accelerator-scaling/results/profile-002/raw/device.json",
+        "experiments/E017_accelerator-scaling/results/profile-001/raw/gpu.sqlite",
+        "experiments/E017_accelerator-scaling/results/profile-002/raw/gpu.sqlite"
+      ],
+      "scope": "本机项目环境、合成 FMA 及连续写核。"
+    },
+    {
+      "id": "F182",
+      "kind": "derived",
+      "claim": "924 个 NVTX 区间，7,480 个原始批次。旧计算情景重现 158 个主点，逐页模型下 96 个达标。固定 Recall@10 为 95.0684%。",
+      "paths": [
+        "experiments/E017_accelerator-scaling/analysis/report.py",
+        "experiments/E017_accelerator-scaling/analysis/primary.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/policies.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/timelines.npz",
+        "experiments/E017_accelerator-scaling/verification/ticks_review.md",
+        "experiments/E017_accelerator-scaling/results/sweep-001/raw/nvtx.csv",
+        "experiments/E017_accelerator-scaling/results/sweep-001/raw/policies.csv",
+        "experiments/E017_accelerator-scaling/code/calibrate.py",
+        "experiments/E017_accelerator-scaling/verification/check.py",
+        "experiments/E017_accelerator-scaling/verification/review.md"
+      ],
+      "scope": "LAION 30M，固定 SPANN p35 查询及页集合，7 GiB 和 10 ms，H200 SXM 级算力及显存的条件模拟，3 TB/s 直连接收。"
+    },
+    {
+      "id": "F183",
+      "kind": "derived",
+      "claim": "等比轮整批 B64/W1 16,304 QPS，跨批 B32/W2 16,188，分组 B64/W1 15,737。",
+      "paths": [
+        "experiments/E017_accelerator-scaling/analysis/report.py",
+        "experiments/E017_accelerator-scaling/analysis/primary.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/policies.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/timelines.npz",
+        "experiments/E017_accelerator-scaling/verification/ticks_review.md",
+        "experiments/E017_accelerator-scaling/analysis/best.csv",
+        "experiments/E017_accelerator-scaling/analysis/gates.csv"
+      ],
+      "scope": "LAION 30M，固定 SPANN p35 查询及页集合，7 GiB 和 10 ms，H200 SXM 级算力及显存的条件模拟，3 TB/s 直连接收。"
+    },
+    {
+      "id": "F184",
+      "kind": "derived",
+      "claim": "边界轮整批 B48/W1 13,395 QPS，跨批 B44/W2 17,791，分组 B44/W2 12,958。",
+      "paths": [
+        "experiments/E017_accelerator-scaling/analysis/report.py",
+        "experiments/E017_accelerator-scaling/analysis/primary.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/policies.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/timelines.npz",
+        "experiments/E017_accelerator-scaling/verification/ticks_review.md",
+        "experiments/E017_accelerator-scaling/analysis/best.csv",
+        "experiments/E017_accelerator-scaling/analysis/gates.csv"
+      ],
+      "scope": "LAION 30M，固定 SPANN p35 查询及页集合，7 GiB 和 10 ms，H200 SXM 级算力及显存的条件模拟，3 TB/s 直连接收。"
+    },
+    {
+      "id": "F185",
+      "kind": "derived",
+      "claim": "B44 上 W1 变 W2 提高 40.93%，同轮最优跨批相对串行提高 32.81%。等比轮最优比为 −0.71%，未满足 H020。",
+      "paths": [
+        "experiments/E017_accelerator-scaling/analysis/report.py",
+        "experiments/E017_accelerator-scaling/analysis/primary.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/policies.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/timelines.npz",
+        "experiments/E017_accelerator-scaling/verification/ticks_review.md",
+        "experiments/E017_accelerator-scaling/analysis/gates.csv",
+        "experiments/E017_accelerator-scaling/analysis/sanity.py",
+        "experiments/E017_accelerator-scaling/results/sweep-001/raw/policies.csv"
+      ],
+      "scope": "LAION 30M，固定 SPANN p35 查询及页集合，7 GiB 和 10 ms，H200 SXM 级算力及显存的条件模拟，3 TB/s 直连接收。"
+    },
+    {
+      "id": "F186",
+      "kind": "derived",
+      "claim": "B44/W2 每查询 15,596 页，HBF 服务占 52.68%，平均回传 1,136.5 GB/s，有效 612.2 GB/s。",
+      "paths": [
+        "experiments/E017_accelerator-scaling/analysis/report.py",
+        "experiments/E017_accelerator-scaling/analysis/primary.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/policies.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/timelines.npz",
+        "experiments/E017_accelerator-scaling/verification/ticks_review.md",
+        "experiments/E017_accelerator-scaling/analysis/sanity.py",
+        "experiments/E017_accelerator-scaling/analysis/sanity.log"
+      ],
+      "scope": "LAION 30M，固定 SPANN p35 查询及页集合，7 GiB 和 10 ms，H200 SXM 级算力及显存的条件模拟，3 TB/s 直连接收。"
+    },
+    {
+      "id": "F187",
+      "kind": "derived",
+      "claim": "B44/W2 显式等待为零，写入竞争占 11.34%，核外残差与控制占 54.54%。核外减半可增 33.77%，消除回传增 12.79%。",
+      "paths": [
+        "experiments/E017_accelerator-scaling/analysis/report.py",
+        "experiments/E017_accelerator-scaling/analysis/primary.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/policies.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/timelines.npz",
+        "experiments/E017_accelerator-scaling/verification/ticks_review.md",
+        "experiments/E017_accelerator-scaling/code/landing.py",
+        "experiments/E017_accelerator-scaling/code/precise.py",
+        "experiments/E017_accelerator-scaling/results/sweep-001/raw/policies.csv",
+        "experiments/E017_accelerator-scaling/analysis/sanity.py"
+      ],
+      "scope": "LAION 30M，固定 SPANN p35 查询及页集合，7 GiB 和 10 ms，H200 SXM 级算力及显存的条件模拟，3 TB/s 直连接收。"
+    },
+    {
+      "id": "F188",
+      "kind": "derived",
+      "claim": "分组即时发页对跨批最优两轮下降 2.79% 和 27.16%，未满足 H021。B44/W2 逐页计费比持续预留多约 706 QPS。",
+      "paths": [
+        "experiments/E017_accelerator-scaling/analysis/report.py",
+        "experiments/E017_accelerator-scaling/analysis/primary.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/policies.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/timelines.npz",
+        "experiments/E017_accelerator-scaling/verification/ticks_review.md",
+        "experiments/E017_accelerator-scaling/analysis/gates.csv",
+        "experiments/E017_accelerator-scaling/results/sweep-001/raw/policies.csv",
+        "experiments/E017_accelerator-scaling/code/scale.py",
+        "experiments/E017_accelerator-scaling/code/landing.py"
+      ],
+      "scope": "LAION 30M，固定 SPANN p35 查询及页集合，7 GiB 和 10 ms，H200 SXM 级算力及显存的条件模拟，3 TB/s 直连接收。"
+    },
+    {
+      "id": "F189",
+      "kind": "derived",
+      "claim": "B48/W2 和 B64/W2 均满足 10 ms 均值，所需显存 7.262 与 8.961 GiB 均越界。",
+      "paths": [
+        "experiments/E017_accelerator-scaling/analysis/report.py",
+        "experiments/E017_accelerator-scaling/analysis/primary.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/policies.csv",
+        "experiments/E017_accelerator-scaling/results/ticks-001/raw/timelines.npz",
+        "experiments/E017_accelerator-scaling/verification/ticks_review.md",
+        "experiments/E017_accelerator-scaling/code/precise.py",
+        "experiments/E017_accelerator-scaling/analysis/tables.md"
+      ],
+      "scope": "LAION 30M，固定 SPANN p35 查询及页集合，7 GiB 和 10 ms，H200 SXM 级算力及显存的条件模拟，3 TB/s 直连接收。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E017_accelerator-scaling/verification/review.md"
+  }
+}

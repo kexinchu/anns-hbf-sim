@@ -1,0 +1,31 @@
+{
+  "hypothesis": "H044 同一 LAION 30M SPANN p35 B64/W2 路由、页序、回传与打分下，融合按行标记、页表与 SQ 发布可比 E022 默认路径降低两遍的 GPU 时间并提高两遍模型 QPS，在 7 GiB 以内。",
+  "dataset": "LAION 30M SPANN p35",
+  "batch": 64,
+  "window": 2,
+  "passes": 2,
+  "distinct_queries": 1024,
+  "queries_per_pass": 1024,
+  "qd": 20000,
+  "grain_pages": 524288,
+  "sense_us": 20,
+  "limit_gib": 7,
+  "limit_mean_ms": 10,
+  "paths": [
+    "span"
+  ],
+  "gpu_lock": "build/laion-ivf/scale/data/30m.gpu.lock",
+  "cpu_lock": "/tmp/anns-hbf-e030-cpu.lock",
+  "gpu_repeats": 7,
+  "warmup": 2,
+  "variants": [
+    "legacy",
+    "fused",
+    "indexed"
+  ],
+  "primary": "span / fused vs legacy; indexed is an alternative with a charged additional posting directory",
+  "reference": "experiments/E022_fused-pairs/results/parallel-001/raw/timeline.npz",
+  "confirm": "fresh process, reverse/rotate order; positive both passes at E022 projection",
+  "projection": "paired event difference / (67/14.56128); also half the difference; cap saving at archived billed replaceable work",
+  "gate": "Page/slot/range/DMA payload identity; both passes improve at default cost and remain within 7 GiB/10 ms. Compare optional 35165 point as historical context."
+}

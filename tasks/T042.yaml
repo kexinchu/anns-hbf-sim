@@ -1,0 +1,45 @@
+{
+  "task_id": "T042",
+  "role": "coordinator",
+  "owner": "coordinator",
+  "objective": "GPU 探测、校准、H200 扫描与证据归档",
+  "hypothesis_ids": [
+    "H020",
+    "H021"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E016_batch-flow/README.md"
+  ],
+  "dependencies": [
+    "E016"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": "experiments/E017_accelerator-scaling/除 T039–041 外全部 E017 文件",
+  "read_scope": [
+    "experiments/",
+    "build/tier30",
+    "build/tier-frontier",
+    "build/laion-ivf"
+  ],
+  "resources": {
+    "gpu_ids": [
+      0
+    ],
+    "max_gpu_hours": 0.5,
+    "max_wall_minutes": 50,
+    "max_disk_gb": 12,
+    "network_allowed": false,
+    "cpu_threads": 2
+  },
+  "deliverables": [
+    "GPU 探测、校准、H200 扫描与证据归档"
+  ],
+  "acceptance_criteria": [
+    "规格与推导分列",
+    "使用固定召回，输出延迟、吞吐与有效带宽，超预算点保留"
+  ],
+  "on_failure": "保留运行日志及已验证部分，记录阻塞与恢复命令",
+  "handoff": "列出实际命令、退出码、版本、结论、局限",
+  "started_at": "2026-12-16T18:53:31.978171+00:00"
+}

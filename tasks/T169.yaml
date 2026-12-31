@@ -1,0 +1,31 @@
+task_id: T169
+owner: coordinator
+role: synthesis
+objective: "按用户指定的 GPU–HBM–HBF ANNS 系统目标调整 FAST 2028 论文主线，将读刷新并入存储管理"
+dependencies: [T163]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+inputs:
+  - PROJECT.md
+  - experiments/E039_gpu-ftl-sg3/analysis/pipeline.md
+  - experiments/E040_sg3-sustain/README.md
+  - experiments/E046_motivation-sg3/configs/protocol.md
+  - /home/kexin/.codex/worktrees/2b70/anns-hbf-sim/experiments/E043_anns-disturb-guard/README.md
+read_only_review:
+  critical_reader: "主检出 GPU 联调和时序模型的边界"
+  maintenance: "另一工作树候选筛选与 GPU 费用的可比性"
+write_scope: [paper/, tasks/T169.yaml, PROJECT.md]
+resources:
+  gpu_ids: []
+  max_gpu_hours: 0
+  cpu_threads: 1
+deliverables: [paper/README.md, paper/evidence.md, paper/refresh.md, paper/2b70.sha256]
+acceptance_criteria:
+  - "以查询到答案的完整路径组织主张、证据和待补验证"
+  - "分别复算两套条件时钟，不将其拼接成一套已部署系统"
+on_failure: "保留原始证据，记录口径和可复核范围"
+handoff: paper/evidence.md
+status: completed
+report: paper/evidence.md
+checks:
+  E039: "按六遍时钟复算三组吞吐、批响应、等页与回写争用"
+  E043_2b70: "按逐遍时长复算六组吞吐和页数，复核 GPU 前端计时和 128 对提交文件"

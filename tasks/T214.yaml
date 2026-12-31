@@ -1,0 +1,25 @@
+task_id: T214
+owner: coordinator
+role: synthesis
+objective: "按作者授权合并 T201 和 T213 两个预览到现有主稿，后续以 paper/main.pdf 对应的 LaTeX 为基线"
+dependencies: [T200, T201, T213]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+inputs:
+  - docs/research/fast28-table1-20261228/preview.pdf
+  - docs/research/fast28-obs1-20261228/v3/preview.pdf
+  - docs/research/fast28-sync-20261228/paper-before.sha256
+write_scope: [paper/, tasks/T201.yaml, tasks/T213.yaml, tasks/T214.yaml, PROJECT.md, docs/research/fast28-sync-20261228/, docs/research/fast28-table1-20261228/README.md, docs/research/fast28-obs1-20261228/README.md]
+resources: {gpu_ids: [], max_gpu_hours: 0, network_allowed: false}
+acceptance_criteria:
+  - "主稿可重建，两份已审增补与正式双语源文完全一致，书目去重"
+  - "图 1、表 1、表 2 和文献引用核验通过，保留作者图和旧证据页"
+on_failure: "若作者新增改动导致补丁失效，保留现稿和备份，以当前源码为基线重新核对合并范围"
+deliverables: [paper/main.pdf, paper/main.tex, paper/sections/introduction.tex, paper/tables/storage.tex, paper/sections/background.tex, paper/references.bib, paper/Makefile, docs/research/fast28-sync-20261228/applied.patch]
+report: docs/research/fast28-sync-20261228/README.md
+handoff: docs/research/fast28-sync-20261228/README.md
+checks:
+  content: "原稿与两份增补逐字一致，主稿复建，独审最终两节六维均 9/10"
+  data: "复核 12 个格子、3 个召回和 82 个配置、5 个选点"
+  build: "make -C paper -B main.pdf 和 make -C paper verify 通过，正式 PDF 与审阅版逐页一致"
+next_actions: ["后续从 paper/main.tex 和当前引用文件继续写作，核对用户手改内容后重建 main.pdf"]
+status: completed

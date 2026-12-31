@@ -1,0 +1,6186 @@
+{
+  "dataset": "ogbn-arxiv v1, exact official train/test time split; all years in the training split are included",
+  "official_url": "https://ogb.stanford.edu/docs/nodeprop/#ogbn-arxiv",
+  "sha256": "49f85c801589ecdcc52cfaca99693aaea7b8af16a9ac3f41dd85a5f3193fe276",
+  "constraints": "Constructed slate of 10, at most one paper per primary arXiv subject and publication year; maximize total cosine similarity. It is not the OGB classification task or an observed user request.",
+  "method": "Trial begins with the maximum-weight matching using first-64-coordinate proxy inner products plus the highest-proxy unseen items, totaling 64 paid full vector scores. All policies pay at most 256 exact scores and share the full 90,941-row 64-coordinate scan and per-row residual norms. All exact scores precomputed only to replay charged reveals and score ground truth. Global uses Cauchy-Schwarz upper bound. Pair_heads_first puts the highest proxy in each pair first. Static_proxy_matchings chooses disjoint feasible slates from remaining proxy scores without using later exact observations. Frozen and adaptive rank by upper bound minus LP prices; adaptive recalculates after each 32 extra scores. Optimistic_matching repeatedly solves the matching with exact revealed/upper unrevealed weights and evaluates uncertain chosen items. LP/solver operations not translated to latency.",
+  "q_seed": 715223,
+  "queries": 48,
+  "corpus": 90941,
+  "dimensions": 128,
+  "subjects": 40,
+  "years": [
+    1971,
+    1986,
+    1987,
+    1988,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017
+  ],
+  "stronger_fixed_controls": "Frozen_optimistic_prices obtains its initial prices from the entire upper-bound matrix, using exact scores wherever the common pilot observed a value. Static_optimistic_matchings retains the pilot as anchors and repeatedly solves this same optimistic assignment, removing previously proposed non-pilot edges without receiving any of their subsequent scores. Both additional plans can be generated without any feedback after the shared pilot.",
+  "occupied_attribute_pairs": 722,
+  "first_coordinates": 64,
+  "full_score_budget": 256,
+  "plain_violates_subject": 48,
+  "plain_violates_year": 48,
+  "plain_violates_either": 48,
+  "mean_unique_subjects_in_plain": 4.166666666666667,
+  "mean_unique_years_in_plain": 4.583333333333333,
+  "pair_head_raw_certificates_passed": 48,
+  "max_abs_raw_objective_gap": 1.7763568394002505e-15,
+  "mean_paid_exchange_frozen_vs_adaptive": 120.14583333333333,
+  "policies_minus_static_optimistic_matchings_per_item": {
+    "frozen_optimistic_prices": {
+      "mean": -9.152620917891966e-05,
+      "paired_query_CI95": [
+        -0.0002706385019144523,
+        6.968716130664817e-05
+      ],
+      "wins": 7,
+      "ties": 26,
+      "losses": 15
+    },
+    "adaptive96": {
+      "mean": -0.0015982036480489757,
+      "paired_query_CI95": [
+        -0.00203955732015285,
+        -0.0011711755584895066
+      ],
+      "wins": 6,
+      "ties": 6,
+      "losses": 36
+    },
+    "adaptive64": {
+      "mean": -0.00038955417803017883,
+      "paired_query_CI95": [
+        -0.0006729715065046008,
+        -0.0001306272567907317
+      ],
+      "wins": 10,
+      "ties": 17,
+      "losses": 21
+    },
+    "adaptive": {
+      "mean": 5.576241377338957e-05,
+      "paired_query_CI95": [
+        -0.00013060785332470238,
+        0.00023910316355222903
+      ],
+      "wins": 16,
+      "ties": 21,
+      "losses": 11
+    },
+    "adaptive16": {
+      "mean": 1.5800658561474618e-06,
+      "paired_query_CI95": [
+        -0.0002176549978608569,
+        0.00020545695468710662
+      ],
+      "wins": 15,
+      "ties": 23,
+      "losses": 10
+    },
+    "optimistic_matching": {
+      "mean": 0.0,
+      "paired_query_CI95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 48,
+      "losses": 0
+    }
+  },
+  "maximum_new_exact_candidates_from_feedback_in_optimistic_matched_plan": 0,
+  "adaptive_minus_frozen_per_item": {
+    "mean": 0.006879168129465706,
+    "CI95": [
+      0.005922487760954222,
+      0.007815649956668206
+    ],
+    "wins": 47,
+    "ties": 0,
+    "losses": 1
+  },
+  "policies": {
+    "global": {
+      "achieved": 9.018120792746195,
+      "per_item_regret": 0.0052564473807090685,
+      "reference_id_hits": 5.729166666666667,
+      "exact_obj": 0.0625,
+      "paid": 256.0,
+      "matching_choices": 0.0,
+      "reprice_calls": 0.0
+    },
+    "pair_heads_first": {
+      "achieved": 9.010183909288708,
+      "per_item_regret": 0.006050135726457857,
+      "reference_id_hits": 3.8125,
+      "exact_obj": 0.020833333333333332,
+      "paid": 256.0,
+      "matching_choices": 0.0,
+      "reprice_calls": 0.0
+    },
+    "static_proxy_matchings": {
+      "achieved": 8.999504751192568,
+      "per_item_regret": 0.007118051536071819,
+      "reference_id_hits": 3.75,
+      "exact_obj": 0.0,
+      "paid": 256.0,
+      "matching_choices": 20.0,
+      "reprice_calls": 0.0
+    },
+    "frozen": {
+      "achieved": 8.998534115379401,
+      "per_item_regret": 0.007215115117388389,
+      "reference_id_hits": 4.25,
+      "exact_obj": 0.0,
+      "paid": 256.0,
+      "matching_choices": 0.0,
+      "reprice_calls": 0.0
+    },
+    "frozen_optimistic_prices": {
+      "achieved": 9.065852910444535,
+      "per_item_regret": 0.00048323561087499175,
+      "reference_id_hits": 7.8125,
+      "exact_obj": 0.2916666666666667,
+      "paid": 256.0,
+      "matching_choices": 0.0,
+      "reprice_calls": 0.0
+    },
+    "static_optimistic_matchings": {
+      "achieved": 9.066768172536324,
+      "per_item_regret": 0.00039170940169607204,
+      "reference_id_hits": 8.395833333333334,
+      "exact_obj": 0.3958333333333333,
+      "paid": 256.0,
+      "matching_choices": 20.041666666666668,
+      "reprice_calls": 0.0
+    },
+    "adaptive16": {
+      "achieved": 9.066783973194886,
+      "per_item_regret": 0.0003901293358399245,
+      "reference_id_hits": 8.458333333333334,
+      "exact_obj": 0.3958333333333333,
+      "paid": 256.0,
+      "matching_choices": 0.0,
+      "reprice_calls": 11.0
+    },
+    "adaptive": {
+      "achieved": 9.067325796674059,
+      "per_item_regret": 0.00033594698792268246,
+      "reference_id_hits": 8.520833333333334,
+      "exact_obj": 0.375,
+      "paid": 256.0,
+      "matching_choices": 0.0,
+      "reprice_calls": 5.0
+    },
+    "adaptive64": {
+      "achieved": 9.062872630756024,
+      "per_item_regret": 0.0007812635797262509,
+      "reference_id_hits": 8.020833333333334,
+      "exact_obj": 0.3125,
+      "paid": 256.0,
+      "matching_choices": 0.0,
+      "reprice_calls": 2.0
+    },
+    "adaptive96": {
+      "achieved": 9.050786136055835,
+      "per_item_regret": 0.0019899130497450478,
+      "reference_id_hits": 6.541666666666667,
+      "exact_obj": 0.14583333333333334,
+      "paid": 256.0,
+      "matching_choices": 0.0,
+      "reprice_calls": 1.0
+    },
+    "optimistic_matching": {
+      "achieved": 9.066768172536324,
+      "per_item_regret": 0.00039170940169607204,
+      "reference_id_hits": 8.395833333333334,
+      "exact_obj": 0.3958333333333333,
+      "paid": 256.0,
+      "matching_choices": 20.041666666666668,
+      "reprice_calls": 0.0
+    }
+  },
+  "details": [
+    {
+      "qid": 59541,
+      "unique_subjects_plain": 5,
+      "unique_years_plain": 4,
+      "unconstrained_mean": 0.8433097868455995,
+      "optimal_constrained_mean": 0.8335530550817983,
+      "pilot_mean": 0.7996668032201262,
+      "head_solution_ids": [
+        17326,
+        92349,
+        124543,
+        142980,
+        92862,
+        145110,
+        39322,
+        37254,
+        118683,
+        45144
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 91,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.311717773986949,
+          "per_item_regret": 0.0023812776831034555,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.289436553259401,
+          "per_item_regret": 0.004609399755858235,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.292836515325252,
+          "per_item_regret": 0.004269403549273143,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.307799978872895,
+          "per_item_regret": 0.0027730571945088654,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.330236181524398,
+          "per_item_regret": 0.0005294369293585178,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 8.315362281054075,
+          "per_item_regret": 0.0020168269763908954,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 8.330545515002424,
+          "per_item_regret": 0.0004985035815559868,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 8.330545515002424,
+          "per_item_regret": 0.0004985035815559868,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 8.330545515002424,
+          "per_item_regret": 0.0004985035815559868,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.321745768047801,
+          "per_item_regret": 0.0013784782770182246,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 8.315362281054075,
+          "per_item_regret": 0.0020168269763908954,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 78112,
+      "unique_subjects_plain": 4,
+      "unique_years_plain": 4,
+      "unconstrained_mean": 0.9317350224819091,
+      "optimal_constrained_mean": 0.9230628103678782,
+      "pilot_mean": 0.876367954733935,
+      "head_solution_ids": [
+        96748,
+        154944,
+        107355,
+        70668,
+        141954,
+        6145,
+        22701,
+        106046,
+        43406,
+        36613
+      ],
+      "all_raw_dual_gap": -1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 116,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.119960839888027,
+          "per_item_regret": 0.011066726379075575,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.169904629807704,
+          "per_item_regret": 0.006072347387107868,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.147892349180701,
+          "per_item_regret": 0.008273575449808135,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.166397973083255,
+          "per_item_regret": 0.006423013059552752,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.221438253721189,
+          "per_item_regret": 0.000918984995759331,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.230628103678782,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.230628103678782,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.230628103678782,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.223496037894996,
+          "per_item_regret": 0.000713206578378589,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.220310051213463,
+          "per_item_regret": 0.0010318052465319028,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.230628103678782,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 121088,
+      "unique_subjects_plain": 6,
+      "unique_years_plain": 4,
+      "unconstrained_mean": 0.9097806310440942,
+      "optimal_constrained_mean": 0.9011789061963492,
+      "pilot_mean": 0.8493278275167953,
+      "head_solution_ids": [
+        54629,
+        121394,
+        107355,
+        84290,
+        136002,
+        15946,
+        49484,
+        116600,
+        106046,
+        60214
+      ],
+      "all_raw_dual_gap": 1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 157,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.93259653721271,
+          "per_item_regret": 0.007919252475078232,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.921113648311744,
+          "per_item_regret": 0.009067541365174847,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.961851052052218,
+          "per_item_regret": 0.004993800991127451,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.88469846404943,
+          "per_item_regret": 0.012709059791406218,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.99640219507612,
+          "per_item_regret": 0.0015386866887372008,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.000792867504066,
+          "per_item_regret": 0.0010996194459426789,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.000792867504066,
+          "per_item_regret": 0.0010996194459426789,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.000792867504066,
+          "per_item_regret": 0.0010996194459426789,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 8.999170887693143,
+          "per_item_regret": 0.0012618174270349058,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.995322289796176,
+          "per_item_regret": 0.001646677216731618,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.000792867504066,
+          "per_item_regret": 0.0010996194459426789,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 22306,
+      "unique_subjects_plain": 5,
+      "unique_years_plain": 5,
+      "unconstrained_mean": 0.8896909535787708,
+      "optimal_constrained_mean": 0.8789520599897571,
+      "pilot_mean": 0.8422097395480541,
+      "head_solution_ids": [
+        56553,
+        92301,
+        29339,
+        165413,
+        162836,
+        54733,
+        4952,
+        35281,
+        34715,
+        31843
+      ],
+      "all_raw_dual_gap": -1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 139,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.679535558532194,
+          "per_item_regret": 0.01099850413653769,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.727141102699639,
+          "per_item_regret": 0.006237949719793257,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.719204504892547,
+          "per_item_regret": 0.007031609500502434,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.708347037889327,
+          "per_item_regret": 0.00811735620082441,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.789520599897571,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 8.789520599897571,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 8.786822394526185,
+          "per_item_regret": 0.00026982053713862084,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 8.786822394526185,
+          "per_item_regret": 0.00026982053713862084,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 8.789520599897571,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.75257250771187,
+          "per_item_regret": 0.0036948092185701497,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 8.789520599897571,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 92004,
+      "unique_subjects_plain": 2,
+      "unique_years_plain": 2,
+      "unconstrained_mean": 0.9174226344249068,
+      "optimal_constrained_mean": 0.8872649593744836,
+      "pilot_mean": 0.8467763272606661,
+      "head_solution_ids": [
+        72997,
+        83086,
+        80895,
+        72668,
+        43349,
+        140664,
+        11159,
+        129987,
+        47863,
+        71241
+      ],
+      "all_raw_dual_gap": 1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 102,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.824769707430793,
+          "per_item_regret": 0.0047879886314042604,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.822585417588956,
+          "per_item_regret": 0.005006417615587999,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.83958327914809,
+          "per_item_regret": 0.0033066314596744916,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.841391540334516,
+          "per_item_regret": 0.0031258053410319064,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.869498221424205,
+          "per_item_regret": 0.00031513723206302304,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 8.869498221424205,
+          "per_item_regret": 0.00031513723206302304,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 8.872649593744836,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 8.870041453948993,
+          "per_item_regret": 0.00026081397958428455,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 8.870041453948993,
+          "per_item_regret": 0.00026081397958428455,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.870041453948993,
+          "per_item_regret": 0.00026081397958428455,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 8.869498221424205,
+          "per_item_regret": 0.00031513723206302304,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 71592,
+      "unique_subjects_plain": 3,
+      "unique_years_plain": 5,
+      "unconstrained_mean": 0.9430050677758374,
+      "optimal_constrained_mean": 0.9303766630403633,
+      "pilot_mean": 0.8805159688410045,
+      "head_solution_ids": [
+        69996,
+        108026,
+        136273,
+        144556,
+        83761,
+        152389,
+        119084,
+        143902,
+        160943,
+        169038
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 133,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.284882043448956,
+          "per_item_regret": 0.0018884586954676763,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.188143108321668,
+          "per_item_regret": 0.011562352208196458,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.161831872108102,
+          "per_item_regret": 0.014193475829553038,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.206691079303503,
+          "per_item_regret": 0.009707555110012932,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.303004031704699,
+          "per_item_regret": 7.62598698933914e-05,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.303004031704699,
+          "per_item_regret": 7.62598698933914e-05,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.303004031704699,
+          "per_item_regret": 7.62598698933914e-05,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.303004031704699,
+          "per_item_regret": 7.62598698933914e-05,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.272960221489061,
+          "per_item_regret": 0.003080640891457165,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.265700267068572,
+          "per_item_regret": 0.0038066363335060418,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.303004031704699,
+          "per_item_regret": 7.62598698933914e-05,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 138361,
+      "unique_subjects_plain": 5,
+      "unique_years_plain": 5,
+      "unconstrained_mean": 0.937737929336264,
+      "optimal_constrained_mean": 0.9307204661002138,
+      "pilot_mean": 0.8884865697724722,
+      "head_solution_ids": [
+        74077,
+        71261,
+        34694,
+        108061,
+        30757,
+        65963,
+        98187,
+        91477,
+        109474,
+        49214
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 146,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.298404439703518,
+          "per_item_regret": 0.0008800221298619348,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.203205046144959,
+          "per_item_regret": 0.010399961485717845,
+          "reference_id_hits": 0,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.182925871555074,
+          "per_item_regret": 0.012427878944706271,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.190261060151649,
+          "per_item_regret": 0.011694360085048849,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.306106918547423,
+          "per_item_regret": 0.00010977424547142789,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.306106918547423,
+          "per_item_regret": 0.00010977424547142789,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.306106918547423,
+          "per_item_regret": 0.00010977424547142789,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.306106918547423,
+          "per_item_regret": 0.00010977424547142789,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.288741544166578,
+          "per_item_regret": 0.001846311683555868,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.270609442918392,
+          "per_item_regret": 0.0036595218083744995,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.306106918547423,
+          "per_item_regret": 0.00010977424547142789,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 152005,
+      "unique_subjects_plain": 3,
+      "unique_years_plain": 4,
+      "unconstrained_mean": 0.8946099031092343,
+      "optimal_constrained_mean": 0.8700694431833028,
+      "pilot_mean": 0.8487607874001493,
+      "head_solution_ids": [
+        112463,
+        32563,
+        124356,
+        89200,
+        107209,
+        142470,
+        108814,
+        116618,
+        35845,
+        88204
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 100,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.700694431833028,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.691480962750786,
+          "per_item_regret": 0.0009213469082242298,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.683225958467984,
+          "per_item_regret": 0.0017468473365044091,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.690857219703888,
+          "per_item_regret": 0.0009837212129140127,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.700694431833028,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 8.700694431833028,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 8.700694431833028,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 8.700694431833028,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 8.700694431833028,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.700694431833028,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 8.700694431833028,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 84280,
+      "unique_subjects_plain": 6,
+      "unique_years_plain": 5,
+      "unconstrained_mean": 0.9404212137754229,
+      "optimal_constrained_mean": 0.9337830065416156,
+      "pilot_mean": 0.895908998636715,
+      "head_solution_ids": [
+        26666,
+        25350,
+        62081,
+        67182,
+        127965,
+        75319,
+        18175,
+        161796,
+        107268,
+        100240
+      ],
+      "all_raw_dual_gap": -1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 146,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.311821304637432,
+          "per_item_regret": 0.002600876077872449,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.261548752679834,
+          "per_item_regret": 0.007628131273632199,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.293167421966839,
+          "per_item_regret": 0.004466264344931759,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.252809377832161,
+          "per_item_regret": 0.008502068758399517,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.336234254442788,
+          "per_item_regret": 0.00015958109733684722,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.336234254442788,
+          "per_item_regret": 0.00015958109733684722,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.333588226348384,
+          "per_item_regret": 0.00042418390677720905,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.336234254442788,
+          "per_item_regret": 0.00015958109733684722,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.336234254442788,
+          "per_item_regret": 0.00015958109733684722,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.306925974778611,
+          "per_item_regret": 0.0030904090637545066,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.336234254442788,
+          "per_item_regret": 0.00015958109733684722,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 89513,
+      "unique_subjects_plain": 6,
+      "unique_years_plain": 3,
+      "unconstrained_mean": 0.8606183057316137,
+      "optimal_constrained_mean": 0.8515769529571632,
+      "pilot_mean": 0.8183143283426741,
+      "head_solution_ids": [
+        95407,
+        70495,
+        4261,
+        65055,
+        22032,
+        105898,
+        115292,
+        33531,
+        165356,
+        137707
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 90,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.503792464004135,
+          "per_item_regret": 0.0011977065567496225,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.440761857604992,
+          "per_item_regret": 0.0075007671966639934,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.458132740039803,
+          "per_item_regret": 0.005763678953182883,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.45002598524927,
+          "per_item_regret": 0.006574354432236085,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.508042093806752,
+          "per_item_regret": 0.0007727435764879331,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 8.503792464004135,
+          "per_item_regret": 0.0011977065567496225,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 8.514090753911118,
+          "per_item_regret": 0.0001678775660513665,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 8.514090753911118,
+          "per_item_regret": 0.0001678775660513665,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 8.514090753911118,
+          "per_item_regret": 0.0001678775660513665,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.508042093806752,
+          "per_item_regret": 0.0007727435764879331,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 8.503792464004135,
+          "per_item_regret": 0.0011977065567496225,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 92314,
+      "unique_subjects_plain": 9,
+      "unique_years_plain": 7,
+      "unconstrained_mean": 0.8912599780935977,
+      "optimal_constrained_mean": 0.889345134910174,
+      "pilot_mean": 0.8545381262789109,
+      "head_solution_ids": [
+        127392,
+        117305,
+        135193,
+        90175,
+        129724,
+        101890,
+        109897,
+        124465,
+        25215,
+        105974
+      ],
+      "all_raw_dual_gap": 1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 115,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.89203386902618,
+          "per_item_regret": 0.00014174800755597516,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.832670784851517,
+          "per_item_regret": 0.006078056425022282,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.812099598392159,
+          "per_item_regret": 0.008135175070958133,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.835717607690576,
+          "per_item_regret": 0.005773374141116427,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.885863734563328,
+          "per_item_regret": 0.0007587614538412168,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 8.890922230952151,
+          "per_item_regret": 0.00025291181495887825,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 8.888392852712919,
+          "per_item_regret": 0.000505849638882161,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 8.888392852712919,
+          "per_item_regret": 0.000505849638882161,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 8.89203386902618,
+          "per_item_regret": 0.00014174800755597516,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.868904330537719,
+          "per_item_regret": 0.002454701856402153,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 8.890922230952151,
+          "per_item_regret": 0.00025291181495887825,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 118915,
+      "unique_subjects_plain": 3,
+      "unique_years_plain": 3,
+      "unconstrained_mean": 0.910863030074856,
+      "optimal_constrained_mean": 0.8814949530311915,
+      "pilot_mean": 0.856151181998683,
+      "head_solution_ids": [
+        147114,
+        22606,
+        26666,
+        15859,
+        30007,
+        46795,
+        17722,
+        7790,
+        141153,
+        19463
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 120,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.755462569275593,
+          "per_item_regret": 0.0059486961036322224,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.733968354166715,
+          "per_item_regret": 0.008098117614520107,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.769429449367102,
+          "per_item_regret": 0.0045520080944813305,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.759461316685002,
+          "per_item_regret": 0.0055488213626913915,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.814872042378077,
+          "per_item_regret": 7.74879338383272e-06,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 8.814949530311916,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 8.783185783881157,
+          "per_item_regret": 0.0031763746430758743,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 8.797136266871412,
+          "per_item_regret": 0.0017813263440503492,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 8.797136266871412,
+          "per_item_regret": 0.0017813263440503492,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.7794712402589,
+          "per_item_regret": 0.0035478290053015727,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 8.814949530311916,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 49089,
+      "unique_subjects_plain": 3,
+      "unique_years_plain": 3,
+      "unconstrained_mean": 0.9240391382224248,
+      "optimal_constrained_mean": 0.9024662671579742,
+      "pilot_mean": 0.8769808916423975,
+      "head_solution_ids": [
+        92115,
+        124343,
+        164077,
+        168468,
+        29391,
+        87429,
+        90190,
+        74330,
+        47508,
+        922
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 100,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.858250599190793,
+          "per_item_regret": 0.01664120723889493,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.001300342520187,
+          "per_item_regret": 0.0023362329059555265,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.991650910160958,
+          "per_item_regret": 0.0033011761418784147,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.949615894260436,
+          "per_item_regret": 0.00750467773193062,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.993264725129826,
+          "per_item_regret": 0.0031397946449915892,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.019830805292571,
+          "per_item_regret": 0.00048318662871711383,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.019991923392375,
+          "per_item_regret": 0.0004670748187367124,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.024662671579742,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.024662671579742,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.001602856922407,
+          "per_item_regret": 0.002305981465733531,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.019830805292571,
+          "per_item_regret": 0.00048318662871711383,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 66192,
+      "unique_subjects_plain": 6,
+      "unique_years_plain": 6,
+      "unconstrained_mean": 0.9199289562291817,
+      "optimal_constrained_mean": 0.9141176747884323,
+      "pilot_mean": 0.8622384073451286,
+      "head_solution_ids": [
+        3912,
+        138947,
+        100587,
+        51834,
+        82920,
+        119962,
+        139868,
+        143796,
+        50114,
+        33627
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 119,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.099529047524435,
+          "per_item_regret": 0.004164770035988852,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.018866641661722,
+          "per_item_regret": 0.012231010622260109,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.995305088120588,
+          "per_item_regret": 0.014587165976373485,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.049115697237516,
+          "per_item_regret": 0.009206105064680692,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.113064329663267,
+          "per_item_regret": 0.0028112418221056144,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.127162460669894,
+          "per_item_regret": 0.0014014287214429543,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.127208515397127,
+          "per_item_regret": 0.001396823248719592,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.127208515397127,
+          "per_item_regret": 0.001396823248719592,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.121644271853285,
+          "per_item_regret": 0.001953247603103847,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.09166723343359,
+          "per_item_regret": 0.004950951445073315,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.127162460669894,
+          "per_item_regret": 0.0014014287214429543,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 60893,
+      "unique_subjects_plain": 6,
+      "unique_years_plain": 5,
+      "unconstrained_mean": 0.8812454199894946,
+      "optimal_constrained_mean": 0.8717677134821921,
+      "pilot_mean": 0.8230304836236974,
+      "head_solution_ids": [
+        63763,
+        141280,
+        35963,
+        35375,
+        97970,
+        24236,
+        145709,
+        139322,
+        83465,
+        68537
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 110,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.539142053459052,
+          "per_item_regret": 0.017853508136286854,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.651970434682273,
+          "per_item_regret": 0.006570670013964807,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.615761586127142,
+          "per_item_regret": 0.010191554869477848,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.582650318110948,
+          "per_item_regret": 0.01350268167109725,
+          "reference_id_hits": 0,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.706304246750827,
+          "per_item_regret": 0.0011372888071093713,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 8.694839932543868,
+          "per_item_regret": 0.002283720227805297,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 8.715975491819622,
+          "per_item_regret": 0.00017016430022991357,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 8.715975491819622,
+          "per_item_regret": 0.00017016430022991357,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 8.667004926242662,
+          "per_item_regret": 0.005067220857925925,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.641549749464057,
+          "per_item_regret": 0.007612738535786434,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 8.694839932543868,
+          "per_item_regret": 0.002283720227805297,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 48502,
+      "unique_subjects_plain": 2,
+      "unique_years_plain": 6,
+      "unconstrained_mean": 0.9508399618456986,
+      "optimal_constrained_mean": 0.9266094487976748,
+      "pilot_mean": 0.8784589399516124,
+      "head_solution_ids": [
+        76499,
+        146695,
+        105851,
+        151016,
+        90166,
+        114856,
+        91085,
+        140421,
+        115306,
+        119038
+      ],
+      "all_raw_dual_gap": 1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 135,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.031594517715842,
+          "per_item_regret": 0.023449997026090585,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.191096649354094,
+          "per_item_regret": 0.007499783862265375,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.164198842635262,
+          "per_item_regret": 0.010189564534148588,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.135369662009516,
+          "per_item_regret": 0.013072482596723134,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.25693470226111,
+          "per_item_regret": 0.0009159785715636915,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.266094487976748,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.266094487976748,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.2635011547944,
+          "per_item_regret": 0.0002593333182348445,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.261819827801206,
+          "per_item_regret": 0.00042746601755414557,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.236969427458916,
+          "per_item_regret": 0.002912506051783126,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.266094487976748,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 22290,
+      "unique_subjects_plain": 4,
+      "unique_years_plain": 3,
+      "unconstrained_mean": 0.9321593516375903,
+      "optimal_constrained_mean": 0.9019742876538297,
+      "pilot_mean": 0.8649849143601651,
+      "head_solution_ids": [
+        129728,
+        103366,
+        64718,
+        20727,
+        67162,
+        94033,
+        83715,
+        157543,
+        38077,
+        46697
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 115,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.014843325643639,
+          "per_item_regret": 0.0004899550894657878,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.996150406562645,
+          "per_item_regret": 0.0023592469975652008,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.014843325643639,
+          "per_item_regret": 0.0004899550894657878,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.971673399255083,
+          "per_item_regret": 0.004806947728321376,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.019742876538297,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.019742876538297,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 21,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.019742876538297,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.019742876538297,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.019742876538297,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.019742876538297,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.019742876538297,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 21,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 24935,
+      "unique_subjects_plain": 7,
+      "unique_years_plain": 6,
+      "unconstrained_mean": 0.923065081597707,
+      "optimal_constrained_mean": 0.9183731709703069,
+      "pilot_mean": 0.8748250501747463,
+      "head_solution_ids": [
+        15975,
+        98175,
+        150592,
+        14820,
+        43977,
+        88880,
+        152194,
+        19904,
+        101565,
+        168084
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 121,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.174277556542197,
+          "per_item_regret": 0.000945415316087228,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.11144864028066,
+          "per_item_regret": 0.00722830694224097,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.11811765683675,
+          "per_item_regret": 0.006561405286631938,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.120824159040298,
+          "per_item_regret": 0.006290755066277143,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.178676882112276,
+          "per_item_regret": 0.0005054827590793565,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.18373170970307,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.18373170970307,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.18373170970307,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.18373170970307,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.16265298333454,
+          "per_item_regret": 0.002107872636852903,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.18373170970307,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 141386,
+      "unique_subjects_plain": 5,
+      "unique_years_plain": 6,
+      "unconstrained_mean": 0.9049507543076072,
+      "optimal_constrained_mean": 0.898072160246922,
+      "pilot_mean": 0.8639532615581885,
+      "head_solution_ids": [
+        97398,
+        63703,
+        127880,
+        14582,
+        3602,
+        78476,
+        39387,
+        108625,
+        165487,
+        139075
+      ],
+      "all_raw_dual_gap": -1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 115,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.973309713260413,
+          "per_item_regret": 0.000741188920880731,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.90453995839337,
+          "per_item_regret": 0.007618164407585048,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.8605163110993,
+          "per_item_regret": 0.012020529136992053,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.900113185562711,
+          "per_item_regret": 0.00806084169065091,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.97925522312414,
+          "per_item_regret": 0.00014663793450804264,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 8.97925522312414,
+          "per_item_regret": 0.00014663793450804264,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 8.97925522312414,
+          "per_item_regret": 0.00014663793450804264,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 8.97925522312414,
+          "per_item_regret": 0.00014663793450804264,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 8.979847013973163,
+          "per_item_regret": 8.745884960568163e-05,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.971624072352562,
+          "per_item_regret": 0.0009097530116658703,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 8.97925522312414,
+          "per_item_regret": 0.00014663793450804264,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 151613,
+      "unique_subjects_plain": 5,
+      "unique_years_plain": 4,
+      "unconstrained_mean": 0.9409661104487052,
+      "optimal_constrained_mean": 0.9338125492020503,
+      "pilot_mean": 0.8938375344201823,
+      "head_solution_ids": [
+        22606,
+        144313,
+        131801,
+        151041,
+        20917,
+        37121,
+        127245,
+        136345,
+        115383,
+        112863
+      ],
+      "all_raw_dual_gap": -1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 106,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.324050494757971,
+          "per_item_regret": 0.001407499726253114,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.229025311733745,
+          "per_item_regret": 0.010910018028675772,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.195402061227824,
+          "per_item_regret": 0.014272343079267813,
+          "reference_id_hits": 0,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.266240268424495,
+          "per_item_regret": 0.007188522359600746,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.33268270174855,
+          "per_item_regret": 0.0005442790271953157,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.334273947449962,
+          "per_item_regret": 0.00038515445705407104,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.328060867359133,
+          "per_item_regret": 0.0010064624661369592,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.332559007552874,
+          "per_item_regret": 0.0005566484467628641,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.332559007552874,
+          "per_item_regret": 0.0005566484467628641,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.302445282527671,
+          "per_item_regret": 0.0035680209492831238,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.334273947449962,
+          "per_item_regret": 0.00038515445705407104,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 140928,
+      "unique_subjects_plain": 5,
+      "unique_years_plain": 3,
+      "unconstrained_mean": 0.9350075846571129,
+      "optimal_constrained_mean": 0.9224715537158037,
+      "pilot_mean": 0.883349241365843,
+      "head_solution_ids": [
+        132471,
+        147958,
+        8604,
+        2657,
+        75319,
+        137737,
+        2971,
+        155127,
+        71195,
+        7883
+      ],
+      "all_raw_dual_gap": 1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 128,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.174041018012645,
+          "per_item_regret": 0.005067451914539234,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.179538613563299,
+          "per_item_regret": 0.004517692359473813,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.163993464943196,
+          "per_item_regret": 0.0060722072214840495,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.129020011546363,
+          "per_item_regret": 0.009569552561167427,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.224715537158037,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.224715537158037,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.221212012646035,
+          "per_item_regret": 0.00035035245120020877,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.224715537158037,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.220717615544544,
+          "per_item_regret": 0.0003997921613493105,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.214719876013262,
+          "per_item_regret": 0.0009995661144774459,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.224715537158037,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 36500,
+      "unique_subjects_plain": 3,
+      "unique_years_plain": 4,
+      "unconstrained_mean": 0.9186548260068859,
+      "optimal_constrained_mean": 0.9097636137581029,
+      "pilot_mean": 0.8588609812848784,
+      "head_solution_ids": [
+        111402,
+        150944,
+        34865,
+        136418,
+        26588,
+        37121,
+        90140,
+        68673,
+        75722,
+        149861
+      ],
+      "all_raw_dual_gap": -1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 123,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.088751194298238,
+          "per_item_regret": 0.0008884943282790658,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.006220754784055,
+          "per_item_regret": 0.009141538279697414,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.952273492781547,
+          "per_item_regret": 0.01453626447994818,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.02858651931201,
+          "per_item_regret": 0.006904961826901967,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.097104296519095,
+          "per_item_regret": 5.318410619334912e-05,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.089300075567369,
+          "per_item_regret": 0.0008336062013659884,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.096786544108626,
+          "per_item_regret": 8.495934724024323e-05,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.097104296519095,
+          "per_item_regret": 5.318410619334912e-05,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.096873167660435,
+          "per_item_regret": 7.62969920593548e-05,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.076920950326333,
+          "per_item_regret": 0.0020715187254696232,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.089300075567369,
+          "per_item_regret": 0.0008336062013659884,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 166665,
+      "unique_subjects_plain": 4,
+      "unique_years_plain": 7,
+      "unconstrained_mean": 0.908578498745346,
+      "optimal_constrained_mean": 0.9025871744601158,
+      "pilot_mean": 0.8664877600070497,
+      "head_solution_ids": [
+        137768,
+        122621,
+        82875,
+        126640,
+        46903,
+        121699,
+        78388,
+        16034,
+        147132,
+        157185
+      ],
+      "all_raw_dual_gap": 1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 154,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.017021128371633,
+          "per_item_regret": 0.0008850616229524988,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.947281160074308,
+          "per_item_regret": 0.00785905845268502,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.896113244634059,
+          "per_item_regret": 0.012975849996709954,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.924345933416312,
+          "per_item_regret": 0.010152581118484605,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.025323911312356,
+          "per_item_regret": 5.478332888024795e-05,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.025323911312356,
+          "per_item_regret": 5.478332888024795e-05,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.025871744601158,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.025450119134328,
+          "per_item_regret": 4.2162546682966705e-05,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.015751252388709,
+          "per_item_regret": 0.001012049221244915,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.015422527853028,
+          "per_item_regret": 0.0010449216748130042,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.025323911312356,
+          "per_item_regret": 5.478332888024795e-05,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 160890,
+      "unique_subjects_plain": 6,
+      "unique_years_plain": 2,
+      "unconstrained_mean": 0.9328663468476599,
+      "optimal_constrained_mean": 0.9096739149761885,
+      "pilot_mean": 0.8784676349993887,
+      "head_solution_ids": [
+        121700,
+        122956,
+        141036,
+        165369,
+        14924,
+        66410,
+        95608,
+        97968,
+        147999,
+        69036
+      ],
+      "all_raw_dual_gap": -1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 103,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.912080699544152,
+          "per_item_regret": 0.018465845021773397,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.047937818907943,
+          "per_item_regret": 0.004880133085394256,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.083773801468363,
+          "per_item_regret": 0.0012965348293523249,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.00253436995043,
+          "per_item_regret": 0.009420477981145581,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.092549017005044,
+          "per_item_regret": 0.00041901327568414357,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.096739149761886,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.094674373593243,
+          "per_item_regret": 0.0002064776168642979,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.096079756506404,
+          "per_item_regret": 6.593932554821436e-05,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.096079756506404,
+          "per_item_regret": 6.593932554821436e-05,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.073207882163778,
+          "per_item_regret": 0.0023531267598107418,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.096739149761886,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 28571,
+      "unique_subjects_plain": 6,
+      "unique_years_plain": 5,
+      "unconstrained_mean": 0.9164141230884113,
+      "optimal_constrained_mean": 0.9094358778258467,
+      "pilot_mean": 0.876655013286132,
+      "head_solution_ids": [
+        19996,
+        111622,
+        55478,
+        70467,
+        160150,
+        16851,
+        145894,
+        2804,
+        82279,
+        11716
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 95,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.084579550354427,
+          "per_item_regret": 0.000977922790404051,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.057383921280913,
+          "per_item_regret": 0.0036974856977554536,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.04323594601407,
+          "per_item_regret": 0.0051122832244397285,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.042388959213643,
+          "per_item_regret": 0.005196981904482456,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.08958297165362,
+          "per_item_regret": 0.0004775806604847332,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.092785465675698,
+          "per_item_regret": 0.00015733125827690486,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.094358778258467,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.090509045863183,
+          "per_item_regret": 0.0003849732395284633,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.090509045863183,
+          "per_item_regret": 0.0003849732395284633,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.081608895552824,
+          "per_item_regret": 0.0012749882705643146,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.092785465675698,
+          "per_item_regret": 0.00015733125827690486,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 100397,
+      "unique_subjects_plain": 3,
+      "unique_years_plain": 5,
+      "unconstrained_mean": 0.9382068228673477,
+      "optimal_constrained_mean": 0.918509785921322,
+      "pilot_mean": 0.8824078217035055,
+      "head_solution_ids": [
+        81221,
+        20187,
+        43838,
+        11871,
+        104484,
+        144435,
+        166224,
+        47389,
+        106842,
+        31384
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 116,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.18358623855685,
+          "per_item_regret": 0.0001511620656369672,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.095377002333166,
+          "per_item_regret": 0.008972085688005471,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.06272141712394,
+          "per_item_regret": 0.012237644208927988,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.104863415644008,
+          "per_item_regret": 0.008023444356921238,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.184014732571033,
+          "per_item_regret": 0.00010831266421877928,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.184014732571033,
+          "per_item_regret": 0.00010831266421877928,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.18358623855685,
+          "per_item_regret": 0.0001511620656369672,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.18358623855685,
+          "per_item_regret": 0.0001511620656369672,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.166867128452832,
+          "per_item_regret": 0.0018230730760388169,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.149954577119473,
+          "per_item_regret": 0.0035143282093747174,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.184014732571033,
+          "per_item_regret": 0.00010831266421877928,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 119772,
+      "unique_subjects_plain": 4,
+      "unique_years_plain": 4,
+      "unconstrained_mean": 0.9392046192073475,
+      "optimal_constrained_mean": 0.9292098473776921,
+      "pilot_mean": 0.8816189892217194,
+      "head_solution_ids": [
+        133682,
+        56709,
+        126067,
+        2253,
+        127245,
+        50063,
+        92383,
+        55811,
+        67172,
+        90825
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 97,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.276010550282741,
+          "per_item_regret": 0.0016087923494179535,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.17797337322944,
+          "per_item_regret": 0.011412510054748104,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.1926265538253,
+          "per_item_regret": 0.009947191995162186,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.210573578193797,
+          "per_item_regret": 0.008152489558312404,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.289036122746815,
+          "per_item_regret": 0.0003062351030106214,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.289036122746815,
+          "per_item_regret": 0.0003062351030106214,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.289036122746815,
+          "per_item_regret": 0.0003062351030106214,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.289279339304096,
+          "per_item_regret": 0.0002819134472824558,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.289036122746815,
+          "per_item_regret": 0.0003062351030106214,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.264441963267632,
+          "per_item_regret": 0.0027656510509288523,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.289036122746815,
+          "per_item_regret": 0.0003062351030106214,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 45109,
+      "unique_subjects_plain": 6,
+      "unique_years_plain": 5,
+      "unconstrained_mean": 0.9287748815420589,
+      "optimal_constrained_mean": 0.9177285511342304,
+      "pilot_mean": 0.8898148363774293,
+      "head_solution_ids": [
+        29125,
+        128597,
+        22568,
+        119842,
+        14744,
+        70773,
+        100237,
+        110022,
+        94927,
+        4788
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 114,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.176490452518811,
+          "per_item_regret": 7.950588234919564e-05,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.09152651298335,
+          "per_item_regret": 0.008575899835895306,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.037201471925503,
+          "per_item_regret": 0.014008403941680037,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.113869605149244,
+          "per_item_regret": 0.006341590619305925,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.177285511342303,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.177285511342303,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.177285511342303,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.177285511342303,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.177285511342303,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.146191930747447,
+          "per_item_regret": 0.003109358059485601,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.177285511342303,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 115881,
+      "unique_subjects_plain": 4,
+      "unique_years_plain": 3,
+      "unconstrained_mean": 0.9215227751504432,
+      "optimal_constrained_mean": 0.9080518125857233,
+      "pilot_mean": 0.8778756670205878,
+      "head_solution_ids": [
+        65205,
+        160567,
+        15602,
+        62360,
+        72648,
+        99528,
+        71191,
+        43957,
+        157037,
+        143952
+      ],
+      "all_raw_dual_gap": -1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 101,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.01609639327192,
+          "per_item_regret": 0.006442173258531447,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.999637277580272,
+          "per_item_regret": 0.008088084827696207,
+          "reference_id_hits": 0,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.995598946403465,
+          "per_item_regret": 0.008491917945376848,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.992960723962911,
+          "per_item_regret": 0.00875574018943226,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.060165582314264,
+          "per_item_regret": 0.002035254354296967,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.063743461138204,
+          "per_item_regret": 0.0016774664719029885,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.044399889552896,
+          "per_item_regret": 0.003611823630433797,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.044399889552896,
+          "per_item_regret": 0.003611823630433797,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.0493501691856,
+          "per_item_regret": 0.00311679566716343,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.0493501691856,
+          "per_item_regret": 0.00311679566716343,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.063743461138204,
+          "per_item_regret": 0.0016774664719029885,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 79335,
+      "unique_subjects_plain": 5,
+      "unique_years_plain": 7,
+      "unconstrained_mean": 0.8762672742385134,
+      "optimal_constrained_mean": 0.8687587571462443,
+      "pilot_mean": 0.861624915587894,
+      "head_solution_ids": [
+        74523,
+        121389,
+        104895,
+        143733,
+        156345,
+        166789,
+        30108,
+        80760,
+        67373,
+        31444
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 65,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.671322437066614,
+          "per_item_regret": 0.001626513439582844,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.6735898509923,
+          "per_item_regret": 0.0013997720470142027,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.6735898509923,
+          "per_item_regret": 0.0013997720470142027,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.687568619946989,
+          "per_item_regret": 1.8951515453835555e-06,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.674898568493735,
+          "per_item_regret": 0.0012689002968707896,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 8.674898568493735,
+          "per_item_regret": 0.0012689002968707896,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 8.677582117460398,
+          "per_item_regret": 0.0010005454002044445,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 8.677582117460398,
+          "per_item_regret": 0.0010005454002044445,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 8.674898568493735,
+          "per_item_regret": 0.0012689002968707896,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.687568619946989,
+          "per_item_regret": 1.8951515453835555e-06,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 8.674898568493735,
+          "per_item_regret": 0.0012689002968707896,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 111045,
+      "unique_subjects_plain": 5,
+      "unique_years_plain": 5,
+      "unconstrained_mean": 0.9111500446386105,
+      "optimal_constrained_mean": 0.906316607545628,
+      "pilot_mean": 0.8871381307214984,
+      "head_solution_ids": [
+        71973,
+        79050,
+        46110,
+        55824,
+        102900,
+        113400,
+        31058,
+        79614,
+        163545,
+        38616
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 139,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.05645826529998,
+          "per_item_regret": 0.0006707810156299842,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.030099579009953,
+          "per_item_regret": 0.003306649644632742,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.031858828015835,
+          "per_item_regret": 0.0031307247440444997,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.00782011720839,
+          "per_item_regret": 0.005534595824789079,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.06316607545628,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.06316607545628,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.06316607545628,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.06316607545628,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.06316607545628,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.06316607545628,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.06316607545628,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 149542,
+      "unique_subjects_plain": 3,
+      "unique_years_plain": 5,
+      "unconstrained_mean": 0.9419750449155663,
+      "optimal_constrained_mean": 0.9341387962675395,
+      "pilot_mean": 0.9049791627012773,
+      "head_solution_ids": [
+        70472,
+        157844,
+        141125,
+        53180,
+        34782,
+        121667,
+        115425,
+        38569,
+        21366,
+        29293
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 144,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.341387962675395,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.3011495297338,
+          "per_item_regret": 0.004023843294159413,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.271447839142397,
+          "per_item_regret": 0.006994012353299795,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.27993569378861,
+          "per_item_regret": 0.006145226888678401,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.341387962675395,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.341387962675395,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 21,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.341387962675395,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.341387962675395,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.341387962675395,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.319445741028845,
+          "per_item_regret": 0.0021942221646549243,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.341387962675395,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 21,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 80547,
+      "unique_subjects_plain": 1,
+      "unique_years_plain": 4,
+      "unconstrained_mean": 0.9315240521217646,
+      "optimal_constrained_mean": 0.9172944397038065,
+      "pilot_mean": 0.8637411744227073,
+      "head_solution_ids": [
+        77196,
+        77094,
+        37365,
+        136418,
+        16030,
+        35781,
+        20032,
+        63944,
+        139900,
+        42540
+      ],
+      "all_raw_dual_gap": 1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 137,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.077854966479494,
+          "per_item_regret": 0.009508943055857167,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.09234144218346,
+          "per_item_regret": 0.0080602954854605,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.065698284559431,
+          "per_item_regret": 0.010724611247863437,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.05659380629777,
+          "per_item_regret": 0.011635059074029641,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.165252056420211,
+          "per_item_regret": 0.0007692340617854399,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.169553574160819,
+          "per_item_regret": 0.0003390822877246791,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.169553574160819,
+          "per_item_regret": 0.0003390822877246791,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.169217281067755,
+          "per_item_regret": 0.000372711597031028,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.1382183427531,
+          "per_item_regret": 0.0034726054284965,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.12214865942305,
+          "per_item_regret": 0.005079573761501521,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.169553574160819,
+          "per_item_regret": 0.0003390822877246791,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 26295,
+      "unique_subjects_plain": 1,
+      "unique_years_plain": 2,
+      "unconstrained_mean": 0.9302596817089501,
+      "optimal_constrained_mean": 0.8774351751721614,
+      "pilot_mean": 0.841292543545508,
+      "head_solution_ids": [
+        118670,
+        70482,
+        133,
+        102824,
+        122543,
+        10024,
+        154618,
+        123776,
+        32636,
+        150417
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 106,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.652767467016453,
+          "per_item_regret": 0.012158428470516115,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.761765964748017,
+          "per_item_regret": 0.0012585786973597023,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.769020900500935,
+          "per_item_regret": 0.0005330851220678668,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.761765964748017,
+          "per_item_regret": 0.0012585786973597023,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.774351751721614,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 8.774351751721614,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 8.774351751721614,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 8.774351751721614,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 8.774351751721614,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.774351751721614,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 8.774351751721614,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 6310,
+      "unique_subjects_plain": 5,
+      "unique_years_plain": 7,
+      "unconstrained_mean": 0.8968666481979055,
+      "optimal_constrained_mean": 0.8905045329943155,
+      "pilot_mean": 0.8620771016472546,
+      "head_solution_ids": [
+        161175,
+        135026,
+        149390,
+        165400,
+        88355,
+        31781,
+        39296,
+        15956,
+        39431,
+        157540
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 84,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.895393377258618,
+          "per_item_regret": 0.0009651952684537335,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.821348890651402,
+          "per_item_regret": 0.008369643929175297,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.838170658901749,
+          "per_item_regret": 0.0066874671041405875,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.83937810992796,
+          "per_item_regret": 0.006566722001519487,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.89682095797219,
+          "per_item_regret": 0.0008224371970964484,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 8.89682095797219,
+          "per_item_regret": 0.0008224371970964484,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 8.89682095797219,
+          "per_item_regret": 0.0008224371970964484,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 8.89682095797219,
+          "per_item_regret": 0.0008224371970964484,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 8.89682095797219,
+          "per_item_regret": 0.0008224371970964484,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.899433138985312,
+          "per_item_regret": 0.00056121909578426,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 8.89682095797219,
+          "per_item_regret": 0.0008224371970964484,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 40914,
+      "unique_subjects_plain": 1,
+      "unique_years_plain": 3,
+      "unconstrained_mean": 0.9358889206883377,
+      "optimal_constrained_mean": 0.9163492431142807,
+      "pilot_mean": 0.8785118060878524,
+      "head_solution_ids": [
+        147114,
+        136418,
+        107355,
+        135231,
+        37121,
+        84218,
+        135342,
+        143148,
+        146582,
+        75722
+      ],
+      "all_raw_dual_gap": -1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 136,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.06463198921306,
+          "per_item_regret": 0.00988604419297463,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.089396088190362,
+          "per_item_regret": 0.007409634295244416,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.084773251567018,
+          "per_item_regret": 0.007871917957578845,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.061673916280816,
+          "per_item_regret": 0.0101818514861991,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.162513068789636,
+          "per_item_regret": 9.79362353170643e-05,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.162513068789636,
+          "per_item_regret": 9.79362353170643e-05,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.162513068789636,
+          "per_item_regret": 9.79362353170643e-05,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.162621072319507,
+          "per_item_regret": 8.71358823300028e-05,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.144280564521642,
+          "per_item_regret": 0.0019211866621164475,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.12918184216873,
+          "per_item_regret": 0.0034310588974076238,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.162513068789636,
+          "per_item_regret": 9.79362353170643e-05,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 151562,
+      "unique_subjects_plain": 5,
+      "unique_years_plain": 7,
+      "unconstrained_mean": 0.937939698790767,
+      "optimal_constrained_mean": 0.9296956113958148,
+      "pilot_mean": 0.8915714969421777,
+      "head_solution_ids": [
+        28793,
+        69390,
+        8604,
+        169004,
+        144371,
+        73025,
+        86152,
+        91371,
+        21419,
+        127910
+      ],
+      "all_raw_dual_gap": -1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 143,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.251853043120043,
+          "per_item_regret": 0.0045103070838104385,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.242687421691627,
+          "per_item_regret": 0.005426869226652009,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.219405807581264,
+          "per_item_regret": 0.007755030637688343,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.185647795553379,
+          "per_item_regret": 0.011130831840476852,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.296956113958148,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.296956113958148,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.296956113958148,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.296956113958148,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.29678265616824,
+          "per_item_regret": 1.7345778990751625e-05,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.286335918101392,
+          "per_item_regret": 0.0010620195856755998,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.296956113958148,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 16613,
+      "unique_subjects_plain": 8,
+      "unique_years_plain": 7,
+      "unconstrained_mean": 0.9320916343747181,
+      "optimal_constrained_mean": 0.9280163823746607,
+      "pilot_mean": 0.9089399971072224,
+      "head_solution_ids": [
+        153065,
+        155634,
+        52710,
+        56638,
+        35939,
+        85748,
+        46681,
+        134520,
+        123058,
+        79783
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 132,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.280163823746607,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.280163823746607,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.272155290188731,
+          "per_item_regret": 0.0008008533557875453,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.211294155257459,
+          "per_item_regret": 0.006886966848914789,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.280163823746607,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.280163823746607,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.280163823746607,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.280163823746607,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.280163823746607,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.280163823746607,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.280163823746607,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 84657,
+      "unique_subjects_plain": 3,
+      "unique_years_plain": 4,
+      "unconstrained_mean": 0.9385860715148227,
+      "optimal_constrained_mean": 0.9235897888382324,
+      "pilot_mean": 0.8782922690900596,
+      "head_solution_ids": [
+        87808,
+        14573,
+        127162,
+        49942,
+        151016,
+        156383,
+        90332,
+        38638,
+        126503,
+        31955
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 127,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.217753318210486,
+          "per_item_regret": 0.0018144570171838125,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.15918274292621,
+          "per_item_regret": 0.007671514545611302,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.131204211713468,
+          "per_item_regret": 0.010469367666885531,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.081088509115512,
+          "per_item_regret": 0.015480937926681194,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.22390956210601,
+          "per_item_regret": 0.0011988326276313188,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.22390956210601,
+          "per_item_regret": 0.0011988326276313188,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.234801307461561,
+          "per_item_regret": 0.00010965809207625909,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.232740389734333,
+          "per_item_regret": 0.0003157498647990309,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.221848644378783,
+          "per_item_regret": 0.0014049244003540907,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.207591442124384,
+          "per_item_regret": 0.0028306446257939655,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.22390956210601,
+          "per_item_regret": 0.0011988326276313188,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 85326,
+      "unique_subjects_plain": 4,
+      "unique_years_plain": 3,
+      "unconstrained_mean": 0.929916140840232,
+      "optimal_constrained_mean": 0.9195050333557007,
+      "pilot_mean": 0.8865423913703593,
+      "head_solution_ids": [
+        23934,
+        121746,
+        61907,
+        42799,
+        5384,
+        128636,
+        92733,
+        24700,
+        164141,
+        126720
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 127,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.18736024091318,
+          "per_item_regret": 0.0007690092643827029,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.140348969034475,
+          "per_item_regret": 0.005470136452253094,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.123760419001169,
+          "per_item_regret": 0.007128991455583744,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.115367749707366,
+          "per_item_regret": 0.007968258384964066,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.188824286099036,
+          "per_item_regret": 0.0006226047457969841,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.179731334460888,
+          "per_item_regret": 0.0015318999096118446,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.189456955093132,
+          "per_item_regret": 0.0005593378463874643,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.195050333557006,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.189456955093132,
+          "per_item_regret": 0.0005593378463874643,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.174687736600566,
+          "per_item_regret": 0.002036259695644027,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.179731334460888,
+          "per_item_regret": 0.0015318999096118446,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 167459,
+      "unique_subjects_plain": 4,
+      "unique_years_plain": 3,
+      "unconstrained_mean": 0.9381096972278277,
+      "optimal_constrained_mean": 0.9156223379318682,
+      "pilot_mean": 0.8878031840160263,
+      "head_solution_ids": [
+        127109,
+        86336,
+        10350,
+        88199,
+        150428,
+        97968,
+        114292,
+        144487,
+        58626,
+        62791
+      ],
+      "all_raw_dual_gap": -1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 129,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.150199701811097,
+          "per_item_regret": 0.0006023677507585035,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.135233358810481,
+          "per_item_regret": 0.0020990020508200756,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.143012513590756,
+          "per_item_regret": 0.0013210865727925735,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.101133058511662,
+          "per_item_regret": 0.0055090320807019925,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.156223379318682,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.156223379318682,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.156223379318682,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.156223379318682,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.156223379318682,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.155359622790172,
+          "per_item_regret": 8.637565285098958e-05,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.156223379318682,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 163531,
+      "unique_subjects_plain": 4,
+      "unique_years_plain": 6,
+      "unconstrained_mean": 0.9288771690492947,
+      "optimal_constrained_mean": 0.9136205699600651,
+      "pilot_mean": 0.8886792819009269,
+      "head_solution_ids": [
+        116140,
+        101016,
+        124377,
+        119848,
+        80837,
+        88950,
+        164174,
+        34132,
+        122633,
+        169115
+      ],
+      "all_raw_dual_gap": 1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 130,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.133855748546296,
+          "per_item_regret": 0.000234995105435587,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.053840013324788,
+          "per_item_regret": 0.008236568627586394,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.12095507214928,
+          "per_item_regret": 0.0015250627451370846,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.12315428781509,
+          "per_item_regret": 0.001305141178556113,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.136205699600652,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.136205699600652,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.136205699600652,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.136205699600652,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.136205699600652,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.136205699600652,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.136205699600652,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 30209,
+      "unique_subjects_plain": 3,
+      "unique_years_plain": 6,
+      "unconstrained_mean": 0.9515174114980475,
+      "optimal_constrained_mean": 0.937422297285852,
+      "pilot_mean": 0.8960865588683179,
+      "head_solution_ids": [
+        22711,
+        133682,
+        168267,
+        139122,
+        117251,
+        147413,
+        7252,
+        149657,
+        42472,
+        106744
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 149,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.371050421950503,
+          "per_item_regret": 0.00031725509080171577,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.330501942413377,
+          "per_item_regret": 0.004372103044514297,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.275366246069746,
+          "per_item_regret": 0.009885672678877456,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.352187105947293,
+          "per_item_regret": 0.002203586691122794,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.373603327580676,
+          "per_item_regret": 6.19645277843972e-05,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.373667809522319,
+          "per_item_regret": 5.5516333620175826e-05,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.37422297285852,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.37422297285852,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.37422297285852,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.37422297285852,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.373667809522319,
+          "per_item_regret": 5.5516333620175826e-05,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 79342,
+      "unique_subjects_plain": 4,
+      "unique_years_plain": 6,
+      "unconstrained_mean": 0.9309426075981942,
+      "optimal_constrained_mean": 0.9239087605300182,
+      "pilot_mean": 0.8951957355767528,
+      "head_solution_ids": [
+        161768,
+        150423,
+        25350,
+        30113,
+        18737,
+        160391,
+        62430,
+        91553,
+        80925,
+        31317
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 136,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.235968515342405,
+          "per_item_regret": 0.0003119089957777987,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.227511878081376,
+          "per_item_regret": 0.001157572721880662,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.186958070598179,
+          "per_item_regret": 0.005212953470200432,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.165060263115945,
+          "per_item_regret": 0.0074027342184237455,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.239087605300183,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.239087605300183,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.239087605300183,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.239087605300183,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.239087605300183,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.199044548784238,
+          "per_item_regret": 0.004004305651594464,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.239087605300183,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 85843,
+      "unique_subjects_plain": 1,
+      "unique_years_plain": 3,
+      "unconstrained_mean": 0.9547141299315633,
+      "optimal_constrained_mean": 0.9198593108714042,
+      "pilot_mean": 0.8802176211195152,
+      "head_solution_ids": [
+        51957,
+        144313,
+        152277,
+        136418,
+        83096,
+        51408,
+        162520,
+        16986,
+        20898,
+        9303
+      ],
+      "all_raw_dual_gap": 1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 128,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.853440993797303,
+          "per_item_regret": 0.0345152114916738,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.174350983416938,
+          "per_item_regret": 0.0024242125297103457,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.169222355229232,
+          "per_item_regret": 0.0029370753484808886,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.129614009129819,
+          "per_item_regret": 0.006897909958422233,
+          "reference_id_hits": 3,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.198033731875492,
+          "per_item_regret": 5.5937683854878625e-05,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.198033731875492,
+          "per_item_regret": 5.5937683854878625e-05,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.198502993423547,
+          "per_item_regret": 9.01152904937419e-06,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.198502993423547,
+          "per_item_regret": 9.01152904937419e-06,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.198502993423547,
+          "per_item_regret": 9.01152904937419e-06,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.193928623669336,
+          "per_item_regret": 0.0004664485044704847,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.198033731875492,
+          "per_item_regret": 5.5937683854878625e-05,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 58076,
+      "unique_subjects_plain": 2,
+      "unique_years_plain": 5,
+      "unconstrained_mean": 0.9146773551390537,
+      "optimal_constrained_mean": 0.8944363060227575,
+      "pilot_mean": 0.8603779196382206,
+      "head_solution_ids": [
+        18122,
+        73150,
+        79715,
+        60161,
+        145625,
+        74067,
+        151003,
+        129825,
+        104493,
+        24114
+      ],
+      "all_raw_dual_gap": -1.7763568394002505e-15,
+      "adaptive_vs_frozen_exchanged": 126,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.942548211661004,
+          "per_item_regret": 0.00018148485665712145,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.903108305247098,
+          "per_item_regret": 0.004125475498047671,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.880225074394202,
+          "per_item_regret": 0.006413798583337282,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.868394607355231,
+          "per_item_regret": 0.007596845287234366,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 8.941834616095443,
+          "per_item_regret": 0.00025284441321318243,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 8.944363060227575,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 8.944363060227575,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 8.944363060227575,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 8.944363060227575,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.942548211661004,
+          "per_item_regret": 0.00018148485665712145,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 8.944363060227575,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 111034,
+      "unique_subjects_plain": 4,
+      "unique_years_plain": 6,
+      "unconstrained_mean": 0.9226706874935834,
+      "optimal_constrained_mean": 0.9153321738437314,
+      "pilot_mean": 0.8682309759445618,
+      "head_solution_ids": [
+        22606,
+        32004,
+        157043,
+        146156,
+        15372,
+        37937,
+        155795,
+        44803,
+        81644,
+        75722
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 125,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 9.144587560921572,
+          "per_item_regret": 0.0008734177515743013,
+          "reference_id_hits": 7,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 9.09596674974147,
+          "per_item_regret": 0.005735498869584532,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 9.021822732630888,
+          "per_item_regret": 0.013149900580642715,
+          "reference_id_hits": 1,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 9.127573694659333,
+          "per_item_regret": 0.0025748043777982232,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.15129738252737,
+          "per_item_regret": 0.0002024355909945541,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.150029855896168,
+          "per_item_regret": 0.00032918825411467625,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.150126433393176,
+          "per_item_regret": 0.00031953050441391184,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.150076443444833,
+          "per_item_regret": 0.00032452949924817177,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.137270458026341,
+          "per_item_regret": 0.001605128041097359,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 9.13873183507046,
+          "per_item_regret": 0.0014589903366854172,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.150029855896168,
+          "per_item_regret": 0.00032918825411467625,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    },
+    {
+      "qid": 122333,
+      "unique_subjects_plain": 1,
+      "unique_years_plain": 3,
+      "unconstrained_mean": 0.9407138278279559,
+      "optimal_constrained_mean": 0.9014793402729924,
+      "pilot_mean": 0.8660290467770034,
+      "head_solution_ids": [
+        51957,
+        61975,
+        104514,
+        31422,
+        68096,
+        90109,
+        102758,
+        131005,
+        28090,
+        9246
+      ],
+      "all_raw_dual_gap": 0.0,
+      "adaptive_vs_frozen_exchanged": 97,
+      "optimistic_feedback_vs_static_exchanged": 0,
+      "runs": {
+        "global": {
+          "achieved": 8.781873934501983,
+          "per_item_regret": 0.023291946822794073,
+          "reference_id_hits": 2,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "pair_heads_first": {
+          "achieved": 8.98700507380085,
+          "per_item_regret": 0.002778832892907346,
+          "reference_id_hits": 5,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_proxy_matchings": {
+          "achieved": 8.992065916949885,
+          "per_item_regret": 0.002272748578003814,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "frozen": {
+          "achieved": 8.955181732709459,
+          "per_item_regret": 0.005961167002046431,
+          "reference_id_hits": 4,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "frozen_optimistic_prices": {
+          "achieved": 9.014793402729923,
+          "per_item_regret": 0.0,
+          "reference_id_hits": 10,
+          "exact_obj": true,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 0
+        },
+        "static_optimistic_matchings": {
+          "achieved": 9.014427000534125,
+          "per_item_regret": 3.6640219579808785e-05,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        },
+        "adaptive16": {
+          "achieved": 9.002371076624517,
+          "per_item_regret": 0.0012422326105406612,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 11
+        },
+        "adaptive": {
+          "achieved": 9.003361977381307,
+          "per_item_regret": 0.0011431425348616743,
+          "reference_id_hits": 9,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 5
+        },
+        "adaptive64": {
+          "achieved": 9.002485893440484,
+          "per_item_regret": 0.001230750928943891,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 2
+        },
+        "adaptive96": {
+          "achieved": 8.993205160760247,
+          "per_item_regret": 0.002158824196967579,
+          "reference_id_hits": 6,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 0,
+          "reprice_calls": 1
+        },
+        "optimistic_matching": {
+          "achieved": 9.014427000534125,
+          "per_item_regret": 3.6640219579808785e-05,
+          "reference_id_hits": 8,
+          "exact_obj": false,
+          "paid": 256,
+          "matching_choices": 20,
+          "reprice_calls": 0
+        }
+      }
+    }
+  ]
+}

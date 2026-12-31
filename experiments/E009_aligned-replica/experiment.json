@@ -1,0 +1,76 @@
+{
+  "id": "E009",
+  "slug": "aligned-replica",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H010，分离 ID、对齐副本后仍保留 90% 吞吐。",
+  "code_paths": [
+    "experiments/E009_aligned-replica/code/align.cu",
+    "experiments/E009_aligned-replica/code/bench.py",
+    "experiments/E009_aligned-replica/code/reserve.sh",
+    "experiments/E009_aligned-replica/code/run.py",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.cu",
+    "experiments/laion-ivf-rabitq/tier-frontier/spann30_query.py",
+    "experiments/E008_gpu-single-copy/code/layout.cu",
+    "experiments/E001_media-crossover/code/replay.py"
+  ],
+  "config_paths": [
+    "experiments/E009_aligned-replica/configs/paired.json"
+  ],
+  "analysis_paths": [
+    "experiments/E009_aligned-replica/analysis/components.csv",
+    "experiments/E009_aligned-replica/analysis/figure.py",
+    "experiments/E009_aligned-replica/analysis/service.csv",
+    "experiments/E009_aligned-replica/analysis/summarize.py",
+    "experiments/E009_aligned-replica/figures/paired-001.png"
+  ],
+  "evidence": [
+    {
+      "id": "F090",
+      "kind": "measured",
+      "claim": "两边实际精排结果逐条有序一致，样本召回 95.068%。",
+      "scope": "30M、B4 W1，p35 真实路由归档与 HBF 模拟，GPU 地址与精排实测。",
+      "paths": [
+        "experiments/E009_aligned-replica/results/paired-001/raw/batches.npz",
+        "experiments/E009_aligned-replica/analysis/service.csv",
+        "experiments/E009_aligned-replica/analysis/summarize.py",
+        "experiments/E009_aligned-replica/analysis/components.csv",
+        "experiments/E004_single-copy-layout/results/layout-001/raw/layout.npz",
+        "experiments/E009_aligned-replica/results/paired-001/raw/aligned.npz"
+      ]
+    },
+    {
+      "id": "F091",
+      "kind": "derived",
+      "claim": "按 1024 B 对齐副本为对照，单份组合吞吐保留 94.73%，P99 增 0.162 ms。",
+      "scope": "30M、B4 W1，p35 真实路由归档与 HBF 模拟，GPU 地址与精排实测。",
+      "paths": [
+        "experiments/E009_aligned-replica/results/paired-001/raw/batches.npz",
+        "experiments/E009_aligned-replica/analysis/service.csv",
+        "experiments/E009_aligned-replica/analysis/summarize.py",
+        "experiments/E009_aligned-replica/analysis/components.csv",
+        "experiments/E004_single-copy-layout/results/layout-001/raw/layout.npz",
+        "experiments/E009_aligned-replica/results/paired-001/raw/aligned.npz"
+      ]
+    },
+    {
+      "id": "F092",
+      "kind": "derived",
+      "claim": "HBF 完整向量区减少 63.72%，QD 512 和 4096 保留率分别为 75.02%、91.86%。",
+      "scope": "30M、B4 W1，p35 真实路由归档与 HBF 模拟，GPU 地址与精排实测。",
+      "paths": [
+        "experiments/E009_aligned-replica/results/paired-001/raw/batches.npz",
+        "experiments/E009_aligned-replica/analysis/service.csv",
+        "experiments/E009_aligned-replica/analysis/summarize.py",
+        "experiments/E009_aligned-replica/analysis/components.csv",
+        "experiments/E004_single-copy-layout/results/layout-001/raw/layout.npz",
+        "experiments/E009_aligned-replica/results/paired-001/raw/aligned.npz"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E009_aligned-replica/verification/review.md"
+  }
+}

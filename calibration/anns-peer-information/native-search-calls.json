@@ -1,0 +1,127 @@
+{
+  "sample": "first 32 complete lines, without filtering, from each pinned JSONL",
+  "sources_url_and_prefix_sha256": {
+    "tongyi": [
+      "https://huggingface.co/datasets/i-DeepSearch/observation-masking-eval-logs/resolve/19342195a5c5c9f8ae016cac6a388d937371df8e/BrowseComp-Plus/Tongyi-DeepResearch-30B-A3B-AgentIR/node_0_shard_0.jsonl",
+      "b86b70fe67299ab74b3a8155a55f825c00fe1579fcd0d561bce071e1b92868cf"
+    ],
+    "tevatron": [
+      "https://huggingface.co/datasets/Tevatron/browsecomp-plus-runs/resolve/3c2b136c6382d2f7d43587bbc0a77f68b024c339/qwen3-embed-8b/gpt5.jsonl",
+      "1dcb527da5659cc3563d30dbfe4ffa444c1cdd667c14869014efb2a485325b28"
+    ]
+  },
+  "driver": [
+    "https://github.com/i-DeepSearch/observation-masking/blob/d60fff4e7bcdea50ddccf8fc6e037e768ced65dd/utils/tool_parsers.py#L97-L110",
+    "https://github.com/i-DeepSearch/observation-masking/blob/d60fff4e7bcdea50ddccf8fc6e037e768ced65dd/deploy_agent.py#L492-L530",
+    "https://github.com/i-DeepSearch/observation-masking/blob/d60fff4e7bcdea50ddccf8fc6e037e768ced65dd/deploy_agent.py#L434-L456"
+  ],
+  "tongyi": {
+    "session_ids": [
+      1,
+      6,
+      11,
+      18,
+      23,
+      30,
+      37,
+      46,
+      51,
+      54,
+      58,
+      61,
+      64,
+      69,
+      72,
+      79,
+      83,
+      89,
+      93,
+      97,
+      102,
+      106,
+      110,
+      119,
+      122,
+      126,
+      130,
+      138,
+      152,
+      155,
+      160,
+      166
+    ],
+    "search_turns": 451,
+    "query_strings": 557,
+    "distinct_casefolded_whitespace_normalized_query_strings": 545,
+    "within_turn_normalized_duplicates": 0,
+    "width_by_native_form": {
+      "singleton": {
+        "1": 415
+      },
+      "one_list": {
+        "2": 3,
+        "3": 9,
+        "4": 11,
+        "5": 3,
+        "6": 1,
+        "7": 2,
+        "12": 1
+      },
+      "multiple_calls": {
+        "2": 3,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      }
+    },
+    "first_assistant_decision_by_native_form": {
+      "singleton": 2,
+      "one_list": 30,
+      "multiple_calls": 0
+    },
+    "sessions_with_a_multi_string_list": 30,
+    "sessions_with_multiple_searches_in_any_turn": 30,
+    "limitation": "readiness from one assistant message and matched tool replies; no physical simultaneous GPU execution or wall-clock arrival claim"
+  },
+  "tevatron": {
+    "session_ids": [
+      "801",
+      "783",
+      "797",
+      "791",
+      "805",
+      "769",
+      "819",
+      "781",
+      "826",
+      "784",
+      "773",
+      "790",
+      "804",
+      "806",
+      "816",
+      "822",
+      "793",
+      "771",
+      "785",
+      "809",
+      "815",
+      "787",
+      "820",
+      "830",
+      "778",
+      "810",
+      "800",
+      "833",
+      "770",
+      "863",
+      "852",
+      "821"
+    ],
+    "scalar_search_actions": 456,
+    "per_recorded_action_width": {
+      "1": 456
+    },
+    "limitation": "flattened action stream; assistant co-readiness across separate actions unobserved"
+  }
+}

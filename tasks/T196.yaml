@@ -1,0 +1,17 @@
+task_id: T196
+experiment_id: E054
+role: designer
+owner: designer
+objective: 固定普通整页 SPANN 路径，检验子槽实际独立回收能否在 GPU 计费和 HBM 争用后胜过 E053
+hypothesis_ids: [H084]
+inputs: [PROJECT.md, experiments/E039_gpu-ftl-sg3/README.md, experiments/E046_motivation-sg3/README.md, experiments/E047_h200-comparison/README.md, experiments/E053_slot-flow/README.md]
+write_scope: [experiments/E054_subslots/code/, experiments/E054_subslots/configs/, experiments/E054_subslots/results/, experiments/E054_subslots/analysis/, experiments/E054_subslots/README.md, tasks/T196.yaml, build/e054-subslots/]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+status: completed
+report: experiments/E054_subslots/analysis/report.md
+locks: [/tmp/anns-hbf-e031-cpu.lock, build/laion-ivf/scale/data/30m.gpu.lock]
+checks: [SQ, ACK, doorbells, real-FP16, incremental-Top10, memory-budget, wall-clock, EventLab, T197]
+handoff: reviewer 负责独立复核与正式审核，协调者维护项目总表。
+results: [experiments/E054_subslots/analysis/main.csv, experiments/E054_subslots/analysis/passes.csv, experiments/E054_subslots/analysis/gaps.csv, experiments/E054_subslots/figures/subslots.png]
+outcome: 主价 K4/L3 达 43204.58 QPS、1931.26 GB/s，比 E053 高 0.38%，十倍预算后回退，2 TB/s 未达。
+failures: [score-001]

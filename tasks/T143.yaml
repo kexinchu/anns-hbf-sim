@@ -1,0 +1,58 @@
+{
+  "task_id": "T143",
+  "role": "reviewer",
+  "owner": "online_reviewer",
+  "objective": "独立验收 A–D 和逐遍结论",
+  "hypothesis_ids": [
+    "H058",
+    "H059",
+    "H060"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "docs/research/hbf-gpu-ftl-audit-20261224/README.md",
+    "experiments/E039_gpu-ftl-sg3/configs/protocol.md"
+  ],
+  "dependencies": [
+    "T139",
+    "T140",
+    "T141"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "experiments/E039_gpu-ftl-sg3/verification"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock",
+    "gpu_lock": "build/laion-ivf/scale/data/30m.gpu.lock"
+  },
+  "deliverables": [
+    "experiments/E039_gpu-ftl-sg3/verification/review.md"
+  ],
+  "acceptance_criteria": [
+    "独立重算、指出缺口并复核修订"
+  ],
+  "on_failure": "保留失败记录和触发条件，修复后新建运行再审。",
+  "handoff": "experiments/E039_gpu-ftl-sg3/verification/review.md",
+  "status": "completed",
+  "report": "experiments/E039_gpu-ftl-sg3/verification/review.md",
+  "review_date": "2026-12-24",
+  "verification": [
+    "退回并复查非法页回绕、信用与重复落位、门铃、费用以及并发窗口。独立核对双遍结果、三次完整载荷和原始向量距离，通过。"
+  ]
+}

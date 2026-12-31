@@ -1,0 +1,96 @@
+{
+  "id": "E013",
+  "slug": "selective-return",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H015，默认有选择性回传时单份优于整页单份且保留完整全副本 90% 吞吐。",
+  "code_paths": [
+    "experiments/E013_selective-return/code/bench.py",
+    "experiments/E013_selective-return/code/reserve.sh",
+    "experiments/E013_selective-return/code/run.py",
+    "experiments/E013_selective-return/code/select.cu",
+    "experiments/E013_selective-return/code/sink.cpp",
+    "experiments/E008_gpu-single-copy/code/layout.cu",
+    "experiments/E009_aligned-replica/code/align.cu",
+    "experiments/E010_partial-layout/code/partial.py",
+    "experiments/E011_gpu-delivery/code/transport.cu"
+  ],
+  "config_paths": [
+    "experiments/E013_selective-return/configs/paired.json"
+  ],
+  "analysis_paths": [
+    "experiments/E013_selective-return/analysis/components.csv",
+    "experiments/E013_selective-return/analysis/confirm-001/components.csv",
+    "experiments/E013_selective-return/analysis/confirm-001/service.csv",
+    "experiments/E013_selective-return/analysis/confirm-001/stages.npz",
+    "experiments/E013_selective-return/analysis/figure.py",
+    "experiments/E013_selective-return/analysis/service.csv",
+    "experiments/E013_selective-return/analysis/stages.npz",
+    "experiments/E013_selective-return/analysis/summarize.py",
+    "experiments/E013_selective-return/figures/selective.png"
+  ],
+  "evidence": [
+    {
+      "id": "F140",
+      "kind": "measured",
+      "claim": "真实 GPU 生成掩码、检查回传和精排，主测 5 个路径的所有有序结果均与 E009 相同。",
+      "scope": "LAION 30M 固定路由输入，同一组查询。GPU 本地开销与模拟 HBF 区分，预取的接收争用依赖模型。",
+      "paths": [
+        "experiments/E013_selective-return/results/paired-001/raw/batches.npz",
+        "experiments/E013_selective-return/results/confirm-001/raw/batches.npz",
+        "experiments/E013_selective-return/analysis/components.csv",
+        "experiments/E013_selective-return/analysis/confirm-001/components.csv",
+        "experiments/E013_selective-return/analysis/confirm-001/service.csv",
+        "experiments/E013_selective-return/analysis/confirm-001/stages.npz",
+        "experiments/E013_selective-return/analysis/figure.py",
+        "experiments/E013_selective-return/analysis/service.csv",
+        "experiments/E013_selective-return/analysis/stages.npz",
+        "experiments/E013_selective-return/analysis/summarize.py",
+        "experiments/E013_selective-return/figures/selective.png"
+      ]
+    },
+    {
+      "id": "F141",
+      "kind": "derived",
+      "claim": "一次 sense 的行掩码接口假设下，主测默认点对整页单份提高 20.46%，相对同轮全副本为 103.49%。",
+      "scope": "LAION 30M 固定路由输入，同一组查询。GPU 本地开销与模拟 HBF 区分，预取的接收争用依赖模型。",
+      "paths": [
+        "experiments/E013_selective-return/results/paired-001/raw/batches.npz",
+        "experiments/E013_selective-return/results/confirm-001/raw/batches.npz",
+        "experiments/E013_selective-return/analysis/components.csv",
+        "experiments/E013_selective-return/analysis/confirm-001/components.csv",
+        "experiments/E013_selective-return/analysis/confirm-001/service.csv",
+        "experiments/E013_selective-return/analysis/confirm-001/stages.npz",
+        "experiments/E013_selective-return/analysis/figure.py",
+        "experiments/E013_selective-return/analysis/service.csv",
+        "experiments/E013_selective-return/analysis/stages.npz",
+        "experiments/E013_selective-return/analysis/summarize.py",
+        "experiments/E013_selective-return/figures/selective.png"
+      ]
+    },
+    {
+      "id": "F142",
+      "kind": "derived",
+      "claim": "低并发时选择性回传仍需同样的感测次数，单份 QD 512 的吞吐约 888 QPS。",
+      "scope": "LAION 30M 固定路由输入，同一组查询。GPU 本地开销与模拟 HBF 区分，预取的接收争用依赖模型。",
+      "paths": [
+        "experiments/E013_selective-return/results/paired-001/raw/batches.npz",
+        "experiments/E013_selective-return/results/confirm-001/raw/batches.npz",
+        "experiments/E013_selective-return/analysis/components.csv",
+        "experiments/E013_selective-return/analysis/confirm-001/components.csv",
+        "experiments/E013_selective-return/analysis/confirm-001/service.csv",
+        "experiments/E013_selective-return/analysis/confirm-001/stages.npz",
+        "experiments/E013_selective-return/analysis/figure.py",
+        "experiments/E013_selective-return/analysis/service.csv",
+        "experiments/E013_selective-return/analysis/stages.npz",
+        "experiments/E013_selective-return/analysis/summarize.py",
+        "experiments/E013_selective-return/figures/selective.png"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E013_selective-return/verification/review.md"
+  }
+}

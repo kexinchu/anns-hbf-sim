@@ -1,0 +1,46 @@
+{
+  "id": "E014",
+  "slug": "delivery-prefetch",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H016，GPU 时长不变、路由占理论带宽四分之一时，单份 QD 20000 从 W1 到 W2 至少提速 10%。",
+  "code_paths": [
+    "experiments/E014_delivery-prefetch/code/model.py",
+    "experiments/E014_delivery-prefetch/code/run.py",
+    "experiments/E012_bandwidth-prefetch/code/pipeline.py"
+  ],
+  "config_paths": [
+    "experiments/E014_delivery-prefetch/configs/pipeline.json"
+  ],
+  "analysis_paths": [
+    "experiments/E014_delivery-prefetch/results/pipeline-001/raw/policies.csv",
+    "experiments/E014_delivery-prefetch/results/pipeline-001/raw/timelines.npz"
+  ],
+  "evidence": [
+    {
+      "id": "F150",
+      "kind": "derived",
+      "claim": "固定计算阶段、路由占用 25% 情景下，W2 吞吐提高 39.31%，P99 从 5.231 变为 6.836 ms。",
+      "scope": "LAION 30M 固定路由输入，同一组查询。GPU 本地开销与模拟 HBF 区分，预取的接收争用依赖模型。",
+      "paths": [
+        "experiments/E014_delivery-prefetch/results/pipeline-001/raw/policies.csv",
+        "experiments/E014_delivery-prefetch/results/pipeline-001/raw/timelines.npz"
+      ]
+    },
+    {
+      "id": "F151",
+      "kind": "derived",
+      "claim": "W4 在相同场景 2046 QPS，P99 为 11.05 ms。该模型只让写入减速。",
+      "scope": "LAION 30M 固定路由输入，同一组查询。GPU 本地开销与模拟 HBF 区分，预取的接收争用依赖模型。",
+      "paths": [
+        "experiments/E014_delivery-prefetch/results/pipeline-001/raw/policies.csv",
+        "experiments/E014_delivery-prefetch/results/pipeline-001/raw/timelines.npz"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E014_delivery-prefetch/verification/review.md"
+  }
+}

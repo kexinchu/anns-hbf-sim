@@ -1,0 +1,140 @@
+{
+  "id": "E036",
+  "slug": "detailed-hbf-p0",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H051 在声明的几何、感测与 Core 释放规则下，物理资源下界约束每次冷读。H052 两种合法命令组织逐扇区等价，每通道命令与页窗口独立背压，末拍前不归还当前命令信用。仅检验正常读事件。",
+  "code_paths": [
+    "CMakeLists.txt",
+    "scripts/prepare_eventlab.py",
+    "scripts/detailed_read_overlay.py",
+    "src/hbf_detailed_read.cpp",
+    "tests/detailed_read_contract.py",
+    "experiments/E036_detailed-hbf-p0/code/sample.py",
+    "experiments/E036_detailed-hbf-p0/code/collect.py",
+    "experiments/E036_detailed-hbf-p0/code/bounds.py",
+    "experiments/E036_detailed-hbf-p0/pressure/capture.py",
+    "experiments/E036_detailed-hbf-p0/pressure/audit.py",
+    "experiments/E036_detailed-hbf-p0/figures/region.py"
+  ],
+  "config_paths": [
+    "experiments/E036_detailed-hbf-p0/configs/inputs.json",
+    "experiments/E036_detailed-hbf-p0/configs/prefix.tsv",
+    "experiments/E036_detailed-hbf-p0/configs/holdout.tsv",
+    "experiments/E036_detailed-hbf-p0/configs/loads.json",
+    "experiments/E036_detailed-hbf-p0/configs/design.json"
+  ],
+  "analysis_paths": [
+    "experiments/E036_detailed-hbf-p0/analysis/detailed-001.csv",
+    "experiments/E036_detailed-hbf-p0/analysis/bounds.csv",
+    "experiments/E036_detailed-hbf-p0/figures/necessary-region.svg",
+    "experiments/E036_detailed-hbf-p0/pressure/README.md",
+    "experiments/E036_detailed-hbf-p0/pressure/summary.json",
+    "experiments/E036_detailed-hbf-p0/handoff.md"
+  ],
+  "evidence": [
+    {
+      "id": "F325",
+      "kind": "derived",
+      "scope": "单通道、两笔 128 B 冷读，tR 123,457 ps，Core 7 GB/s，详细事件时钟。",
+      "claim": "同 bank、不同 bank 共享 Core、独立 Core 的完成时长依次为 1,418,144、1,294,687、710,225 ps。",
+      "paths": [
+        "experiments/E036_detailed-hbf-p0/results/detailed-001/raw/serial.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/results/detailed-001/raw/shared.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/results/detailed-001/raw/isolated.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/analysis/detailed-001.csv"
+      ]
+    },
+    {
+      "id": "F326",
+      "kind": "derived",
+      "scope": "两通道 64 笔 128 B 范围，2 种 bank 数、感测时间、Core 宽度、Core 数、MOCS 和局部性，共 64 格。",
+      "claim": "32 个冷读格每格 64 次感测，32 个热读格每格 2 次。慢 Core 下增加独立 bank 未必缩短完成时间。",
+      "paths": [
+        "experiments/E036_detailed-hbf-p0/results/detailed-001/raw/cases.jsonl",
+        "experiments/E036_detailed-hbf-p0/results/detailed-001/raw/cold-01.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/results/detailed-001/raw/cold-17.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/analysis/detailed-001.csv"
+      ]
+    },
+    {
+      "id": "F327",
+      "kind": "derived",
+      "scope": "E032 首批与下一 B64 的各 64 个范围，按同一原始页号重放，不含原始到达时钟。",
+      "claim": "逐 64 B 与 burst 返回完全相同的 156,672 和 97,280 个范围字节。每通道 MOCS 256、页 QD 64 时两种小窗口的各自完成时间相差 36 ps。",
+      "paths": [
+        "experiments/E036_detailed-hbf-p0/results/detailed-001/raw/prefix-split-256-64.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/results/detailed-001/raw/prefix-burst-256-64.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/results/detailed-001/raw/holdout-split-256-64.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/results/detailed-001/raw/holdout-burst-256-64.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/analysis/detailed-001.csv"
+      ]
+    },
+    {
+      "id": "F328",
+      "kind": "derived",
+      "scope": "正常读取的容量、边界、FIFO、命令与页窗口对照。",
+      "claim": "92 组有效案例均排空，10 个非法输入均被拒绝。10 页双通道压力下，页 QD 2 和 10 的单通道命令峰值为 64 和 256，单通道相同偏移的 300 笔也可实际并发。",
+      "paths": [
+        "experiments/E036_detailed-hbf-p0/results/detailed-001/raw/cases.jsonl",
+        "experiments/E036_detailed-hbf-p0/results/detailed-001/raw/fixed-offset.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/results/detailed-001/raw/pressure-10.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/analysis/detailed-001.csv"
+      ]
+    },
+    {
+      "id": "F329",
+      "kind": "derived",
+      "scope": "两遍 E032 的 31,143,678 个连续范围，每范围恰好一次冷感测，两遍不重叠，每批 64 条同步起止，考虑六项必要条件。",
+      "claim": "324 格中 204 同时排除 34k 和平均 10 ms，84 仅排除 34k，36 仍未排除两者。默认几何与 20 µs 情景的上限为 3,215.12 QPS，批均值下限为 21.075 ms。",
+      "paths": [
+        "experiments/E036_detailed-hbf-p0/configs/loads.json",
+        "experiments/E036_detailed-hbf-p0/analysis/bounds.csv",
+        "experiments/E036_detailed-hbf-p0/figures/necessary-region.svg",
+        "experiments/E036_detailed-hbf-p0/verification/necessary.json",
+        "experiments/E036_detailed-hbf-p0/handoff.md"
+      ]
+    },
+    {
+      "id": "F330",
+      "kind": "derived",
+      "scope": "独立测试记录与 E025 原始输入重算，不含硬件时间校准。",
+      "claim": "独立检查 102 个归档案例与 324 格边界，重建全部输入。单通道 257 页复核实际达到 16,384 级信用并全部排空。",
+      "paths": [
+        "experiments/E036_detailed-hbf-p0/verification/third/results.json",
+        "experiments/E036_detailed-hbf-p0/verification/original.json",
+        "experiments/E036_detailed-hbf-p0/verification/detailed-001.json",
+        "experiments/E036_detailed-hbf-p0/verification/necessary.json",
+        "experiments/E036_detailed-hbf-p0/verification/full/results.json",
+        "experiments/E036_detailed-hbf-p0/verification/review.md"
+      ]
+    },
+    {
+      "id": "F334",
+      "kind": "derived",
+      "scope": "E032 首 20,000 页范围同时提供，页 QD 20,000。每通道 MOCS 256 为主配对，1,024 为观察后追加的敏感性检验。未计 GPU、打分或端到端查询。",
+      "claim": "每次均传回 45,975,552 B 并感测 20,000 次。split 和 burst 分别产生 718,368 与 20,000 条命令。每通道 256 个名额时耗时 3,649,074,251 和 656,940,102 ps，相差 5.55 倍。1,024 个名额时耗时 1,109,337,575 和 655,382,051 ps，相差 1.69 倍。1,024 档 split 首次超时，另开 420 秒主机限时的成功复测。16,384 档 split 超时，无配对时长。",
+      "paths": [
+        "experiments/E036_detailed-hbf-p0/pressure/README.md",
+        "experiments/E036_detailed-hbf-p0/pressure/capture.py",
+        "experiments/E036_detailed-hbf-p0/pressure/audit.py",
+        "experiments/E036_detailed-hbf-p0/pressure/summary.json",
+        "experiments/E036_detailed-hbf-p0/results/window-split-256-001/raw/events.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/results/window-burst-256-001/raw/events.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/verification/window-split-256-001.json",
+        "experiments/E036_detailed-hbf-p0/verification/window-burst-256-001.json",
+        "experiments/E036_detailed-hbf-p0/pressure/sensitivity.json",
+        "experiments/E036_detailed-hbf-p0/results/window-split-1024-002/raw/events.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/results/window-burst-1024-001/raw/events.jsonl.gz",
+        "experiments/E036_detailed-hbf-p0/verification/window-split-1024-002.json",
+        "experiments/E036_detailed-hbf-p0/verification/window-burst-1024-001.json",
+        "experiments/E036_detailed-hbf-p0/results/window-split-1024-001/run.json"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E036_detailed-hbf-p0/verification/review.md"
+  }
+}

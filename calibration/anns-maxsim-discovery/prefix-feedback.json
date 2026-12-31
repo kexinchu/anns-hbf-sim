@@ -1,0 +1,5670 @@
+{
+  "source": "scifact_oracle.py same pinned HF archive and PCG64 query order; run it first to create per-query caches",
+  "input_sha256": {
+    "documents.npy": "0c82ef835daefda0cb84cd73e5f7636f28e6c843c95df4ce807a1bd239ea7844",
+    "doclens.npy": "fe01f3517524a13429e6ebfb1b5d11b81495e6b5d9bd5f24da11fe14d261da86",
+    "queries.npy": "4a70900bf6161faaa18df01e06d6bafcd6801ed829f32bd2a61c690c41c0e180",
+    "query_lens.npy": "c7f830627ccd39f7987d8c435950860708a9190a04be25d4a488b0a6e698adeb",
+    "queries_ids.npy": "5fe31500eee1e214e318d00506f2e95867a513ac25ee328c5ba726cb968f4f8f",
+    "gt_top100.tsv": "1969be28f2bfd3b0ba9e033564ef5a979595dd6e3d0f90641b1763b1aa35d5ee"
+  },
+  "queries": 32,
+  "documents": 5183,
+  "document_tokens": 1221388,
+  "largest_document_token_norm": 1.0005903667153322,
+  "policies": {
+    "stream_only": [
+      256,
+      false,
+      0
+    ],
+    "verify32_at256": [
+      256,
+      false,
+      32
+    ],
+    "reuse_at256": [
+      256,
+      true,
+      0
+    ],
+    "reuse_verify32_at256": [
+      256,
+      true,
+      32
+    ],
+    "reuse_verify128_at256": [
+      256,
+      true,
+      128
+    ],
+    "reuse_at512": [
+      512,
+      true,
+      0
+    ],
+    "reuse_verify32_at512": [
+      512,
+      true,
+      32
+    ],
+    "reuse_verify128_at512": [
+      512,
+      true,
+      128
+    ]
+  },
+  "definitions": "All methods receive the same ideal exact sorted document-token stream for each emitted query token. Read equal depths on the stored power-of-two grid and the final corpus length; stop depths are first tested checkpoints, not precise minimum ranks. A document's first score in a stream is its exact per-query-token maximum. Previously unseen components have a Cauchy norm floor with an outward FP32 dot rounding allowance. Their upper bound is that stream's next remaining score. Ties at the stream boundary: exact small-prefix token IDs through depth 512; beyond, only a document whose full tied group has passed or a known small-prefix hit is guaranteed seen.",
+  "certificates": "unseen_excluded = a lower-bound 10th beats the sum of remaining stream frontiers, or all document IDs seen. This only certifies candidate discovery. unordered_set additionally separates the 10 highest lower bounds from every outsider upper bound, including previously seen competitors. ordered_ids also separates each adjacent winner's lower vs the next winner's upper, with document ID resolving equal scores. Verify all certified sets/orders against the published/exhaustive MaxSim top10.",
+  "verification": "One paid batch at the specified depth: take half of the configured budget by highest established lower bound, then fill it by highest possible upper bound, each from distinct seen documents not yet complete. Fully recover the selected document scores via the official component maxima for replay. Charge each unsettled query-token dimension times unscored document token rows. No unrevealed scores enter selection.",
+  "token_reuse": "At a fixed prefix once, lookup every distinct document token in the union of the 32 emitted prefixes and score it against every query token. A maximum over these actual pairs gives an extra feasible per-document/component lower bound; use exact FP64 dots minus a conservative FP32 rounding allowance. Charge each new pair after subtracting all original sorted-prefix pairs. The matched verification arm receives and pays for the same token work. Shared decoded token vectors and all their cross-scores are retained for later validation. Prefix union, threshold decisions, scores, and counts are identical between arms up to their intervention.",
+  "ledger": "Each sorted token stream entry is one returned score/ID, not one physical ANN dot. Token dots and payload reads for token reuse and document refinement are priced separately. The payload model uses stored FP16 at 96D (192 bytes/token); counts deduplicated rows, assumes perfect retention of cross-scored rows and one fetch per new row, excludes IDs, metadata, score heaps and routing. No measured index traversal, service speed or recall of approximate token streams.",
+  "cost_sensitivity": "The optimistic validation_extra_token_dots assumes cached component scores are reusable with identical scorer arithmetic. validation_dots_without_cached_cross_scores re-scores all selected document rows for unresolved query components. The cross-reuse payload column assumes sorted postings initially deliver only score and ID; token vectors already available through routing would reduce marginal payload. The reference replay uses stored maxima for selected documents and prices these accesses analytically.",
+  "fixed_depth_empirical": "At the policy's fixed 256 or 512 depth, rank all IDs by their current lower bound, optionally return only verified or already fully observed document IDs, or score all surfaced documents. These report empirical retrieval and rank agreement with exhaustive ground truth. They do not claim certificates for the omitted population.",
+  "summary": {
+    "stream_only": {
+      "stops": {
+        "unseen_excluded": {
+          "depth": {
+            "median": 16384.0,
+            "mean": 13568.0,
+            "p90": 16384.0,
+            "min": 8192.0,
+            "max": 16384.0
+          },
+          "token_pairs_revealed": {
+            "median": 524288.0,
+            "mean": 434176.0,
+            "p90": 524288.0,
+            "min": 262144.0,
+            "max": 524288.0
+          },
+          "discovered_docs": {
+            "median": 5183.0,
+            "mean": 5169.625,
+            "p90": 5183.0,
+            "min": 5042.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 1.0,
+            "mean": 0.9974194481960255,
+            "p90": 1.0,
+            "min": 0.972795678178661,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "cross_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_docs": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_new_token_vectors": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extra_document_payload_bytes_mean": 0.0
+        },
+        "unseen_excluded_using_bound": {
+          "depth": {
+            "median": 16384.0,
+            "mean": 14080.0,
+            "p90": 16384.0,
+            "min": 8192.0,
+            "max": 32768.0
+          },
+          "token_pairs_revealed": {
+            "median": 524288.0,
+            "mean": 450560.0,
+            "p90": 524288.0,
+            "min": 262144.0,
+            "max": 1048576.0
+          },
+          "discovered_docs": {
+            "median": 5183.0,
+            "mean": 5169.625,
+            "p90": 5183.0,
+            "min": 5042.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 1.0,
+            "mean": 0.9974194481960255,
+            "p90": 1.0,
+            "min": 0.972795678178661,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "cross_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_docs": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_new_token_vectors": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extra_document_payload_bytes_mean": 0.0
+        },
+        "unordered_set": {
+          "depth": {
+            "median": 65536.0,
+            "mean": 65536.0,
+            "p90": 124518.40000000014,
+            "min": 16384.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 2097152.0,
+            "mean": 2097152.0,
+            "p90": 3984588.8000000045,
+            "min": 524288.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 5183.0,
+            "mean": 5183.0,
+            "p90": 5183.0,
+            "min": 5183.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 1.0,
+            "mean": 1.0,
+            "p90": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "cross_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_docs": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_new_token_vectors": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extra_document_payload_bytes_mean": 0.0
+        },
+        "ordered_ids": {
+          "depth": {
+            "median": 65536.0,
+            "mean": 65536.0,
+            "p90": 124518.40000000014,
+            "min": 16384.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 2097152.0,
+            "mean": 2097152.0,
+            "p90": 3984588.8000000045,
+            "min": 524288.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 5183.0,
+            "mean": 5183.0,
+            "p90": 5183.0,
+            "min": 5183.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 1.0,
+            "mean": 1.0,
+            "p90": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "cross_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_docs": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_new_token_vectors": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extra_document_payload_bytes_mean": 0.0
+        }
+      },
+      "checkpoints": {
+        "256": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 0,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.3191202006559907,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 1644.0
+        },
+        "512": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 0,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.48813428516303303,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 2520.0
+        },
+        "1024": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 0,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.6983407293073509,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 3609.5
+        },
+        "2048": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 0,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.860023152614316,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 4447.5
+        },
+        "4096": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 0,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.9544665251784681,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 4937.0
+        }
+      },
+      "fixed_depth_empirical": {
+        "discovered_docs": {
+          "median": 1654.0,
+          "mean": 1682.28125,
+          "p90": 2167.4,
+          "min": 854.0,
+          "max": 2233.0
+        },
+        "recall_if_all_discovered_scored": {
+          "median": 1.0,
+          "mean": 1.0,
+          "p90": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "remaining_dots_to_validate_all_from_prefix_before_paid_batch": {
+          "median": 11478998.0,
+          "mean": 11833951.375,
+          "p90": 15559777.1,
+          "min": 5828443.0,
+          "max": 16018846.0
+        },
+        "recall_by_highest_current_lower_bounds": {
+          "median": 0.4,
+          "mean": 0.40937500000000004,
+          "p90": 0.6,
+          "min": 0.1,
+          "max": 0.9
+        },
+        "exact_order_by_highest_current_lower_bounds": {
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "verify32_at256": {
+      "stops": {
+        "unseen_excluded": {
+          "depth": {
+            "median": 1024.0,
+            "mean": 936.0,
+            "p90": 1945.6000000000022,
+            "min": 256.0,
+            "max": 2048.0
+          },
+          "token_pairs_revealed": {
+            "median": 32768.0,
+            "mean": 29952.0,
+            "p90": 62259.20000000007,
+            "min": 8192.0,
+            "max": 65536.0
+          },
+          "discovered_docs": {
+            "median": 3530.5,
+            "mean": 3252.59375,
+            "p90": 4313.400000000001,
+            "min": 854.0,
+            "max": 4724.0
+          },
+          "discovered_fraction": {
+            "median": 0.6811692070229597,
+            "mean": 0.6275504051707506,
+            "p90": 0.8322207215898129,
+            "min": 0.16476943854910284,
+            "max": 0.9114412502411731
+          },
+          "cross_unique_tokens": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "cross_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_docs": {
+            "median": 32.0,
+            "mean": 32.0,
+            "p90": 32.0,
+            "min": 32.0,
+            "max": 32.0
+          },
+          "validation_extra_token_dots": {
+            "median": 156854.0,
+            "mean": 158575.96875,
+            "p90": 180505.4,
+            "min": 118489.0,
+            "max": 196203.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 156854.0,
+            "mean": 158575.96875,
+            "p90": 180505.4,
+            "min": 118489.0,
+            "max": 196203.0
+          },
+          "validation_new_token_vectors": {
+            "median": 7688.0,
+            "mean": 7707.6875,
+            "p90": 8004.3,
+            "min": 6951.0,
+            "max": 8396.0
+          },
+          "extra_document_payload_bytes_mean": 1479876.0
+        },
+        "unseen_excluded_using_bound": {
+          "depth": {
+            "median": 1024.0,
+            "mean": 936.0,
+            "p90": 1945.6000000000022,
+            "min": 256.0,
+            "max": 2048.0
+          },
+          "token_pairs_revealed": {
+            "median": 32768.0,
+            "mean": 29952.0,
+            "p90": 62259.20000000007,
+            "min": 8192.0,
+            "max": 65536.0
+          },
+          "discovered_docs": {
+            "median": 3530.5,
+            "mean": 3252.59375,
+            "p90": 4313.400000000001,
+            "min": 854.0,
+            "max": 4724.0
+          },
+          "discovered_fraction": {
+            "median": 0.6811692070229597,
+            "mean": 0.6275504051707506,
+            "p90": 0.8322207215898129,
+            "min": 0.16476943854910284,
+            "max": 0.9114412502411731
+          },
+          "cross_unique_tokens": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "cross_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_docs": {
+            "median": 32.0,
+            "mean": 32.0,
+            "p90": 32.0,
+            "min": 32.0,
+            "max": 32.0
+          },
+          "validation_extra_token_dots": {
+            "median": 156854.0,
+            "mean": 158575.96875,
+            "p90": 180505.4,
+            "min": 118489.0,
+            "max": 196203.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 156854.0,
+            "mean": 158575.96875,
+            "p90": 180505.4,
+            "min": 118489.0,
+            "max": 196203.0
+          },
+          "validation_new_token_vectors": {
+            "median": 7688.0,
+            "mean": 7707.6875,
+            "p90": 8004.3,
+            "min": 6951.0,
+            "max": 8396.0
+          },
+          "extra_document_payload_bytes_mean": 1479876.0
+        },
+        "unordered_set": {
+          "depth": {
+            "median": 32768.0,
+            "mean": 34600.0,
+            "p90": 65536.0,
+            "min": 256.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 1048576.0,
+            "mean": 1107200.0,
+            "p90": 2097152.0,
+            "min": 8192.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 5183.0,
+            "mean": 4936.5625,
+            "p90": 5183.0,
+            "min": 854.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 1.0,
+            "mean": 0.9524527300791048,
+            "p90": 1.0,
+            "min": 0.16476943854910284,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "cross_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_docs": {
+            "median": 32.0,
+            "mean": 32.0,
+            "p90": 32.0,
+            "min": 32.0,
+            "max": 32.0
+          },
+          "validation_extra_token_dots": {
+            "median": 156854.0,
+            "mean": 158575.96875,
+            "p90": 180505.4,
+            "min": 118489.0,
+            "max": 196203.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 156854.0,
+            "mean": 158575.96875,
+            "p90": 180505.4,
+            "min": 118489.0,
+            "max": 196203.0
+          },
+          "validation_new_token_vectors": {
+            "median": 7688.0,
+            "mean": 7707.6875,
+            "p90": 8004.3,
+            "min": 6951.0,
+            "max": 8396.0
+          },
+          "extra_document_payload_bytes_mean": 1479876.0
+        },
+        "ordered_ids": {
+          "depth": {
+            "median": 32768.0,
+            "mean": 34600.0,
+            "p90": 65536.0,
+            "min": 256.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 1048576.0,
+            "mean": 1107200.0,
+            "p90": 2097152.0,
+            "min": 8192.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 5183.0,
+            "mean": 4936.5625,
+            "p90": 5183.0,
+            "min": 854.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 1.0,
+            "mean": 0.9524527300791048,
+            "p90": 1.0,
+            "min": 0.16476943854910284,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "cross_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_docs": {
+            "median": 32.0,
+            "mean": 32.0,
+            "p90": 32.0,
+            "min": 32.0,
+            "max": 32.0
+          },
+          "validation_extra_token_dots": {
+            "median": 156854.0,
+            "mean": 158575.96875,
+            "p90": 180505.4,
+            "min": 118489.0,
+            "max": 196203.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 156854.0,
+            "mean": 158575.96875,
+            "p90": 180505.4,
+            "min": 118489.0,
+            "max": 196203.0
+          },
+          "validation_new_token_vectors": {
+            "median": 7688.0,
+            "mean": 7707.6875,
+            "p90": 8004.3,
+            "min": 6951.0,
+            "max": 8396.0
+          },
+          "extra_document_payload_bytes_mean": 1479876.0
+        }
+      },
+      "checkpoints": {
+        "256": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 1,
+          "set_certified_by_now": 1,
+          "order_certified_by_now": 1,
+          "discovered_fraction_median_among_observed": 0.3191202006559907,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 1622.0
+        },
+        "512": {
+          "queries_observed": 31,
+          "unseen_excluded_by_now": 13,
+          "set_certified_by_now": 1,
+          "order_certified_by_now": 1,
+          "discovered_fraction_median_among_observed": 0.48948485433146827,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 2423.0
+        },
+        "1024": {
+          "queries_observed": 31,
+          "unseen_excluded_by_now": 28,
+          "set_certified_by_now": 2,
+          "order_certified_by_now": 2,
+          "discovered_fraction_median_among_observed": 0.7030677213968743,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 122.0
+        },
+        "2048": {
+          "queries_observed": 30,
+          "unseen_excluded_by_now": 32,
+          "set_certified_by_now": 4,
+          "order_certified_by_now": 4,
+          "discovered_fraction_median_among_observed": 0.860023152614316,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 15.5
+        },
+        "4096": {
+          "queries_observed": 28,
+          "unseen_excluded_by_now": 32,
+          "set_certified_by_now": 5,
+          "order_certified_by_now": 5,
+          "discovered_fraction_median_among_observed": 0.9551418097626858,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 11.0
+        }
+      },
+      "fixed_depth_empirical": {
+        "discovered_docs": {
+          "median": 1654.0,
+          "mean": 1682.28125,
+          "p90": 2167.4,
+          "min": 854.0,
+          "max": 2233.0
+        },
+        "recall_if_all_discovered_scored": {
+          "median": 1.0,
+          "mean": 1.0,
+          "p90": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "remaining_dots_to_validate_all_from_prefix_before_paid_batch": {
+          "median": 11478998.0,
+          "mean": 11833951.375,
+          "p90": 15559777.1,
+          "min": 5828443.0,
+          "max": 16018846.0
+        },
+        "recall_by_highest_current_lower_bounds": {
+          "median": 0.8,
+          "mean": 0.7718750000000001,
+          "p90": 1.0,
+          "min": 0.3,
+          "max": 1.0
+        },
+        "exact_order_by_highest_current_lower_bounds": {
+          "median": 0.0,
+          "mean": 0.25,
+          "p90": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "recall_if_only_verified_and_already_settled_returned": {
+          "median": 0.8,
+          "mean": 0.7718750000000001,
+          "p90": 1.0,
+          "min": 0.3,
+          "max": 1.0
+        },
+        "exact_order_if_only_verified_and_already_settled_returned": {
+          "median": 0.0,
+          "mean": 0.25,
+          "p90": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    "reuse_at256": {
+      "stops": {
+        "unseen_excluded": {
+          "depth": {
+            "median": 1024.0,
+            "mean": 1320.0,
+            "p90": 2048.0,
+            "min": 256.0,
+            "max": 4096.0
+          },
+          "token_pairs_revealed": {
+            "median": 32768.0,
+            "mean": 42240.0,
+            "p90": 65536.0,
+            "min": 8192.0,
+            "max": 131072.0
+          },
+          "discovered_docs": {
+            "median": 3663.5,
+            "mean": 3592.1875,
+            "p90": 4786.1,
+            "min": 854.0,
+            "max": 4946.0
+          },
+          "discovered_fraction": {
+            "median": 0.7068300212232297,
+            "mean": 0.6930710978197954,
+            "p90": 0.9234227281497203,
+            "min": 0.16476943854910284,
+            "max": 0.9542735867258345
+          },
+          "cross_unique_tokens": {
+            "median": 5192.0,
+            "mean": 5214.5625,
+            "p90": 6988.6,
+            "min": 3062.0,
+            "max": 7393.0
+          },
+          "cross_extra_token_dots": {
+            "median": 157952.0,
+            "mean": 158674.0,
+            "p90": 215443.2,
+            "min": 89792.0,
+            "max": 228384.0
+          },
+          "validation_docs": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_new_token_vectors": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extra_document_payload_bytes_mean": 1001196.0
+        },
+        "unseen_excluded_using_bound": {
+          "depth": {
+            "median": 1024.0,
+            "mean": 1320.0,
+            "p90": 2048.0,
+            "min": 256.0,
+            "max": 4096.0
+          },
+          "token_pairs_revealed": {
+            "median": 32768.0,
+            "mean": 42240.0,
+            "p90": 65536.0,
+            "min": 8192.0,
+            "max": 131072.0
+          },
+          "discovered_docs": {
+            "median": 3663.5,
+            "mean": 3592.1875,
+            "p90": 4786.1,
+            "min": 854.0,
+            "max": 4946.0
+          },
+          "discovered_fraction": {
+            "median": 0.7068300212232297,
+            "mean": 0.6930710978197954,
+            "p90": 0.9234227281497203,
+            "min": 0.16476943854910284,
+            "max": 0.9542735867258345
+          },
+          "cross_unique_tokens": {
+            "median": 5192.0,
+            "mean": 5214.5625,
+            "p90": 6988.6,
+            "min": 3062.0,
+            "max": 7393.0
+          },
+          "cross_extra_token_dots": {
+            "median": 157952.0,
+            "mean": 158674.0,
+            "p90": 215443.2,
+            "min": 89792.0,
+            "max": 228384.0
+          },
+          "validation_docs": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_new_token_vectors": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extra_document_payload_bytes_mean": 1001196.0
+        },
+        "unordered_set": {
+          "depth": {
+            "median": 32768.0,
+            "mean": 44672.0,
+            "p90": 65536.0,
+            "min": 4096.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 1048576.0,
+            "mean": 1429504.0,
+            "p90": 2097152.0,
+            "min": 131072.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 5183.0,
+            "mean": 5165.4375,
+            "p90": 5183.0,
+            "min": 4962.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 1.0,
+            "mean": 0.9966115184256222,
+            "p90": 1.0,
+            "min": 0.9573606019679722,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 5192.0,
+            "mean": 5214.5625,
+            "p90": 6988.6,
+            "min": 3062.0,
+            "max": 7393.0
+          },
+          "cross_extra_token_dots": {
+            "median": 157952.0,
+            "mean": 158674.0,
+            "p90": 215443.2,
+            "min": 89792.0,
+            "max": 228384.0
+          },
+          "validation_docs": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_new_token_vectors": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extra_document_payload_bytes_mean": 1001196.0
+        },
+        "ordered_ids": {
+          "depth": {
+            "median": 65536.0,
+            "mean": 52992.0,
+            "p90": 65536.0,
+            "min": 8192.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 2097152.0,
+            "mean": 1695744.0,
+            "p90": 2097152.0,
+            "min": 262144.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 5183.0,
+            "mean": 5181.25,
+            "p90": 5183.0,
+            "min": 5127.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 1.0,
+            "mean": 0.9996623577078911,
+            "p90": 1.0,
+            "min": 0.9891954466525178,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 5192.0,
+            "mean": 5214.5625,
+            "p90": 6988.6,
+            "min": 3062.0,
+            "max": 7393.0
+          },
+          "cross_extra_token_dots": {
+            "median": 157952.0,
+            "mean": 158674.0,
+            "p90": 215443.2,
+            "min": 89792.0,
+            "max": 228384.0
+          },
+          "validation_docs": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_new_token_vectors": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extra_document_payload_bytes_mean": 1001196.0
+        }
+      },
+      "checkpoints": {
+        "256": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 1,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.3191202006559907,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 1644.0
+        },
+        "512": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 7,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.48813428516303303,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 2520.0
+        },
+        "1024": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 21,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.6983407293073509,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 642.5
+        },
+        "2048": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 31,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.860023152614316,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 46.5
+        },
+        "4096": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 32,
+          "set_certified_by_now": 1,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.9544665251784681,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 13.5
+        }
+      },
+      "fixed_depth_empirical": {
+        "discovered_docs": {
+          "median": 1654.0,
+          "mean": 1682.28125,
+          "p90": 2167.4,
+          "min": 854.0,
+          "max": 2233.0
+        },
+        "recall_if_all_discovered_scored": {
+          "median": 1.0,
+          "mean": 1.0,
+          "p90": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "remaining_dots_to_validate_all_from_prefix_before_paid_batch": {
+          "median": 11348241.0,
+          "mean": 11693761.59375,
+          "p90": 15367573.6,
+          "min": 5752090.0,
+          "max": 15822109.0
+        },
+        "recall_by_highest_current_lower_bounds": {
+          "median": 0.6499999999999999,
+          "mean": 0.621875,
+          "p90": 0.8900000000000002,
+          "min": 0.2,
+          "max": 1.0
+        },
+        "exact_order_by_highest_current_lower_bounds": {
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "reuse_verify32_at256": {
+      "stops": {
+        "unseen_excluded": {
+          "depth": {
+            "median": 1024.0,
+            "mean": 888.0,
+            "p90": 1024.0,
+            "min": 256.0,
+            "max": 2048.0
+          },
+          "token_pairs_revealed": {
+            "median": 32768.0,
+            "mean": 28416.0,
+            "p90": 32768.0,
+            "min": 8192.0,
+            "max": 65536.0
+          },
+          "discovered_docs": {
+            "median": 3454.0,
+            "mean": 3194.125,
+            "p90": 4237.6,
+            "min": 854.0,
+            "max": 4724.0
+          },
+          "discovered_fraction": {
+            "median": 0.6664094153964886,
+            "mean": 0.6162695350183292,
+            "p90": 0.8175959868801852,
+            "min": 0.16476943854910284,
+            "max": 0.9114412502411731
+          },
+          "cross_unique_tokens": {
+            "median": 5192.0,
+            "mean": 5214.5625,
+            "p90": 6988.6,
+            "min": 3062.0,
+            "max": 7393.0
+          },
+          "cross_extra_token_dots": {
+            "median": 157952.0,
+            "mean": 158674.0,
+            "p90": 215443.2,
+            "min": 89792.0,
+            "max": 228384.0
+          },
+          "validation_docs": {
+            "median": 32.0,
+            "mean": 32.0,
+            "p90": 32.0,
+            "min": 32.0,
+            "max": 32.0
+          },
+          "validation_extra_token_dots": {
+            "median": 160897.0,
+            "mean": 160635.84375,
+            "p90": 180783.7,
+            "min": 100698.0,
+            "max": 200388.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 171552.5,
+            "mean": 172172.3125,
+            "p90": 190939.9,
+            "min": 118489.0,
+            "max": 208478.0
+          },
+          "validation_new_token_vectors": {
+            "median": 7147.5,
+            "mean": 7033.0,
+            "p90": 7472.5,
+            "min": 5745.0,
+            "max": 7749.0
+          },
+          "extra_document_payload_bytes_mean": 2351532.0
+        },
+        "unseen_excluded_using_bound": {
+          "depth": {
+            "median": 1024.0,
+            "mean": 888.0,
+            "p90": 1024.0,
+            "min": 256.0,
+            "max": 2048.0
+          },
+          "token_pairs_revealed": {
+            "median": 32768.0,
+            "mean": 28416.0,
+            "p90": 32768.0,
+            "min": 8192.0,
+            "max": 65536.0
+          },
+          "discovered_docs": {
+            "median": 3454.0,
+            "mean": 3194.125,
+            "p90": 4237.6,
+            "min": 854.0,
+            "max": 4724.0
+          },
+          "discovered_fraction": {
+            "median": 0.6664094153964886,
+            "mean": 0.6162695350183292,
+            "p90": 0.8175959868801852,
+            "min": 0.16476943854910284,
+            "max": 0.9114412502411731
+          },
+          "cross_unique_tokens": {
+            "median": 5192.0,
+            "mean": 5214.5625,
+            "p90": 6988.6,
+            "min": 3062.0,
+            "max": 7393.0
+          },
+          "cross_extra_token_dots": {
+            "median": 157952.0,
+            "mean": 158674.0,
+            "p90": 215443.2,
+            "min": 89792.0,
+            "max": 228384.0
+          },
+          "validation_docs": {
+            "median": 32.0,
+            "mean": 32.0,
+            "p90": 32.0,
+            "min": 32.0,
+            "max": 32.0
+          },
+          "validation_extra_token_dots": {
+            "median": 160897.0,
+            "mean": 160635.84375,
+            "p90": 180783.7,
+            "min": 100698.0,
+            "max": 200388.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 171552.5,
+            "mean": 172172.3125,
+            "p90": 190939.9,
+            "min": 118489.0,
+            "max": 208478.0
+          },
+          "validation_new_token_vectors": {
+            "median": 7147.5,
+            "mean": 7033.0,
+            "p90": 7472.5,
+            "min": 5745.0,
+            "max": 7749.0
+          },
+          "extra_document_payload_bytes_mean": 2351532.0
+        },
+        "unordered_set": {
+          "depth": {
+            "median": 8192.0,
+            "mean": 19656.0,
+            "p90": 62259.20000000007,
+            "min": 256.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 262144.0,
+            "mean": 628992.0,
+            "p90": 1992294.4000000022,
+            "min": 8192.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 5156.0,
+            "mean": 4754.53125,
+            "p90": 5183.0,
+            "min": 854.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 0.9947906617788925,
+            "mean": 0.917331902373143,
+            "p90": 1.0,
+            "min": 0.16476943854910284,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 5192.0,
+            "mean": 5214.5625,
+            "p90": 6988.6,
+            "min": 3062.0,
+            "max": 7393.0
+          },
+          "cross_extra_token_dots": {
+            "median": 157952.0,
+            "mean": 158674.0,
+            "p90": 215443.2,
+            "min": 89792.0,
+            "max": 228384.0
+          },
+          "validation_docs": {
+            "median": 32.0,
+            "mean": 32.0,
+            "p90": 32.0,
+            "min": 32.0,
+            "max": 32.0
+          },
+          "validation_extra_token_dots": {
+            "median": 160897.0,
+            "mean": 160635.84375,
+            "p90": 180783.7,
+            "min": 100698.0,
+            "max": 200388.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 171552.5,
+            "mean": 172172.3125,
+            "p90": 190939.9,
+            "min": 118489.0,
+            "max": 208478.0
+          },
+          "validation_new_token_vectors": {
+            "median": 7147.5,
+            "mean": 7033.0,
+            "p90": 7472.5,
+            "min": 5745.0,
+            "max": 7749.0
+          },
+          "extra_document_payload_bytes_mean": 2351532.0
+        },
+        "ordered_ids": {
+          "depth": {
+            "median": 8192.0,
+            "mean": 23240.0,
+            "p90": 65536.0,
+            "min": 256.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 262144.0,
+            "mean": 743680.0,
+            "p90": 2097152.0,
+            "min": 8192.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 5179.0,
+            "mean": 4759.3125,
+            "p90": 5183.0,
+            "min": 854.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 0.9992282461894655,
+            "mean": 0.9182543893497974,
+            "p90": 1.0,
+            "min": 0.16476943854910284,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 5192.0,
+            "mean": 5214.5625,
+            "p90": 6988.6,
+            "min": 3062.0,
+            "max": 7393.0
+          },
+          "cross_extra_token_dots": {
+            "median": 157952.0,
+            "mean": 158674.0,
+            "p90": 215443.2,
+            "min": 89792.0,
+            "max": 228384.0
+          },
+          "validation_docs": {
+            "median": 32.0,
+            "mean": 32.0,
+            "p90": 32.0,
+            "min": 32.0,
+            "max": 32.0
+          },
+          "validation_extra_token_dots": {
+            "median": 160897.0,
+            "mean": 160635.84375,
+            "p90": 180783.7,
+            "min": 100698.0,
+            "max": 200388.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 171552.5,
+            "mean": 172172.3125,
+            "p90": 190939.9,
+            "min": 118489.0,
+            "max": 208478.0
+          },
+          "validation_new_token_vectors": {
+            "median": 7147.5,
+            "mean": 7033.0,
+            "p90": 7472.5,
+            "min": 5745.0,
+            "max": 7749.0
+          },
+          "extra_document_payload_bytes_mean": 2351532.0
+        }
+      },
+      "checkpoints": {
+        "256": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 1,
+          "set_certified_by_now": 1,
+          "order_certified_by_now": 1,
+          "discovered_fraction_median_among_observed": 0.3191202006559907,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 1622.0
+        },
+        "512": {
+          "queries_observed": 31,
+          "unseen_excluded_by_now": 14,
+          "set_certified_by_now": 1,
+          "order_certified_by_now": 1,
+          "discovered_fraction_median_among_observed": 0.48948485433146827,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 2423.0
+        },
+        "1024": {
+          "queries_observed": 31,
+          "unseen_excluded_by_now": 29,
+          "set_certified_by_now": 3,
+          "order_certified_by_now": 3,
+          "discovered_fraction_median_among_observed": 0.7030677213968743,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 60.0
+        },
+        "2048": {
+          "queries_observed": 29,
+          "unseen_excluded_by_now": 32,
+          "set_certified_by_now": 7,
+          "order_certified_by_now": 7,
+          "discovered_fraction_median_among_observed": 0.8620490063669689,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 9.0
+        },
+        "4096": {
+          "queries_observed": 25,
+          "unseen_excluded_by_now": 32,
+          "set_certified_by_now": 12,
+          "order_certified_by_now": 12,
+          "discovered_fraction_median_among_observed": 0.956010032799537,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 3.0
+        }
+      },
+      "fixed_depth_empirical": {
+        "discovered_docs": {
+          "median": 1654.0,
+          "mean": 1682.28125,
+          "p90": 2167.4,
+          "min": 854.0,
+          "max": 2233.0
+        },
+        "recall_if_all_discovered_scored": {
+          "median": 1.0,
+          "mean": 1.0,
+          "p90": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "remaining_dots_to_validate_all_from_prefix_before_paid_batch": {
+          "median": 11348241.0,
+          "mean": 11693761.59375,
+          "p90": 15367573.6,
+          "min": 5752090.0,
+          "max": 15822109.0
+        },
+        "recall_by_highest_current_lower_bounds": {
+          "median": 0.9,
+          "mean": 0.890625,
+          "p90": 1.0,
+          "min": 0.3,
+          "max": 1.0
+        },
+        "exact_order_by_highest_current_lower_bounds": {
+          "median": 0.0,
+          "mean": 0.46875,
+          "p90": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "recall_if_only_verified_and_already_settled_returned": {
+          "median": 0.9,
+          "mean": 0.890625,
+          "p90": 1.0,
+          "min": 0.3,
+          "max": 1.0
+        },
+        "exact_order_if_only_verified_and_already_settled_returned": {
+          "median": 0.0,
+          "mean": 0.46875,
+          "p90": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    "reuse_verify128_at256": {
+      "stops": {
+        "unseen_excluded": {
+          "depth": {
+            "median": 1024.0,
+            "mean": 840.0,
+            "p90": 1024.0,
+            "min": 256.0,
+            "max": 2048.0
+          },
+          "token_pairs_revealed": {
+            "median": 32768.0,
+            "mean": 26880.0,
+            "p90": 32768.0,
+            "min": 8192.0,
+            "max": 65536.0
+          },
+          "discovered_docs": {
+            "median": 3333.5,
+            "mean": 3136.125,
+            "p90": 4089.9,
+            "min": 854.0,
+            "max": 4724.0
+          },
+          "discovered_fraction": {
+            "median": 0.6431603318541386,
+            "mean": 0.6050791047655797,
+            "p90": 0.789098977426201,
+            "min": 0.16476943854910284,
+            "max": 0.9114412502411731
+          },
+          "cross_unique_tokens": {
+            "median": 5192.0,
+            "mean": 5214.5625,
+            "p90": 6988.6,
+            "min": 3062.0,
+            "max": 7393.0
+          },
+          "cross_extra_token_dots": {
+            "median": 157952.0,
+            "mean": 158674.0,
+            "p90": 215443.2,
+            "min": 89792.0,
+            "max": 228384.0
+          },
+          "validation_docs": {
+            "median": 128.0,
+            "mean": 128.0,
+            "p90": 128.0,
+            "min": 128.0,
+            "max": 128.0
+          },
+          "validation_extra_token_dots": {
+            "median": 739367.5,
+            "mean": 738712.15625,
+            "p90": 782325.9,
+            "min": 656784.0,
+            "max": 819742.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 772372.0,
+            "mean": 769356.0625,
+            "p90": 812003.0,
+            "min": 679979.0,
+            "max": 844487.0
+          },
+          "validation_new_token_vectors": {
+            "median": 29223.0,
+            "mean": 29017.375,
+            "p90": 29912.0,
+            "min": 26836.0,
+            "max": 31189.0
+          },
+          "extra_document_payload_bytes_mean": 6572532.0
+        },
+        "unseen_excluded_using_bound": {
+          "depth": {
+            "median": 1024.0,
+            "mean": 840.0,
+            "p90": 1024.0,
+            "min": 256.0,
+            "max": 2048.0
+          },
+          "token_pairs_revealed": {
+            "median": 32768.0,
+            "mean": 26880.0,
+            "p90": 32768.0,
+            "min": 8192.0,
+            "max": 65536.0
+          },
+          "discovered_docs": {
+            "median": 3333.5,
+            "mean": 3136.125,
+            "p90": 4089.9,
+            "min": 854.0,
+            "max": 4724.0
+          },
+          "discovered_fraction": {
+            "median": 0.6431603318541386,
+            "mean": 0.6050791047655797,
+            "p90": 0.789098977426201,
+            "min": 0.16476943854910284,
+            "max": 0.9114412502411731
+          },
+          "cross_unique_tokens": {
+            "median": 5192.0,
+            "mean": 5214.5625,
+            "p90": 6988.6,
+            "min": 3062.0,
+            "max": 7393.0
+          },
+          "cross_extra_token_dots": {
+            "median": 157952.0,
+            "mean": 158674.0,
+            "p90": 215443.2,
+            "min": 89792.0,
+            "max": 228384.0
+          },
+          "validation_docs": {
+            "median": 128.0,
+            "mean": 128.0,
+            "p90": 128.0,
+            "min": 128.0,
+            "max": 128.0
+          },
+          "validation_extra_token_dots": {
+            "median": 739367.5,
+            "mean": 738712.15625,
+            "p90": 782325.9,
+            "min": 656784.0,
+            "max": 819742.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 772372.0,
+            "mean": 769356.0625,
+            "p90": 812003.0,
+            "min": 679979.0,
+            "max": 844487.0
+          },
+          "validation_new_token_vectors": {
+            "median": 29223.0,
+            "mean": 29017.375,
+            "p90": 29912.0,
+            "min": 26836.0,
+            "max": 31189.0
+          },
+          "extra_document_payload_bytes_mean": 6572532.0
+        },
+        "unordered_set": {
+          "depth": {
+            "median": 2048.0,
+            "mean": 9992.0,
+            "p90": 31129.600000000035,
+            "min": 256.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 65536.0,
+            "mean": 319744.0,
+            "p90": 996147.2000000011,
+            "min": 8192.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 4680.5,
+            "mean": 4226.78125,
+            "p90": 5183.0,
+            "min": 854.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 0.9030484275516111,
+            "mean": 0.8155086339957553,
+            "p90": 1.0,
+            "min": 0.16476943854910284,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 5192.0,
+            "mean": 5214.5625,
+            "p90": 6988.6,
+            "min": 3062.0,
+            "max": 7393.0
+          },
+          "cross_extra_token_dots": {
+            "median": 157952.0,
+            "mean": 158674.0,
+            "p90": 215443.2,
+            "min": 89792.0,
+            "max": 228384.0
+          },
+          "validation_docs": {
+            "median": 128.0,
+            "mean": 128.0,
+            "p90": 128.0,
+            "min": 128.0,
+            "max": 128.0
+          },
+          "validation_extra_token_dots": {
+            "median": 739367.5,
+            "mean": 738712.15625,
+            "p90": 782325.9,
+            "min": 656784.0,
+            "max": 819742.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 772372.0,
+            "mean": 769356.0625,
+            "p90": 812003.0,
+            "min": 679979.0,
+            "max": 844487.0
+          },
+          "validation_new_token_vectors": {
+            "median": 29223.0,
+            "mean": 29017.375,
+            "p90": 29912.0,
+            "min": 26836.0,
+            "max": 31189.0
+          },
+          "extra_document_payload_bytes_mean": 6572532.0
+        },
+        "ordered_ids": {
+          "depth": {
+            "median": 2048.0,
+            "mean": 11784.0,
+            "p90": 32768.0,
+            "min": 256.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 65536.0,
+            "mean": 377088.0,
+            "p90": 1048576.0,
+            "min": 8192.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 4680.5,
+            "mean": 4228.3125,
+            "p90": 5183.0,
+            "min": 854.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 0.9030484275516111,
+            "mean": 0.8158040710013506,
+            "p90": 1.0,
+            "min": 0.16476943854910284,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 5192.0,
+            "mean": 5214.5625,
+            "p90": 6988.6,
+            "min": 3062.0,
+            "max": 7393.0
+          },
+          "cross_extra_token_dots": {
+            "median": 157952.0,
+            "mean": 158674.0,
+            "p90": 215443.2,
+            "min": 89792.0,
+            "max": 228384.0
+          },
+          "validation_docs": {
+            "median": 128.0,
+            "mean": 128.0,
+            "p90": 128.0,
+            "min": 128.0,
+            "max": 128.0
+          },
+          "validation_extra_token_dots": {
+            "median": 739367.5,
+            "mean": 738712.15625,
+            "p90": 782325.9,
+            "min": 656784.0,
+            "max": 819742.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 772372.0,
+            "mean": 769356.0625,
+            "p90": 812003.0,
+            "min": 679979.0,
+            "max": 844487.0
+          },
+          "validation_new_token_vectors": {
+            "median": 29223.0,
+            "mean": 29017.375,
+            "p90": 29912.0,
+            "min": 26836.0,
+            "max": 31189.0
+          },
+          "extra_document_payload_bytes_mean": 6572532.0
+        }
+      },
+      "checkpoints": {
+        "256": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 1,
+          "set_certified_by_now": 1,
+          "order_certified_by_now": 1,
+          "discovered_fraction_median_among_observed": 0.3191202006559907,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 1526.0
+        },
+        "512": {
+          "queries_observed": 31,
+          "unseen_excluded_by_now": 15,
+          "set_certified_by_now": 3,
+          "order_certified_by_now": 3,
+          "discovered_fraction_median_among_observed": 0.48948485433146827,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 2327.0
+        },
+        "1024": {
+          "queries_observed": 29,
+          "unseen_excluded_by_now": 30,
+          "set_certified_by_now": 10,
+          "order_certified_by_now": 10,
+          "discovered_fraction_median_among_observed": 0.7030677213968743,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 39.0
+        },
+        "2048": {
+          "queries_observed": 22,
+          "unseen_excluded_by_now": 32,
+          "set_certified_by_now": 18,
+          "order_certified_by_now": 18,
+          "discovered_fraction_median_among_observed": 0.8818251977619139,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 3.0
+        },
+        "4096": {
+          "queries_observed": 14,
+          "unseen_excluded_by_now": 32,
+          "set_certified_by_now": 24,
+          "order_certified_by_now": 24,
+          "discovered_fraction_median_among_observed": 0.956492378931121,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 1.0
+        }
+      },
+      "fixed_depth_empirical": {
+        "discovered_docs": {
+          "median": 1654.0,
+          "mean": 1682.28125,
+          "p90": 2167.4,
+          "min": 854.0,
+          "max": 2233.0
+        },
+        "recall_if_all_discovered_scored": {
+          "median": 1.0,
+          "mean": 1.0,
+          "p90": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "remaining_dots_to_validate_all_from_prefix_before_paid_batch": {
+          "median": 11348241.0,
+          "mean": 11693761.59375,
+          "p90": 15367573.6,
+          "min": 5752090.0,
+          "max": 15822109.0
+        },
+        "recall_by_highest_current_lower_bounds": {
+          "median": 1.0,
+          "mean": 0.984375,
+          "p90": 1.0,
+          "min": 0.8,
+          "max": 1.0
+        },
+        "exact_order_by_highest_current_lower_bounds": {
+          "median": 1.0,
+          "mean": 0.875,
+          "p90": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "recall_if_only_verified_and_already_settled_returned": {
+          "median": 1.0,
+          "mean": 0.984375,
+          "p90": 1.0,
+          "min": 0.8,
+          "max": 1.0
+        },
+        "exact_order_if_only_verified_and_already_settled_returned": {
+          "median": 1.0,
+          "mean": 0.875,
+          "p90": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    "reuse_at512": {
+      "stops": {
+        "unseen_excluded": {
+          "depth": {
+            "median": 1024.0,
+            "mean": 1152.0,
+            "p90": 2048.0,
+            "min": 512.0,
+            "max": 2048.0
+          },
+          "token_pairs_revealed": {
+            "median": 32768.0,
+            "mean": 36864.0,
+            "p90": 65536.0,
+            "min": 16384.0,
+            "max": 65536.0
+          },
+          "discovered_docs": {
+            "median": 3619.5,
+            "mean": 3466.4375,
+            "p90": 4643.5,
+            "min": 1498.0,
+            "max": 4816.0
+          },
+          "discovered_fraction": {
+            "median": 0.6983407293073509,
+            "mean": 0.668809087401119,
+            "p90": 0.8959097048041675,
+            "min": 0.2890218020451476,
+            "max": 0.9291915878834651
+          },
+          "cross_unique_tokens": {
+            "median": 10188.0,
+            "mean": 10114.90625,
+            "p90": 13731.5,
+            "min": 5731.0,
+            "max": 14382.0
+          },
+          "cross_extra_token_dots": {
+            "median": 309632.0,
+            "mean": 307293.0,
+            "p90": 423024.0,
+            "min": 167008.0,
+            "max": 443840.0
+          },
+          "validation_docs": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_new_token_vectors": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extra_document_payload_bytes_mean": 1942062.0
+        },
+        "unseen_excluded_using_bound": {
+          "depth": {
+            "median": 1024.0,
+            "mean": 1152.0,
+            "p90": 2048.0,
+            "min": 512.0,
+            "max": 2048.0
+          },
+          "token_pairs_revealed": {
+            "median": 32768.0,
+            "mean": 36864.0,
+            "p90": 65536.0,
+            "min": 16384.0,
+            "max": 65536.0
+          },
+          "discovered_docs": {
+            "median": 3619.5,
+            "mean": 3466.4375,
+            "p90": 4643.5,
+            "min": 1498.0,
+            "max": 4816.0
+          },
+          "discovered_fraction": {
+            "median": 0.6983407293073509,
+            "mean": 0.668809087401119,
+            "p90": 0.8959097048041675,
+            "min": 0.2890218020451476,
+            "max": 0.9291915878834651
+          },
+          "cross_unique_tokens": {
+            "median": 10188.0,
+            "mean": 10114.90625,
+            "p90": 13731.5,
+            "min": 5731.0,
+            "max": 14382.0
+          },
+          "cross_extra_token_dots": {
+            "median": 309632.0,
+            "mean": 307293.0,
+            "p90": 423024.0,
+            "min": 167008.0,
+            "max": 443840.0
+          },
+          "validation_docs": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_new_token_vectors": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extra_document_payload_bytes_mean": 1942062.0
+        },
+        "unordered_set": {
+          "depth": {
+            "median": 32768.0,
+            "mean": 40576.0,
+            "p90": 65536.0,
+            "min": 4096.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 1048576.0,
+            "mean": 1298432.0,
+            "p90": 2097152.0,
+            "min": 131072.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 5183.0,
+            "mean": 5165.4375,
+            "p90": 5183.0,
+            "min": 4962.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 1.0,
+            "mean": 0.9966115184256222,
+            "p90": 1.0,
+            "min": 0.9573606019679722,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 10188.0,
+            "mean": 10114.90625,
+            "p90": 13731.5,
+            "min": 5731.0,
+            "max": 14382.0
+          },
+          "cross_extra_token_dots": {
+            "median": 309632.0,
+            "mean": 307293.0,
+            "p90": 423024.0,
+            "min": 167008.0,
+            "max": 443840.0
+          },
+          "validation_docs": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_new_token_vectors": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extra_document_payload_bytes_mean": 1942062.0
+        },
+        "ordered_ids": {
+          "depth": {
+            "median": 32768.0,
+            "mean": 49920.0,
+            "p90": 65536.0,
+            "min": 8192.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 1048576.0,
+            "mean": 1597440.0,
+            "p90": 2097152.0,
+            "min": 262144.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 5183.0,
+            "mean": 5181.25,
+            "p90": 5183.0,
+            "min": 5127.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 1.0,
+            "mean": 0.9996623577078911,
+            "p90": 1.0,
+            "min": 0.9891954466525178,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 10188.0,
+            "mean": 10114.90625,
+            "p90": 13731.5,
+            "min": 5731.0,
+            "max": 14382.0
+          },
+          "cross_extra_token_dots": {
+            "median": 309632.0,
+            "mean": 307293.0,
+            "p90": 423024.0,
+            "min": 167008.0,
+            "max": 443840.0
+          },
+          "validation_docs": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_extra_token_dots": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "validation_new_token_vectors": {
+            "median": 0.0,
+            "mean": 0.0,
+            "p90": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "extra_document_payload_bytes_mean": 1942062.0
+        }
+      },
+      "checkpoints": {
+        "256": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 0,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.3191202006559907,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 1644.0
+        },
+        "512": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 10,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.48813428516303303,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 2480.5
+        },
+        "1024": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 23,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.6983407293073509,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 461.5
+        },
+        "2048": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 32,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.860023152614316,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 33.0
+        },
+        "4096": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 32,
+          "set_certified_by_now": 1,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.9544665251784681,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 12.0
+        }
+      },
+      "fixed_depth_empirical": {
+        "discovered_docs": {
+          "median": 2530.0,
+          "mean": 2593.28125,
+          "p90": 3166.5,
+          "min": 1498.0,
+          "max": 3324.0
+        },
+        "recall_if_all_discovered_scored": {
+          "median": 1.0,
+          "mean": 1.0,
+          "p90": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "remaining_dots_to_validate_all_from_prefix_before_paid_batch": {
+          "median": 17280928.0,
+          "mean": 17611969.0625,
+          "p90": 21933044.5,
+          "min": 9806564.0,
+          "max": 23025199.0
+        },
+        "recall_by_highest_current_lower_bounds": {
+          "median": 0.7,
+          "mean": 0.6906249999999999,
+          "p90": 0.9,
+          "min": 0.3,
+          "max": 1.0
+        },
+        "exact_order_by_highest_current_lower_bounds": {
+          "median": 0.0,
+          "mean": 0.0,
+          "p90": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "reuse_verify32_at512": {
+      "stops": {
+        "unseen_excluded": {
+          "depth": {
+            "median": 1024.0,
+            "mean": 896.0,
+            "p90": 1024.0,
+            "min": 512.0,
+            "max": 2048.0
+          },
+          "token_pairs_revealed": {
+            "median": 32768.0,
+            "mean": 28672.0,
+            "p90": 32768.0,
+            "min": 16384.0,
+            "max": 65536.0
+          },
+          "discovered_docs": {
+            "median": 3454.0,
+            "mean": 3214.25,
+            "p90": 4237.6,
+            "min": 1498.0,
+            "max": 4724.0
+          },
+          "discovered_fraction": {
+            "median": 0.6664094153964886,
+            "mean": 0.6201524213775805,
+            "p90": 0.8175959868801852,
+            "min": 0.2890218020451476,
+            "max": 0.9114412502411731
+          },
+          "cross_unique_tokens": {
+            "median": 10188.0,
+            "mean": 10114.90625,
+            "p90": 13731.5,
+            "min": 5731.0,
+            "max": 14382.0
+          },
+          "cross_extra_token_dots": {
+            "median": 309632.0,
+            "mean": 307293.0,
+            "p90": 423024.0,
+            "min": 167008.0,
+            "max": 443840.0
+          },
+          "validation_docs": {
+            "median": 32.0,
+            "mean": 32.0,
+            "p90": 32.0,
+            "min": 32.0,
+            "max": 32.0
+          },
+          "validation_extra_token_dots": {
+            "median": 141246.0,
+            "mean": 136555.8125,
+            "p90": 161721.80000000002,
+            "min": 76519.0,
+            "max": 171724.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 155874.0,
+            "mean": 150239.9375,
+            "p90": 173383.7,
+            "min": 96497.0,
+            "max": 183652.0
+          },
+          "validation_new_token_vectors": {
+            "median": 6970.0,
+            "mean": 6839.59375,
+            "p90": 7383.2,
+            "min": 5521.0,
+            "max": 7461.0
+          },
+          "extra_document_payload_bytes_mean": 3255264.0
+        },
+        "unseen_excluded_using_bound": {
+          "depth": {
+            "median": 1024.0,
+            "mean": 896.0,
+            "p90": 1024.0,
+            "min": 512.0,
+            "max": 2048.0
+          },
+          "token_pairs_revealed": {
+            "median": 32768.0,
+            "mean": 28672.0,
+            "p90": 32768.0,
+            "min": 16384.0,
+            "max": 65536.0
+          },
+          "discovered_docs": {
+            "median": 3454.0,
+            "mean": 3214.25,
+            "p90": 4237.6,
+            "min": 1498.0,
+            "max": 4724.0
+          },
+          "discovered_fraction": {
+            "median": 0.6664094153964886,
+            "mean": 0.6201524213775805,
+            "p90": 0.8175959868801852,
+            "min": 0.2890218020451476,
+            "max": 0.9114412502411731
+          },
+          "cross_unique_tokens": {
+            "median": 10188.0,
+            "mean": 10114.90625,
+            "p90": 13731.5,
+            "min": 5731.0,
+            "max": 14382.0
+          },
+          "cross_extra_token_dots": {
+            "median": 309632.0,
+            "mean": 307293.0,
+            "p90": 423024.0,
+            "min": 167008.0,
+            "max": 443840.0
+          },
+          "validation_docs": {
+            "median": 32.0,
+            "mean": 32.0,
+            "p90": 32.0,
+            "min": 32.0,
+            "max": 32.0
+          },
+          "validation_extra_token_dots": {
+            "median": 141246.0,
+            "mean": 136555.8125,
+            "p90": 161721.80000000002,
+            "min": 76519.0,
+            "max": 171724.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 155874.0,
+            "mean": 150239.9375,
+            "p90": 173383.7,
+            "min": 96497.0,
+            "max": 183652.0
+          },
+          "validation_new_token_vectors": {
+            "median": 6970.0,
+            "mean": 6839.59375,
+            "p90": 7383.2,
+            "min": 5521.0,
+            "max": 7461.0
+          },
+          "extra_document_payload_bytes_mean": 3255264.0
+        },
+        "unordered_set": {
+          "depth": {
+            "median": 4096.0,
+            "mean": 14272.0,
+            "p90": 32768.0,
+            "min": 512.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 131072.0,
+            "mean": 456704.0,
+            "p90": 1048576.0,
+            "min": 16384.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 4993.0,
+            "mean": 4496.0,
+            "p90": 5183.0,
+            "min": 1498.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 0.9633416939996141,
+            "mean": 0.86745128304071,
+            "p90": 1.0,
+            "min": 0.2890218020451476,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 10188.0,
+            "mean": 10114.90625,
+            "p90": 13731.5,
+            "min": 5731.0,
+            "max": 14382.0
+          },
+          "cross_extra_token_dots": {
+            "median": 309632.0,
+            "mean": 307293.0,
+            "p90": 423024.0,
+            "min": 167008.0,
+            "max": 443840.0
+          },
+          "validation_docs": {
+            "median": 32.0,
+            "mean": 32.0,
+            "p90": 32.0,
+            "min": 32.0,
+            "max": 32.0
+          },
+          "validation_extra_token_dots": {
+            "median": 141246.0,
+            "mean": 136555.8125,
+            "p90": 161721.80000000002,
+            "min": 76519.0,
+            "max": 171724.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 155874.0,
+            "mean": 150239.9375,
+            "p90": 173383.7,
+            "min": 96497.0,
+            "max": 183652.0
+          },
+          "validation_new_token_vectors": {
+            "median": 6970.0,
+            "mean": 6839.59375,
+            "p90": 7383.2,
+            "min": 5521.0,
+            "max": 7461.0
+          },
+          "extra_document_payload_bytes_mean": 3255264.0
+        },
+        "ordered_ids": {
+          "depth": {
+            "median": 4096.0,
+            "mean": 15296.0,
+            "p90": 32768.0,
+            "min": 512.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 131072.0,
+            "mean": 489472.0,
+            "p90": 1048576.0,
+            "min": 16384.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 4993.0,
+            "mean": 4498.75,
+            "p90": 5183.0,
+            "min": 1498.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 0.9633416939996141,
+            "mean": 0.8679818637854524,
+            "p90": 1.0,
+            "min": 0.2890218020451476,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 10188.0,
+            "mean": 10114.90625,
+            "p90": 13731.5,
+            "min": 5731.0,
+            "max": 14382.0
+          },
+          "cross_extra_token_dots": {
+            "median": 309632.0,
+            "mean": 307293.0,
+            "p90": 423024.0,
+            "min": 167008.0,
+            "max": 443840.0
+          },
+          "validation_docs": {
+            "median": 32.0,
+            "mean": 32.0,
+            "p90": 32.0,
+            "min": 32.0,
+            "max": 32.0
+          },
+          "validation_extra_token_dots": {
+            "median": 141246.0,
+            "mean": 136555.8125,
+            "p90": 161721.80000000002,
+            "min": 76519.0,
+            "max": 171724.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 155874.0,
+            "mean": 150239.9375,
+            "p90": 173383.7,
+            "min": 96497.0,
+            "max": 183652.0
+          },
+          "validation_new_token_vectors": {
+            "median": 6970.0,
+            "mean": 6839.59375,
+            "p90": 7383.2,
+            "min": 5521.0,
+            "max": 7461.0
+          },
+          "extra_document_payload_bytes_mean": 3255264.0
+        }
+      },
+      "checkpoints": {
+        "256": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 0,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.3191202006559907,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 1644.0
+        },
+        "512": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 14,
+          "set_certified_by_now": 2,
+          "order_certified_by_now": 2,
+          "discovered_fraction_median_among_observed": 0.48813428516303303,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 2368.0
+        },
+        "1024": {
+          "queries_observed": 30,
+          "unseen_excluded_by_now": 29,
+          "set_certified_by_now": 7,
+          "order_certified_by_now": 7,
+          "discovered_fraction_median_among_observed": 0.6983407293073509,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 59.0
+        },
+        "2048": {
+          "queries_observed": 25,
+          "unseen_excluded_by_now": 32,
+          "set_certified_by_now": 11,
+          "order_certified_by_now": 11,
+          "discovered_fraction_median_among_observed": 0.8761335134092224,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 5.0
+        },
+        "4096": {
+          "queries_observed": 21,
+          "unseen_excluded_by_now": 32,
+          "set_certified_by_now": 17,
+          "order_certified_by_now": 17,
+          "discovered_fraction_median_among_observed": 0.956010032799537,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 1.0
+        }
+      },
+      "fixed_depth_empirical": {
+        "discovered_docs": {
+          "median": 2530.0,
+          "mean": 2593.28125,
+          "p90": 3166.5,
+          "min": 1498.0,
+          "max": 3324.0
+        },
+        "recall_if_all_discovered_scored": {
+          "median": 1.0,
+          "mean": 1.0,
+          "p90": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "remaining_dots_to_validate_all_from_prefix_before_paid_batch": {
+          "median": 17280928.0,
+          "mean": 17611969.0625,
+          "p90": 21933044.5,
+          "min": 9806564.0,
+          "max": 23025199.0
+        },
+        "recall_by_highest_current_lower_bounds": {
+          "median": 1.0,
+          "mean": 0.95,
+          "p90": 1.0,
+          "min": 0.4,
+          "max": 1.0
+        },
+        "exact_order_by_highest_current_lower_bounds": {
+          "median": 1.0,
+          "mean": 0.6875,
+          "p90": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "recall_if_only_verified_and_already_settled_returned": {
+          "median": 1.0,
+          "mean": 0.95,
+          "p90": 1.0,
+          "min": 0.4,
+          "max": 1.0
+        },
+        "exact_order_if_only_verified_and_already_settled_returned": {
+          "median": 1.0,
+          "mean": 0.6875,
+          "p90": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    "reuse_verify128_at512": {
+      "stops": {
+        "unseen_excluded": {
+          "depth": {
+            "median": 1024.0,
+            "mean": 848.0,
+            "p90": 1024.0,
+            "min": 512.0,
+            "max": 2048.0
+          },
+          "token_pairs_revealed": {
+            "median": 32768.0,
+            "mean": 27136.0,
+            "p90": 32768.0,
+            "min": 16384.0,
+            "max": 65536.0
+          },
+          "discovered_docs": {
+            "median": 3333.5,
+            "mean": 3156.25,
+            "p90": 4089.9,
+            "min": 1498.0,
+            "max": 4724.0
+          },
+          "discovered_fraction": {
+            "median": 0.6431603318541386,
+            "mean": 0.6089619911248312,
+            "p90": 0.789098977426201,
+            "min": 0.2890218020451476,
+            "max": 0.9114412502411731
+          },
+          "cross_unique_tokens": {
+            "median": 10188.0,
+            "mean": 10114.90625,
+            "p90": 13731.5,
+            "min": 5731.0,
+            "max": 14382.0
+          },
+          "cross_extra_token_dots": {
+            "median": 309632.0,
+            "mean": 307293.0,
+            "p90": 423024.0,
+            "min": 167008.0,
+            "max": 443840.0
+          },
+          "validation_docs": {
+            "median": 128.0,
+            "mean": 128.0,
+            "p90": 128.0,
+            "min": 128.0,
+            "max": 128.0
+          },
+          "validation_extra_token_dots": {
+            "median": 665647.0,
+            "mean": 659282.84375,
+            "p90": 709638.7000000001,
+            "min": 542019.0,
+            "max": 755434.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 700250.0,
+            "mean": 698456.8125,
+            "p90": 746820.3,
+            "min": 600756.0,
+            "max": 793466.0
+          },
+          "validation_new_token_vectors": {
+            "median": 28783.0,
+            "mean": 28627.59375,
+            "p90": 29775.5,
+            "min": 26091.0,
+            "max": 31323.0
+          },
+          "extra_document_payload_bytes_mean": 7438560.0
+        },
+        "unseen_excluded_using_bound": {
+          "depth": {
+            "median": 1024.0,
+            "mean": 848.0,
+            "p90": 1024.0,
+            "min": 512.0,
+            "max": 2048.0
+          },
+          "token_pairs_revealed": {
+            "median": 32768.0,
+            "mean": 27136.0,
+            "p90": 32768.0,
+            "min": 16384.0,
+            "max": 65536.0
+          },
+          "discovered_docs": {
+            "median": 3333.5,
+            "mean": 3156.25,
+            "p90": 4089.9,
+            "min": 1498.0,
+            "max": 4724.0
+          },
+          "discovered_fraction": {
+            "median": 0.6431603318541386,
+            "mean": 0.6089619911248312,
+            "p90": 0.789098977426201,
+            "min": 0.2890218020451476,
+            "max": 0.9114412502411731
+          },
+          "cross_unique_tokens": {
+            "median": 10188.0,
+            "mean": 10114.90625,
+            "p90": 13731.5,
+            "min": 5731.0,
+            "max": 14382.0
+          },
+          "cross_extra_token_dots": {
+            "median": 309632.0,
+            "mean": 307293.0,
+            "p90": 423024.0,
+            "min": 167008.0,
+            "max": 443840.0
+          },
+          "validation_docs": {
+            "median": 128.0,
+            "mean": 128.0,
+            "p90": 128.0,
+            "min": 128.0,
+            "max": 128.0
+          },
+          "validation_extra_token_dots": {
+            "median": 665647.0,
+            "mean": 659282.84375,
+            "p90": 709638.7000000001,
+            "min": 542019.0,
+            "max": 755434.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 700250.0,
+            "mean": 698456.8125,
+            "p90": 746820.3,
+            "min": 600756.0,
+            "max": 793466.0
+          },
+          "validation_new_token_vectors": {
+            "median": 28783.0,
+            "mean": 28627.59375,
+            "p90": 29775.5,
+            "min": 26091.0,
+            "max": 31323.0
+          },
+          "extra_document_payload_bytes_mean": 7438560.0
+        },
+        "unordered_set": {
+          "depth": {
+            "median": 2048.0,
+            "mean": 7328.0,
+            "p90": 7782.400000000009,
+            "min": 512.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 65536.0,
+            "mean": 234496.0,
+            "p90": 249036.80000000028,
+            "min": 16384.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 4241.0,
+            "mean": 3981.0,
+            "p90": 5129.9,
+            "min": 1498.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 0.8182519776191395,
+            "mean": 0.7680879799344009,
+            "p90": 0.9897549681651554,
+            "min": 0.2890218020451476,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 10188.0,
+            "mean": 10114.90625,
+            "p90": 13731.5,
+            "min": 5731.0,
+            "max": 14382.0
+          },
+          "cross_extra_token_dots": {
+            "median": 309632.0,
+            "mean": 307293.0,
+            "p90": 423024.0,
+            "min": 167008.0,
+            "max": 443840.0
+          },
+          "validation_docs": {
+            "median": 128.0,
+            "mean": 128.0,
+            "p90": 128.0,
+            "min": 128.0,
+            "max": 128.0
+          },
+          "validation_extra_token_dots": {
+            "median": 665647.0,
+            "mean": 659282.84375,
+            "p90": 709638.7000000001,
+            "min": 542019.0,
+            "max": 755434.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 700250.0,
+            "mean": 698456.8125,
+            "p90": 746820.3,
+            "min": 600756.0,
+            "max": 793466.0
+          },
+          "validation_new_token_vectors": {
+            "median": 28783.0,
+            "mean": 28627.59375,
+            "p90": 29775.5,
+            "min": 26091.0,
+            "max": 31323.0
+          },
+          "extra_document_payload_bytes_mean": 7438560.0
+        },
+        "ordered_ids": {
+          "depth": {
+            "median": 2048.0,
+            "mean": 7328.0,
+            "p90": 7782.400000000009,
+            "min": 512.0,
+            "max": 131072.0
+          },
+          "token_pairs_revealed": {
+            "median": 65536.0,
+            "mean": 234496.0,
+            "p90": 249036.80000000028,
+            "min": 16384.0,
+            "max": 4194304.0
+          },
+          "discovered_docs": {
+            "median": 4241.0,
+            "mean": 3981.0,
+            "p90": 5129.9,
+            "min": 1498.0,
+            "max": 5183.0
+          },
+          "discovered_fraction": {
+            "median": 0.8182519776191395,
+            "mean": 0.7680879799344009,
+            "p90": 0.9897549681651554,
+            "min": 0.2890218020451476,
+            "max": 1.0
+          },
+          "cross_unique_tokens": {
+            "median": 10188.0,
+            "mean": 10114.90625,
+            "p90": 13731.5,
+            "min": 5731.0,
+            "max": 14382.0
+          },
+          "cross_extra_token_dots": {
+            "median": 309632.0,
+            "mean": 307293.0,
+            "p90": 423024.0,
+            "min": 167008.0,
+            "max": 443840.0
+          },
+          "validation_docs": {
+            "median": 128.0,
+            "mean": 128.0,
+            "p90": 128.0,
+            "min": 128.0,
+            "max": 128.0
+          },
+          "validation_extra_token_dots": {
+            "median": 665647.0,
+            "mean": 659282.84375,
+            "p90": 709638.7000000001,
+            "min": 542019.0,
+            "max": 755434.0
+          },
+          "validation_dots_without_cached_cross_scores": {
+            "median": 700250.0,
+            "mean": 698456.8125,
+            "p90": 746820.3,
+            "min": 600756.0,
+            "max": 793466.0
+          },
+          "validation_new_token_vectors": {
+            "median": 28783.0,
+            "mean": 28627.59375,
+            "p90": 29775.5,
+            "min": 26091.0,
+            "max": 31323.0
+          },
+          "extra_document_payload_bytes_mean": 7438560.0
+        }
+      },
+      "checkpoints": {
+        "256": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 0,
+          "set_certified_by_now": 0,
+          "order_certified_by_now": 0,
+          "discovered_fraction_median_among_observed": 0.3191202006559907,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 1644.0
+        },
+        "512": {
+          "queries_observed": 32,
+          "unseen_excluded_by_now": 15,
+          "set_certified_by_now": 6,
+          "order_certified_by_now": 6,
+          "discovered_fraction_median_among_observed": 0.48813428516303303,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 2272.0
+        },
+        "1024": {
+          "queries_observed": 26,
+          "unseen_excluded_by_now": 30,
+          "set_certified_by_now": 14,
+          "order_certified_by_now": 14,
+          "discovered_fraction_median_among_observed": 0.7237121358286707,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 46.5
+        },
+        "2048": {
+          "queries_observed": 18,
+          "unseen_excluded_by_now": 32,
+          "set_certified_by_now": 21,
+          "order_certified_by_now": 21,
+          "discovered_fraction_median_among_observed": 0.8818251977619139,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 2.0
+        },
+        "4096": {
+          "queries_observed": 11,
+          "unseen_excluded_by_now": 32,
+          "set_certified_by_now": 28,
+          "order_certified_by_now": 28,
+          "discovered_fraction_median_among_observed": 0.956010032799537,
+          "seen_outsiders_upper_ge_kth_median_among_observed": 0.0
+        }
+      },
+      "fixed_depth_empirical": {
+        "discovered_docs": {
+          "median": 2530.0,
+          "mean": 2593.28125,
+          "p90": 3166.5,
+          "min": 1498.0,
+          "max": 3324.0
+        },
+        "recall_if_all_discovered_scored": {
+          "median": 1.0,
+          "mean": 1.0,
+          "p90": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "remaining_dots_to_validate_all_from_prefix_before_paid_batch": {
+          "median": 17280928.0,
+          "mean": 17611969.0625,
+          "p90": 21933044.5,
+          "min": 9806564.0,
+          "max": 23025199.0
+        },
+        "recall_by_highest_current_lower_bounds": {
+          "median": 1.0,
+          "mean": 0.996875,
+          "p90": 1.0,
+          "min": 0.9,
+          "max": 1.0
+        },
+        "exact_order_by_highest_current_lower_bounds": {
+          "median": 1.0,
+          "mean": 0.96875,
+          "p90": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "recall_if_only_verified_and_already_settled_returned": {
+          "median": 1.0,
+          "mean": 0.996875,
+          "p90": 1.0,
+          "min": 0.9,
+          "max": 1.0
+        },
+        "exact_order_if_only_verified_and_already_settled_returned": {
+          "median": 1.0,
+          "mean": 0.96875,
+          "p90": 1.0,
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    }
+  },
+  "paired": {
+    "verify32_at256_vs_stream_only": {
+      "unseen_excluded": {
+        "earlier": 32,
+        "same": 0,
+        "stream_pairs_saved_per_query": {
+          "median": 491520.0,
+          "mean": 404224.0,
+          "p90": 507904.0,
+          "min": 196608.0,
+          "max": 507904.0
+        }
+      },
+      "unordered_set": {
+        "earlier": 21,
+        "same": 11,
+        "stream_pairs_saved_per_query": {
+          "median": 1048576.0,
+          "mean": 989952.0,
+          "p90": 2086502.4000000001,
+          "min": 0.0,
+          "max": 4063232.0
+        }
+      },
+      "ordered_ids": {
+        "earlier": 21,
+        "same": 11,
+        "stream_pairs_saved_per_query": {
+          "median": 1048576.0,
+          "mean": 989952.0,
+          "p90": 2086502.4000000001,
+          "min": 0.0,
+          "max": 4063232.0
+        }
+      }
+    },
+    "reuse_at256_vs_stream_only": {
+      "unseen_excluded": {
+        "earlier": 32,
+        "same": 0,
+        "stream_pairs_saved_per_query": {
+          "median": 458752.0,
+          "mean": 391936.0,
+          "p90": 491520.0,
+          "min": 196608.0,
+          "max": 507904.0
+        }
+      },
+      "unordered_set": {
+        "earlier": 16,
+        "same": 16,
+        "stream_pairs_saved_per_query": {
+          "median": 131072.0,
+          "mean": 667648.0,
+          "p90": 1835008.0,
+          "min": 0.0,
+          "max": 3145728.0
+        }
+      },
+      "ordered_ids": {
+        "earlier": 10,
+        "same": 22,
+        "stream_pairs_saved_per_query": {
+          "median": 0.0,
+          "mean": 401408.0,
+          "p90": 1048576.0,
+          "min": 0.0,
+          "max": 3145728.0
+        }
+      }
+    },
+    "reuse_verify32_at256_vs_reuse_at256": {
+      "unseen_excluded": {
+        "earlier": 16,
+        "same": 16,
+        "stream_pairs_saved_per_query": {
+          "median": 8192.0,
+          "mean": 13824.0,
+          "p90": 32768.0,
+          "min": 0.0,
+          "max": 65536.0
+        }
+      },
+      "unordered_set": {
+        "earlier": 25,
+        "same": 7,
+        "stream_pairs_saved_per_query": {
+          "median": 393216.0,
+          "mean": 800512.0,
+          "p90": 1835008.0,
+          "min": 0.0,
+          "max": 3932160.0
+        }
+      },
+      "ordered_ids": {
+        "earlier": 24,
+        "same": 8,
+        "stream_pairs_saved_per_query": {
+          "median": 851968.0,
+          "mean": 952064.0,
+          "p90": 2025062.4000000001,
+          "min": 0.0,
+          "max": 3670016.0
+        }
+      }
+    },
+    "reuse_verify128_at256_vs_reuse_at256": {
+      "unseen_excluded": {
+        "earlier": 17,
+        "same": 15,
+        "stream_pairs_saved_per_query": {
+          "median": 16384.0,
+          "mean": 15360.0,
+          "p90": 32768.0,
+          "min": 0.0,
+          "max": 65536.0
+        }
+      },
+      "unordered_set": {
+        "earlier": 30,
+        "same": 2,
+        "stream_pairs_saved_per_query": {
+          "median": 983040.0,
+          "mean": 1109760.0,
+          "p90": 2031616.0,
+          "min": 0.0,
+          "max": 4063232.0
+        }
+      },
+      "ordered_ids": {
+        "earlier": 30,
+        "same": 2,
+        "stream_pairs_saved_per_query": {
+          "median": 1024000.0,
+          "mean": 1318656.0,
+          "p90": 2064384.0,
+          "min": 0.0,
+          "max": 4063232.0
+        }
+      }
+    },
+    "reuse_verify32_at512_vs_reuse_at512": {
+      "unseen_excluded": {
+        "earlier": 10,
+        "same": 22,
+        "stream_pairs_saved_per_query": {
+          "median": 0.0,
+          "mean": 8192.0,
+          "p90": 32768.0,
+          "min": 0.0,
+          "max": 32768.0
+        }
+      },
+      "unordered_set": {
+        "earlier": 28,
+        "same": 4,
+        "stream_pairs_saved_per_query": {
+          "median": 524288.0,
+          "mean": 841728.0,
+          "p90": 1952972.8000000003,
+          "min": 0.0,
+          "max": 3932160.0
+        }
+      },
+      "ordered_ids": {
+        "earlier": 28,
+        "same": 4,
+        "stream_pairs_saved_per_query": {
+          "median": 950272.0,
+          "mean": 1107968.0,
+          "p90": 2025062.4000000001,
+          "min": 0.0,
+          "max": 3670016.0
+        }
+      }
+    },
+    "reuse_verify128_at512_vs_reuse_at512": {
+      "unseen_excluded": {
+        "earlier": 12,
+        "same": 20,
+        "stream_pairs_saved_per_query": {
+          "median": 0.0,
+          "mean": 9728.0,
+          "p90": 32768.0,
+          "min": 0.0,
+          "max": 32768.0
+        }
+      },
+      "unordered_set": {
+        "earlier": 30,
+        "same": 2,
+        "stream_pairs_saved_per_query": {
+          "median": 917504.0,
+          "mean": 1063936.0,
+          "p90": 2061107.2000000002,
+          "min": 0.0,
+          "max": 4063232.0
+        }
+      },
+      "ordered_ids": {
+        "earlier": 31,
+        "same": 1,
+        "stream_pairs_saved_per_query": {
+          "median": 1015808.0,
+          "mean": 1362944.0,
+          "p90": 2064384.0,
+          "min": 0.0,
+          "max": 4063232.0
+        }
+      }
+    }
+  },
+  "per_query_grid_stops": {
+    "stream_only": [
+      {
+        "qidx": 231,
+        "grid_stop_depths": [
+          8192,
+          8192,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 229,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 221,
+        "grid_stop_depths": [
+          8192,
+          8192,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 173,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 217,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          131072,
+          131072
+        ]
+      },
+      {
+        "qidx": 9,
+        "grid_stop_depths": [
+          8192,
+          8192,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 214,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 44,
+        "grid_stop_depths": [
+          8192,
+          8192,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 248,
+        "grid_stop_depths": [
+          8192,
+          8192,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 136,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 172,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 0,
+        "grid_stop_depths": [
+          8192,
+          8192,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 2,
+        "grid_stop_depths": [
+          8192,
+          8192,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 211,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 228,
+        "grid_stop_depths": [
+          8192,
+          8192,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 247,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 26,
+        "grid_stop_depths": [
+          8192,
+          8192,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 71,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 269,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 120,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          131072,
+          131072
+        ]
+      },
+      {
+        "qidx": 84,
+        "grid_stop_depths": [
+          8192,
+          8192,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 38,
+        "grid_stop_depths": [
+          8192,
+          8192,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 119,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 88,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 126,
+        "grid_stop_depths": [
+          16384,
+          32768,
+          131072,
+          131072
+        ]
+      },
+      {
+        "qidx": 257,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 94,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 179,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 184,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          131072,
+          131072
+        ]
+      },
+      {
+        "qidx": 117,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 215,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 63,
+        "grid_stop_depths": [
+          16384,
+          16384,
+          65536,
+          65536
+        ]
+      }
+    ],
+    "verify32_at256": [
+      {
+        "qidx": 231,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 229,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 221,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 173,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 217,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 9,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 214,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 44,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 248,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 136,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 172,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 0,
+        "grid_stop_depths": [
+          512,
+          512,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 2,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 211,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 228,
+        "grid_stop_depths": [
+          256,
+          256,
+          256,
+          256
+        ]
+      },
+      {
+        "qidx": 247,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 26,
+        "grid_stop_depths": [
+          512,
+          512,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 71,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 269,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 120,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 84,
+        "grid_stop_depths": [
+          512,
+          512,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 38,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 119,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 88,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 126,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          131072,
+          131072
+        ]
+      },
+      {
+        "qidx": 257,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 94,
+        "grid_stop_depths": [
+          512,
+          512,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 179,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 184,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 117,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 215,
+        "grid_stop_depths": [
+          512,
+          512,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 63,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      }
+    ],
+    "reuse_at256": [
+      {
+        "qidx": 231,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 229,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          65536
+        ]
+      },
+      {
+        "qidx": 221,
+        "grid_stop_depths": [
+          512,
+          512,
+          4096,
+          32768
+        ]
+      },
+      {
+        "qidx": 173,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          65536
+        ]
+      },
+      {
+        "qidx": 217,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          65536,
+          131072
+        ]
+      },
+      {
+        "qidx": 9,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 214,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          16384,
+          32768
+        ]
+      },
+      {
+        "qidx": 44,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          8192,
+          16384
+        ]
+      },
+      {
+        "qidx": 248,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          16384
+        ]
+      },
+      {
+        "qidx": 136,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 172,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 0,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 2,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 211,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 228,
+        "grid_stop_depths": [
+          256,
+          256,
+          8192,
+          16384
+        ]
+      },
+      {
+        "qidx": 247,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 26,
+        "grid_stop_depths": [
+          512,
+          512,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 71,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          32768,
+          65536
+        ]
+      },
+      {
+        "qidx": 269,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 120,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 84,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          16384
+        ]
+      },
+      {
+        "qidx": 38,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 119,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 88,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 126,
+        "grid_stop_depths": [
+          4096,
+          4096,
+          131072,
+          131072
+        ]
+      },
+      {
+        "qidx": 257,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 94,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 179,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 184,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          131072,
+          131072
+        ]
+      },
+      {
+        "qidx": 117,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 215,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 63,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      }
+    ],
+    "reuse_verify32_at256": [
+      {
+        "qidx": 231,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 229,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 221,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 173,
+        "grid_stop_depths": [
+          512,
+          512,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 217,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 9,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 214,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          8192,
+          32768
+        ]
+      },
+      {
+        "qidx": 44,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 248,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 136,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 172,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          16384,
+          32768
+        ]
+      },
+      {
+        "qidx": 0,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 2,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 211,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 228,
+        "grid_stop_depths": [
+          256,
+          256,
+          256,
+          256
+        ]
+      },
+      {
+        "qidx": 247,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 26,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 71,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 269,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 120,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 84,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 38,
+        "grid_stop_depths": [
+          512,
+          512,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 119,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 88,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 126,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          131072,
+          131072
+        ]
+      },
+      {
+        "qidx": 257,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 94,
+        "grid_stop_depths": [
+          512,
+          512,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 179,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          8192,
+          65536
+        ]
+      },
+      {
+        "qidx": 184,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          8192,
+          16384
+        ]
+      },
+      {
+        "qidx": 117,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 215,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          16384
+        ]
+      },
+      {
+        "qidx": 63,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          8192,
+          8192
+        ]
+      }
+    ],
+    "reuse_verify128_at256": [
+      {
+        "qidx": 231,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 229,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 221,
+        "grid_stop_depths": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "qidx": 173,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 217,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 9,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 214,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 44,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 248,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 136,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 172,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 0,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 2,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 211,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 228,
+        "grid_stop_depths": [
+          256,
+          256,
+          256,
+          256
+        ]
+      },
+      {
+        "qidx": 247,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 26,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 71,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 269,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 120,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 84,
+        "grid_stop_depths": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "qidx": 38,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 119,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 88,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 126,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          131072,
+          131072
+        ]
+      },
+      {
+        "qidx": 257,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 94,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 179,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          8192,
+          65536
+        ]
+      },
+      {
+        "qidx": 184,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 117,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 215,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 63,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          2048,
+          2048
+        ]
+      }
+    ],
+    "reuse_at512": [
+      {
+        "qidx": 231,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          65536
+        ]
+      },
+      {
+        "qidx": 229,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          65536
+        ]
+      },
+      {
+        "qidx": 221,
+        "grid_stop_depths": [
+          512,
+          512,
+          4096,
+          32768
+        ]
+      },
+      {
+        "qidx": 173,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 217,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          65536,
+          131072
+        ]
+      },
+      {
+        "qidx": 9,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          32768,
+          65536
+        ]
+      },
+      {
+        "qidx": 214,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          16384,
+          32768
+        ]
+      },
+      {
+        "qidx": 44,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          8192,
+          16384
+        ]
+      },
+      {
+        "qidx": 248,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          16384
+        ]
+      },
+      {
+        "qidx": 136,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 172,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 0,
+        "grid_stop_depths": [
+          512,
+          512,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 2,
+        "grid_stop_depths": [
+          512,
+          512,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 211,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 228,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          16384
+        ]
+      },
+      {
+        "qidx": 247,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 26,
+        "grid_stop_depths": [
+          512,
+          512,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 71,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 269,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 120,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          16384,
+          32768
+        ]
+      },
+      {
+        "qidx": 84,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          16384
+        ]
+      },
+      {
+        "qidx": 38,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 119,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 88,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 126,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          131072,
+          131072
+        ]
+      },
+      {
+        "qidx": 257,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 94,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          16384,
+          32768
+        ]
+      },
+      {
+        "qidx": 179,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 184,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          131072,
+          131072
+        ]
+      },
+      {
+        "qidx": 117,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 215,
+        "grid_stop_depths": [
+          512,
+          512,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 63,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      }
+    ],
+    "reuse_verify32_at512": [
+      {
+        "qidx": 231,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 229,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 221,
+        "grid_stop_depths": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "qidx": 173,
+        "grid_stop_depths": [
+          512,
+          512,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 217,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 9,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 214,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 44,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 248,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 136,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 172,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 0,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 2,
+        "grid_stop_depths": [
+          512,
+          512,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 211,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          16384,
+          16384
+        ]
+      },
+      {
+        "qidx": 228,
+        "grid_stop_depths": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "qidx": 247,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          65536,
+          65536
+        ]
+      },
+      {
+        "qidx": 26,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 71,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 269,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 120,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 84,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 38,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 119,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 88,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          16384,
+          32768
+        ]
+      },
+      {
+        "qidx": 126,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          131072,
+          131072
+        ]
+      },
+      {
+        "qidx": 257,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 94,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 179,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 184,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          8192,
+          16384
+        ]
+      },
+      {
+        "qidx": 117,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 215,
+        "grid_stop_depths": [
+          512,
+          512,
+          8192,
+          16384
+        ]
+      },
+      {
+        "qidx": 63,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          8192,
+          8192
+        ]
+      }
+    ],
+    "reuse_verify128_at512": [
+      {
+        "qidx": 231,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 229,
+        "grid_stop_depths": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "qidx": 221,
+        "grid_stop_depths": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "qidx": 173,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 217,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 9,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          32768,
+          32768
+        ]
+      },
+      {
+        "qidx": 214,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 44,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 248,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 136,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 172,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 0,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 2,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 211,
+        "grid_stop_depths": [
+          512,
+          512,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 228,
+        "grid_stop_depths": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "qidx": 247,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 26,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 71,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 269,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 120,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 84,
+        "grid_stop_depths": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "qidx": 38,
+        "grid_stop_depths": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "qidx": 119,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          2048,
+          2048
+        ]
+      },
+      {
+        "qidx": 88,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 126,
+        "grid_stop_depths": [
+          2048,
+          2048,
+          131072,
+          131072
+        ]
+      },
+      {
+        "qidx": 257,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 94,
+        "grid_stop_depths": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "qidx": 179,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          8192,
+          8192
+        ]
+      },
+      {
+        "qidx": 184,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 117,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          4096,
+          4096
+        ]
+      },
+      {
+        "qidx": 215,
+        "grid_stop_depths": [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      },
+      {
+        "qidx": 63,
+        "grid_stop_depths": [
+          1024,
+          1024,
+          1024,
+          1024
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "E005",
+  "slug": "online-budget",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H006: 冻结策略在实际 GPU 路由下达到 95% 召回，降低 10% 页和提高 5% QPS。",
+  "code_paths": [
+    "experiments/E005_online-budget/code/bench.py",
+    "experiments/E005_online-budget/code/reserve.sh",
+    "experiments/E005_online-budget/code/run.py"
+  ],
+  "config_paths": [
+    "experiments/E005_online-budget/configs/paired.json"
+  ],
+  "analysis_paths": [
+    "experiments/E005_online-budget/analysis/effects.csv",
+    "experiments/E005_online-budget/analysis/figure.py",
+    "experiments/E005_online-budget/analysis/hardware-samples.npz",
+    "experiments/E005_online-budget/analysis/hardware.csv",
+    "experiments/E005_online-budget/analysis/hardware.py",
+    "experiments/E005_online-budget/analysis/performance.csv",
+    "experiments/E005_online-budget/analysis/summarize.py"
+  ],
+  "evidence": [
+    {
+      "id": "F050",
+      "kind": "measured",
+      "claim": "实际返回 ID 对真值，固定 34 前缀为 95.000%，自适应为 95.215%。",
+      "paths": [
+        "experiments/E005_online-budget/results/online-001/raw/batches.npz",
+        "experiments/E005_online-budget/analysis/performance.csv",
+        "experiments/E005_online-budget/analysis/summarize.py",
+        "experiments/E005_online-budget/results/online-001/raw/stdout.log"
+      ],
+      "scope": "30M、B4 W1，在线单批 GPU 实测加 HBF 时序重放，复用已评测查询"
+    },
+    {
+      "id": "F051",
+      "kind": "derived",
+      "claim": "节页 21.64%，计入发布后组合服务吞吐提高 7.66%，P99 点估计增加 0.074 ms。",
+      "paths": [
+        "experiments/E005_online-budget/results/online-001/raw/batches.npz",
+        "experiments/E005_online-budget/analysis/performance.csv",
+        "experiments/E005_online-budget/analysis/summarize.py",
+        "experiments/E005_online-budget/analysis/effects.csv"
+      ],
+      "scope": "30M、B4 W1，在线单批 GPU 实测加 HBF 时序重放，复用已评测查询"
+    },
+    {
+      "id": "F052",
+      "kind": "derived",
+      "claim": "固定阶段时长下，QD 64 到 20000 的吞吐相对增益约从 25% 降至 7.7%。",
+      "paths": [
+        "experiments/E005_online-budget/results/online-001/raw/batches.npz",
+        "experiments/E005_online-budget/analysis/performance.csv",
+        "experiments/E005_online-budget/analysis/summarize.py",
+        "experiments/E005_online-budget/analysis/hardware.csv",
+        "experiments/E005_online-budget/analysis/hardware.py",
+        "experiments/E005_online-budget/analysis/hardware-samples.npz"
+      ],
+      "scope": "30M、B4 W1，在线单批 GPU 实测加 HBF 时序重放，复用已评测查询"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E005_online-budget/verification/review.md"
+  }
+}

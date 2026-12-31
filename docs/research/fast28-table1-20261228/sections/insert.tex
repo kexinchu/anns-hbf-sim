@@ -1,0 +1,15 @@
+% T201
+In a separate experiment with 30 million vectors, only the configuration with simulated HBF reads met our completion rate target and the 10~ms limit on mean response time (\mbox{Table~\ref{tab:storage}}).
+% 在另一项包含 3,000 万条向量的实验中，只有模拟 HBF 读取的配置同时满足完成速率要求和 10 ms 的平均响应时间上限（表 1）。
+It completed 720 queries per second with a mean response time of 9.11~ms.
+% 该配置每秒完成 720 条查询，平均响应时间为 9.11 ms。
+The original vectors alone fit in host DRAM, occupying 28.61 of the machine’s 31.08~GiB.
+% 原始向量占 28.61 GiB，单独存放时能装入这台机器的 31.08 GiB 主机 DRAM。
+Even if the entire 7~GiB GPU memory budget went to the index, the vectors and the rest of the index would require at least 34.80~GiB of host DRAM.
+% 即使将全部 7 GiB 显存配额用于索引，向量和剩余索引仍至少需要 34.80 GiB 主机 DRAM。
+The NVMe SSD could store the data, but no tested load met both requirements in both trials.
+% NVMe SSD 能存下这些数据，但没有一个已测负载能在两次试验中都满足这两项要求。
+At 1 and 10 million vectors, the highest completion rates came from GPU memory alone and host DRAM with CPU reranking, respectively.
+% 在 100 万和 1,000 万条向量时，每秒完成查询数最高的配置分别为仅用 GPU 显存和使用主机 DRAM 由 CPU 精排。
+
+\input{tables/storage}

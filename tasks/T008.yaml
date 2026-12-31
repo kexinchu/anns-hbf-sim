@@ -1,0 +1,42 @@
+{
+  "task_id": "T008",
+  "role": "experiment",
+  "owner": "coordinator",
+  "objective": "同样的逻辑成员，比较全副本、ID 单副本和主列表聚集的空间与延迟",
+  "hypothesis_ids": [
+    "H005"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/laion-ivf-rabitq/tier-frontier/30m-method.md"
+  ],
+  "dependencies": [
+    "S001-recovery"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": "experiments/E004_single-copy-layout",
+  "read_scope": [
+    "experiments/",
+    "build/tier30",
+    "build/tier-frontier",
+    "build/laion-ivf"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "max_wall_minutes": 30,
+    "max_disk_gb": 2,
+    "network_allowed": false,
+    "cpu_threads": 2
+  },
+  "deliverables": [
+    "experiments/E004_single-copy-layout/README.md",
+    "experiments/E004_single-copy-layout/handoff.md"
+  ],
+  "acceptance_criteria": [
+    "精确保留完整集合、验证映射双射、披露额外显存与计算预算"
+  ],
+  "on_failure": "保留运行日志及已验证部分，记录阻塞与恢复命令",
+  "handoff": "列出实际命令、退出码、版本、结论、局限",
+  "started_at": "2026-12-16T04:14:00+00:00"
+}

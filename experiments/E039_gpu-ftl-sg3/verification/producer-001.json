@@ -1,0 +1,69 @@
+{
+  "gpu": "RTX 4060 Laptop",
+  "manifest_sha256": "efff1aec098fcb458083d0e8b4905043680e4fd2fdbdcd86ddb936c09f6f399e",
+  "frozen_SQ_words_checked": 92475584,
+  "stable_hashes_checked": 2,
+  "matched_range_arrays": 64,
+  "frozen_bytes": 31429064,
+  "stable_bytes": 30380488,
+  "errors_detected": {
+    "overcredit": 65536,
+    "overwriting_live_slot": 512,
+    "early_score_release": 32768,
+    "status": 2048,
+    "wrong_epoch": 2048,
+    "wrong_destination": 2048,
+    "duplicate": 4096,
+    "illegal_tie": 168
+  },
+  "trials": [
+    {
+      "rep": 0,
+      "mode": "resident",
+      "median_whole_cuda_ms": 8.029184341430664,
+      "median_whole_wall_ms": 8.035899,
+      "mean_per_batch_us": {
+        "front": 75.904,
+        "publish": 39.104,
+        "drain": 140.288,
+        "slot": 4.864
+      }
+    },
+    {
+      "rep": 0,
+      "mode": "staged",
+      "median_whole_cuda_ms": 21.602304458618164,
+      "median_whole_wall_ms": 21.608946,
+      "mean_per_batch_us": {
+        "front": 116.352,
+        "publish": 45.056,
+        "drain": 422.016,
+        "slot": 27.712
+      }
+    },
+    {
+      "rep": 1,
+      "mode": "resident",
+      "median_whole_cuda_ms": 8.01689624786377,
+      "median_whole_wall_ms": 8.022852,
+      "mean_per_batch_us": {
+        "front": 75.648,
+        "publish": 38.848,
+        "drain": 137.792,
+        "slot": 4.736
+      }
+    },
+    {
+      "rep": 1,
+      "mode": "staged",
+      "median_whole_cuda_ms": 21.564416885375977,
+      "median_whole_wall_ms": 21.571094,
+      "mean_per_batch_us": {
+        "front": 115.136,
+        "publish": 44.928,
+        "drain": 425.088,
+        "slot": 27.712
+      }
+    }
+  ]
+}

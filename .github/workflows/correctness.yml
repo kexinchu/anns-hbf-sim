@@ -16,6 +16,14 @@ jobs:
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DANNS_FCFS_INDEX=CHECK -DANNS_DEVICE_INDEX=CHECK
       - run: cmake --build build -j 4
       - run: ctest --test-dir build --output-on-failure
+      - name: Check the default protocol build and opt-in historical examples separately
+        run: |
+          test -x build/hbf_detailed_read
+          test ! -e build/refresh_open
+          test ! -d build/examples/anns-fast
+          cmake -S . -B build-example -DANNS_BUILD_EXAMPLES=ON -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Debug
+          cmake --build build-example --target refresh_open anns_fast_read_example -j 2
+          ctest --test-dir build-example -L '^example$' --output-on-failure --no-tests=error
       - run: python3 tests/turnover_audit_negative.py calibration/turnover-v3/20261124
       - run: cd calibration/turnover-v3/20261124 && sha256sum -c SHA256SUMS
       - run: cd calibration/random-window-v1 && sha256sum -c SHA256SUMS

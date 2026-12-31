@@ -1,0 +1,51 @@
+--- a/paper/main.tex
++++ b/paper/main.tex
+@@ -1,6 +1,6 @@
+ \documentclass[letterpaper,twocolumn,10pt]{article}
+ \usepackage{usenix}
+-\usepackage{booktabs,amsmath}
++\usepackage{booktabs,amsmath,graphicx}
+ \definecolor{ink}{HTML}{163A57}
+ \definecolor{sea}{HTML}{00746F}
+ \definecolor{sand}{HTML}{E8A43D}
+--- a/paper/Makefile
++++ b/paper/Makefile
+@@ -8,7 +8,7 @@
+ BUILD     := build
+ TEXMF     := $(BUILD)/texmf
+ MAIN_SRC  := Makefile main.tex usenix.sty references.bib \
+-             sections/introduction.tex sections/background.tex
++             sections/introduction.tex sections/background.tex figures/recall-qps/example.tex figures/recall-qps/recall-qps.pdf
+ WORK_SRC  := Makefile main.tex usenix.sty references.bib \
+              notes.tex figures/motivation.tex
+ 
+--- a/paper/sections/background.tex
++++ b/paper/sections/background.tex
+@@ -16,6 +16,27 @@
+ % Ko 等人研究了读取依赖和查询组批如何影响 HBF 上的检索。
+ HAVEN moves reranking near HBF to avoid sending the original vectors back to HBM~\cite{haven}.
+ % HAVEN 将精排移到 HBF 附近，从而省去将原始向量传回 HBM 的开销。
++
++\input{figures/recall-qps/example}
++
++\begin{table}[!t]
++  \centering
++  \small
++  \setlength{\tabcolsep}{3pt}
++  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
++    \toprule
++    \multicolumn{5}{@{}l}{\textbf{Highest simulated QPS at Recall@10 $\geq 95\%$}}\\
++    \midrule
++    Method & Batch & QPS & \shortstack[r]{Effective\\bandwidth\\(GB/s)} & \shortstack[r]{HBF\\transfer\\time (\%)}\\
++    \midrule
++    SPANN      & 160 & 26,706 & 836.03 & 41.23\\
++    BANG       & 160 & 25,474 &   2.25 &  0.69\\
++    IVF--RaBitQ & 120 & 11,879 &   3.11 &  1.45\\
++    FusionANNS &  96 & 10,703 &   1.05 &  1.07\\
++    RUMMY      &  16 &  2,635 & 742.62 & 29.66\\
++    \bottomrule
++  \end{tabular*}
++\end{table}
+ 
+ \subsection{Index Size and Read Concurrency}
+ % T199.09

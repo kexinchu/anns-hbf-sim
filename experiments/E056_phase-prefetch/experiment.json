@@ -1,0 +1,102 @@
+{
+  "id": "E056",
+  "slug": "phase-prefetch",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H086 固定 K4/L3，按 GPU 阶段动态调节 HBF 发页，计入额外调度后降低 HBM 争用、提高 QPS 及有效带宽，平均延迟不超过 10 ms。",
+  "code_paths": [
+    "experiments/E056_phase-prefetch/code/build.py",
+    "experiments/E056_phase-prefetch/code/common.py",
+    "experiments/E056_phase-prefetch/code/diagnose.hpp",
+    "experiments/E056_phase-prefetch/code/diagnose.py",
+    "experiments/E056_phase-prefetch/code/driver.hpp",
+    "experiments/E056_phase-prefetch/code/paired.py",
+    "experiments/E056_phase-prefetch/code/plot.py",
+    "experiments/E056_phase-prefetch/code/price.cu",
+    "experiments/E056_phase-prefetch/code/price.py",
+    "experiments/E056_phase-prefetch/code/record.py",
+    "experiments/E056_phase-prefetch/code/replay.py",
+    "experiments/E056_phase-prefetch/code/summarize.py",
+    "experiments/E056_phase-prefetch/code/tables.py",
+    "experiments/E056_phase-prefetch/verification/audit56.py",
+    "experiments/E056_phase-prefetch/verification/base56.py",
+    "experiments/E056_phase-prefetch/verification/bound56.py",
+    "experiments/E056_phase-prefetch/verification/compare56.py",
+    "experiments/E056_phase-prefetch/verification/lifetime56.py",
+    "experiments/E056_phase-prefetch/verification/prices56.py",
+    "experiments/E056_phase-prefetch/verification/report56.py",
+    "experiments/E056_phase-prefetch/verification/tables56.py",
+    "experiments/E056_phase-prefetch/verification/tie56.py",
+    "experiments/E056_phase-prefetch/verification/trace56.py"
+  ],
+  "config_paths": [
+    "experiments/E056_phase-prefetch/configs/guard.md",
+    "experiments/E056_phase-prefetch/configs/paired.md",
+    "experiments/E056_phase-prefetch/configs/pricing.md",
+    "experiments/E056_phase-prefetch/configs/protocol.md",
+    "experiments/E056_phase-prefetch/configs/refine.md",
+    "experiments/E056_phase-prefetch/configs/tie.md"
+  ],
+  "analysis_paths": [
+    "experiments/E056_phase-prefetch/analysis/all.md",
+    "experiments/E056_phase-prefetch/analysis/contrasts.csv",
+    "experiments/E056_phase-prefetch/analysis/main.csv",
+    "experiments/E056_phase-prefetch/analysis/parity.csv",
+    "experiments/E056_phase-prefetch/analysis/passes.csv",
+    "experiments/E056_phase-prefetch/analysis/report.md",
+    "experiments/E056_phase-prefetch/analysis/runs.csv",
+    "experiments/E056_phase-prefetch/figures/write-windows.png"
+  ],
+  "evidence": [
+    {
+      "id": "F426",
+      "kind": "derived",
+      "claim": "固定 K4/L3 为 43,204.58 QPS。预设 2 µs/组时，精排期间下一组已到 75% 后按 2.4 ns/页发令，争用每批下降 6.118 µs，净省 0.118 µs，43,208.01 QPS、1,931.41 GB/s。仅该参考计价的合并结果达到 H086 数值门槛，两遍增益异号。",
+      "scope": "LAION 30M SPANN 93/38，同组查询两遍，B64/W2，7 GiB，召回 95.137%。H200 级 GPU 加 SG3 只读闭环模拟。",
+      "paths": [
+        "experiments/E056_phase-prefetch/analysis/main.csv",
+        "experiments/E056_phase-prefetch/analysis/passes.csv",
+        "experiments/E056_phase-prefetch/analysis/report.md",
+        "experiments/E056_phase-prefetch/configs/protocol.md",
+        "experiments/E056_phase-prefetch/results/control-001/run.json",
+        "experiments/E056_phase-prefetch/results/guard-001/run.json",
+        "experiments/E056_phase-prefetch/verification/full-1.log",
+        "experiments/E056_phase-prefetch/verification/review.md"
+      ]
+    },
+    {
+      "id": "F427",
+      "kind": "derived",
+      "claim": "每批额外调度按 GPU 微基准逐组计入后，阶段调速及 75% 保护分别达到 43,165、42,998 QPS，均低于固定方案。保护档争用少 11.444 µs，其中相对等费全速的净作用为 4.110 µs。新增控制 18.560 µs，完成间隔增加 7.116 µs。",
+      "scope": "本机 RTX 4060 Laptop 上的可读状态快照，96 组配对差额直接带入模型。未测 H200 真实异步通知。32 批的经验 P99 是最大值。",
+      "paths": [
+        "experiments/E056_phase-prefetch/analysis/main.csv",
+        "experiments/E056_phase-prefetch/analysis/contrasts.csv",
+        "experiments/E056_phase-prefetch/analysis/passes.csv",
+        "experiments/E056_phase-prefetch/results/paired-001/run.json",
+        "experiments/E056_phase-prefetch/results/paired-detail-001/run.json",
+        "experiments/E056_phase-prefetch/results/tie-001/raw/arrivals.csv",
+        "experiments/E056_phase-prefetch/verification/tie.log",
+        "experiments/E056_phase-prefetch/results/price-001/raw/paired.csv",
+        "experiments/E056_phase-prefetch/verification/review.md"
+      ]
+    },
+    {
+      "id": "F428",
+      "kind": "derived",
+      "claim": "固定工作量和接收模型下，即使不收额外控制费、放宽回写顺序，含启动的有效带宽上界也只有 1,991.27 GB/s，达到 2 TB/s 需 44,742.38 QPS。",
+      "scope": "限于当前回写与评分重叠模型、3 TB/s 串行接收、单流、固定分组和每遍 16 批的边界条件。非硬件通用上限。",
+      "paths": [
+        "experiments/E056_phase-prefetch/verification/roof.log",
+        "experiments/E056_phase-prefetch/verification/bound56.py",
+        "experiments/E056_phase-prefetch/verification/review.md",
+        "experiments/E056_phase-prefetch/analysis/report.md"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E056_phase-prefetch/verification/review.md"
+  }
+}

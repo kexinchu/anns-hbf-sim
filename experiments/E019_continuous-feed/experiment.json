@@ -1,0 +1,230 @@
+{
+  "id": "E019",
+  "slug": "continuous-feed",
+  "status": "completed",
+  "outcome": "rejected",
+  "hypothesis": "H024 7 GiB、平均 10 ms 内，两组 W2 按实际完成顺序消费调优后，相对同批 E018 4 GiB 最优分段均增吞吐至少 5%。H025 至少一组达到 1,000 GB/s 有效带宽。",
+  "code_paths": [
+    "experiments/E019_continuous-feed/code/controller.hpp",
+    "experiments/E019_continuous-feed/code/controller_test.cpp",
+    "experiments/E019_continuous-feed/code/dispatch.cu",
+    "experiments/E019_continuous-feed/code/engine.cpp",
+    "experiments/E019_continuous-feed/code/exact.py",
+    "experiments/E019_continuous-feed/code/fit.py",
+    "experiments/E019_continuous-feed/code/gpu.py",
+    "experiments/E019_continuous-feed/code/order.cpp",
+    "experiments/E019_continuous-feed/code/order.py",
+    "experiments/E019_continuous-feed/code/refs.py",
+    "experiments/E019_continuous-feed/code/reserve.sh",
+    "experiments/E019_continuous-feed/code/roof.py",
+    "experiments/E019_continuous-feed/code/run.py",
+    "experiments/E019_continuous-feed/code/sweep.py"
+  ],
+  "config_paths": [
+    "experiments/E019_continuous-feed/configs/grid.json",
+    "experiments/E019_continuous-feed/configs/versions/engine-ordered.cpp",
+    "experiments/E019_continuous-feed/configs/versions/engine-primary.cpp",
+    "experiments/E019_continuous-feed/configs/versions/gpu-before-cleanup.py",
+    "experiments/E019_continuous-feed/configs/versions/gpu-calibration.py",
+    "experiments/E019_continuous-feed/configs/versions/run-refs.py",
+    "experiments/E019_continuous-feed/configs/versions/sweep-ordered.py",
+    "experiments/E019_continuous-feed/configs/versions/sweep-primary.py"
+  ],
+  "analysis_paths": [
+    "experiments/E019_continuous-feed/analysis/by_grain.csv",
+    "experiments/E019_continuous-feed/analysis/by_pool.csv",
+    "experiments/E019_continuous-feed/analysis/ceilings.csv",
+    "experiments/E019_continuous-feed/analysis/deltas.csv",
+    "experiments/E019_continuous-feed/analysis/factor.csv",
+    "experiments/E019_continuous-feed/analysis/factor.py",
+    "experiments/E019_continuous-feed/analysis/figure.py",
+    "experiments/E019_continuous-feed/analysis/ordering.csv",
+    "experiments/E019_continuous-feed/analysis/ordering.py",
+    "experiments/E019_continuous-feed/analysis/primary.csv",
+    "experiments/E019_continuous-feed/analysis/refined.csv",
+    "experiments/E019_continuous-feed/analysis/report.py",
+    "experiments/E019_continuous-feed/analysis/same_pool.csv",
+    "experiments/E019_continuous-feed/analysis/sensitivity.csv",
+    "experiments/E019_continuous-feed/analysis/winners.csv",
+    "experiments/E019_continuous-feed/figures/continuous.pdf",
+    "experiments/E019_continuous-feed/figures/continuous.png",
+    "experiments/E019_continuous-feed/verification/baseline.csv",
+    "experiments/E019_continuous-feed/verification/baseline.py",
+    "experiments/E019_continuous-feed/verification/check_roof.py",
+    "experiments/E019_continuous-feed/verification/gates.csv",
+    "experiments/E019_continuous-feed/verification/gates.py",
+    "experiments/E019_continuous-feed/verification/grid_check.py",
+    "experiments/E019_continuous-feed/verification/hardware.cpp",
+    "experiments/E019_continuous-feed/verification/membership.py",
+    "experiments/E019_continuous-feed/verification/physical.py",
+    "experiments/E019_continuous-feed/verification/published.py"
+  ],
+  "evidence": [
+    {
+      "id": "F200",
+      "kind": "measured",
+      "claim": "两组各 80,870,579 次逻辑引用，均有 19,470 / 20,480 命中。",
+      "paths": [
+        "experiments/E019_continuous-feed/results/refs-001/raw/summary.json",
+        "experiments/E019_continuous-feed/code/refs.py",
+        "experiments/E019_continuous-feed/handoff-work.md",
+        "experiments/E019_continuous-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单副本 SPANN p35 两遍 1,024 查询，W2。7 GiB、10 ms 均值，E017 H200 条件模型、HBF 4 KiB 和滚动 QD 20,000。"
+    },
+    {
+      "id": "F201",
+      "kind": "measured",
+      "claim": "4060 Laptop 上标定 532 组执行，28,672 条有序结果匹配。退出 0，日志末尾有五次无堆栈的异常钩子提示。 最优主点对换组和锚点的 56 批、2,976 条有序结果实机复算一致。",
+      "paths": [
+        "experiments/E019_continuous-feed/results/gpu-001/raw/dispatch.csv",
+        "experiments/E019_continuous-feed/results/gpu-001/raw/answers.npz",
+        "experiments/E019_continuous-feed/results/gpu-001/raw/stdout.log",
+        "experiments/E019_continuous-feed/configs/versions/gpu-calibration.py",
+        "experiments/E019_continuous-feed/code/dispatch.cu",
+        "experiments/E019_continuous-feed/code/exact.py",
+        "experiments/E019_continuous-feed/code/gpu.py",
+        "experiments/E019_continuous-feed/results/verify-001/raw/answers.npz",
+        "experiments/E019_continuous-feed/results/verify-001/raw/membership.csv",
+        "experiments/E019_continuous-feed/results/verify-001/raw/stdout.log",
+        "experiments/E019_continuous-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单副本 SPANN p35 两遍 1,024 查询，W2。7 GiB、10 ms 均值，E017 H200 条件模型、HBF 4 KiB 和滚动 QD 20,000。"
+    },
+    {
+      "id": "F202",
+      "kind": "derived",
+      "claim": "三种消费顺序与成本条件共 300 点，257 点达标，到达分组 83/100 达标。",
+      "paths": [
+        "experiments/E019_continuous-feed/code/sweep.py",
+        "experiments/E019_continuous-feed/code/engine.cpp",
+        "experiments/E019_continuous-feed/code/controller.hpp",
+        "experiments/E019_continuous-feed/analysis/report.py",
+        "experiments/E019_continuous-feed/analysis/primary.csv",
+        "experiments/E019_continuous-feed/results/arrival-001/raw/grid.csv",
+        "experiments/E019_continuous-feed/results/ordered-001/raw/grid.csv",
+        "experiments/E019_continuous-feed/results/matched-001/raw/grid.csv",
+        "experiments/E019_continuous-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单副本 SPANN p35 两遍 1,024 查询，W2。7 GiB、10 ms 均值，E017 H200 条件模型、HBF 4 KiB 和滚动 QD 20,000。"
+    },
+    {
+      "id": "F203",
+      "kind": "derived",
+      "claim": "主网格到达分组 B48 与 B64 为 19,234 和 23,849 QPS，有效 664.0 和 811.0 GB/s。",
+      "paths": [
+        "experiments/E019_continuous-feed/code/sweep.py",
+        "experiments/E019_continuous-feed/code/engine.cpp",
+        "experiments/E019_continuous-feed/code/controller.hpp",
+        "experiments/E019_continuous-feed/analysis/report.py",
+        "experiments/E019_continuous-feed/analysis/winners.csv",
+        "experiments/E019_continuous-feed/results/arrival-001/raw/timelines.npz",
+        "experiments/E019_continuous-feed/code/fit.py",
+        "experiments/E019_continuous-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单副本 SPANN p35 两遍 1,024 查询，W2。7 GiB、10 ms 均值，E017 H200 条件模型、HBF 4 KiB 和滚动 QD 20,000。"
+    },
+    {
+      "id": "F204",
+      "kind": "derived",
+      "claim": "两档主网格最优粒度为 2 GiB。加密池后 B48 达到 19,284 QPS，B64 的 5 GiB 池与 5.75 GiB 差不足 1 QPS。",
+      "paths": [
+        "experiments/E019_continuous-feed/code/sweep.py",
+        "experiments/E019_continuous-feed/code/engine.cpp",
+        "experiments/E019_continuous-feed/code/controller.hpp",
+        "experiments/E019_continuous-feed/analysis/report.py",
+        "experiments/E019_continuous-feed/analysis/by_pool.csv",
+        "experiments/E019_continuous-feed/analysis/by_grain.csv",
+        "experiments/E019_continuous-feed/analysis/refined.csv",
+        "experiments/E019_continuous-feed/results/refine-001/raw/grid.csv",
+        "experiments/E019_continuous-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单副本 SPANN p35 两遍 1,024 查询，W2。7 GiB、10 ms 均值，E017 H200 条件模型、HBF 4 KiB 和滚动 QD 20,000。"
+    },
+    {
+      "id": "F205",
+      "kind": "derived",
+      "claim": "B64 主点省去 18.4 µs 直接等待，增加 49.6 µs HBM 争用和 103.2 µs 增量费。整组预留只去掉屏障时提高 0.54%。",
+      "paths": [
+        "experiments/E019_continuous-feed/code/sweep.py",
+        "experiments/E019_continuous-feed/code/engine.cpp",
+        "experiments/E019_continuous-feed/code/controller.hpp",
+        "experiments/E019_continuous-feed/analysis/report.py",
+        "experiments/E019_continuous-feed/analysis/factor.py",
+        "experiments/E019_continuous-feed/analysis/factor.csv",
+        "experiments/E019_continuous-feed/results/factor-001/raw/grid.csv",
+        "experiments/E019_continuous-feed/analysis/deltas.csv",
+        "experiments/E019_continuous-feed/analysis/same_pool.csv",
+        "experiments/E018_streaming-slots/analysis/paired.csv",
+        "experiments/E019_continuous-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单副本 SPANN p35 两遍 1,024 查询，W2。7 GiB、10 ms 均值，E017 H200 条件模型、HBF 4 KiB 和滚动 QD 20,000。"
+    },
+    {
+      "id": "F206",
+      "kind": "derived",
+      "claim": "按数据落位组队相对于升序发页 B48 和 B64 分别有 1.049% 和 0.808% 的页跨组。",
+      "paths": [
+        "experiments/E019_continuous-feed/analysis/ordering.py",
+        "experiments/E019_continuous-feed/analysis/ordering.csv",
+        "experiments/E019_continuous-feed/results/audit-001/run.json",
+        "experiments/E019_continuous-feed/results/audit-001/raw/grid.csv",
+        "experiments/E019_continuous-feed/results/order-001/run.json",
+        "experiments/E019_continuous-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单副本 SPANN p35 两遍 1,024 查询，W2。7 GiB、10 ms 均值，E017 H200 条件模型、HBF 4 KiB 和滚动 QD 20,000。"
+    },
+    {
+      "id": "F207",
+      "kind": "derived",
+      "claim": "全地址就绪物理回传约 2,471 / 2,498 GB/s。保留基础 GPU 服务量的有效上限 757.5 / 994.0 GB/s。",
+      "paths": [
+        "experiments/E019_continuous-feed/analysis/ceilings.csv",
+        "experiments/E019_continuous-feed/analysis/report.py",
+        "experiments/E019_continuous-feed/code/roof.py",
+        "experiments/E019_continuous-feed/results/roof-001/raw/roof.csv",
+        "experiments/E019_continuous-feed/verification/gates.csv",
+        "experiments/E019_continuous-feed/verification/gates.py",
+        "experiments/E019_continuous-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单副本 SPANN p35 两遍 1,024 查询，W2。7 GiB、10 ms 均值，E017 H200 条件模型、HBF 4 KiB 和滚动 QD 20,000。"
+    },
+    {
+      "id": "F208",
+      "kind": "derived",
+      "claim": "B64 主点分派免费或单独取消同时写入对距离核的降速，分别为 24,766 和 26,512 QPS。",
+      "paths": [
+        "experiments/E019_continuous-feed/code/sweep.py",
+        "experiments/E019_continuous-feed/code/engine.cpp",
+        "experiments/E019_continuous-feed/code/controller.hpp",
+        "experiments/E019_continuous-feed/analysis/report.py",
+        "experiments/E019_continuous-feed/results/sensitivity-001/raw/grid.csv",
+        "experiments/E019_continuous-feed/analysis/sensitivity.csv",
+        "experiments/E019_continuous-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单副本 SPANN p35 两遍 1,024 查询，W2。7 GiB、10 ms 均值，E017 H200 条件模型、HBF 4 KiB 和滚动 QD 20,000。"
+    },
+    {
+      "id": "F209",
+      "kind": "derived",
+      "claim": "H024、H025 均未达到预登记标准，两轮各自与 E018 的配对差异为 −3.61% 和 −5.01%。",
+      "paths": [
+        "experiments/E019_continuous-feed/code/sweep.py",
+        "experiments/E019_continuous-feed/code/engine.cpp",
+        "experiments/E019_continuous-feed/code/controller.hpp",
+        "experiments/E019_continuous-feed/analysis/report.py",
+        "experiments/E019_continuous-feed/analysis/deltas.csv",
+        "experiments/E019_continuous-feed/analysis/primary.csv",
+        "experiments/E019_continuous-feed/verification/gates.csv",
+        "experiments/E018_streaming-slots/analysis/paired.csv",
+        "experiments/E019_continuous-feed/verification/review.md"
+      ],
+      "scope": "LAION 30M 单副本 SPANN p35 两遍 1,024 查询，W2。7 GiB、10 ms 均值，E017 H200 条件模型、HBF 4 KiB 和滚动 QD 20,000。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E019_continuous-feed/verification/review.md"
+  }
+}

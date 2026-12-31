@@ -1,0 +1,173 @@
+{
+  "id": "E027",
+  "slug": "bandwidth-accounting",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H039 在当前每页有效字节数、物理页序和 QD 下，取消供页和槽位限制，单独的范围读取仍达不到 2 TB/s 有效带宽。H040 保留当前串行 GPU 服务，即使等页和 HBM 争用为零也达不到 2 TB/s。",
+  "code_paths": [
+    "experiments/E027_bandwidth-accounting/code/instrument.py",
+    "experiments/E027_bandwidth-accounting/code/replay.py"
+  ],
+  "config_paths": [
+    "experiments/E027_bandwidth-accounting/configs/grid.json"
+  ],
+  "analysis_paths": [
+    "experiments/E027_bandwidth-accounting/analysis/comparison.csv",
+    "experiments/E027_bandwidth-accounting/analysis/effects.csv",
+    "experiments/E027_bandwidth-accounting/analysis/effects.py",
+    "experiments/E027_bandwidth-accounting/analysis/figure.py",
+    "experiments/E027_bandwidth-accounting/analysis/limits.csv",
+    "experiments/E027_bandwidth-accounting/analysis/methods.md",
+    "experiments/E027_bandwidth-accounting/analysis/report.py",
+    "experiments/E027_bandwidth-accounting/analysis/research_questions.md",
+    "experiments/E027_bandwidth-accounting/analysis/retrospective.md",
+    "experiments/E027_bandwidth-accounting/analysis/sequence.csv",
+    "experiments/E027_bandwidth-accounting/analysis/stages.csv",
+    "experiments/E027_bandwidth-accounting/analysis/submission_audit.py",
+    "experiments/E027_bandwidth-accounting/figures/effects.pdf",
+    "experiments/E027_bandwidth-accounting/figures/effects.png",
+    "experiments/E027_bandwidth-accounting/figures/limits.pdf",
+    "experiments/E027_bandwidth-accounting/figures/limits.png",
+    "experiments/E027_bandwidth-accounting/handoff-review.md",
+    "experiments/E027_bandwidth-accounting/handoff.md",
+    "experiments/E027_bandwidth-accounting/verification/compare.log",
+    "experiments/E027_bandwidth-accounting/verification/compare.py",
+    "experiments/E027_bandwidth-accounting/verification/independent.cpp",
+    "experiments/E027_bandwidth-accounting/verification/independent.log",
+    "experiments/E027_bandwidth-accounting/verification/independent.npz",
+    "experiments/E027_bandwidth-accounting/verification/independent.py",
+    "experiments/E027_bandwidth-accounting/verification/review.md",
+    "experiments/E027_bandwidth-accounting/verification/tables.log",
+    "experiments/E027_bandwidth-accounting/verification/tables.py"
+  ],
+  "evidence": [
+    {
+      "id": "F276",
+      "kind": "derived",
+      "claim": "列表归属范围回传确认轮 35,165 QPS，1,195.8 GB/s，较仅并行分段快 0.64%，对 HBM 假设敏感。",
+      "paths": [
+        "experiments/E027_bandwidth-accounting/analysis/methods.md",
+        "experiments/E027_bandwidth-accounting/analysis/comparison.csv",
+        "experiments/E022_fused-pairs/analysis/vs_parallel.csv"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，1024 条输入两遍，E022 条件标定及 E027 CPU 事件重放，非真机带宽。"
+    },
+    {
+      "id": "F277",
+      "kind": "derived",
+      "claim": "整页与连续范围的有效载荷占比分别为 54.59% 与 98.19%。后者有请求在途时的链路利用率为 42.38%。",
+      "paths": [
+        "experiments/E027_bandwidth-accounting/analysis/limits.csv",
+        "experiments/E027_bandwidth-accounting/analysis/comparison.csv"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，1024 条输入两遍，E022 条件标定及 E027 CPU 事件重放，非真机带宽。"
+    },
+    {
+      "id": "F278",
+      "kind": "derived",
+      "claim": "平均在途 17,407 个，正在感测 10,695 个，平均同读单元排队 12.303 µs。",
+      "paths": [
+        "experiments/E027_bandwidth-accounting/results/replay-001/raw/grid.csv",
+        "experiments/E027_bandwidth-accounting/analysis/stages.csv"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，1024 条输入两遍，E022 条件标定及 E027 CPU 事件重放，非真机带宽。"
+    },
+    {
+      "id": "F279",
+      "kind": "derived",
+      "claim": "H039 成立。保持页序与 QD 的连续供页范围读取为 1,365.3 GB/s，取消同读单元排队的理想对照为 2,225.0 GB/s。",
+      "paths": [
+        "experiments/E027_bandwidth-accounting/analysis/comparison.csv",
+        "experiments/E027_bandwidth-accounting/results/replay-001/raw/passes.csv"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，1024 条输入两遍，E022 条件标定及 E027 CPU 事件重放，非真机带宽。"
+    },
+    {
+      "id": "F280",
+      "kind": "derived",
+      "claim": "H040 成立。每 64 查的 GPU 和控制服务在无等页和无争用时为 1,579.20 µs，折合 1,378.1 GB/s。",
+      "paths": [
+        "experiments/E027_bandwidth-accounting/analysis/stages.csv",
+        "experiments/E027_bandwidth-accounting/analysis/limits.csv"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，1024 条输入两遍，E022 条件标定及 E027 CPU 事件重放，非真机带宽。"
+    },
+    {
+      "id": "F281",
+      "kind": "derived",
+      "claim": "端到端仅消除读单元排队为 1,217.1 GB/s，仅将计算控制时间减半为 1,333.6 GB/s，同时改变为 1,799.5 GB/s。",
+      "paths": [
+        "experiments/E027_bandwidth-accounting/analysis/comparison.csv",
+        "experiments/E027_bandwidth-accounting/results/replay-001/raw/grid.csv"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，1024 条输入两遍，E022 条件标定及 E027 CPU 事件重放，非真机带宽。"
+    },
+    {
+      "id": "F282",
+      "kind": "derived",
+      "claim": "固定工作量达到 2 TB/s 需约 58,816 QPS，17,888 个读单元并行感测，处理周期至多 1,088.13 µs，按当前计费需 HBM 约 4.172 TB/s。",
+      "paths": [
+        "experiments/E027_bandwidth-accounting/analysis/limits.csv"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，1024 条输入两遍，E022 条件标定及 E027 CPU 事件重放，非真机带宽。"
+    },
+    {
+      "id": "F283",
+      "kind": "derived",
+      "claim": "独立事件堆核查 342,580,458 次发页，五个历史时钟一致，三张汇总表复核通过。",
+      "paths": [
+        "experiments/E027_bandwidth-accounting/verification/review.md",
+        "experiments/E027_bandwidth-accounting/verification/compare.log",
+        "experiments/E027_bandwidth-accounting/verification/independent.log",
+        "experiments/E027_bandwidth-accounting/verification/tables.log"
+      ],
+      "scope": "LAION 30M 单份 SPANN p35，B64/W2，7 GiB，1024 条输入两遍，E022 条件标定及 E027 CPU 事件重放，非真机带宽。"
+    },
+    {
+      "id": "F284",
+      "kind": "derived",
+      "claim": "按确认轮整页旧前端重测、GPU 发布、连续范围、并行分段的顺序，23,907 至 34,942 QPS，净省 845.45 µs/批。GPU 发布一步贡献 732.95 µs，占 86.69%。",
+      "paths": [
+        "experiments/E027_bandwidth-accounting/analysis/retrospective.md",
+        "experiments/E027_bandwidth-accounting/analysis/effects.py",
+        "experiments/E027_bandwidth-accounting/analysis/effects.csv",
+        "experiments/E027_bandwidth-accounting/analysis/sequence.csv",
+        "experiments/E021_software-feed/analysis/anchors.csv",
+        "experiments/E022_fused-pairs/analysis/sweep.csv"
+      ],
+      "scope": "仅限 LAION 30M SPANN p35 B64/W2 确认轮固定轨迹及指定顺序，由归档时钟派生，贡献率是三步净节省的份额。T083 复核归档配对与因果解释，新增汇总由协调者复算。"
+    },
+    {
+      "id": "F285",
+      "kind": "derived",
+      "claim": "E021 新旧两版都有 GPU 页映射和本地队列。确认轮实测前端节省约 857.27 µs，其中核外残差减少 825.50 µs。端到端提升 37.7% 为整套请求准备改动的模拟结果。",
+      "paths": [
+        "experiments/E027_bandwidth-accounting/analysis/research_questions.md",
+        "experiments/E027_bandwidth-accounting/analysis/submission_audit.py",
+        "experiments/E021_software-feed/results/confirm-001/raw/calibration.csv",
+        "experiments/E021_software-feed/code/gpu.py",
+        "experiments/E021_software-feed/code/front.cu",
+        "experiments/E021_software-feed/code/service.cpp",
+        "experiments/E021_software-feed/analysis/anchors.csv"
+      ],
+      "scope": "LAION 30M SPANN p35 B64/W2，确认轮整页；非物理硬件发令实测。"
+    },
+    {
+      "id": "F286",
+      "kind": "derived",
+      "claim": "列表归属连续范围平均每感测回传 2277.26 B。若每页先返回 2048 B，再整份返回低半页，补读率低于 11.2% 才能减少链路数据。",
+      "paths": [
+        "experiments/E027_bandwidth-accounting/analysis/research_questions.md",
+        "experiments/E027_bandwidth-accounting/analysis/submission_audit.py",
+        "experiments/E027_bandwidth-accounting/results/replay-001/raw/grid.csv",
+        "experiments/E020_return-path/code/variable.hpp"
+      ],
+      "scope": "固定旧工作量的条件推导，未运行新设计，未模拟两槽驻留。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E027_bandwidth-accounting/verification/review.md"
+  }
+}

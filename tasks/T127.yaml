@@ -1,0 +1,82 @@
+{
+  "task_id": "T127",
+  "role": "coordinator",
+  "owner": "coordinator",
+  "objective": "将历史快速模型隔离为 Example，核对默认详细入口、集成测试与审稿边界。",
+  "hypothesis_ids": [
+    "H051",
+    "H052"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E032_ocp-bank-submit/README.md",
+    "docs/research/hbf-accuracy-20261223/README.md"
+  ],
+  "dependencies": [
+    "T125",
+    "T126"
+  ],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": [
+    "PROJECT.md",
+    "README.md",
+    "CMakeLists.txt (Example)",
+    "examples/anns-fast/",
+    "docs/",
+    "experiments/README.md",
+    ".github/workflows/correctness.yml",
+    "tasks/T125.yaml",
+    "tasks/T126.yaml",
+    "tasks/T127.yaml",
+    "experiments/E036_detailed-hbf-p0/pressure/",
+    "experiments/E036_detailed-hbf-p0/results/window-*/",
+    "experiments/E036_detailed-hbf-p0/figures/"
+  ],
+  "read_scope": [
+    "PROJECT.md",
+    "README.md",
+    "docs/",
+    "src/",
+    "calibration/",
+    "experiments/",
+    "history/",
+    "tests/",
+    "vendor/",
+    "build/"
+  ],
+  "resources": {
+    "gpu_ids": [],
+    "max_gpu_hours": 0,
+    "cpu_threads": 2,
+    "cpu_lock": "/tmp/anns-hbf-e031-cpu.lock"
+  },
+  "deliverables": [
+    "README.md",
+    "examples/anns-fast/README.md",
+    "docs/ACCEPTANCE.md",
+    "PROJECT.md",
+    "experiments/E036_detailed-hbf-p0/pressure/README.md",
+    "docs/research/hbf-accuracy-20261223/integration.md",
+    "docs/research/hbf-accuracy-20261223/e036-event-checks.zip",
+    "experiments/E036_detailed-hbf-p0/figures/necessary-region.svg"
+  ],
+  "acceptance_criteria": [
+    "默认构建排除快速模型，显式选择可复现",
+    "两项独立审核结论有据可查，保留硬件校准门槛",
+    "复核 E032 首窗的实际命令背压、数据与资源守恒，保留任何未完成范围及原因。"
+  ],
+  "on_failure": "保留原记录，列出未核验项和恢复方式。",
+  "handoff": "docs/research/hbf-accuracy-20261223/integration.md",
+  "status": "completed",
+  "review_date": "2026-12-23",
+  "report": "docs/research/hbf-accuracy-20261223/integration.md",
+  "verification": [
+    "141 项默认 CTest 和详细读 CTest，全通过",
+    "页候选套件独立运行，33 个正常场景和 14 项反例通过",
+    "Example 自检通过",
+    "CHECK/OFF/ON 详细读测试均通过，留出样本逐字节相同",
+    "离线包在单独目录解压与只读复算",
+    "6 份成功采集同独立检查逐项匹配，两个超时记录均保留",
+    "全库 36 组普通与 E036 严格结构检查通过"
+  ]
+}

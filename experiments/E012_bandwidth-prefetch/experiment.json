@@ -1,0 +1,107 @@
+{
+  "id": "E012",
+  "slug": "bandwidth-prefetch",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H014，QD 20,000 下单份升序 W2 计入 10 µs/批窗口控制后相对 W1 组合吞吐提高至少 10%，相同页集和返回且工作区估计不超 7 GiB。",
+  "code_paths": [
+    "experiments/E012_bandwidth-prefetch/code/controller.cpp",
+    "experiments/E012_bandwidth-prefetch/code/execute.py",
+    "experiments/E012_bandwidth-prefetch/code/replay.py",
+    "experiments/E012_bandwidth-prefetch/code/pipeline.py"
+  ],
+  "config_paths": [
+    "experiments/E012_bandwidth-prefetch/configs/replay.json"
+  ],
+  "analysis_paths": [
+    "experiments/E012_bandwidth-prefetch/analysis/summarize.py",
+    "experiments/E012_bandwidth-prefetch/analysis/figure.py",
+    "experiments/E012_bandwidth-prefetch/analysis/headline.csv",
+    "experiments/E012_bandwidth-prefetch/analysis/policies.csv",
+    "experiments/E012_bandwidth-prefetch/analysis/oracle.csv",
+    "experiments/E012_bandwidth-prefetch/analysis/bounds.csv",
+    "experiments/E012_bandwidth-prefetch/figures/replay-001.png",
+    "experiments/E012_bandwidth-prefetch/README.md"
+  ],
+  "evidence": [
+    {
+      "id": "F120",
+      "kind": "derived",
+      "claim": "核对 512 组有序页摘要和两套 GPU 返回，3,072 道 HBF 等待与历史一致。单份物理读 67.88 MB/查询，有效字节占 52.47%。",
+      "paths": [
+        "experiments/E012_bandwidth-prefetch/results/replay-001/raw/service.npz",
+        "experiments/E012_bandwidth-prefetch/code/replay.py",
+        "experiments/E012_bandwidth-prefetch/analysis/summarize.py",
+        "experiments/E012_bandwidth-prefetch/results/replay-001/raw/pages.npz",
+        "experiments/E012_bandwidth-prefetch/results/replay-001/raw/inputs.json",
+        "experiments/E012_bandwidth-prefetch/results/replay-001/raw/stdout.log",
+        "experiments/E012_bandwidth-prefetch/analysis/headline.csv"
+      ],
+      "scope": "E012 replay-001，LAION 30M p35 B4，E009 归档 GPU 与路由时间，模拟 16 通道共享信用，未计入真实 DMA 和通知。"
+    },
+    {
+      "id": "F121",
+      "kind": "derived",
+      "claim": "QD 20,000 下单份升序 W1 到 W2 配对组合吞吐提升 14.98%，P99 增加 36.38%，端到端带宽 146.62 到 168.58 GB/s。",
+      "paths": [
+        "experiments/E012_bandwidth-prefetch/results/replay-001/raw/service.npz",
+        "experiments/E012_bandwidth-prefetch/code/replay.py",
+        "experiments/E012_bandwidth-prefetch/analysis/summarize.py",
+        "experiments/E012_bandwidth-prefetch/code/controller.cpp",
+        "experiments/E012_bandwidth-prefetch/results/replay-001/raw/shared.npz",
+        "experiments/E012_bandwidth-prefetch/analysis/headline.csv",
+        "experiments/E012_bandwidth-prefetch/analysis/bounds.csv"
+      ],
+      "scope": "E012 replay-001，LAION 30M p35 B4，E009 归档 GPU 与路由时间，模拟 16 通道共享信用，未计入真实 DMA 和通知。"
+    },
+    {
+      "id": "F122",
+      "kind": "derived",
+      "claim": "默认 W1 的任意零成本调序可减少的等待最多为 2.46 µs/批。bank 分层只省 0.376 µs，低于假设成本。",
+      "paths": [
+        "experiments/E012_bandwidth-prefetch/results/replay-001/raw/service.npz",
+        "experiments/E012_bandwidth-prefetch/code/replay.py",
+        "experiments/E012_bandwidth-prefetch/analysis/summarize.py",
+        "experiments/E012_bandwidth-prefetch/analysis/bounds.csv",
+        "experiments/E012_bandwidth-prefetch/analysis/policies.csv"
+      ],
+      "scope": "E012 replay-001，LAION 30M p35 B4，E009 归档 GPU 与路由时间，模拟 16 通道共享信用，未计入真实 DMA 和通知。"
+    },
+    {
+      "id": "F123",
+      "kind": "derived",
+      "claim": "QD 4,096 和 20,000 的 W2 双缓冲无需跨批混合发页。QD 512 升序 W2 共享 QD 的吞吐只比整批互斥多 0.64%。",
+      "paths": [
+        "experiments/E012_bandwidth-prefetch/results/replay-001/raw/service.npz",
+        "experiments/E012_bandwidth-prefetch/code/replay.py",
+        "experiments/E012_bandwidth-prefetch/analysis/summarize.py",
+        "experiments/E012_bandwidth-prefetch/code/controller.cpp",
+        "experiments/E012_bandwidth-prefetch/code/pipeline.py",
+        "experiments/E012_bandwidth-prefetch/results/replay-001/raw/shared.npz",
+        "experiments/E012_bandwidth-prefetch/analysis/policies.csv",
+        "experiments/E012_bandwidth-prefetch/analysis/bounds.csv"
+      ],
+      "scope": "E012 replay-001，LAION 30M p35 B4，E009 归档 GPU 与路由时间，模拟 16 通道共享信用，未计入真实 DMA 和通知。"
+    },
+    {
+      "id": "F124",
+      "kind": "derived",
+      "claim": "默认 QD，假定全部地址就绪的 bank 连发可达 2,648 GB/s。真实地址供给时序的单份升序 W2 介质忙时占比 15.60%。",
+      "paths": [
+        "experiments/E012_bandwidth-prefetch/results/replay-001/raw/service.npz",
+        "experiments/E012_bandwidth-prefetch/code/replay.py",
+        "experiments/E012_bandwidth-prefetch/analysis/summarize.py",
+        "experiments/E012_bandwidth-prefetch/code/controller.cpp",
+        "experiments/E012_bandwidth-prefetch/results/replay-001/raw/shared.npz",
+        "experiments/E012_bandwidth-prefetch/analysis/oracle.csv",
+        "experiments/E012_bandwidth-prefetch/analysis/headline.csv"
+      ],
+      "scope": "E012 replay-001，LAION 30M p35 B4，E009 归档 GPU 与路由时间，模拟 16 通道共享信用，未计入真实 DMA 和通知。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E012_bandwidth-prefetch/verification/review.md"
+  }
+}

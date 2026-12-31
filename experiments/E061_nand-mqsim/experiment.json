@@ -1,0 +1,98 @@
+{
+  "id": "E061",
+  "slug": "nand-mqsim",
+  "status": "completed",
+  "outcome": "supported",
+  "hypothesis": "H091 兼容冷读命令与原生 MQSim 事件一致。H092 八路 2 µs 两遍分别及合并达到 39k 且均值不超过 10 ms。",
+  "code_paths": [
+    "CMakeLists.txt",
+    "cmake/MQSim.cmake",
+    "pins.json",
+    "bootstrap.py",
+    "src/nand_read.hpp",
+    "src/anns_sg3_replay.cpp",
+    "src/mqsim_nand.cpp",
+    "src/mqsim_nand.hpp",
+    "src/mqsim_nand_probe.cpp",
+    "tests/nand_mixed_probe.cpp",
+    "tests/mqsim_media.py",
+    "tests/nand_read.py",
+    "experiments/E061_nand-mqsim/code/matrix.py",
+    "experiments/E061_nand-mqsim/code/micro.py",
+    "experiments/E061_nand-mqsim/code/summary.py",
+    "experiments/E061_nand-mqsim/implementation/events-001/failing_fixture.py",
+    "experiments/E061_nand-mqsim/implementation/media_breakdown.py",
+    "experiments/E061_nand-mqsim/implementation/sk_events.py",
+    "experiments/E061_nand-mqsim/verification/archive_review.py",
+    "experiments/E061_nand-mqsim/verification/boundary_review.py",
+    "experiments/E061_nand-mqsim/verification/ledger_review.py",
+    "experiments/E061_nand-mqsim/verification/matrix_review.py",
+    "experiments/E061_nand-mqsim/verification/native_review.py",
+    "experiments/E061_nand-mqsim/verification/negative_review.py",
+    "experiments/E061_nand-mqsim/verification/tables_review.py"
+  ],
+  "config_paths": [
+    "experiments/E061_nand-mqsim/configs/protocol.md",
+    "experiments/E039_gpu-ftl-sg3/configs/list-order.md",
+    "experiments/E039_gpu-ftl-sg3/results/order-clock-001/raw/list_gemm/fees.csv"
+  ],
+  "analysis_paths": [
+    "experiments/E061_nand-mqsim/README.md",
+    "experiments/E061_nand-mqsim/implementation/README.md",
+    "experiments/E061_nand-mqsim/implementation/media-001.csv",
+    "experiments/E061_nand-mqsim/analysis/matrix-001/summary.csv",
+    "experiments/E061_nand-mqsim/analysis/matrix-001/windows.csv",
+    "experiments/E061_nand-mqsim/analysis/matrix-001/sensitivity.svg",
+    "experiments/E061_nand-mqsim/analysis/ctest-001.txt",
+    "experiments/E061_nand-mqsim/verification/review.json",
+    "experiments/E061_nand-mqsim/verification/review.md"
+  ],
+  "evidence": [
+    {
+      "id": "F433",
+      "kind": "measured",
+      "claim": "33 个原生 MQSim 合成场景的命令和介质事件。57 条可比冷读及 21 条混合操作一致，另有 9 组预期差异。",
+      "paths": [
+        "experiments/E061_nand-mqsim/results/micro-001/raw/comparison/cases.json",
+        "experiments/E061_nand-mqsim/results/micro-001/raw/comparison/same_row-2/native.csv",
+        "experiments/E061_nand-mqsim/results/micro-001/raw/comparison/mixed-2/eventlab.csv",
+        "experiments/E061_nand-mqsim/results/micro-001/raw/comparison/mixed-2/native.csv",
+        "experiments/E061_nand-mqsim/results/micro-001/run.json",
+        "experiments/E061_nand-mqsim/verification/native-001.json"
+      ],
+      "scope": "模型执行记录。共享时延输入，混合操作使用独立可写介质。"
+    },
+    {
+      "id": "F434",
+      "kind": "measured",
+      "claim": "固定 E039 两遍 GPU 命令及费用的 30 个模拟窗口均排空。八路 2 µs 两遍分别耗时 77123335745 和 77153547826 ticks。",
+      "paths": [
+        "experiments/E061_nand-mqsim/results/matrix-001/run.json",
+        "experiments/E061_nand-mqsim/results/matrix-001/raw/p8-t2-r0/stats.json",
+        "experiments/E061_nand-mqsim/results/matrix-001/raw/p8-t2-r1/stats.json",
+        "experiments/E061_nand-mqsim/results/matrix-001/raw/input/fees.csv",
+        "experiments/E061_nand-mqsim/verification/matrix-001.json"
+      ],
+      "scope": "SG3 只读模型执行，未重测 GPU 或真实 HBF。"
+    },
+    {
+      "id": "F435",
+      "kind": "derived",
+      "claim": "F434 合并 39824.50 QPS，严格 10800.66，传统多平面 9438.44。12 点中只有八路 2 µs 超过 39k。",
+      "paths": [
+        "experiments/E061_nand-mqsim/results/matrix-001/run.json",
+        "experiments/E061_nand-mqsim/code/summary.py",
+        "experiments/E061_nand-mqsim/analysis/matrix-001/windows.csv",
+        "experiments/E061_nand-mqsim/analysis/matrix-001/summary.csv",
+        "experiments/E061_nand-mqsim/implementation/media-001.csv",
+        "experiments/E061_nand-mqsim/verification/tables-001.json"
+      ],
+      "scope": "固定查询和只读短窗口。双遍按总查询数除以总时长。"
+    }
+  ],
+  "verification": {
+    "status": "pass",
+    "independent": true,
+    "report": "experiments/E061_nand-mqsim/verification/review.md"
+  }
+}

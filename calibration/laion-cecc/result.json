@@ -1,0 +1,755 @@
+{
+  "server_sha256": "8f10f6dfefc880953a59393b2846d38118d2cfc3314b5132dc7eacf37f194e51",
+  "base_sha256": "3b5b6481ebfca5de00c2c1ae8df9eaca90bfcf54c0c0819ee08726bf5cf72320",
+  "native_sha256": "901a991830ccb065575d46a75240912d59caa61ca12cc73bac36ddb324a20ae8",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "query": 0,
+  "query_sha256": "ca0bf2a6c8b1e48351c697d023384fde42052570e7d981877e2d483729b4502b",
+  "geometry": {
+    "host_channels": 2,
+    "dies_per_channel": 2,
+    "banks_per_die": 16,
+    "pages_per_block": 256,
+    "frames": 8,
+    "live_blocks": 1984,
+    "spares_per_die": 3,
+    "core_links_per_channel": 2
+  },
+  "original_4KiB_pages": 500000,
+  "simulation_timing_ps": {
+    "sense": 2720000,
+    "program": 20000000,
+    "erase": 100000000
+  },
+  "ivf_probes": 40,
+  "ivf_candidates": 256,
+  "graph_rounds": 24,
+  "arms": {
+    "ivf": {
+      "checked_round_sets_sha256": "881416efcc19827360f6a5ce942b5983a6c90f9d0cb3556263098d641f98ca4b",
+      "resident_beam_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "reference_cuda_wait_ps": [
+        26400000,
+        7930047989,
+        73824003
+      ],
+      "target": 393575,
+      "profiles": {
+        "off": {
+          "original_target": 393575,
+          "initial_target_map": [
+            0,
+            1,
+            1,
+            3,
+            24,
+            5
+          ],
+          "records": [
+            {
+              "trial": 0,
+              "ordered_top10": [
+                787151,
+                509032,
+                898739,
+                725572,
+                895766,
+                161682,
+                236867,
+                978245,
+                954814,
+                793377
+              ],
+              "matched_ground_truth_ids": 10,
+              "page_returns": 256,
+              "rounds": 1,
+              "changed_issue_order_rounds": 0,
+              "live_ivf_reordered_positions": 0,
+              "response_ps": 8140134629,
+              "query_start_ps": 0,
+              "service_media_ps": 109862634,
+              "drain_ps": 0,
+              "acked_target_map": [
+                0,
+                1,
+                1,
+                3,
+                24,
+                5
+              ],
+              "cecc": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "trial": 1,
+              "ordered_top10": [
+                787151,
+                509032,
+                898739,
+                725572,
+                895766,
+                161682,
+                236867,
+                978245,
+                954814,
+                793377
+              ],
+              "matched_ground_truth_ids": 10,
+              "page_returns": 256,
+              "rounds": 1,
+              "changed_issue_order_rounds": 1,
+              "live_ivf_reordered_positions": 4,
+              "response_ps": 8133655625,
+              "query_start_ps": 8140134629,
+              "service_media_ps": 103383630,
+              "drain_ps": 0,
+              "acked_target_map": [
+                0,
+                1,
+                1,
+                3,
+                24,
+                5
+              ],
+              "cecc": [
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "ftl": {
+            "refreshes": 0,
+            "copy_reads": 0,
+            "programs": 0,
+            "erases": 0,
+            "copy_senses": 0,
+            "inflight": 0
+          },
+          "physical": {
+            "demand_senses": 487,
+            "copy_senses": 0,
+            "total_senses": 487,
+            "peak_per_erase_epoch": 6,
+            "epochs_reaching_x": 0,
+            "epochs_exceeding_x": 0,
+            "senses_above_x": 0
+          },
+          "pool": {
+            "live": 1984,
+            "free": 12,
+            "reserved": 0,
+            "spares": 12,
+            "logical_blocks": 2048,
+            "physical_blocks": 2112,
+            "padding": 52
+          },
+          "trace": {
+            "migration_commits": 0,
+            "peak_simultaneous_spares": 0,
+            "physical_senses_by_lane": [
+              127,
+              132,
+              91,
+              137
+            ],
+            "migration_starts_by_lane": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "trace_sha256": "c22ed1e5fdf03526ffc6094f96debbc06780e5220abc2611d28edda38b4ad6c3",
+            "stages": {
+              "CECC-SENSE": [],
+              "CECC-HOST": [],
+              "START": [],
+              "RESERVE": [],
+              "COMMIT": []
+            },
+            "nand_program_finishes": 0,
+            "nand_erase_finishes": 0,
+            "foreground_reads_of_target_after_commit": 0
+          }
+        },
+        "cecc": {
+          "original_target": 393575,
+          "initial_target_map": [
+            0,
+            1,
+            1,
+            3,
+            24,
+            5
+          ],
+          "records": [
+            {
+              "trial": 0,
+              "ordered_top10": [
+                787151,
+                509032,
+                898739,
+                725572,
+                895766,
+                161682,
+                236867,
+                978245,
+                954814,
+                793377
+              ],
+              "matched_ground_truth_ids": 10,
+              "page_returns": 256,
+              "rounds": 1,
+              "changed_issue_order_rounds": 1,
+              "live_ivf_reordered_positions": 2,
+              "response_ps": 14219614004,
+              "query_start_ps": 0,
+              "service_media_ps": 6189342009,
+              "drain_ps": 0,
+              "acked_target_map": [
+                1,
+                1,
+                1,
+                0,
+                32,
+                5
+              ],
+              "cecc": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "trial": 1,
+              "ordered_top10": [
+                787151,
+                509032,
+                898739,
+                725572,
+                895766,
+                161682,
+                236867,
+                978245,
+                954814,
+                793377
+              ],
+              "matched_ground_truth_ids": 10,
+              "page_returns": 256,
+              "rounds": 1,
+              "changed_issue_order_rounds": 1,
+              "live_ivf_reordered_positions": 4,
+              "response_ps": 8133516250,
+              "query_start_ps": 14219614004,
+              "service_media_ps": 103244255,
+              "drain_ps": 0,
+              "acked_target_map": [
+                1,
+                1,
+                1,
+                0,
+                32,
+                5
+              ],
+              "cecc": [
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "ftl": {
+            "refreshes": 1,
+            "copy_reads": 256,
+            "programs": 256,
+            "erases": 1,
+            "copy_senses": 256,
+            "inflight": 0
+          },
+          "physical": {
+            "demand_senses": 487,
+            "copy_senses": 256,
+            "total_senses": 743,
+            "peak_per_erase_epoch": 257,
+            "epochs_reaching_x": 0,
+            "epochs_exceeding_x": 0,
+            "senses_above_x": 0
+          },
+          "pool": {
+            "live": 1984,
+            "free": 12,
+            "reserved": 0,
+            "spares": 12,
+            "logical_blocks": 2048,
+            "physical_blocks": 2112,
+            "padding": 52
+          },
+          "trace": {
+            "migration_commits": 1,
+            "peak_simultaneous_spares": 1,
+            "physical_senses_by_lane": [
+              127,
+              132,
+              91,
+              393
+            ],
+            "migration_starts_by_lane": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "trace_sha256": "e3f16a7e3999eda0599ab3678b681629497d69a936ee27ca485f24ef55ff4a00",
+            "stages": {
+              "CECC-SENSE": [
+                [
+                  393575,
+                  393255,
+                  1,
+                  2,
+                  7959424342
+                ]
+              ],
+              "CECC-HOST": [
+                [
+                  500001,
+                  393255,
+                  5,
+                  2,
+                  7959425776
+                ]
+              ],
+              "START": [
+                [
+                  393255,
+                  0,
+                  7961055000
+                ]
+              ],
+              "RESERVE": [
+                [
+                  393255,
+                  393255,
+                  524321,
+                  7961055000
+                ]
+              ],
+              "COMMIT": [
+                [
+                  393255,
+                  1,
+                  14109813035
+                ]
+              ]
+            },
+            "nand_program_finishes": 256,
+            "nand_erase_finishes": 1,
+            "foreground_reads_of_target_after_commit": 1
+          }
+        }
+      }
+    },
+    "graph-exact": {
+      "checked_round_sets_sha256": "fc9d54d8c7a69119af9f55042c72736a57caa5ba313c8453928ba926bb365a71",
+      "resident_beam_sha256": "fedf3290d728b4a30e4d47720e243e0494a0d439c0962d6ead9c4911850432e1",
+      "reference_cuda_wait_ps": [
+        27488001,
+        643743992,
+        35519999,
+        10976000,
+        27071999,
+        28672000,
+        9152000,
+        12160000,
+        26048001,
+        9024000,
+        10880000,
+        26400000,
+        9216000,
+        11360000,
+        29376000,
+        8960000,
+        12064000,
+        24000000,
+        9216000,
+        10272000,
+        25056001,
+        9024000,
+        12064000,
+        21663999,
+        8928000,
+        9728000,
+        21632001,
+        8192000,
+        9504000,
+        23647999,
+        8192000,
+        9664000,
+        21695999,
+        8192000,
+        10336000,
+        23135999,
+        7936000,
+        10080000,
+        23264000,
+        8192000,
+        10336000,
+        21888001,
+        8096000,
+        9984000,
+        21407999,
+        8192000,
+        9248000,
+        21183999,
+        8192000,
+        9152000,
+        20768000,
+        8160000,
+        9120000,
+        20416001,
+        8192000,
+        9088000,
+        22336001,
+        8192000,
+        8928000,
+        22848001,
+        8192000,
+        10112000,
+        21888001,
+        8192000,
+        9056000,
+        22208000,
+        8192000,
+        9760000,
+        21919999,
+        8192000,
+        9568000,
+        21376001,
+        8192000,
+        384575993
+      ],
+      "target": 293226,
+      "profiles": {
+        "off": {
+          "original_target": 293226,
+          "initial_target_map": [
+            0,
+            0,
+            1,
+            5,
+            17,
+            229
+          ],
+          "records": [
+            {
+              "trial": 0,
+              "ordered_top10": [
+                787151,
+                509032,
+                898739,
+                725572,
+                895766,
+                161682,
+                236867,
+                978245,
+                954814,
+                793377
+              ],
+              "matched_ground_truth_ids": 10,
+              "page_returns": 1936,
+              "rounds": 24,
+              "changed_issue_order_rounds": 0,
+              "live_ivf_reordered_positions": 0,
+              "response_ps": 2944885872,
+              "query_start_ps": 0,
+              "service_media_ps": 866005812,
+              "drain_ps": 0,
+              "acked_target_map": [
+                0,
+                0,
+                1,
+                5,
+                17,
+                229
+              ],
+              "cecc": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "trial": 1,
+              "ordered_top10": [
+                787151,
+                509032,
+                898739,
+                725572,
+                895766,
+                161682,
+                236867,
+                978245,
+                954814,
+                793377
+              ],
+              "matched_ground_truth_ids": 10,
+              "page_returns": 1936,
+              "rounds": 24,
+              "changed_issue_order_rounds": 2,
+              "live_ivf_reordered_positions": 0,
+              "response_ps": 2944828125,
+              "query_start_ps": 2944885872,
+              "service_media_ps": 865948065,
+              "drain_ps": 0,
+              "acked_target_map": [
+                0,
+                0,
+                1,
+                5,
+                17,
+                229
+              ],
+              "cecc": [
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "ftl": {
+            "refreshes": 0,
+            "copy_reads": 0,
+            "programs": 0,
+            "erases": 0,
+            "copy_senses": 0,
+            "inflight": 0
+          },
+          "physical": {
+            "demand_senses": 3872,
+            "copy_senses": 0,
+            "total_senses": 3872,
+            "peak_per_erase_epoch": 12,
+            "epochs_reaching_x": 0,
+            "epochs_exceeding_x": 0,
+            "senses_above_x": 0
+          },
+          "pool": {
+            "live": 1984,
+            "free": 12,
+            "reserved": 0,
+            "spares": 12,
+            "logical_blocks": 2048,
+            "physical_blocks": 2112,
+            "padding": 52
+          },
+          "trace": {
+            "migration_commits": 0,
+            "peak_simultaneous_spares": 0,
+            "physical_senses_by_lane": [
+              1006,
+              940,
+              964,
+              962
+            ],
+            "migration_starts_by_lane": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "trace_sha256": "b2ad42510911c8dc03d4cba5516e4936b3b4d9e3191209f97e54c2e669398275",
+            "stages": {
+              "CECC-SENSE": [],
+              "CECC-HOST": [],
+              "START": [],
+              "RESERVE": [],
+              "COMMIT": []
+            },
+            "nand_program_finishes": 0,
+            "nand_erase_finishes": 0,
+            "foreground_reads_of_target_after_commit": 0
+          }
+        },
+        "cecc": {
+          "original_target": 293226,
+          "initial_target_map": [
+            0,
+            0,
+            1,
+            5,
+            17,
+            229
+          ],
+          "records": [
+            {
+              "trial": 0,
+              "ordered_top10": [
+                787151,
+                509032,
+                898739,
+                725572,
+                895766,
+                161682,
+                236867,
+                978245,
+                954814,
+                793377
+              ],
+              "matched_ground_truth_ids": 10,
+              "page_returns": 1936,
+              "rounds": 24,
+              "changed_issue_order_rounds": 1,
+              "live_ivf_reordered_positions": 0,
+              "response_ps": 9059813372,
+              "query_start_ps": 0,
+              "service_media_ps": 6980933312,
+              "drain_ps": 0,
+              "acked_target_map": [
+                1,
+                0,
+                1,
+                0,
+                32,
+                229
+              ],
+              "cecc": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "trial": 1,
+              "ordered_top10": [
+                787151,
+                509032,
+                898739,
+                725572,
+                895766,
+                161682,
+                236867,
+                978245,
+                954814,
+                793377
+              ],
+              "matched_ground_truth_ids": 10,
+              "page_returns": 1936,
+              "rounds": 24,
+              "changed_issue_order_rounds": 2,
+              "live_ivf_reordered_positions": 0,
+              "response_ps": 2944730000,
+              "query_start_ps": 9059813372,
+              "service_media_ps": 865849940,
+              "drain_ps": 0,
+              "acked_target_map": [
+                1,
+                0,
+                1,
+                0,
+                32,
+                229
+              ],
+              "cecc": [
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "ftl": {
+            "refreshes": 1,
+            "copy_reads": 256,
+            "programs": 256,
+            "erases": 1,
+            "copy_senses": 256,
+            "inflight": 0
+          },
+          "physical": {
+            "demand_senses": 3872,
+            "copy_senses": 256,
+            "total_senses": 4128,
+            "peak_per_erase_epoch": 257,
+            "epochs_reaching_x": 0,
+            "epochs_exceeding_x": 0,
+            "senses_above_x": 0
+          },
+          "pool": {
+            "live": 1984,
+            "free": 12,
+            "reserved": 0,
+            "spares": 12,
+            "logical_blocks": 2048,
+            "physical_blocks": 2112,
+            "padding": 52
+          },
+          "trace": {
+            "migration_commits": 1,
+            "peak_simultaneous_spares": 1,
+            "physical_senses_by_lane": [
+              1006,
+              1196,
+              964,
+              962
+            ],
+            "migration_starts_by_lane": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "trace_sha256": "c8a43ed5eae08d602b2ae9e6de7dd8fa736424a3a8601842844ec3fb96757635",
+            "stages": {
+              "CECC-SENSE": [
+                [
+                  293226,
+                  278570,
+                  1,
+                  2,
+                  674208346
+                ]
+              ],
+              "CECC-HOST": [
+                [
+                  500001,
+                  278570,
+                  5,
+                  2,
+                  674209780
+                ]
+              ],
+              "START": [
+                [
+                  278570,
+                  0,
+                  675713750
+                ]
+              ],
+              "RESERVE": [
+                [
+                  278570,
+                  278570,
+                  524320,
+                  675713750
+                ]
+              ],
+              "COMMIT": [
+                [
+                  278570,
+                  1,
+                  6824378035
+                ]
+              ]
+            },
+            "nand_program_finishes": 256,
+            "nand_erase_finishes": 1,
+            "foreground_reads_of_target_after_commit": 1
+          }
+        }
+      }
+    }
+  },
+  "wall_s": 87.18861763272434
+}

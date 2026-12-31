@@ -1,0 +1,40 @@
+task_id: T201
+owner: coordinator
+role: synthesis
+objective: "更新论文写作技能，基于 LAION 三档实验提出表 1 和 HBF 适用条件的引言增补，待用户确认后另行同步"
+dependencies: [T200]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+inputs:
+  - paper/sections/introduction.tex
+  - paper/sections/background.tex
+  - docs/research/fast28-table1-20261228/supplied.csv
+  - docs/research/fast28-table1-20261228/sources.sha256
+  - experiments/laion-ivf-rabitq/scale256/figure/strong_method.md
+  - experiments/laion-ivf-rabitq/scale256/cube_scale/README.md
+skills_revision: f4be505eb8f75c6fb3b9e51dc3dc6102d779b862
+write_scope: [docs/research/fast28-table1-20261228/, tasks/T201.yaml, PROJECT.md]
+resources:
+  gpu_ids: []
+  max_gpu_hours: 0
+  network_allowed: true
+acceptance_criteria:
+  - "按指定仓库比对并更新技能，原稿、实验和用户截图原值保留"
+  - "同配置的成对统计，容量与未达标分开，限定平均响应和模拟条件"
+  - "双语逐句稿及预览经独立审阅，补丁可在隔离副本重建"
+on_failure: "保留截图和已归档运行，不混用不同调度与单次读数。新来源由作者核实后重新送审。"
+deliverables:
+  - docs/research/fast28-table1-20261228/preview.pdf
+  - docs/research/fast28-table1-20261228/review.pdf
+  - docs/research/fast28-table1-20261228/changes.md
+  - docs/research/fast28-table1-20261228/audit.md
+  - docs/research/fast28-table1-20261228/review.md
+  - docs/research/fast28-table1-20261228/proposal.patch
+report: docs/research/fast28-table1-20261228/README.md
+handoff: docs/research/fast28-table1-20261228/README.md
+checks:
+  review: "writter 与 reviewer 三轮，V3 仅对表 1 与引言新增段 PASS，六项 8/9/9/9/9/9"
+  data: "check.py 复算容量、双次 HBF 均值、12 个配置格、3 档召回和 NVMe 复核状态"
+  build: "git apply --check 通过，临时副本编译为两页，9 条参考文献，复编译两页渲染一致"
+  unchanged: "paper-before.sha256 覆盖 23 个文件"
+next_actions: ["已由 T214 同步。后续修订使用 paper/main.pdf 对应的当前 LaTeX"]
+status: completed

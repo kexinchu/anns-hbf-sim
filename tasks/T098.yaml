@@ -1,0 +1,32 @@
+{
+  "task_id": "T098",
+  "role": "worker",
+  "owner": "pipeline",
+  "objective": "GPU 融合构图与配对核验",
+  "hypothesis_ids": [
+    "H044"
+  ],
+  "inputs": [
+    "PROJECT.md",
+    "experiments/E030_spann-fused-submit/configs/paired.json"
+  ],
+  "dependencies": [],
+  "base_commit": "c58dd196480cca6343c08d92487a59fa3953a584",
+  "write_scope": "E030 GPU kernel/driver",
+  "resources": {
+    "gpu_ids": [],
+    "cpu_threads": 1,
+    "network_allowed": false
+  },
+  "deliverables": [
+    "experiments/E030_spann-fused-submit/handoff-gpu.md"
+  ],
+  "acceptance_criteria": [
+    "artifacts consistent with frozen B64/W2 inputs; qualify model and correctness scope"
+  ],
+  "on_failure": "记录局限、失败、后续动作",
+  "handoff": "experiments/E030_spann-fused-submit/handoff-gpu.md",
+  "status": "completed",
+  "report": "experiments/E030_spann-fused-submit/handoff-gpu.md",
+  "finished_at": "2026-12-21T21:49:06.616195+00:00"
+}

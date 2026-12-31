@@ -1,0 +1,828 @@
+{
+  "parent_measurement_sha256": "442f123ac6d5b73daaafda9a7d3281da9eb248f9faa7ad4a577c27a7f343aa9e",
+  "original_driver_sha256": "fe032efbc787fde5105f613a32e5f4076fb4da9f0b27d0c4ad0ce3e579bbfe9e",
+  "eventlab_library_sha256": "bac7129998e85e65d4c62c84c1c22150f2b0084274b324f785fcf8e22409aa4a",
+  "offer_intervals_ns": [
+    4096,
+    64,
+    0
+  ],
+  "note": "A/B within EventLab at fixed arrivals, transfer reservation, two-slot buffering and actual page response after delivery. A releases the bank on transfer completion. B releases it at sense completion, coalesces still-arriving fragments of an in-transit page and applies cold-sense ordering to unsensed pages. Each page still incurs exactly one physical sense. FlashLab remains at its original settings.",
+  "core_rates_bytes_per_ns": [
+    16,
+    32,
+    0
+  ],
+  "zero_rate": "ideal zero-time core link",
+  "traces": {
+    "ivf": [
+      {
+        "interval_ns": 4096,
+        "flashlab_baseline": {
+          "page_response_ns": {
+            "mean": 3120.8508487654863,
+            "p50": 3120.85084876552,
+            "p95": 3120.850848765578,
+            "p99": 3120.850848765578,
+            "max": 3120.850848765578
+          },
+          "span_ns": 1047600.8508487656,
+          "peak_outstanding": 1,
+          "finite_burst_GB_per_s": 1.0009308403581807,
+          "senses": 256,
+          "mean_reported_stage_ns": {
+            "ingress_queue_wait_work_ns": 0.0,
+            "scheduler_queue_wait_work_ns": 0.0,
+            "ecc_queue_wait_work_ns": 0.0
+          }
+        },
+        "local_controls": {
+          "16": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 3061.826000000001,
+                "p50": 3061.826000000001,
+                "p95": 3061.826000000001,
+                "p99": 3061.826000000001,
+                "max": 3061.826000000001
+              },
+              "span_ns": 1047541.826,
+              "peak_outstanding": 1,
+              "finite_burst_GB_per_s": 1.0009872388618113,
+              "senses": 256,
+              "core_transfers": 256,
+              "mean_core_link_wait_ns": 0.0,
+              "core_link_service_ns": 256
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 3061.826000000001,
+                "p50": 3061.826000000001,
+                "p95": 3061.826000000001,
+                "p99": 3061.826000000001,
+                "max": 3061.826000000001
+              },
+              "span_ns": 1047541.826,
+              "peak_outstanding": 1,
+              "finite_burst_GB_per_s": 1.0009872388618113,
+              "senses": 256,
+              "core_transfers": 256,
+              "mean_core_link_wait_ns": 0.0,
+              "core_link_service_ns": 256
+            },
+            "p99_early_minus_late_ns": 0.0,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": -59.02484876557719
+          },
+          "32": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 2933.826000000001,
+                "p50": 2933.826000000001,
+                "p95": 2933.826000000001,
+                "p99": 2933.826000000001,
+                "max": 2933.826000000001
+              },
+              "span_ns": 1047413.826,
+              "peak_outstanding": 1,
+              "finite_burst_GB_per_s": 1.001109565265563,
+              "senses": 256,
+              "core_transfers": 256,
+              "mean_core_link_wait_ns": 0.0,
+              "core_link_service_ns": 128
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 2933.826000000001,
+                "p50": 2933.826000000001,
+                "p95": 2933.826000000001,
+                "p99": 2933.826000000001,
+                "max": 2933.826000000001
+              },
+              "span_ns": 1047413.826,
+              "peak_outstanding": 1,
+              "finite_burst_GB_per_s": 1.001109565265563,
+              "senses": 256,
+              "core_transfers": 256,
+              "mean_core_link_wait_ns": 0.0,
+              "core_link_service_ns": 128
+            },
+            "p99_early_minus_late_ns": 0.0,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": -187.0248487655772
+          },
+          "0": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 2805.826000000001,
+                "p50": 2805.826000000001,
+                "p95": 2805.826000000001,
+                "p99": 2805.826000000001,
+                "max": 2805.826000000001
+              },
+              "span_ns": 1047285.826,
+              "peak_outstanding": 1,
+              "finite_burst_GB_per_s": 1.0012319215709504,
+              "senses": 256,
+              "core_transfers": 0,
+              "mean_core_link_wait_ns": 0,
+              "core_link_service_ns": 0
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 2805.826000000001,
+                "p50": 2805.826000000001,
+                "p95": 2805.826000000001,
+                "p99": 2805.826000000001,
+                "max": 2805.826000000001
+              },
+              "span_ns": 1047285.826,
+              "peak_outstanding": 1,
+              "finite_burst_GB_per_s": 1.0012319215709504,
+              "senses": 256,
+              "core_transfers": 0,
+              "mean_core_link_wait_ns": 0,
+              "core_link_service_ns": 0
+            },
+            "p99_early_minus_late_ns": 0.0,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": -315.0248487655772
+          }
+        }
+      },
+      {
+        "interval_ns": 64,
+        "flashlab_baseline": {
+          "page_response_ns": {
+            "mean": 4813.109288546454,
+            "p50": 3691.5175154320987,
+            "p95": 9936.850848765433,
+            "p99": 12496.850848765433,
+            "max": 13712.850848765433
+          },
+          "span_ns": 30032.850848765433,
+          "peak_outstanding": 84,
+          "finite_burst_GB_per_s": 34.91430118573322,
+          "senses": 256,
+          "mean_reported_stage_ns": {
+            "ingress_queue_wait_work_ns": 0.0,
+            "scheduler_queue_wait_work_ns": 1692.2584397810217,
+            "ecc_queue_wait_work_ns": 0.0
+          }
+        },
+        "local_controls": {
+          "16": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 5485.15215625,
+                "p50": 4448.513999999999,
+                "p95": 12086.1635,
+                "p99": 15308.225999999999,
+                "max": 17141.826
+              },
+              "span_ns": 33461.826,
+              "peak_outstanding": 96,
+              "finite_burst_GB_per_s": 31.336484745333383,
+              "senses": 256,
+              "core_transfers": 256,
+              "mean_core_link_wait_ns": 180.625,
+              "core_link_service_ns": 256
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 5478.985968750001,
+                "p50": 4448.513999999999,
+                "p95": 12126.1635,
+                "p99": 15186.626,
+                "max": 17141.826
+              },
+              "span_ns": 33461.826,
+              "peak_outstanding": 96,
+              "finite_burst_GB_per_s": 31.336484745333383,
+              "senses": 256,
+              "core_transfers": 256,
+              "mean_core_link_wait_ns": 191.5,
+              "core_link_service_ns": 256
+            },
+            "p99_early_minus_late_ns": -121.59999999999854,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": 2689.7751512345676
+          },
+          "32": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 4823.165859375001,
+                "p50": 3653.8259999999996,
+                "p95": 10653.826000000001,
+                "p99": 13042.626,
+                "max": 14709.826000000001
+              },
+              "span_ns": 31029.826,
+              "peak_outstanding": 86,
+              "finite_burst_GB_per_s": 33.792519493986205,
+              "senses": 256,
+              "core_transfers": 256,
+              "mean_core_link_wait_ns": 26.0,
+              "core_link_service_ns": 128
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 4814.143578125,
+                "p50": 3653.8259999999996,
+                "p95": 10653.826000000001,
+                "p99": 13042.626,
+                "max": 14709.826000000001
+              },
+              "span_ns": 31029.826,
+              "peak_outstanding": 86,
+              "finite_burst_GB_per_s": 33.792519493986205,
+              "senses": 256,
+              "core_transfers": 256,
+              "mean_core_link_wait_ns": 25.875,
+              "core_link_service_ns": 128
+            },
+            "p99_early_minus_late_ns": 0.0,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": 545.7751512345676
+          },
+          "0": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 4477.941156249999,
+                "p50": 3297.2529999999997,
+                "p95": 9621.826000000001,
+                "p99": 12181.826000000001,
+                "max": 13397.826000000001
+              },
+              "span_ns": 29717.826,
+              "peak_outstanding": 79,
+              "finite_burst_GB_per_s": 35.28441145055496,
+              "senses": 256,
+              "core_transfers": 0,
+              "mean_core_link_wait_ns": 0,
+              "core_link_service_ns": 0
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 4477.941156249999,
+                "p50": 3297.2529999999997,
+                "p95": 9621.826000000001,
+                "p99": 12181.826000000001,
+                "max": 13397.826000000001
+              },
+              "span_ns": 29717.826,
+              "peak_outstanding": 79,
+              "finite_burst_GB_per_s": 35.28441145055496,
+              "senses": 256,
+              "core_transfers": 0,
+              "mean_core_link_wait_ns": 0,
+              "core_link_service_ns": 0
+            },
+            "p99_early_minus_late_ns": 0.0,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": -315.02484876543167
+          }
+        }
+      },
+      {
+        "interval_ns": 0,
+        "flashlab_baseline": {
+          "page_response_ns": {
+            "mean": 9674.559182098767,
+            "p50": 8917.184182098768,
+            "p95": 19552.350848765433,
+            "p99": 22382.584182098763,
+            "max": 27698.850848765433
+          },
+          "span_ns": 27698.850848765433,
+          "peak_outstanding": 256,
+          "finite_burst_GB_per_s": 37.85629973334205,
+          "senses": 256,
+          "mean_reported_stage_ns": {
+            "ingress_queue_wait_work_ns": 255.0,
+            "scheduler_queue_wait_work_ns": 6298.708333333335,
+            "ecc_queue_wait_work_ns": 0.0
+          }
+        },
+        "local_controls": {
+          "16": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 11857.5827109375,
+                "p50": 11253.826,
+                "p95": 23061.826,
+                "p99": 27325.025999999987,
+                "max": 32181.826
+              },
+              "span_ns": 32181.826,
+              "peak_outstanding": 256,
+              "finite_burst_GB_per_s": 32.5828621408866,
+              "senses": 256,
+              "core_transfers": 256,
+              "mean_core_link_wait_ns": 567.652890625,
+              "core_link_service_ns": 256
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 11879.1699140625,
+                "p50": 11205.826,
+                "p95": 23317.826,
+                "p99": 27555.42599999998,
+                "max": 32597.826
+              },
+              "span_ns": 32597.826,
+              "peak_outstanding": 256,
+              "finite_burst_GB_per_s": 32.167053103479965,
+              "senses": 256,
+              "core_transfers": 256,
+              "mean_core_link_wait_ns": 609.9190546875,
+              "core_link_service_ns": 256
+            },
+            "p99_early_minus_late_ns": 230.39999999999418,
+            "span_early_minus_late_ns": 416.0,
+            "p99_early_minus_flashlab_ns": 5172.841817901219
+          },
+          "32": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 10023.053078125,
+                "p50": 9399.384,
+                "p95": 20565.826,
+                "p99": 24073.940099999993,
+                "max": 29461.826
+              },
+              "span_ns": 29461.826,
+              "peak_outstanding": 256,
+              "finite_burst_GB_per_s": 35.59100511964194,
+              "senses": 256,
+              "core_transfers": 256,
+              "mean_core_link_wait_ns": 132.9771015625,
+              "core_link_service_ns": 128
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 10039.4489375,
+                "p50": 9399.594000000001,
+                "p95": 20565.826,
+                "p99": 24182.701699999994,
+                "max": 29589.826
+              },
+              "span_ns": 29589.826,
+              "peak_outstanding": 256,
+              "finite_burst_GB_per_s": 35.43704515193837,
+              "senses": 256,
+              "core_transfers": 256,
+              "mean_core_link_wait_ns": 142.87778125,
+              "core_link_service_ns": 128
+            },
+            "p99_early_minus_late_ns": 108.76160000000164,
+            "span_early_minus_late_ns": 128.0,
+            "p99_early_minus_flashlab_ns": 1800.1175179012316
+          },
+          "0": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 9529.5592421875,
+                "p50": 8971.522,
+                "p95": 19289.826,
+                "p99": 22221.826,
+                "max": 27589.826
+              },
+              "span_ns": 27589.826,
+              "peak_outstanding": 256,
+              "finite_burst_GB_per_s": 38.00589391176298,
+              "senses": 256,
+              "core_transfers": 0,
+              "mean_core_link_wait_ns": 0,
+              "core_link_service_ns": 0
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 9529.5592421875,
+                "p50": 8971.522,
+                "p95": 19289.826,
+                "p99": 22221.826,
+                "max": 27589.826
+              },
+              "span_ns": 27589.826,
+              "peak_outstanding": 256,
+              "finite_burst_GB_per_s": 38.00589391176298,
+              "senses": 256,
+              "core_transfers": 0,
+              "mean_core_link_wait_ns": 0,
+              "core_link_service_ns": 0
+            },
+            "p99_early_minus_late_ns": 0.0,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": -160.7581820987616
+          }
+        }
+      }
+    ],
+    "graph-exact": [
+      {
+        "interval_ns": 4096,
+        "flashlab_baseline": {
+          "page_response_ns": {
+            "mean": 3120.8508487653944,
+            "p50": 3120.8508487653817,
+            "p95": 3120.8508487654617,
+            "p99": 3120.8508487654617,
+            "max": 3120.8508487654617
+          },
+          "span_ns": 523312.85084876535,
+          "peak_outstanding": 1,
+          "finite_burst_GB_per_s": 1.0018634152584884,
+          "senses": 128,
+          "mean_reported_stage_ns": {
+            "ingress_queue_wait_work_ns": 0.0,
+            "scheduler_queue_wait_work_ns": 0.0,
+            "ecc_queue_wait_work_ns": 0.0
+          }
+        },
+        "local_controls": {
+          "16": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 3061.826000000001,
+                "p50": 3061.826000000001,
+                "p95": 3061.826000000001,
+                "p99": 3061.826000000001,
+                "max": 3061.826000000001
+              },
+              "span_ns": 523253.826,
+              "peak_outstanding": 1,
+              "finite_burst_GB_per_s": 1.001976428931071,
+              "senses": 128,
+              "core_transfers": 128,
+              "mean_core_link_wait_ns": 0.0,
+              "core_link_service_ns": 256
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 3061.826000000001,
+                "p50": 3061.826000000001,
+                "p95": 3061.826000000001,
+                "p99": 3061.826000000001,
+                "max": 3061.826000000001
+              },
+              "span_ns": 523253.826,
+              "peak_outstanding": 1,
+              "finite_burst_GB_per_s": 1.001976428931071,
+              "senses": 128,
+              "core_transfers": 128,
+              "mean_core_link_wait_ns": 0.0,
+              "core_link_service_ns": 256
+            },
+            "p99_early_minus_late_ns": 0.0,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": -59.024848765460774
+          },
+          "32": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 2933.826000000001,
+                "p50": 2933.826000000001,
+                "p95": 2933.826000000001,
+                "p99": 2933.826000000001,
+                "max": 2933.826000000001
+              },
+              "span_ns": 523125.826,
+              "peak_outstanding": 1,
+              "finite_burst_GB_per_s": 1.0022215955363671,
+              "senses": 128,
+              "core_transfers": 128,
+              "mean_core_link_wait_ns": 0.0,
+              "core_link_service_ns": 128
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 2933.826000000001,
+                "p50": 2933.826000000001,
+                "p95": 2933.826000000001,
+                "p99": 2933.826000000001,
+                "max": 2933.826000000001
+              },
+              "span_ns": 523125.826,
+              "peak_outstanding": 1,
+              "finite_burst_GB_per_s": 1.0022215955363671,
+              "senses": 128,
+              "core_transfers": 128,
+              "mean_core_link_wait_ns": 0.0,
+              "core_link_service_ns": 128
+            },
+            "p99_early_minus_late_ns": 0.0,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": -187.02484876546077
+          },
+          "0": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 2805.826000000001,
+                "p50": 2805.826000000001,
+                "p95": 2805.826000000001,
+                "p99": 2805.826000000001,
+                "max": 2805.826000000001
+              },
+              "span_ns": 522997.826,
+              "peak_outstanding": 1,
+              "finite_burst_GB_per_s": 1.002466882147231,
+              "senses": 128,
+              "core_transfers": 0,
+              "mean_core_link_wait_ns": 0,
+              "core_link_service_ns": 0
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 2805.826000000001,
+                "p50": 2805.826000000001,
+                "p95": 2805.826000000001,
+                "p99": 2805.826000000001,
+                "max": 2805.826000000001
+              },
+              "span_ns": 522997.826,
+              "peak_outstanding": 1,
+              "finite_burst_GB_per_s": 1.002466882147231,
+              "senses": 128,
+              "core_transfers": 0,
+              "mean_core_link_wait_ns": 0,
+              "core_link_service_ns": 0
+            },
+            "p99_early_minus_late_ns": 0.0,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": -315.0248487654608
+          }
+        }
+      },
+      {
+        "interval_ns": 64,
+        "flashlab_baseline": {
+          "page_response_ns": {
+            "mean": 3515.100848765433,
+            "p50": 3323.5175154320987,
+            "p95": 3984.8508487654326,
+            "p99": 4000.424182098767,
+            "max": 4560.850848765433
+          },
+          "span_ns": 12112.850848765433,
+          "peak_outstanding": 58,
+          "finite_burst_GB_per_s": 43.28361725459837,
+          "senses": 128,
+          "mean_reported_stage_ns": {
+            "ingress_queue_wait_work_ns": 0.0,
+            "scheduler_queue_wait_work_ns": 394.2500000000003,
+            "ecc_queue_wait_work_ns": 0.0
+          }
+        },
+        "local_controls": {
+          "16": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 3823.953890625,
+                "p50": 3447.192,
+                "p95": 4917.825999999999,
+                "p99": 5076.632,
+                "max": 5461.825999999999
+              },
+              "span_ns": 12757.826,
+              "peak_outstanding": 62,
+              "finite_burst_GB_per_s": 41.0954029315026,
+              "senses": 128,
+              "core_transfers": 128,
+              "mean_core_link_wait_ns": 188.25,
+              "core_link_service_ns": 256
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 3823.953890625,
+                "p50": 3447.192,
+                "p95": 4917.825999999999,
+                "p99": 5028.91482,
+                "max": 5461.825999999999
+              },
+              "span_ns": 12757.826,
+              "peak_outstanding": 62,
+              "finite_burst_GB_per_s": 41.0954029315026,
+              "senses": 128,
+              "core_transfers": 128,
+              "mean_core_link_wait_ns": 209.0,
+              "core_link_service_ns": 256
+            },
+            "p99_early_minus_late_ns": -47.717179999999644,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": 1028.4906379012332
+          },
+          "32": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 3369.1441875000005,
+                "p50": 3019.202,
+                "p95": 3957.8259999999996,
+                "p99": 4046.2060600000004,
+                "max": 4759.191999999999
+              },
+              "span_ns": 12053.826,
+              "peak_outstanding": 56,
+              "finite_burst_GB_per_s": 43.49556729954456,
+              "senses": 128,
+              "core_transfers": 128,
+              "mean_core_link_wait_ns": 19.25,
+              "core_link_service_ns": 128
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 3369.0610625000004,
+                "p50": 3019.266,
+                "p95": 3957.8259999999996,
+                "p99": 4046.2060600000004,
+                "max": 4759.191999999999
+              },
+              "span_ns": 12053.826,
+              "peak_outstanding": 56,
+              "finite_burst_GB_per_s": 43.49556729954456,
+              "senses": 128,
+              "core_transfers": 128,
+              "mean_core_link_wait_ns": 20.5,
+              "core_link_service_ns": 128
+            },
+            "p99_early_minus_late_ns": 0.0,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": 45.781877901233656
+          },
+          "0": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 3172.444375,
+                "p50": 2912.5779999999995,
+                "p95": 3671.1760000000004,
+                "p99": 3686.79776,
+                "max": 4247.1759999999995
+              },
+              "span_ns": 11797.826,
+              "peak_outstanding": 54,
+              "finite_burst_GB_per_s": 44.43937383039893,
+              "senses": 128,
+              "core_transfers": 0,
+              "mean_core_link_wait_ns": 0,
+              "core_link_service_ns": 0
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 3172.444375,
+                "p50": 2912.5779999999995,
+                "p95": 3671.1760000000004,
+                "p99": 3686.79776,
+                "max": 4247.1759999999995
+              },
+              "span_ns": 11797.826,
+              "peak_outstanding": 54,
+              "finite_burst_GB_per_s": 44.43937383039893,
+              "senses": 128,
+              "core_transfers": 0,
+              "mean_core_link_wait_ns": 0,
+              "core_link_service_ns": 0
+            },
+            "p99_early_minus_late_ns": 0.0,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": -313.62642209876685
+          }
+        }
+      },
+      {
+        "interval_ns": 0,
+        "flashlab_baseline": {
+          "page_response_ns": {
+            "mean": 5961.642515432098,
+            "p50": 5890.517515432099,
+            "p95": 8990.117515432103,
+            "p99": 9224.477515432105,
+            "max": 11280.850848765433
+          },
+          "span_ns": 11280.850848765433,
+          "peak_outstanding": 128,
+          "finite_burst_GB_per_s": 46.47592695167827,
+          "senses": 128,
+          "mean_reported_stage_ns": {
+            "ingress_queue_wait_work_ns": 127.0,
+            "scheduler_queue_wait_work_ns": 2713.7916666666665,
+            "ecc_queue_wait_work_ns": 0.0
+          }
+        },
+        "local_controls": {
+          "16": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 7164.265062500001,
+                "p50": 7072.514,
+                "p95": 11182.907599999997,
+                "p99": 12112.706,
+                "max": 13461.826
+              },
+              "span_ns": 13461.826,
+              "peak_outstanding": 128,
+              "finite_burst_GB_per_s": 38.94627667895871,
+              "senses": 128,
+              "core_transfers": 128,
+              "mean_core_link_wait_ns": 1055.0,
+              "core_link_service_ns": 256
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 7164.265062500001,
+                "p50": 7072.514,
+                "p95": 11182.907599999997,
+                "p99": 12112.706,
+                "max": 13461.826
+              },
+              "span_ns": 13461.826,
+              "peak_outstanding": 128,
+              "finite_burst_GB_per_s": 38.94627667895871,
+              "senses": 128,
+              "core_transfers": 128,
+              "mean_core_link_wait_ns": 1055.0,
+              "core_link_service_ns": 256
+            },
+            "p99_early_minus_late_ns": 0.0,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": 2888.228484567895
+          },
+          "32": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 5871.443328125,
+                "p50": 5824.514,
+                "p95": 9330.625999999997,
+                "p99": 9781.826,
+                "max": 11477.826
+              },
+              "span_ns": 11477.826,
+              "peak_outstanding": 128,
+              "finite_burst_GB_per_s": 45.67833664667857,
+              "senses": 128,
+              "core_transfers": 128,
+              "mean_core_link_wait_ns": 291.5,
+              "core_link_service_ns": 128
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 5871.443328125,
+                "p50": 5824.514,
+                "p95": 9330.625999999997,
+                "p99": 9781.826,
+                "max": 11477.826
+              },
+              "span_ns": 11477.826,
+              "peak_outstanding": 128,
+              "finite_burst_GB_per_s": 45.67833664667857,
+              "senses": 128,
+              "core_transfers": 128,
+              "mean_core_link_wait_ns": 291.5,
+              "core_link_service_ns": 128
+            },
+            "p99_early_minus_late_ns": 0.0,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": 557.348484567894
+          },
+          "0": {
+            "after_transfer": {
+              "page_response_ns": {
+                "mean": 5643.5546875,
+                "p50": 5577.198,
+                "p95": 8672.706,
+                "p99": 8905.782480000002,
+                "max": 10965.826
+              },
+              "span_ns": 10965.826,
+              "peak_outstanding": 128,
+              "finite_burst_GB_per_s": 47.81108144520988,
+              "senses": 128,
+              "core_transfers": 0,
+              "mean_core_link_wait_ns": 0,
+              "core_link_service_ns": 0
+            },
+            "after_sense": {
+              "page_response_ns": {
+                "mean": 5643.5546875,
+                "p50": 5577.198,
+                "p95": 8672.706,
+                "p99": 8905.782480000002,
+                "max": 10965.826
+              },
+              "span_ns": 10965.826,
+              "peak_outstanding": 128,
+              "finite_burst_GB_per_s": 47.81108144520988,
+              "senses": 128,
+              "core_transfers": 0,
+              "mean_core_link_wait_ns": 0,
+              "core_link_service_ns": 0
+            },
+            "p99_early_minus_late_ns": 0.0,
+            "span_early_minus_late_ns": 0.0,
+            "p99_early_minus_flashlab_ns": -318.6950354321034
+          }
+        }
+      }
+    ]
+  },
+  "alternative_driver_sha256": "7deefaa68a07a2c309b89daad4f25d59b4d2ab08455bb00de9e7eb992bf21658"
+}

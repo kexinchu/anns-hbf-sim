@@ -1,0 +1,20 @@
+task_id: T191
+experiment_id: E039
+role: independent-verification
+owner: reviewer
+objective: 独立复算 F409 中 B64/W2 双槽时钟的无回传时间，核对批间等槽、启动收尾和窗口内空档
+dependencies: [T190]
+inputs: [PROJECT.md, experiments/E039_gpu-ftl-sg3/results/pipeline-001/run.json, experiments/E046_motivation-sg3/results/wire64-001/run.json]
+write_scope: [experiments/E039_gpu-ftl-sg3/verification/slot-gap-review.md, tasks/T191.yaml]
+base_commit: c58dd196480cca6343c08d92487a59fa3953a584
+status: completed
+verification: pass
+report: experiments/E039_gpu-ftl-sg3/verification/slot-gap-review.md
+checks: [F409, archived-hashes, shared-clocks, 30-boundaries, transmission-union, time-conservation]
+resources:
+  gpu_ids: []
+  max_gpu_hours: 0
+  network_allowed: false
+command: python3 -B 执行独立复核报告中的标准库核验段
+exit_code: 0
+handoff: 已复核八份原始输入及全部 30 个批间间隙。等槽占未回传时间 81.299%，对实物硬件和去除该约束后的收益不作外推。结构检查由协调者完成。

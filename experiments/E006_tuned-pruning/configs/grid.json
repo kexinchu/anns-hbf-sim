@@ -1,0 +1,25 @@
+{
+  "id": "E006",
+  "hypothesis": "H007",
+  "heads": 64,
+  "depth_min": 1,
+  "depth_max": 64,
+  "ratios": [
+    {"first":1.0,"last":2.0,"step":0.001},
+    {"first":2.025,"last":4.0,"step":0.025},
+    {"first":4.1,"last":10.0,"step":0.1},
+    {"first":10000.0,"last":10000.0,"step":1}
+  ],
+  "route": "p64 from build/tier30/spann/staged/p64.npz",
+  "distance": "archived order, squared L2 reconstructed and cast to FP32",
+  "cut": "stop at first D_i > D1 * ratio if limit > 0.1, then apply depth; ignore zero-page lists",
+  "calibration": "256 held-out exhaustive routes",
+  "calibration_target": 0.953,
+  "test_target": 0.95,
+  "tie_break": ["fewest batch-union pages","highest coverage","smallest depth","smallest ratio"],
+  "frozen": "E002 price_0.953",
+  "batch": 4,
+  "bootstrap_seed": 26006,
+  "bootstrap_draws": 2000,
+  "practical_saving": 0.10
+}
